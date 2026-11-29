@@ -1,12 +1,84 @@
 /* =========================================================
    SKRINE — Alerts (Insights)
-   Source: skrine.com/insights/alerts — 96 alerts, Jul–Nov 2026.
+   Source: skrine.com/insights/alerts — 104 alerts, Jul–Nov 2026.
    - topic:    filter group, from the practice named in the alert's author credit
                ("Alert by … of the X Practice of Skrine"); null when not credited
    - label:    series prefix shown as a tag (e.g. Transaction News)
    - excerpt:  opening paragraph, shortened
    ========================================================= */
 window.SKRINE_ALERTS = [
+ {
+  "title": "Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31",
+  "label": null,
+  "date": "2026-11-25",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": "Sarah Aida binti Mohammad Ali",
+  "excerpt": "During the 2027 Malaysian Budget Speech, the Prime Minister and Minister of Finance of Malaysia, Dato’ Seri Anwar bin Ibrahim, announced income tax deductions for the issuance costs for a new sukuk, Sukuk PRISMA, to be introduced…"
+ },
+ {
+  "title": "Bank Negara issues Policy Document on Open Finance",
+  "label": null,
+  "date": "2026-11-25",
+  "topic": "Banking & Finance",
+  "practice": "Banking & Finance",
+  "authors": "Lee Ai Hsian, Chong Zhi Shin",
+  "excerpt": "On 17 November 2026, Bank Negara Malaysia (‘BNM’) issued a Policy Document on Open Finance (‘Policy Document’) which sets out the regulatory framework for the implementation of open finance1]in a manner that is efficient…"
+ },
+ {
+  "title": "Valuation Differences Do Not Establish Negligence: Court of Appeal Dismisses Bank’s Claim Against Panel Valuers",
+  "label": null,
+  "date": "2026-11-24",
+  "topic": "Dispute Resolution",
+  "practice": "Banking and Finance (Litigation)",
+  "authors": "Kelly Ho",
+  "excerpt": "In Bank Islam Malaysia Bhd v Mohd Nasir bin Saat (yang menjalankan amalan penilaian di atas nama dan gaya Nasir Sabaruddin & associates pada masa yang material) & Ors [2026] MLJU 3796, the Court of Appeal dismissed a bank’s…"
+ },
+ {
+  "title": "United States Tightens Export Controls on Advanced Semiconductors: Implications for Malaysia’s Data Centre Industry",
+  "label": null,
+  "date": "2026-11-20",
+  "topic": null,
+  "practice": null,
+  "authors": null,
+  "excerpt": "On 16 November 2026, the United States Department of Commerce, through its Bureau of Industry and Security (“BIS”), announced new export controls on advanced semiconductors under an Interim Final Rule titled ‘Addressing Remote…"
+ },
+ {
+  "title": "Court of Appeal Upholds Competition Appeal Tribunal’s Decision to Set Aside RM173.65 Million in Penalties Imposed by MyCC",
+  "label": null,
+  "date": "2026-11-19",
+  "topic": null,
+  "practice": null,
+  "authors": null,
+  "excerpt": "The Court of Appeal’s decision in Suruhanjaya Persaingan v Tribunal Rayuan Persaingan & 24 Ors [2026] 7 AMR 317 concerns an appeal by the Malaysia Competition Commission (“MyCC”) against the High Court’s dismissal of its…"
+ },
+ {
+  "title": "Court of Appeal: Whole Turnover Agreement does not contravene the Moneylenders Act 1951",
+  "label": null,
+  "date": "2026-11-18",
+  "topic": "Banking & Finance",
+  "practice": "Banking and Finance",
+  "authors": "Claudia Cheah, Lee Ai Hsian",
+  "excerpt": "In SA Puncak Management Sdn Bhd v KL Petrogas Sdn Bhd (under receivership) (and Another Appeal) [2026] 7 AMR 605, the Court of Appeal answered in the negative, the question as to whether a “whole turnover agreement” contravened…"
+ },
+ {
+  "title": "Court of Appeal Affirms the Burden to Dispel Suspicious Circumstances Surrounding a Will",
+  "label": null,
+  "date": "2026-11-17",
+  "topic": "Dispute Resolution",
+  "practice": "Probate & Administration",
+  "authors": "Wong Shun Yong",
+  "excerpt": "A will may bear the testator’s signature, be witnessed by two individuals and even be prepared by an established institution. But does that necessarily make it valid? Not quite."
+ },
+ {
+  "title": "Court of Appeal: Federal Court’s Decision in Wiramuda is Retrospective",
+  "label": null,
+  "date": "2026-11-16",
+  "topic": null,
+  "practice": null,
+  "authors": "Kok Chee Kheong, Karen Tan",
+  "excerpt": "In Ketua Pengarah Hasil Dalam Negeri v Lush Development Sdn Bhd & Another Appeal [2026] 7 MLRA 532 (“Lush Development”), the Court of Appeal held that the landmark decision by the Federal Court in Wiramuda (M) Sdn Bhd v Ketua…"
+ },
  {
   "title": "Principal Hub Tax Incentives Rules Amended to Remove Distinction between New Companies (Update)",
   "label": null,

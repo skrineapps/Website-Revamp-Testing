@@ -447,17 +447,26 @@
     cr.appendChild(grid);
   }
 
-  /* ---------- publications & talks ---------- */
-  if (P.talks.length) {
-    var tk = section("talks", "Thought leadership", "Publications & talks");
-    P.talks.forEach(function (g) {
+  /* ---------- publications (written work only) ----------
+     Talks, speaking engagements, media and podcasts are left out here: they belong to
+     "Insights" below. Groups headed as talks go whole; in mixed groups, items that read
+     as a talk go one by one. */
+  var TALK_GROUP = /talk|present|speak|webinar|podcast|media|press|deliver/i;
+  var TALK_ITEM = /\b(present(ed|ation|ations|er)?|speaker|spoke|speaking|panel(list|ist)?s?|talks?|seminars?|webinars?|conferences?|forums?|moderat(ed|or)|keynote|delivered|podcasts?|interview(ed)?|workshops?|symposium|summit|roundtable)\b/i;
+  var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
+    .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
+    .filter(function (g) { return g.items.length; });
+  if (pubGroups.length) {
+    var tk = section("publications", "Thought leadership", "Publications");
+    pubGroups.forEach(function (g) {
       var wrap = el("div", "pf-talk-group");
       // one group: the section title says it all (skrine.com's single label is often inaccurate)
-      if (g.heading && P.talks.length > 1) wrap.appendChild(el("h3", "pf-sub", g.heading.replace(/^(authored|delivered) the following\s*/i, function (m0, v) { return v.toLowerCase() === "authored" ? "Authored " : "Delivered "; })));
+      if (g.heading && pubGroups.length > 1) wrap.appendChild(el("h3", "pf-sub", g.heading.replace(/^authored (in )?the following\s*/i, "")
+        .replace(/^./, function (c) { return c.toUpperCase(); })));
       var ul = el("ul", "pf-talks");
       g.items.forEach(function (it) {
         var li = el("li");
-        li.appendChild(icon(/present|speaker|panel|talk|seminar|webinar|conference/i.test(it) ? "fa-solid fa-microphone-lines" : "fa-regular fa-file-lines"));
+        li.appendChild(icon("fa-regular fa-file-lines"));
         li.appendChild(el("span", null, it));
         ul.appendChild(li);
       });
@@ -468,12 +477,11 @@
     });
   }
 
-  /* ---------- "Insights from <given name>" and "Publications" ----------
-     Insights: articles (alerts) and speaking engagements / SkrineCast that name this person,
-     newest first, back to the start of 2023, in a self-moving carousel; anything older is
-     added to it by "Show earlier insights".
-     Publications: books and publications this person authored, below Insights.
-     (No awards, firm news or community posts.)
+  /* ---------- "Insights from <given name>" ----------
+     Talks, speaking engagements, events and SkrineCast that name this person, newest first,
+     back to the start of 2023, in a self-moving carousel; anything older is added to it by
+     "Show earlier insights". Written work is listed under Publications (above), so articles
+     and books are not repeated here. (No awards, firm news or community posts.)
      Data: js/publications-data.js, js/alerts-data.js, js/news-data.js
      (+ js/alerts-full-data.js, js/news-full-data.js for links, js/topic-images.js for alert photos). */
   var STOP = { bin: 1, binti: 1, to: 1, puan: 1, dato: 1, sri: 1 };
@@ -541,23 +549,16 @@
     a.appendChild(b);
     return a;
   }
-  function newsGrid(target, items, shown, noun) {
-    var grid = el("div", "pf-news-grid");
-    items.forEach(function (it) { grid.appendChild(newsCard(it)); });
-    target.appendChild(grid);
-    var moreBtn = expandable(grid, shown, noun);
-    if (moreBtn) target.appendChild(moreBtn);
-  }
 
   var given = window.SkrineProfile ? window.SkrineProfile.givenName(P.name) : P.name;
-  var insights = feed.filter(function (it) { return it.type !== "Publication"; });
-  var authored = feed.filter(function (it) { return it.type === "Publication"; });
+  // Insights = talks, speaking engagements, events and SkrineCast only (written work is under Publications)
+  var insights = feed.filter(function (it) { return it.type === "Speaking" || it.type === "SkrineCast"; });
 
   if (insights.length) {
-    var nw = section("insights", "Articles & talks", "Insights from " + given);
+    var nw = section("insights", "Talks & events", "Insights from " + given);
     var car = el("div", "pf-car");
     car.setAttribute("aria-roledescription", "carousel");
-    car.setAttribute("aria-label", "Articles and speaking engagements");
+    car.setAttribute("aria-label", "Talks, speaking engagements and events");
     var ctr = el("div", "pf-car-controls");
     var prev = el("button", "pf-car-btn"); prev.type = "button"; prev.setAttribute("aria-label", "Previous"); prev.appendChild(icon("fa-solid fa-arrow-left"));
     var next = el("button", "pf-car-btn"); next.type = "button"; next.setAttribute("aria-label", "Next"); next.appendChild(icon("fa-solid fa-arrow-right"));
@@ -684,16 +685,29 @@
     requestAnimationFrame(function () { lastW = track.clientWidth; buildClones(); sync(); });
 
     // moves on by itself: pauses on hover, keyboard focus, touch, off screen, hidden tab; never with reduced motion
-    var EVERY = 1500, timer = 0, touchT = 0;
+    // newest first: the strip always starts on the latest card, and stays there a moment
+    // after it comes into view before moving on, so the reader sees the newest one first
+    var EVERY = 2500, FIRST_PAUSE = 4000, timer = 0, touchT = 0, startAt = Infinity, seen = false;
     var hold = { hover: false, focus: false, touch: false, away: true };
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function restart() {
       clearInterval(timer);
       if (reduce) return;
       timer = setInterval(function () {
-        if (hold.hover || hold.focus || hold.touch || hold.away || document.hidden || !looping) return;
+        if (hold.hover || hold.focus || hold.touch || hold.away || document.hidden || !looping || Date.now() < startAt) return;
         nextCard(650);
       }, EVERY);
+    }
+    function firstView() {
+      if (seen) return;
+      seen = true;
+      cancelAnimationFrame(anim);
+      anim = 0;
+      track.style.scrollSnapType = "none";
+      track.scrollLeft = 0;
+      requestAnimationFrame(function () { track.style.scrollSnapType = ""; sync(); });
+      startAt = Date.now() + FIRST_PAUSE;
+      restart();
     }
     car.addEventListener("mouseenter", function () { hold.hover = true; });
     car.addEventListener("mouseleave", function () { hold.hover = false; restart(); });
@@ -710,15 +724,14 @@
       }, { passive: true });
     });
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { hold.away = !en[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
-    } else hold.away = false;
+      new IntersectionObserver(function (en) {
+        hold.away = !en[0].isIntersecting;
+        if (!hold.away) firstView();
+      }, { threshold: 0.4 }).observe(track);
+    } else { hold.away = false; firstView(); }
     restart();
   }
 
-  if (authored.length) {
-    var pubSec = section("publications", "Publications", "Publications");
-    newsGrid(pubSec, authored, 6, "publications");
-  }
 
   /* ---------- contact band + more profiles ---------- */
   var band = el("section", "pf-contact reveal");

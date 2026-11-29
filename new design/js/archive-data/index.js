@@ -95,7 +95,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "No limit on quantum for construction sector disputes under Pusat Mediasi Covid-19",
    "date": "2022-03-18",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Shannon Rajan",
+    "Jeremiah Ch"
+   ]
   },
   {
    "slug": "covid-19-malaysia-to-transition-to-endemic-phase-from-1-april-2022",
@@ -111,35 +114,46 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19 Temporary Measures Act Amended",
    "date": "2022-01-14",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong",
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-part-ii-of-the-temporary-measures-act-2020-extended-to-22-october-2022",
    "title": "Covid-19: Part II of the Temporary Measures Act 2020 Extended to 22 October 2022",
    "date": "2021-12-28",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Vanessa Ho Pei Wei"
+   ]
   },
   {
    "slug": "parts-xiv-and-xv-of-the-covid-19-temporary-measures-act-2020-extended",
    "title": "Parts XIV and XV of the Covid-19 Temporary Measures Act 2020 Extended",
    "date": "2021-12-06",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "double-deduction-for-expenses-incurred-in-2021-for-covid-19-tests-for-employees",
    "title": "Double-Deduction for Expenses incurred in 2021 for Covid-19 Tests for Employees",
    "date": "2021-10-22",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Desmond Liew"
+   ]
   },
   {
    "slug": "rules-for-double-deduction-of-qualifying-expenses-for-implementing-flexible-work",
    "title": "Rules for Double Deduction of Qualifying Expenses for Implementing Flexible Working Arrangements Gazetted",
    "date": "2021-10-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Desmond Liew"
+   ]
   },
   {
    "slug": "covid-19-amendments-to-nrp-regulations-tracing-device-required-isolation-surveil",
@@ -258,7 +272,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Extension of Time for Government Contracts – a Sigh of Relief!",
    "date": "2021-07-19",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ashok Kumar Mahadev Ranai",
+    "Kalaiarasan Rasadurai"
+   ]
   },
   {
    "slug": "covid-19-national-recovery-plan-regulations-gazetted",
@@ -295,14 +312,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid 19: Part II of the Temporary Measures Act 2020 Extended to 31 December 2021",
    "date": "2021-06-30",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "malaysias-prime-minister-launches-pemulih-package",
    "title": "Malaysia’s Prime Minister Launches Pemulih Package",
    "date": "2021-06-29",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong",
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "government-grants-extensions-to-stakeholders-under-strata-management-act",
@@ -319,7 +341,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Bursa Malaysia Announce Additional Relief Measures for Listed Issuers",
    "date": "2021-06-18",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "patented-vaccines-is-waiving-the-way-forward",
@@ -345,14 +369,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Waivers and Extensions following Extended Closure of Kuala Lumpur Lands and Mines Office",
    "date": "2021-06-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Jesy Ooi",
+    "Seen Qin Ying"
+   ]
   },
   {
    "slug": "malaysias-total-lockdown-operation-of-electricity-supply-sector-and-renewable-en",
    "title": "Malaysia’s Total Lockdown: Operation of Electricity Supply Sector and Renewable Energy Developments",
    "date": "2021-06-08",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Engineering Practice"
+   ]
   },
   {
    "slug": "your-vaxxing-questions-answered-covid-19-vaccination-and-its-impact-on-the-workp",
@@ -395,7 +424,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Malaysia’s Prime Minister Launches Pemerkasa Plus",
    "date": "2021-06-02",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "covid-19-malaysian-government-imposes-harder-lockdown-measures",
@@ -446,14 +477,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Bursa grants one month’s extension for listed issuers to issue reports and financial statements due on 31 May 2021 and 30 June 2021",
    "date": "2021-05-24",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Sheba Gumis",
+    "Francine Ariel Paul"
+   ]
   },
   {
    "slug": "covid-19-vaccine-passports-the-golden-ticket",
    "title": "COVID-19 Vaccine Passports: The Golden Ticket?",
    "date": "2021-05-21",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Vanessa Ho Pei Wei"
+   ]
   },
   {
    "slug": "covid-19-nationwide-mco-announced-new-regulations-gazetted",
@@ -554,7 +590,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Malaysia’s Prime Minister Launches Pemerkasa",
    "date": "2021-03-25",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong",
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "keningau-sabah-to-undergo-mco-after-spike-in-covid-19-cases",
@@ -571,7 +610,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Waiver / Rebate on Listing-Related Fees under Pemerkasa",
    "date": "2021-03-23",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Phua Pao Yii"
+   ]
   },
   {
    "slug": "covid-19-malaysia-to-undergo-cmco-rmco-one-district-remains-under-mco",
@@ -595,7 +636,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Reliance on the Covid-19 Regulations as an Event of Force Majeure",
    "date": "2021-03-18",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Jeremiah Ch",
+    "Engineering Practice"
+   ]
   },
   {
    "slug": "covid-19-amount-of-fine-increased-to-rm50-000-langkawi-to-undergo-rmco-tourism-i",
@@ -612,14 +656,20 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Emergency (Employees’ Minimum Standards of Housing, Accommodations and Amenities) (Amendment) Ordinance 2021",
    "date": "2021-03-11",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Selvamalar Alagaratnam",
+    "Chen Mei Quin"
+   ]
   },
   {
    "slug": "covid-19-movement-control-measures-relaxed-interdistrict-travel-in-peninsular-ma",
    "title": "Covid-19: Movement control measures relaxed – interdistrict travel in Peninsular Malaysia allowed; interstate travel still prohibited",
    "date": "2021-03-09",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang",
+    "Tai Kean Lynn"
+   ]
   },
   {
    "slug": "covid-19-emergency-prevention-and-control-of-infectious-diseases-amendment-ordin",
@@ -636,7 +686,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Exemption of Stamp Duty on Mergers or Acquisitions of SMEs Gazetted",
    "date": "2021-03-01",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "suspension-of-intraday-and-proprietary-day-traders-short-selling-on-bursa-malays",
@@ -650,7 +702,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: SC and Bursa Malaysia Announce Additional Temporary Relief Measures",
    "date": "2021-02-23",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Fariz Aziz",
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "covid-19-movement-control-measures-relaxed-selangor-johor-penang-and-kuala-lumpu",
@@ -667,28 +722,40 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: MCO Areas ‘Essential Services’ list expanded; Sibu to undergo CMCO *Update No.6*",
    "date": "2021-02-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang",
+    "Tai Kean Lynn"
+   ]
   },
   {
    "slug": "covid-19-mco-areas-essential-services-list-expanded-and-dine-in-allowed-cmco-are",
    "title": "Covid-19: MCO Areas - ‘Essential Services’ List Expanded and Dine-in Allowed; CMCO Areas - Restaurant Business in Pubs and Nightclubs Prohibited *Update No.5*",
    "date": "2021-02-11",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang",
+    "Tai Kean Lynn"
+   ]
   },
   {
    "slug": "covid-19-movement-control-measures-essential-services-list-expanded-update-no4",
    "title": "Covid-19: Movement Control Measures - ‘Essential Services’ list expanded *Update No.4*",
    "date": "2021-02-09",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang",
+    "Tai Kean Lynn"
+   ]
   },
   {
    "slug": "more-financial-support-for-smes-and-microenterprises",
    "title": "More financial support for SMEs and microenterprises",
    "date": "2021-02-09",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Melody Ngai",
+    "Catherine Looi"
+   ]
   },
   {
    "slug": "covid-19-extension-of-time-to-perform-statutory-duties",
@@ -794,7 +861,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "MCO 2.0: Permitted Economic Activities Within MCO Areas",
    "date": "2021-01-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "trademarks-waiver-and-modification-of-fee-regulations-2020",
@@ -808,7 +877,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Waiver of Late Payment Surcharge for Annual Fee for Patent or Certificate for Utility Innovation",
    "date": "2021-01-14",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Charmayne Ong"
+   ]
   },
   {
    "slug": "movement-control-order-20-what-employers-need-to-know",
@@ -854,7 +925,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "An Overview of Mediation under the Pusat Mediasi Covid-19",
    "date": "2020-11-20",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Shannon Rajan",
+    "Laarnia Rajandran"
+   ]
   },
   {
    "slug": "covid-19-rmco-no-8-regulations-further-amended",
@@ -870,7 +944,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Effects of Extended Conditional Movement Control Order on Court Operations *Update No. 2*",
    "date": "2020-11-09",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan"
+   ]
   },
   {
    "slug": "covid-19-rmco-no-8-regulations-further-amended-20201030",
@@ -907,7 +983,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: The Effects of the Conditional Movement Control Order on Court Proceedings",
    "date": "2020-10-16",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan"
+   ]
   },
   {
    "slug": "sc-updates-guidance-note-and-faqs-on-conduct-of-general-meetings-by-listed-issue",
@@ -921,21 +999,28 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: RMCO (No. 8) Regulations Further Amended",
    "date": "2020-10-08",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Jeralyn Kan"
+   ]
   },
   {
    "slug": "covid-19-rmco-regulations-amended",
    "title": "Covid-19: RMCO Regulations Amended",
    "date": "2020-10-05",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "the-effect-of-the-temporary-measures-for-reducing-the-impact-of-coronavirus-dise",
    "title": "The Effect of the Temporary Measures for Reducing the Impact of Coronavirus Disease 2019 (COVID-19) Bill 2020 for Employers and Employees",
    "date": "2020-09-29",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Selvamalar Alagaratnam",
+    "Balamurali Tamilwanan"
+   ]
   },
   {
    "slug": "covid-19-temporary-margin-financing-flexibilities-extended-to-31-december-2020",
@@ -984,7 +1069,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: CCM Practice Directive No. 6/2020 on AGM and lodgement of financial statements *Update No. 2*",
    "date": "2020-08-27",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Rachel Ten"
+   ]
   },
   {
    "slug": "the-temporary-measures-for-reducing-the-impact-of-coronavirus-disease-2019-covid-20200826",
@@ -1005,7 +1092,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Insolvency (Amendment) Bill 2020",
    "date": "2020-08-21",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Trevor Jason Mark Padasian"
+   ]
   },
   {
    "slug": "clause-7-covid-19-bill-complete-answer-or-half-measure",
@@ -1049,7 +1138,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: RMCO Regulations Further Amended *Update No. 4*",
    "date": "2020-08-05",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "rpgt-exemption-under-penjana-gazetted",
@@ -1063,7 +1154,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Malaysian Government sets Fees for Covid-19 Detection Tests *Update No. 2*",
    "date": "2020-07-29",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ebbie Wong"
+   ]
   },
   {
    "slug": "covid-19-rmco-regulations-further-amended-update-no-3",
@@ -1077,7 +1170,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Recovery Movement Control Order (Relaxation of Restrictions) *Update No.5*",
    "date": "2020-07-24",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-immigration-update",
@@ -1098,21 +1193,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Are you too cool to pool?",
    "date": "2020-07-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Alyshea Low"
+   ]
   },
   {
    "slug": "malaysian-government-sets-fees-for-covid-19-detection-tests-update",
    "title": "Malaysian Government sets Fees for Covid-19 Detection Tests *Update*",
    "date": "2020-07-07",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ebbie Wong"
+   ]
   },
   {
    "slug": "covid-19-recovery-movement-control-order-relaxation-of-restrictions-update-no4",
    "title": "Covid-19: Recovery Movement Control Order (Relaxation of Restrictions) *Update No.4*",
    "date": "2020-07-03",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-rmco-regulations-amended-20200701",
@@ -1126,14 +1227,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Malaysian Government sets Fees for Covid-19 Detection Tests",
    "date": "2020-06-30",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ebbie Wong"
+   ]
   },
   {
    "slug": "covid-19-recovery-movement-control-order-relaxation-of-restrictions-update-no3",
    "title": "Covid-19: Recovery Movement Control Order (Relaxation of Restrictions) *Update No.3*",
    "date": "2020-06-26",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-latest-government-measures-to-attract-and-retain-foreign-investments-in",
@@ -1154,7 +1259,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Recovery Movement Control Order (Relaxation of Restrictions) *Update No.2*",
    "date": "2020-06-19",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-ministry-of-works-faqs-for-rmco",
@@ -1182,7 +1289,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Recovery Movement Control Order (Relaxation of Restrictions) *Update*",
    "date": "2020-06-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-subsidiary-legislation-for-recovery-movement-control-order-gazetted",
@@ -1203,7 +1312,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: All Courts to be Fully Operational from 1 July 2020 *Update No.5*",
    "date": "2020-06-10",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-recovery-movement-control-order-to-replace-conditional-movement-control",
@@ -1238,28 +1349,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Advisory on Collection of Personal Data by Department of Personal Data Protection during CMCO",
    "date": "2020-06-01",
    "issue": "",
-   "authors": []
+   "authors": [
+    "This Alert"
+   ]
   },
   {
    "slug": "covid-19-sops-for-environmental-sector",
    "title": "Covid-19: SOPs for environmental sector",
    "date": "2020-05-28",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-sops-for-natural-resources-sector",
    "title": "Covid-19: SOPs for natural resources sector",
    "date": "2020-05-28",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-sops-for-oil-and-gas-sector",
    "title": "Covid-19: SOPs for oil and gas sector",
    "date": "2020-05-28",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-sops-and-faqs-for-stratified-properties-during-cmco",
@@ -1301,7 +1420,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: SOPs for transportation and logistics sectors",
    "date": "2020-05-15",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-ministry-of-works-faqs-for-cmco",
@@ -1348,14 +1469,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Malaysian Courts Recommence Physical Hearings  *Update No. 4*",
    "date": "2020-05-13",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-sops-for-hotel-subsector",
    "title": "Covid-19: SOPs for hotel subsector",
    "date": "2020-05-13",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-immigration-fees-employment-pass-visit-pass-temporary-employment-and-wo",
@@ -1386,7 +1511,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Remote Hearings in the Time of Covid-19",
    "date": "2020-05-12",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Siew Suet Mey",
+    "Laarnia Rajandran"
+   ]
   },
   {
    "slug": "covid-19-bursa-malaysia-extends-time-for-issuance-of-annual-reports-and-audited",
@@ -1424,7 +1552,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Government issues SOPs for manufacturing and professional services sectors",
    "date": "2020-05-06",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-special-tax-deductions-on-rental-reduction-to-smes",
@@ -1452,7 +1582,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Government issues SOPs and FAQs for the retail sector",
    "date": "2020-05-05",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-pandemic-frequently-asked-questions-on-employment-updated",
@@ -1487,7 +1619,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Subsidiary Legislation for Phase 4 of Movement Control Order Gazetted",
    "date": "2020-04-29",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-waivers-and-extensions-following-the-closure-of-federal-territories-lan",
@@ -1525,7 +1659,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Effects of the Movement Control Order on Court Proceedings * Update No. 3 *",
    "date": "2020-04-27",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-construction-sop-and-guidelines-during-mco",
@@ -1562,14 +1698,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Effects of the Movement Control Order on Court Proceedings  *Update No.2*",
    "date": "2020-04-23",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-miti-issues-fourth-set-of-faqs",
    "title": "Covid-19: MITI issues fourth set of FAQs",
    "date": "2020-04-22",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "considerations-in-respect-of-using-electronic-signatures-during-mco",
@@ -1583,14 +1723,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Staying Aflight in the Time of COVID-19",
    "date": "2020-04-21",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ms Sharon Chong"
+   ]
   },
   {
    "slug": "sc-issues-guidance-note-and-faqs-on-conduct-of-general-meetings-by-listed-issuer",
    "title": "SC issues Guidance Note and FAQs on Conduct of General Meetings by Listed Issuers",
    "date": "2020-04-21",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Phua Pao Yii",
+    "Ebbie Amana Wong"
+   ]
   },
   {
    "slug": "covid-19-pandemic-tax-treatment-of-subsidies-and-grants-received",
@@ -1604,7 +1749,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Standing Together, when Rent is Due",
    "date": "2020-04-20",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Ms Jesy Ooi"
+   ]
   },
   {
    "slug": "icc-guidance-note-on-mitigating-the-effects-of-covid-19-in-arbitral-proceedings",
@@ -1628,7 +1775,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: CCM Practice Directive No. 6/2020 on AGM and lodgement of financial statements *Updated*",
    "date": "2020-04-17",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Rachel Ten"
+   ]
   },
   {
    "slug": "covid-19-construction-industry-players-start-your-engines",
@@ -1649,7 +1798,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Air passenger rights curtailed by the Covid-19 pandemic",
    "date": "2020-04-16",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Raja Nadhil Aqran",
+    "Eric Gabriel Gomez"
+   ]
   },
   {
    "slug": "covid-19-subsidiary-legislation-for-phase-3-of-movement-control-order-gazetted",
@@ -1677,21 +1829,28 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Impact of the Movement Control Order on CIPAA Adjudication Proceedings",
    "date": "2020-04-14",
    "issue": "",
-   "authors": []
+   "authors": [
+    "This Alert"
+   ]
   },
   {
    "slug": "covid-19-malaysia-takes-steps-to-address-insolvency-concerns-of-companies",
    "title": "Covid-19: Malaysia takes steps to address insolvency concerns of companies",
    "date": "2020-04-14",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja",
+    "Janice Ooi"
+   ]
   },
   {
    "slug": "covid-19-government-allows-more-businesses-to-operate",
    "title": "Covid-19: Government allows more businesses to operate",
    "date": "2020-04-13",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-tighter-restrictions-on-residents-in-stratified-properties",
@@ -1712,7 +1871,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Effects of the Movement Control Order on Court Proceedings ** Update **",
    "date": "2020-04-13",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-movement-control-order-further-extended",
@@ -1740,7 +1901,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: FAQs by the Ministry of International Trade and Industry *Updated*",
    "date": "2020-04-08",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-government-enhances-relief-for-smes-under-prihatin-sme",
@@ -1754,14 +1917,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: MAVCOM issues commentary on potential government assistance to the aviation industry",
    "date": "2020-04-07",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Trevor Padasian",
+    "Ryan Jaafar"
+   ]
   },
   {
    "slug": "covid-19-interim-reliefs-for-financially-distressed-companies-and-individuals-si",
    "title": "Covid-19: Interim Reliefs for Financially Distressed Companies and Individuals - Singapore, India and Russia Jump on the Bandwagon",
    "date": "2020-04-06",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Janice Ooi"
+   ]
   },
   {
    "slug": "covid-19-phase-2-regulations-for-movement-control-order-amended",
@@ -1831,7 +1999,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Malaysian Government enhances Movement Control Order",
    "date": "2020-03-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Tan Wei Liang"
+   ]
   },
   {
    "slug": "covid-19-government-announces-rm250-billion-economic-stimulus-package",
@@ -1845,7 +2015,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Effect of the Movement Control Order on Court Proceedings",
    "date": "2020-03-30",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Karen Tan Wee Sean"
+   ]
   },
   {
    "slug": "covid-19-extension-of-movement-control-order-gazetted",
@@ -1880,7 +2052,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Covid-19: Proposed interim reliefs for financially distressed companies and individuals?",
    "date": "2020-03-27",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja",
+    "Janice Ooi"
+   ]
   },
   {
    "slug": "covid-19-important-update-on-alerts",
@@ -2064,7 +2239,10 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Much ado about nothing? Climate change is real and the aviation industry has to step up its efforts",
    "date": "2020-11-02",
    "issue": "November 2020",
-   "authors": []
+   "authors": [
+    "Trevor Jason Mark Padasian",
+    "Sandhya Saravanan"
+   ]
   },
   {
    "slug": "no-holidays-for-the-sick-functions-and-powers-of-aviation-regulators-in-the-time",
@@ -2078,14 +2256,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Investment in the Gold Mining Sector in Malaysia",
    "date": "2020-07-27",
    "issue": "July 2020",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "investment-in-the-birds-nest-industry-in-malaysia",
    "title": "Investment in the Bird’s Nest Industry in Malaysia",
    "date": "2020-07-27",
    "issue": "July 2020",
-   "authors": []
+   "authors": [
+    "Ting Shi Jing"
+   ]
   },
   {
    "slug": "game-of-drones",
@@ -2128,7 +2310,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "A Double-Barrelled Approach?",
    "date": "2019-12-31",
    "issue": "December 2019",
-   "authors": []
+   "authors": [
+    "Janice Ooi"
+   ]
   },
   {
    "slug": "vacant-possession-a-developers-horror-story",
@@ -2149,7 +2333,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "“Hello? Is This Thing On?”",
    "date": "2019-12-31",
    "issue": "December 2019",
-   "authors": []
+   "authors": [
+    "Sara Lau"
+   ]
   },
   {
    "slug": "prospectivity-trumps-retrospectivity-and-no-its-not-fake-news",
@@ -2170,7 +2356,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Trademarks Act 2019: What Is Invoked to Revoke?",
    "date": "2019-12-31",
    "issue": "December 2019",
-   "authors": []
+   "authors": [
+    "Alyshea Low"
+   ]
   },
   {
    "slug": "the-decommissioning-framework-in-malaysia",
@@ -2184,21 +2372,28 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Of Universal Application: Recognition of the Doctrine of Universal Succession",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Lee Shih",
+    "Joyce Lim"
+   ]
   },
   {
    "slug": "in-the-spirit-of-attribution",
    "title": "In the Spirit of Attribution",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Joshua Teoh"
+   ]
   },
   {
    "slug": "star-trolls-attack-of-the-clones",
    "title": "Star Trolls: Attack of the Clones",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "sneak-peek",
@@ -2212,14 +2407,20 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Paternity vs Legitimacy",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Trevor Jason Mark Padasian",
+    "Ryan Jaafar"
+   ]
   },
   {
    "slug": "ip-rights-and-competition-law-contradiction-or-collaboration",
    "title": "IP Rights and Competition Law: Contradiction or Collaboration?",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Leela Baskaran",
+    "Tan Shi Wen"
+   ]
   },
   {
    "slug": "the-waiting-game",
@@ -2233,7 +2434,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Proposed Amendments to Listing Requirements",
    "date": "2019-09-30",
    "issue": "September 2019",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "flying-with-even-less-headaches",
@@ -2247,42 +2450,54 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Beefing up Aviation Security",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Tan Hui Wen"
+   ]
   },
   {
    "slug": "renewable-energy-the-rising-sun",
    "title": "Renewable Energy: The Rising Sun",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Anita Natalia"
+   ]
   },
   {
    "slug": "no-second-bite-at-the-cherry",
    "title": "No Second Bite at the Cherry",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "check-your-privilege",
    "title": "Check Your Privilege",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Geraldine Goon"
+   ]
   },
   {
    "slug": "can-a-landowner-sue-a-solicitor-who-acted-for-a-fraudster-to-sell-the-land",
    "title": "Can a Landowner Sue a Solicitor Who Acted for a Fraudster to Sell the Land?",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Brenda Chan"
+   ]
   },
   {
    "slug": "developments-in-statutory-adjudication-in-2018",
    "title": "Developments in Statutory Adjudication in 2018",
    "date": "2019-07-31",
    "issue": "July 2019",
-   "authors": []
+   "authors": [
+    "Jocelyn Lim"
+   ]
   },
   {
    "slug": "retention-sums-is-it-really-yours",
@@ -2331,7 +2546,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Is Cash Still King?",
    "date": "2019-04-30",
    "issue": "April 2019",
-   "authors": []
+   "authors": [
+    "Lee Ai Hsian"
+   ]
   },
   {
    "slug": "flying-on-course-to-a-better-consumer-experience",
@@ -2345,14 +2562,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Federal Court Invalidates Exclusion of Damages Clause",
    "date": "2019-04-30",
    "issue": "April 2019",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "the-framework-for-digital-asset-exchanges",
    "title": "The Framework for Digital Asset Exchanges",
    "date": "2019-04-30",
    "issue": "April 2019",
-   "authors": []
+   "authors": [
+    "Neo Hwee Yong"
+   ]
   },
   {
    "slug": "federal-court-restates-the-law-on-deposits-and-damages-clauses",
@@ -2366,7 +2587,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Classification Conundrum",
    "date": "2019-04-30",
    "issue": "April 2019",
-   "authors": []
+   "authors": [
+    "Nicholas Lai"
+   ]
   },
   {
    "slug": "beyond-sight-maximise-your-senses",
@@ -2387,7 +2610,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Tort of Inducement of Breach of Contract",
    "date": "2018-12-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Wong Juen Vei"
+   ]
   },
   {
    "slug": "challenging-the-result-of-an-election",
@@ -2401,7 +2626,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Reordering the Order of Nature",
    "date": "2018-12-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "judicial-management-of-judicial-management",
@@ -2415,21 +2642,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Now, Everyone Can Sue",
    "date": "2018-12-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Witter Yee"
+   ]
   },
   {
    "slug": "pardon-me-im-going-home",
    "title": "Pardon Me, I’m Going Home",
    "date": "2018-12-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja"
+   ]
   },
   {
    "slug": "conditional-agreements-involving-estate-land-yay-or-nay",
    "title": "Conditional Agreements Involving Estate Land – Yay or Nay?",
    "date": "2018-12-31",
    "issue": "",
-   "authors": []
+   "authors": [
+    "Iris Tang"
+   ]
   },
   {
    "slug": "avoiding-corporate-criminal-liability-for-corruption-offences",
@@ -2443,56 +2676,73 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Know Your Rights as a Ratepayer",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Vijay Raj"
+   ]
   },
   {
    "slug": "the-inequality-of-dual-class-shares",
    "title": "The Inequality of Dual Class Shares",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "the-cape-town-convention-and-aircraft-protocol",
    "title": "The Cape Town Convention and Aircraft Protocol",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Sharon Chong"
+   ]
   },
   {
    "slug": "too-little-too-late",
    "title": "Too Little, Too Late?",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Ooi Chih-wen"
+   ]
   },
   {
    "slug": "sale-by-tender-when-does-a-contract-arise",
    "title": "Sale by Tender: When Does a Contract Arise?",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "a-personal-wrong-or-a-corporate-wrong",
    "title": "A Personal Wrong or a Corporate Wrong?",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Lee Shih",
+    "Joyce Lim"
+   ]
   },
   {
    "slug": "the-new-intellectual-property-kid-on-the-blockchain",
    "title": "The New Intellectual Property Kid on the Blockchain",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Lam Rui Rong"
+   ]
   },
   {
    "slug": "adding-spice-and-seasoning-to-the-malaysian-bond-and-sukuk-market",
    "title": "Adding Spice and Seasoning to the Malaysian Bond and Sukuk Market",
    "date": "2018-09-30",
    "issue": "September 2018",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "privacy-piracy",
@@ -2506,21 +2756,28 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Where Differences Matter",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Aaron Yong"
+   ]
   },
   {
    "slug": "drilling-down-the-details",
    "title": "Drilling Down the Details",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Joshua Teoh"
+   ]
   },
   {
    "slug": "war-and-peace",
    "title": "War and Peace",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Ashley Tan",
+    "Khoo Wen Shan"
+   ]
   },
   {
    "slug": "the-eye-appeal",
@@ -2534,7 +2791,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Malaysia: A New Hope (and some legal issues that came with it)",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja"
+   ]
   },
   {
    "slug": "from-floriculturists-and-barbers-to-airlines-and-insurers",
@@ -2548,77 +2807,102 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Duties of Council Members and Categorisation of Common Property",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Oon Hooi Lin",
+    "Melody Ngai"
+   ]
   },
   {
    "slug": "intraday-short-selling-here-to-slay-or-to-stay",
    "title": "Intraday Short Selling: Here to Slay or to Stay?",
    "date": "2018-07-31",
    "issue": "July 2018",
-   "authors": []
+   "authors": [
+    "Addy Herg"
+   ]
   },
   {
    "slug": "unilateral-conversion-in-malaysia-back-from-the-brink",
    "title": "Unilateral Conversion in Malaysia – Back from the Brink",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "gdpr-are-you-ready-for-it",
    "title": "GDPR – Are you ready for it?",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Neo Hwee Yong"
+   ]
   },
   {
    "slug": "infringing-website-list-turning-off-the-taps",
    "title": "Infringing Website List: Turning Off the Taps",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Alyshea Low"
+   ]
   },
   {
    "slug": "court-of-appeal-upholds-pre-cipaa-pay-when-paid-clause",
    "title": "Court of Appeal Upholds Pre-Cipaa “Pay When Paid” Clause",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Shannon Rajan"
+   ]
   },
   {
    "slug": "division-of-powers-of-management-between-shareholders-and-directors",
    "title": "Division of Powers of Management between Shareholders and Directors",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Lee Shih",
+    "Joyce Lim"
+   ]
   },
   {
    "slug": "developments-in-statutory-adjudication-in-2017",
    "title": "Developments in Statutory Adjudication in 2017",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Jocelyn Lim"
+   ]
   },
   {
    "slug": "a-right-to-inspect-and-a-right-to-suspend",
    "title": "A Right to Inspect and a Right to Suspend?",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Sheba Gumis",
+    "Choy Yuin Yi"
+   ]
   },
   {
    "slug": "corporate-liability-for-corruption",
    "title": "Corporate Liability for Corruption",
    "date": "2018-04-30",
    "issue": "December 2018",
-   "authors": []
+   "authors": [
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "statutory-adjudication-a-more-level-playing-field",
    "title": "Statutory Adjudication – a More Level Playing Field",
    "date": "2017-12-31",
    "issue": "December 2017",
-   "authors": []
+   "authors": [
+    "Shannon Rajan"
+   ]
   },
   {
    "slug": "the-merchant-shipping-amendment-act-2017-a-sea-change",
@@ -2639,7 +2923,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Doctrine of Prime Necessity",
    "date": "2017-12-31",
    "issue": "December 2017",
-   "authors": []
+   "authors": [
+    "Geraldine Goon"
+   ]
   },
   {
    "slug": "the-doctrine-of-non-delegable-duty-of-care",
@@ -2653,7 +2939,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "More Than Words?",
    "date": "2017-12-31",
    "issue": "December 2017",
-   "authors": []
+   "authors": [
+    "Joshua Teoh"
+   ]
   },
   {
    "slug": "guardians-of-the-bio-resources-galaxy",
@@ -2667,63 +2955,83 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Google Order",
    "date": "2017-12-31",
    "issue": "December 2017",
-   "authors": []
+   "authors": [
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "deferred-indefeasibility",
    "title": "Deferred Indefeasibility",
    "date": "2017-12-31",
    "issue": "December 2017",
-   "authors": []
+   "authors": [
+    "Claudia Cheah",
+    "Wong Juen Vei"
+   ]
   },
   {
    "slug": "morons-in-a-hurry-buying-lemons-in-a-jiffy",
    "title": "Morons in a Hurry, Buying Lemons in a Jiffy",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "a-social-safety-net",
    "title": "A Social Safety Net",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Foo Siew Li"
+   ]
   },
   {
    "slug": "the-self-employment-social-security-act-2017",
    "title": "The Self-Employment Social Security Act 2017",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Daniel Heng"
+   ]
   },
   {
    "slug": "multi-tiered-dispute-resolution-clauses",
    "title": "Multi-Tiered Dispute Resolution Clauses",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Janice Tay"
+   ]
   },
   {
    "slug": "the-case-of-the-missing-comma",
    "title": "The Case of The Missing Comma",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "licence-to-defame-the-sequel",
    "title": "Licence to Defame – The Sequel?",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Oommen Koshy",
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "step-up-with-care",
    "title": "Step Up with “Care”",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Alia Abdullah"
+   ]
   },
   {
    "slug": "new-capital-reduction-procedure-and-whitewash-exemption-for-financial-assistance",
@@ -2737,7 +3045,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Making A Will – Why Is It Necessary?",
    "date": "2017-09-30",
    "issue": "September 2017",
-   "authors": []
+   "authors": [
+    "Oon Hooi Lin"
+   ]
   },
   {
    "slug": "one-claim-or-separate-claims",
@@ -2765,7 +3075,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Yes X1R, It's a Well-Known Mark",
    "date": "2017-06-30",
    "issue": "June 2017",
-   "authors": []
+   "authors": [
+    "Loke Sin Wei"
+   ]
   },
   {
    "slug": "catch-me-if-you-can",
@@ -2786,28 +3098,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Court of Appeal Thwarts Overzealous Land Acquisition",
    "date": "2017-06-30",
    "issue": "June 2017",
-   "authors": []
+   "authors": [
+    "Witter Yee"
+   ]
   },
   {
    "slug": "unilateral-conversion-in-malaysia-still-at-the-brink",
    "title": "Unilateral Conversion in Malaysia – Still at the Brink",
    "date": "2017-06-30",
    "issue": "June 2017",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "federal-court-reasserts-independence-of-the-judiciary",
    "title": "Federal Court Reasserts Independence of the Judiciary",
    "date": "2017-06-30",
    "issue": "June 2017",
-   "authors": []
+   "authors": [
+    "Vijay Raj"
+   ]
   },
   {
    "slug": "an-overview-of-the-development-in-personal-data-protection",
    "title": "An Overview of the Development in Personal Data Protection",
    "date": "2017-04-30",
    "issue": "April 2017",
-   "authors": []
+   "authors": [
+    "Jillian Chia"
+   ]
   },
   {
    "slug": "trade-wars-a-new-hope",
@@ -2821,14 +3141,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Seafarers' Bill of Rights",
    "date": "2017-04-30",
    "issue": "April 2017",
-   "authors": []
+   "authors": [
+    "Trishelea Sandosam"
+   ]
   },
   {
    "slug": "theres-no-such-thing-as-a-free-ride",
    "title": "There's No Such Thing as a Free Ride",
    "date": "2017-04-30",
    "issue": "April 2017",
-   "authors": []
+   "authors": [
+    "Richard Khoo",
+    "Rachel Chiah"
+   ]
   },
   {
    "slug": "delay-and-disruption-protocol-malaysian-supplement",
@@ -2849,7 +3174,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Between a Rock and a Hard Place",
    "date": "2017-04-30",
    "issue": "April 2017",
-   "authors": []
+   "authors": [
+    "Kelly Chung"
+   ]
   },
   {
    "slug": "the-revival-of-ultra-vires",
@@ -2870,14 +3197,19 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Don't Cover Up, It'll Blow Your Cover!",
    "date": "2016-12-31",
    "issue": "December 2016",
-   "authors": []
+   "authors": [
+    "Loo Peh Fern",
+    "Wen Shan"
+   ]
   },
   {
    "slug": "a-remedy-for-transgression-a-global-discussion",
    "title": "A Remedy for Transgression - A Global Discussion",
    "date": "2016-12-31",
    "issue": "December 2016",
-   "authors": []
+   "authors": [
+    "Sara Lau"
+   ]
   },
   {
    "slug": "power-to-forfeit-a-civil-standard-for-criminal-conduct",
@@ -2891,21 +3223,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Of Priests, Prisoners and Petrol Station Attendants",
    "date": "2016-12-31",
    "issue": "December 2016",
-   "authors": []
+   "authors": [
+    "Lee Mei Hooi"
+   ]
   },
   {
    "slug": "revamping-the-bankruptcy-act-1967",
    "title": "Revamping the Bankruptcy Act 1967",
    "date": "2016-12-31",
    "issue": "December 2016",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "the-development-of-statutory-adjudication-in-malaysia",
    "title": "The Development of Statutory Adjudication in Malaysia",
    "date": "2016-12-31",
    "issue": "December 2016",
-   "authors": []
+   "authors": [
+    "Jocelyn Lim"
+   ]
   },
   {
    "slug": "pokemon-go-lympics",
@@ -2940,42 +3278,54 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "A Review of the Companies Act 2016 - Part 2",
    "date": "2016-09-30",
    "issue": "September 2016",
-   "authors": []
+   "authors": [
+    "Tiong Hui Jin"
+   ]
   },
   {
    "slug": "the-coke-light-of-injunctions",
    "title": "The Coke Light of Injunctions",
    "date": "2016-09-30",
    "issue": "September 2016",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja"
+   ]
   },
   {
    "slug": "anti-counterfeiting-measures-in-malaysia",
    "title": "Anti-Counterfeiting Measures in Malaysia",
    "date": "2016-09-30",
    "issue": "September 2016",
-   "authors": []
+   "authors": [
+    "Richgopinath Salvam"
+   ]
   },
   {
    "slug": "youvebeenserved",
    "title": "#You'vebeenserved!",
    "date": "2016-09-30",
    "issue": "September 2016",
-   "authors": []
+   "authors": [
+    "Ashley Tan"
+   ]
   },
   {
    "slug": "turning-the-tables-on-perpetrators-of-sexual-harassment",
    "title": "Turning the Tables on Perpetrators of Sexual Harassment",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Foo Siew Li"
+   ]
   },
   {
    "slug": "curtains-for-roller-shutter-patient",
    "title": "Curtains for Roller Shutter Patient",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Melissa Long"
+   ]
   },
   {
    "slug": "a-snippet-of-fairness",
@@ -2989,7 +3339,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Union Buster Busted",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Zamir Hamdy Hamdan"
+   ]
   },
   {
    "slug": "to-may-toes-to-mah-toes-but-not-when-it-comes-to-seat-of-arbitration",
@@ -3003,63 +3355,82 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Is the Time Frame in Rule 30(2) Immutable?",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Syafinaz Vani"
+   ]
   },
   {
    "slug": "out-with-the-old-in-with-the-new",
    "title": "Out with the Old, In with the New",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "malaysias-match-making-industry-is-open-for-business",
    "title": "Malaysia's Match Making Industry is Open for Business",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Fariz Abdul Aziz"
+   ]
   },
   {
    "slug": "fair-reward-for-an-honest-years-work",
    "title": "Fair Reward for an Honest Year's Work?",
    "date": "2016-06-30",
    "issue": "June 2016",
-   "authors": []
+   "authors": [
+    "Phua Pao Yii"
+   ]
   },
   {
    "slug": "the-perfect-antidote",
    "title": "The Perfect Antidote",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Kelly Chung"
+   ]
   },
   {
    "slug": "kit-kat-needs-a-break",
    "title": "Kit Kat Needs a Break",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Yen May",
+    "Sri Komathy"
+   ]
   },
   {
    "slug": "the-champion-arrives",
    "title": "The Champion Arrives",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "switch-at-your-own-risk",
    "title": "Switch at Your Own Risk",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Trishelea Sandosam"
+   ]
   },
   {
    "slug": "one-step-forward-half-a-step-back",
    "title": "One Step Forward, Half-a-Step Back",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "is-uploading-sufficient-proof-of-publication",
@@ -3073,14 +3444,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Force Awakens",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "one-baby-step-at-a-time",
    "title": "One (Baby) Step at a Time",
    "date": "2016-03-31",
    "issue": "March 2016",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "mind-your-words",
@@ -3094,35 +3469,45 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Are Spare Parts Protected as Registered Designs?",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Hemalatha Ramulu"
+   ]
   },
   {
    "slug": "putting-value-to-intellectual-property",
    "title": "Putting Value to Intellectual Property",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Lee Quin"
+   ]
   },
   {
    "slug": "the-goose-may-be-cooked",
    "title": "The Goose May Be Cooked",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "not-for-sale",
    "title": "Not for Sale!",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Yap Yeong Hui"
+   ]
   },
   {
    "slug": "fraudsters-beware",
    "title": "Fraudsters Beware",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja"
+   ]
   },
   {
    "slug": "domestic-violence-you-will-pay-dear-ly",
@@ -3136,7 +3521,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Bouquets and Brickbats",
    "date": "2015-12-31",
    "issue": "December 2015",
-   "authors": []
+   "authors": [
+    "Amy Hiew"
+   ]
   },
   {
    "slug": "a-new-prescription-for-the-ailing-environment",
@@ -3178,70 +3565,91 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Getting Away with Fraud: Defraud the Subsidiary?",
    "date": "2015-09-30",
    "issue": "September 2015",
-   "authors": []
+   "authors": [
+    "Lee Shih",
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "forbidden-fruit",
    "title": "Forbidden Fruit?",
    "date": "2015-09-30",
    "issue": "September 2015",
-   "authors": []
+   "authors": [
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "re-engineering-the-profession",
    "title": "Re-engineering the Profession",
    "date": "2015-09-30",
    "issue": "September 2015",
-   "authors": []
+   "authors": [
+    "Datin Faizah Jamaludin"
+   ]
   },
   {
    "slug": "incentives-for-principal-hubs-and-less-developed-areas",
    "title": "Incentives for Principal Hubs and Less Developed Areas",
    "date": "2015-09-30",
    "issue": "September 2015",
-   "authors": []
+   "authors": [
+    "Toh Ying Lynn"
+   ]
   },
   {
    "slug": "can-unconscionability-be-excluded-as-a-ground-to-restrain-a-call-on-a-performanc",
    "title": "Can Unconscionability Be Excluded as a Ground to Restrain a Call on a Performance Bond?",
    "date": "2015-09-07",
    "issue": "September 2015",
-   "authors": []
+   "authors": [
+    "Shannon Rajan"
+   ]
   },
   {
    "slug": "a-fiery-end",
    "title": "A Fiery End",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Tan Su Wei"
+   ]
   },
   {
    "slug": "personality-protection-and-publicity-rights",
    "title": "Personality Protection and Publicity Rights",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Yen May"
+   ]
   },
   {
    "slug": "from-star-chamber-to-celestial",
    "title": "From Star Chamber to Celestial",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "restraining-a-call-on-performance-bonds",
    "title": "Restraining a Call on Performance Bonds",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Shannon Rajan"
+   ]
   },
   {
    "slug": "letters-of-comfort-binding-or-moral-obligations",
    "title": "Letters of Comfort – Binding or Moral Obligations?",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Amy Hiew"
+   ]
   },
   {
    "slug": "i-hereby-assign-to-thee-absolutely",
@@ -3269,7 +3677,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Almost Ready to Join the Crowd",
    "date": "2015-06-30",
    "issue": "June 2015",
-   "authors": []
+   "authors": [
+    "Fariz Abdul Aziz"
+   ]
   },
   {
    "slug": "bargaining-in-a-bazaar",
@@ -3283,28 +3693,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Cholesterol: It’s All About the Numbers, Even the Patents",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "the-grim-reaper-cometh-but-which-one",
    "title": "The Grim Reaper Cometh, but Which One?",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Eyza Farizan Mokhtar"
+   ]
   },
   {
    "slug": "a-singularis-approach-to-cross-border-insolvencies",
    "title": "A Singularis Approach to Cross-Border Insolvencies",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "handle-with-care",
    "title": "Handle with Care",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Zamir Hamdy Hamdan"
+   ]
   },
   {
    "slug": "division-of-matrimonial-assets",
@@ -3318,28 +3736,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "CIPAA: Forward or Backward?",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Loshini Ramarmurty"
+   ]
   },
   {
    "slug": "reforms-to-rules-on-dividend",
    "title": "Reforms to Rules on Dividend",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Natalie Ooi"
+   ]
   },
   {
    "slug": "aargh-its-a-lemon",
    "title": "Aargh! It’s a Lemon!",
    "date": "2015-03-31",
    "issue": "March 2015",
-   "authors": []
+   "authors": [
+    "Kelly Chung"
+   ]
   },
   {
    "slug": "the-rule-of-reason",
    "title": "The Rule of Reason",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "the-tale-of-two-skrines",
@@ -3353,14 +3779,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Star Trolls: The Patent Menace",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "expiry-of-copyright",
    "title": "Expiry of Copyright",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Alyshea Low"
+   ]
   },
   {
    "slug": "tug-of-war",
@@ -3374,7 +3804,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Risk of Being Indolent",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Syafinaz Vani"
+   ]
   },
   {
    "slug": "is-your-business-really-gst-ready",
@@ -3388,14 +3820,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Frozen",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Ong Doen Xian"
+   ]
   },
   {
    "slug": "deadlock-in-management",
    "title": "Deadlock in Management",
    "date": "2014-12-31",
    "issue": "December 2014",
-   "authors": []
+   "authors": [
+    "Nathalie Ker"
+   ]
   },
   {
    "slug": "singapore-cracks-down-on-online-gambling",
@@ -3409,14 +3845,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Importance of Being Earnest, a Tragic Tale for Defaulting Purchasers",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Ji Voon"
+   ]
   },
   {
    "slug": "the-malaysian-franchise-industry-a-regulatory-perspective",
    "title": "The Malaysian Franchise Industry – a Regulatory Perspective",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Leela Baskaran"
+   ]
   },
   {
    "slug": "tick-tock-make-a-claim-before-the-clock-stops",
@@ -3437,14 +3877,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Pregnant Pause",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Foo Siew Li"
+   ]
   },
   {
    "slug": "old-wine-in-a-new-wineskin",
    "title": "Old Wine in a New Wineskin?",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Sara Lau"
+   ]
   },
   {
    "slug": "the-if-and-when-of-a-pay-when-paid-clause",
@@ -3458,21 +3902,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Final Word",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Ezane Chong"
+   ]
   },
   {
    "slug": "auditors-beware",
    "title": "Auditors Beware",
    "date": "2014-09-30",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "joining-the-crowd",
    "title": "Joining the Crowd",
    "date": "2014-09-19",
    "issue": "September 2014",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "spell-it-right-for-spelling-bee",
@@ -3486,7 +3936,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "What Maketh a Bottle – Its Shape or Its Contents?",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Hemalatha Ramulu"
+   ]
   },
   {
    "slug": "red-flags-on-high-seas",
@@ -3500,28 +3952,37 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Neither a She nor a He",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Trevor Padasian"
+   ]
   },
   {
    "slug": "the-battle-for-the-persian-carpet-empire",
    "title": "The Battle for the Persian (Carpet) Empire",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Sharon Chong"
+   ]
   },
   {
    "slug": "he-had-99-problems-but-a-modem-aint-one",
    "title": "He Had 99 Problems but a Modem Ain’t One",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Nimalan Devaraja"
+   ]
   },
   {
    "slug": "help-foreigners-are-killing-my-business",
    "title": "Help! Foreigners Are Killing My Business!",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Lim Koon Huan",
+    "Jason Teoh"
+   ]
   },
   {
    "slug": "re-apportioning-liability",
@@ -3535,7 +3996,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Proposed Amendments to Related Party Transactions",
    "date": "2014-06-30",
    "issue": "June 2014",
-   "authors": []
+   "authors": [
+    "Tan Su Wei"
+   ]
   },
   {
    "slug": "a-review-of-the-companies-bill-2013-part-iv",
@@ -3549,21 +4012,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Squiggly Dispute",
    "date": "2014-03-31",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Lee Quin"
+   ]
   },
   {
    "slug": "with-great-power-comes-great-responsibility",
    "title": "With Great Power Comes Great Responsibility",
    "date": "2014-03-31",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Yeong Hui"
+   ]
   },
   {
    "slug": "restating-the-test-for-judicial-review",
    "title": "Restating the Test for Judicial Review",
    "date": "2014-03-31",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Vijay Raj"
+   ]
   },
   {
    "slug": "injunction-sans-frontieres",
@@ -3577,14 +4046,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Paying for past Cins: Damages as a Remedy in Oppression Actions",
    "date": "2014-03-31",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "standing-independently",
    "title": "Standing Independently",
    "date": "2014-03-31",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Wai Loon"
+   ]
   },
   {
    "slug": "dangling-the-carrot",
@@ -3605,35 +4078,45 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Same but Different",
    "date": "2014-03-19",
    "issue": "March 2014",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "personal-data-protection-act-2010",
    "title": "Personal Data Protection Act 2010",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Jillian Chia"
+   ]
   },
   {
    "slug": "fighting-the-good-chocolate-fight",
    "title": "Fighting the Good Chocolate Fight",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Melissa Long"
+   ]
   },
   {
    "slug": "foreign-anti-corruption-laws-are-you-compliant",
    "title": "Foreign Anti-Corruption Laws – Are You Compliant?",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Yeong Hui"
+   ]
   },
   {
    "slug": "cherry-picking-your-creditors",
    "title": "Cherry-Picking Your Creditors",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "to-be-or-not-to-be-registered-that-is-the-question",
@@ -3647,14 +4130,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Breaking up Is Hard to Do?",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Neil Sedaka"
+   ]
   },
   {
    "slug": "a-review-of-the-companies-bill-2013-part-ii",
    "title": "A Review of the Companies Bill 2013 – Part II",
    "date": "2013-12-31",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "an-assessment-of-the-proposed-rate-increase",
@@ -3668,7 +4155,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Pinkie Promise?",
    "date": "2013-12-19",
    "issue": "December 2013",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "the-anton-piller-order-a-search-warrant-in-disguise",
@@ -3682,21 +4171,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Tale of the Stick and the Coil",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Joshua Teoh"
+   ]
   },
   {
    "slug": "doctors-with-sharp-scalpels-beware",
    "title": "Doctors with Sharp Scalpels Beware!",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Harold Tan"
+   ]
   },
   {
    "slug": "rough-justice",
    "title": "Rough Justice",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Jocelyn Lim"
+   ]
   },
   {
    "slug": "questioning-the-royalty",
@@ -3710,49 +4205,63 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The (Awesome or Tiresome) Minimum Retirement Age Act 2012",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Li Hoong"
+   ]
   },
   {
    "slug": "court-adoptions-in-west-malaysia",
    "title": "Court Adoptions in West Malaysia",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Ezane Chong"
+   ]
   },
   {
    "slug": "corporate-insolvency-corporate-rehabilitation-and-receivership-20130930",
    "title": "Corporate Insolvency, Corporate Rehabilitation and Receivership",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "a-comedy-of-costly-errors",
    "title": "A Comedy of (Costly) Errors?",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Claudia Cheah"
+   ]
   },
   {
    "slug": "a-review-of-the-companies-bill-2013-part-i",
    "title": "A Review of the Companies Bill 2013 – Part I",
    "date": "2013-09-30",
    "issue": "September 2013",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "the-end-of-the-evergreens",
    "title": "The End of the Evergreens?",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Joshua Teoh"
+   ]
   },
   {
    "slug": "monetising-your-intellectual-property",
    "title": "Monetising Your Intellectual Property",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Sri Richgopinath"
+   ]
   },
   {
    "slug": "no-sanction-required-for-bankrupt-to-appeal-against-bankruptcy-orders",
@@ -3766,21 +4275,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Chapter 11",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "court-imposes-sell-by-date-on-secured-creditors",
    "title": "Court Imposes “Sell-By Date” on Secured Creditors",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Claudia Cheah"
+   ]
   },
   {
    "slug": "the-uefa-financial-fair-play-regulations",
    "title": "The UEFA Financial Fair Play Regulations",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "malaysias-new-omnibus-financial-legislation",
@@ -3801,14 +4316,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "A Nuclear Weapon in Law?",
    "date": "2013-06-30",
    "issue": "June 2013",
-   "authors": []
+   "authors": [
+    "Loshini Ramarmuty"
+   ]
   },
   {
    "slug": "when-things-fall-from-above",
    "title": "When Things Fall from Above",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Ng Ai Rene"
+   ]
   },
   {
    "slug": "amendments-to-the-industrial-designs-act-1996",
@@ -3822,35 +4341,45 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "You Think It, I Ink It - but Who Owns It?",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Grace Teoh"
+   ]
   },
   {
    "slug": "default-in-palm-oil-trades",
    "title": "Default in Palm Oil Trades",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Syafinaz Vani"
+   ]
   },
   {
    "slug": "protecting-an-unguarded-pocket",
    "title": "Protecting an Unguarded Pocket",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "strict-adherence-to-the-statutory-scheme",
    "title": "Strict Adherence to the Statutory Scheme",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Loo Peh Fern"
+   ]
   },
   {
    "slug": "licence-to-defame",
    "title": "Licence to Defame?",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "is-it-or-is-it-not-a-step",
@@ -3864,21 +4393,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Whistling While They Work",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Foo Siew Li"
+   ]
   },
   {
    "slug": "an-abc-guide-to-the-abc-framework-in-malaysia",
    "title": "An “ABC” Guide to the “ABC” Framework in Malaysia",
    "date": "2013-03-31",
    "issue": "March 2013",
-   "authors": []
+   "authors": [
+    "Fariz Abdul Aziz"
+   ]
   },
   {
    "slug": "brides-in-the-bath-babies-in-the-backyard-and-sinister-solicitations-from-the-ti",
    "title": "Brides in the Bath, Babies in the Backyard and Sinister Solicitations – from the Times to the Textbooks",
    "date": "2012-12-31",
    "issue": "December 2012",
-   "authors": []
+   "authors": [
+    "Kamraj Nayagam"
+   ]
   },
   {
    "slug": "taxation-of-limited-liability-partnerships",
@@ -3892,21 +4427,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Satellite Wars",
    "date": "2012-12-31",
    "issue": "December 2012",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "in-law-all-roads-lead-to-the-interest-of-justice",
    "title": "In Law, All Roads Lead to the Interest of Justice",
    "date": "2012-12-31",
    "issue": "December 2012",
-   "authors": []
+   "authors": [
+    "Jason Teoh"
+   ]
   },
   {
    "slug": "going-separate-ways",
    "title": "Going Separate Ways",
    "date": "2012-12-31",
    "issue": "December 2012",
-   "authors": []
+   "authors": [
+    "Trishelea Sandosam"
+   ]
   },
   {
    "slug": "aligning-arbitration-in-india-with-international-practice",
@@ -3927,14 +4468,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Going to the Ballot Box",
    "date": "2012-12-31",
    "issue": "December 2012",
-   "authors": []
+   "authors": [
+    "Petrina Tan"
+   ]
   },
   {
    "slug": "body-of-evidence",
    "title": "Body of Evidence",
    "date": "2012-09-30",
    "issue": "September 2012",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "intellectual-property-and-competition-law",
@@ -3948,14 +4493,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Polar Opposites",
    "date": "2012-09-30",
    "issue": "September 2012",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "of-good-conscience-and-commercial-sense",
    "title": "Of Good Conscience and Commercial Sense",
    "date": "2012-09-30",
    "issue": "September 2012",
-   "authors": []
+   "authors": [
+    "Serene Hiew"
+   ]
   },
   {
    "slug": "much-ado-about-nothing",
@@ -3969,7 +4518,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Is the Game Worth the Candle?",
    "date": "2012-09-30",
    "issue": "September 2012",
-   "authors": []
+   "authors": [
+    "Vijay Raj"
+   ]
   },
   {
    "slug": "liability-on-unauthorised-credit-card-charges",
@@ -3997,28 +4548,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Great Carbolic Smoke Ball Case",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Yeoh Khee Hing"
+   ]
   },
   {
    "slug": "voluntary-notification-of-copyright",
    "title": "Voluntary Notification of Copyright",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Sri Richgopinath"
+   ]
   },
   {
    "slug": "the-responsibility-of-isps-for-online-piracy",
    "title": "The Responsibility of ISPs for Online Piracy",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Moo Ker Wei"
+   ]
   },
   {
    "slug": "trigger-point",
    "title": "Trigger Point",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Tan Lai Yee"
+   ]
   },
   {
    "slug": "super-injunctions",
@@ -4032,28 +4591,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Laying down the Ground Rules",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "a-right-for-every-wrong",
    "title": "A Right for Every Wrong",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Dr El-Assra"
+   ]
   },
   {
    "slug": "transformation",
    "title": "Transformation!",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Lee Ai Hsian"
+   ]
   },
   {
    "slug": "the-objectives-of-the-shariah",
    "title": "The Objectives of the Shariah",
    "date": "2012-06-30",
    "issue": "June 2012",
-   "authors": []
+   "authors": [
+    "Syed Adam Alhabshi"
+   ]
   },
   {
    "slug": "counting-the-days",
@@ -4067,7 +4634,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Love Thy Neighbour",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Chan Su-Li"
+   ]
   },
   {
    "slug": "turning-a-blind-eye",
@@ -4081,14 +4650,18 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The End of Cash-Flow Woes?",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Shannon Rajan"
+   ]
   },
   {
    "slug": "resolution-of-the-dire-conflict-on-the-part-of-liquidators",
    "title": "Resolution of the Dire Conflict on the Part of Liquidators",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "if-you-go-to-caesar-you-must-take-caesars-judgment",
@@ -4102,49 +4675,63 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Hands off the Royal Commission!",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Wai Loon"
+   ]
   },
   {
    "slug": "great-expectations",
    "title": "Great Expectations",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Trishelea Sandosam"
+   ]
   },
   {
    "slug": "a-tale-of-two-tax-cases",
    "title": "A Tale of Two Tax Cases",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Sarah Kate Lee"
+   ]
   },
   {
    "slug": "the-new-kid-in-town",
    "title": "The New Kid in Town",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Lee Ai Hsian"
+   ]
   },
   {
    "slug": "and-two-or-more-shall-become-one",
    "title": "And Two (Or More) Shall Become One",
    "date": "2012-03-31",
    "issue": "March 2012",
-   "authors": []
+   "authors": [
+    "Rachel Ng"
+   ]
   },
   {
    "slug": "without-doubt-its-mine",
    "title": "Without Doubt, It's Mine",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Lam Wai Loon"
+   ]
   },
   {
    "slug": "the-role-of-ethics-in-business",
    "title": "The Role of Ethics in Business",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Syed Adam Alhabshi"
+   ]
   },
   {
    "slug": "strike-three-youre-out",
@@ -4158,7 +4745,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Raising of Lazarus",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Kwan Will Sen"
+   ]
   },
   {
    "slug": "more-hats-than-heads",
@@ -4172,42 +4761,54 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "How Much Should the Estate Get?",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Harold Tan"
+   ]
   },
   {
    "slug": "the-hallmark-of-a-vexatious-litigant",
    "title": "The Hallmark of a Vexatious Litigant",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Claudia Cheah"
+   ]
   },
   {
    "slug": "christian-louboutins-red-outsoles",
    "title": "Christian Louboutin’s Red Outsoles",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Jeffri Cheong"
+   ]
   },
   {
    "slug": "of-bimbos-black-swans-ex-dates-etc",
    "title": "Of Bimbos, Black Swans, Ex-Dates, Etc.",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "2012-budget-highlights",
    "title": "2012 Budget Highlights",
    "date": "2011-12-31",
    "issue": "December 2011",
-   "authors": []
+   "authors": [
+    "Melvyn Seah"
+   ]
   },
   {
    "slug": "tightening-up-the-act",
    "title": "Tightening up the Act",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Chan Su-Li"
+   ]
   },
   {
    "slug": "steel-ing-the-limelight",
@@ -4221,21 +4822,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Social Network Part 2",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Joanna Loy"
+   ]
   },
   {
    "slug": "new-weapons-to-combat-copyright-pirates",
    "title": "New Weapons to Combat Copyright Pirates",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Sri Richgopinath"
+   ]
   },
   {
    "slug": "new-icc-rules-of-arbitration-2012",
    "title": "New ICC Rules of Arbitration 2012",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Sharon Chong"
+   ]
   },
   {
    "slug": "lotus-v-lotus",
@@ -4249,7 +4856,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "It's Still Mine",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Tan Lai Yee"
+   ]
   },
   {
    "slug": "court-assistance-in-enforcement-of-administrative-decisions",
@@ -4263,7 +4872,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Building a Retirement Nest",
    "date": "2011-09-30",
    "issue": "September 2011",
-   "authors": []
+   "authors": [
+    "Khor Wei Min"
+   ]
   },
   {
    "slug": "rights-of-biological-parents-vs-adoptive-parents",
@@ -4277,7 +4888,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Attaining High Income Through Innovation",
    "date": "2011-06-30",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Intellectual Property"
+   ]
   },
   {
    "slug": "up-in-the-clouds",
@@ -4291,21 +4904,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Arbitration (Amendment) Act 2011",
    "date": "2011-06-30",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Ashok Kumar"
+   ]
   },
   {
    "slug": "the-skw-bursa-saga-the-never-ending-story",
    "title": "The SKW-Bursa Saga : The Never Ending Story",
    "date": "2011-06-30",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Ruth Garnet Maran"
+   ]
   },
   {
    "slug": "the-english-premier-league",
    "title": "The English Premier League",
    "date": "2011-06-30",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "growth-with-governance",
@@ -4319,7 +4938,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Game-changer",
    "date": "2011-06-30",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Theresa Chong"
+   ]
   },
   {
    "slug": "yours-or-mine",
@@ -4340,21 +4961,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Denial of the Right to Oppose",
    "date": "2011-06-21",
    "issue": "June 2011",
-   "authors": []
+   "authors": [
+    "Joshinae Wong"
+   ]
   },
   {
    "slug": "withholding-tax-in-malaysia",
    "title": "Withholding Tax in Malaysia",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Chan Su-Li"
+   ]
   },
   {
    "slug": "weapons-of-mass-destruction",
    "title": "Weapons of Mass Destruction",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Adzim Amir Hamzah"
+   ]
   },
   {
    "slug": "unwinding-a-winding-up",
@@ -4368,7 +4995,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "The Take-Over Code 2010",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "stamp-duty-on-service-agreements",
@@ -4389,42 +5018,54 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "A Second Bite of the Cherry",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Sharmila Ravindran"
+   ]
   },
   {
    "slug": "plugging-the-asset-disposal-loophole",
    "title": "Plugging the \"Asset Disposal\" Loophole",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Melissa Stothard"
+   ]
   },
   {
    "slug": "legal-professional-privilege",
    "title": "Legal Professional Privilege",
    "date": "2011-04-30",
    "issue": "April 2011",
-   "authors": []
+   "authors": [
+    "Sharon Chong"
+   ]
   },
   {
    "slug": "oppression-of-the-majority",
    "title": "Oppression of the Majority",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Deepa Nambiar"
+   ]
   },
   {
    "slug": "federal-court-affirms-conditions-for-leave-to-appeal",
    "title": "Federal Court Affirms Conditions for Leave to Appeal",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Harold Tan"
+   ]
   },
   {
    "slug": "expungement-of-a-registered-trade-mark",
    "title": "Expungement of a Registered Trade Mark",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Janice Sim"
+   ]
   },
   {
    "slug": "abandoned",
@@ -4438,21 +5079,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Is Time Writ in Stone?",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Sharon Chong"
+   ]
   },
   {
    "slug": "more-protection-for-consumers",
    "title": "More Protection for Consumers",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Edwin Lee"
+   ]
   },
   {
    "slug": "is-a-law-firms-invoice-a-privileged-document",
    "title": "Is a Law Firm's Invoice a Privileged Document?",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Chan Yee Chong"
+   ]
   },
   {
    "slug": "know-your-rights",
@@ -4466,7 +5113,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Practical Guide Series: Drafting Arbitration Clauses",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Lim Ying Hui"
+   ]
   },
   {
    "slug": "developments-in-the-administration-of-civil-justice",
@@ -4480,35 +5129,45 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "2011 Budget Highlights",
    "date": "2010-12-31",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Chan Su-Li"
+   ]
   },
   {
    "slug": "uk-supreme-court-upholds-prenuptial-agreement",
    "title": "UK Supreme Court Upholds Prenuptial Agreement",
    "date": "2010-12-25",
    "issue": "December 2010",
-   "authors": []
+   "authors": [
+    "Ezane Chong"
+   ]
   },
   {
    "slug": "want-to-make-a-quick-buck",
    "title": "Want to Make a Quick Buck?",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Lee Kher Huan"
+   ]
   },
   {
    "slug": "dealing-with-sexual-harassment-in-the-workplace",
    "title": "Dealing with Sexual Harassment in the Workplace",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Lee Li Hoong"
+   ]
   },
   {
    "slug": "past-present-and-future",
    "title": "Past, Present and Future",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Kok Chee Kheong"
+   ]
   },
   {
    "slug": "mandatory-rebate-upon-early-termination-of-bba-contracts",
@@ -4522,7 +5181,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Court Sets Higher Threshold for Statutory Derivative Actions",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Claudia Cheah"
+   ]
   },
   {
    "slug": "liquidators-now-facing-a-dire-conflict",
@@ -4536,21 +5197,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Court's Right to Refer Cases to an Arbitrator or Special Referee",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Ashok Kumar"
+   ]
   },
   {
    "slug": "beware-the-rat-act",
    "title": "Beware the Rat Act!",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Sheba Gumis"
+   ]
   },
   {
    "slug": "advance-duty",
    "title": "Advance Duty",
    "date": "2010-09-30",
    "issue": "September 2010",
-   "authors": []
+   "authors": [
+    "Sim Miow Yean"
+   ]
   },
   {
    "slug": "how-good-is-it",
@@ -4564,7 +5231,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Taking Stock of Bursa Malaysia’s Enforcement Powers",
    "date": "2010-06-30",
    "issue": "June 2010",
-   "authors": []
+   "authors": [
+    "Ruth Garnet Maran"
+   ]
   },
   {
    "slug": "does-section-433b-of-the-national-land-code-apply-to-a-constructive-trust",
@@ -4578,28 +5247,36 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Plugging the \"Loophole\"",
    "date": "2010-06-30",
    "issue": "June 2010",
-   "authors": []
+   "authors": [
+    "Chan Su-Li"
+   ]
   },
   {
    "slug": "no-turning-back-malaysian-competition-act",
    "title": "No Turning Back Malaysian Competition Act",
    "date": "2010-06-30",
    "issue": "June 2010",
-   "authors": []
+   "authors": [
+    "Faizah Jamaludin"
+   ]
   },
   {
    "slug": "new-laws-to-protect-personal-data",
    "title": "New Laws to Protect Personal Data",
    "date": "2010-06-30",
    "issue": "June 2010",
-   "authors": []
+   "authors": [
+    "Jillian Chia"
+   ]
   },
   {
    "slug": "is-your-image-worth-anything",
    "title": "Is Your Image Worth Anything?",
    "date": "2010-06-30",
    "issue": "June 2010",
-   "authors": []
+   "authors": [
+    "Jeffri Cheong"
+   ]
   },
   {
    "slug": "is-time-of-the-essence-to-a-contract",
@@ -4620,21 +5297,27 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "What’s in a Name?",
    "date": "2010-04-30",
    "issue": "April 2010",
-   "authors": []
+   "authors": [
+    "Harold Tan"
+   ]
   },
   {
    "slug": "relief-for-the-distressed-landlord",
    "title": "Relief for the \"Distressed Landlord\"",
    "date": "2010-04-30",
    "issue": "April 2010",
-   "authors": []
+   "authors": [
+    "Jason Teoh"
+   ]
   },
   {
    "slug": "musharakah-mutanaqqisah-another-debt-financing-product",
    "title": "Musharakah Mutanaqqisah – Another Debt Financing Product?",
    "date": "2010-04-30",
    "issue": "April 2010",
-   "authors": []
+   "authors": [
+    "Mohamed Ismail Shariff"
+   ]
   },
   {
    "slug": "life-sciences-malaysia",
@@ -4655,7 +5338,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Forcing Suffrage to End Suffering",
    "date": "2010-04-30",
    "issue": "April 2010",
-   "authors": []
+   "authors": [
+    "Lee Shih"
+   ]
   },
   {
    "slug": "bowled-out",
@@ -4669,7 +5354,9 @@ window.SKRINE_ARCHIVE_INDEX = {
    "title": "Better Late Than Never",
    "date": "2010-04-30",
    "issue": "April 2010",
-   "authors": []
+   "authors": [
+    "Rosey Lim"
+   ]
   }
  ]
 };
