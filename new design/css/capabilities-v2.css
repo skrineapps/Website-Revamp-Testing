@@ -735,3 +735,28 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 /* ---------- practice area / disputes page: a small note where the intro write-up is still to come ---------- */
 .cv2-intro-note { font-size: 13px; font-style: italic; color: var(--grey-500); }
 .cv2-intro-note::before { content: "\f05a"; margin-right: 6px; font: 900 11px "Font Awesome 6 Free"; font-style: normal; }
+
+/* ---------- Recognition (practice area / disputes pages, below Our Work) ----------
+   A section like the others on the page (same heading and width). Each ranking is an
+   award badge: a red laurel wreath round the band / tier, the directory and area below.
+   (The directory quotes stay in the quote band at the top of the page.) */
+.cv2-rec { margin-top: clamp(48px, 6vw, 80px); }
+.cv2-rec-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2.4vw, 32px); margin-top: clamp(12px, 1.6vw, 20px); }
+.cv2-rec-badge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.cv2-rec-medal { position: relative; display: grid; place-items: center; width: clamp(140px, 13vw, 170px); aspect-ratio: 1; color: var(--red); transition: transform 0.45s var(--ease); }
+.cv2-rec-badge:hover .cv2-rec-medal { transform: scale(1.04); }
+.cv2-rec-laurel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv2-rec-laurel g { opacity: 0.9; }
+/* a soft disc behind the wording, so the badge reads as one object */
+.cv2-rec-medal::before { content: ""; position: absolute; inset: 17%; border-radius: 50%; background: var(--white); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--grey-100); }
+.cv2-rec-mid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cv2-rec-year { font: 700 11px var(--font-body); letter-spacing: 0.16em; color: var(--grey-500); }
+.cv2-rec-tier { font: 900 clamp(20px, 1.8vw, 23px)/1.05 var(--font-display); color: var(--red); white-space: nowrap; }
+.cv2-rec-badge.is-plain .cv2-rec-tier { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+.cv2-rec-dir { margin-top: 8px; font: 700 16px/1.35 var(--font-display); color: var(--ink); }
+.cv2-rec-area { max-width: 22em; font-size: 13.5px; line-height: 1.45; color: var(--grey-700); }
+
+@media (max-width: 760px) {
+  .cv2-rec-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .cv2-rec-medal { transition: none; } .cv2-rec-badge:hover .cv2-rec-medal { transform: none; } }
