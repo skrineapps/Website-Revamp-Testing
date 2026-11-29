@@ -508,7 +508,7 @@
     var s = linkSlug(n.title);
     feed.push({ type: n.category === "SkrineCast" ? "SkrineCast" : "Speaking", date: n.date, title: n.title, sub: "",
       img: n.image ? (/^(https?:)?\/\//.test(n.image) ? n.image : "images/news/" + encodeURIComponent(n.image)) : "",
-      href: NEWS_FULL[s] ? "news.html?n=" + encodeURIComponent(s) : "news-events.html" });
+      href: "news.html?n=" + encodeURIComponent(s) });
   });
   feed.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 

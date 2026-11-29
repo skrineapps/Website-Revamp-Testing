@@ -132,8 +132,17 @@
     if (!x[0]) { pager.appendChild(el("span")); return; }
     var a = el("a", "ar-pager-link ar-pager-link--" + x[2]);
     a.href = "alert.html?a=" + encodeURIComponent(x[0]);
-    a.appendChild(el("span", "ar-pager-dir", x[1]));
-    a.appendChild(el("span", "ar-pager-title", FULL[x[0]].title));
+    // a round arrow on the side it leads to (left = previous, right = next)
+    var arrow = el("span", "ar-pager-arrow");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.appendChild(A.icon(x[2] === "prev" ? "fa-solid fa-chevron-left" : "fa-solid fa-chevron-right"));
+    var text = el("span", "ar-pager-text");
+    var dir = el("span", "ar-pager-dir", x[1]);
+    text.appendChild(dir);
+    text.appendChild(el("span", "ar-pager-title", FULL[x[0]].title));
+    if (FULL[x[0]].date) text.appendChild(el("span", "ar-pager-date", A.longDate(FULL[x[0]].date)));
+    if (x[2] === "prev") { a.appendChild(arrow); a.appendChild(text); }
+    else { a.appendChild(text); a.appendChild(arrow); }
     pager.appendChild(a);
   });
   body.appendChild(pager);

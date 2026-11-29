@@ -538,6 +538,16 @@
   box-shadow: var(--shadow-lg);
 }
 .pub-modal-card:focus { outline: none; }
+/* a slim scrollbar that sits inside the rounded card instead of the browser's default bar:
+   a rounded grey thumb, inset from the edge, clear of the curved corners */
+.pub-modal-card::-webkit-scrollbar { width: 12px; }
+.pub-modal-card::-webkit-scrollbar-track { background: transparent; margin: 22px 0; }
+.pub-modal-card::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 999px; background: rgba(0, 0, 0, 0.18) padding-box; }
+.pub-modal-card::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.32) padding-box; }
+.pub-modal-card::-webkit-scrollbar-button { display: none; height: 0; }
+@supports not selector(::-webkit-scrollbar) {
+  .pub-modal-card { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.22) transparent; }
+}
 .pub-modal[open] .pub-modal-card { animation: fadeUp 0.4s var(--ease); }
 .pub-modal-close {
   position: absolute;
@@ -722,6 +732,8 @@ body.modal-open { overflow: hidden; }
 
 /* grid */
 .ne-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+/* story cards are links to news.html (no pop-up) */
+a.ne-card, a.ne-head { color: inherit; text-decoration: none; text-align: left; }
 .ne-card {
   display: flex;
   flex-direction: column;

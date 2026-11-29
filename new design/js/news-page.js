@@ -21,6 +21,18 @@
 
   var slug = new URLSearchParams(location.search).get("n") || "";
   var D = FULL[slug];
+  // no full write-up yet: build the page from the listing (title, date, category, photo,
+  // people, summary). On WordPress every story has its full text.
+  var fromListing = false;
+  if (!D) {
+    var n0 = ALL.filter(function (x) { return A.slugify(x.title) === slug; })[0];
+    if (n0) {
+      var esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+      D = { slug: slug, title: n0.title, date: n0.date, category: n0.category, image: n0.image,
+            people: n0.people || [], gallery: [], body: n0.summary ? ["<p>" + esc(n0.summary) + "</p>"] : [] };
+      fromListing = true;
+    }
+  }
   if (!D) {
     document.querySelectorAll(".ar-crumbs, .nw-head, .nw-hero, .nw-layout").forEach(function (n) { n.hidden = true; });
     document.getElementById("arMissing").hidden = false;
@@ -73,6 +85,7 @@
   /* ---------- body + side ---------- */
   var body = document.getElementById("nwBody");
   A.fillBody(body, D.body);
+  if (fromListing) body.appendChild(el("p", "pf-src-note nw-summary-note", "Summary shown for design review; the full story comes across with the content."));
   // Chinese sections: tag the language so the right font and line breaking apply
   body.querySelectorAll("p, h2").forEach(function (n) { if (/[一-鿿]{4,}/.test(n.textContent)) n.lang = "zh"; });
 
@@ -161,7 +174,7 @@
   var rg = document.getElementById("arRelatedGrid");
   related.forEach(function (n) {
     var s = A.slugify(n.title);
-    var c = A.relatedCard({ href: FULL[s] ? "news.html?n=" + encodeURIComponent(s) : "news-events.html", image: n.image ? src(n.image) : null, meta: n.category + " · " + A.shortDate(n.date), title: n.title, full: !!FULL[s] });
+    var c = A.relatedCard({ href: "news.html?n=" + encodeURIComponent(s), image: n.image ? src(n.image) : null, meta: n.category + " · " + A.shortDate(n.date), title: n.title, full: !!FULL[s] });
     rg.appendChild(c);
     FX.observeReveal(c);
   });

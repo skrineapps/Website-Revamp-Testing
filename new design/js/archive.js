@@ -34,7 +34,7 @@ window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
     if (!n.date || n.date >= BEFORE) return;
     var s = slugify(n.title);
     ITEMS.push({ type: "news", label: "News & Events", date: n.date, title: n.title, meta: n.category || "",
-      href: NEWS_FULL[s] ? "news.html?n=" + encodeURIComponent(s) : "news-events.html", ext: false });
+      href: "news.html?n=" + encodeURIComponent(s), ext: false });
   });
   ITEMS.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   ITEMS.forEach(function (it) { it._hay = norm(it.title + " " + it.meta + " " + it.label); });

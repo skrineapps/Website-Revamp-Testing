@@ -44,7 +44,7 @@ add_action( 'after_switch_theme', function () {
    --------------------------------------------------------------- */
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'skrine-fonts', 'https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap', array(), null );
-	wp_enqueue_style( 'font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css', array(), '6.5.0' );
+	wp_enqueue_style( 'font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css', array(), '6.7.2' );
 	wp_enqueue_style( 'skrine-style', skrine_asset( 'css/style.css' ), array(), SKRINE_VERSION );
 
 	wp_enqueue_script( 'skrine-main', skrine_asset( 'js/main.js' ), array(), SKRINE_VERSION, true );

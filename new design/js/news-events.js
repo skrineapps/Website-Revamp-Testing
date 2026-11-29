@@ -83,16 +83,11 @@
   }
   function catTag(c) { return el("span", "alert-tag ne-cat-tag", c); }
 
-  // full story page (news.html) when one exists; slug rule matches js/article-common.js
-  var FULL = window.SKRINE_NEWS_FULL || {};
+  // every story has its own page (news.html); slug rule matches js/article-common.js
   function slugify(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
   }
-  function openStory(n) {
-    var s = slugify(n.title);
-    if (FULL[s]) location.href = "news.html?n=" + encodeURIComponent(s);
-    else openModal(n);
-  }
+  function storyUrl(n) { return "news.html?n=" + encodeURIComponent(slugify(n.title)); }
 
   NEWS.forEach(function (n) { n._hay = norm([n.title, n.category, n.people.join(" "), n.summary].join(" ")); });
 
@@ -127,8 +122,8 @@
   var headEl = document.getElementById("neHeadlines");
   NEWS.slice(0, HEADLINES).forEach(function (n, i) {
     var lead = i === 0;
-    var c = el("button", "ne-head reveal" + (lead ? " ne-head--lead" : ""));
-    c.type = "button";
+    var c = el("a", "ne-head reveal" + (lead ? " ne-head--lead" : ""));
+    c.href = storyUrl(n);
     c.style.setProperty("--delay", (i * 0.07) + "s");
     c.appendChild(picture(n));
     var body = el("span", "ne-head-body");
@@ -141,7 +136,6 @@
     if (lead && n.summary) body.appendChild(el("span", "ne-head-summary", n.summary));
     if (lead && n.people.length) body.appendChild(stack(n.people, 5));
     c.appendChild(body);
-    c.addEventListener("click", function () { openStory(n); });
     headEl.appendChild(c);
     FX.observeReveal(c);
   });
@@ -172,10 +166,9 @@
   var keep = 0;
 
   function card(n, i) {
-    var c = el("button", "ne-card reveal");
-    c.type = "button";
+    var c = el("a", "ne-card reveal");
+    c.href = storyUrl(n);
     c.style.setProperty("--delay", ((i % 3) * 0.06) + "s");
-    c.setAttribute("aria-haspopup", "dialog");
     var media = el("span", "ne-card-media");
     media.appendChild(picture(n));
     c.appendChild(media);
@@ -188,7 +181,6 @@
     if (n.summary) body.appendChild(el("span", "ne-card-summary", n.summary));
     if (n.people.length) body.appendChild(stack(n.people, 4));
     c.appendChild(body);
-    c.addEventListener("click", function () { openStory(n); });
     return c;
   }
 
@@ -295,41 +287,6 @@
       upEl.appendChild(g);
     }
   }
-
-  /* ---------- Quick view ---------- */
-  var modal = document.getElementById("neModal");
-  var lastFocus = null;
-  function openModal(n) {
-    lastFocus = document.activeElement;
-    var holder = document.getElementById("neModalCover");
-    var pic = picture(n);
-    pic.id = "neModalCover";
-    pic.classList.add("pub-modal-cover");
-    holder.replaceWith(pic);
-    document.getElementById("neModalMeta").textContent = n.category + " · " + fmtDate(n.date);
-    document.getElementById("neModalTitle").textContent = n.title;
-    document.getElementById("neModalSummary").textContent = n.summary || "";
-    var pe = document.getElementById("neModalPeople");
-    pe.textContent = "";
-    if (n.people.length) {
-      pe.appendChild(el("p", "pub-modal-label", "From Skrine"));
-      var ul = el("ul", "pub-modal-people");
-      n.people.forEach(function (name) {
-        var li = el("li");
-        li.appendChild(avatar(name));
-        li.appendChild(window.SkrinePeople ? window.SkrinePeople.link(name) : el("span", null, name));
-        ul.appendChild(li);
-      });
-      pe.appendChild(ul);
-    }
-    if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
-    document.body.classList.add("modal-open");
-  }
-  modal.addEventListener("close", function () {
-    document.body.classList.remove("modal-open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  });
-  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest("[data-close]")) modal.close(); });
 
   /* ---------- start ---------- */
   // news-events.html?q=… (from the site search): start with that search

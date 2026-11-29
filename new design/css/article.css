@@ -319,9 +319,9 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ar-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
 .ar-pager-link {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
   border-radius: 14px;
   border: 1px solid var(--grey-100);
   background: var(--white);
@@ -329,9 +329,29 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
   transition: border-color 0.25s, transform 0.3s var(--ease);
 }
 .ar-pager-link:hover { border-color: var(--red); transform: translateY(-2px); }
-.ar-pager-link--next { text-align: right; }
+.ar-pager-link--next { text-align: right; justify-content: flex-end; }
+/* the round arrow says which way it goes before the words are read */
+.ar-pager-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--grey-100);
+  color: var(--red);
+  font-size: 16px;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+/* the glyph itself: no line box or inherited nudges, so it sits dead centre */
+.ar-pager-arrow i { display: block; line-height: 1; transform: none !important; }
+.ar-pager-link:hover .ar-pager-arrow { background: var(--red); color: #fff; }
+.ar-pager-link--prev:hover .ar-pager-arrow { transform: translateX(-4px); }
+.ar-pager-link--next:hover .ar-pager-arrow { transform: translateX(4px); }
+.ar-pager-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ar-pager-dir { font: 700 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
-.ar-pager-title { font: 700 15.5px/1.4 var(--font-display); color: var(--ink); }
+.ar-pager-title { font: 700 15.5px/1.4 var(--font-display); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ar-pager-date { font-size: 13px; color: var(--grey-500); }
 
 /* ---------- related ---------- */
 .ar-related { margin-top: clamp(56px, 6vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--grey-100); }
@@ -471,7 +491,8 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
   .ar-body th, .ar-body td { padding: 10px 12px; }
   .ar-person { padding-right: 12px; }
   .ar-pager { grid-template-columns: 1fr; }
-  .ar-pager-link--next { text-align: left; }
+  .ar-pager-link--next { text-align: left; justify-content: space-between; }
+  .ar-pager-arrow { width: 40px; height: 40px; }
   .ar-related-grid { grid-template-columns: 1fr; }
   .nw-hero-frame { aspect-ratio: 4 / 3; border-radius: 14px; }
   .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 130px; gap: 8px; }

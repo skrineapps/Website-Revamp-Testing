@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive collection | Skrine</title>
+  <meta name="description" content="A retired Skrine collection, kept in our Archive.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/article.css">
+  <link rel="stylesheet" href="css/archive.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/design.js"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body class="page-inner">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Skrine home">
+        <img src="images/skrine-logo-2.png" alt="Skrine Advocates &amp; Solicitors" class="brand-logo" width="1250" height="160">
+      </a>
+
+      <nav class="main-nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="people.html" class="nav-link">People</a>
+          </li>
+
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-capabilities">
+              Services <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-menu" id="menu-capabilities">
+              <li><a href="capabilities-v2.html">Practice Areas</a></li>
+              <li><a href="sectors-v2.html">Sectors</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-insights">
+              Insights <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-menu" id="menu-insights">
+              <li><a href="alerts.html">Alerts</a></li>
+              <li><a href="publications.html">Publications</a></li>
+              <li><a href="news-events.html">News &amp; Events</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="careers.html" class="nav-link">Career</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <form class="search-bar" id="searchBar" role="search" onsubmit="return false;">
+      <input type="search" placeholder="Search people, practices, insights…" aria-label="Search the site">
+      <button type="submit" aria-label="Submit search"><i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+  </header>
+
+  <main class="page-main col-page">
+    <nav class="ar-crumbs col-crumbs" aria-label="Breadcrumb">
+      <a href="alerts.html">Insights</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="archive.html">Archive</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span id="colCrumb" aria-current="page"></span>
+    </nav>
+
+    <!-- a retired collection kept on our own site (js/archive-collection.js) -->
+    <header class="page-head col-head reveal">
+      <p class="eyebrow">Archive collection</p>
+      <h1 class="page-title" id="colTitle"></h1>
+      <p class="page-intro" id="colIntro"></p>
+      <dl class="col-facts" id="colFacts"></dl>
+    </header>
+
+    <p class="archive-note col-note reveal"><i class="fa-solid fa-box-archive" aria-hidden="true"></i><span><strong>Archived collection</strong> · these articles reflect the law and circumstances at the time each was published, and are kept for reference.</span></p>
+
+    <div class="arc-tools reveal">
+      <label class="arc-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="arcSearch" placeholder="Search this collection" aria-label="Search this collection"></label>
+      <p class="arc-count" id="arcCount" aria-live="polite"></p>
+    </div>
+
+    <div class="arc-layout">
+      <nav class="arc-rail" aria-label="Jump to year"><p>Year</p><ul id="arcRail"></ul></nav>
+      <div>
+        <div id="arcList"></div>
+        <p class="arc-empty" id="arcEmpty" hidden>Nothing in this collection matches that search.</p>
+        <noscript><p>Please enable JavaScript to browse this collection.</p></noscript>
+      </div>
+    </div>
+
+    <section class="col-other reveal" aria-label="Elsewhere in the Archive">
+      <p class="col-other-label">Also in the Archive</p>
+      <div class="arc-collections">
+        <a class="arc-collection" id="colOther" href="archive.html">
+          <strong></strong>
+          <span></span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="arc-collection" href="archive.html">
+          <strong>Publications, news &amp; events</strong>
+          <span>Older publications, news and events, by year</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="ar-missing" id="colMissing" hidden>
+      <h1 class="page-title">Collection not found</h1>
+      <p class="page-intro">We couldn't find that collection. Browse everything we keep on the Archive page.</p>
+      <a class="btn btn--outline" href="archive.html">Go to the Archive <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-member">
+        <span class="member-label">Proud to be a<br>member of</span>
+        <img src="images/lexmundi.svg" alt="Lex Mundi — Bringing the best together" class="member-logo">
+      </div>
+
+      <div class="footer-connect">
+        <span>Connect with us</span>
+        <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" aria-label="WeChat"><i class="fa-brands fa-weixin"></i></a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      © 1963 – <span id="year">2026</span> Skrine. All rights reserved
+      <span class="sep">|</span> <a href="#">Disclaimer</a>
+      <span class="sep">|</span> <a href="#">PDPA Notice</a>
+      <span class="sep">|</span> <a href="archive.html">Archive</a>
+    </p>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/archive-collections.js"></script>
+  <script src="js/archive-data/index.js"></script>
+  <script src="js/archive-collection.js"></script>
+</body>
+</html>

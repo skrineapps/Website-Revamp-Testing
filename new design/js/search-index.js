@@ -149,7 +149,7 @@
         title: n.title,
         date: n.date,
         meta: n.category,
-        href: newsFull[s] ? "news.html?n=" + encodeURIComponent(s) : "news-events.html?q=" + encodeURIComponent(n.title),
+        href: "news.html?n=" + encodeURIComponent(s),
         image: n.image ? (/^(https?:)?\/\//.test(n.image) ? n.image : "images/news/" + n.image) : null,
         keys: words([n.category].concat(n.people || [])),
         text: n.summary,
