@@ -322,6 +322,10 @@
     if (page.intro.length) {
       ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));
       page.intro.forEach(function (p) { ov.appendChild(el("p", "pa-overview-text", p)); });
+    } else if (page.introNote) {
+      // no write-up yet: a small note in its place (data: "introNote" in js/practice-data-v2.js)
+      ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));
+      ov.appendChild(el("p", "cv2-intro-note", page.introNote));
     }
     // the Disputes link sits under the overview, away from the Key Contacts, so it reads as
     // a separate team (its own partners are on its own page)
@@ -335,6 +339,13 @@
       box.appendChild(el("h2", "pa-section-title", "Key Contacts"));
       box.appendChild(teamList(page.contacts));
       aside.appendChild(box);
+    } else if (page.contactsNote) {
+      // no contacts named yet: the box with a small note (data: "contactsNote" in js/practice-data-v2.js)
+      var nbox = el("div", "pa-team-box");
+      nbox.appendChild(el("p", "cv2-team-for", page.title));
+      nbox.appendChild(el("h2", "pa-section-title", "Key Contacts"));
+      nbox.appendChild(el("p", "cv2-intro-note", page.contactsNote));
+      aside.appendChild(nbox);
     }
     if (aside.children.length) cols.appendChild(show(aside));
     else cols.classList.add("cv2-cols--single");
@@ -861,7 +872,7 @@
     "privacy-and-data-protection": /privacy|data/i,
     "professional-liability-and-indemnity": /negligence|professional/i,
     "real-estate": /real estate|land|strata|tenancy|rates/i,
-    "regulatory-compliance-and-white-collar-defence": /regulat|bribery|corruption|white collar/i,
+    "regulatory-compliance-and-white-collar-defence": /white collar|bribery|corruption|money laundering|sanction|regulatory (enforcement|defence)/i,
     "restructuring-and-insolvency": /restructur|insolven/i,
     "tax-and-revenue": /\btax/i,
     "technology-media-and-telecommunications-tmt": /technology|telecom|media|entertainment/i
@@ -1015,6 +1026,13 @@
       [/./, "Intellectual Property"]
     ]],
     [/real estate|land|strata|tenan|rates|valuation/i, [
+      [/data cent/i, "Data Centre Acquisitions"],
+      [/\breit\b|\bmall\b/i, "REIT Acquisition"],
+      [/joint venture/i, "Joint Venture"],
+      [/redevelop/i, "Redevelopment"],
+      [/manufacturing facility|factory/i, "Manufacturing Facility"],
+      [/entry and expansion|industrial sector/i, "Industrial Expansion"],
+      [/disposal of .*land/i, "Land Disposal"],
       [/rates|assessment|valuation/i, "Rates and Valuation"],
       [/strata|management corporation/i, "Strata Management"],
       [/tenan|lease/i, "Lease and Tenancy"],
@@ -1050,7 +1068,15 @@
   }
 
   function addMatters(root, page, isDisputes, parentSlug) {
-    var list = mattersFor(page, isDisputes, parentSlug), note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
+    var list, note;
+    if (page.matters && page.matters.length) {
+      // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
+      list = page.matters.map(function (t) { return { text: t, area: page.title }; });
+      note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
+    } else {
+      list = mattersFor(page, isDisputes, parentSlug);
+      note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
+    }
     if (!list.length) {
       // the Transaction News titles for this area (no values), else example text
       var key = { "corporate-and-commercial": "corporate", "mergers-and-acquisitions": "corporate", "real-estate": "real-estate", "construction-engineering-projects-and-infrastructure": "construction-and-engineering", "employment": "employment", "banking-and-finance": "banking-and-finance" }[page.slug];
@@ -1099,14 +1125,13 @@
     "mergers-and-acquisitions": [["Corporate"], ["Corporate"]],
     "oil-gas-and-energy": [["Energy"], []],
     "real-estate": [["Real Estate"], []],
-    "regulatory-compliance-and-white-collar-defence": [["Compliance and Investigations", "White Collar Crimes", "Product Law"], ["Regulatory Compliance"]],
+    "regulatory-compliance-and-white-collar-defence": [["White Collar Crimes", "Compliance and Investigations"], []],
     "restructuring-and-insolvency": [["Restructuring and Insolvency"], []],
     "tax-and-revenue": [["Tax"], []],
     "technology-media-and-telecommunications-tmt": [["Technology, Media and Telecommunications"], ["Intellectual Property and TMT"]],
     // disputes pages
     "banking-and-finance-disputes": [["Banking and Finance Litigation"], ["Litigation and Arbitration"]],
     "construction-engineering-projects-and-infrastructure-disputes": [["Construction and Arbitration"], ["Litigation and Arbitration"]],
-    "regulatory-compliance-and-white-collar-defence-disputes": [["White Collar Crimes"], ["Litigation and Arbitration"]],
     "_disputes": [["Dispute Resolution", "Banking and Finance Litigation", "Construction and Arbitration"], ["Litigation and Arbitration"]]
   };
   var INSIGHTS_MAX = 10;
@@ -1169,6 +1194,9 @@
   if (detail) {
     var q = new URLSearchParams(location.search);
     var dSlug = q.get("disputes"), aSlug = q.get("area");
+    // old addresses: the Regulatory Compliance and White-Collar Defence Disputes page is now part of the one page
+    var MOVED = { "white-collar-defence": "regulatory-compliance-and-white-collar-defence", "regulatory-compliance-and-white-collar-defence-disputes": "regulatory-compliance-and-white-collar-defence" };
+    if (MOVED[aSlug] || MOVED[dSlug]) { location.replace(areaUrl(MOVED[aSlug] || MOVED[dSlug])); return; }
     var X = dSlug ? D.disputes[dSlug] : null;
     var A = aSlug ? AREA[aSlug] : null;
     var capCrumbs = [["Services", "capabilities-v2.html"], ["Practice Areas", "capabilities-v2.html"]];
@@ -1219,17 +1247,9 @@
       heading(detail, capCrumbs, A.title, el("p", "cv2-ways", D.drList.length + " areas of dispute"));
       addHero(detail, A, false);
       body(detail, A, []);
-      // a lighter hub layout (css/capabilities-v2.css .cv2-hub): the overview opens with its first sentence as a lead
+      // a lighter hub layout (css/capabilities-v2.css .cv2-hub); the overview is plain paragraphs
+      // (its first sentence used to be set large as a lead; dropped after review)
       detail.classList.add("cv2-hub");
-      var firstP = detail.querySelector(".pa-overview-text");
-      if (firstP) {
-        var m = firstP.textContent.match(/^(.+?[.!?])\s+([\s\S]+)$/);
-        if (m) {
-          firstP.textContent = "";
-          firstP.appendChild(el("span", "cv2-lead", m[1]));
-          firstP.appendChild(document.createTextNode(" " + m[2]));
-        }
-      }
       // Areas of Dispute: an index of names beside a preview that follows the pointer / focus (laptop);
       // phones get the plain list (the preview is hidden in css)
       var sec = el("section", "cv2-dr reveal");

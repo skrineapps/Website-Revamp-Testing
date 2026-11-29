@@ -237,12 +237,6 @@ window.SKRINE_CAPABILITIES_V2 = {
      ]
     },
     {
-     "title": "Election Petitions",
-     "items": [
-      "Representation of petitioners and respondents in election petitions and related appeals."
-     ]
-    },
-    {
      "title": "Federal–State Matters and Native Customary Rights",
      "items": [
       "Disputes concerning the division of federal and state powers, including in relation to land and natural resources.",
@@ -255,13 +249,6 @@ window.SKRINE_CAPABILITIES_V2 = {
       "Challenges to decisions of ministers, regulators, local authorities and tribunals.",
       "Disputes over licences, permits, local authority rates, land use and development decisions.",
       "Acting for state governments, including by special fiat, in defending judicial review proceedings."
-     ]
-    },
-    {
-     "title": "Public Inquiries and Commissions of Inquiry",
-     "items": [
-      "Representation of witnesses and interested parties in public inquiries and royal commissions of inquiry.",
-      "Preparation of submissions and witness evidence."
      ]
     },
     {
@@ -452,6 +439,7 @@ window.SKRINE_CAPABILITIES_V2 = {
     }
    ],
    "contacts": [],
+   "contactsNote": "No key contacts have been provided for this page yet.",
    "img": "practice/employment",
    "kind": "practice",
    "disputes": "employment-disputes"
@@ -733,7 +721,9 @@ window.SKRINE_CAPABILITIES_V2 = {
     }
    ],
    "contacts": [
-    "To' Puan Janet Looi"
+    "To' Puan Janet Looi",
+    "Mubashir Mansor",
+    "Loo Peh Fern"
    ],
    "img": "sectors/insurance-and-reinsurance",
    "kind": "practice",
@@ -794,8 +784,12 @@ window.SKRINE_CAPABILITIES_V2 = {
      "title": "Brand Protection, and Anti-Counterfeiting",
      "items": [
       "Market surveillance and investigations, working with external investigation firms.",
-      "Complaints to enforcement authorities and support during raids and verification exercises.",
-      "Online Enforcement and Content Take-Down",
+      "Complaints to enforcement authorities and support during raids and verification exercises."
+     ]
+    },
+    {
+     "title": "Online Enforcement and Content Take-Down",
+     "items": [
       "Take-down of counterfeit and infringing product listings",
       "Social media infringement",
       "Illegal and unauthorised streaming",
@@ -955,7 +949,10 @@ window.SKRINE_CAPABILITIES_V2 = {
     "To' Puan Janet Looi",
     "Phua Pao Yii",
     "Fariz Abdul Aziz",
-    "Sheba Gumis"
+    "Sheba Gumis",
+    "Tan Shi Wen",
+    "Tan Wei Xian",
+    "Tan Wei Liang"
    ],
    "img": "practice/corporate",
    "kind": "practice"
@@ -1159,50 +1156,43 @@ window.SKRINE_CAPABILITIES_V2 = {
     {
      "title": "Landlord and Tenant",
      "items": [
-      "Leases and tenancies for commercial, retail and industrial premises.",
-      "Acting for S P Setia in its inaugural and second joint ventures with Mitsui Fudosan (Asia) Malaysia.",
-      "Acting for leading industrial developer, AME Development Sdn Bhd, in their joint venture with UEM Land Berhad for RM4.0 billion industrial development within the Johor-Singapore Special Economic Zone (JS-SEZ).",
-      "Acting for KIP REIT in its acquisition of Setapak Central Mall in Kuala Lumpur for RM435 million, from a subsidiary of Singapore-listed Frasers Property Limited, which will become the REIT’s largest asset by value to date.",
-      "Acting for CapitaLand Malaysia Trust (CLMT) in its entry and expansion into the industrial sector.",
-      "Acting for the Malaysian investment vehicle of a global infrastructure investment fund on acquisitions to establish data centres in several locations in Malaysia.",
-      "Acting for a leading ASEAN data centre provider owned by a Singapore sovereign fund on acquisitions to establish data centres in several locations in Malaysia.",
-      "Acted for the property development arm of a listed company on the disposal of industrial land to a global electric vehicle leader.",
-      "Acted for Nasdaq-listed and global leader in tubeless insulin pump technology, Insulet Corporation, in the setting up of its new manufacturing facility in Johor, marking Insulet’s first facility in Southeast Asia.",
-      "Acted for Gamuda Land in partnership with Taylor’s Education to redevelop Taylor’s SS15 site."
+      "Leases and tenancies for commercial, retail and industrial premises."
      ]
     },
     {
      "title": "Recognition",
-     "items": []
-    },
-    {
-     "title": "Chambers Asia-Pacific 2026: ranked, Real Estate (Malaysia); Band 3",
-     "items": []
-    },
-    {
-     "title": "Legal 500 Asia Pacific 2026: ranked, Real estate and construction (Malaysia); Tier 2",
-     "items": []
-    },
-    {
-     "title": "Key contacts",
      "items": [
-      "Jesy Ooi, Lee Ai Hsian"
+      "Chambers Asia-Pacific 2026: ranked, Real Estate (Malaysia); Band 3",
+      "Legal 500 Asia Pacific 2026: ranked, Real estate and construction (Malaysia); Tier 2"
      ]
     }
    ],
    "contacts": [
-    "Ashok Kumar",
-    "Vijay Raj",
-    "Claudia Cheah"
+    "Jesy Ooi",
+    "Lee Ai Hsian"
    ],
    "img": "practice/real-estate",
    "kind": "practice",
-   "disputes": "real-estate-disputes"
+   "disputes": "real-estate-disputes",
+   "matters": [
+    "Acting for S P Setia in its inaugural and second joint ventures with Mitsui Fudosan (Asia) Malaysia.",
+    "Acting for leading industrial developer, AME Development Sdn Bhd, in their joint venture with UEM Land Berhad for RM4.0 billion industrial development within the Johor-Singapore Special Economic Zone (JS-SEZ).",
+    "Acting for KIP REIT in its acquisition of Setapak Central Mall in Kuala Lumpur for RM435 million, from a subsidiary of Singapore-listed Frasers Property Limited, which will become the REIT’s largest asset by value to date.",
+    "Acting for CapitaLand Malaysia Trust (CLMT) in its entry and expansion into the industrial sector.",
+    "Acting for the Malaysian investment vehicle of a global infrastructure investment fund on acquisitions to establish data centres in several locations in Malaysia.",
+    "Acting for a leading ASEAN data centre provider owned by a Singapore sovereign fund on acquisitions to establish data centres in several locations in Malaysia.",
+    "Acted for the property development arm of a listed company on the disposal of industrial land to a global electric vehicle leader.",
+    "Acted for Nasdaq-listed and global leader in tubeless insulin pump technology, Insulet Corporation, in the setting up of its new manufacturing facility in Johor, marking Insulet’s first facility in Southeast Asia.",
+    "Acted for Gamuda Land in partnership with Taylor’s Education to redevelop Taylor’s SS15 site."
+   ]
   },
   {
    "slug": "regulatory-compliance-and-white-collar-defence",
    "title": "Regulatory Compliance and White-Collar Defence",
-   "intro": [],
+   "intro": [
+    "We represent corporations, boards, executives and individuals facing criminal and regulatory investigations and enforcement action. Our work draws on experience in anti-corruption, financial crime, securities regulation and corporate governance.",
+    "We advise from the first contact with an enforcement agency, including during raids, through to investigative interviews, prosecution and judicial review. We remain conscious throughout of the reputational, operational and governance issues involved."
+   ],
    "groups": [
     {
      "title": "Anti-Corruption, Anti-Money Laundering and Sanctions Compliance",
@@ -1211,12 +1201,36 @@ window.SKRINE_CAPABILITIES_V2 = {
       "Anti-money laundering and counter-terrorism financing compliance.",
       "Sanctions screening and compliance programmes."
      ]
+    },
+    {
+     "title": "Corporate Liability and Adequate Procedures (section 17A MACC Act)",
+     "items": [
+      "Advice on corporate liability for corruption and the adequate procedures defence.",
+      "Representation of companies and their officers in investigations and proceedings under section 17A."
+     ]
+    },
+    {
+     "title": "Forfeiture and Asset Seizure Proceedings",
+     "items": [
+      "Responding to seizure, freezing and forfeiture actions by enforcement agencies.",
+      "Applications for the release of seized property and claims by third parties."
+     ]
+    },
+    {
+     "title": "Representation in Enforcement Agency Investigations",
+     "items": [
+      "On-site support during raids by the Royal Malaysia Police, the Malaysian Anti-Corruption Commission and other agencies.",
+      "Advice on statements, interviews and document production.",
+      "Defence of criminal charges and related proceedings."
+     ]
     }
    ],
-   "contacts": [],
+   "contacts": [
+    "Lim Koon Huan",
+    "Manshan Singh"
+   ],
    "img": "practice/regulatory-compliance",
-   "kind": "practice",
-   "disputes": "regulatory-compliance-and-white-collar-defence-disputes"
+   "kind": "disputes-only"
   },
   {
    "slug": "restructuring-and-insolvency",
@@ -1267,7 +1281,11 @@ window.SKRINE_CAPABILITIES_V2 = {
     }
    ],
    "contacts": [
-    "Sheba Gumis"
+    "Sheba Gumis",
+    "Claudia Cheah Pek Yee",
+    "Sharon Chong Tze Ying",
+    "Nimalan Devaraja",
+    "Aufa binti Radzi"
    ],
    "img": "practice/restructuring-and-insolvency",
    "kind": "disputes-only"
@@ -1356,8 +1374,12 @@ window.SKRINE_CAPABILITIES_V2 = {
      "title": "Technology Transactions and Outsourcing",
      "items": [
       "Systems integration, software licensing, maintenance and service level agreements.",
-      "IT and business process outsourcing arrangements.",
-      "Cybersecurity Regulation and Compliance",
+      "IT and business process outsourcing arrangements."
+     ]
+    },
+    {
+     "title": "Cybersecurity Regulation and Compliance",
+     "items": [
       "Regulatory advice under Malaysia's Cyber Security Act 2024, including obligations of National Critical Information Infrastructure (NCII) entities and incident reporting requirements.",
       "Licensing and regulatory advice on requirements applicable to cybersecurity service providers",
       "Assisting with applications for cybersecurity service provider licences"
@@ -1412,7 +1434,9 @@ window.SKRINE_CAPABILITIES_V2 = {
     "Teh Hong Koon",
     "Sheba Gumis",
     "Foo Siew Li",
-    "Tan Wei Liang"
+    "Tan Wei Liang",
+    "Sharon Chong Tze Ying",
+    "Alyshea Low Khye Lyn"
    ],
    "img": "sectors/industrial-and-manufacturing"
   },
@@ -1760,6 +1784,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "construction-engineering-projects-and-infrastructure-disputes",
    "title": "Construction, Engineering, Projects and Infrastructure Disputes",
    "intro": [],
+   "introNote": "No introductory write-up has been provided for this page yet.",
    "groups": [
     {
      "title": "Adjudication under CIPAA",
@@ -1878,6 +1903,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "employment-disputes",
    "title": "Employment Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
      "title": "Employment Disputes (Industrial Court and civil courts)",
@@ -1901,6 +1927,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "insurance-and-reinsurance-disputes",
    "title": "Insurance and Reinsurance Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
      "title": "",
@@ -1911,6 +1938,7 @@ window.SKRINE_CAPABILITIES_V2 = {
     }
    ],
    "contacts": [
+    "To' Puan Janet Looi",
     "Mubashir Mansor",
     "Loo Peh Fern"
    ],
@@ -1922,6 +1950,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "international-trade-disputes",
    "title": "International Trade Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
      "title": "Trade Remedies (anti-dumping, countervailing and safeguard measures)",
@@ -1933,7 +1962,10 @@ window.SKRINE_CAPABILITIES_V2 = {
      ]
     }
    ],
-   "contacts": [],
+   "contacts": [
+    "Lim Koon Huan",
+    "Manshan Singh"
+   ],
    "img": "sectors/maritime-and-shipping",
    "parent": "international-trade",
    "parentType": "practice"
@@ -1942,6 +1974,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "intellectual-property-disputes",
    "title": "Intellectual Property Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
      "title": "IP Litigation and Enforcement (patents, trade marks, copyright and designs)",
@@ -1955,7 +1988,11 @@ window.SKRINE_CAPABILITIES_V2 = {
     }
    ],
    "contacts": [
-    "Kuek Pei Yee"
+    "Kuek Pei Yee",
+    "Joshua Teoh Beni Chris",
+    "Melissa Long",
+    "Alyshea Low Khye Lyn",
+    "Gooi Yang Shuh"
    ],
    "img": "practice/intellectual-property-and-tmt",
    "parent": "intellectual-property",
@@ -2011,9 +2048,10 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "real-estate-disputes",
    "title": "Real Estate Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
-     "title": "",
+     "title": "Land and Property Disputes",
      "items": [
       "Land and property disputes for individuals and companies."
      ]
@@ -2052,54 +2090,20 @@ window.SKRINE_CAPABILITIES_V2 = {
      ]
     }
    ],
-   "contacts": [],
+   "contacts": [
+    "Ashok Kumar",
+    "Vijay Raj",
+    "Claudia Cheah"
+   ],
    "img": "practice/real-estate",
    "parent": "real-estate",
-   "parentType": "practice"
-  },
-  "regulatory-compliance-and-white-collar-defence-disputes": {
-   "slug": "regulatory-compliance-and-white-collar-defence-disputes",
-   "title": "White-Collar Defence",
-   "intro": [
-    "We represent corporations, boards, executives and individuals facing criminal and regulatory investigations and enforcement action. Our work draws on experience in anti-corruption, financial crime, securities regulation and corporate governance.",
-    "We advise from the first contact with an enforcement agency, including during raids, through to investigative interviews, prosecution and judicial review. We remain conscious throughout of the reputational, operational and governance issues involved."
-   ],
-   "groups": [
-    {
-     "title": "Corporate Liability and Adequate Procedures (section 17A MACC Act)",
-     "items": [
-      "Advice on corporate liability for corruption and the adequate procedures defence.",
-      "Representation of companies and their officers in investigations and proceedings under section 17A."
-     ]
-    },
-    {
-     "title": "Forfeiture and Asset Seizure Proceedings",
-     "items": [
-      "Responding to seizure, freezing and forfeiture actions by enforcement agencies.",
-      "Applications for the release of seized property and claims by third parties."
-     ]
-    },
-    {
-     "title": "Representation in Enforcement Agency Investigations",
-     "items": [
-      "On-site support during raids by the Royal Malaysia Police, the Malaysian Anti-Corruption Commission and other agencies.",
-      "Advice on statements, interviews and document production.",
-      "Defence of criminal charges and related proceedings."
-     ]
-    }
-   ],
-   "contacts": [
-    "Lim Koon Huan",
-    "Manshan Singh"
-   ],
-   "img": "practice/regulatory-compliance",
-   "parent": "regulatory-compliance-and-white-collar-defence",
    "parentType": "practice"
   },
   "tax-and-revenue-disputes": {
    "slug": "tax-and-revenue-disputes",
    "title": "Tax and Revenue Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
      "title": "",
@@ -2123,16 +2127,17 @@ window.SKRINE_CAPABILITIES_V2 = {
    "slug": "technology-media-and-telecommunications-tmt-disputes",
    "title": "Technology, Media and Telecommunications Disputes",
    "intro": [],
+   "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
-     "title": "",
+     "title": "Technology, Outsourcing and IT Contract Disputes",
      "items": [
-      "Technology, Outsourcing and IT Contract Disputes",
       "Disputes involving software development, systems integration, licensing and outsourcing contracts."
      ]
     }
    ],
    "contacts": [],
+   "contactsNote": "No key contacts have been provided for this page yet.",
    "img": "sectors/telecommunications-media-and-technology",
    "parent": "technology-media-and-telecommunications-tmt",
    "parentType": "practice"
@@ -2167,14 +2172,6 @@ window.SKRINE_CAPABILITIES_V2 = {
       "Negligence claims between individuals and businesses.",
       "Nuisance and trespass claims affecting land, property and business operations.",
       "Advice on civil remedies, interim applications, settlement and enforcement."
-     ]
-    },
-    {
-     "title": "Personal Injury",
-     "items": [
-      "Representation of claimants and defendants, including insurers, in personal injury claims.",
-      "Claims arising from road accidents, workplace incidents and occupiers' liability.",
-      "Coordination with medical and other experts on liability and quantum."
      ]
     }
    ],
@@ -2398,7 +2395,7 @@ window.SKRINE_CAPABILITIES_V2 = {
   },
   {
    "label": "White-Collar Defence",
-   "disputes": "regulatory-compliance-and-white-collar-defence-disputes"
+   "area": "regulatory-compliance-and-white-collar-defence"
   }
  ]
 };

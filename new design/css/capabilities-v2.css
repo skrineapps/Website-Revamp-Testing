@@ -224,7 +224,8 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 
 /* ---------- Dispute Resolution hub: a lighter, airier layout (.cv2-hub on the page) ---------- */
 /* overview: the first sentence as a large serif lead, the rest at a comfortable reading width */
-.cv2-hub .pa-overview-text { max-width: 68ch; font-size: 16px; line-height: 1.85; }
+/* no Key Contacts on the hub, so the overview runs the full width of the page */
+.cv2-hub .pa-overview-text { max-width: none; font-size: 16px; line-height: 1.85; }
 .cv2-hub .cv2-lead {
   display: block;
   max-width: 34ch;
@@ -730,3 +731,7 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .cv2-ins-more i { font-size: 11px; margin-left: 4px; transition: transform 0.25s var(--ease); }
 .cv2-ins-card:hover .cv2-ins-more i { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .cv2-ins-card, .cv2-ins-img img, .cv2-mt, .cv2-mt::before { transition: none; } }
+
+/* ---------- practice area / disputes page: a small note where the intro write-up is still to come ---------- */
+.cv2-intro-note { font-size: 13px; font-style: italic; color: var(--grey-500); }
+.cv2-intro-note::before { content: "\f05a"; margin-right: 6px; font: 900 11px "Font Awesome 6 Free"; font-style: normal; }
