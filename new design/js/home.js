@@ -399,6 +399,87 @@
     counters.forEach(function (c) { cio.observe(c); });
   }
 
+  /* ---------- Global Network: memberships & affiliations ----------
+     Plays on its own: while the panel is on screen it moves to the next
+     membership every 6s (the red marker glides to the name, the write-up
+     fades in, the dotted corner art washes in again). Clicking a name jumps
+     to it and the show carries on from there. */
+  var assoc = document.getElementById("nwAssoc");
+  if (assoc) {
+    var aTabs = Array.prototype.slice.call(assoc.querySelectorAll(".nwa-tab"));
+    var aPanels = aTabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var aCur = 0, aTimer = null, aSeen = false;
+    var A_DUR = 6000;
+    var aReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var aList = assoc.querySelector(".nwa-tabs");
+    var aMarker = assoc.querySelector(".nwa-marker");
+    var aArt = assoc.querySelector(".nwa-dots");
+    assoc.style.setProperty("--nwa-dur", A_DUR / 1000 + "s");
+
+    function aShow(i) {
+      if (i === aCur) return;
+      aTabs.forEach(function (t, k) {
+        var on = k === i;
+        t.classList.toggle("is-on", on);
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        aPanels[k].hidden = !on;
+        aPanels[k].classList.toggle("is-on", on);
+        aPanels[k].classList.remove("is-in");
+      });
+      void aPanels[i].offsetWidth;            // restart the fade-in
+      aPanels[i].classList.add("is-in");
+      if (aArt) { aArt.classList.remove("is-in"); void aArt.offsetWidth; aArt.classList.add("is-in"); }
+      aCur = i;
+      aMark();
+    }
+    // the red marker glides to the chosen name: down the side (laptop) or along the bottom (phone strip)
+    function aMark() {
+      if (!aMarker) return;
+      var t = aTabs[aCur];
+      var row = getComputedStyle(aList).flexDirection === "row";
+      aList.setAttribute("aria-orientation", row ? "horizontal" : "vertical");
+      if (row) {
+        aMarker.style.transform = "translateX(" + t.offsetLeft + "px)";
+        aMarker.style.width = t.offsetWidth + "px";
+        aMarker.style.height = "";
+        // keep the chosen name in view in the sideways strip
+        var l = t.offsetLeft - (aList.clientWidth - t.offsetWidth) / 2;
+        if (aList.scrollTo) aList.scrollTo({ left: l, behavior: aReduce ? "auto" : "smooth" });
+      } else {
+        aMarker.style.transform = "translateY(" + t.offsetTop + "px)";
+        aMarker.style.height = t.offsetHeight + "px";
+        aMarker.style.width = "";
+      }
+    }
+    aMark();
+    window.addEventListener("resize", aMark);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(aMark);
+
+    function aSchedule() {
+      clearTimeout(aTimer);
+      assoc.classList.toggle("is-cycling", aSeen);
+      if (!aSeen) return;
+      aTimer = setTimeout(function () { aShow((aCur + 1) % aTabs.length); aSchedule(); }, A_DUR);
+    }
+
+    aTabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { aShow(i); aSchedule(); });
+      t.addEventListener("keydown", function (e) {
+        var n = aTabs.length, to = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (i + 1) % n;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (i - 1 + n) % n;
+        if (to !== null) { e.preventDefault(); aShow(to); aTabs[to].focus(); aSchedule(); }
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        aSeen = entries[0].isIntersecting; aSchedule();
+      }, { threshold: 0.35 }).observe(assoc);
+    } else { aSeen = true; aSchedule(); }
+  }
+
   /* ---------- Global Network: dotted globe ---------- */
   var globe = document.getElementById("globe");
   if (globe && globe.getContext) {
