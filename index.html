@@ -125,38 +125,101 @@
             <p class="network-lead">Skrine is the exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.</p>
           </div>
 
+          <!-- statistics switched off (commented out, not deleted)
           <ul class="network-stats">
             <li><span class="ns-num"><span class="count-up" data-to="21000">21,000</span>+</span><span class="ns-label">lawyers</span></li>
             <li><span class="ns-num"><span class="count-up" data-to="100">100</span>+</span><span class="ns-label">countries</span></li>
             <li><span class="ns-num">1</span><span class="ns-label">point of contact</span></li>
           </ul>
+          -->
 
           <p class="network-body">Our membership positions us to seamlessly handle cross-border transactions and disputes, giving clients preferred access to in-depth experience worldwide — tapping into the best law practices and resources available internationally.</p>
 
-          <div class="network-desks">
-            <p class="nd-label">Regional Desks <span>Dedicated teams for inbound investment</span></p>
-            <div class="nd-cards" id="deskCards">
-              <a href="new%20design/china-desk.html" class="nd-card is-active" data-desk="china">
-                <span class="nd-region">East Asia</span>
-                <span class="nd-name">China Desk</span>
-                <span class="nd-local" lang="zh">中国服务组</span>
-                <span class="nd-go">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-              </a>
-              <a href="new%20design/india-desk.html" class="nd-card" data-desk="india">
-                <span class="nd-region">South Asia</span>
-                <span class="nd-name">India Desk</span>
-                <span class="nd-local">Indian investors &amp; businesses</span>
-                <span class="nd-go">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-              </a>
+          <!-- Memberships & affiliations: plays on its own, moving through the names and their write-ups.
+               The names cycle on their own until someone picks one. -->
+          <div class="nw-assoc" id="nwAssoc">
+            <div class="nwa-head">
+              <p class="nwa-eyebrow">Memberships &amp; Affiliations</p>
+              <p class="nwa-intro">Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.</p>
+            </div>
+
+            <div class="nwa-card">
+            <div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical">
+              <span class="nwa-marker" aria-hidden="true"></span>
+              <button type="button" role="tab" class="nwa-tab is-on" id="nwa-t-inta" aria-controls="nwa-p-inta" aria-selected="true"><span class="nwa-abbr">INTA</span><span class="nwa-cat">Intellectual Property</span></button>
+              <button type="button" role="tab" class="nwa-tab" id="nwa-t-iba" aria-controls="nwa-p-iba" aria-selected="false" tabindex="-1"><span class="nwa-abbr">IBA</span><span class="nwa-cat">Legal Profession</span></button>
+              <button type="button" role="tab" class="nwa-tab" id="nwa-t-lux" aria-controls="nwa-p-lux" aria-selected="false" tabindex="-1"><span class="nwa-abbr">Lux Laboris</span><span class="nwa-cat">Employment Law</span></button>
+              <button type="button" role="tab" class="nwa-tab" id="nwa-t-euro" aria-controls="nwa-p-euro" aria-selected="false" tabindex="-1"><span class="nwa-abbr">EuroCham</span><span class="nwa-cat">Trade &amp; Investment</span></button>
+              <button type="button" role="tab" class="nwa-tab" id="nwa-t-am" aria-controls="nwa-p-am" aria-selected="false" tabindex="-1"><span class="nwa-abbr">AmCham</span><span class="nwa-cat">Trade &amp; Investment</span></button>
+              <button type="button" role="tab" class="nwa-tab" id="nwa-t-aien" aria-controls="nwa-p-aien" aria-selected="false" tabindex="-1"><span class="nwa-abbr">AIEN</span><span class="nwa-cat">Energy</span></button>
+            </div>
+
+            <div class="nwa-panels">
+              <!-- corner art: a soft field of red dots that washes in from the corner with each membership -->
+              <div class="nwa-dots is-in" aria-hidden="true"></div>
+              <div class="nwa-panel is-on" role="tabpanel" id="nwa-p-inta" data-abbr="INTA" aria-labelledby="nwa-t-inta">
+                <h3 class="nwa-name">International Trademark Association</h3>
+                <p class="nwa-what">A global association dedicated to supporting trademarks and intellectual property professionals worldwide.</p>
+                <p class="nwa-why">Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions.</p>
+              </div>
+              <div class="nwa-panel" role="tabpanel" id="nwa-p-iba" data-abbr="IBA" aria-labelledby="nwa-t-iba" hidden>
+                <h3 class="nwa-name">International Bar Association</h3>
+                <p class="nwa-what">The world’s leading organisation of international legal practitioners, bar associations and law societies.</p>
+                <p class="nwa-why">Our membership strengthens our engagement with the international legal community, providing opportunities to exchange knowledge, collaborate with legal professionals worldwide and draw on global insights to support clients in cross-border transactions and disputes.</p>
+              </div>
+              <div class="nwa-panel" role="tabpanel" id="nwa-p-lux" data-abbr="Lux" aria-labelledby="nwa-t-lux" hidden>
+                <h3 class="nwa-name">Lux Laboris</h3>
+                <p class="nwa-what">An international network of independent law firms specialising in employment and labour law.</p>
+                <p class="nwa-why">Our membership connects us with a global network of employment law specialists, enabling us to provide clients with access to international employment law expertise and coordinated legal support on complex cross-border employment matters.</p>
+              </div>
+              <div class="nwa-panel" role="tabpanel" id="nwa-p-euro" data-abbr="EuroCham" aria-labelledby="nwa-t-euro" hidden>
+                <h3 class="nwa-name">European Chamber of Commerce and Industry in Malaysia</h3>
+                <p class="nwa-what">A leading platform fostering European-Malaysian business relations and trade.</p>
+                <!-- NOTE: the supplied copy said "Malaysia-US" here (repeated from AmCham); changed to Malaysia-Europe, please confirm -->
+                <p class="nwa-why">Our membership strengthens our connections with the European business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-Europe commercial and investment matters.</p>
+              </div>
+              <div class="nwa-panel" role="tabpanel" id="nwa-p-am" data-abbr="AmCham" aria-labelledby="nwa-t-am" hidden>
+                <h3 class="nwa-name">American Malaysian Chamber of Commerce</h3>
+                <p class="nwa-what">An organisation promoting trade, investment and business relations between Malaysia and the United States.</p>
+                <p class="nwa-why">Our membership provides opportunities to engage with the American business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-US commercial and investment matters.</p>
+              </div>
+              <div class="nwa-panel" role="tabpanel" id="nwa-p-aien" data-abbr="AIEN" aria-labelledby="nwa-t-aien" hidden>
+                <h3 class="nwa-name">Association of International Energy Negotiators</h3>
+                <p class="nwa-what">A global organisation bringing together professionals in the international energy industry.</p>
+                <p class="nwa-why">Our membership connects us with an international network of energy industry professionals and legal practitioners, providing access to specialised industry knowledge and global perspectives to support clients in navigating complex energy transactions and negotiations.</p>
+              </div>
+            </div>
+            <span class="nwa-bar" aria-hidden="true"></span>
             </div>
           </div>
         </div>
 
-        <div class="network-globe reveal" aria-hidden="true">
-          <canvas id="globe"></canvas>
-          <span class="globe-pin">Kuala Lumpur</span>
-          <span class="globe-pin globe-pin--desk" data-desk="china">China Desk</span>
-          <span class="globe-pin globe-pin--desk" data-desk="india">India Desk</span>
+        <!-- right column: the globe, then the Regional Desks under it -->
+        <div class="network-side">
+          <div class="network-globe reveal" aria-hidden="true">
+            <canvas id="globe"></canvas>
+            <span class="globe-pin">Kuala Lumpur</span>
+            <span class="globe-pin globe-pin--desk" data-desk="china">China Desk</span>
+            <span class="globe-pin globe-pin--desk" data-desk="india">India Desk</span>
+          </div>
+
+            <div class="network-desks reveal">
+              <p class="nd-label">Regional Desks <span>Dedicated teams for inbound investment</span></p>
+              <div class="nd-cards" id="deskCards">
+                <a href="new%20design/china-desk.html" class="nd-card is-active" data-desk="china">
+                  <span class="nd-region">East Asia</span>
+                  <span class="nd-name">China Desk</span>
+                  <span class="nd-local" lang="zh">中国服务组</span>
+                  <span class="nd-go">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+                <a href="new%20design/india-desk.html" class="nd-card" data-desk="india">
+                  <span class="nd-region">South Asia</span>
+                  <span class="nd-name">India Desk</span>
+                  <span class="nd-local">Indian investors &amp; businesses</span>
+                  <span class="nd-go">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </a>
+              </div>
+            </div>
         </div>
       </div>
     </section>
