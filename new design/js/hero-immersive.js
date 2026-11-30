@@ -13,7 +13,7 @@
      no scroll-through (a phone can't pin the hero), so it opens straight
      on the finished look, with no animation to wait for.
 
-   Value lines are quoted from skrine.com/profile/our-values.
+   Value lines: each value's tagline (VALUES below).
    After the third value the hero settles into the finished look (all three
    words, "Ingenuity." on the red band, the original tagline) and "Our Story"
    pulses once. Scrolling back up (or tapping a word) returns to the values.
@@ -38,10 +38,14 @@
   var IMG = BASE ? BASE.replace(/css\/themes\.css.*$/, "images/") : "new%20design/images/";
   var PHOTO = art[0];
   var ORIGIN = art[2];
+  // each value's tagline (firm copy, Nov 2026); were quotes from skrine.com/profile/our-values:
+  //   "We believe that wisdom comes from being open to learning."
+  //   "Just ‘good’ is never good enough — we strive for excellence in all that we do."
+  //   "We don’t believe in standing still."
   var VALUES = [
-    { zoom: 1.0, line: "We believe that wisdom comes from being open to learning." },
-    { zoom: 1.16, line: "Just ‘good’ is never good enough — we strive for excellence in all that we do." },
-    { zoom: 1.34, line: "We don’t believe in standing still." }
+    { zoom: 1.0, line: "Insight, judgment and experience for the right result" },
+    { zoom: 1.16, line: "Prepared for every challenge. Committed to every outcome." },
+    { zoom: 1.34, line: "Solutions for a world that never stays still" }
   ];
 
   /* ---------- build: a stage that holds everything, photo layers, light ---------- */
