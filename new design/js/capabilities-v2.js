@@ -30,7 +30,14 @@
   D.drList.forEach(function (r) { DR_LABEL[r.disputes || r.area || ""] = r.label; });
 
   var areaUrl = function (slug) { return "practice-area-v2.html?area=" + encodeURIComponent(slug); };
-  var disputesUrl = function (slug) { return "practice-area-v2.html?disputes=" + encodeURIComponent(slug); };
+  // var disputesUrl = function (slug) { return "practice-area-v2.html?disputes=" + encodeURIComponent(slug); };
+  // a practice area's disputes no longer have a page of their own: they sit on the practice
+  // area page (Our Work, Disputes box), so links go there; sector disputes keep their page
+  var disputesUrl = function (slug) {
+    var x = D.disputes[slug];
+    if (x && x.parentType === "practice" && AREA[x.parent] && AREA[x.parent].kind !== "hub") return areaUrl(x.parent) + "#our-work";
+    return "practice-area-v2.html?disputes=" + encodeURIComponent(slug);
+  };
   var sectorUrl = function (slug) { return "sector-v2.html?sector=" + encodeURIComponent(slug); };
   var parentOf = function (x) { return x.parentType === "sector" ? SECTOR[x.parent] : AREA[x.parent]; };
   var parentUrl = function (x) { return x.parentType === "sector" ? sectorUrl(x.parent) : areaUrl(x.parent); };
@@ -206,12 +213,24 @@
       return m ? { dir: m[1].trim(), area: m[2].trim(), tier: (m[3] || "").trim() } : { dir: String(t), area: "", tier: "" };
     });
   }
-  function recognitionSection(page, isDisputes) {
+  // one side's rankings: from its write-up, otherwise the directories that rank it
+  function recItems(groups, key) {
+    var r = rankingsOf(groups);
+    if (r.length) return r;
+    return (((key && REC[key]) || {}).directories || []).map(function (d) { return { dir: d, area: "", tier: "" }; });
+  }
+  // other: the page's disputes side, combined into the one Recognition (no repeats)
+  function recognitionSection(page, isDisputes, other) {
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
-    var rec = (key && REC[key]) || {};
-    var ranks = rankingsOf(page.groups);
-    var dirs = ranks.length ? [] : (rec.directories || []);
-    if (!ranks.length && !dirs.length) return null;
+    var items = recItems(page.groups, key);
+    if (other) {
+      var base = function (d) { return String(d).replace(/\s+\d{4}$/, "").toLowerCase(); };
+      recItems(other.groups, "litigation-and-arbitration").forEach(function (r) {
+        var dup = items.some(function (x) { return base(x.dir) === base(r.dir) && (!r.tier || (x.area === r.area && x.tier === r.tier)); });
+        if (!dup) items.push(r);
+      });
+    }
+    if (!items.length) return null;
 
     // a section like the others on the page (Our Work, Selected Matters): same heading, same width
     var sec = el("section", "pa-related cv2-rec reveal");
@@ -223,7 +242,6 @@
     sec.appendChild(head);
 
     // each ranking as an award badge: a laurel wreath round the band / tier, the directory below
-    var items = ranks.length ? ranks : dirs.map(function (d) { return { dir: d, area: "", tier: "" }; });
     if (items.length) {
       var badges = el("ul", "cv2-rec-badges");
       items.forEach(function (r) {
@@ -268,7 +286,7 @@
       stem(122, 242) + stem(-62, 58).replace("0 0 1", "0 0 1") +
       '<g fill="currentColor">' + out.join("") + "</g></svg>";
   })();
-  function addRecognition(root, page, isDisputes) { var s = recognitionSection(page, isDisputes); if (s) root.appendChild(s); }
+  function addRecognition(root, page, isDisputes, other) { var s = recognitionSection(page, isDisputes, other); if (s) root.appendChild(s); }
   // the write-up's sub-headings with their bullet points, as the site's expandable rows
   /* "Our Work" on a sector page: an editorial list (no numbers). A plain list gives one
      row per piece of work; a titled group gives a row headed by its title with its
@@ -361,7 +379,18 @@
      the wide column in the usual design; the narrow column carries the other side of the
      practice, i.e. on an advisory page its Disputes work, on a disputes page its Advisory
      work, with that side's Key Contacts and a link to its page. Replaces the red Disputes card. */
-  function addWork(root, page, label, other, otherLabel, otherHref) {
+  // opts.ownContacts: this page's Key Contacts go in its own (wide) box, not beside the overview
+  // opts.goText: the button at the foot of the narrow box
+  function teamBlock(page, cls) {
+    if (!page.contacts.length && !page.contactsNote) return null;
+    var box = el("div", "cv2-split-team" + (cls ? " " + cls : ""));
+    box.appendChild(el("p", "cv2-team-for", page.title));
+    box.appendChild(el("h3", "pa-section-title", "Key Contacts"));
+    box.appendChild(page.contacts.length ? teamList(page.contacts) : el("p", "cv2-intro-note", page.contactsNote));
+    return box;
+  }
+  function addWork(root, page, label, other, otherLabel, otherHref, opts) {
+    opts = opts || {};
     var mine = workGroups(page.groups || []);
     var theirs = other ? workGroups(other.groups || []) : [];
     var people = other ? (other.contacts || []) : [];
@@ -372,13 +401,17 @@
     // "Our Work" is the section heading above both boxes (like Recognition, Selected Matters);
     // each box is headed by its side: "Advisory" / "Disputes"
     var wrap = el("section", "cv2-work");
+    wrap.id = "our-work";
     wrap.appendChild(show(el("h2", "pa-section-title reveal", "Our Work")));
     var split = el("div", "cv2-split");
     wrap.appendChild(split);
-    if (mine.length) {
+    var myTeam = opts.ownContacts ? teamBlock(page) : null;
+    if (mine.length || myTeam) {
       var main = el("div", "cv2-split-main");
       // main.appendChild(el("p", "cv2-split-kind", label));   (small label: now the box heading)
-      main.appendChild(groupsSection(mine, label));
+      if (mine.length) main.appendChild(groupsSection(mine, label));
+      else main.appendChild(el("h3", "pa-section-title cv2-split-head", label));
+      if (myTeam) main.appendChild(myTeam);
       split.appendChild(main);
     } else {
       split.classList.add("cv2-split--solo");
@@ -388,19 +421,15 @@
     // side.appendChild(el("p", "cv2-split-kind", otherLabel));
     if (theirs.length) side.appendChild(groupsSection(theirs, otherLabel));
     else side.appendChild(el("h3", "pa-section-title cv2-split-head", otherLabel));
-    if (people.length) {
-      var box = el("div", "cv2-split-team");
-      box.appendChild(el("p", "cv2-team-for", other.title));
-      box.appendChild(el("h3", "pa-section-title", "Key Contacts"));
-      box.appendChild(teamList(people));
-      side.appendChild(box);
-    }
-    var go = el("a", "cv2-split-go", "Visit " + other.title + " ");
+    if (people.length) side.appendChild(teamBlock(other));
+    var go = el("a", "cv2-split-go", (opts.goText || "Visit " + other.title) + " ");
     go.href = otherHref;
     go.appendChild(icon("fa-solid fa-arrow-right"));
     side.appendChild(go);
     split.appendChild(show(side));
     root.appendChild(wrap);
+    // arriving from an old disputes link (…#our-work): the section is built after load, so scroll to it
+    if (location.hash === "#our-work") setTimeout(function () { wrap.scrollIntoView({ behavior: "smooth", block: "start" }); }, 300);
   }
 
   // "Banking and Finance Disputes →": the way from a practice area / sector to its disputes page
@@ -449,7 +478,8 @@
     root.appendChild(show(nav));
   }
   // overview text + side column (disputes link, contacts)
-  function body(root, page, side, overviewTitle) {
+  // noSide: overview full width, Key Contacts shown elsewhere (the Advisory box in Our Work)
+  function body(root, page, side, overviewTitle, noSide) {
     var cols = el("div", "pa-detail-cols");
     var ov = el("section", "pa-overview reveal");
     if (page.intro.length) {
@@ -466,7 +496,9 @@
     cols.appendChild(show(ov));
     // the side column: this page's own Key Contacts, named after the page
     var aside = el("aside", "cv2-side reveal");
-    if (page.contacts.length) {
+    if (noSide) {
+      // nothing beside the overview
+    } else if (page.contacts.length) {
       // a long list (more than 6) goes two per row, so the box doesn't run far below a short overview
       var box = el("div", "pa-team-box" + (page.contacts.length > 6 ? " cv2-team--two" : ""));
       box.appendChild(el("p", "cv2-team-for", page.title));
@@ -1201,8 +1233,17 @@
     return out;
   }
 
-  function addMatters(root, page, isDisputes, parentSlug) {
+  /* other: the page's disputes side. Its matters (write-up, else lawyer profiles; no stand-in
+     content) join the same carousel, alternating with the page's own, as red cards (.cv2-mt--disputes). */
+  function addMatters(root, page, isDisputes, parentSlug, other) {
     var list, note;
+    var theirs = [];
+    if (other) {
+      theirs = other.matters && other.matters.length
+        ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
+        : mattersFor(other, true, page.slug);
+      theirs.forEach(function (m) { m.disputes = true; });
+    }
     if (page.matters && page.matters.length) {
       // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
       list = page.matters.map(function (t) { return { text: t, area: page.title }; });
@@ -1217,19 +1258,32 @@
       list = key ? DEALS.filter(function (d) { return d.areas.indexOf(key) > -1; }).slice(0, 8).map(function (d) { return { text: d.title, area: "Transaction News", href: d.url }; }) : [];
       note = "Matters from Transaction News on skrine.com; card titles generated. Shown for design review.";
     }
-    if (!list.length) {
+    if (!list.length && !theirs.length) {
       list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
       note = "Example content for design review only.";
     }
     list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
     list = spreadTitles(list);
+    if (theirs.length) {
+      theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
+      theirs = spreadTitles(theirs);
+      // advisory and disputes in turn, up to 16 cards
+      var both = [];
+      for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
+        if (list[k]) both.push(list[k]);
+        if (theirs[k]) both.push(theirs[k]);
+      }
+      list = both.slice(0, 16);
+      note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
+    }
     var cards = list.map(function (m, i) {
-      var card = el("article", "cv2-mt");
+      var card = el("article", "cv2-mt" + (m.disputes ? " cv2-mt--disputes" : ""));
       var top = el("div", "cv2-mt-top");
       top.appendChild(el("span", "cv2-mt-no", String(i + 1).padStart(2, "0")));
       top.appendChild(el("h3", "cv2-mt-title", m.title));
       card.appendChild(top);
       card.appendChild(el("p", "cv2-mt-text", m.text));
+      if (m.disputes) card.appendChild(el("span", "cv2-mt-tag", "Disputes"));
       if (m.href) {
         var src = el("a", "cv2-mt-by cv2-mt-by--plain", "Read on skrine.com ");
         src.href = m.href;
@@ -1270,8 +1324,14 @@
   };
   var INSIGHTS_MAX = 10;
 
-  function addInsights(root, slug, isDisputes) {
+  // otherSlug: the page's disputes side; its own keys (not the general disputes ones) are added
+  function addInsights(root, slug, isDisputes, otherSlug) {
     var keys = INSIGHT_KEYS[slug] || (isDisputes ? INSIGHT_KEYS._disputes : null);
+    var extra = otherSlug && INSIGHT_KEYS[otherSlug];
+    if (extra) {
+      var mix = function (a, b) { return a.concat(b.filter(function (x) { return a.indexOf(x) < 0; })); };
+      keys = keys ? [mix(keys[0], extra[0]), mix(keys[1], extra[1])] : extra;
+    }
     if (!keys) return;
     var items = [];
     ALERTS.forEach(function (a) {
@@ -1332,6 +1392,9 @@
     var MOVED = { "white-collar-defence": "regulatory-compliance-and-white-collar-defence", "regulatory-compliance-and-white-collar-defence-disputes": "regulatory-compliance-and-white-collar-defence" };
     if (MOVED[aSlug] || MOVED[dSlug]) { location.replace(areaUrl(MOVED[aSlug] || MOVED[dSlug])); return; }
     var X = dSlug ? D.disputes[dSlug] : null;
+    // a practice area's disputes page is now part of the practice area page: go there (Our Work)
+    // (not the areas that sit only under Dispute Resolution, e.g. Civil Disputes: no advisory side, own page)
+    if (X && X.parentType === "practice" && AREA[X.parent] && AREA[X.parent].kind !== "hub") { location.replace(areaUrl(X.parent) + "#our-work"); return; }
     var A = aSlug ? AREA[aSlug] : null;
     var capCrumbs = [["Services", "capabilities-v2.html"], ["Practice Areas", "capabilities-v2.html"]];
 
@@ -1493,14 +1556,17 @@
       addHero(detail, A, false);
       // red Disputes card switched off (its work and contacts now sit in the Our Work split below)
       // body(detail, A, [A.disputes ? disputesLink(D.disputes[A.disputes]) : null]);
-      body(detail, A, []);
       // if (workGroups(A.groups).length) detail.appendChild(groupsSection(workGroups(A.groups), "Our Work"));
-      // Our Work split: Advisory wide, its Disputes side narrow
+      // One page for advisory and disputes: overview full width; Our Work split, Advisory wide
+      // (with this page's Key Contacts) and Disputes narrow (its contacts, a way to Dispute Resolution);
+      // Recognition, Selected Matters and Insights cover both
       var AX = A.disputes ? D.disputes[A.disputes] : null;
-      addWork(detail, A, "Advisory", AX, "Disputes", AX ? disputesUrl(AX.slug) : "");
-      addRecognition(detail, A, false);
-      addMatters(detail, A, false);
-      addInsights(detail, A.slug, A.kind === "disputes-only");
+      body(detail, A, [], null, !!AX);
+      addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
+        { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+      addRecognition(detail, A, false, AX);
+      addMatters(detail, A, false, undefined, AX);
+      addInsights(detail, A.slug, A.kind === "disputes-only", AX ? AX.slug : null);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
     } else {
       detail.appendChild(el("h1", "page-title", "Practice area not found"));
