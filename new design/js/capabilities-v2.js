@@ -113,9 +113,8 @@
     return show(b);
   }
 
-  /* Photos "Off" (html.pa-nophoto, the Photos pill): no banner photo; instead the
-     band of directory quotes used on the other practice area pages
-     (js/practice-recognition.js). No quotes for a page: no band. */
+  /* Directory recognition for each page (js/practice-recognition.js), keyed by the
+     recognition entry that covers it; shown in the Recognition section below. */
   var REC = window.SKRINE_PRACTICE_RECOGNITION || {};
   var REC_KEY = {
     "banking-and-finance": "banking-and-finance",
@@ -126,7 +125,12 @@
     "construction-engineering-projects-and-infrastructure": "construction-and-engineering",
     "employment": "employment",
     "arbitration-and-alternative-dispute-resolution": "litigation-and-arbitration",
-    "dispute-resolution": "litigation-and-arbitration"
+    "dispute-resolution": "litigation-and-arbitration",
+    "real-estate": "real-estate",
+    "tax-and-revenue": "tax-and-revenue",
+    "restructuring-and-insolvency": "restructuring-and-insolvency",
+    "fraud-and-asset-recovery": "fraud-and-asset-recovery",
+    "regulatory-compliance-and-white-collar-defence": "regulatory-compliance"
   };
   var NO_PHOTO = document.documentElement.classList.contains("pa-nophoto");
   function quoteBand(quotes) {
@@ -182,6 +186,89 @@
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
   }
   function addHero(root, page, isDisputes) { var h = heroFor(page, isDisputes); if (h) root.appendChild(h); }
+
+  /* ---------- Recognition: the rankings, as award badges ----------
+     Below Our Work, a section like the others: each ranking as a laurel badge (from a
+     "Recognition" group in the write-up, which is then left out of Our Work; otherwise
+     the directories that rank the practice). The directory quotes stay in their own
+     band at the top of the page (quoteBand). Only what the practice's own content
+     states: no individual rankings, which the write-ups do not give per practice.
+     Data: js/practice-recognition.js + the write-up. Disputes pages use the dispute
+     resolution entry. Nothing to show: no section. */
+  var REC_GROUP = /^(recognition|rankings?|awards? (and|&) rankings?)$/i;
+  function workGroups(groups) { return groups.filter(function (g) { return !(g.title && REC_GROUP.test(g.title)); }); }
+  function rankingsOf(groups) {
+    var out = [];
+    groups.forEach(function (g) { if (g.title && REC_GROUP.test(g.title)) out = out.concat(g.items); });
+    // "Chambers Asia-Pacific 2026: ranked, Real Estate (Malaysia); Band 3"
+    return out.map(function (t) {
+      var m = String(t).match(/^([^:]+):\s*(?:ranked,?\s*)?([^;]*?)(?:;\s*(.+))?\.?$/);
+      return m ? { dir: m[1].trim(), area: m[2].trim(), tier: (m[3] || "").trim() } : { dir: String(t), area: "", tier: "" };
+    });
+  }
+  function recognitionSection(page, isDisputes) {
+    var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
+    var rec = (key && REC[key]) || {};
+    var ranks = rankingsOf(page.groups);
+    var dirs = ranks.length ? [] : (rec.directories || []);
+    if (!ranks.length && !dirs.length) return null;
+
+    // a section like the others on the page (Our Work, Selected Matters): same heading, same width
+    var sec = el("section", "pa-related cv2-rec reveal");
+    sec.setAttribute("aria-labelledby", "recTitle");
+    var head = el("div", "pa-related-head");
+    var h = el("h2", "pa-section-title", "Recognition");
+    h.id = "recTitle";
+    head.appendChild(h);
+    sec.appendChild(head);
+
+    // each ranking as an award badge: a laurel wreath round the band / tier, the directory below
+    var items = ranks.length ? ranks : dirs.map(function (d) { return { dir: d, area: "", tier: "" }; });
+    if (items.length) {
+      var badges = el("ul", "cv2-rec-badges");
+      items.forEach(function (r) {
+        var li = el("li", "cv2-rec-badge" + (r.tier ? "" : " is-plain"));
+        var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
+        var medal = el("span", "cv2-rec-medal");
+        medal.innerHTML = LAUREL;
+        var mid = el("span", "cv2-rec-mid");
+        if (ym) mid.appendChild(el("span", "cv2-rec-year", ym[2]));
+        mid.appendChild(el("strong", "cv2-rec-tier", r.tier || "Ranked"));
+        medal.appendChild(mid);
+        li.appendChild(medal);
+        li.appendChild(el("span", "cv2-rec-dir", ym ? ym[1] : r.dir));
+        if (r.area) li.appendChild(el("span", "cv2-rec-area", r.area));
+        badges.appendChild(li);
+      });
+      sec.appendChild(badges);
+    }
+    return show(sec);
+  }
+  /* the laurel wreath: two branches of leaves round a circle, drawn once (an SVG string);
+     it takes the text colour, so the CSS sets it (red) */
+  var LAUREL = (function () {
+    var cx = 60, cy = 60, r = 47, out = [];
+    // slim leaves, alternately just outside and just inside the stem, leaning up the branch
+    function leaf(a, side, outer) {
+      var rad = a * Math.PI / 180, rr = r + (outer ? 3.2 : -3.2);
+      var x = cx + rr * Math.cos(rad), y = cy + rr * Math.sin(rad);
+      var rot = a + (side < 0 ? 1 : -1) * (outer ? 62 : 118);
+      return '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7" ry="2.4" transform="rotate(' + rot.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1) + ')"/>';
+    }
+    for (var i = 0; i < 9; i++) {
+      var a = 126 + i * 13.5;                        // left branch: from the foot up to near the top
+      out.push(leaf(a, -1, i % 2 === 0));
+      out.push(leaf(180 - a, 1, i % 2 === 0));       // the right branch, mirrored
+    }
+    var stem = function (a0, a1) {
+      var p = function (a) { var rad = a * Math.PI / 180; return (cx + r * Math.cos(rad)).toFixed(1) + " " + (cy + r * Math.sin(rad)).toFixed(1); };
+      return '<path d="M' + p(a0) + " A" + r + " " + r + " 0 0 1 " + p(a1) + '" fill="none" stroke="currentColor" stroke-width="1.4"/>';
+    };
+    return '<svg class="cv2-rec-laurel" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      stem(122, 242) + stem(-62, 58).replace("0 0 1", "0 0 1") +
+      '<g fill="currentColor">' + out.join("") + "</g></svg>";
+  })();
+  function addRecognition(root, page, isDisputes) { var s = recognitionSection(page, isDisputes); if (s) root.appendChild(s); }
   // the write-up's sub-headings with their bullet points, as the site's expandable rows
   /* "Our Work" on a sector page: an editorial list (no numbers). A plain list gives one
      row per piece of work; a titled group gives a row headed by its title with its
@@ -1223,7 +1310,8 @@
       heading(detail, crumbs, X.title, ways);
       addHero(detail, X, true);
       body(detail, X, [], "Overview");
-      if (X.groups.length) detail.appendChild(groupsSection(X.groups, "Our Work"));
+      if (workGroups(X.groups).length) detail.appendChild(groupsSection(workGroups(X.groups), "Our Work"));
+      addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
       // other disputes areas
@@ -1341,6 +1429,7 @@
       drWrap.appendChild(pv);
       sec.appendChild(drWrap);
       detail.appendChild(show(sec));
+      addRecognition(detail, A, false);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
     } else if (A) {
       document.title = A.title + " | Skrine";
@@ -1355,7 +1444,8 @@
       heading(detail, capCrumbs, A.title, note);
       addHero(detail, A, false);
       body(detail, A, [A.disputes ? disputesLink(D.disputes[A.disputes]) : null]);
-      if (A.groups.length) detail.appendChild(groupsSection(A.groups, "Our Work"));
+      if (workGroups(A.groups).length) detail.appendChild(groupsSection(workGroups(A.groups), "Our Work"));
+      addRecognition(detail, A, false);
       addMatters(detail, A, false);
       addInsights(detail, A.slug, A.kind === "disputes-only");
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
