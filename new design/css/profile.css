@@ -238,6 +238,49 @@
 
 /* experience tabs */
 .pf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+/* the phone dropdown for the same choice (hidden on wider screens) */
+.pf-pick { display: none; position: relative; margin-bottom: 20px; }
+.pf-pick-label { display: block; margin-bottom: 6px; font: 700 11.5px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey-500); }
+.pf-pick-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--grey-300);
+  border-radius: 14px;
+  background: var(--white);
+  font: 700 15.5px/1.35 var(--font-body);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pf-pick-text { flex: 1; min-width: 0; }
+.pf-pick-btn:focus-visible, .pf-pick.is-open .pf-pick-btn { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.pf-pick-caret { flex: none; font-size: 12px; color: var(--red); transition: transform 0.25s var(--ease); }
+.pf-pick.is-open .pf-pick-caret { transform: rotate(180deg); }
+/* the list opens right under the box */
+.pf-pick-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--grey-300), 0 18px 36px -18px rgba(0, 0, 0, 0.45);
+}
+.pf-pick-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px; border-radius: 10px; font: 600 15px/1.35 var(--font-body); color: var(--ink); cursor: pointer; }
+.pf-pick-opt:hover, .pf-pick-opt:focus { outline: none; background: var(--grey-100); }
+.pf-pick-opt[aria-selected="true"] { color: var(--red); }
+.pf-pick-count { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--grey-100); font: 700 12px var(--font-body); color: var(--grey-700); }
+.pf-pick-opt[aria-selected="true"] .pf-pick-count { background: var(--red-soft); color: var(--red); }
 .pf-tab {
   display: inline-flex;
   align-items: center;
@@ -502,8 +545,9 @@
   .pf-actions .btn--solid { overflow-wrap: anywhere; }
   .pf-nav-link { padding: 15px 12px; }
   .pf-nav-link::after { left: 12px; right: 12px; }
-  .pf-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 20px; padding: 0 16px 4px; scrollbar-width: none; }
-  .pf-tab { flex: none; }
+  /* phones: the practice-area pills give way to one dropdown (js/profile.js) */
+  .pf-pick ~ .pf-tabs { display: none; }
+  .pf-pick { display: block; }
   .pf-matter { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
   .pf-quotes { min-height: 0; }
   .pf-car-track { grid-auto-columns: 86%; column-gap: 14px; }

@@ -1657,3 +1657,27 @@ html.lenis, html.lenis body { height: auto; }
   }
   .hero-rosettes li:nth-child(2) img { box-shadow: none; }
 }
+
+/* ---------- phones: body paragraphs justified (as skrine.com), with hyphenation so the
+   spacing between words stays even. Only reading text: headings, labels, card titles,
+   centred intros, buttons and the footer keep their own alignment. ---------- */
+@media (max-width: 760px) {
+  main p:not([class]),
+  main li:not([class]) > p,
+  .ar-body p, .ar-body li,
+  .legal-body p, .legal-body li,
+  .page-intro,
+  .pa-overview-text, .pa-panel-text, .cv2-pv-text, .cv2-mt-text, .sw-text,
+  .pf-lede, .pf-matter p,
+  .deal-summary, .network-lead, .network-body, .nwa-intro, .nwa-what, .nwa-why,
+  .st-vc-body, .st-open-line,
+  .cr-hero-lead, .cr-join-lead, .jb-pane-lead,
+  .dk-lead, .dk-note,
+  .pub-spot-summary, .pd-desc,
+  .sub-intro p {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
