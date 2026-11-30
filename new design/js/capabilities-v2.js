@@ -357,6 +357,46 @@
     });
     return sec;
   }
+  /* "Our Work" split 70 / 30 (css/capabilities-v2.css .cv2-split): this page's own work keeps
+     the wide column in the usual design; the narrow column carries the other side of the
+     practice, i.e. on an advisory page its Disputes work, on a disputes page its Advisory
+     work, with that side's Key Contacts and a link to its page. Replaces the red Disputes card. */
+  function addWork(root, page, label, other, otherLabel, otherHref) {
+    var mine = workGroups(page.groups || []);
+    var theirs = other ? workGroups(other.groups || []) : [];
+    var people = other ? (other.contacts || []) : [];
+    if (!other || (!theirs.length && !people.length)) {
+      if (mine.length) root.appendChild(groupsSection(mine, "Our Work"));
+      return;
+    }
+    var split = el("div", "cv2-split");
+    if (mine.length) {
+      var main = el("div", "cv2-split-main");
+      main.appendChild(el("p", "cv2-split-kind", label));
+      main.appendChild(groupsSection(mine, "Our Work"));
+      split.appendChild(main);
+    } else {
+      split.classList.add("cv2-split--solo");
+    }
+    var side = el("aside", "cv2-split-side reveal");
+    side.setAttribute("aria-label", other.title);
+    side.appendChild(el("p", "cv2-split-kind", otherLabel));
+    if (theirs.length) side.appendChild(groupsSection(theirs, "Our Work"));
+    if (people.length) {
+      var box = el("div", "cv2-split-team");
+      box.appendChild(el("p", "cv2-team-for", other.title));
+      box.appendChild(el("h3", "pa-section-title", "Key Contacts"));
+      box.appendChild(teamList(people));
+      side.appendChild(box);
+    }
+    var go = el("a", "cv2-split-go", "Visit " + other.title + " ");
+    go.href = otherHref;
+    go.appendChild(icon("fa-solid fa-arrow-right"));
+    side.appendChild(go);
+    split.appendChild(show(side));
+    root.appendChild(split);
+  }
+
   // "Banking and Finance Disputes →": the way from a practice area / sector to its disputes page
   function disputesLink(x) {
     var a = el("a", "cv2-dlink");
@@ -1310,7 +1350,9 @@
       heading(detail, crumbs, X.title, ways);
       addHero(detail, X, true);
       body(detail, X, [], "Overview");
-      if (workGroups(X.groups).length) detail.appendChild(groupsSection(workGroups(X.groups), "Our Work"));
+      // if (workGroups(X.groups).length) detail.appendChild(groupsSection(workGroups(X.groups), "Our Work"));
+      // Our Work split: Disputes wide, its Advisory side narrow (not for areas sitting only under Dispute Resolution)
+      addWork(detail, X, "Disputes", X.parent !== "dispute-resolution" ? parent : null, "Advisory", parentUrl(X));
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
@@ -1443,8 +1485,13 @@
       }
       heading(detail, capCrumbs, A.title, note);
       addHero(detail, A, false);
-      body(detail, A, [A.disputes ? disputesLink(D.disputes[A.disputes]) : null]);
-      if (workGroups(A.groups).length) detail.appendChild(groupsSection(workGroups(A.groups), "Our Work"));
+      // red Disputes card switched off (its work and contacts now sit in the Our Work split below)
+      // body(detail, A, [A.disputes ? disputesLink(D.disputes[A.disputes]) : null]);
+      body(detail, A, []);
+      // if (workGroups(A.groups).length) detail.appendChild(groupsSection(workGroups(A.groups), "Our Work"));
+      // Our Work split: Advisory wide, its Disputes side narrow
+      var AX = A.disputes ? D.disputes[A.disputes] : null;
+      addWork(detail, A, "Advisory", AX, "Disputes", AX ? disputesUrl(AX.slug) : "");
       addRecognition(detail, A, false);
       addMatters(detail, A, false);
       addInsights(detail, A.slug, A.kind === "disputes-only");
