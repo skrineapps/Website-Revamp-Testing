@@ -85,7 +85,6 @@
   /* ---------- body + side ---------- */
   var body = document.getElementById("nwBody");
   A.fillBody(body, D.body);
-  if (fromListing) body.appendChild(el("p", "pf-src-note nw-summary-note", "Summary shown for design review; the full story comes across with the content."));
   // Chinese sections: tag the language so the right font and line breaking apply
   body.querySelectorAll("p, h2").forEach(function (n) { if (/[一-鿿]{4,}/.test(n.textContent)) n.lang = "zh"; });
 

@@ -581,7 +581,6 @@
     var foot = el("div", "pf-car-foot");
     var dots = el("div", "pf-car-dots");
     foot.appendChild(dots);
-    foot.appendChild(el("p", "pf-src-note", "Content from skrine.com, shown for design review."));
     car.appendChild(foot);
     nw.appendChild(car);
     if (olderIns.length) {

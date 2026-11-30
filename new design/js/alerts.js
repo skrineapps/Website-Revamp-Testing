@@ -284,6 +284,10 @@
   // alerts.html?q=… (from the site search): start with that search and show the list
   var startQ = new URLSearchParams(location.search).get("q");
   if (startQ) { searchEl.value = startQ; state.q = startQ; }
+  // alerts.html?topic=Transaction%20News (e.g. the home page's "All Transaction News"): start filtered by that topic
+  var askedTopic = (new URLSearchParams(location.search).get("topic") || "").trim().toLowerCase();
+  var startTopic = askedTopic && ALERTS.map(function (a) { return a.topic; }).filter(function (t) { return t && t.toLowerCase() === askedTopic; })[0];
+  if (startTopic) state.topic = startTopic;
   render();
-  if (startQ) setTimeout(function () { document.getElementById("archive").scrollIntoView({ behavior: "smooth" }); }, 300);
+  if (startQ || startTopic) setTimeout(function () { document.getElementById("archive").scrollIntoView({ behavior: "smooth" }); }, 300);
 })();

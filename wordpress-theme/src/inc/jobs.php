@@ -50,7 +50,8 @@ add_action( 'wp_head', function () {
 	if ( skrine_template_slug() !== 'job' ) {
 		return;
 	}
-	echo '<script>window.SKRINE_FORMS = ' . wp_json_encode( array( 'apply' => admin_url( 'admin-ajax.php' ) ) ) . ";</script>\n";
+	// merged with the other forms' settings (inc/forms.php), not replacing them
+	echo '<script>window.SKRINE_FORMS = Object.assign(window.SKRINE_FORMS || {}, ' . wp_json_encode( array( 'apply' => admin_url( 'admin-ajax.php' ) ) ) . ");</script>\n";
 } );
 
 /* ---------- Jobs → Applications ---------- */

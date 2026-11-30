@@ -868,7 +868,7 @@
     var foot = el("div", "cv2-car-foot");
     var dots = el("div", "cv2-car-dots");
     foot.appendChild(dots);
-    if (note) foot.appendChild(el("p", "cv2-src-note", note));
+    // (the small "where this content is from" note was removed: no review notes on the site)
     sec.appendChild(foot);
 
     /* one "page" = as many cards as fit; the arrows and dots move a page at a time.

@@ -272,10 +272,11 @@
   function remember(v) { try { sessionStorage.setItem(KEY, v); } catch (e) { /* storage blocked */ } }
   function recall() { try { var v = sessionStorage.getItem(KEY); return OPTIONS.indexOf(v) > -1 ? v : null; } catch (e) { return null; } }
 
+  // the switch pill was removed: Layout A (two columns) is shown. ?spot=b / ?spot=c in the address
+  // still opens the others for comparison, without being remembered.
   var asked = (new URLSearchParams(location.search).get("spot") || "").toLowerCase();
   if (OPTIONS.indexOf(asked) < 0) asked = null;
-  if (asked) remember(asked);
-  var current = asked || recall() || "a";
+  var current = asked || "a";
 
   var switchBtns = Array.prototype.slice.call(section.querySelectorAll("[data-sp]"));
   function showOption(key, fromUser) {
@@ -288,12 +289,6 @@
     switchBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.sp === key)); });
     // the carousel measures its width: let it re-measure now that it may be visible
     if (key === "c") window.dispatchEvent(new Event("resize"));
-    // keep ?spot= in the address, so the link can be shared (and the Design pill keeps it)
-    try {
-      var url = new URL(location.href);
-      url.searchParams.set("spot", key);
-      history.replaceState(null, "", url.href);
-    } catch (e) { /* file:// in some browsers */ }
   }
   switchBtns.forEach(function (b) {
     b.addEventListener("click", function () { remember(b.dataset.sp); showOption(b.dataset.sp, true); });

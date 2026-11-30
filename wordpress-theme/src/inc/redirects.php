@@ -187,6 +187,36 @@ function skrine_settings_page() {
 				</tr>
 			</table>
 
+			<h2>Website forms</h2>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><label for="skrine_enquiry_to">Send enquiries to</label></th>
+					<td>
+						<input type="text" class="regular-text" id="skrine_enquiry_to" name="skrine_enquiry_to" value="<?php echo esc_attr( get_option( 'skrine_enquiry_to', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
+						<p class="description">The Contact page form. Email address(es), separated by commas; empty = the site admin. Each enquiry is also kept under
+							<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=skrine_enquiry' ) ); ?>">Forms → Enquiries</a>.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="skrine_subscribe_to">Tell about new subscribers</label></th>
+					<td>
+						<input type="text" class="regular-text" id="skrine_subscribe_to" name="skrine_subscribe_to" value="<?php echo esc_attr( get_option( 'skrine_subscribe_to', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
+						<p class="description">The Subscribe page. Subscribers are listed under
+							<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=skrine_subscriber' ) ); ?>">Forms → Subscribers</a>.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Email delivery</th>
+					<td>
+						<p><?php echo esc_html( function_exists( 'skrine_mail_status' ) ? skrine_mail_status() : '' ); ?></p>
+						<?php $skrine_mail_err = get_option( 'skrine_mail_last_error', '' ); ?>
+						<?php if ( $skrine_mail_err ) : ?>
+							<p class="description" style="color:#b32d2e">Last sending error: <?php echo esc_html( $skrine_mail_err ); ?></p>
+						<?php endif; ?>
+					</td>
+				</tr>
+			</table>
+
 			<h2>Redirects from the old website</h2>
 			<p>Old skrine.com addresses are sent to the matching new page with a permanent redirect, so search rankings and saved links carry over.
 				Alerts, news stories, people, job openings, practice areas and sectors are matched automatically; everything else follows these rules.</p>

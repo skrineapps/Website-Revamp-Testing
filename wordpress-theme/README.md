@@ -67,3 +67,45 @@ py -3 wordpress-theme\tools\extract-homepage-content.py
   are editable, but adding a fourth desk needs a code change.
 - If the vendor's own News post type already uses the `/news-events/` URL, the two will clash.
   Change the slug in `inc/content-types.php` (`'news-events'`) and re-save Permalinks.
+
+## Website forms and email (structure in place, to finish before launch)
+
+Code: `src/inc/forms.php` (with `src/inc/jobs.php` for job applications). The design's own
+`new design/js/forms.js` sends each form to `admin-ajax.php`; WordPress tells it where through
+`window.SKRINE_FORMS` (printed in the page head).
+
+| Form | Page | WordPress action | Fields WordPress reads | Kept in wp-admin |
+|---|---|---|---|---|
+| Enquiry | `contact.html` | `skrine_enquiry` | name, email, phone, subject, message, pdpa | Forms → Enquiries |
+| Subscribe | `subscribe.html` | `skrine_subscribe` | first_name, last_name, company, email, pdpa | Forms → Subscribers |
+| Job application | `job.html` | `skrine_apply` | (see jobs.php) + CV | Jobs → Applications |
+
+Every submission: spam checks (security token, hidden trap field, minimum time on the form, 5 per hour
+per connection) → saved privately in wp-admin → emailed to the addresses in **Skrine → Settings →
+Website forms** (empty = the site admin) → `do_action( 'skrine_form_received', $form, $data, $post_id )`,
+the hook for a newsletter service or CRM later. Adding a form: add it to `skrine_form_specs()` and call
+`SkrineForms.wire(form, { action: "…" })` on the page.
+
+**Email delivery (SMTP).** Everything is sent with `wp_mail()`. Either install an SMTP plugin
+(WP Mail SMTP, FluentSMTP, Post SMTP) and set it up there, or add to `wp-config.php` (never the theme):
+
+```php
+define( 'SKRINE_SMTP_HOST',   'smtp.office365.com' );   // the firm's mail server
+define( 'SKRINE_SMTP_PORT',   587 );
+define( 'SKRINE_SMTP_SECURE', 'tls' );                  // 'tls', 'ssl' or ''
+define( 'SKRINE_SMTP_USER',   'website@skrine.com' );
+define( 'SKRINE_SMTP_PASS',   '…' );
+define( 'SKRINE_MAIL_FROM',      'website@skrine.com' );
+define( 'SKRINE_MAIL_FROM_NAME', 'Skrine' );
+```
+
+Skrine → Settings shows which of the two is in use, and the last sending error if there was one.
+
+**Still to decide / do:** the recipient addresses and the sending mailbox; where subscribers go (a
+newsletter service via `skrine_form_received`, or export from wp-admin); a confirmation email to new
+subscribers (double opt-in) if the newsletter service doesn't send one; and, if a page cache is used,
+exclude `contact.html` and `subscribe.html` from it (the security token is per visit).
+
+The Disclaimer, PDPA Notice and Subscribe pages are ordinary pages built from `new design/`
+(`disclaimer.html`, `pdpa-notice.html`, `subscribe.html`), so their wording is edited in WordPress
+like any other page.
