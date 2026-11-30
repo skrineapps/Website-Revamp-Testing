@@ -735,3 +735,9 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 /* ---------- practice area / disputes page: a small note where the intro write-up is still to come ---------- */
 .cv2-intro-note { font-size: 13px; font-style: italic; color: var(--grey-500); }
 .cv2-intro-note::before { content: "\f05a"; margin-right: 6px; font: 900 11px "Font Awesome 6 Free"; font-style: normal; }
+
+/* ---------- Key Contacts: more than 6 people go two per row (js: body() adds .cv2-team--two) ---------- */
+.cv2-team--two .pa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.cv2-team--two .pa-avatar { width: 38px; height: 38px; }
+.cv2-team--two .pa-team-name { font-size: 13px; }
+@media (max-width: 560px) { .cv2-team--two .pa-team { grid-template-columns: minmax(0, 1fr); } }

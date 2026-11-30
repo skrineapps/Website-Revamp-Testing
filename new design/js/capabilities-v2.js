@@ -334,7 +334,8 @@
     // the side column: this page's own Key Contacts, named after the page
     var aside = el("aside", "cv2-side reveal");
     if (page.contacts.length) {
-      var box = el("div", "pa-team-box");
+      // a long list (more than 6) goes two per row, so the box doesn't run far below a short overview
+      var box = el("div", "pa-team-box" + (page.contacts.length > 6 ? " cv2-team--two" : ""));
       box.appendChild(el("p", "cv2-team-for", page.title));
       box.appendChild(el("h2", "pa-section-title", "Key Contacts"));
       box.appendChild(teamList(page.contacts));
