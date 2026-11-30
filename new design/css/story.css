@@ -135,7 +135,7 @@
 .st-rail { position: relative; display: flex; justify-content: space-between; max-width: 380px; padding-top: 14px; }
 .st-rail::before,
 .st-rail::after { content: ""; position: absolute; left: 8px; right: 8px; top: 21px; height: 2px; background: var(--grey-300); }
-.st-rail::after { background: var(--red); transform-origin: left; transform: scaleX(var(--progress, 0)); transition: transform 0.5s var(--ease); }
+.st-rail::after { background: var(--red); transform-origin: left; transform: scaleX(var(--progress, 0)); }
 .st-rail li { position: relative; z-index: 1; }
 .st-rail-btn { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; }
 .st-rail li:first-child .st-rail-btn { align-items: flex-start; }
@@ -195,6 +195,50 @@
 .st-step p { max-width: 62ch; font-size: 17px; line-height: 1.85; color: var(--ink-soft); }
 .st-step p + p { margin-top: 12px; }
 .st-step strong { color: var(--red); font-family: var(--font-display); }
+/* word-by-word reveal (js/story.js): the words do the fading, so upcoming chapters are not dimmed twice */
+.st-steps.is-words .st-step { opacity: 1; }
+.st-steps.is-words .st-step.is-past { opacity: 0.6; }
+.st-steps.is-words .st-step:not(.is-active):not(.is-past) .st-when { opacity: 0.4; }
+.st-when { transition: opacity 0.4s var(--ease); }
+.st-w { transition: opacity 0.18s linear; }
+
+/* Pinned mode (js/story.js, screens wider than 900px): the section holds still while the scroll
+   writes each chapter in and then glides to the next. The script sets the section's height
+   (= how much scrolling the story takes). Without the script these wrappers do nothing. */
+.st-pin, .st-view { display: contents; }
+.st-chapters.is-pinned { display: block; padding: 0; margin-bottom: -10vh; /* the pinned frame's empty lower edge; let the next section start sooner */ }
+.st-chapters.is-pinned .st-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 110px);
+  align-items: center;
+  padding: calc(var(--sticky-top, var(--header-h)) + 16px) 0 16px;
+  transition: padding-top 0.4s var(--ease);
+}
+.st-chapters.is-pinned .st-chapters-sticky { position: static; }
+.st-chapters.is-pinned .st-view {
+  display: block;
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  /* room on the left so the enlarged active dot (and its ring) is not clipped; content stays in place */
+  margin-left: -24px;
+  padding-left: 24px;
+  /* soft fade at the top and bottom edges so chapters glide in and out rather than being cut */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.st-chapters.is-pinned .st-steps {
+  transform: translateY(var(--shift, 0px));
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1);
+  will-change: transform;
+}
+.st-chapters.is-pinned .st-steps::after,
+.st-chapters.is-pinned .st-rail::after { transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.25, 1); }
+.st-chapters.is-pinned .st-w { transition: opacity 0.3s linear; }
 
 /* =========================================================
    Founders: a typographic roll call of the five names.
