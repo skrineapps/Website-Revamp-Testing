@@ -369,19 +369,25 @@
       if (mine.length) root.appendChild(groupsSection(mine, "Our Work"));
       return;
     }
+    // "Our Work" is the section heading above both boxes (like Recognition, Selected Matters);
+    // each box is headed by its side: "Advisory" / "Disputes"
+    var wrap = el("section", "cv2-work");
+    wrap.appendChild(show(el("h2", "pa-section-title reveal", "Our Work")));
     var split = el("div", "cv2-split");
+    wrap.appendChild(split);
     if (mine.length) {
       var main = el("div", "cv2-split-main");
-      main.appendChild(el("p", "cv2-split-kind", label));
-      main.appendChild(groupsSection(mine, "Our Work"));
+      // main.appendChild(el("p", "cv2-split-kind", label));   (small label: now the box heading)
+      main.appendChild(groupsSection(mine, label));
       split.appendChild(main);
     } else {
       split.classList.add("cv2-split--solo");
     }
     var side = el("aside", "cv2-split-side reveal");
     side.setAttribute("aria-label", other.title);
-    side.appendChild(el("p", "cv2-split-kind", otherLabel));
-    if (theirs.length) side.appendChild(groupsSection(theirs, "Our Work"));
+    // side.appendChild(el("p", "cv2-split-kind", otherLabel));
+    if (theirs.length) side.appendChild(groupsSection(theirs, otherLabel));
+    else side.appendChild(el("h3", "pa-section-title cv2-split-head", otherLabel));
     if (people.length) {
       var box = el("div", "cv2-split-team");
       box.appendChild(el("p", "cv2-team-for", other.title));
@@ -394,7 +400,7 @@
     go.appendChild(icon("fa-solid fa-arrow-right"));
     side.appendChild(go);
     split.appendChild(show(side));
-    root.appendChild(split);
+    root.appendChild(wrap);
   }
 
   // "Banking and Finance Disputes →": the way from a practice area / sector to its disputes page

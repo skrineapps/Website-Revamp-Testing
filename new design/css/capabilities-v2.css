@@ -771,8 +771,10 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
    wide: this page's own work, same expandable rows as before;
    narrow: the other side of the practice (Disputes on an advisory page, Advisory on a
    disputes page) with its Key Contacts and a link to its page. Stacks on tablet / phone. */
+/* the section: "Our Work" heading over the two boxes */
+.cv2-work { margin-top: clamp(48px, 6vw, 80px); scroll-margin-top: calc(var(--header-h) + 24px); }
+.cv2-work > .pa-section-title { margin-bottom: 22px; }
 .cv2-split {
-  margin-top: clamp(48px, 6vw, 80px);
   display: grid;
   /* 60 / 40, the same grid as the Overview / Key Contacts row above (css/capabilities.css
      .pa-detail-cols), so the red container lines up with the Key Contacts box (was 7fr 3fr) */
@@ -810,7 +812,9 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .cv2-split-side .cv2-points, .cv2-split-side .cv2-points li { color: rgba(255, 255, 255, 0.92); text-align: left; -webkit-hyphens: manual; hyphens: manual; }
 .cv2-split-side .cv2-points li + li { margin-top: 10px; }
 .cv2-split-side .cv2-points li::before, .cv2-split-side .cv2-points li::marker { color: #fff; background-color: #fff; }
-.cv2-split-side .pa-section-title { font-size: clamp(22px, 1.9vw, 28px); }
+/* box headings, "Advisory" / "Disputes": the same size in both boxes */
+.cv2-split .pa-related-head .pa-section-title,
+.cv2-split-head { font-size: clamp(24px, 2.1vw, 30px); margin-bottom: 18px; }
 .cv2-split-side .pa-related-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .cv2-split-side .pa-rel-summary { padding: 14px 16px; gap: 10px; }
 .cv2-split-side .pa-rel-name { font-size: 14px; }
