@@ -209,6 +209,9 @@
     actions.appendChild(tel);
   }
   // vCard so people can save the contact straight to their phone
+  // "Save contact" switched off (commented out, not deleted): remove the /* */ here and
+  // the // before "actions2.appendChild(vc)" below to bring it back
+  /*
   var vc = el("button", "btn pf-vcard");
   vc.type = "button";
   vc.appendChild(icon("fa-solid fa-user-plus"));
@@ -227,9 +230,10 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
-  // second row: Save contact + Download profile, always together under email / phone
+  */
+  // second row: (Save contact +) Download profile, under email / phone
   var actions2 = el("div", "pf-actions-sub");
-  actions2.appendChild(vc);
+  // actions2.appendChild(vc);
   actions.appendChild(actions2);
 
   // Download profile (the partner's CV as a PDF). The files are supplied later, on WordPress:
