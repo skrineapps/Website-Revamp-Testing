@@ -93,6 +93,11 @@
     window.addEventListener("scroll", spy, { passive: true });
     window.addEventListener("resize", spy);
     spy();
+    // the page grows as images, fonts and the insight lists load; re-check then so the
+    // label isn't left on a section measured before the layout settled
+    window.addEventListener("load", spy);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(spy);
+    if ("ResizeObserver" in window) new ResizeObserver(spy).observe(document.body);
   }
 
   /* ---------- practice list: expand / collapse all ---------- */

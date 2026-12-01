@@ -70,7 +70,10 @@
   /* ---------- side card ---------- */
   document.getElementById("jbCardTitle").textContent = J.title;
   var facts = document.getElementById("jbCardFacts");
-  [["Location", place], ["Type", type], ["Apply by", "Online form below"]].forEach(function (f) {
+  // lawyer roles have no online form: candidates email HR (as on skrine.com)
+  var byEmail = J.group === "Lawyer";
+  // [["Location", place], ["Type", type], ["Apply by", "Online form below"]].forEach(function (f) {
+  [["Location", place], ["Type", type], ["Apply by", byEmail ? "Email hr@skrine.com" : "Online form below"]].forEach(function (f) {
     var d = el("div");
     d.appendChild(el("dt", null, f[0]));
     d.appendChild(el("dd", null, f[1]));
@@ -80,6 +83,22 @@
 
   /* ---------- application form ---------- */
   document.getElementById("jbApplyRole").textContent = J.title;
+  if (byEmail) {
+    // the side card is the only apply point: its button emails HR, and the
+    // Apply section below (form or email panel) is not shown at all
+    var mail = "mailto:hr@skrine.com?subject=" + encodeURIComponent("Application: " + J.title);
+    var cardBtn = document.querySelector(".jb-card-btn");
+    cardBtn.href = mail;
+    cardBtn.textContent = "Email your application ";
+    cardBtn.appendChild(A.icon("fa-regular fa-envelope"));
+    document.getElementById("apply").hidden = true;
+    // (earlier version: an email panel inside the Apply section)
+    // document.getElementById("jbEmailAddr").href = mail;
+    // document.getElementById("jbEmailBtn").href = mail;
+    // document.querySelector(".jb-steps").hidden = true;
+    // document.getElementById("jbForm").hidden = true;
+    // document.getElementById("jbEmail").hidden = false;
+  }
   if (J.group === "Pupil") document.getElementById("jbExpLabel").textContent = "Current stage";
   var form = document.getElementById("jbForm");
   var panes = form.querySelectorAll(".jb-pane");

@@ -186,6 +186,19 @@
   .jb-pane.is-current, .jb-done, .jb-done-icon { animation: none; }
 }
 
-.jb-steps[hidden], .jb-form[hidden], .jb-done[hidden] { display: none; }
+.jb-steps[hidden], .jb-form[hidden], .jb-done[hidden], .jb-email[hidden], .jb-apply[hidden] { display: none; }
+
+/* lawyer roles: apply by email instead of the form */
+.jb-email { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; margin-top: 26px; padding: 24px 26px; border-radius: 16px; background: #fbfbfb; border: 1px solid var(--grey-300); }
+.jb-email-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-size: 22px; }
+.jb-email-copy p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); text-align: left; }
+.jb-email-addr { display: inline-block; margin-top: 2px; font: 900 clamp(20px, 2vw, 26px) var(--font-display); color: var(--red); overflow-wrap: anywhere; border-bottom: 2px solid transparent; transition: border-color 0.2s; }
+.jb-email-addr:hover { border-color: var(--red); }
+.jb-email-copy .jb-email-note { margin-top: 6px; font-size: 14px; color: var(--grey-700); }
+@media (max-width: 760px) {
+  .jb-email { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; gap: 14px; }
+  .jb-email-icon { width: 46px; height: 46px; font-size: 19px; }
+  .jb-email-btn { justify-content: center; white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+}
 /* the reveal animation tilts wide blocks in 3D; keep that from widening the page on phones */
 .jb-main { overflow-x: clip; }

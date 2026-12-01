@@ -272,6 +272,15 @@
 .kit-panel h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; color: var(--ink); }
 .kit-panel p { margin-top: 14px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
 .kit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+/* phones: stack the buttons at one full width so labels sit on one line,
+   centred, instead of a wrapped label in an odd-sized pill */
+@media (max-width: 560px) {
+  /* thinner painted frame and panel padding so the panel has room on small phones */
+  .kit-painted { padding: 16px; }
+  .kit-panel { padding: 28px 22px; }
+  .kit-actions { flex-direction: column; align-items: stretch; }
+  .kit-actions .btn { width: 100%; justify-content: center; text-align: center; padding-left: 16px; padding-right: 16px; letter-spacing: 0.02em; }
+}
 
 .btn--ghost { border: 2px solid var(--ink); color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--white); }

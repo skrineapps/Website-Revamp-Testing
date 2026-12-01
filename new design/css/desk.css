@@ -281,6 +281,9 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 /* phones: the section bar crops anything below it (clip-path from the profile styles), which hid
    the "On this page" menu when it opened; let it show */
 @media (max-width: 760px) {
-  .dk-page .pf-nav { clip-path: none; box-shadow: none; background: transparent; }
+  /* .dk-page .pf-nav { clip-path: none; box-shadow: none; background: transparent; } */
+  /* html .dk-page outranks themes.css ".themed .pf-nav", whose 100vmax page-coloured shadow
+     (normally cropped by the clip-path removed here) otherwise painted over the whole page */
+  html .dk-page .pf-nav { clip-path: none; box-shadow: none; background: transparent; }
   .dk-jump-menu { z-index: 30; }
 }

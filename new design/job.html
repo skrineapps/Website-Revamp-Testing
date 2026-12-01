@@ -132,7 +132,8 @@
         <fieldset class="jb-pane is-current" data-pane="1">
           <legend class="jb-pane-title">Before you begin</legend>
           <p class="jb-pane-lead">By continuing, you agree that you have read Skrine&rsquo;s Personal Data Protection Notice for applicants and consent to the processing of your personal data in accordance with the Notice.</p>
-          <a class="jb-notice" href="#" onclick="return false;"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Personal Data Protection Notice <span>PDF</span></a>
+          <!-- <a class="jb-notice" href="#" onclick="return false;"> (was a placeholder) -->
+          <a class="jb-notice" href="docs/eng-bm-pdp-notice-pupil-and-attachment-students-29-may-2025.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Personal Data Protection Notice <span>PDF</span></a>
           <label class="jb-check">
             <input type="checkbox" id="jbConsent" required>
             <span class="jb-check-box" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
@@ -197,6 +198,17 @@
         <h3>Thank you, <span id="jbDoneName"></span>.</h3>
         <p>Your application for <strong id="jbDoneRole"></strong> has been received. Our HR team reviews every application; only shortlisted candidates will be contacted.</p>
         <a class="btn btn--outline" href="careers.html#join">See other roles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <!-- Lawyer roles: no online form; apply by email to HR (as on skrine.com) -->
+      <div class="jb-email" id="jbEmail" hidden>
+        <span class="jb-email-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+        <div class="jb-email-copy">
+          <p class="jb-email-lead">Please submit your application, with your CV, to</p>
+          <a class="jb-email-addr" id="jbEmailAddr" href="mailto:hr@skrine.com">hr@skrine.com</a>
+          <p class="jb-email-note">Only shortlisted candidates will be notified.</p>
+        </div>
+        <a class="btn btn--solid jb-email-btn" id="jbEmailBtn" href="mailto:hr@skrine.com">Email your application <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
     </section>
 
