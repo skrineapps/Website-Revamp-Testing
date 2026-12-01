@@ -106,6 +106,19 @@
 .cr-chapters a.is-active::after { transform: scaleX(1); }
 .cr-chapters .cr-chapters-join { margin-left: auto; color: var(--red); }
 .cr-chapters .cr-chapters-join::after { transform: scaleX(1); }
+/* phones: the bar scrolls sideways, so pin "Join us" to its right edge where it
+   is always visible; chapters slide under a short fade on its left */
+@media (max-width: 760px) {
+  .cr-chapters .cr-chapters-join {
+    position: sticky;
+    right: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding-left: 28px;
+    padding-right: var(--gutter);
+    background: linear-gradient(90deg, rgba(var(--canvas-rgb, 251, 251, 251), 0) 0, rgb(var(--canvas-rgb, 251, 251, 251)) 22px);
+  }
+  .cr-chapters .cr-chapters-join::after { left: 28px; right: var(--gutter); }
+}
 
 /* ---------- Chapters ---------- */
 .cr-chapter {
