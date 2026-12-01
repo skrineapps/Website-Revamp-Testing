@@ -44,6 +44,10 @@
   var disputesUrl = function (slug) {
     return disputesHome(D.disputes[slug]) || "practice-area-v2.html?disputes=" + encodeURIComponent(slug);
   };
+  // from the Dispute Resolution side (its list, tiles, "Other Areas of Dispute") an area of dispute
+  // opens its own disputes-only page, with no advisory work on it; from the practice area / sector
+  // itself the combined page (disputesUrl above) stays
+  var disputesPageUrl = function (slug) { return "practice-area-v2.html?disputes=" + encodeURIComponent(slug); };
   var parentOf = function (x) { return x.parentType === "sector" ? SECTOR[x.parent] : AREA[x.parent]; };
   var parentUrl = function (x) { return x.parentType === "sector" ? sectorUrl(x.parent) : areaUrl(x.parent); };
 
@@ -562,7 +566,8 @@
         t.appendChild(el("span", "cv2-drf-soon", "Coming soon"));
       } else {
         t = el("a", "cv2-drf-tile");
-        t.href = r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area);
+        // t.href = r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area);
+        t.href = r.disputes ? disputesPageUrl(r.disputes) : areaUrl(r.area);
         t.appendChild(el("span", "cv2-drf-name", r.label));
         t.appendChild(icon("fa-solid fa-arrow-right cv2-drf-arrow"));
       }
@@ -700,7 +705,8 @@
       if (x.kind === "hub") {
         right.appendChild(el("h3", "pa-side-title", "Areas of Dispute"));
         D.drList.filter(function (r) { return !r.pending; }).slice(0, PREVIEW_ROWS).forEach(function (r) {
-          ul.appendChild(linkRow(r.label, r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area)));
+          // ul.appendChild(linkRow(r.label, r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area)));
+          ul.appendChild(linkRow(r.label, r.disputes ? disputesPageUrl(r.disputes) : areaUrl(r.area)));
         });
         all.textContent = "View all " + D.drList.length + " areas of dispute ";
         all.href = areaUrl(x.slug);
@@ -1403,7 +1409,8 @@
     // a practice area's disputes page is now part of the practice area page: go there (Our Work)
     // and a sector's disputes page part of the sector page
     // (not the areas that sit only under Dispute Resolution, e.g. Civil Disputes: no advisory side, own page)
-    if (disputesHome(X)) { location.replace(disputesHome(X)); return; }
+    // if (disputesHome(X)) { location.replace(disputesHome(X)); return; }
+    // (switched off: Dispute Resolution now links here, to a disputes-only page)
     var A = aSlug ? AREA[aSlug] : null;
     var capCrumbs = [["Services", "capabilities-v2.html"], ["Practice Areas", "capabilities-v2.html"]];
 
@@ -1411,17 +1418,20 @@
       var parent = parentOf(X);
       document.title = X.title + " | Skrine";
       var isSector = X.parentType === "sector";
-      var crumbs = isSector ? [["Services", "capabilities-v2.html"], ["Sectors", "sectors-v2.html"], [parent.title, parentUrl(X)]]
-                            : capCrumbs.concat([[parent.title, parentUrl(X)]]);
+      // var crumbs = isSector ? [["Services", "capabilities-v2.html"], ["Sectors", "sectors-v2.html"], [parent.title, parentUrl(X)]]
+      //                       : capCrumbs.concat([[parent.title, parentUrl(X)]]);
+      // a disputes-only page, reached from Dispute Resolution: the crumbs lead back there
+      var crumbs = capCrumbs.concat([["Dispute Resolution", areaUrl("dispute-resolution")]]);
       // the two ways in to this page
       var ways = el("p", "cv2-ways");
       ways.appendChild(document.createTextNode("Also under "));
-      if (X.parent !== "dispute-resolution") {
-        var p1 = el("a", null, parent.title);
-        p1.href = parentUrl(X);
-        ways.appendChild(p1);
-        ways.appendChild(document.createTextNode("  ·  "));
-      }
+      // (the link to the advisory practice / sector is left off: this page is disputes only)
+      // if (X.parent !== "dispute-resolution") {
+      //   var p1 = el("a", null, parent.title);
+      //   p1.href = parentUrl(X);
+      //   ways.appendChild(p1);
+      //   ways.appendChild(document.createTextNode("  ·  "));
+      // }
       var p2 = el("a", null, "Dispute Resolution");
       p2.href = areaUrl("dispute-resolution");
       ways.appendChild(p2);
@@ -1430,13 +1440,16 @@
       body(detail, X, [], "Overview");
       // if (workGroups(X.groups).length) detail.appendChild(groupsSection(workGroups(X.groups), "Our Work"));
       // Our Work split: Disputes wide, its Advisory side narrow (not for areas sitting only under Dispute Resolution)
-      addWork(detail, X, "Disputes", X.parent !== "dispute-resolution" ? parent : null, "Advisory", parentUrl(X));
+      // addWork(detail, X, "Disputes", X.parent !== "dispute-resolution" ? parent : null, "Advisory", parentUrl(X));
+      // disputes only: no Advisory box
+      addWork(detail, X, "Disputes", null);
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
       // other disputes areas
       var all = D.drList.filter(function (r) { return !r.pending; }).map(function (r) {
-        return { slug: r.disputes || r.area, title: r.label, url: r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area) };
+        // return { slug: r.disputes || r.area, title: r.label, url: r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area) };
+        return { slug: r.disputes || r.area, title: r.label, url: r.disputes ? disputesPageUrl(r.disputes) : areaUrl(r.area) };
       });
       var nav = el("nav", "pa-others reveal");
       nav.setAttribute("aria-label", "Other areas of dispute");
@@ -1527,7 +1540,8 @@
           where = "Coming soon";
         } else {
           row = el("a", "cv2-dr-row");
-          href = row.href = r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area);
+          // href = row.href = r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area);
+          href = row.href = r.disputes ? disputesPageUrl(r.disputes) : areaUrl(r.area);
           row.appendChild(el("span", "cv2-dr-name", r.label));
           target = r.disputes ? D.disputes[r.disputes] : AREA[r.area];
           where = r.disputes && target.parent !== "dispute-resolution" ? "Part of " + parentOf(target).title : (r.area ? "Practice area" : "");
