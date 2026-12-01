@@ -341,18 +341,28 @@ function skrine_build_set( $set ) {
 }
 
 function skrine_deal_item( $p ) {
+	// lawyers: picked from People (one per line); deals entered earlier may hold "A · B · C"
+	$team = skrine_lines( skrine_meta( $p->ID, 'team' ) );
+	if ( count( $team ) === 1 && strpos( $team[0], '·' ) !== false ) {
+		$team = array_map( 'trim', explode( '·', $team[0] ) );
+	}
+	$date = skrine_meta( $p->ID, 'date' );
+	$date = $date && strtotime( $date ) ? wp_date( 'd M Y', strtotime( $date ) ) : skrine_meta( $p->ID, 'date_text' );
+	$sector = skrine_meta( $p->ID, 'sector' );
 	return array(
-		'sector'   => skrine_meta( $p->ID, 'sector' ),
-		'num'      => skrine_meta( $p->ID, 'figure' ),
-		'unit'     => skrine_meta( $p->ID, 'unit' ),
-		'label'    => skrine_meta( $p->ID, 'figure_label' ),
-		'headline' => $p->post_title,
-		'summary'  => $p->post_excerpt,
-		'team'     => skrine_meta( $p->ID, 'team' ),
-		'date'     => skrine_meta( $p->ID, 'date_text' ),
-		'img'      => skrine_thumb( $p->ID, 'full' ),
-		'client'   => skrine_meta( $p->ID, 'client' ),
-		'short'    => skrine_meta( $p->ID, 'list_sector' ),
+		'sector'     => $sector,
+		'valueLabel' => skrine_meta( $p->ID, 'value_label' ) ?: 'Deal value',
+		'num'        => skrine_meta( $p->ID, 'figure' ),
+		'unit'       => skrine_meta( $p->ID, 'unit' ),
+		'label'      => skrine_meta( $p->ID, 'figure_label' ),
+		'headline'   => $p->post_title,
+		'summary'    => $p->post_excerpt,
+		'practice'   => skrine_meta( $p->ID, 'practice' ) ?: $sector,
+		'team'       => implode( ' · ', array_filter( $team ) ),
+		'date'       => $date,
+		'img'        => skrine_thumb( $p->ID, 'full' ),
+		'client'     => skrine_meta( $p->ID, 'client' ),
+		'short'      => skrine_meta( $p->ID, 'list_sector' ),
 	);
 }
 

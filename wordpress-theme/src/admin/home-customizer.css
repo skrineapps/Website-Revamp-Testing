@@ -1,0 +1,26 @@
+/* the list control in Appearance → Customize → Home page */
+.sk-list { margin: 8px 0 10px; padding: 0; list-style: none; }
+.sk-row { margin: 0 0 6px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
+.sk-row.is-open { border-color: #8c8f94; }
+.sk-row-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 10px;
+  background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: #1d2327;
+}
+.sk-row-toggle:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.sk-grip { color: #8c8f94; cursor: move; }
+.sk-row-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+.sk-caret { color: #8c8f94; transition: transform .15s; }
+.sk-row.is-open .sk-caret { transform: rotate(180deg); }
+.sk-row-body { padding: 2px 12px 10px; border-top: 1px solid #f0f0f1; }
+.sk-field { margin: 10px 0 0; }
+.sk-label { display: block; margin-bottom: 4px; font-weight: 500; }
+.sk-hint { display: block; margin: 0 0 4px; color: #646970; font-size: 12px; font-style: italic; }
+.sk-field textarea { resize: vertical; }
+.sk-img { display: flex; align-items: center; justify-content: center; min-height: 70px; margin-bottom: 6px;
+  background: #f6f7f7 repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 14px 14px; border: 1px solid #dcdcde; border-radius: 3px; }
+.sk-img img { display: block; max-width: 100%; max-height: 120px; }
+.sk-img-none { color: #8c8f94; font-size: 12px; }
+.sk-row-tools { margin: 12px 0 0; padding-top: 8px; border-top: 1px solid #f0f0f1; font-size: 12px; }
+.sk-row-tools .button-link[disabled] { color: #a7aaad; cursor: default; }
+.sk-list-add .dashicons { margin-top: 3px; font-size: 16px; width: 16px; height: 16px; }
+.sk-list .ui-sortable-placeholder { visibility: visible !important; height: 38px; margin-bottom: 6px; border: 1px dashed #8c8f94; background: #f6f7f7; }

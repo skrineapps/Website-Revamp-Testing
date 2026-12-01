@@ -260,15 +260,16 @@
   }
 
   /* ---------- Awards: "18 partners individually ranked" list ---------- */
-  var noteBtn = document.querySelector(".award-note-btn");
-  if (noteBtn) {
+  // (any lead card can have one; in WordPress the cards are edited in the Customizer)
+  Array.prototype.forEach.call(document.querySelectorAll(".award-note-btn"), function (noteBtn) {
     var noteList = document.getElementById(noteBtn.getAttribute("aria-controls"));
+    if (!noteList) return;
     noteBtn.addEventListener("click", function () {
       var open = noteBtn.getAttribute("aria-expanded") !== "true";
       noteBtn.setAttribute("aria-expanded", String(open));
       noteList.hidden = !open;
     });
-  }
+  });
 
   /* ---------- Awards: firm awards rolodex ----------
      The current title rolls up and away, the next rolls in from below.

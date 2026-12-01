@@ -38,7 +38,8 @@ function skrine_page_content( $slug ) {
 		return;
 	}
 
-	$html = $post ? $post->post_content : '';
+	// the home page is built by the theme and filled from Appearance → Customize → Home page
+	$html = ( $post && 'home' !== $slug ) ? $post->post_content : '';
 	if ( trim( $html ) === '' ) {
 		$file = get_template_directory() . '/content/' . $slug . '.html';
 		$html = file_exists( $file ) ? file_get_contents( $file ) : '';
@@ -60,7 +61,7 @@ add_action( 'admin_notices', function () {
 		return;
 	}
 	$slug = (int) get_option( 'page_on_front' ) === $post->ID ? 'home' : $post->post_name;
-	if ( ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
+	if ( 'home' === $slug || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
 		return;
 	}
 	echo '<div class="notice notice-info"><p><strong>Skrine design page.</strong> Each block is one section of the page: edit the wording inside it (the menu is in Appearance → Menus, the footer in Appearance → Customize). '

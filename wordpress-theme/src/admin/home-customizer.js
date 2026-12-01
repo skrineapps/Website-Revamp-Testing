@@ -1,0 +1,149 @@
+/* Appearance → Customize → Home page
+ * - opening the Home page panel shows the home page in the preview
+ * - the list control: each item folds open, with its own fields; add, remove, drag to reorder,
+ *   pick images from the Media Library. Every change is saved into the hidden JSON field, which
+ *   refreshes the preview. */
+(function ($, api) {
+  "use strict";
+  var CFG = window.SKRINE_HOME_CUSTOMIZER || {};
+
+  // show the home page while the Home page panel is open
+  api.bind("ready", function () {
+    api.panel("skrine_home", function (panel) {
+      panel.expanded.bind(function (open) {
+        if (open && CFG.home && api.previewer.previewUrl() !== CFG.home) api.previewer.previewUrl.set(CFG.home);
+      });
+    });
+  });
+
+  function src(v, base) {
+    if (!v) return "";
+    return /^(https?:)?\/\//.test(v) ? v : base + String(v).replace(/^\//, "");
+  }
+
+  api.controlConstructor.skrine_list = api.Control.extend({
+    ready: function () {
+      var control = this;
+      var schema = control.params.schema || {};
+      var titleKey = control.params.titleField;
+      var base = control.params.base || "/";
+      var $list = control.container.find(".sk-list");
+      var items;
+      try { items = JSON.parse(control.setting.get() || "[]"); } catch (e) { items = []; }
+      if (!Array.isArray(items)) items = [];
+
+      function save() { control.setting.set(JSON.stringify(items)); }
+
+      function heading(item, i) {
+        var t = (titleKey && item[titleKey]) || "";
+        return t ? t : "Item " + (i + 1);
+      }
+
+      function field(item, key, def, $row) {
+        var label = def[0], type = def[1];
+        var $f = $('<p class="sk-field"></p>');
+        var id = control.id + "-" + key + "-" + Math.random().toString(36).slice(2, 8);
+        $f.append($('<label class="sk-label"></label>').attr("for", id).text(label));
+        var val = item[key] == null ? "" : item[key];
+
+        if (type === "image") {
+          var $prev = $('<span class="sk-img"></span>');
+          var draw = function () {
+            $prev.empty();
+            if (item[key]) $prev.append($("<img alt=\"\">").attr("src", src(item[key], base)));
+            else $prev.append('<span class="sk-img-none">No image</span>');
+          };
+          draw();
+          var $pick = $('<button type="button" class="button"></button>').text(val ? "Change" : "Choose image").attr("id", id);
+          var $clear = $('<button type="button" class="button-link sk-clear">Remove</button>');
+          $pick.on("click", function () {
+            var frame = wp.media({ title: label, library: { type: "image" }, multiple: false, button: { text: "Use this image" } });
+            frame.on("select", function () {
+              var a = frame.state().get("selection").first().toJSON();
+              item[key] = a.url;
+              if (a.width) { item.width = a.width; item.height = a.height; }
+              if (!item.alt && schema.alt && a.alt) { item.alt = a.alt; $row.find("[data-key=alt]").val(a.alt); }
+              draw(); $pick.text("Change"); save();
+            });
+            frame.open();
+          });
+          $clear.on("click", function () { item[key] = ""; delete item.width; delete item.height; draw(); $pick.text("Choose image"); save(); });
+          $f.append($prev, $('<span class="sk-img-btns"></span>').append($pick, " ", $clear));
+          return $f;
+        }
+
+        var $in;
+        if (type === "textarea") $in = $('<textarea rows="4"></textarea>');
+        else if (type === "select") {
+          $in = $("<select></select>");
+          $.each(def[2] || {}, function (k, v) { $in.append($("<option></option>").attr("value", k).text(v)); });
+          if (!val) val = Object.keys(def[2] || {})[0] || "";
+        } else $in = $('<input type="text">');
+        $in.attr({ id: id, "data-key": key }).addClass("widefat").val(val);
+        $in.on(type === "select" ? "change" : "input", function () {
+          item[key] = $in.val();
+          if (key === titleKey) $row.find(".sk-row-title").first().text(heading(item, $row.index()));
+          save();
+        });
+        if (key === "names") $f.append('<span class="sk-hint">One per line: Name | profile link (the link is optional).</span>');
+        if (type === "url") $f.append('<span class="sk-hint">A page of this site (e.g. people.html) or a full address.</span>');
+        return $f.append($in);
+      }
+
+      function render() {
+        $list.empty();
+        items.forEach(function (item, i) {
+          var $row = $('<li class="sk-row"></li>');
+          var $head = $('<div class="sk-row-head"></div>');
+          var $toggle = $('<button type="button" class="sk-row-toggle" aria-expanded="false"></button>')
+            .append('<span class="dashicons dashicons-menu sk-grip" aria-hidden="true" title="Drag to reorder"></span>')
+            .append($('<span class="sk-row-title"></span>').text(heading(item, i)))
+            .append('<span class="dashicons dashicons-arrow-down-alt2 sk-caret" aria-hidden="true"></span>');
+          var $body = $('<div class="sk-row-body" hidden></div>');
+          $toggle.on("click", function () {
+            var open = $body.prop("hidden");
+            $body.prop("hidden", !open); $toggle.attr("aria-expanded", open ? "true" : "false"); $row.toggleClass("is-open", open);
+          });
+          $.each(schema, function (key, def) { $body.append(field(item, key, def, $row)); });
+          var $tools = $('<p class="sk-row-tools"></p>');
+          $('<button type="button" class="button-link">Move up</button>').prop("disabled", i === 0)
+            .on("click", function () { move(i, i - 1); }).appendTo($tools);
+          $tools.append(" · ");
+          $('<button type="button" class="button-link">Move down</button>').prop("disabled", i === items.length - 1)
+            .on("click", function () { move(i, i + 1); }).appendTo($tools);
+          $tools.append(" · ");
+          $('<button type="button" class="button-link button-link-delete">Delete</button>').on("click", function () {
+            if (!window.confirm('Delete "' + heading(item, i) + '"?')) return;
+            items.splice(i, 1); save(); render();
+          }).appendTo($tools);
+          $body.append($tools);
+          $list.append($row.append($head.append($toggle), $body));
+        });
+      }
+
+      function move(from, to) {
+        if (to < 0 || to >= items.length) return;
+        items.splice(to, 0, items.splice(from, 1)[0]); save(); render();
+        $list.children().eq(to).find(".sk-row-toggle").trigger("click");
+      }
+
+      $list.sortable({
+        handle: ".sk-grip", axis: "y",
+        update: function () {
+          var order = $list.children().map(function () { return $(this).data("i"); }).get();
+          items = order.map(function (i) { return items[i]; }); save(); render();
+        },
+        start: function () { $list.children().each(function (i) { $(this).data("i", i); }); }
+      });
+
+      control.container.find(".sk-list-add").on("click", function () {
+        var item = {};
+        $.each(schema, function (k, def) { item[k] = def[1] === "select" ? Object.keys(def[2] || {})[0] || "" : ""; });
+        items.push(item); save(); render();
+        $list.children().last().find(".sk-row-toggle").trigger("click").focus();
+      });
+
+      render();
+    }
+  });
+})(jQuery, wp.customize);

@@ -1,32 +1,49 @@
 # Skrine WordPress theme — proof of concept
 
-The new homepage as a WordPress theme. It loads the design's own CSS/JS from
-`new design/`, so it looks the same as `index.html`, and **every homepage section is editable**.
+The new website as a WordPress theme. It loads the design's own CSS/JS, so it looks the same as
+`index.html` and the pages in `new design/`, and the content is edited in wp-admin.
 
-## Where things are edited
+## The home page: Appearance > Customize > Home page
 
-| Homepage section | Edit in |
+The whole home page is edited in the Customizer, with a **live preview** beside the fields; nothing is
+public until **Publish** (you can also *Save draft* or *Schedule*). Shortcuts: **Skrine > Home page** in the
+admin menu, or the button on the home page's own edit screen. Every field starts with the design's
+wording (`content/home-defaults.json`, written by the build from `index.html`).
+
+| Section | What can be edited |
 |---|---|
-| Section headings, button text and links | Appearance > Customize > **Skrine Pages** > (section) |
-| Hero: background image, tagline, buttons, award badges | Customize > Skrine Pages > **Hero** |
-| Legal Updates cards | **Legal Updates** menu (headline, category label, card image, date, link) |
-| Deals & Transactions | **Deals** menu (headline, figure, sector, summary, team, background image, list labels, position) |
-| In the Spotlight | **Spotlight** menu (title, publication or alert, cover/photo, date, link, large card, position) |
-| News & Events | **News** menu (title, story, summary, category, image) |
-| Global Network: text, figures, regional desks, logo | Customize > Skrine Pages > **Global Network** |
-| Awards: headline cards, banner | Customize > Skrine Pages > **Awards** |
-| Awards: row of smaller awards | **Awards** menu (name, source and year, logo, position) |
-| Footer: logo, social links, legal links | Customize > Skrine Pages > **Footer** |
-| **Alerts** list page (`/alerts/`) and each alert's page (`/alerts/<name>/`) | **Alerts** menu: title, article (headings become "On this page"), summary, topic, series label, practice, authors, footnotes, optional photo |
-| Alerts page intro, Subscribe box, disclaimer under each alert | Customize > Skrine Pages > **Alerts pages** |
+| **Hero** | Background photo (empty = Design 1's painting), photo focus, the line above the headline, the tagline for each value (Wisdom / Fortitude / Ingenuity), the closing line, both buttons, and the award badges (add, remove, reorder, image, description, optional link) |
+| **Global Network** | Small label, heading, the write-up beside the Lex Mundi logo, the paragraph under it, and **Memberships & Affiliations** (add, remove, reorder; short name, area, full name, what it is, what it means for clients). The globe and Regional Desks are part of the design. |
+| **Cases & Transactions** | Heading, line under it and the button. The deals themselves are in the **Deals** menu: headline, summary, background photo, sector tag, date, value label, figure, unit, words under the figure, practice area(s), lawyers (picked from People), the client and tag in the list, and their order. Add or delete deals there. |
+| **In the Spotlight** | Heading only. The cards are always the latest Alerts and the latest Publications (newest first); nothing to pick. |
+| **Awards** | Heading and intro; the **lead cards** (badge, directory, big number, list, the optional note and the names that open under it, one per line as `Name \| profile link`); the **firm awards** that roll over (award, full name, year, who gave it); and the **individually ranked lawyers** (name, ranking, directory, practice area, cut-out photo, profile link). All add / remove / reorder. |
 
-(The Customize panel was called "Homepage" in earlier versions; it is now **Skrine Pages**.)
+**Image requirements** (also shown beside each image field):
+
+- Hero background: at least **2400 × 1350 px**, landscape (16:9 or wider), JPG under about 600 KB; the subject
+  on the right half, as the headline sits on the left; no words in the picture; leave room round the subject, as
+  it zooms in slowly.
+- Deal background: at least **1600 × 1000 px**, landscape, JPG under 400 KB.
+- Award badges: PNG with a transparent background, about 320 px tall, under 150 KB.
+- Individually ranked photos: cut-out PNG (transparent background), at least 400 px tall.
+
+## Other pages
+
+| Page / content | Edit in |
+|---|---|
+| **Alerts** list page and each alert's page | **Alerts** menu: title, article (headings become "On this page"), summary, topic, series label, practice, authors, footnotes, optional photo |
+| Publications, News, Upcoming Events, People, Jobs | Their own menus |
+| Other pages' wording | Pages > (page) > Edit: one Custom HTML block per section |
+| Menu | Appearance > Menus |
+| Footer | Appearance > Customize |
 
 Layout, colours, fonts and animations stay in the code, so edits can't break the design.
 
 The Alerts pages are drawn by the design's own `alerts.js` and `alert-page.js`; WordPress hands them the
 alerts in the same shape as `alerts-data.js` / `alerts-full-data.js` (see `inc/alerts.php`). The small
-adjustments the build makes to the theme's copies of the scripts are listed in `tools/js-patches.json`.
+adjustments the build makes to the theme's copies of the scripts are in `build.js` (`patch(...)`, and the
+home.js path fixes) and `tools/js-patches.json`; the build stops if a script has changed so a fix no longer fits.
+The home page's editable spots are found in `index.html` by `tools/home-editable.js`.
 
 ## Build
 
@@ -48,8 +65,8 @@ py -3 wordpress-theme\tools\extract-homepage-content.py
 
 1. Appearance > Themes > Add New Theme > Upload Theme > `skrine-theme.zip` > Install
    (if the theme is already installed, choose **Replace current with uploaded**). Activate it.
-2. Tools > **Import Skrine Content** > Import content. Fills News, Legal Updates, Deals, Spotlight, Awards
-   and Alerts with the design's current content, images included. Safe to run again; existing items are skipped.
+2. Tools > **Import Skrine Content** > Import content. Fills News, Deals, Alerts,
+   Publications, People and Jobs with the design's current content, images included. Safe to run again; existing items are skipped.
 3. View the site and compare with `index.html` and `alerts.html`.
    (Web addresses for new page types refresh automatically after a theme update; if a page ever shows
    "not found", Settings > Permalinks > Save Changes fixes it.)
@@ -62,7 +79,6 @@ py -3 wordpress-theme\tools\extract-homepage-content.py
 - Alerts: the design has the full article for 5 of the 96 alerts; the other 91 show their summary until the
   full text is pasted in.
 - A lawyer's name on an alert links to `/profile/?p=…`, which is not built yet.
-- The homepage "Legal Updates" carousel is still its own list; it is not yet filled from Alerts automatically.
 - The three regional desks (China, India, MENA) are tied to fixed points on the globe; their text and links
   are editable, but adding a fourth desk needs a code change.
 - If the vendor's own News post type already uses the `/news-events/` URL, the two will clash.
