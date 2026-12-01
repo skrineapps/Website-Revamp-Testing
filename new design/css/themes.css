@@ -668,6 +668,19 @@ html.skin-9 .hero-shade {
     linear-gradient(180deg, rgba(var(--canvas-rgb), 0.5) 0%, rgba(var(--canvas-rgb), 0) 22%),
     radial-gradient(44% 58% at 70% 50%, rgba(var(--canvas-rgb), 0.82) 0%, rgba(var(--canvas-rgb), 0.55) 50%, rgba(var(--canvas-rgb), 0) 100%);
 }
+/* phones: the words run the full width, from a quarter of the way down to the foot, over the
+   busiest part of the painting (the pool above sits on the right, for laptops). A wash behind
+   that whole band, lighter at the top so the clock tower still shows */
+@media (max-width: 760px) {
+  html.skin-9 .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(var(--canvas-rgb), 0.35) 0%,
+      rgba(var(--canvas-rgb), 0.5) 16%,
+      rgba(var(--canvas-rgb), 0.84) 30%,
+      rgba(var(--canvas-rgb), 0.86) 75%,
+      rgba(var(--canvas-rgb), 0.94) 100%);
+  }
+}
 
 /* =========================================================
    Design 1 (Arches, .skin-2.skin-2-5)
@@ -725,6 +738,29 @@ html.skin-2.skin-2-5 {
    (at the end of the button row they sat on the red ribbon and got lost) */
 .skin-2-5 .hero-foot { justify-content: flex-start; }
 .skin-2-5 .hero-rosettes { flex-basis: 100%; }
+
+/* Hero award badges on phones / tablets, Design 1: they land on the deep red ribbon, where
+   the navy Chambers rosette disappears. The badges keep their own colours (licensed marks:
+   not recoloured), with no tile: instead the foot of the artwork fades softly into the page
+   grey, so the ribbon sweeps through the hero and dissolves before the badge row.
+   (Tried and dropped: the Chambers rosette turned white, which recolours a licensed mark.)
+@media (max-width: 1024px) {
+  .skin-2-5 .hero-rosettes li:nth-child(1) img { filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25)); }
+  .skin-2-5 .hero-rosettes li:nth-child(2) img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(0, 0, 0, 0.5); }
+}
+*/
+@media (max-width: 1024px) {
+  html.skin-2-5.imm .v9-stage::after {
+    top: 0;
+    height: auto;
+    background: linear-gradient(180deg,
+      rgba(var(--canvas-rgb), 0) 0%,
+      rgba(var(--canvas-rgb), 0) 58%,
+      rgba(var(--canvas-rgb), 0.72) 68%,
+      rgba(var(--canvas-rgb), 0.93) 75%,
+      var(--canvas) 100%);
+  }
+}
 
 /* =========================================================
    Home hero buttons: greys instead of red, in every design.

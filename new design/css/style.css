@@ -40,7 +40,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+/* nothing may widen the page sideways. Phones ignore overflow-x on body alone: a section
+   mid slide-in (tilted, shifted right) made the page wider than the screen, and the fixed
+   header / menu stretched with it (close button and arrows cut off). Clipped at the root;
+   "clip" (not "hidden") so body does not become a scroll box and sticky still works. */
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); overflow-x: clip; }
 
 body {
   margin: 0;
@@ -49,7 +53,8 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--white);
-  overflow-x: hidden;
+  /* overflow-x: hidden; */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1643,7 +1648,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
 /* phones / tablets: the hero badges can land on the red of the artwork, where the dark
-   Chambers rosette disappears; each sits on a small frosted white tile instead */
+   Chambers rosette disappears; each sits on a small frosted white tile instead.
+   Switched off (the white tiles looked odd): no tile in Design 2 (the light wash behind the
+   hero words covers the badges); Design 1 puts them straight on its red ribbon, see
+   css/themes.css "Hero award badges on phones". */
+/*
 @media (max-width: 1024px) {
   .hero-rosettes li {
     display: grid;
@@ -1657,6 +1666,7 @@ html.lenis, html.lenis body { height: auto; }
   }
   .hero-rosettes li:nth-child(2) img { box-shadow: none; }
 }
+*/
 
 /* ---------- phones: body paragraphs justified (as skrine.com), with hyphenation so the
    spacing between words stays even. Only reading text: headings, labels, card titles,
