@@ -723,6 +723,8 @@
 
 .awards-head { margin-bottom: clamp(40px, 5vw, 64px); }
 .eyebrow--foil { color: rgba(255, 255, 255, 0.8); }
+/* the themes' grey eyebrow (.themed .eyebrow) was winning here, leaving "Recognition" dark on the red band */
+.themed .awards .eyebrow--foil { color: rgba(255, 255, 255, 0.72); }
 .awards-title {
   font-family: var(--font-display);
   font-weight: 900;
