@@ -31,14 +31,19 @@
 
   var areaUrl = function (slug) { return "practice-area-v2.html?area=" + encodeURIComponent(slug); };
   // var disputesUrl = function (slug) { return "practice-area-v2.html?disputes=" + encodeURIComponent(slug); };
-  // a practice area's disputes no longer have a page of their own: they sit on the practice
-  // area page (Our Work, Disputes box), so links go there; sector disputes keep their page
-  var disputesUrl = function (slug) {
-    var x = D.disputes[slug];
-    if (x && x.parentType === "practice" && AREA[x.parent] && AREA[x.parent].kind !== "hub") return areaUrl(x.parent) + "#our-work";
-    return "practice-area-v2.html?disputes=" + encodeURIComponent(slug);
-  };
+  // a practice area's or sector's disputes no longer have a page of their own: they sit on the
+  // practice area / sector page (Our Work, Disputes box), so links go there. Areas only under
+  // Dispute Resolution (e.g. Civil Disputes) keep their page.
   var sectorUrl = function (slug) { return "sector-v2.html?sector=" + encodeURIComponent(slug); };
+  function disputesHome(x) {
+    if (!x) return null;
+    if (x.parentType === "sector" && SECTOR[x.parent]) return sectorUrl(x.parent) + "#our-work";
+    if (x.parentType === "practice" && AREA[x.parent] && AREA[x.parent].kind !== "hub") return areaUrl(x.parent) + "#our-work";
+    return null;
+  }
+  var disputesUrl = function (slug) {
+    return disputesHome(D.disputes[slug]) || "practice-area-v2.html?disputes=" + encodeURIComponent(slug);
+  };
   var parentOf = function (x) { return x.parentType === "sector" ? SECTOR[x.parent] : AREA[x.parent]; };
   var parentUrl = function (x) { return x.parentType === "sector" ? sectorUrl(x.parent) : areaUrl(x.parent); };
 
@@ -391,8 +396,11 @@
   }
   function addWork(root, page, label, other, otherLabel, otherHref, opts) {
     opts = opts || {};
-    var mine = workGroups(page.groups || []);
-    var theirs = other ? workGroups(other.groups || []) : [];
+    // a heading with nothing under it (a sector's umbrella label, e.g. "Aviation Corporate,
+    // Finance and Regulatory") is left out: the box heading says it
+    var filled = function (g) { return !g.title || g.items.length; };
+    var mine = workGroups(page.groups || []).filter(filled);
+    var theirs = other ? workGroups(other.groups || []).filter(filled) : [];
     var people = other ? (other.contacts || []) : [];
     if (!other || (!theirs.length && !people.length)) {
       if (mine.length) root.appendChild(groupsSection(mine, "Our Work"));
@@ -868,7 +876,7 @@
     var foot = el("div", "cv2-car-foot");
     var dots = el("div", "cv2-car-dots");
     foot.appendChild(dots);
-    if (note) foot.appendChild(el("p", "cv2-src-note", note));
+    // (the small "where this content is from" note was removed: no review notes on the site)
     sec.appendChild(foot);
 
     /* one "page" = as many cards as fit; the arrows and dots move a page at a time.
@@ -1393,8 +1401,9 @@
     if (MOVED[aSlug] || MOVED[dSlug]) { location.replace(areaUrl(MOVED[aSlug] || MOVED[dSlug])); return; }
     var X = dSlug ? D.disputes[dSlug] : null;
     // a practice area's disputes page is now part of the practice area page: go there (Our Work)
+    // and a sector's disputes page part of the sector page
     // (not the areas that sit only under Dispute Resolution, e.g. Civil Disputes: no advisory side, own page)
-    if (X && X.parentType === "practice" && AREA[X.parent] && AREA[X.parent].kind !== "hub") { location.replace(areaUrl(X.parent) + "#our-work"); return; }
+    if (disputesHome(X)) { location.replace(disputesHome(X)); return; }
     var A = aSlug ? AREA[aSlug] : null;
     var capCrumbs = [["Services", "capabilities-v2.html"], ["Practice Areas", "capabilities-v2.html"]];
 
@@ -1589,11 +1598,24 @@
       document.title = S.title + " | Skrine";
       heading(sdetail, [["Services", "capabilities-v2.html"], ["Sectors", "sectors-v2.html"]], S.title);
       sdetail.appendChild(bannerFor(S.img));
-      body(sdetail, S, [S.disputes ? disputesLink(D.disputes[S.disputes]) : null]);
-      if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));
+      // a sector with a disputes side (its own disputes write-up, or only separate disputes
+      // lawyers: "disputesContacts"): the practice area template, overview full width, Our Work
+      // split into Advisory (with this sector's Key Contacts) and Disputes (its contacts, a way
+      // to Dispute Resolution). Otherwise the sector layout as before.
+      var SX = S.disputes ? D.disputes[S.disputes]
+        : (S.disputesContacts && S.disputesContacts.length ? { slug: "", title: S.title + " Disputes", groups: [], contacts: S.disputesContacts } : null);
+      if (SX) {
+        // body(sdetail, S, [S.disputes ? disputesLink(D.disputes[S.disputes]) : null]);   (red Disputes card)
+        body(sdetail, S, [], null, true);
+        addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
+          { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+      } else {
+        body(sdetail, S, []);
+        if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));
+      }
       // related practice areas (as Layout 1): the ones sharing the most key contacts
       var mine = {};
-      S.contacts.concat(S.disputes ? D.disputes[S.disputes].contacts : []).forEach(function (n) { mine[person(n).name] = 1; });
+      S.contacts.concat(SX ? SX.contacts : []).forEach(function (n) { mine[person(n).name] = 1; });
       var rel = PRACTICES.filter(function (p) { return p.kind !== "hub"; }).map(function (p) {
         var all = p.contacts.concat(p.disputes ? D.disputes[p.disputes].contacts : []);
         return { p: p, n: all.filter(function (n) { return mine[person(n).name]; }).length };

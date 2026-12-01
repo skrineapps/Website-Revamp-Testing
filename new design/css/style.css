@@ -1273,10 +1273,11 @@ main {
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.4);
-  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
 }
-.footer-connect a:hover { background: var(--white); color: var(--red); transform: translateY(-3px) rotateY(180deg); }
-.footer-connect a:hover i { transform: rotateY(180deg); }
+/* a simple highlight on hover (no spin) */
+.footer-connect a:hover,
+.footer-connect a:focus-visible { background: var(--white); border-color: var(--white); color: var(--red); }
 
 .footer-legal {
   max-width: var(--container);
@@ -1640,3 +1641,43 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* phones / tablets: the hero badges can land on the red of the artwork, where the dark
+   Chambers rosette disappears; each sits on a small frosted white tile instead */
+@media (max-width: 1024px) {
+  .hero-rosettes li {
+    display: grid;
+    place-items: center;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  }
+  .hero-rosettes li:nth-child(2) img { box-shadow: none; }
+}
+
+/* ---------- phones: body paragraphs justified (as skrine.com), with hyphenation so the
+   spacing between words stays even. Only reading text: headings, labels, card titles,
+   centred intros, buttons and the footer keep their own alignment. ---------- */
+@media (max-width: 760px) {
+  main p:not([class]),
+  main li:not([class]) > p,
+  .ar-body p, .ar-body li,
+  .legal-body p, .legal-body li,
+  .page-intro,
+  .pa-overview-text, .pa-panel-text, .cv2-pv-text, .cv2-mt-text, .sw-text,
+  .pf-lede, .pf-matter p,
+  .deal-summary, .network-lead, .network-body, .nwa-intro, .nwa-what, .nwa-why,
+  .st-vc-body, .st-open-line,
+  .cr-hero-lead, .cr-join-lead, .jb-pane-lead,
+  .dk-lead, .dk-note,
+  .pub-spot-summary, .pd-desc,
+  .sub-intro p {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}

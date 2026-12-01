@@ -8,6 +8,9 @@
      parent = the practice area / sector it sits in. Each is linked from its
      parent AND from the Dispute Resolution list (drList), so the disputes
      team and experience stay separate from the advisory team.
+   - disputesContacts (on a sector): the write-up names separate disputes lawyers
+     ("Lawyers: Corporate – …; Disputes – …") but has no disputes write-up; they
+     show in the Disputes box on the sector page (e.g. Automotive).
    - drList: Dispute Resolution's Level 2 headings and where each one opens.
    - img: banner photo (images/<img>.jpg); empty = the brand painting.
    Placeholder text from the documents ([BDCS Team to insert …]) is left out.
@@ -1434,7 +1437,9 @@ window.SKRINE_CAPABILITIES_V2 = {
     "Teh Hong Koon",
     "Sheba Gumis",
     "Foo Siew Li",
-    "Tan Wei Liang",
+    "Tan Wei Liang"
+   ],
+   "disputesContacts": [
     "Sharon Chong Tze Ying",
     "Alyshea Low Khye Lyn"
    ],

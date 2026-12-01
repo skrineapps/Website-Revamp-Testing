@@ -9,6 +9,7 @@
  * inc/page-content.php   editable page wording
  * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
  * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
+ * inc/forms.php          Contact enquiries and Subscribe (Forms menu), email sending / SMTP settings
  * inc/seo.php            titles, descriptions, canonical links, sitemaps (with or without an SEO plugin)
  * inc/redirects.php      redirects from the old site's addresses, Skrine → Settings
  * inc/search.php         site search: where the search page and the latest content are
@@ -35,6 +36,7 @@ require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/page-content.php';
 require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';
+require get_template_directory() . '/inc/forms.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/redirects.php';
 require get_template_directory() . '/inc/search.php';

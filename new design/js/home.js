@@ -20,13 +20,13 @@
       // sources: ITR World Tax, Skrine (Malaysia) firm review — https://www.internationaltaxreview.com/itrworldtax/firms/skrine-malaysia
       // and Nimalan Devaraja's skrine.com profile (reported case: The Customs and Tax Administration of The Kingdom of Denmark v Timothy Paul Murphy [2022] MLJU 2956)
       sector: "Tax · Dispute Resolution",
-      practice: "Tax and Revenue Disputes · Fraud and Asset Recovery",
+      practice: "Fraud and Asset Recovery",
       valueLabel: "Claim value",
       num: "RM1", unit: "bn",
       label: "sought in civil recovery suits in Malaysia",
       headline: "Skrine leads Denmark's tax authority in civil suits to recover approximately RM1 billion",
-      summary: "Skrine acted as lead counsel for the Customs and Tax Administration of the Kingdom of Denmark, plaintiff in civil suits against multiple Malaysian entities and related individuals, and successfully resisted an application to set aside service of the writ out of jurisdiction.",
-      team: "Preetha Pillai · Nimalan Devaraja",
+      summary: "Skrine acts for the Customs and Tax Administration of the Kingdom of Denmark in a fraud claim against multiple foreign and local defendants using Labuan entities. The fraud is part of a complex worldwide fraudulent scheme involving entities and persons in the UK, US and Dubai.",
+      team: "Preetha Pillai · Vijay Raj · Kailash Kalaiarasu",
       date: "",
       img: "new%20design/images/practice/fraud-and-asset-recovery.jpg"
     },
@@ -173,7 +173,19 @@
       t.tabIndex = k === 0 ? 0 : -1;
       // each card carries its deal's photo (css: .deal-list button::after)
       if (DEALS[k]) t.style.setProperty("--dl-img", "url(\"" + new URL(DEALS[k].img, location.href).href + "\")");
-      t.addEventListener("click", function () { show(k, true); restartRotate(); });
+      t.addEventListener("click", function () {
+        show(k, true);
+        restartRotate();
+        // phones: the list sits under the main card, so bring the card into view to show the change
+        if (window.matchMedia("(max-width: 760px)").matches) {
+          var top = feature.getBoundingClientRect().top;
+          if (top < 0 || top > window.innerHeight * 0.4) {
+            var header = document.getElementById("siteHeader");
+            var offset = (header ? header.offsetHeight : 70) + 12;
+            window.scrollTo({ top: window.scrollY + top - offset, behavior: reduceMotion ? "auto" : "smooth" });
+          }
+        }
+      });
       t.addEventListener("keydown", function (e) {
         var dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
         if (!dir) return;

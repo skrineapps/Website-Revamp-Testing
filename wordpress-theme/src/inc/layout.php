@@ -162,7 +162,7 @@ function skrine_layout_defaults() {
 		'skrine_connect_label'      => 'Connect with us',
 		'skrine_email'              => '#',
 		'skrine_linkedin'           => '#',
-		'skrine_wechat'             => '#',
+		'skrine_wechat'             => '',   // hidden by default (footer keeps Email and LinkedIn only)
 		'skrine_copyright'          => '© 1963 – {year} Skrine. All rights reserved',
 	);
 }

@@ -354,6 +354,57 @@
       ex.appendChild(panel);
       panels.push({ tab: t, panel: panel });
     });
+    /* phones: a dropdown instead of the row of pills (css shows one or the other).
+       Our own list rather than the browser's <select>, so it opens right under the box. */
+    var pick = null;
+    if (P.experience.length > 1) {
+      var pickWrap = el("div", "pf-pick");
+      pickWrap.appendChild(el("span", "pf-pick-label", "Practice area"));
+      var pickBtn = el("button", "pf-pick-btn");
+      pickBtn.type = "button";
+      pickBtn.setAttribute("aria-haspopup", "listbox");
+      pickBtn.setAttribute("aria-expanded", "false");
+      var pickText = el("span", "pf-pick-text");
+      pickBtn.appendChild(pickText);
+      pickBtn.appendChild(icon("fa-solid fa-chevron-down pf-pick-caret"));
+      var pickList = el("ul", "pf-pick-list");
+      pickList.setAttribute("role", "listbox");
+      pickList.hidden = true;
+      var pickOpts = P.experience.map(function (e, i) {
+        var li = el("li", "pf-pick-opt");
+        li.setAttribute("role", "option");
+        li.tabIndex = -1;
+        li.appendChild(el("span", null, e.area));
+        li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
+        li.addEventListener("click", function () { selectTab(i); openPick(false); pickBtn.focus(); });
+        li.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); li.click(); }
+          if (ev.key === "ArrowDown") { ev.preventDefault(); (pickOpts[i + 1] || li).focus(); }
+          if (ev.key === "ArrowUp") { ev.preventDefault(); (pickOpts[i - 1] || li).focus(); }
+          if (ev.key === "Escape") { openPick(false); pickBtn.focus(); }
+        });
+        pickList.appendChild(li);
+        return li;
+      });
+      pickWrap.appendChild(pickBtn);
+      pickWrap.appendChild(pickList);
+      ex.insertBefore(pickWrap, tabs);
+      var openPick = function (open) {
+        pickList.hidden = !open;
+        pickBtn.setAttribute("aria-expanded", String(open));
+        pickWrap.classList.toggle("is-open", open);
+        if (open) { var cur = pickOpts.filter(function (o) { return o.getAttribute("aria-selected") === "true"; })[0]; (cur || pickOpts[0]).focus(); }
+      };
+      pickBtn.addEventListener("click", function () { openPick(pickList.hidden); });
+      document.addEventListener("click", function (ev) { if (!pickWrap.contains(ev.target)) openPick(false); });
+      pick = {
+        set: function (i) {
+          pickText.textContent = P.experience[i].area;
+          pickOpts.forEach(function (o, k) { o.setAttribute("aria-selected", String(k === i)); });
+        }
+      };
+      pick.set(0);
+    }
     function selectTab(i, focus) {
       panels.forEach(function (p, k) {
         var on = k === i;
@@ -361,6 +412,7 @@
         p.tab.tabIndex = on ? 0 : -1;
         p.panel.hidden = !on;
       });
+      if (pick) pick.set(i);
       if (focus) panels[i].tab.focus();
     }
     panels.forEach(function (p, i) {
@@ -581,7 +633,6 @@
     var foot = el("div", "pf-car-foot");
     var dots = el("div", "pf-car-dots");
     foot.appendChild(dots);
-    foot.appendChild(el("p", "pf-src-note", "Content from skrine.com, shown for design review."));
     car.appendChild(foot);
     nw.appendChild(car);
     if (olderIns.length) {
