@@ -1,5 +1,44 @@
 # Builds skrine-theme.zip, ready for WordPress > Appearance > Themes > Add New > Upload Theme.
 #
+# Builds the WHOLE theme from the latest design with build.js: every page in "new design" and the home
+# page (index.html), their CSS / JS / images, the editable content (Customizer, Practice Areas, Sectors,
+# People, Alerts …) and the import data. The design is only read, never changed. Then zips it.
+#
+# Run from anywhere:  powershell -ExecutionPolicy Bypass -File wordpress-theme\build-theme.ps1
+# (needs Node.js)
+
+$ErrorActionPreference = 'Stop'
+$here  = Split-Path -Parent $MyInvocation.MyCommand.Path
+$out   = Join-Path (Join-Path $here 'build') 'skrine'
+$zip   = Join-Path $here 'skrine-theme.zip'
+
+# 1. Build the theme from the latest design
+& node (Join-Path $here 'build.js') $out
+if ($LASTEXITCODE -ne 0) { throw 'build.js failed (see the message above): the design has changed in a way the build does not expect.' }
+
+# 2. Zip with forward-slash paths (WordPress on Linux needs these)
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+if (Test-Path $zip) { Remove-Item $zip -Force }
+$archive = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+try {
+    Get-ChildItem $out -Recurse -File | ForEach-Object {
+        $rel = 'skrine/' + $_.FullName.Substring($out.Length + 1).Replace([string][char]92, '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $rel, 'Optimal') | Out-Null
+    }
+} finally {
+    $archive.Dispose()
+}
+$mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
+Write-Host "Built $zip ($mb MB)"
+exit 0
+
+<#
+---------------------------------------------------------------------------------------------
+The earlier version (Nov 2026): it packed the homepage-only prototype in wordpress-theme/skrine/,
+which is no longer used. Kept for reference.
+---------------------------------------------------------------------------------------------
+# Builds skrine-theme.zip, ready for WordPress > Appearance > Themes > Add New > Upload Theme.
+#
 # Copies the design's CSS, JS and the images the homepage needs from "new design"
 # into skrine/assets (so there is one source of truth: edit "new design", rebuild).
 #
@@ -68,3 +107,5 @@ try {
 
 $mb = [math]::Round((Get-Item $zip).Length / 1MB, 1)
 Write-Host "Built $zip ($mb MB)"
+
+#>

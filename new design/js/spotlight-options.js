@@ -60,6 +60,10 @@
   function alertPhoto(a) {
     return window.SkrineTopicImage ? ROOT + window.SkrineTopicImage(a.topic, a.title, a.practice) : ROOT + "images/practice/corporate.jpg";
   }
+  // WordPress: an alert's own photo keeps the part chosen in "Photo position" in view (e.g. "30% 60%")
+  function alertPos(a) {
+    return a.image && /^\d{1,3}% \d{1,3}%$/.test(a.focus || "") ? ' style="object-position:' + a.focus + '"' : "";
+  }
   function pubHref(p) { return ROOT + "publications.html?q=" + encodeURIComponent(p.title); }
   function pubCover(p) { return ROOT + "images/publications/" + encodeURIComponent(p.cover); }
 
@@ -85,7 +89,7 @@
     var a = item.data;
     return '<a href="' + alertHref(a) + '" class="' + cls + ' spot-card--alert" data-tilt>' +
       '<div class="spot-cover spot-cover--alert">' +
-        '<img class="spot-cover-photo" src="' + alertPhoto(a) + '" alt="" loading="lazy">' +
+        '<img class="spot-cover-photo" src="' + alertPhoto(a) + '"' + alertPos(a) + ' alt="" loading="lazy">' +
       "</div>" +
       '<div class="spot-body">' +
         '<p class="spot-tagline"><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +
@@ -110,7 +114,7 @@
       '<div class="sp-col-head"><h3>Legal Updates</h3><a href="' + ALL_ALERTS + '" class="sp-all">All legal updates' + arrow() + "</a></div>";
     if (lead) {
       html += '<a href="' + alertHref(lead) + '" class="sp-lead reveal" data-tilt>' +
-        '<span class="sp-lead-photo"><img src="' + alertPhoto(lead) + '" alt="" loading="lazy"></span>' +
+        '<span class="sp-lead-photo"><img src="' + alertPhoto(lead) + '"' + alertPos(lead) + ' alt="" loading="lazy"></span>' +
         '<span class="sp-lead-body">' +
           '<span class="sp-tagline"><span class="spot-pill spot-pill--alert">Alert</span><span class="sp-topic">' + esc(alertTopic(lead)) + '</span><time datetime="' + lead.date + '">' + shortDate(lead.date) + "</time></span>" +
           '<span class="sp-lead-title">' + esc(lead.title) + "</span>" +
@@ -191,7 +195,7 @@
     var html = "";
     if (featured) {
       html += '<a href="' + alertHref(featured) + '" class="sp-featured reveal" data-tilt>' +
-        '<span class="sp-featured-photo"><img src="' + alertPhoto(featured) + '" alt="" loading="lazy"></span>' +
+        '<span class="sp-featured-photo"><img src="' + alertPhoto(featured) + '"' + alertPos(featured) + ' alt="" loading="lazy"></span>' +
         '<span class="sp-featured-body">' +
           '<span class="sp-tagline"><span class="sp-badge">Featured</span><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + featured.date + '">' + shortDate(featured.date) + "</time></span>" +
           '<span class="sp-featured-title">' + esc(featured.title) + "</span>" +
@@ -208,7 +212,7 @@
         '<div class="carousel-stage"><ul class="carousel-track">';
     carouselAlerts.forEach(function (a, i) {
       html += '<li class="slide-card">' +
-        '<div class="slide-art art-' + ((i % 6) + 1) + '"><span class="slide-tag">' + esc(alertTopic(a)) + '</span><img src="' + alertPhoto(a) + '" alt="" loading="lazy"></div>' +
+        '<div class="slide-art art-' + ((i % 6) + 1) + '"><span class="slide-tag">' + esc(alertTopic(a)) + '</span><img src="' + alertPhoto(a) + '"' + alertPos(a) + ' alt="" loading="lazy"></div>' +
         '<div class="slide-body"><h3>' + esc(a.title) + '</h3><a href="' + alertHref(a) + '" class="slide-link">Read update' + arrow() + "</a>" +
         '<time datetime="' + a.date + '">' + shortDate(a.date) + "</time></div></li>";
     });

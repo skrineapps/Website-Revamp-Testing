@@ -184,22 +184,38 @@ The home page's editable spots are found in `index.html` by `tools/home-editable
 powershell -ExecutionPolicy Bypass -File wordpress-theme\build-theme.ps1
 ```
 
+Needs Node.js. Runs `build.js`, which builds the whole theme **from the latest design every time** (every page
+in `new design/` and the home page `index.html`, their CSS / JS / images, the editable content and the import
+data) into `wordpress-theme/build/skrine/`, then zips it as `wordpress-theme/skrine-theme.zip`. The design is
+only read, never changed. If the design changes in a way the build can't follow, it stops with a message
+saying what it couldn't find. There is nothing else to refresh by hand.
+
+The zip is large (about 165 MB, mostly News and Life at Skrine photos, which the import puts in the Media
+Library). If the host's upload limit is lower, copy the `build/skrine` folder to `wp-content/themes/skrine`
+by the host's file manager or SFTP instead, or ask the host to raise the limit.
+
+Not used any more (the November prototype, homepage only): the `skrine/` folder, `dist/skrine-theme-full.zip`
+and `tools/extract-homepage-content.py`, `tools/js-patches.json`. The old steps are kept, commented, at the end
+of `build-theme.ps1`.
+
+<!-- (earlier)
 Produces `wordpress-theme/skrine-theme.zip` (about 25 MB, of which 16 MB is lawyer photos for alert author chips). The build only **reads** from `new design/`
 and `index.html`; it never changes them. It copies the files into `skrine/assets/` and adjusts the
 copied `home.js` so its image paths, news and deals come from WordPress.
 
 If `index.html` content changes, refresh the importer's data with:
 
-```powershell
-py -3 wordpress-theme\tools\extract-homepage-content.py
-```
+    py -3 wordpress-theme\tools\extract-homepage-content.py
+-->
+
+<!-- the build used here: node wordpress-theme/build.js <output folder> (build-theme.ps1 runs it, then zips) -->
 
 ## Install and test (Local, or a staging copy — never the live site)
 
 1. Appearance > Themes > Add New Theme > Upload Theme > `skrine-theme.zip` > Install
    (if the theme is already installed, choose **Replace current with uploaded**). Activate it.
-2. Tools > **Import Skrine Content** > Import content. Fills News, Deals, Alerts,
-   Publications, People and Jobs with the design's current content, images included. Safe to run again; existing items are skipped.
+2. **Skrine > Import** > Start the import. Fills People, Alerts, Publications, News, Deals, Jobs, Practice Areas,
+   Sectors and the page wording with the design's current content, images included. Safe to run again; existing items are skipped.
 3. View the site and compare with `index.html` and `alerts.html`.
    (Web addresses for new page types refresh automatically after a theme update; if a page ever shows
    "not found", Settings > Permalinks > Save Changes fixes it.)

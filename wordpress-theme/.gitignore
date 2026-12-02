@@ -1,3 +1,4 @@
-# Build output: rebuilt from "../new design" by build-theme.ps1
+# Build output: rebuilt from the latest design by build-theme.ps1 (build.js)
+build/
 skrine/assets/
 skrine-theme.zip
