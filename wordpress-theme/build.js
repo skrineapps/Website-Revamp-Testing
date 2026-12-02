@@ -7,12 +7,14 @@
 // - content/<slug>.html: that wording, one Custom HTML block per section (imported into each page)
 // - content/parts/*.html: sections that become live lists (home deals, careers open roles)
 // - content/home-defaults.json: the home page's editable values as designed (Appearance → Customize → Home page)
+// - content/our-story-defaults.json: Our Story's values section as designed (Appearance → Customize → Our Story)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
 // - inc/pages.php, inc/topic-map.php: generated lists; everything else is copied from src/
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const homeEditable = require("./tools/home-editable.js");
+const storyEditable = require("./tools/story-editable.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const ND = path.join(ROOT, "new design");
@@ -202,6 +204,12 @@ function buildPage(file, slug, isHome) {
     inner = ed.html;
     write("content/home-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
     for (const r of ed.defaults.rosettes.concat(ed.defaults.award_leads)) if (r.image) contentImages.add(decodeURIComponent(r.image));
+  }
+  if (slug === "our-story") {
+    // Our Story: only the values section is edited (Appearance → Customize → Our Story, inc/story-settings.php)
+    const ed = storyEditable(inner);
+    inner = ed.html;
+    write("content/our-story-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
   }
   if (slug === "careers") {
     // "Open roles" under Lawyer and Office Support: filled from Jobs in wp-admin

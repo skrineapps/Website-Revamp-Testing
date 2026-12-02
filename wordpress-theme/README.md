@@ -27,6 +27,18 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 - Award badges: PNG with a transparent background, about 320 px tall, under 150 KB.
 - Individually ranked photos: cut-out PNG (transparent background), at least 400 px tall.
 
+## Our Story: Appearance > Customize > Our Story
+
+Only the **Our values** section is editable; the rest of the page is part of the design (its page content in
+Pages is not used). Shortcuts: **Skrine > Our Story**, or the button on the Our Story page's edit screen. The
+preview switches to the Our Story page when the panel opens, and every field starts with the design's wording
+(`content/our-story-defaults.json`, written by the build from `our-story.html` via `tools/story-editable.js`).
+
+| Section | What can be edited |
+|---|---|
+| **Our values: heading** | Small label, heading and the line under it |
+| **Value 1 / 2 / 3** | For each box: the value (e.g. Wisdom), its opening line, the write-up, and the "What it means for you" line. The box numbers (01–03) and the "What it means for you" label are part of the design. |
+
 ## Other pages
 
 | Page / content | Edit in |

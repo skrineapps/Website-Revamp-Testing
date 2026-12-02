@@ -10,6 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/* pages built by the theme and edited in the Customizer, not in the block editor
+   (inc/home-settings.php, inc/story-settings.php): their page content is not used */
+function skrine_customizer_pages() {
+	return array( 'home', 'our-story' );
+}
+
 function skrine_page_post( $slug ) {
 	if ( $slug === 'home' ) {
 		$id = (int) get_option( 'page_on_front' );
@@ -39,7 +45,9 @@ function skrine_page_content( $slug ) {
 	}
 
 	// the home page is built by the theme and filled from Appearance → Customize → Home page
-	$html = ( $post && 'home' !== $slug ) ? $post->post_content : '';
+	// $html = ( $post && 'home' !== $slug ) ? $post->post_content : '';
+	// and Our Story likewise: only its values are edited, in Appearance → Customize → Our Story
+	$html = ( $post && ! in_array( $slug, skrine_customizer_pages(), true ) ) ? $post->post_content : '';
 	if ( trim( $html ) === '' ) {
 		$file = get_template_directory() . '/content/' . $slug . '.html';
 		$html = file_exists( $file ) ? file_get_contents( $file ) : '';
@@ -61,7 +69,8 @@ add_action( 'admin_notices', function () {
 		return;
 	}
 	$slug = (int) get_option( 'page_on_front' ) === $post->ID ? 'home' : $post->post_name;
-	if ( 'home' === $slug || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
+	// if ( 'home' === $slug || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
+	if ( in_array( $slug, skrine_customizer_pages(), true ) || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
 		return;
 	}
 	echo '<div class="notice notice-info"><p><strong>Skrine design page.</strong> Each block is one section of the page: edit the wording inside it (the menu is in Appearance → Menus, the footer in Appearance → Customize). '
