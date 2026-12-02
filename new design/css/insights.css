@@ -816,6 +816,8 @@ a.ne-card, a.ne-head { color: inherit; text-decoration: none; text-align: left; 
 .ne-up-mon { font: 700 12px var(--font-alt); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
 .ne-up-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ne-up-title { font: 700 19px/1.35 var(--font-display); margin: 0; color: var(--ink); }
+.ne-up-title a { color: inherit; transition: color 0.2s; }
+.ne-up-title a:hover, .ne-up-title a:focus-visible { color: var(--red); }
 .ne-up-info, .ne-up-summary { margin: 0; color: var(--grey-700); line-height: 1.55; }
 .ne-up-info { font-weight: 700; font-size: 14px; }
 

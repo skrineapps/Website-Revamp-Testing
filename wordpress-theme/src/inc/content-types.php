@@ -40,17 +40,23 @@ function skrine_content_types() {
 			'icon'     => 'dashicons-format-image',
 			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
 			'notes'    => array(
-				'editor'    => 'The full story. Leave empty to list the story without a full page.',
-				'excerpt'   => 'Summary shown on News & Events.',
-				'thumbnail' => 'The story photo.',
+				'title'     => 'The story\'s title. The date is the "Published on" date in the Publish box (click Edit beside it to change it); News & Events always lists the newest first.',
+				'editor'    => 'The write-up. For a section heading with the short red line above it (as before a Chinese version of the story), choose "Heading 2" in the Paragraph menu. Leave the write-up empty to list the story without a page of its own.',
+				'excerpt'   => 'Optional summary for the News & Events cards. Leave empty to use the start of the write-up.',
+				'thumbnail' => 'The main image: at the top of the story and on the News & Events cards. Landscape at least 1600 × 900 px (portrait at least 1200 px tall), JPG under 500 KB. It is shown whole (never cut) at the top and on the cards; set "Photo position" below for the cropped "More news" cards.',
 			),
 		),
 		'skrine_event'       => array(
 			'plural'   => 'Upcoming Events',
 			'singular' => 'Event',
 			'icon'     => 'dashicons-calendar-alt',
-			'supports' => array( 'title', 'excerpt' ),
-			'notes'    => array( 'excerpt' => 'Optional short description.' ),
+			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+			'notes'    => array(
+				'title'     => 'The event\'s name. Each event has its own page (event.html), linked from News & Events → Upcoming and the home page. After its last day it leaves the site by itself.',
+				'editor'    => 'About the event: what it covers and who it is for. Optional; without it the summary (Excerpt) is shown. "Section heading (red line)" in the Paragraph menu adds a heading.',
+				'excerpt'   => 'One or two sentences: under the title on the event\'s page and on News & Events → Upcoming and the home page.',
+				'thumbnail' => 'Optional photo or event banner, shown whole under the heading. Landscape at least 1600 × 900 px, JPG under 500 KB. Leave it empty for no photo.',
+			),
 		),
 		'skrine_person'      => array(
 			'plural'   => 'People',
@@ -157,17 +163,22 @@ function skrine_fields( $type ) {
 			'pdf'       => array( 'PDF or link', 'file', 'Upload the PDF to the Media Library and choose it, or paste the link to the publication.' ),
 		),
 		'skrine_news'        => array(
-			'people'  => array( 'Skrine people in the story', 'people', '' ),
-			'gallery' => array( 'Photo gallery', 'gallery', 'Shown on the full story page.' ),
+			'people'      => array( 'Featuring', 'people', '' ),
+			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the main image that must stay in view. It is shown whole at the top of the story and on the News & Events cards; the previews show where it is cropped (the "More news" cards under other stories). For a portrait photo, click the faces. Set the photo itself under "Featured image" (on the right).' ),
+			'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer. Recommended: 4 to 12 photos (up to 20 is fine; most stories have 1 to 6). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order; the main image needn\'t be repeated here.' ),
 		),
 		'skrine_event'       => array(
-			'date'     => array( 'Date', 'date', '' ),
-			'end_date' => array( 'End date', 'date', 'Only for events longer than a day.' ),
-			'type'     => array( 'Type', 'text', 'e.g. Webinar, Seminar, Conference.' ),
-			'time'     => array( 'Time', 'text', 'e.g. 9.00am – 12.30pm.' ),
-			'location' => array( 'Location', 'text', '' ),
-			'register' => array( 'Registration link', 'url', '' ),
-			'people'   => array( 'Skrine speakers', 'people', '' ),
+			'date'           => array( 'Date', 'date', 'The (first) day of the event.' ),
+			'end_date'       => array( 'End date', 'date', 'Only for events longer than a day.' ),
+			'time'           => array( 'Time', 'text', 'e.g. "9:00 am – 12:30 pm" (Malaysia time). Written like this, "Add to calendar" puts the right hours in visitors\' calendars.' ),
+			'type'           => array( 'Type', 'suggest', 'The red tag, e.g. Seminar, Webinar, Conference, Breakfast briefing. Type it, or pick one used before.' ),
+			'format'         => array( 'Format', 'select', '', array( '' => '(not shown)', 'In person' => 'In person', 'Online' => 'Online', 'Hybrid' => 'Hybrid (in person and online)' ) ),
+			'location'       => array( 'Venue', 'text', 'e.g. "Skrine, Wisma UOA Damansara, Kuala Lumpur", or "Online".' ),
+			'cpd'            => array( 'CPD', 'text', 'Optional, e.g. "CPD points apply" or "2 CPD points".' ),
+			'takeaways'      => array( 'What you\'ll take away', 'lines', 'Optional. One point per line (three or four read best).' ),
+			'people'         => array( 'Speakers', 'people', '' ),
+			'register'       => array( 'Registration link', 'text', 'The registration form or page: a full address (https://…), or a page of this site such as contact.html. Leave empty when there is no registration.' ),
+			'register_label' => array( 'Registration button', 'text', 'Optional. Leave empty for "Register your place"; e.g. "Join the webinar" or "Request an invitation".' ),
 		),
 		'skrine_deal'        => array(
 			'sector'       => array( 'Sector tag', 'text', 'The tag at the top of the card, e.g. "Oil & Gas · Energy".' ),
@@ -235,8 +246,11 @@ function skrine_register_content_types() {
 		'show_admin_column' => true,
 		'rewrite'           => false,
 	) );
+	// the tags on News & Events (Speaking Events, Awards & Rankings…): one per story, chosen in the story's "Tag" box
 	register_taxonomy( 'skrine_news_cat', array( 'skrine_news' ), array(
-		'labels'            => array( 'name' => 'News Categories', 'singular_name' => 'News Category', 'add_new_item' => 'Add News Category' ),
+		'labels'            => array( 'name' => 'Tags', 'singular_name' => 'Tag', 'add_new_item' => 'Add Tag', 'edit_item' => 'Edit Tag', 'search_items' => 'Search Tags', 'menu_name' => 'Tags', 'back_to_items' => '← Back to Tags' ),
+		'meta_box_cb'       => 'skrine_news_tag_box',
+		'description'       => 'The tags on News & Events. Each story has one; each tag with stories is a filter on the page.',
 		'hierarchical'      => true,
 		'public'            => false,
 		'show_ui'           => true,
@@ -257,7 +271,8 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 		case 'skrine_publication':
 			return home_url( 'publications.html' );
 		case 'skrine_event':
-			return home_url( 'news-events.html#upcoming' );
+			// its own page (event.html?e=…, js/event-page.js)
+			return home_url( 'event.html?e=' . rawurlencode( skrine_slugify( $post->post_title ) ) );
 		case 'skrine_deal':
 			return home_url( '/#deals' );
 		case 'skrine_job':
@@ -287,7 +302,8 @@ add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert' ), true ) ? false : $use;
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector' ), true ) ? false : $use;
 	// (publications too: the write-up, then its fields, on one page)
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication' ), true ) ? false : $use;
+	// (news too: the write-up, its tag, photos and preview on one page, inc/news-tools.php)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -433,7 +449,7 @@ function skrine_fields_box( $post ) {
 				break;
 			case 'focus':
 				// the photo's point to keep in view, "x% y%" (admin/focus.js draws the picker and previews)
-				echo '<div class="skrine-focus" data-target="' . esc_attr( $id ) . '"></div>';
+				echo '<div class="skrine-focus" data-target="' . esc_attr( $id ) . '"' . skrine_focus_attrs( $post->post_type ) . '></div>';
 				echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 				break;
 			case 'choices':
@@ -492,6 +508,26 @@ function skrine_fields_box( $post ) {
 		echo '</td></tr>';
 	}
 	echo '</table>';
+}
+
+/* the photo-position picker per type: where the photo is cropped on the site, and the smallest good size
+   (admin/focus.js; without these it shows the Alerts page's shapes) */
+function skrine_focus_attrs( $type ) {
+	$set = array(
+		'skrine_news' => array(
+			// measured on a story page: the "More news" cards (laptop 1360 px / phone 390 px wide)
+			'shapes' => array(
+				array( 411, 213, 150, '"More news" card, laptop' ),
+				array( 353, 183, 120, '"More news" card, phone' ),
+			),
+			'note'   => 'At the top of the story and on the News & Events cards the photo is shown whole, so nothing is cut there.',
+			'min'    => array( 1600, 900 ),
+		),
+	);
+	if ( ! isset( $set[ $type ] ) ) {
+		return '';
+	}
+	return ' data-shapes="' . esc_attr( wp_json_encode( $set[ $type ]['shapes'] ) ) . '" data-note="' . esc_attr( $set[ $type ]['note'] ) . '" data-min="' . esc_attr( implode( 'x', $set[ $type ]['min'] ) ) . '"';
 }
 
 /* [ name, role ] for everyone: from People in wp-admin, or the design's list before the import */
@@ -789,15 +825,17 @@ add_action( 'pre_get_posts', function ( $q ) {
  * "Show in the Alerts filter" (on unless unticked) and "Position in the filter" (numbered topics come
  * first, in that order; the rest follow by how many alerts they have). Read by js/alerts.js
  * (window.SKRINE_ALERT_TOPICS, inc/data.php). Rename or merge topics here as usual. */
-function skrine_topic_filter_fields( $term = null ) {
+function skrine_topic_filter_fields( $term = null, $page = 'Alerts' ) {
 	$hide  = $term ? (bool) get_term_meta( $term->term_id, 'skrine_filter_hide', true ) : false;
 	$order = $term ? get_term_meta( $term->term_id, 'skrine_filter_order', true ) : '';
 	wp_nonce_field( 'skrine_topic_filter', 'skrine_topic_filter_nonce' );
-	$show = '<label><input type="checkbox" name="skrine_filter_show" value="1"' . checked( ! $hide, true, false ) . '> Show in the Alerts filter</label>';
+	$show = '<label><input type="checkbox" name="skrine_filter_show" value="1"' . checked( ! $hide, true, false ) . '> Show in the ' . esc_html( $page ) . ' filter</label>';
 	$pos  = '<input type="number" min="1" step="1" name="skrine_filter_order" value="' . esc_attr( $order ) . '" style="width:6em">';
-	$help = 'Optional. Numbered topics come first in the filter, in this order; the rest follow by how many alerts they have.';
+	$help = 'Alerts' === $page
+		? 'Optional. Numbered topics come first in the filter, in this order; the rest follow by how many alerts they have.'
+		: 'Optional. Numbered tags come first in the filter, in this order; the rest follow by how many stories they have. A tag shows in the filter once a published story has it.';
 	if ( $term ) {
-		echo '<tr class="form-field"><th scope="row">Alerts filter</th><td>' . $show . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<tr class="form-field"><th scope="row">' . esc_html( $page ) . ' filter</th><td>' . $show . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<tr class="form-field"><th scope="row">Position in the filter</th><td>' . $pos . '<p class="description">' . esc_html( $help ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	} else {
 		echo '<div class="form-field">' . $show . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -817,12 +855,23 @@ function skrine_topic_filter_save( $term_id ) {
 }
 add_action( 'created_skrine_topic', 'skrine_topic_filter_save' );
 add_action( 'edited_skrine_topic', 'skrine_topic_filter_save' );
+// the same for News → Tags (the chips on News & Events)
+add_action( 'skrine_news_cat_add_form_fields', function () { skrine_topic_filter_fields( null, 'News & Events' ); } );
+add_action( 'skrine_news_cat_edit_form_fields', function ( $term ) { skrine_topic_filter_fields( $term, 'News & Events' ); } );
+add_action( 'created_skrine_news_cat', 'skrine_topic_filter_save' );
+add_action( 'edited_skrine_news_cat', 'skrine_topic_filter_save' );
 // the list of topics: whether each is in the filter, and its position
 add_filter( 'manage_edit-skrine_topic_columns', function ( $cols ) {
 	$cols['skrine_filter'] = 'Alerts filter';
 	return $cols;
 } );
-add_filter( 'manage_skrine_topic_custom_column', function ( $out, $col, $term_id ) {
+add_filter( 'manage_edit-skrine_news_cat_columns', function ( $cols ) {
+	$cols['skrine_filter'] = 'News & Events filter';
+	return $cols;
+} );
+add_filter( 'manage_skrine_news_cat_custom_column', 'skrine_filter_column', 10, 3 );
+add_filter( 'manage_skrine_topic_custom_column', 'skrine_filter_column', 10, 3 );
+function skrine_filter_column( $out, $col, $term_id ) {
 	if ( 'skrine_filter' !== $col ) {
 		return $out;
 	}
@@ -831,7 +880,7 @@ add_filter( 'manage_skrine_topic_custom_column', function ( $out, $col, $term_id
 	}
 	$o = get_term_meta( $term_id, 'skrine_filter_order', true );
 	return '' !== (string) $o ? 'Shown · position ' . (int) $o : 'Shown';
-}, 10, 3 );
+}
 
 /* ---------- Publications: "PDF or link" shows only while "Full publication" is ticked ---------- */
 add_action( 'admin_footer-post.php', 'skrine_publication_admin_js' );

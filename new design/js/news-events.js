@@ -11,7 +11,10 @@
   "use strict";
 
   var NEWS = (window.SKRINE_NEWS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-  var UPCOMING = (window.SKRINE_UPCOMING || []).slice().sort(function (a, b) { return a.date > b.date ? 1 : -1; });
+  // events still to come (or on now), soonest first
+  var TODAY = (function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })(new Date());
+  var UPCOMING = (window.SKRINE_UPCOMING || []).filter(function (e) { return (e.endDate || e.date) >= TODAY; })
+    .sort(function (a, b) { return a.date > b.date ? 1 : -1; });
   var PEOPLE = window.SKRINE_PEOPLE || {};
   var FX = window.SkrineFX || { observeReveal: function (el) { el.classList.add("is-visible"); }, attachTilt: function () {} };
   var IMG_DIR = "images/news/";
@@ -146,6 +149,19 @@
   var counts = {};
   NEWS.forEach(function (n) { counts[n.category] = (counts[n.category] || 0) + 1; });
   var cats = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+  // WordPress (News → Categories): a tag can be hidden from the chips or given a position;
+  // numbered tags come first, in that order, the rest follow by how many stories they have
+  var CAT_SET = window.SKRINE_NEWS_CATS;
+  if (CAT_SET) {
+    var setOf = function (c) { return CAT_SET[c] || {}; };
+    cats = cats.filter(function (c) { return !setOf(c).hide; }).sort(function (a, b) {
+      var oa = setOf(a).order, ob = setOf(b).order;
+      if (oa != null && ob != null) return oa - ob;
+      if (oa != null) return -1;
+      if (ob != null) return 1;
+      return counts[b] - counts[a] || a.localeCompare(b);
+    });
+  }
   function chip(label, value, count) {
     var b = el("button", "topic-chip");
     b.type = "button";
@@ -224,6 +240,12 @@
   });
 
   /* ---------- Upcoming ---------- */
+  // each event's own page: event.html?e=<title as a slug> (js/event-page.js)
+  function eventUrl(ev) {
+    var s = ev.slug || String(ev.title).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+    return "event.html?e=" + encodeURIComponent(s);
+  }
   var upEl = document.getElementById("neUpcoming");
   if (UPCOMING.length) {
     var list = el("div", "ne-up-list");
@@ -237,20 +259,21 @@
       row.appendChild(d);
       var b = el("div", "ne-up-body");
       if (ev.type) b.appendChild(el("span", "alert-tag", ev.type));
-      b.appendChild(el("h3", "ne-up-title", ev.title));
+      // the title opens the event's own page
+      var h = el("h3", "ne-up-title");
+      var ha = el("a", null, ev.title);
+      ha.href = eventUrl(ev);
+      h.appendChild(ha);
+      b.appendChild(h);
       var info = [ev.time, ev.location].filter(Boolean).join(" · ");
       if (info) b.appendChild(el("p", "ne-up-info", info));
       if (ev.summary) b.appendChild(el("p", "ne-up-summary", ev.summary));
       if (ev.people && ev.people.length) b.appendChild(stack(ev.people, 5));
       row.appendChild(b);
-      if (ev.register) {
-        var a = el("a", "btn btn--solid ne-up-cta");
-        a.href = ev.register;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.innerHTML = 'Register <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-        row.appendChild(a);
-      }
+      var a = el("a", "btn " + (ev.register ? "btn--solid" : "btn--outline") + " ne-up-cta");
+      a.href = eventUrl(ev);
+      a.innerHTML = (ev.register ? "Details &amp; register" : "Event details") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      row.appendChild(a);
       list.appendChild(row);
     });
     upEl.appendChild(list);

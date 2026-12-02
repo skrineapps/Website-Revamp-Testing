@@ -76,8 +76,9 @@
     peopleEl.appendChild(row);
   } else peopleEl.remove();
 
-  // hero: first gallery photo (larger) or the listing thumbnail
-  var photos = D.gallery.length ? D.gallery : (D.image ? [D.image] : []);
+  // hero: the story's main image when one is chosen (WordPress: Featured image), else the first
+  // gallery photo (larger) or the listing thumbnail
+  var photos = D.hero ? [D.hero] : D.gallery.length ? D.gallery : (D.image ? [D.image] : []);
   var hero = document.getElementById("nwHero");
   if (photos.length) hero.appendChild(frame(src(photos[0]),"nw-hero-frame"));
   else hero.remove();
@@ -173,7 +174,7 @@
   var rg = document.getElementById("arRelatedGrid");
   related.forEach(function (n) {
     var s = A.slugify(n.title);
-    var c = A.relatedCard({ href: "news.html?n=" + encodeURIComponent(s), image: n.image ? src(n.image) : null, meta: n.category + " · " + A.shortDate(n.date), title: n.title, full: !!FULL[s] });
+    var c = A.relatedCard({ href: "news.html?n=" + encodeURIComponent(s), image: n.image ? src(n.image) : null, focus: n.focus, meta: n.category + " · " + A.shortDate(n.date), title: n.title, full: !!FULL[s] });
     rg.appendChild(c);
     FX.observeReveal(c);
   });

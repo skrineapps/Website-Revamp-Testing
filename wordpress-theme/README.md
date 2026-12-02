@@ -174,12 +174,52 @@ award names and the China / India Desk teams (Customizer). Someone not in People
 People first. Names saved earlier that aren't in People (e.g. from the import) stay, marked "Not in People",
 until an editor removes them. A short form of a name ("Claudia Cheah") counts as the person it belongs to.
 
+## News & Events
+
+**News & Events** always lists the newest story first (by its "Published on" date). Each story (News → Add / Edit)
+has, on one page with a **live preview** (desktop or phone):
+
+| On the site | Edit in the story |
+|---|---|
+| Tag | **Tag** box: pick one, or type a new one (it joins News → Tags) |
+| Date | Publish box > "Published on" > Edit |
+| Title, write-up | Title and the text editor. "Section heading (red line)" in the Paragraph menu gives the heading with the short red line (as before a Chinese version) |
+| Featuring | **Featuring**: pick people from People (drag to reorder) |
+| Main image (top of the story, News & Events cards) | **Featured image**: landscape at least 1600 × 900 px, or portrait at least 1200 px tall; JPG under 500 KB |
+| Photo position | **Photo position**: click the part to keep in view; previews show the cropped "More news" cards. The main image is shown whole at the top and on the cards, so portrait photos are never cut there |
+| Gallery | **Photo gallery**: 4 to 12 photos recommended (up to 20 is fine), each at least 1600 px on the long side (2000 px ideal), JPG under 500 KB; portrait and landscape can be mixed |
+
+The filter chips are the tags: **News → Tags** to add, rename, hide a tag from the filter, or give it a position
+(numbered tags first, the rest by how many stories they have). A tag shows as a chip once a published story has it.
+
+## Upcoming Events (wp-admin → Upcoming Events)
+
+Each event gets its own page (`event.html?e=<title as a slug>`), linked from the home page's Upcoming Events and
+the Upcoming tab on News & Events. Events list soonest first and drop off by themselves the day after they end;
+with none coming up, both places show the "no upcoming events" message. Each event has, on one page with a
+**live preview** (desktop or phone):
+
+| On the site | Edit in the event |
+|---|---|
+| Date panel (day, month, weekday, "In 2 weeks") | **Date**, and **End date** for events longer than a day |
+| Red tags | **Type** (e.g. Seminar, Webinar), **Format** (In person / Online / Hybrid), **CPD** |
+| Title, time, venue | Title, **Time** (write it as "9:00 am – 12:30 pm" so "Add to calendar" gets the hours), **Venue** |
+| Short summary under the title | **Excerpt** |
+| About the event | The text editor ("Section heading (red line)" as for News). Left empty, the summary is used |
+| What you'll take away | **What you'll take away**: one point per line (optional) |
+| Speakers | **Speakers**: pick people from People |
+| Photo (optional, shown whole) | **Featured image**: landscape, at least 1600 px wide |
+| Register button | **Registration link** (a full address, or a page of this site) and **Registration button** wording. Empty: no button |
+| Add to calendar, Share | Automatic |
+
+The "Also coming up" cards under each event are the next three events.
+
 ## Other pages
 
 | Page / content | Edit in |
 |---|---|
 | **Alerts** list page and each alert's page | **Alerts** menu: title, article (headings become "On this page"), summary, topic, series label, practice, authors, footnotes, optional photo |
-| Publications, News, Upcoming Events, People, Jobs | Their own menus |
+| Publications, News, Upcoming Events, People, Jobs | Their own menus (News and Upcoming Events: see above) |
 | Other pages' wording | Pages > (page) > Edit: one Custom HTML block per section |
 | Menu | Appearance > Menus |
 | Footer | Appearance > Customize |
@@ -237,7 +277,6 @@ If `index.html` content changes, refresh the importer's data with:
 ## Known limits of the proof of concept
 
 - Other menu links (People, Capabilities, ...) go to URLs like `/people/` that are not built yet.
-- "Upcoming Events" always shows the "no upcoming events" state.
 - The `/news-events/` list and story pages are simple layouts, not the full `news-events.html` design.
 - Alerts: the design has the full article for 5 of the 96 alerts; the other 91 show their summary until the
   full text is pasted in.

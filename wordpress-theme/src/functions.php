@@ -20,6 +20,8 @@
  * inc/redirects.php      redirects from the old site's addresses, Skrine → Settings
  * inc/search.php         site search: where the search page and the latest content are
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
+ * inc/news-tools.php     News: one Tag per story (or a new one), live preview
+ * inc/event-tools.php    Upcoming Events: live preview
  * inc/importer.php       Skrine → Import: design content and media into WordPress
  */
 
@@ -53,4 +55,6 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/redirects.php';
 require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
+require get_template_directory() . '/inc/news-tools.php';
+require get_template_directory() . '/inc/event-tools.php';
 require get_template_directory() . '/inc/importer.php';

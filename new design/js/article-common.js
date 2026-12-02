@@ -159,6 +159,8 @@
       img.src = opts.image;
       img.alt = "";
       img.loading = "lazy";
+      // the point of the photo to keep in view ("x% y%", chosen in WordPress)
+      if (opts.focus) img.style.objectPosition = opts.focus;
       m.appendChild(img);
       a.appendChild(m);
     }

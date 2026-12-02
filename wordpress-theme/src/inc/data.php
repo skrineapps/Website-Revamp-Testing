@@ -250,18 +250,41 @@ function skrine_build_set( $set ) {
 					'people'   => skrine_lines( skrine_meta( $p->ID, 'people' ) ),
 					'summary'  => skrine_summary( $p ),
 				);
+				// the point of the photo to keep in view where it is cropped ("More news" cards)
+				$focus = skrine_meta( $p->ID, 'image_focus' );
+				if ( $focus ) {
+					$item['focus'] = $focus;
+				}
 				$list[] = $item;
 				if ( trim( $p->post_content ) !== '' ) {
 					$slug    = skrine_slugify( $p->post_title );
 					$gallery = array();
 					foreach ( array_filter( array_map( 'absint', explode( ',', (string) skrine_meta( $p->ID, 'gallery' ) ) ) ) as $aid ) {
-						$u = wp_get_attachment_image_url( $aid, 'large' );
+						// 1536 px: sharp in the full-screen viewer, still light for the grid
+						$u = wp_get_attachment_image_url( $aid, '1536x1536' );
 						if ( $u ) {
 							$gallery[] = $u;
 						}
 					}
-					$full[ $slug ] = array_merge( $item, array( 'slug' => $slug, 'gallery' => $gallery, 'body' => array( skrine_body( $p ) ) ) );
+					$full[ $slug ] = array_merge( $item, array(
+						'slug'    => $slug,
+						'hero'    => skrine_thumb( $p->ID, '1536x1536' ), // the main image at the top of the story
+						'gallery' => $gallery,
+						'body'    => array( skrine_body( $p ) ),
+					) );
 				}
+			}
+			// the News & Events filter's settings per tag (News → Categories)
+			$cats = array();
+			foreach ( (array) get_terms( array( 'taxonomy' => 'skrine_news_cat', 'hide_empty' => false ) ) as $t ) {
+				if ( ! is_object( $t ) ) {
+					continue;
+				}
+				$order = get_term_meta( $t->term_id, 'skrine_filter_order', true );
+				$cats[ html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) ] = array(
+					'hide'  => (bool) get_term_meta( $t->term_id, 'skrine_filter_hide', true ),
+					'order' => '' !== (string) $order ? (int) $order : null,
+				);
 			}
 			$events = array();
 			foreach ( skrine_query( 'skrine_event' ) as $p ) {
@@ -269,24 +292,14 @@ function skrine_build_set( $set ) {
 				if ( ! $date ) {
 					continue;
 				}
-				$events[] = array_filter( array(
-					'title'    => $p->post_title,
-					'date'     => $date,
-					'endDate'  => skrine_meta( $p->ID, 'end_date' ),
-					'type'     => skrine_meta( $p->ID, 'type' ),
-					'time'     => skrine_meta( $p->ID, 'time' ),
-					'location' => skrine_meta( $p->ID, 'location' ),
-					'summary'  => $p->post_excerpt,
-					'people'   => skrine_lines( skrine_meta( $p->ID, 'people' ) ),
-					'register' => skrine_meta( $p->ID, 'register' ),
-				) );
+				$events[] = skrine_event_item( $p );
 			}
 			// past events drop off by themselves
 			$today  = current_time( 'Y-m-d' );
 			$events = array_values( array_filter( $events, function ( $e ) use ( $today ) {
 				return ( isset( $e['endDate'] ) ? $e['endDate'] : $e['date'] ) >= $today;
 			} ) );
-			return array( 'SKRINE_NEWS' => $list, 'SKRINE_NEWS_FULL' => (object) $full, 'SKRINE_UPCOMING' => $events );
+			return array( 'SKRINE_NEWS' => $list, 'SKRINE_NEWS_FULL' => (object) $full, 'SKRINE_UPCOMING' => $events, 'SKRINE_NEWS_CATS' => (object) $cats );
 
 		case 'deals':
 			$list = array();
@@ -373,6 +386,43 @@ function skrine_build_set( $set ) {
 			return array( 'SKRINE_CAPABILITIES_V2' => skrine_practices_data() );
 	}
 	return array();
+}
+
+/* an upcoming event, in the shape js/event-page.js, js/news-events.js and js/home.js read */
+function skrine_event_item( $p, $over = array() ) {
+	$m = function ( $k ) use ( $p, $over ) {
+		return array_key_exists( $k, $over ) ? $over[ $k ] : skrine_meta( $p->ID, $k );
+	};
+	$title   = isset( $over['title'] ) ? $over['title'] : $p->post_title;
+	$content = isset( $over['content'] ) ? $over['content'] : $p->post_content;
+	$reg     = trim( (string) $m( 'register' ) );
+	if ( '' !== $reg && ! preg_match( '#^([a-z][a-z0-9+.-]*:|//|/|\#)#i', $reg ) ) {
+		$reg = home_url( '/' . $reg ); // a page of this site, e.g. contact.html
+	}
+	$thumb = isset( $over['thumb'] ) ? (int) $over['thumb'] : (int) get_post_thumbnail_id( $p->ID );
+	$body  = '';
+	if ( '' !== trim( wp_strip_all_tags( $content ) ) ) {
+		$body = has_blocks( $content ) ? do_blocks( $content ) : wpautop( $content );
+		$body = do_shortcode( $body );
+	}
+	return array_filter( array(
+		'slug'          => skrine_slugify( $title ),
+		'title'         => $title,
+		'date'          => $m( 'date' ),
+		'endDate'       => $m( 'end_date' ),
+		'type'          => $m( 'type' ),
+		'format'        => $m( 'format' ),
+		'time'          => $m( 'time' ),
+		'location'      => $m( 'location' ),
+		'cpd'           => $m( 'cpd' ),
+		'summary'       => isset( $over['summary'] ) ? $over['summary'] : $p->post_excerpt,
+		'takeaways'     => skrine_lines( $m( 'takeaways' ) ),
+		'people'        => skrine_lines( $m( 'people' ) ),
+		'register'      => $reg,
+		'registerLabel' => $m( 'register_label' ),
+		'image'         => $thumb > 0 ? (string) wp_get_attachment_image_url( $thumb, '1536x1536' ) : '',
+		'body'          => '' !== $body ? array( $body ) : array(),
+	) );
 }
 
 function skrine_deal_item( $p ) {

@@ -339,10 +339,12 @@
         var n = Math.round((new Date(iso + "T00:00:00") - new Date(todayISO + "T00:00:00")) / 86400000);
         return n <= 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days";
       };
-      // a full registration URL as is; a page of this site (e.g. contact.html) from new design/
+      // each event has its own page (event.html?e=<title as a slug>, same rule as js/article-common.js);
+      // registering is done from there
       var href = function (e) {
-        if (!e.register) return LIST_URL;
-        return /^(https?:)?\/\//.test(e.register) ? e.register : "new%20design/" + e.register;
+        var s = e.slug || String(e.title).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+        return s ? "new%20design/event.html?e=" + encodeURIComponent(s) : LIST_URL;
       };
 
       var e0 = UP[0], d0 = e0.date.split("-"), wd = WDAY[new Date(e0.date + "T00:00:00").getDay()];
@@ -354,13 +356,13 @@
         "</div>" +
         '<div class="ev-body">' +
           '<p class="ev-tags">' + [e0.type, e0.format, e0.cpd].filter(Boolean).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") +
-            (e0.sample ? '<span class="ev-sample">Sample</span>' : "") + "</p>" +
-          '<h3 class="ev-title">' + esc(e0.title) + "</h3>" +
+            "</p>" +
+          '<h3 class="ev-title"><a href="' + esc(href(e0)) + '">' + esc(e0.title) + "</a></h3>" +
           '<p class="ev-info">' + [e0.time, e0.location].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>') + "</p>" +
           (e0.summary ? '<p class="ev-summary">' + esc(e0.summary) + "</p>" : "") +
           (e0.takeaways && e0.takeaways.length ? '<ul class="ev-why">' + e0.takeaways.slice(0, 3).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
           (e0.people && e0.people.length ? '<p class="ev-who">With <b>' + e0.people.map(esc).join("</b> &amp; <b>") + "</b></p>" : "") +
-          '<a class="btn btn--solid ev-cta" href="' + esc(href(e0)) + '">' + (e0.register ? "Register your place" : "See the event") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
+          '<a class="btn btn--solid ev-cta" href="' + esc(href(e0)) + '">' + (e0.register ? "Details and registration" : "See the event") + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' +
         "</div>" +
       "</article>";
 
@@ -370,7 +372,7 @@
           var d = e.date.split("-");
           html += '<li><a class="ev-row" href="' + esc(href(e)) + '">' +
             '<span class="ev-chip"><b>' + Number(d[2]) + "</b>" + MON[Number(d[1]) - 1] + "</span>" +
-            '<span class="ev-row-text"><small>' + esc(until(e.date)) + (e.type ? " · " + esc(e.type) : "") + (e.sample ? " · Sample" : "") + "</small>" +
+            '<span class="ev-row-text"><small>' + esc(until(e.date)) + (e.type ? " · " + esc(e.type) : "") + "</small>" +
             esc(e.title) + "<em>" + esc([e.time, e.location].filter(Boolean).join(" · ")) + "</em></span>" +
             '<i class="fa-solid fa-arrow-right ev-row-go" aria-hidden="true"></i>' +
           "</a></li>";

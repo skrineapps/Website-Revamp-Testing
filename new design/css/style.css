@@ -1547,13 +1547,14 @@ main {
 .ev-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .ev-tags span { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--grey-300); font-size: 12px; font-weight: 700; color: var(--grey-700); }
 .ev-tags span:first-child { border-color: transparent; background: var(--red-soft); color: var(--red); }
-.ev-tags .ev-sample { border-color: transparent; background: #fff3cd; color: #7a5a00; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10.5px; }
 .ev-title { margin-top: 14px; font: 900 clamp(22px, 2vw, 30px)/1.22 var(--font-display); color: var(--ink); }
 .ev-info { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); }
 .ev-summary { margin-top: 14px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
 .ev-why { display: grid; gap: 7px; margin-top: 16px; }
 .ev-why li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .ev-why li::before { content: "\f00c"; position: absolute; left: 0; top: 1px; font: 900 13px "Font Awesome 6 Free"; color: var(--red); }
+.ev-title a { color: inherit; transition: color 0.2s; }
+.ev-title a:hover, .ev-title a:focus-visible { color: var(--red); }
 .ev-who { margin-top: 16px; font-size: 14.5px; color: var(--ink-soft); }
 .ev-who b { color: var(--ink); }
 .ev-cta { margin-top: 22px; }
@@ -1586,26 +1587,6 @@ main {
   .ev-when { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .ev-next { flex-basis: 100%; }
 }
-
-/* review aid: test events switch (js/events-demo.js), bottom left */
-.events-test {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(42, 42, 42, 0.92);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  font: 700 12px var(--font-body);
-}
-.events-test span { padding: 0 6px 0 10px; letter-spacing: 0.12em; text-transform: uppercase; font-size: 10.5px; color: rgba(255, 255, 255, 0.55); }
-.events-test a { padding: 6px 12px; border-radius: 999px; color: rgba(255, 255, 255, 0.8); }
-.events-test a[aria-current] { background: #f0b400; color: #2a2a2a; }
-@media (max-width: 760px) { .events-test { bottom: 64px; } }
 
 /* ---------- Immersive heading elements (js/heading-fx.js) ----------
    A live layer (div.head-fx) behind the page heading replaces the painting:

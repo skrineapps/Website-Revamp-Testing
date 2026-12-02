@@ -3,7 +3,7 @@
  * SEO. Works on its own, and hands over to Yoast SEO or Rank Math when one is installed.
  *
  * - WordPress writes the <title> (the design's own titles are the default).
- * - alert.html?a=…, news.html?n=…, profile.html?p=… and job.html?j=… are treated as that alert, story,
+ * - alert.html?a=…, news.html?n=…, event.html?e=…, profile.html?p=… and job.html?j=… are treated as that alert, story,
  *   person or job (not as one shared page), so each gets its own title, description, share image,
  *   canonical link and SEO box in wp-admin, while the design page still draws it.
  * - Design pages are linked as people.html (not /people/), so there is one address per page.
@@ -42,6 +42,8 @@ function skrine_item_pages() {
 	return array(
 		'alert'           => array( 'a', 'skrine_alert' ),
 		'news'            => array( 'n', 'skrine_news' ),
+		// each upcoming event (event.html?e=…)
+		'event'           => array( 'e', 'skrine_event' ),
 		'profile'         => array( 'p', 'skrine_person' ),
 		'job'             => array( 'j', 'skrine_job' ),
 		// each practice area is its own page (its own title, description and Rank Math box)
@@ -69,6 +71,9 @@ function skrine_item_map( $type ) {
 				if ( in_array( skrine_meta( $p->ID, 'group' ), array( 'partners', 'consultants' ), true ) ) {
 					$map[ skrine_person_slug( $p->post_title ) ] = $p->ID;
 				}
+			} elseif ( $type === 'skrine_event' ) {
+				// every event has a page, with or without a write-up
+				$map[ skrine_slugify( $p->post_title ) ] = $p->ID;
 			} elseif ( trim( $p->post_content ) !== '' ) {
 				$slug = skrine_slugify( $p->post_title );
 				if ( ! isset( $map[ $slug ] ) ) {
@@ -189,7 +194,7 @@ function skrine_no_page_ids() {
 		}
 	}
 	// foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'sector', 'search' ) as $slug ) {
-	foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'sector-v2', 'search' ) as $slug ) {
+	foreach ( array( 'alert', 'news', 'event', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'sector-v2', 'search' ) as $slug ) {
 		$p = get_page_by_path( $slug );
 		if ( $p ) {
 			$ids[] = (int) $p->ID;

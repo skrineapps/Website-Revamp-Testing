@@ -364,7 +364,8 @@ const news = W.SKRINE_NEWS.map((n) => {
   const F = W.SKRINE_NEWS_FULL[slugify(n.title)];
   return {
     key: newsKey(n.date, n.title), title: n.title, date: n.date, excerpt: n.summary || "", category: n.category || "",
-    image: n.image ? img("images/news/" + n.image) : "",
+    // main image: the first gallery photo (the old site's list photo is the same picture at 600 px), else the list photo
+    image: (F && F.gallery.length && img("images/news/" + F.gallery[0])) || (n.image ? img("images/news/" + n.image) : ""),
     gallery: F ? F.gallery.map((g) => img("images/news/" + g)).filter(Boolean) : [],
     body: F ? F.body.join("\n") : "",
     meta: { people: (n.people || []).join("\n") },

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event | Skrine</title>
+  <meta name="description" content="An upcoming event with Skrine's lawyers.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/insights.css">
+  <link rel="stylesheet" href="css/article.css">
+  <link rel="stylesheet" href="css/event.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/design.js"></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body class="page-inner">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Skrine home">
+        <img src="images/skrine-logo-2.png" alt="Skrine Advocates &amp; Solicitors" class="brand-logo" width="1250" height="160">
+      </a>
+
+      <nav class="main-nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="people.html" class="nav-link">People</a>
+          </li>
+
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-trigger" aria-expanded="false"  aria-controls="menu-capabilities">
+              Services <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-menu" id="menu-capabilities">
+              <li><a href="capabilities-v2.html">Practice Areas</a></li>
+              <li><a href="sectors-v2.html">Sectors</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-trigger" aria-expanded="false" aria-controls="menu-insights" aria-current="page">
+              Insights <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+            </button>
+            <ul class="nav-menu" id="menu-insights">
+              <li><a href="alerts.html">Alerts</a></li>
+              <li><a href="publications.html">Publications</a></li>
+              <li><a href="news-events.html">News &amp; Events</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="careers.html" class="nav-link">Career</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <form class="search-bar" id="searchBar" role="search" onsubmit="return false;">
+      <input type="search" placeholder="Search people, practices, insights…" aria-label="Search the site">
+      <button type="submit" aria-label="Submit search"><i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+  </header>
+
+  <main class="page-main ar-main evp-main" id="event">
+    <nav class="ar-crumbs" aria-label="Breadcrumb">
+      <a href="news-events.html">Insights</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="news-events.html">News &amp; Events</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="news-events.html#upcoming" aria-current="page">Upcoming</a>
+    </nav>
+
+    <!-- Built by js/event-page.js from the event (event.html?e=<name>): the date panel, the event's
+         headline details and buttons, an optional photo, the write-up, take-aways and speakers -->
+    <header class="evp-head reveal" id="evpHead">
+      <div class="evp-when ev-when" id="evpWhen"></div>
+      <div class="evp-intro">
+        <p class="ev-tags" id="evpTags"></p>
+        <h1 class="ar-title evp-title" id="evpTitle"></h1>
+        <ul class="evp-info" id="evpInfo"></ul>
+        <p class="evp-lede" id="evpLede"></p>
+        <div class="evp-actions" id="evpActions"></div>
+      </div>
+    </header>
+
+    <figure class="nw-hero evp-hero reveal" id="evpHero"></figure>
+
+    <div class="nw-layout evp-layout">
+      <article class="evp-main-col" aria-labelledby="evpTitle">
+        <section class="evp-section" id="evpAbout">
+          <h2 class="evp-h">About the event</h2>
+          <div class="ar-body evp-body" id="evpBody"></div>
+        </section>
+        <section class="evp-section" id="evpTake" hidden>
+          <h2 class="evp-h">What you&rsquo;ll take away</h2>
+          <ol class="evp-take" id="evpTakeList"></ol>
+        </section>
+        <section class="evp-section" id="evpSpeakers" hidden>
+          <h2 class="evp-h" id="evpSpeakersHead">Speakers</h2>
+          <div class="evp-speakers" id="evpSpeakerList"></div>
+        </section>
+      </article>
+      <aside class="nw-side evp-side" aria-label="Event details">
+        <div class="evp-card">
+          <dl class="nw-facts evp-facts" id="evpFacts"></dl>
+          <div class="evp-card-actions" id="evpSideActions"></div>
+        </div>
+        <div class="ar-share" id="arShare">
+          <p class="ar-rail-label">Share</p>
+          <div class="ar-share-row"></div>
+        </div>
+      </aside>
+    </div>
+
+
+    <section class="ar-missing evp-missing" id="arMissing" hidden>
+      <span class="ne-up-empty-icon" aria-hidden="true"><i class="fa-regular fa-calendar-check"></i></span>
+      <h1 class="page-title">This event isn&rsquo;t on the calendar</h1>
+      <p class="page-intro">It may already have taken place. See our upcoming events, or the news from recent ones.</p>
+      <div class="evp-missing-actions">
+        <a class="btn btn--solid" href="news-events.html#upcoming">Upcoming events <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn--outline" href="news-events.html">Latest news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="evp-next" id="evpMore" aria-labelledby="evpMoreTitle" hidden>
+      <div class="ar-related-head">
+        <h2 id="evpMoreTitle">Also coming up</h2>
+        <a class="ar-all" href="news-events.html#upcoming">All upcoming events <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <ul class="evp-next-list" id="evpMoreList"></ul>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-member">
+        <span class="member-label">Proud to be a<br>member of</span>
+        <img src="images/lexmundi.svg" alt="Lex Mundi — Bringing the best together" class="member-logo">
+      </div>
+
+      <div class="footer-connect">
+        <span>Connect with us</span>
+        <!-- <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a> -->
+        <!-- <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a> -->
+        <a href="mailto:skrine@skrine.com" aria-label="Email skrine@skrine.com"><i class="fa-regular fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/company/skrine/" target="_blank" rel="noopener" aria-label="Skrine on LinkedIn (opens in a new tab)"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      © 1963 – <span id="year">2026</span> Skrine. All rights reserved
+      <span class="sep">|</span> <a href="disclaimer.html">Disclaimer</a>
+      <span class="sep">|</span> <a href="pdpa-notice.html">PDPA Notice</a>
+      <span class="sep">|</span> <a href="subscribe.html">Subscribe</a>
+      <span class="sep">|</span> <a href="archive.html">Archive</a>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/people-data.js"></script>
+  <script src="js/people-links.js"></script>
+  <script src="js/profiles-data.js"></script>
+  <script src="js/news-data.js"></script>
+  <script src="js/article-common.js"></script>
+  <script src="js/event-page.js"></script>
+</body>
+</html>
