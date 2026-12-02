@@ -374,6 +374,24 @@ add_shortcode( 'skrine_china_setup', function () {
 	return $out;
 } );
 
+/* a team card (China and India Desk): links to the profile; the photo set here, else the one in People, else initials.
+   $extra: HTML after the name (e.g. the Chinese name); $role: the role line, as HTML */
+function skrine_desk_person_card( $name, $extra, $role, $photo ) {
+	$pid   = skrine_china_person_id( $name );
+	$photo = $photo ? skrine_home_src( $photo ) : ( $pid ? skrine_thumb( $pid, 'medium' ) : '' );
+	if ( $photo ) {
+		$pic = '<img src="' . esc_url( $photo ) . '" alt="" data-name="' . esc_attr( $name ) . '" loading="lazy">';
+	} else {
+		$words = preg_split( '/\s+/', trim( preg_replace( '/[’\'.]/u', '', $name ) ) );
+		$pic   = '<span class="pf-monogram">' . esc_html( strtoupper( substr( $words[0], 0, 1 ) . ( isset( $words[1] ) ? substr( $words[1], 0, 1 ) : '' ) ) ) . '</span>';
+	}
+	return '<a class="pf-other" href="' . esc_url( skrine_home_href( 'profile.html?p=' . skrine_person_slug( $name ) ) ) . '">'
+		. '<span class="pf-other-photo">' . $pic . '</span>'
+		. '<span class="pf-other-text"><span class="pf-other-name">' . esc_html( $name ) . $extra . '</span>'
+		. '<span class="pf-other-role">' . $role . '</span></span>'
+		. '<i class="fa-solid fa-arrow-right pf-other-arrow" aria-hidden="true"></i></a>' . "\n";
+}
+
 add_shortcode( 'skrine_china_team', function () {
 	$out = '';
 	foreach ( skrine_china_list( 'team' ) as $m ) {
@@ -381,19 +399,8 @@ add_shortcode( 'skrine_china_team', function () {
 		if ( '' === trim( $m['name'] ) ) {
 			continue;
 		}
-		$pid   = skrine_china_person_id( $m['name'] );
-		$photo = $m['photo'] ? skrine_home_src( $m['photo'] ) : ( $pid ? skrine_thumb( $pid, 'medium' ) : '' );
-		if ( $photo ) {
-			$pic = '<img src="' . esc_url( $photo ) . '" alt="" data-name="' . esc_attr( $m['name'] ) . '" loading="lazy">';
-		} else {
-			$words = preg_split( '/\s+/', trim( preg_replace( '/[’\'.]/u', '', $m['name'] ) ) );
-			$pic   = '<span class="pf-monogram">' . esc_html( strtoupper( substr( $words[0], 0, 1 ) . ( isset( $words[1] ) ? substr( $words[1], 0, 1 ) : '' ) ) ) . '</span>';
-		}
-		$out .= '<a class="pf-other" href="' . esc_url( skrine_home_href( 'profile.html?p=' . skrine_person_slug( $m['name'] ) ) ) . '">'
-			. '<span class="pf-other-photo">' . $pic . '</span>'
-			. '<span class="pf-other-text"><span class="pf-other-name">' . esc_html( $m['name'] ) . ( '' !== trim( $m['name_zh'] ) ? ' <span lang="zh">' . esc_html( $m['name_zh'] ) . '</span>' : '' ) . '</span>'
-			. '<span class="pf-other-role">' . skrine_china_pair( $m['role_en'], $m['role_zh'] ) . '</span></span>'
-			. '<i class="fa-solid fa-arrow-right pf-other-arrow" aria-hidden="true"></i></a>' . "\n";
+		$out .= skrine_desk_person_card( $m['name'], '' !== trim( $m['name_zh'] ) ? ' <span lang="zh">' . esc_html( $m['name_zh'] ) . '</span>' : '',
+			skrine_china_pair( $m['role_en'], $m['role_zh'] ), $m['photo'] );
 	}
 	return $out;
 } );

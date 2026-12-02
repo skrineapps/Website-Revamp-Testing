@@ -61,6 +61,22 @@ The section headings, the contact band and "Explore more" are part of the design
 made from the Latin letters in its title, so an Alert whose title is all Chinese has no page of its own yet:
 on the China Desk it links to the Alerts list (or add a hand-kept entry with the same title and the right link).
 
+## India Desk: Appearance > Customize > India Desk
+
+Everything inside the page is editable (English only); the section bar and "Explore more" are part of the design.
+Shortcuts: **Skrine > India Desk**, or the button on the India Desk page's edit screen. Fields start with the
+design's content (`content/india-desk-defaults.json`, from `india-desk.html` via `tools/india-desk-editable.js`).
+
+| Section | What can be edited |
+|---|---|
+| **Introduction** | The line under the title, the desk email (used by "Contact us" and the contact band) and the button label. "5 team members" is counted. |
+| **Overview: Who we help** | Small label, heading, opening paragraph, the cards (tag, icon, heading, text), and the heading + paragraph under them |
+| **What we advise on** | Small label, heading, the cards (icon, heading, points one per line) |
+| **Arbitration in Malaysia** | Small label, heading, paragraph, the numbered points, the statement and the closing paragraph |
+| **Team members** | Name (as in People: links to the profile and uses its photo), role, optional photo |
+| **Legal & regulatory alerts** | Small label, heading, the alerts (title, date, link; sorted newest first) |
+| **Contact band** | Small label and heading |
+
 ## Other pages
 
 | Page / content | Edit in |
