@@ -356,7 +356,9 @@ const alerts = W.SKRINE_ALERTS.map((a) => {
 const publications = W.SKRINE_PUBLICATIONS.map((p) => ({
   key: pubKey(p.date, p.title), title: p.title, date: p.date, excerpt: p.summary || "", topic: p.topic || "",
   image: img("images/publications/" + p.cover),
-  meta: { publisher: p.publisher || "", authors: (p.authors || []).join("\n"), pdf: p.pdf || "" },
+  // meta: { publisher: p.publisher || "", authors: (p.authors || []).join("\n"), pdf: p.pdf || "" },
+  // ("Full publication" ticked when there is a PDF or link)
+  meta: { publisher: p.publisher || "", authors: (p.authors || []).join("\n"), has_full: p.pdf ? "1" : "", pdf: p.pdf || "" },
 }));
 const news = W.SKRINE_NEWS.map((n) => {
   const F = W.SKRINE_NEWS_FULL[slugify(n.title)];

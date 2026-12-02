@@ -127,6 +127,20 @@ estimated from the text (about 220 words a minute); the share buttons and "More 
 - **Filter (Alerts → Topics):** each topic can be hidden from the Alerts filter or given a position (numbered
   topics first, in order; the rest by how many alerts they have). Renaming a topic renames it in the filter.
 
+## Publications (wp-admin → Publications)
+
+The Publications page lists the newest first, in year sections (a new year starts its own section with its
+line, as designed); the topic, publisher and year filters build themselves from the publications. A
+publication has no page of its own: it opens in the pop-up.
+
+Each publication: **title**, **write-up** (the main text; shown in full in the pop-up, which scrolls when long),
+optional **summary** (for the "latest publication" at the top; empty = the start of the write-up), **cover**
+(Featured image), **date** (the post date), **topic** (Topics, shared with Alerts), **publisher** (type it or
+pick one used before; a new one joins the publisher filter by itself), **contributors** (one or more, chosen
+from People), and **Full publication**: tick it when there is a link or the original PDF, then choose the PDF
+or paste the link; the pop-up shows "Read the full publication". Unticked, it says "The full text is
+available from the publisher."
+
 ## Sectors (wp-admin → Sectors)
 
 One entry per sector; **Add New** adds a sector to the Sectors page (A–Z) and gives it its own page,

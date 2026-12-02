@@ -218,7 +218,7 @@ function skrine_build_set( $set ) {
 		case 'publications':
 			$list = array();
 			foreach ( skrine_query( 'skrine_publication' ) as $p ) {
-				$list[] = array(
+				$item = array(
 					'title'     => $p->post_title,
 					'date'      => get_the_date( 'Y-m-d', $p ),
 					'cover'     => skrine_thumb( $p->ID ),
@@ -226,8 +226,15 @@ function skrine_build_set( $set ) {
 					'topic'     => skrine_term( $p->ID, 'skrine_topic' ),
 					'authors'   => skrine_lines( skrine_meta( $p->ID, 'authors' ) ),
 					'summary'   => skrine_summary( $p, 80 ),
-					'pdf'       => skrine_meta( $p->ID, 'pdf' ),
+					// 'pdf'       => skrine_meta( $p->ID, 'pdf' ),
+					// the link or PDF, only while "Full publication" is ticked
+					'pdf'       => skrine_publication_full( $p->ID ),
 				);
+				// the write-up, shown in full in the pop-up (one paragraph each)
+				if ( trim( $p->post_content ) !== '' ) {
+					$item['body'] = skrine_paragraphs( $p->post_content );
+				}
+				$list[] = $item;
 			}
 			return array( 'SKRINE_PUBLICATIONS' => $list );
 

@@ -25,9 +25,12 @@ function skrine_content_types() {
 			'plural'   => 'Publications',
 			'singular' => 'Publication',
 			'icon'     => 'dashicons-book',
-			'supports' => array( 'title', 'excerpt', 'thumbnail', 'revisions' ),
+			// 'supports' => array( 'title', 'excerpt', 'thumbnail', 'revisions' ),
+			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
 			'notes'    => array(
-				'excerpt'   => 'Summary shown on the Publications page.',
+				'title'     => 'The publication\'s title.',
+				'editor'    => 'The write-up, shown in full in the publication\'s pop-up on the Publications page (it scrolls when long). There is no separate page.',
+				'excerpt'   => 'Optional short summary for the "latest publication" at the top of the page. Leave empty to use the start of the write-up.',
 				'thumbnail' => 'The cover.',
 			),
 		),
@@ -145,9 +148,13 @@ function skrine_fields( $type ) {
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 		),
 		'skrine_publication' => array(
-			'publisher' => array( 'Publisher', 'text', 'e.g. Lexology, Chambers and Partners.' ),
-			'authors'   => array( 'Authors', 'people', '' ),
-			'pdf'       => array( 'PDF or link', 'file', 'Upload a PDF to the Media Library or paste a link.' ),
+			// 'publisher' => array( 'Publisher', 'text', 'e.g. Lexology, Chambers and Partners.' ),
+			// 'authors'   => array( 'Authors', 'people', '' ),
+			// 'pdf'       => array( 'PDF or link', 'file', 'Upload a PDF to the Media Library or paste a link.' ),
+			'publisher' => array( 'Publisher', 'suggest', 'Type it, or pick one used before. A new publisher is added to the Publications page\'s publisher filter by itself.' ),
+			'authors'   => array( 'Contributors', 'people', '' ),
+			'has_full'  => array( 'Full publication', 'checkbox', 'There is a link or the original PDF (shows "Read the full publication"; without it the pop-up says "The full text is available from the publisher.")' ),
+			'pdf'       => array( 'PDF or link', 'file', 'Upload the PDF to the Media Library and choose it, or paste the link to the publication.' ),
 		),
 		'skrine_news'        => array(
 			'people'  => array( 'Skrine people in the story', 'people', '' ),
@@ -278,7 +285,9 @@ add_filter( 'post_type_link', function ( $link, $post ) {
  * Alerts: Visual / HTML tabs, Import from Word and the live preview (inc/alert-tools.php). */
 add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert' ), true ) ? false : $use;
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector' ), true ) ? false : $use;
+	// (publications too: the write-up, then its fields, on one page)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -410,6 +419,17 @@ function skrine_fields_box( $post ) {
 				$help = 'Choose people from the list (everyone in People): their names link to their profile (partners and consultants) or to the People page. '
 					. 'Someone not in People can\'t be added; add them to People first. Drag to change the order.';
 				// skrine_people_datalist();
+				break;
+			case 'suggest':
+				// free text with suggestions: the values already used in this field (e.g. publishers)
+				global $wpdb;
+				$used = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = %s AND p.post_type = %s AND pm.meta_value <> '' ORDER BY meta_value", '_sk_' . $key, $post->post_type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				echo '<input type="text" class="large-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" list="' . esc_attr( $id ) . '_list" autocomplete="off">';
+				echo '<datalist id="' . esc_attr( $id ) . '_list">';
+				foreach ( (array) $used as $u ) {
+					echo '<option value="' . esc_attr( $u ) . '">';
+				}
+				echo '</datalist>';
 				break;
 			case 'focus':
 				// the photo's point to keep in view, "x% y%" (admin/focus.js draws the picker and previews)
@@ -812,3 +832,35 @@ add_filter( 'manage_skrine_topic_custom_column', function ( $out, $col, $term_id
 	$o = get_term_meta( $term_id, 'skrine_filter_order', true );
 	return '' !== (string) $o ? 'Shown · position ' . (int) $o : 'Shown';
 }, 10, 3 );
+
+/* ---------- Publications: "PDF or link" shows only while "Full publication" is ticked ---------- */
+add_action( 'admin_footer-post.php', 'skrine_publication_admin_js' );
+add_action( 'admin_footer-post-new.php', 'skrine_publication_admin_js' );
+function skrine_publication_admin_js() {
+	$screen = get_current_screen();
+	if ( ! $screen || 'skrine_publication' !== $screen->post_type ) {
+		return;
+	}
+	?>
+	<script>
+	(function () {
+		var box = document.getElementById("skrine_f_has_full"), pdf = document.getElementById("skrine_f_pdf");
+		if (!box || !pdf) return;
+		var row = pdf.closest("tr");
+		function sync() { row.hidden = !box.checked; }
+		box.addEventListener("change", sync);
+		sync();
+	})();
+	</script>
+	<?php
+}
+
+/* has this publication a link or PDF to show? The "Full publication" tick; for publications saved before
+   the tick existed, having a PDF or link counts */
+function skrine_publication_full( $id ) {
+	$pdf = (string) skrine_meta( $id, 'pdf' );
+	if ( ! metadata_exists( 'post', $id, '_sk_has_full' ) ) {
+		return $pdf;
+	}
+	return skrine_meta( $id, 'has_full' ) ? $pdf : '';
+}

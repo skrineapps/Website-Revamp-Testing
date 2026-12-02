@@ -274,7 +274,16 @@
     holder.replaceWith((function () { var c = cover(p); c.classList.add("pub-modal-cover"); return c; })());
     document.getElementById("pubModalMeta").textContent = metaLine(p) + (p.topic ? " · " + p.topic : "");
     document.getElementById("pubModalTitle").textContent = p.title;
-    document.getElementById("pubModalSummary").textContent = p.summary || "";
+    // document.getElementById("pubModalSummary").textContent = p.summary || "";
+    // the whole write-up (WordPress: the publication's text, one paragraph each), else the summary;
+    // the pop-up scrolls when it is long
+    var sum = document.getElementById("pubModalSummary");
+    Array.prototype.forEach.call(modal.querySelectorAll(".pub-modal-more"), function (n) { n.remove(); }); // the last one's
+    var paras = p.body && p.body.length ? p.body : [p.summary || ""];
+    sum.textContent = paras[0];
+    paras.slice(1).forEach(function (t) {
+      sum.parentNode.insertBefore(el("p", "pub-modal-summary pub-modal-more", t), document.getElementById("pubModalAuthors"));
+    });
     var au = document.getElementById("pubModalAuthors");
     au.textContent = "";
     if (p.authors.length) {
