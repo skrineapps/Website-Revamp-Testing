@@ -119,10 +119,17 @@
     if (note) head.appendChild(note);
     root.appendChild(show(head));
   }
+  // a page's photo: the design's short name ("practice/banking" → images/practice/banking.jpg),
+  // or (WordPress) a full address from the Media Library
+  function imgSrc(img) {
+    if (!img) return "images/hero-palette.jpg";
+    return /^(https?:)?\/\/|\.(jpe?g|png|webp|gif)(\?|$)/i.test(img) ? img : "images/" + img + ".jpg";
+  }
   function bannerFor(img) {
     var b = el("div", "pa-banner pa-hero reveal");
     var im = el("img", "pa-banner-img");
-    im.src = img ? "images/" + img + ".jpg" : "images/hero-palette.jpg";
+    // im.src = img ? "images/" + img + ".jpg" : "images/hero-palette.jpg";
+    im.src = imgSrc(img);
     im.alt = "";
     im.setAttribute("aria-hidden", "true");
     b.appendChild(im);
@@ -197,6 +204,8 @@
   // banner photo, or (photos off) the quotes band; disputes pages use the dispute resolution quotes
   function heroFor(page, isDisputes) {
     if (!NO_PHOTO) return bannerFor(page.img);
+    // WordPress: the practice area's own accolades (Practice Areas → Accolades); none = no band
+    if (!isDisputes && Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
@@ -213,17 +222,20 @@
      resolution entry. Nothing to show: no section. */
   var REC_GROUP = /^(recognition|rankings?|awards? (and|&) rankings?)$/i;
   function workGroups(groups) { return groups.filter(function (g) { return !(g.title && REC_GROUP.test(g.title)); }); }
+  // "Chambers Asia-Pacific 2026: ranked, Real Estate (Malaysia); Band 3" → { dir, area, tier }
+  function parseRanking(t) {
+    var m = String(t).match(/^([^:]+):\s*(?:ranked,?\s*)?([^;]*?)(?:;\s*(.+))?\.?$/);
+    return m ? { dir: m[1].trim(), area: m[2].trim(), tier: (m[3] || "").trim() } : { dir: String(t), area: "", tier: "" };
+  }
   function rankingsOf(groups) {
     var out = [];
     groups.forEach(function (g) { if (g.title && REC_GROUP.test(g.title)) out = out.concat(g.items); });
-    // "Chambers Asia-Pacific 2026: ranked, Real Estate (Malaysia); Band 3"
-    return out.map(function (t) {
-      var m = String(t).match(/^([^:]+):\s*(?:ranked,?\s*)?([^;]*?)(?:;\s*(.+))?\.?$/);
-      return m ? { dir: m[1].trim(), area: m[2].trim(), tier: (m[3] || "").trim() } : { dir: String(t), area: "", tier: "" };
-    });
+    return out.map(parseRanking);
   }
   // one side's rankings: from its write-up, otherwise the directories that rank it
-  function recItems(groups, key) {
+  // (WordPress: the practice area's own Recognition list, one ranking per line, used as it is)
+  function recItems(groups, key, own) {
+    if (Array.isArray(own)) return own.map(parseRanking);
     var r = rankingsOf(groups);
     if (r.length) return r;
     return (((key && REC[key]) || {}).directories || []).map(function (d) { return { dir: d, area: "", tier: "" }; });
@@ -231,10 +243,10 @@
   // other: the page's disputes side, combined into the one Recognition (no repeats)
   function recognitionSection(page, isDisputes, other) {
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
-    var items = recItems(page.groups, key);
+    var items = recItems(page.groups, key, page.recognition);
     if (other) {
       var base = function (d) { return String(d).replace(/\s+\d{4}$/, "").toLowerCase(); };
-      recItems(other.groups, "litigation-and-arbitration").forEach(function (r) {
+      recItems(other.groups, "litigation-and-arbitration", other.recognition).forEach(function (r) {
         var dup = items.some(function (x) { return base(x.dir) === base(r.dir) && (!r.tier || (x.area === r.area && x.tier === r.tier)); });
         if (!dup) items.push(r);
       });
@@ -598,6 +610,8 @@
   var PREVIEW_ROWS = 6, PREVIEW_TEAM = 6;
   var paGrid = document.getElementById("paGridV2");
   if (paGrid) {
+    // WordPress prints a plain list of the practice areas here for search engines; the tiles replace it
+    paGrid.textContent = "";
     var pTiles = [], openAt = -1;
     var panel = el("section", "pa-panel");
     panel.id = "paPanel";
@@ -670,7 +684,8 @@
       var card = el("div", "pa-panel-card");
       var ban = el("div", "pa-banner");
       var im = el("img", "pa-banner-img");
-      im.src = x.img ? "images/" + x.img + ".jpg" : "images/hero-palette.jpg";
+      // im.src = x.img ? "images/" + x.img + ".jpg" : "images/hero-palette.jpg";
+      im.src = imgSrc(x.img);
       im.alt = "";
       im.setAttribute("aria-hidden", "true");
       ban.appendChild(im);
@@ -789,7 +804,8 @@
     var pSummary = preview.querySelector(".sp-summary"), pCta = preview.querySelector(".sp-cta");
     var rows = [], shown = -1;
     var pad = function (n) { return String(n).padStart(2, "0"); };
-    var imgOf = function (x) { return x.img ? "images/" + x.img + ".jpg" : "images/hero-palette.jpg"; };
+    // var imgOf = function (x) { return x.img ? "images/" + x.img + ".jpg" : "images/hero-palette.jpg"; };
+    var imgOf = function (x) { return imgSrc(x.img); };
     // first one or two sentences of the write-up
     var summary = function (x) {
       var text = x.intro[0] || "";
@@ -1058,13 +1074,33 @@
     "technology-media-and-telecommunications-tmt": /technology|telecom|media|entertainment/i
   };
   var CONTENTIOUS = /litigation|disput|arbitrat|adjudicat|cases|enforcement|defence|negligence/i;
+  // a pattern typed in WordPress; one that doesn't work matches nothing instead of breaking the page
+  function safeRe(src) { try { return new RegExp(src, "i"); } catch (e) { return /$^/; } }
+  // WordPress: matters typed for a practice area (strings, or { title, text }), and the ones to hide
+  function ownMatters(x) {
+    return (x.matters || []).map(function (m) {
+      return typeof m === "string" ? { text: m, area: x.title } : { text: m.text, area: x.title, title: m.title || "" };
+    });
+  }
+  var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  function notHidden(x) {
+    var hide = (x && x.mattersHide || []).map(norm).filter(Boolean);
+    return function (m) {
+      var t = norm(m.title), s = norm(m.text);
+      return !hide.some(function (h) { return h === t || s.indexOf(h) === 0; });
+    };
+  }
   // some profile text still carries HTML entities (e.g. "&pound;")
   var decoder = document.createElement("textarea");
   function decode(s) { if (String(s).indexOf("&") < 0) return s; decoder.innerHTML = s; return decoder.value; }
   var PROFILE_LIST = Object.keys(PROFILES).map(function (k) { return PROFILES[k]; });
   // the page's matters, from the "Selected matters" headings on lawyer profiles that fit this page
   function mattersFor(page, isDisputes, parentSlug) {
-    var re = MATTER_AREAS[page.slug] || MATTER_AREAS[parentSlug];
+    // var re = MATTER_AREAS[page.slug] || MATTER_AREAS[parentSlug];
+    // WordPress: the practice area's own "profile headings to match" (empty = none)
+    var re = typeof page.matterMatch === "string"
+      ? (page.matterMatch ? safeRe(page.matterMatch) : null)
+      : MATTER_AREAS[page.slug] || MATTER_AREAS[parentSlug];
     var anyKind = page.kind === "disputes-only" || page.slug === "arbitration-and-alternative-dispute-resolution";
     function fits(area) {
       if (!re) return isDisputes && CONTENTIOUS.test(area);
@@ -1232,6 +1268,11 @@
     return fallback || "Advisory Mandate";
   }
   // order the cards so the same title does not show twice in a row where it can be avoided
+  // matters with a typed title first, in their order; the rest spread out by title
+  function keepOwn(list) {
+    var own = list.filter(function (m) { return m.own; });
+    return own.concat(spreadTitles(list.filter(function (m) { return !m.own; })));
+  }
   function spreadTitles(list) {
     var groups = {}, order = [];
     list.forEach(function (m) { if (!groups[m.title]) { groups[m.title] = []; order.push(m.title); } groups[m.title].push(m); });
@@ -1253,14 +1294,19 @@
     var list, note;
     var theirs = [];
     if (other) {
+      // theirs = other.matters && other.matters.length
+      //   ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
+      //   : mattersFor(other, true, page.slug);
+      // (WordPress: "mattersAuto" adds the matching ones from lawyer profiles after the typed ones)
       theirs = other.matters && other.matters.length
-        ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
+        ? (other.mattersAuto ? ownMatters(other).concat(mattersFor(other, true, page.slug)) : ownMatters(other))
         : mattersFor(other, true, page.slug);
       theirs.forEach(function (m) { m.disputes = true; });
     }
     if (page.matters && page.matters.length) {
       // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
-      list = page.matters.map(function (t) { return { text: t, area: page.title }; });
+      // list = page.matters.map(function (t) { return { text: t, area: page.title }; });
+      list = page.mattersAuto ? ownMatters(page).concat(mattersFor(page, isDisputes, parentSlug)) : ownMatters(page);
       note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
     } else {
       list = mattersFor(page, isDisputes, parentSlug);
@@ -1276,11 +1322,16 @@
       list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
       note = "Example content for design review only.";
     }
-    list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
-    list = spreadTitles(list);
+    // list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
+    // list = spreadTitles(list);
+    // WordPress: a card title typed for a matter is kept, typed matters keep their order, and hidden ones are left out
+    list.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area); });
+    list = keepOwn(list).filter(notHidden(page));
     if (theirs.length) {
-      theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
-      theirs = spreadTitles(theirs);
+      // theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
+      // theirs = spreadTitles(theirs);
+      theirs.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
+      theirs = keepOwn(theirs).filter(notHidden(other));
       // advisory and disputes in turn, up to 16 cards
       var both = [];
       for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
@@ -1339,32 +1390,58 @@
   var INSIGHTS_MAX = 10;
 
   // otherSlug: the page's disputes side; its own keys (not the general disputes ones) are added
+  /* WordPress: each practice area (and its disputes side) carries its own
+       insightKeys:  [ alert practice labels, publication topics ] it is classified by
+       insightsAdd:  titles of alerts / publications to add (wrongly classified ones)
+       insightsHide: titles to leave out
+     Without them (the static site) the INSIGHT_KEYS above are used. */
   function addInsights(root, slug, isDisputes, otherSlug) {
-    var keys = INSIGHT_KEYS[slug] || (isDisputes ? INSIGHT_KEYS._disputes : null);
-    var extra = otherSlug && INSIGHT_KEYS[otherSlug];
+    var page = AREA[slug] || D.disputes[slug] || {};
+    var other = (otherSlug && D.disputes[otherSlug]) || null;
+    var keysOf = function (x, s) { return x && Array.isArray(x.insightKeys) ? x.insightKeys : INSIGHT_KEYS[s]; };
+    // var keys = INSIGHT_KEYS[slug] || (isDisputes ? INSIGHT_KEYS._disputes : null);
+    // var extra = otherSlug && INSIGHT_KEYS[otherSlug];
+    var keys = keysOf(page, slug);
+    if (keys && !keys[0].length && !keys[1].length) keys = null;
+    keys = keys || (isDisputes ? INSIGHT_KEYS._disputes : null);
+    var extra = otherSlug && keysOf(other, otherSlug);
     if (extra) {
       var mix = function (a, b) { return a.concat(b.filter(function (x) { return a.indexOf(x) < 0; })); };
       keys = keys ? [mix(keys[0], extra[0]), mix(keys[1], extra[1])] : extra;
     }
-    if (!keys) return;
+    var key = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9一-鿿]+/g, " ").trim(); };
+    var add = [].concat(page.insightsAdd || [], (other && other.insightsAdd) || []).map(key);
+    var hide = [].concat(page.insightsHide || [], (other && other.insightsHide) || []).map(key);
+    // if (!keys) return;
+    if (!keys && !add.length) return;
     var items = [];
-    ALERTS.forEach(function (a) {
-      if (keys[0].indexOf(a.practice) < 0) return;
+    var alertItem = function (a) {
       var s = alertSlug(a.title);
-      items.push({
+      return {
         type: a.label || "Alert", date: a.date, title: a.title, by: a.authors || "",
         img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg",
         href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html?q=" + encodeURIComponent(a.title)
-      });
+      };
+    };
+    var pubItem = function (p) {
+      return {
+        type: "Publication", date: p.date, title: p.title, by: (p.authors || []).join(", "),
+        // img: p.cover ? "images/publications/" + p.cover : "images/hero-palette.jpg", cover: !!p.cover,
+        img: p.cover ? (/^(https?:)?\/\//.test(p.cover) ? p.cover : "images/publications/" + p.cover) : "images/hero-palette.jpg", cover: !!p.cover,
+        href: p.pdf || "publications.html?q=" + encodeURIComponent(p.title), ext: !!p.pdf
+      };
+    };
+    ALERTS.forEach(function (a) {
+      var picked = add.indexOf(key(a.title)) > -1;
+      if (!picked && (!keys || keys[0].indexOf(a.practice) < 0)) return;
+      items.push(alertItem(a));
     });
     PUBS.forEach(function (p) {
-      if (keys[1].indexOf(p.topic) < 0) return;
-      items.push({
-        type: "Publication", date: p.date, title: p.title, by: (p.authors || []).join(", "),
-        img: p.cover ? "images/publications/" + p.cover : "images/hero-palette.jpg", cover: !!p.cover,
-        href: p.pdf || "publications.html?q=" + encodeURIComponent(p.title), ext: !!p.pdf
-      });
+      var picked = add.indexOf(key(p.title)) > -1;
+      if (!picked && (!keys || keys[1].indexOf(p.topic) < 0)) return;
+      items.push(pubItem(p));
     });
+    if (hide.length) items = items.filter(function (it) { return hide.indexOf(key(it.title)) < 0; });
     if (!items.length) return;
     items.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     items = items.slice(0, INSIGHTS_MAX);
@@ -1400,6 +1477,8 @@
 
   var detail = document.getElementById("paDetailV2");
   if (detail) {
+    // WordPress prints the page's text here for search engines; the designed page replaces it
+    detail.textContent = "";
     var q = new URLSearchParams(location.search);
     var dSlug = q.get("disputes"), aSlug = q.get("area");
     // old addresses: the Regulatory Compliance and White-Collar Defence Disputes page is now part of the one page
@@ -1643,7 +1722,8 @@
           card.href = areaUrl(r.p.slug);
           card.setAttribute("data-tilt", "");
           var im = el("img");
-          im.src = r.p.img ? "images/" + r.p.img + ".jpg" : "images/hero-palette.jpg";
+          // im.src = r.p.img ? "images/" + r.p.img + ".jpg" : "images/hero-palette.jpg";
+          im.src = imgSrc(r.p.img);
           im.alt = "";
           im.loading = "lazy";
           card.appendChild(im);

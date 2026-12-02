@@ -77,6 +77,29 @@ design's content (`content/india-desk-defaults.json`, from `india-desk.html` via
 | **Legal & regulatory alerts** | Small label, heading, the alerts (title, date, link; sorted newest first) |
 | **Contact band** | Small label and heading |
 
+## Practice Areas (wp-admin → Practice Areas)
+
+One entry per practice area. **Add New** creates a practice area: its tile appears on the Practice Areas page
+(A–Z) and it gets its own page, `practice-area-v2.html?area=<its address>`, with its own Rank Math box. The pages
+are still drawn by the design's script (`js/capabilities-v2.js`), so they look exactly as before; WordPress hands
+it the content in the same shape as `js/practice-data-v2.js` (`inc/practices.php`). **Skrine → Import** creates
+the 25 practice areas with today's content (`seed/practices.json`, from `tools/practice-seed.js`).
+
+| Field | What it does |
+|---|---|
+| **Type** | Practice area (advisory) / Disputes practice / Dispute Resolution (the hub) |
+| **Accolades** | The quotes band at the top (quote, then "— Source"; up to two shown) |
+| **Overview**, **Key Contacts** (people picker), **Our Work** (`## Heading` then one point per line) | As on the page |
+| **Recognition** | One badge per line: `Directory Year: Area; Band`, or just the directory |
+| **Selected Matters** | Taken automatically from lawyers' profiles (their Experience headings that match "Profile headings that count"). **Matters you add** show first (`## Card title` above a matter gives its title); **Show** = add to the automatic ones or only yours; **Matters to hide** by card title or first words |
+| **Insights** | Alerts with the listed practice labels and Publications with the listed topics, newest first (up to 10); **Also show** / **Hide** by exact title |
+| **Disputes side** | Tick to give the practice area a disputes side: its own title, page address, Overview, Key Contacts, Our Work, Recognition, Selected Matters and Insights. On the practice area's page these appear in the Disputes box and join Recognition, Selected Matters (red cards) and Insights, as now; the disputes page is `practice-area-v2.html?disputes=<address>` |
+
+Sectors, the disputes pages under sectors and under Dispute Resolution (Civil, Commercial, Aviation, Maritime),
+and the Dispute Resolution list itself are still data from the design (`content/practice-base.json`); the
+Dispute Resolution list only links to disputes sides that exist. For search engines and AI crawlers each page
+also prints its text (overview, Our Work, Key Contacts) into the HTML; the design's script replaces it.
+
 ## Other pages
 
 | Page / content | Edit in |

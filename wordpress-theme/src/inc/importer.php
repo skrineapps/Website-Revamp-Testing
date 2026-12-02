@@ -111,7 +111,8 @@ function skrine_import_item( $type, $r ) {
 	}
 	update_post_meta( $id, '_skrine_seed', $key );
 	foreach ( (array) ( isset( $r['meta'] ) ? $r['meta'] : array() ) as $k => $v ) {
-		update_post_meta( $id, '_sk_' . $k, $v );
+		// update_post_meta( $id, '_sk_' . $k, $v );
+		update_post_meta( $id, '_sk_' . $k, wp_slash( $v ) ); // keeps backslashes (e.g. "\b" in a pattern)
 	}
 	if ( ! empty( $r['topic'] ) ) {
 		skrine_set_term( $id, $r['topic'], 'skrine_topic' );
@@ -141,12 +142,14 @@ function skrine_import_steps() {
 		'news'         => array( 'News', 10 ),
 		'deals'        => array( 'Deals', 10 ),
 		'jobs'         => array( 'Jobs', 20 ),
+		'practices'    => array( 'Practice Areas', 10 ),
 		'pages'        => array( 'Page wording', 6 ),
 	);
 }
 
 function skrine_import_types() {
-	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job' );
+	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job' );
+	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice' );
 }
 
 function skrine_import_total( $step ) {
@@ -243,13 +246,13 @@ function skrine_import_page() {
 		<p>This copies the website's content into WordPress so it can be edited here:</p>
 		<ul class="ul-disc">
 			<li><strong>Images</strong> go into the <a href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>">Media Library</a>.</li>
-			<li><strong>People, Alerts, Publications, News, Deals and Jobs</strong> become posts in their own menus on the left (Upcoming Events starts empty).</li>
+			<li><strong>People, Alerts, Publications, News, Deals, Jobs and Practice Areas</strong> become posts in their own menus on the left (Upcoming Events starts empty).</li>
 			<li><strong>Page wording</strong> goes into each page under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>">Pages</a>.</li>
 		</ul>
 		<p>It runs in small steps and takes a few minutes. Keep this tab open until it says it's finished. Running it again is safe: anything already imported is skipped.</p>
 
 		<?php if ( $done ) : ?>
-			<div class="notice notice-success inline"><p>The import has been run. People: <?php echo (int) $counts['people']; ?>, Alerts: <?php echo (int) $counts['alerts']; ?>, Publications: <?php echo (int) $counts['publications']; ?>, News: <?php echo (int) $counts['news']; ?>, Deals: <?php echo (int) $counts['deals']; ?>, Jobs: <?php echo (int) $counts['jobs']; ?>.</p></div>
+			<div class="notice notice-success inline"><p>The import has been run. People: <?php echo (int) $counts['people']; ?>, Alerts: <?php echo (int) $counts['alerts']; ?>, Publications: <?php echo (int) $counts['publications']; ?>, News: <?php echo (int) $counts['news']; ?>, Deals: <?php echo (int) $counts['deals']; ?>, Jobs: <?php echo (int) $counts['jobs']; ?>, Practice Areas: <?php echo (int) $counts['practices']; ?>.</p></div>
 		<?php endif; ?>
 
 		<p><label><input type="checkbox" id="skrineOverwrite"> Also replace page wording that has already been edited, with the design's original wording</label></p>

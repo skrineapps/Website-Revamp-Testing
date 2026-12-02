@@ -83,6 +83,16 @@ function skrine_content_types() {
 				'order' => 'Position in the Careers list (lower comes first).',
 			),
 		),
+		'skrine_practice'    => array(
+			'plural'   => 'Practice Areas',
+			'singular' => 'Practice Area',
+			'icon'     => 'dashicons-portfolio',
+			'supports' => array( 'title', 'page-attributes', 'revisions' ),
+			'notes'    => array(
+				'title' => 'The practice area\'s name, as on its tile and page. A new practice area gets its tile on the Practice Areas page automatically.',
+				'order' => 'Not used: the tiles are in A–Z order.',
+			),
+		),
 	);
 }
 
@@ -157,6 +167,8 @@ function skrine_fields( $type ) {
 			'location'    => array( 'Location', 'text', 'e.g. "Damansara Heights, Kuala Lumpur".' ),
 			'apply_to'    => array( 'Send applications for this role to', 'text', 'Optional. Email address(es), separated by commas. Leave empty to use the address in Skrine → Settings.' ),
 		),
+		// practice areas: inc/practices.php hands these to the design's script (same shape as js/practice-data-v2.js)
+		'skrine_practice'    => skrine_practice_fields(),
 	);
 	return isset( $f[ $type ] ) ? $f[ $type ] : array();
 }
@@ -225,6 +237,8 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			return home_url( '/#deals' );
 		case 'skrine_job':
 			return $post->post_name ? home_url( 'job.html?j=' . rawurlencode( $post->post_name ) ) : home_url( 'careers.html#join' );
+		case 'skrine_practice':
+			return $post->post_name ? home_url( 'practice-area-v2.html?area=' . rawurlencode( $post->post_name ) ) : home_url( 'capabilities-v2.html' );
 		case 'skrine_person':
 			$role = skrine_meta( $post->ID, 'group' );
 			return in_array( $role, array( 'partners', 'consultants' ), true )
@@ -239,7 +253,8 @@ add_filter( 'post_type_link', function ( $link, $post ) {
  * one page; the block editor would tuck the fields away in a panel under the text.
  * Alerts: Visual / HTML tabs, Import from Word and the live preview (inc/alert-tools.php). */
 add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert' ), true ) ? false : $use;
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -330,6 +345,16 @@ function skrine_fields_box( $post ) {
 		$name  = 'skrine_f[' . $key . ']';
 		$id    = 'skrine_f_' . $key;
 		$roles = ! empty( $def[4] ) ? ' data-roles="' . esc_attr( implode( ' ', $def[4] ) ) . '"' : '';
+		// practice areas: the disputes fields show only while "has a disputes side" is ticked (inc/practices.php)
+		if ( 'skrine_practice' === $post->post_type && 0 === strpos( $key, 'd_' ) ) {
+			$roles .= ' data-sk-disputes';
+		}
+		if ( 'heading' === $kind ) {
+			// a heading between groups of fields
+			echo '<tr class="skrine-field-heading"' . $roles . '><th colspan="2"><h3 style="margin:1.2em 0 0">' . esc_html( $label ) . '</h3>' // phpcs:ignore WordPress.Security.EscapeOutput
+				. ( $help ? '<p class="description" style="font-weight:normal">' . esc_html( $help ) . '</p>' : '' ) . '</th></tr>';
+			continue;
+		}
 		echo '<tr' . $roles . '><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		switch ( $kind ) {
 			case 'textarea':
@@ -436,6 +461,9 @@ add_action( 'save_post', function ( $post_id, $post ) {
 	}
 	$in = isset( $_POST['skrine_f'] ) ? wp_unslash( (array) $_POST['skrine_f'] ) : array();
 	foreach ( skrine_fields( $post->post_type ) as $key => $def ) {
+		if ( 'heading' === $def[1] ) {
+			continue;
+		}
 		$v = isset( $in[ $key ] ) ? $in[ $key ] : '';
 		switch ( $def[1] ) {
 			case 'lines':
@@ -449,8 +477,12 @@ add_action( 'save_post', function ( $post_id, $post ) {
 				$v = wp_kses_post( $v );
 				break;
 			case 'url':
-			case 'file':
 				$v = esc_url_raw( trim( $v ) );
+				break;
+			case 'file':
+				// $v = esc_url_raw( trim( $v ) );
+				// a full address (Media Library), or a design image name such as "practice/banking", kept as it is
+				$v = preg_match( '#^([a-z][a-z0-9+.-]*:|//)#i', trim( $v ) ) ? esc_url_raw( trim( $v ) ) : sanitize_text_field( $v );
 				break;
 			case 'date':
 				$v = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : '';
@@ -467,7 +499,9 @@ add_action( 'save_post', function ( $post_id, $post ) {
 			default:
 				$v = sanitize_text_field( $v );
 		}
-		update_post_meta( $post_id, '_sk_' . $key, $v );
+		// update_post_meta( $post_id, '_sk_' . $key, $v );
+		// (update_post_meta removes one level of backslashes: add it back, so "\b" in a pattern survives)
+		update_post_meta( $post_id, '_sk_' . $key, wp_slash( $v ) );
 	}
 }, 10, 2 );
 

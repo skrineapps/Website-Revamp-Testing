@@ -336,6 +336,10 @@ function skrine_build_set( $set ) {
 				);
 			}
 			return array( 'SKRINE_PROFILES' => (object) $profiles );
+
+		case 'practices':
+			// same shape as js/practice-data-v2.js (inc/practices.php)
+			return array( 'SKRINE_CAPABILITIES_V2' => skrine_practices_data() );
 	}
 	return array();
 }
@@ -407,6 +411,7 @@ function skrine_set_types() {
 		'people'       => 'skrine_person',
 		'profiles'     => 'skrine_person',
 		'jobs'         => 'skrine_job',
+		'practices'    => 'skrine_practice',
 	);
 }
 

@@ -44,6 +44,8 @@ function skrine_item_pages() {
 		'news'            => array( 'n', 'skrine_news' ),
 		'profile'         => array( 'p', 'skrine_person' ),
 		'job'             => array( 'j', 'skrine_job' ),
+		// each practice area is its own page (its own title, description and Rank Math box)
+		'practice-area-v2' => array( 'area', 'skrine_practice' ),
 	);
 }
 
@@ -58,7 +60,8 @@ function skrine_item_map( $type ) {
 	if ( ! is_array( $map ) ) {
 		$map = array();
 		foreach ( skrine_query( $type ) as $p ) {
-			if ( $type === 'skrine_job' ) {
+			// if ( $type === 'skrine_job' ) {
+			if ( $type === 'skrine_job' || $type === 'skrine_practice' ) {
 				$map[ $p->post_name ] = $p->ID;
 			} elseif ( $type === 'skrine_person' ) {
 				if ( in_array( skrine_meta( $p->ID, 'group' ), array( 'partners', 'consultants' ), true ) ) {
@@ -99,6 +102,11 @@ add_filter( 'request', function ( $qv ) {
 
 /* ---------- descriptions ---------- */
 function skrine_item_summary( $post ) {
+	if ( $post->post_type === 'skrine_practice' ) {
+		// the overview's first paragraph
+		$intro = skrine_lines( skrine_meta( $post->ID, 'intro' ) );
+		return $intro ? $intro[0] : 'Skrine\'s ' . $post->post_title . ' practice.';
+	}
 	if ( $post->post_type === 'skrine_job' ) {
 		$intro = skrine_lines( skrine_meta( $post->ID, 'intro' ) );
 		if ( $intro ) {
@@ -177,7 +185,8 @@ function skrine_no_page_ids() {
 			}
 		}
 	}
-	foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'sector', 'search' ) as $slug ) {
+	// foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'sector', 'search' ) as $slug ) {
+	foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'search' ) as $slug ) {
 		$p = get_page_by_path( $slug );
 		if ( $p ) {
 			$ids[] = (int) $p->ID;
@@ -230,7 +239,10 @@ add_filter( 'rank_math/sitemap/entry', function ( $url, $type, $object ) {
 add_filter( 'wp_robots', function ( $robots ) {
 	$slug  = empty( $GLOBALS['skrine_item_page'] ) && is_page() ? skrine_template_slug() : '';
 	$pages = skrine_item_pages();
-	if ( isset( $pages[ $slug ] ) && skrine_type_ready( $pages[ $slug ][1] ) ) {
+	// (a disputes page, practice-area-v2.html?disputes=…, is a page of its own and stays indexed)
+	$disputes_page = 'practice-area-v2' === $slug && ! empty( $_GET['disputes'] ); // phpcs:ignore WordPress.Security.NonceVerification
+	// if ( isset( $pages[ $slug ] ) && skrine_type_ready( $pages[ $slug ][1] ) ) {
+	if ( isset( $pages[ $slug ] ) && skrine_type_ready( $pages[ $slug ][1] ) && ! $disputes_page ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
@@ -240,7 +252,9 @@ add_filter( 'wp_robots', function ( $robots ) {
 /* pages still drawn from the design's data files keep their ?parameter in the canonical link,
    so each practice area, sector and Life at Skrine story counts as its own page */
 function skrine_param_canonical( $url ) {
-	$params = array( 'practice-area' => 'area', 'sector' => 'sector', 'life-story' => 'n' );
+	// $params = array( 'practice-area' => 'area', 'sector' => 'sector', 'life-story' => 'n' );
+	// (practice-area-v2.html?disputes=…: the disputes pages, still one page each)
+	$params = array( 'practice-area' => 'area', 'practice-area-v2' => 'disputes', 'sector' => 'sector', 'life-story' => 'n' );
 	$slug   = skrine_template_slug();
 	if ( $url && isset( $params[ $slug ] ) && ! empty( $_GET[ $params[ $slug ] ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$url = add_query_arg( $params[ $slug ], sanitize_title( wp_unslash( $_GET[ $params[ $slug ] ] ) ), $url ); // phpcs:ignore WordPress.Security.NonceVerification

@@ -10,6 +10,7 @@
 // - content/our-story-defaults.json: Our Story's values section as designed (Appearance → Customize → Our Story)
 // - content/china-desk-defaults.json: the China Desk's content as designed (Appearance → Customize → China Desk)
 // - content/india-desk-defaults.json: the India Desk's content as designed (Appearance → Customize → India Desk)
+// - content/practice-base.json + seed/practices.json: practice areas (Practice Areas in wp-admin; tools/practice-seed.js)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
 // - inc/pages.php, inc/topic-map.php: generated lists; everything else is copied from src/
 const fs = require("fs");
@@ -19,6 +20,7 @@ const homeEditable = require("./tools/home-editable.js");
 const storyEditable = require("./tools/story-editable.js");
 const chinaDeskEditable = require("./tools/china-desk-editable.js");
 const indiaDeskEditable = require("./tools/india-desk-editable.js");
+const practiceSeed = require("./tools/practice-seed.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const ND = path.join(ROOT, "new design");
@@ -129,6 +131,7 @@ function toBlocks(inner) {
 const DATA_SETS = {
   alerts: ["alerts-data.js", "alerts-full-data.js"], publications: ["publications-data.js"], news: ["news-data.js", "news-full-data.js"],
   people: ["people-data.js"], profiles: ["profiles-data.js"], jobs: ["jobs-data.js"],
+  practices: ["practice-data-v2.js"],
 };
 const pageMeta = {};
 function shellFor(html, slug) {
@@ -226,6 +229,18 @@ function buildPage(file, slug, isHome) {
     const ed = indiaDeskEditable(inner);
     inner = ed.html;
     write("content/india-desk-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
+  }
+  if (slug === "practice-area-v2") {
+    // the page's text printed for search engines (inc/practices.php); the design's script replaces it
+    const re = /<article class="pa-detail" id="paDetailV2"><\/article>/;
+    if (!re.test(inner)) throw new Error("practice-area-v2: detail not found");
+    inner = inner.replace(re, '<article class="pa-detail" id="paDetailV2">[skrine_practice_page]</article>');
+  }
+  if (slug === "capabilities-v2") {
+    // every practice area as a plain link list for search engines; the tiles replace it
+    const re = /(<div class="pa-grid" id="paGridV2" role="list">)(<\/div>)/;
+    if (!re.test(inner)) throw new Error("capabilities-v2: grid not found");
+    inner = inner.replace(re, "$1[skrine_practice_index]$2");
   }
   if (slug === "careers") {
     // "Open roles" under Lawyer and Office Support: filled from Jobs in wp-admin
@@ -426,6 +441,10 @@ write("seed/publications.json", JSON.stringify(publications));
 write("seed/news.json", JSON.stringify(news));
 write("seed/deals.json", JSON.stringify(deals));
 write("seed/jobs.json", JSON.stringify(jobs));
+// practice areas: one post each (Practice Areas in wp-admin); sectors and the other disputes pages stay as data for now
+const PR = practiceSeed(ND);
+write("seed/practices.json", JSON.stringify(PR.seeds));
+write("content/practice-base.json", JSON.stringify(PR.base) + "\n");
 // WordPress refuses SVG uploads; those stay theme files
 const mediaList = [...media].filter((r) => fs.existsSync(path.join(OUT, r)) && !/\.svg$/i.test(r)).sort();
 write("seed/media.json", JSON.stringify(mediaList, null, 1));
