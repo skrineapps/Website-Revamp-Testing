@@ -85,6 +85,8 @@
       var ph = el("span", "latest-photo");
       var img = el("img");
       img.src = a.image || window.SkrineTopicImage(a.topic, a.title, a.practice);
+      // WordPress: the part of the photo to keep in view ("Photo position" on the alert), e.g. "30% 60%"
+      if (a.image && a.focus) img.style.objectPosition = a.focus;
       img.alt = "";
       img.loading = lead ? "eager" : "lazy";
       ph.appendChild(img);
@@ -115,6 +117,19 @@
   var counts = {};
   ALERTS.forEach(function (a) { if (a.topic) counts[a.topic] = (counts[a.topic] || 0) + 1; });
   var topics = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+  // WordPress: the filter's settings per topic (Alerts → Topics): { "Topic": { hide: true, order: 1 } }.
+  // Hidden topics are left out of the filter; numbered ones come first, in that order; the rest by count.
+  var TOPIC_SET = window.SKRINE_ALERT_TOPICS;
+  if (TOPIC_SET) {
+    var setOf = function (t) { return TOPIC_SET[t] || {}; };
+    topics = topics.filter(function (t) { return !setOf(t).hide; }).sort(function (a, b) {
+      var oa = setOf(a).order, ob = setOf(b).order;
+      if (oa != null && ob != null) return oa - ob;
+      if (oa != null) return -1;
+      if (ob != null) return 1;
+      return counts[b] - counts[a] || a.localeCompare(b);
+    });
+  }
 
   function chip(label, value, count) {
     var b = el("button", "topic-chip");

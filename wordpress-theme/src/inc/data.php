@@ -174,6 +174,11 @@ function skrine_build_set( $set ) {
 				$img = skrine_thumb( $p->ID );
 				if ( $img ) {
 					$item['image'] = $img;
+					// the part of the photo to keep in view ("Photo position")
+					$focus = (string) skrine_meta( $p->ID, 'image_focus' );
+					if ( preg_match( '/^\d{1,3}% \d{1,3}%$/', $focus ) ) {
+						$item['focus'] = $focus;
+					}
 				}
 				$list[] = $item;
 				if ( trim( $p->post_content ) !== '' ) {
@@ -195,7 +200,20 @@ function skrine_build_set( $set ) {
 					);
 				}
 			}
-			return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full );
+			// return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full );
+			// the Alerts filter's settings per topic (Alerts → Topics)
+			$topics = array();
+			foreach ( (array) get_terms( array( 'taxonomy' => 'skrine_topic', 'hide_empty' => false ) ) as $t ) {
+				if ( ! is_object( $t ) ) {
+					continue;
+				}
+				$order = get_term_meta( $t->term_id, 'skrine_filter_order', true );
+				$topics[ html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) ] = array(
+					'hide'  => (bool) get_term_meta( $t->term_id, 'skrine_filter_hide', true ),
+					'order' => '' !== (string) $order ? (int) $order : null,
+				);
+			}
+			return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full, 'SKRINE_ALERT_TOPICS' => (object) $topics );
 
 		case 'publications':
 			$list = array();

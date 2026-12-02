@@ -5,6 +5,7 @@
  * inc/setup.php          pages on activation, ".html" links, design files, page templates
  * inc/content-types.php  People, Alerts, Publications, News, Upcoming Events, Deals, Jobs and Practice Areas in wp-admin
  * inc/practices.php      Practice Areas: their fields and the data for the practice area pages
+ * inc/sectors.php        Sectors: their fields (the data joins the practice areas')
  * inc/data.php           hands that content to the design's JavaScript
  * inc/home.php           home page sections built from that content (shortcodes)
  * inc/home-settings.php  Appearance → Customize → Home page (live preview) and its shortcodes
@@ -38,6 +39,7 @@ require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/content-types.php';
 require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/practices.php';
+require get_template_directory() . '/inc/sectors.php';
 require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/home-settings.php';
 require get_template_directory() . '/inc/story-settings.php';

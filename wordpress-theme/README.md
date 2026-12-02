@@ -112,6 +112,34 @@ The edit screen shows only the fields that apply to the chosen type. Sectors are
 engines and AI crawlers each page also prints its text (overview, Our Work, Key Contacts) into the HTML; the
 design's script replaces it.
 
+## Alerts (wp-admin → Alerts)
+
+The Alerts page lists the newest first, as designed. Each alert: title, date (the post date), topic (Alerts →
+Topics), series label, short practice label (optional; shown as "<practice> Practice"), authors (chosen from
+People), footnotes, and the text, written in the Visual tab, as HTML, or by **Import from Word** (headings,
+bold / italic / underline, lists, tables with their colours, shaded boxes, footnotes and images are kept; Word's
+own fonts and spacing give way to the site's design), with a live preview beside it. The read time is
+estimated from the text (about 220 words a minute); the share buttons and "More alerts" fill themselves.
+
+- **Photo:** the Featured image, shown on the alert's card. **Photo position**: click the part that must stay
+  in view; previews show the newest-alert card and the small photo, on laptop and phone. Without a photo, one
+  is picked from the topic.
+- **Filter (Alerts → Topics):** each topic can be hidden from the Alerts filter or given a position (numbered
+  topics first, in order; the rest by how many alerts they have). Renaming a topic renames it in the filter.
+
+## Sectors (wp-admin → Sectors)
+
+One entry per sector; **Add New** adds a sector to the Sectors page (A–Z) and gives it its own page,
+`sector-v2.html?sector=<its address>`, with its own Rank Math box. **Skrine → Import** creates the 11 sectors
+with today's content (`seed/sectors.json`). The pages are drawn by the design's script, as before.
+
+| Field | What it does |
+|---|---|
+| **Header image** | The photo at the top of the sector's page and on the Sectors page |
+| **Overview**, **Key Contacts**, **Our Work** | As on the page (Our Work: `## Heading` then one point per line, or one row per line) |
+| **Related Practice Areas** | Up to four, picked automatically (the ones sharing the most Key Contacts); tick practice areas to **always show** (they come first) or **never show** |
+| **Disputes side** | Tick it and Our Work shows two boxes, **Advisory** (this sector's Our Work and Key Contacts) and **Disputes** (its own Our Work and Key Contacts), with no separate Key Contacts box. Without it, one Key Contacts box. With a disputes overview or Our Work, the disputes side is also its own page (as Aviation and Maritime), with the same fields as a practice area's disputes side, and can be listed under Dispute Resolution |
+
 ## People (wp-admin → People)
 
 One entry per person; **Skrine → Import** brings in all 107 (46 partners, 5 consultants, 19 senior associates,

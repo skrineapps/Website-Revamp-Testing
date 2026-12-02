@@ -46,6 +46,8 @@ function skrine_item_pages() {
 		'job'             => array( 'j', 'skrine_job' ),
 		// each practice area is its own page (its own title, description and Rank Math box)
 		'practice-area-v2' => array( 'area', 'skrine_practice' ),
+		// and each sector
+		'sector-v2'        => array( 'sector', 'skrine_sector' ),
 	);
 }
 
@@ -61,7 +63,7 @@ function skrine_item_map( $type ) {
 		$map = array();
 		foreach ( skrine_query( $type ) as $p ) {
 			// if ( $type === 'skrine_job' ) {
-			if ( $type === 'skrine_job' || $type === 'skrine_practice' ) {
+			if ( $type === 'skrine_job' || $type === 'skrine_practice' || $type === 'skrine_sector' ) {
 				$map[ $p->post_name ] = $p->ID;
 			} elseif ( $type === 'skrine_person' ) {
 				if ( in_array( skrine_meta( $p->ID, 'group' ), array( 'partners', 'consultants' ), true ) ) {
@@ -102,7 +104,8 @@ add_filter( 'request', function ( $qv ) {
 
 /* ---------- descriptions ---------- */
 function skrine_item_summary( $post ) {
-	if ( $post->post_type === 'skrine_practice' ) {
+	// if ( $post->post_type === 'skrine_practice' ) {
+	if ( $post->post_type === 'skrine_practice' || $post->post_type === 'skrine_sector' ) {
 		// the overview's first paragraph
 		$intro = skrine_lines( skrine_meta( $post->ID, 'intro' ) );
 		return $intro ? $intro[0] : 'Skrine\'s ' . $post->post_title . ' practice.';
@@ -186,7 +189,7 @@ function skrine_no_page_ids() {
 		}
 	}
 	// foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'sector', 'search' ) as $slug ) {
-	foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'search' ) as $slug ) {
+	foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'sector-v2', 'search' ) as $slug ) {
 		$p = get_page_by_path( $slug );
 		if ( $p ) {
 			$ids[] = (int) $p->ID;

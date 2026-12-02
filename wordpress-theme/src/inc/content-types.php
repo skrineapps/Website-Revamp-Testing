@@ -83,6 +83,16 @@ function skrine_content_types() {
 				'order' => 'Position in the Careers list (lower comes first).',
 			),
 		),
+		'skrine_sector'      => array(
+			'plural'   => 'Sectors',
+			'singular' => 'Sector',
+			'icon'     => 'dashicons-building',
+			'supports' => array( 'title', 'page-attributes', 'revisions' ),
+			'notes'    => array(
+				'title' => 'The sector\'s name, as on the Sectors page and its own page. A new sector is added to the Sectors page automatically.',
+				'order' => 'Not used: sectors are listed A–Z.',
+			),
+		),
 		'skrine_practice'    => array(
 			'plural'   => 'Practice Areas',
 			'singular' => 'Practice Area',
@@ -132,6 +142,7 @@ function skrine_fields( $type ) {
 			'practice'  => array( 'Short practice label', 'text', 'Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
 			'authors'   => array( 'Authors', 'people', '' ),
 			'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
+			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 		),
 		'skrine_publication' => array(
 			'publisher' => array( 'Publisher', 'text', 'e.g. Lexology, Chambers and Partners.' ),
@@ -174,6 +185,8 @@ function skrine_fields( $type ) {
 		),
 		// practice areas: inc/practices.php hands these to the design's script (same shape as js/practice-data-v2.js)
 		'skrine_practice'    => skrine_practice_fields(),
+		// sectors: inc/sectors.php
+		'skrine_sector'      => skrine_sector_fields(),
 	);
 	return isset( $f[ $type ] ) ? $f[ $type ] : array();
 }
@@ -242,6 +255,8 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			return home_url( '/#deals' );
 		case 'skrine_job':
 			return $post->post_name ? home_url( 'job.html?j=' . rawurlencode( $post->post_name ) ) : home_url( 'careers.html#join' );
+		case 'skrine_sector':
+			return $post->post_name ? home_url( 'sector-v2.html?sector=' . rawurlencode( $post->post_name ) ) : home_url( 'sectors-v2.html' );
 		case 'skrine_practice':
 			// an area of dispute is a disputes page
 			if ( $post->post_name && 'dispute-area' === skrine_meta( $post->ID, 'kind' ) ) {
@@ -263,7 +278,7 @@ add_filter( 'post_type_link', function ( $link, $post ) {
  * Alerts: Visual / HTML tabs, Import from Word and the live preview (inc/alert-tools.php). */
 add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert' ), true ) ? false : $use;
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice' ), true ) ? false : $use;
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -355,7 +370,8 @@ function skrine_fields_box( $post ) {
 		$id    = 'skrine_f_' . $key;
 		$roles = ! empty( $def[4] ) ? ' data-roles="' . esc_attr( implode( ' ', $def[4] ) ) . '"' : '';
 		// practice areas: the disputes fields show only while "has a disputes side" is ticked (inc/practices.php)
-		if ( 'skrine_practice' === $post->post_type && 0 === strpos( $key, 'd_' ) ) {
+		// if ( 'skrine_practice' === $post->post_type && 0 === strpos( $key, 'd_' ) ) {
+		if ( in_array( $post->post_type, array( 'skrine_practice', 'skrine_sector' ), true ) && 0 === strpos( $key, 'd_' ) ) {
 			$roles .= ' data-sk-disputes';
 		}
 		// practice areas: a field that applies only to some types (shown for those types only)
@@ -394,6 +410,20 @@ function skrine_fields_box( $post ) {
 				$help = 'Choose people from the list (everyone in People): their names link to their profile (partners and consultants) or to the People page. '
 					. 'Someone not in People can\'t be added; add them to People first. Drag to change the order.';
 				// skrine_people_datalist();
+				break;
+			case 'focus':
+				// the photo's point to keep in view, "x% y%" (admin/focus.js draws the picker and previews)
+				echo '<div class="skrine-focus" data-target="' . esc_attr( $id ) . '"></div>';
+				echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
+				break;
+			case 'choices':
+				// several of a fixed list (e.g. practice areas), ticked; saved one per line
+				$on = skrine_lines( $value );
+				echo '<div class="skrine-choices" style="max-height:220px;overflow:auto;border:1px solid #dcdcde;padding:6px 10px;background:#fff">';
+				foreach ( $def[3] as $opt => $text ) {
+					echo '<label style="display:block"><input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $opt ) . '"' . checked( in_array( (string) $opt, $on, true ), true, false ) . '> ' . esc_html( $text ) . '</label>';
+				}
+				echo '</div>';
 				break;
 			case 'rows':
 				// a list of rows, each with the fields in $def[3]; saved as JSON (admin/rows.js draws it)
@@ -648,6 +678,14 @@ add_action( 'save_post', function ( $post_id, $post ) {
 					return '' !== skrine_person_known( $n ) || in_array( $n, $before, true );
 				} ) );
 				break;
+			case 'focus':
+				$v = preg_match( '/^\d{1,3}% \d{1,3}%$/', trim( (string) $v ) ) ? trim( $v ) : '';
+				break;
+			case 'choices':
+				$v = implode( "\n", array_values( array_filter( (array) $v, function ( $x ) use ( $def ) {
+					return isset( $def[3][ $x ] );
+				} ) ) );
+				break;
 			case 'rows':
 				// only the fields of the schema, each cleaned (selects: one of their choices)
 				$rows = json_decode( (string) $v, true );
@@ -715,6 +753,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		wp_enqueue_style( 'skrine-admin', get_template_directory_uri() . '/admin/admin.css', array(), SKRINE_VERSION );
 		// lists of rows (Dispute Resolution's Areas of Dispute)
 		wp_enqueue_script( 'skrine-admin-rows', get_template_directory_uri() . '/admin/rows.js', array( 'jquery' ), SKRINE_VERSION, true );
+		// an alert photo's position (click to choose the point to keep in view, with previews)
+		wp_enqueue_script( 'skrine-admin-focus', get_template_directory_uri() . '/admin/focus.js', array(), SKRINE_VERSION, true );
 	}
 } );
 
@@ -724,3 +764,51 @@ add_action( 'pre_get_posts', function ( $q ) {
 		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
 	}
 } );
+
+/* ---------- Alerts → Topics: how each topic appears in the Alerts page's filter ----------
+ * "Show in the Alerts filter" (on unless unticked) and "Position in the filter" (numbered topics come
+ * first, in that order; the rest follow by how many alerts they have). Read by js/alerts.js
+ * (window.SKRINE_ALERT_TOPICS, inc/data.php). Rename or merge topics here as usual. */
+function skrine_topic_filter_fields( $term = null ) {
+	$hide  = $term ? (bool) get_term_meta( $term->term_id, 'skrine_filter_hide', true ) : false;
+	$order = $term ? get_term_meta( $term->term_id, 'skrine_filter_order', true ) : '';
+	wp_nonce_field( 'skrine_topic_filter', 'skrine_topic_filter_nonce' );
+	$show = '<label><input type="checkbox" name="skrine_filter_show" value="1"' . checked( ! $hide, true, false ) . '> Show in the Alerts filter</label>';
+	$pos  = '<input type="number" min="1" step="1" name="skrine_filter_order" value="' . esc_attr( $order ) . '" style="width:6em">';
+	$help = 'Optional. Numbered topics come first in the filter, in this order; the rest follow by how many alerts they have.';
+	if ( $term ) {
+		echo '<tr class="form-field"><th scope="row">Alerts filter</th><td>' . $show . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<tr class="form-field"><th scope="row">Position in the filter</th><td>' . $pos . '<p class="description">' . esc_html( $help ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	} else {
+		echo '<div class="form-field">' . $show . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<div class="form-field"><label>Position in the filter</label>' . $pos . '<p>' . esc_html( $help ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+}
+add_action( 'skrine_topic_add_form_fields', function () { skrine_topic_filter_fields(); } );
+add_action( 'skrine_topic_edit_form_fields', function ( $term ) { skrine_topic_filter_fields( $term ); } );
+function skrine_topic_filter_save( $term_id ) {
+	if ( ! isset( $_POST['skrine_topic_filter_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['skrine_topic_filter_nonce'] ), 'skrine_topic_filter' ) || ! current_user_can( 'manage_categories' ) ) {
+		return;
+	}
+	update_term_meta( $term_id, 'skrine_filter_hide', empty( $_POST['skrine_filter_show'] ) ? '1' : '' );
+	$order = isset( $_POST['skrine_filter_order'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['skrine_filter_order'] ) ) ) : '';
+	update_term_meta( $term_id, 'skrine_filter_order', ctype_digit( $order ) ? (string) (int) $order : '' );
+	skrine_bump_data();
+}
+add_action( 'created_skrine_topic', 'skrine_topic_filter_save' );
+add_action( 'edited_skrine_topic', 'skrine_topic_filter_save' );
+// the list of topics: whether each is in the filter, and its position
+add_filter( 'manage_edit-skrine_topic_columns', function ( $cols ) {
+	$cols['skrine_filter'] = 'Alerts filter';
+	return $cols;
+} );
+add_filter( 'manage_skrine_topic_custom_column', function ( $out, $col, $term_id ) {
+	if ( 'skrine_filter' !== $col ) {
+		return $out;
+	}
+	if ( get_term_meta( $term_id, 'skrine_filter_hide', true ) ) {
+		return 'Hidden';
+	}
+	$o = get_term_meta( $term_id, 'skrine_filter_order', true );
+	return '' !== (string) $o ? 'Shown · position ' . (int) $o : 'Shown';
+}, 10, 3 );

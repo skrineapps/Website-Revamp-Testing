@@ -88,3 +88,14 @@
 .skrine-row-body { padding: 4px 12px 10px; border-top: 1px solid #f0f0f1; }
 .skrine-row-field label { display: block; font-weight: 600; margin-bottom: 2px; }
 .skrine-row-field .description { display: block; }
+
+/* "Photo position" on an alert (admin/focus.js) */
+.skf-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.skf-pick { position: relative; max-width: 360px; cursor: crosshair; line-height: 0; border: 1px solid #dcdcde; }
+.skf-pick img { width: 100%; height: auto; display: block; }
+.skf-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%; background: rgba(195, 32, 48, 0.85); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.skf-previews { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.skf-previews figure { margin: 0; text-align: center; }
+.skf-previews figcaption { font-size: 11px; color: #646970; margin-top: 4px; max-width: 110px; }
+.skf-prev { overflow: hidden; border: 1px solid #dcdcde; background: #f0f0f1; margin: 0 auto; }
+.skf-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }

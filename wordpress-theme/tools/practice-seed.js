@@ -114,7 +114,9 @@ module.exports = function practiceSeed(ND) {
   // the other disputes pages (under Dispute Resolution, e.g. Civil; under a sector, e.g. Aviation) become
   // Practice Area posts of the type "Area of dispute"
   const practiceSlugs = new Set(D.practices.filter((p) => p.kind !== "hub").map((p) => p.slug));
-  Object.values(D.disputes).filter((x) => !(x.parentType === "practice" && practiceSlugs.has(x.parent))).forEach((X) => {
+  // (the ones under a sector are now that sector's disputes side: sectorSeeds below)
+  // Object.values(D.disputes).filter((x) => !(x.parentType === "practice" && practiceSlugs.has(x.parent))).forEach((X) => {
+  Object.values(D.disputes).filter((x) => !(x.parentType === "practice" && practiceSlugs.has(x.parent)) && x.parentType !== "sector").forEach((X) => {
     const dk = INSIGHT_KEYS[X.slug] || [[], []];
     seeds.push({
       key: X.slug, slug: X.slug, title: X.title, order: seeds.length,
@@ -134,6 +136,36 @@ module.exports = function practiceSeed(ND) {
       },
     });
   });
-  // what is left as data: the sectors, and the design's list (used only if Dispute Resolution has none)
-  return { seeds, base: { sectors: D.sectors, disputes: {}, drList: D.drList } };
+  // sectors: one Sector post each (wp-admin → Sectors). A sector's disputes side: its own disputes page
+  // (Aviation, Maritime: the full disputes fields), or only its disputes lawyers (Automotive)
+  const sectorSeeds = D.sectors.map((S, i) => {
+    const meta = {
+      img: S.img || "", intro: lines(S.intro), contacts: lines(S.contacts), groups: sections(S.groups || []),
+      related_add: "", related_hide: "", has_disputes: "",
+    };
+    const X = S.disputes && D.disputes[S.disputes];
+    if (X) {
+      const dk = INSIGHT_KEYS[X.slug] || [[], []];
+      Object.assign(meta, {
+        has_disputes: "1", d_slug: X.slug, d_title: X.title, d_img: X.img || "", d_quotes: LIT_QUOTES,
+        d_intro: lines(X.intro), d_intro_note: X.introNote || "",
+        d_contacts: lines(X.contacts), d_contacts_note: X.contactsNote || "",
+        d_groups: sections(workGroups(X.groups || [])),
+        d_recognition: lines(recItems(X.groups || [], "litigation-and-arbitration").map(rankingLine)),
+        d_matters: lines(X.matters), d_matters_mode: X.matters && X.matters.length ? "own" : "auto", d_matters_hide: "",
+        d_matter_match: reSrc(MATTER_AREAS[X.slug] || MATTER_AREAS[X.parent]),
+        d_insight_labels: lines(dk[0]), d_insight_topics: lines(dk[1]), d_insights_add: "", d_insights_hide: "",
+      });
+    } else if (S.disputesContacts && S.disputesContacts.length) {
+      Object.assign(meta, { has_disputes: "1", d_title: S.title + " Disputes", d_contacts: lines(S.disputesContacts) });
+    }
+    return { key: S.slug, slug: S.slug, title: S.title, order: i, meta };
+  });
+
+  // what is left as data, used only until the import has run: the sectors and their disputes pages,
+  // and the design's Areas of Dispute list (used only if Dispute Resolution has none)
+  // return { seeds, base: { sectors: D.sectors, disputes: {}, drList: D.drList } };
+  const sectorDisputes = {};
+  Object.values(D.disputes).filter((x) => x.parentType === "sector").forEach((x) => { sectorDisputes[x.slug] = x; });
+  return { seeds, sectorSeeds, base: { sectors: D.sectors, disputes: sectorDisputes, drList: D.drList } };
 };

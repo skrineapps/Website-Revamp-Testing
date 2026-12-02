@@ -236,6 +236,12 @@ function buildPage(file, slug, isHome) {
     if (!re.test(inner)) throw new Error("practice-area-v2: detail not found");
     inner = inner.replace(re, '<article class="pa-detail" id="paDetailV2">[skrine_practice_page]</article>');
   }
+  if (slug === "sector-v2" || slug === "sectors-v2") {
+    // the sector's text / the list of sectors, printed for search engines (inc/sectors.php); the design's script replaces it
+    const re = slug === "sector-v2" ? /(<article class="pa-detail" id="sectorDetailV2">)(<\/article>)/ : /(<ol class="sector-list" id="sectorListV2">)(<\/ol>)/;
+    if (!re.test(inner)) throw new Error(slug + ": container not found");
+    inner = inner.replace(re, "$1" + (slug === "sector-v2" ? "[skrine_sector_page]" : "[skrine_sector_index]") + "$2");
+  }
   if (slug === "capabilities-v2") {
     // every practice area as a plain link list for search engines; the tiles replace it
     const re = /(<div class="pa-grid" id="paGridV2" role="list">)(<\/div>)/;
@@ -446,6 +452,7 @@ write("seed/jobs.json", JSON.stringify(jobs));
 // practice areas: one post each (Practice Areas in wp-admin); sectors and the other disputes pages stay as data for now
 const PR = practiceSeed(ND);
 write("seed/practices.json", JSON.stringify(PR.seeds));
+write("seed/sectors.json", JSON.stringify(PR.sectorSeeds));   // Sectors in wp-admin (inc/sectors.php)
 write("content/practice-base.json", JSON.stringify(PR.base) + "\n");
 // WordPress refuses SVG uploads; those stay theme files
 const mediaList = [...media].filter((r) => fs.existsSync(path.join(OUT, r)) && !/\.svg$/i.test(r)).sort();

@@ -799,6 +799,8 @@
   /* ---------- Sectors index: same list + live preview as Layout 1 (sectors.html) ---------- */
   var sectorList = document.getElementById("sectorListV2");
   if (sectorList) {
+    // WordPress prints a plain list of the sectors here for search engines; the rows replace it
+    sectorList.textContent = "";
     var preview = document.getElementById("sectorPreviewV2");
     var imgs = preview.querySelectorAll(".sp-img");
     var pIndex = preview.querySelector(".sp-index"), pTitle = preview.querySelector(".sp-title");
@@ -1686,6 +1688,8 @@
   /* ---------- sector page ---------- */
   var sdetail = document.getElementById("sectorDetailV2");
   if (sdetail) {
+    // WordPress prints the sector's text here for search engines; the designed page replaces it
+    sdetail.textContent = "";
     var S = SECTOR[new URLSearchParams(location.search).get("sector")];
     if (!S) {
       sdetail.appendChild(el("h1", "page-title", "Sector not found"));
@@ -1715,9 +1719,18 @@
       var mine = {};
       S.contacts.concat(SX ? SX.contacts : []).forEach(function (n) { mine[person(n).name] = 1; });
       var rel = PRACTICES.filter(function (p) { return p.kind !== "hub"; }).map(function (p) {
-        var all = p.contacts.concat(p.disputes ? D.disputes[p.disputes].contacts : []);
+        // var all = p.contacts.concat(p.disputes ? D.disputes[p.disputes].contacts : []);
+        var all = p.contacts.concat(p.disputes && D.disputes[p.disputes] ? D.disputes[p.disputes].contacts : []);
         return { p: p, n: all.filter(function (n) { return mine[person(n).name]; }).length };
       }).filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
+      // WordPress: practice areas chosen to always show come first, those to never show are left out,
+      // and the automatic ones (sharing the most key contacts) fill up to four
+      if (S.related || S.relatedHide) {
+        var hideRel = S.relatedHide || [];
+        var picked = (S.related || []).filter(function (k) { return AREA[k] && hideRel.indexOf(k) < 0; }).map(function (k) { return { p: AREA[k] }; });
+        var autoRel = rel.filter(function (r) { return hideRel.indexOf(r.p.slug) < 0 && !picked.some(function (x) { return x.p === r.p; }); });
+        rel = picked.concat(autoRel).slice(0, Math.max(4, picked.length));
+      }
       if (rel.length) {
         var rp = el("section", "sector-related reveal");
         rp.appendChild(el("h2", "pa-section-title", "Related Practice Areas"));

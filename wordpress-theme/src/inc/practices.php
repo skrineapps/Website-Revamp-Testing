@@ -61,9 +61,10 @@ function skrine_practice_fields() {
 	};
 	// Areas of an area of dispute's home: Dispute Resolution, or a sector
 	$homes = array( 'dispute-resolution' => 'Dispute Resolution' );
-	foreach ( skrine_practice_base()['sectors'] as $s ) {
-		$homes[ 'sector:' . $s['slug'] ] = 'Sector: ' . $s['title'];
-	}
+	// (a sector's disputes are now its own disputes side, in wp-admin → Sectors)
+	// foreach ( skrine_practice_base()['sectors'] as $s ) {
+	// 	$homes[ 'sector:' . $s['slug'] ] = 'Sector: ' . $s['title'];
+	// }
 	return array_merge(
 		array(
 			'h_page'     => array( 'This page', 'heading', '' ),
@@ -73,7 +74,7 @@ function skrine_practice_fields() {
 				'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
 				'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
 			) ),
-			'belongs_to' => array( 'Part of', 'select', 'Shown as "Part of …" in the Dispute Resolution list and in the page\'s breadcrumb.', $homes, null, array( 'dispute-area' ) ),
+			'belongs_to' => array( 'Part of', 'select', 'Shown as "Part of …" in the Dispute Resolution list and in the page\'s breadcrumb. (A sector\'s disputes are set on the sector, in Sectors.)', $homes, null, array( 'dispute-area' ) ),
 			'img'        => array( 'Photo', 'file', 'Optional. Used on the practice area\'s tile panel. Landscape, at least 1600 × 900 px.' ),
 			'quotes'     => array( 'Accolades', 'quotes', $quotes_help ),
 			'h_drlist'   => array( 'Areas of Dispute', 'heading', 'The list on the Dispute Resolution page, in this order. Each row opens a page; pointing at it shows a preview (made from that page unless you write your own).', null, null, array( 'hub' ) ),
@@ -121,6 +122,15 @@ function skrine_dr_targets() {
 				$t[ 'disputes:' . $dslug ] = 'Disputes side: ' . ( skrine_meta( $p->ID, 'd_title' ) ?: $p->post_title . ' Disputes' );
 			}
 			$t[ 'area:' . $slug ] = 'Practice area page: ' . $p->post_title;
+		}
+	}
+	// sectors' disputes sides
+	$sectors = get_posts( array( 'post_type' => 'skrine_sector', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'suppress_filters' => true ) );
+	foreach ( $sectors as $p ) {
+		if ( skrine_meta( $p->ID, 'has_disputes' ) ) {
+			$slug  = $p->post_name ?: sanitize_title( $p->post_title );
+			$dslug = sanitize_title( skrine_meta( $p->ID, 'd_slug' ) ?: $slug . '-disputes' );
+			$t[ 'disputes:' . $dslug ] = 'Sector disputes side: ' . ( skrine_meta( $p->ID, 'd_title' ) ?: $p->post_title . ' Disputes' );
 		}
 	}
 	return $t;
@@ -241,6 +251,11 @@ function skrine_practices_data() {
 		}
 		$practices[] = $item;
 	}
+	// the sectors: from wp-admin → Sectors once they are there (with their disputes pages), else the design's
+	$sectors = $base['sectors'];
+	if ( skrine_type_ready( 'skrine_sector' ) ) {
+		list( $sectors, $disputes ) = skrine_sectors_data( $disputes );
+	}
 	// the Dispute Resolution list: from the Dispute Resolution entry (Areas of Dispute), else the design's
 	$list = (array) $base['drList'];
 	if ( null !== $dr_rows ) {
@@ -284,7 +299,8 @@ function skrine_practices_data() {
 	} ) );
 	return array(
 		'practices' => $practices,
-		'sectors'   => $base['sectors'],
+		// 'sectors'   => $base['sectors'],
+		'sectors'   => $sectors,
 		'disputes'  => (object) $disputes,
 		'drList'    => $drlist,
 	);
@@ -385,7 +401,8 @@ add_action( 'admin_footer-post.php', 'skrine_practice_admin_js' );
 add_action( 'admin_footer-post-new.php', 'skrine_practice_admin_js' );
 function skrine_practice_admin_js() {
 	$screen = get_current_screen();
-	if ( ! $screen || 'skrine_practice' !== $screen->post_type ) {
+	// if ( ! $screen || 'skrine_practice' !== $screen->post_type ) {
+	if ( ! $screen || ! in_array( $screen->post_type, array( 'skrine_practice', 'skrine_sector' ), true ) ) {
 		return;
 	}
 	?>
