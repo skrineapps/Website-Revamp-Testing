@@ -8,6 +8,7 @@
  * inc/home.php           home page sections built from that content (shortcodes)
  * inc/home-settings.php  Appearance → Customize → Home page (live preview) and its shortcodes
  * inc/story-settings.php Appearance → Customize → Our Story: the "Our values" section
+ * inc/china-desk-settings.php  Appearance → Customize → China Desk (English and Chinese)
  * inc/page-content.php   editable page wording
  * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
  * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
@@ -37,6 +38,7 @@ require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/home-settings.php';
 require get_template_directory() . '/inc/story-settings.php';
+require get_template_directory() . '/inc/china-desk-settings.php';
 require get_template_directory() . '/inc/page-content.php';
 require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';

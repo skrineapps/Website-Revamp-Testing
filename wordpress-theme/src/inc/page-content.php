@@ -11,9 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /* pages built by the theme and edited in the Customizer, not in the block editor
-   (inc/home-settings.php, inc/story-settings.php): their page content is not used */
+   (inc/home-settings.php, inc/story-settings.php, inc/china-desk-settings.php): their page content is not used */
 function skrine_customizer_pages() {
-	return array( 'home', 'our-story' );
+	// return array( 'home', 'our-story' );
+	return array( 'home', 'our-story', 'china-desk' );
 }
 
 function skrine_page_post( $slug ) {

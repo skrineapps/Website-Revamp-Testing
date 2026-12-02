@@ -8,6 +8,7 @@
 // - content/parts/*.html: sections that become live lists (home deals, careers open roles)
 // - content/home-defaults.json: the home page's editable values as designed (Appearance → Customize → Home page)
 // - content/our-story-defaults.json: Our Story's values section as designed (Appearance → Customize → Our Story)
+// - content/china-desk-defaults.json: the China Desk's content as designed (Appearance → Customize → China Desk)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
 // - inc/pages.php, inc/topic-map.php: generated lists; everything else is copied from src/
 const fs = require("fs");
@@ -15,6 +16,7 @@ const path = require("path");
 const vm = require("vm");
 const homeEditable = require("./tools/home-editable.js");
 const storyEditable = require("./tools/story-editable.js");
+const chinaDeskEditable = require("./tools/china-desk-editable.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const ND = path.join(ROOT, "new design");
@@ -210,6 +212,12 @@ function buildPage(file, slug, isHome) {
     const ed = storyEditable(inner);
     inner = ed.html;
     write("content/our-story-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
+  }
+  if (slug === "china-desk") {
+    // China Desk: Appearance → Customize → China Desk (inc/china-desk-settings.php), English and Chinese
+    const ed = chinaDeskEditable(inner);
+    inner = ed.html;
+    write("content/china-desk-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
   }
   if (slug === "careers") {
     // "Open roles" under Lawyer and Office Support: filled from Jobs in wp-admin

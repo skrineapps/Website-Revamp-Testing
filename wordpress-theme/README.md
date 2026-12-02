@@ -39,6 +39,28 @@ preview switches to the Our Story page when the panel opens, and every field sta
 | **Our values: heading** | Small label, heading and the line under it |
 | **Value 1 / 2 / 3** | For each box: the value (e.g. Wisdom), its opening line, the write-up, and the "What it means for you" line. The box numbers (01–03) and the "What it means for you" label are part of the design. |
 
+## China Desk: Appearance > Customize > China Desk
+
+Every text has an **English** and a **Chinese 中文** field. Where the design shows both languages side by side
+(the lines under the title, One-stop, the practice names, Setting up) both are shown; elsewhere the page's
+**EN / 中文** switch (in Overview) chooses, and a text filled in only one language always shows. Shortcuts:
+**Skrine > China Desk**, or the button on the China Desk page's edit screen. Fields start with the design's
+content (`content/china-desk-defaults.json`, from `china-desk.html` via `tools/china-desk-editable.js`).
+
+| Section | What can be edited |
+|---|---|
+| **Introduction** | The lines under the title. The numbers line above them counts team members, practice areas and insights by itself. |
+| **Overview** | Opening line, the parts (heading + text), and the four facts (figure + words) |
+| **One-stop legal services** | The services (add, remove, reorder; numbered automatically) |
+| **What we do** | Each practice area: Chinese and English name, Chinese and English write-up, lawyers to show (`Name as in People \| 中文名 \| name to show`), the "See the full checklist below" link, the English practice page link |
+| **Setting up in Malaysia** | Each card: tag, heading, icon, points (`中文 \| English`, one per line), the note at its foot |
+| **Team members** | Name (as in People: links to the profile and uses its photo), Chinese name, role, optional photo |
+| **Insights** | Every Alert with Chinese in its title is listed automatically, plus entries kept by hand (title, date, link). An entry with the same title as an Alert replaces it; "What to list" can switch either source off. Year buttons and counts update themselves. |
+
+The section headings, the contact band and "Explore more" are part of the design. An Alert's page address is
+made from the Latin letters in its title, so an Alert whose title is all Chinese has no page of its own yet:
+on the China Desk it links to the Alerts list (or add a hand-kept entry with the same title and the right link).
+
 ## Other pages
 
 | Page / content | Edit in |
