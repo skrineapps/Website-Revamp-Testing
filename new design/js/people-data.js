@@ -198,6 +198,7 @@ window.SKRINE_PEOPLE = {
     { name: "Charmaine Denisha" },
     { name: "Jarod Jimmy Lee Pillay" },
     { name: "Anna Tan Ling Er" },
+    { name: "Marcus Ang Qi Xiong" },   // added Dec 2026: listed on skrine.com/people/associates
     { name: "Hannis Fakhrina" },
     { name: "Kelly Ho Suet Chen" },
     { name: "Chong Zheng Yang" },
@@ -208,7 +209,11 @@ window.SKRINE_PEOPLE = {
     { name: "Shanthigni Ravindran" },
     { name: "Cheah Ke Hui" },
     { name: "Peng Hsin" },
+    { name: "Adrean Lau Kah Yew" },    // added Dec 2026: listed on skrine.com/people/associates
     { name: "Yiew Xiu Jing" },
-    { name: "Sumita Selvakumar" }
+    // { name: "Sumita Selvakumar" }
+    { name: "Sumita Selvakumar" },
+    { name: "Pravinan Lai" },          // added Dec 2026: listed on skrine.com/people/associates
+    { name: "Abigail Chien" }          // added Dec 2026: listed on skrine.com/people/associates
   ]
 };

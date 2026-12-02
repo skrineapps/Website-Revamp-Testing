@@ -72,12 +72,18 @@ module.exports = function chinaDeskEditable(inner) {
       name_en: text((c.match(/<span class="dk-rel-en">([\s\S]*?)<\/span>/) || [])[1]),
       body_zh: all(body, /<p>([\s\S]*?)<\/p>/g).map((p) => text(p[1])).join("\n\n"),
       body_en: "",
-      // one per line: name as in People | Chinese name | shorter name to show (both optional)
-      people: all(foot, /<a class="dk-chip" data-person="([^"]*)">([^<]*)(?:<span lang="zh">([^<]*)<\/span>)?<\/a>/g)
-        .map((p) => {
-          const full = text(p[1]), shown = text(p[2]);
-          return [full, text(p[3]), shown && shown !== full ? shown : ""].join(" | ").replace(/( \| )+$/, "");
-        }).join("\n"),
+      // // one per line: name as in People | Chinese name | shorter name to show (both optional)
+      // people: all(foot, /<a class="dk-chip" data-person="([^"]*)">([^<]*)(?:<span lang="zh">([^<]*)<\/span>)?<\/a>/g)
+      //   .map((p) => {
+      //     const full = text(p[1]), shown = text(p[2]);
+      //     return [full, text(p[3]), shown && shown !== full ? shown : ""].join(" | ").replace(/( \| )+$/, "");
+      //   }).join("\n"),
+      // the lawyer chip: chosen from People, with an optional Chinese name and a shorter name to show
+      ...(() => {
+        const p = (foot.match(/<a class="dk-chip" data-person="([^"]*)">([^<]*)(?:<span lang="zh">([^<]*)<\/span>)?<\/a>/) || []);
+        const full = text(p[1]), shown = text(p[2]);
+        return { person: full, person_zh: text(p[3]), person_shown: shown && shown !== full ? shown : "" };
+      })(),
       checklist: /href="#setting-up"/.test(foot) ? "yes" : "no",
       link: text((foot.match(/<a class="dk-rel-link" href="([^"]*)"/) || [])[1]),
     };

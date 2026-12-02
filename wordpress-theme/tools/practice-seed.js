@@ -45,6 +45,7 @@ module.exports = function practiceSeed(ND) {
   const quotes = (list) => (list || []).map((q) => q.quote + "\n— " + q.source).join("\n\n");
   const lines = (a) => (a || []).join("\n");
   const reSrc = (re) => (re ? re.source : "");
+  const LIT_QUOTES = quotes((REC["litigation-and-arbitration"] || {}).quotes);
 
   const seeds = D.practices.map((p, i) => {
     const key = REC_KEY[p.slug];
@@ -91,14 +92,48 @@ module.exports = function practiceSeed(ND) {
         d_insights_add: "",
         d_insights_hide: "",
         d_img: X.img || "",
+        // disputes pages show the dispute resolution quotes (capabilities-v2.js heroFor)
+        d_quotes: LIT_QUOTES,
       });
+    }
+    // Dispute Resolution: its Areas of Dispute list, as rows ("Opens": disputes:<address> / area:<address> / pending)
+    if (p.kind === "hub") {
+      meta.dr_list = JSON.stringify(D.drList.map((r) => ({
+        label: r.label, target: r.disputes ? "disputes:" + r.disputes : r.area ? "area:" + r.area : "pending", preview: "", tags: "",
+      })));
     }
     return { key: p.slug, slug: p.slug, title: p.title, order: i, meta };
   });
 
-  // disputes pages that belong to a practice area now live in that Practice Area post
+  // // disputes pages that belong to a practice area now live in that Practice Area post
+  // const practiceSlugs = new Set(D.practices.filter((p) => p.kind !== "hub").map((p) => p.slug));
+  // const disputes = {};
+  // for (const [k, x] of Object.entries(D.disputes)) if (!(x.parentType === "practice" && practiceSlugs.has(x.parent))) disputes[k] = x;
+  // return { seeds, base: { sectors: D.sectors, disputes, drList: D.drList } };
+
+  // the other disputes pages (under Dispute Resolution, e.g. Civil; under a sector, e.g. Aviation) become
+  // Practice Area posts of the type "Area of dispute"
   const practiceSlugs = new Set(D.practices.filter((p) => p.kind !== "hub").map((p) => p.slug));
-  const disputes = {};
-  for (const [k, x] of Object.entries(D.disputes)) if (!(x.parentType === "practice" && practiceSlugs.has(x.parent))) disputes[k] = x;
-  return { seeds, base: { sectors: D.sectors, disputes, drList: D.drList } };
+  Object.values(D.disputes).filter((x) => !(x.parentType === "practice" && practiceSlugs.has(x.parent))).forEach((X) => {
+    const dk = INSIGHT_KEYS[X.slug] || [[], []];
+    seeds.push({
+      key: X.slug, slug: X.slug, title: X.title, order: seeds.length,
+      meta: {
+        kind: "dispute-area",
+        belongs_to: X.parentType === "sector" ? "sector:" + X.parent : "dispute-resolution",
+        img: X.img || "",
+        quotes: LIT_QUOTES,
+        intro: lines(X.intro), intro_note: X.introNote || "",
+        contacts: lines(X.contacts), contacts_note: X.contactsNote || "",
+        groups: sections(workGroups(X.groups || [])),
+        recognition: lines(recItems(X.groups || [], "litigation-and-arbitration").map(rankingLine)),
+        matters: lines(X.matters), matters_mode: X.matters && X.matters.length ? "own" : "auto", matters_hide: "",
+        matter_match: reSrc(MATTER_AREAS[X.slug] || MATTER_AREAS[X.parent]),
+        insight_labels: lines(dk[0]), insight_topics: lines(dk[1]), insights_add: "", insights_hide: "",
+        has_disputes: "",
+      },
+    });
+  });
+  // what is left as data: the sectors, and the design's list (used only if Dispute Resolution has none)
+  return { seeds, base: { sectors: D.sectors, disputes: {}, drList: D.drList } };
 };

@@ -79,3 +79,12 @@
 @media (max-width: 1100px) {
   .skrine-word-result, .skrine-pv-split.has-code { grid-template-columns: 1fr; }
 }
+
+/* lists of rows (admin/rows.js): Dispute Resolution's Areas of Dispute */
+.skrine-rows-list { margin: 0 0 8px; padding: 0; list-style: none; }
+.skrine-row { margin: 0 0 4px; border: 1px solid #dcdcde; background: #fff; }
+.skrine-row-head { display: flex; gap: 8px; width: 100%; padding: 8px 10px; border: 0; background: none; text-align: left; cursor: pointer; font-weight: 600; }
+.skrine-row-no { color: #787c82; font-weight: 400; }
+.skrine-row-body { padding: 4px 12px 10px; border-top: 1px solid #f0f0f1; }
+.skrine-row-field label { display: block; font-weight: 600; margin-bottom: 2px; }
+.skrine-row-field .description { display: block; }

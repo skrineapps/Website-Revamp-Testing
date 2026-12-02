@@ -102,7 +102,8 @@ function skrine_india_lists() {
 			'title' => array( 'Point', 'text' ),
 		), 'title' ),
 		array( 'team', 'skrine_india_team', 'Team members', 'The name must match the person in People, so the card links to their profile and uses their photo.', array(
-			'name'  => array( 'Name (as in People)', 'text' ),
+			// 'name'  => array( 'Name (as in People)', 'text' ),
+			'name'  => array( 'Lawyer (from People)', 'person' ),
 			'role'  => array( 'Role', 'text' ),
 			'photo' => array( 'Photo (leave empty to use the one in People)', 'image' ),
 		), 'name' ),

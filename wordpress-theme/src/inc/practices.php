@@ -29,41 +29,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ---------- the fields (see skrine_fields() in inc/content-types.php) ---------- */
 function skrine_practice_fields() {
 	$matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
+	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
+	// the types each field applies to (6th entry; the edit screen shows a field only for its types)
+	$all   = array( 'practice', 'disputes-only', 'hub', 'dispute-area' );
+	$pages = array( 'practice', 'disputes-only', 'dispute-area' );   // not the Dispute Resolution hub
 	// the same set of fields for the practice area and for its disputes side ("d_")
-	$side = function ( $p, $what ) use ( $matters_mode ) {
+	$side = function ( $p, $what ) use ( $matters_mode, $all, $pages ) {
+		$k = $p ? null : $pages;
 		return array(
-			$p . 'h_overview'      => array( 'Overview', 'heading', '' ),
-			$p . 'intro'           => array( 'Overview', 'lines', 'One paragraph per line.' ),
-			$p . 'intro_note'      => array( 'Note when there is no overview', 'text', 'Optional, e.g. "Write-up to follow." Shown only while the overview is empty.' ),
-			$p . 'h_contacts'      => array( 'Key Contacts', 'heading', '' ),
-			$p . 'contacts'        => array( 'Key Contacts', 'people', '' ),
-			$p . 'contacts_note'   => array( 'Note when there are no contacts', 'text', 'Optional. Shown only while no contacts are named.' ),
-			$p . 'h_work'          => array( 'Our Work', 'heading', '' ),
-			$p . 'groups'          => array( 'Our Work', 'sections', 'Start each area of work with "## " (e.g. "## Islamic Finance and Sukuk"), then one point per line. Leave a blank line between areas. Points before any "## " show as plain rows.' ),
-			$p . 'h_recognition'   => array( 'Recognition', 'heading', '' ),
-			$p . 'recognition'     => array( 'Recognition', 'lines', 'One ranking per line: "Directory Year: Area; Band", e.g. "Chambers Asia-Pacific 2026: Banking & Finance (Malaysia); Band 1". Or just the directory\'s name, e.g. "Legal 500 Asia Pacific". Each line is one badge.' ),
-			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.' ),
-			$p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.' ),
-			$p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode ),
-			$p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.' ),
-			$p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.' ),
-			$p . 'h_insights'      => array( 'Insights', 'heading', 'Alerts and publications are picked by their practice label and topic, newest first (up to 10). Add any that were missed, or hide wrongly classified ones.' ),
-			$p . 'insight_labels'  => array( 'Alerts with these practice labels', 'lines', 'One per line: an Alert\'s "Short practice label", e.g. "Banking and Finance".' ),
-			$p . 'insight_topics'  => array( 'Publications with these topics', 'lines', 'One per line: a Publication\'s topic.' ),
-			$p . 'insights_add'    => array( 'Also show', 'lines', 'One per line: the exact title of an alert or publication.' ),
-			$p . 'insights_hide'   => array( 'Hide', 'lines', 'One per line: the exact title of an alert or publication.' ),
+			$p . 'h_overview'      => array( 'Overview', 'heading', '', null, null, $p ? null : $all ),
+			$p . 'intro'           => array( 'Overview', 'lines', 'One paragraph per line.', null, null, $p ? null : $all ),
+			$p . 'intro_note'      => array( 'Note when there is no overview', 'text', 'Optional, e.g. "Write-up to follow." Shown only while the overview is empty.', null, null, $p ? null : $all ),
+			$p . 'h_contacts'      => array( 'Key Contacts', 'heading', '', null, null, $p ? null : $all ),
+			$p . 'contacts'        => array( 'Key Contacts', 'people', '', null, null, $p ? null : $all ),
+			$p . 'contacts_note'   => array( 'Note when there are no contacts', 'text', 'Optional. Shown only while no contacts are named.', null, null, $p ? null : $all ),
+			$p . 'h_work'          => array( 'Our Work', 'heading', '', null, null, $k ),
+			$p . 'groups'          => array( 'Our Work', 'sections', 'Start each area of work with "## " (e.g. "## Islamic Finance and Sukuk"), then one point per line. Leave a blank line between areas. Points before any "## " show as plain rows.', null, null, $k ),
+			$p . 'h_recognition'   => array( 'Recognition', 'heading', '', null, null, $p ? null : $all ),
+			$p . 'recognition'     => array( 'Recognition', 'lines', 'One ranking per line: "Directory Year: Area; Band", e.g. "Chambers Asia-Pacific 2026: Banking & Finance (Malaysia); Band 1". Or just the directory\'s name, e.g. "Legal 500 Asia Pacific". Each line is one badge.', null, null, $p ? null : $all ),
+			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.', null, null, $k ),
+			$p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.', null, null, $k ),
+			$p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode, null, $k ),
+			$p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.', null, null, $k ),
+			$p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.', null, null, $k ),
+			$p . 'h_insights'      => array( 'Insights', 'heading', 'Alerts and publications are picked by their practice label and topic, newest first (up to 10). Add any that were missed, or hide wrongly classified ones.', null, null, $k ),
+			$p . 'insight_labels'  => array( 'Alerts with these practice labels', 'lines', 'One per line: an Alert\'s "Short practice label", e.g. "Banking and Finance".', null, null, $k ),
+			$p . 'insight_topics'  => array( 'Publications with these topics', 'lines', 'One per line: a Publication\'s topic.', null, null, $k ),
+			$p . 'insights_add'    => array( 'Also show', 'lines', 'One per line: the exact title of an alert or publication.', null, null, $k ),
+			$p . 'insights_hide'   => array( 'Hide', 'lines', 'One per line: the exact title of an alert or publication.', null, null, $k ),
 		);
 	};
+	// Areas of an area of dispute's home: Dispute Resolution, or a sector
+	$homes = array( 'dispute-resolution' => 'Dispute Resolution' );
+	foreach ( skrine_practice_base()['sectors'] as $s ) {
+		$homes[ 'sector:' . $s['slug'] ] = 'Sector: ' . $s['title'];
+	}
 	return array_merge(
 		array(
-			'h_page' => array( 'This practice area', 'heading', '' ),
-			'kind'   => array( 'Type', 'select', '', array(
+			'h_page'     => array( 'This page', 'heading', '' ),
+			'kind'       => array( 'Type', 'select', '', array(
 				'practice'      => 'Practice area (advisory; may also have a disputes side)',
 				'disputes-only' => 'Disputes practice (the whole practice is disputes)',
+				'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
 				'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
 			) ),
-			'img'    => array( 'Photo', 'file', 'Optional. Used on the practice area\'s tile panel. Landscape, at least 1600 × 900 px.' ),
-			'quotes' => array( 'Accolades', 'quotes', 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.' ),
+			'belongs_to' => array( 'Part of', 'select', 'Shown as "Part of …" in the Dispute Resolution list and in the page\'s breadcrumb.', $homes, null, array( 'dispute-area' ) ),
+			'img'        => array( 'Photo', 'file', 'Optional. Used on the practice area\'s tile panel. Landscape, at least 1600 × 900 px.' ),
+			'quotes'     => array( 'Accolades', 'quotes', $quotes_help ),
+			'h_drlist'   => array( 'Areas of Dispute', 'heading', 'The list on the Dispute Resolution page, in this order. Each row opens a page; pointing at it shows a preview (made from that page unless you write your own).', null, null, array( 'hub' ) ),
+			'dr_list'    => array( 'Areas of Dispute', 'rows', '', skrine_dr_list_schema(), null, array( 'hub' ) ),
 		),
 		$side( '', 'practice area' ),
 		array(
@@ -72,9 +86,44 @@ function skrine_practice_fields() {
 			'd_title'      => array( 'Disputes page title', 'text', 'e.g. "Banking and Finance Disputes".' ),
 			'd_slug'       => array( 'Disputes page address (advanced)', 'text', 'The end of the address, practice-area-v2.html?disputes=…  Leave empty for "<this practice area>-disputes". Changing it breaks links others may have saved.' ),
 			'd_img'        => array( 'Disputes photo', 'file', 'Optional.' ),
+			'd_quotes'     => array( 'Disputes page: Accolades', 'quotes', $quotes_help ),
 		),
 		$side( 'd_', 'disputes side' )
 	);
+}
+
+/* the Areas of Dispute list (Dispute Resolution): each row's fields [ label, type, choices, help ] */
+function skrine_dr_list_schema() {
+	return array(
+		'label'   => array( 'Name in the list', 'text', null, 'e.g. "Banking and Finance".' ),
+		'target'  => array( 'Opens', 'select', skrine_dr_targets(), 'The page it opens. "Coming soon" lists it without a page.' ),
+		'preview' => array( 'Preview text (optional)', 'textarea', null, 'Shown when pointing at the row. Leave empty to use the first sentence of the page\'s overview.' ),
+		'tags'    => array( 'Preview: matters we handle (optional)', 'textarea', null, 'One per line, up to 4. Leave empty to use the first headings of the page\'s Our Work.' ),
+	);
+}
+
+/* every page the Areas of Dispute list can open: "disputes:<address>", "area:<address>", or "pending" */
+function skrine_dr_targets() {
+	static $t = null;
+	if ( null !== $t ) {
+		return $t;
+	}
+	$t = array( 'pending' => 'Coming soon (no page yet)' );
+	$posts = get_posts( array( 'post_type' => 'skrine_practice', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'suppress_filters' => true ) );
+	foreach ( $posts as $p ) {
+		$kind = skrine_meta( $p->ID, 'kind' ) ?: 'practice';
+		$slug = $p->post_name ?: sanitize_title( $p->post_title );
+		if ( 'dispute-area' === $kind ) {
+			$t[ 'disputes:' . $slug ] = 'Area of dispute: ' . $p->post_title;
+		} elseif ( 'hub' !== $kind ) {
+			if ( skrine_meta( $p->ID, 'has_disputes' ) ) {
+				$dslug = sanitize_title( skrine_meta( $p->ID, 'd_slug' ) ?: $slug . '-disputes' );
+				$t[ 'disputes:' . $dslug ] = 'Disputes side: ' . ( skrine_meta( $p->ID, 'd_title' ) ?: $p->post_title . ' Disputes' );
+			}
+			$t[ 'area:' . $slug ] = 'Practice area page: ' . $p->post_title;
+		}
+	}
+	return $t;
 }
 
 /* ---------- the data for the design's script ---------- */
@@ -133,12 +182,37 @@ function skrine_practices_data() {
 	$base      = skrine_practice_base();
 	$practices = array();
 	$disputes  = (array) $base['disputes'];
+	$dr_rows   = null;
 	foreach ( skrine_query( 'skrine_practice' ) as $p ) {
 		$slug = $p->post_name;
 		if ( '' === $slug ) {
 			continue;
 		}
 		$kind   = skrine_meta( $p->ID, 'kind' ) ?: 'practice';
+		// an area of dispute (e.g. Civil Disputes): a disputes page under Dispute Resolution or a sector, no tile
+		if ( 'dispute-area' === $kind ) {
+			$home = (string) skrine_meta( $p->ID, 'belongs_to' );
+			$sec  = 0 === strpos( $home, 'sector:' );
+			$disputes[ $slug ] = array_merge(
+				array(
+					'slug'       => $slug,
+					'title'      => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
+					'img'        => (string) skrine_meta( $p->ID, 'img' ),
+					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
+					'parent'     => $sec ? substr( $home, 7 ) : 'dispute-resolution',
+					'parentType' => $sec ? 'sector' : 'practice',
+				),
+				skrine_practice_side( $p->ID, '' )
+			);
+			continue;
+		}
+		// Dispute Resolution: its Areas of Dispute list
+		if ( 'hub' === $kind ) {
+			$rows = json_decode( (string) skrine_meta( $p->ID, 'dr_list' ), true );
+			if ( is_array( $rows ) && $rows ) {
+				$dr_rows = $rows;
+			}
+		}
 		$item   = array_merge(
 			array(
 				'slug'   => $slug,
@@ -158,6 +232,7 @@ function skrine_practices_data() {
 					'slug'       => $dslug,
 					'title'      => '' !== $title ? $title : $item['title'] . ' Disputes',
 					'img'        => (string) skrine_meta( $p->ID, 'd_img' ),
+					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'd_quotes' ) ),
 					'parent'     => $slug,
 					'parentType' => 'practice',
 				),
@@ -166,9 +241,39 @@ function skrine_practices_data() {
 		}
 		$practices[] = $item;
 	}
+	// the Dispute Resolution list: from the Dispute Resolution entry (Areas of Dispute), else the design's
+	$list = (array) $base['drList'];
+	if ( null !== $dr_rows ) {
+		$list = array();
+		foreach ( $dr_rows as $r ) {
+			$label  = isset( $r['label'] ) ? trim( $r['label'] ) : '';
+			$target = isset( $r['target'] ) ? (string) $r['target'] : '';
+			if ( '' === $label ) {
+				continue;
+			}
+			$row = array( 'label' => $label );
+			if ( 0 === strpos( $target, 'disputes:' ) ) {
+				$row['disputes'] = substr( $target, 9 );
+			} elseif ( 0 === strpos( $target, 'area:' ) ) {
+				$row['area'] = substr( $target, 5 );
+			} else {
+				$row['pending'] = true;
+			}
+			// the preview's own text and "matters we handle" (empty: made from the page, as before)
+			if ( ! empty( $r['preview'] ) && '' !== trim( $r['preview'] ) ) {
+				$row['preview'] = trim( $r['preview'] );
+			}
+			$tags = skrine_lines( isset( $r['tags'] ) ? $r['tags'] : '' );
+			if ( $tags ) {
+				$row['tags'] = array_slice( $tags, 0, 4 );
+			}
+			$list[] = $row;
+		}
+	}
 	// the Dispute Resolution list only links to pages that exist
 	$slugs  = wp_list_pluck( $practices, 'slug' );
-	$drlist = array_values( array_filter( (array) $base['drList'], function ( $r ) use ( $disputes, $slugs ) {
+	// $drlist = array_values( array_filter( (array) $base['drList'], function ( $r ) use ( $disputes, $slugs ) {
+	$drlist = array_values( array_filter( $list, function ( $r ) use ( $disputes, $slugs ) {
 		if ( ! empty( $r['disputes'] ) ) {
 			return isset( $disputes[ $r['disputes'] ] );
 		}
@@ -290,11 +395,15 @@ function skrine_practice_admin_js() {
 		if (!box) return;
 		var rows = document.querySelectorAll("tr[data-sk-disputes]");
 		var main = box.closest("tr"), head = main && main.previousElementSibling;
+		var typed = document.querySelectorAll("tr[data-sk-kinds]");
 		function sync() {
-			var isPractice = !kind || kind.value === "practice" || kind.value === "";
+			var k = (kind && kind.value) || "practice";
+			var isPractice = k === "practice";
 			if (main) main.hidden = !isPractice;
 			if (head) head.hidden = !isPractice;
 			rows.forEach(function (r) { r.hidden = !(isPractice && box.checked); });
+			// fields that apply to some types only (e.g. Areas of Dispute: Dispute Resolution)
+			typed.forEach(function (r) { r.hidden = r.getAttribute("data-sk-kinds").split(" ").indexOf(k) < 0; });
 		}
 		box.addEventListener("change", sync);
 		if (kind) kind.addEventListener("change", sync);
@@ -328,7 +437,7 @@ add_filter( 'manage_skrine_practice_posts_columns', function ( $cols ) {
 add_action( 'manage_skrine_practice_posts_custom_column', function ( $col, $id ) {
 	if ( 'skrine_kind' === $col ) {
 		$k = skrine_meta( $id, 'kind' ) ?: 'practice';
-		echo esc_html( array( 'practice' => 'Practice area', 'disputes-only' => 'Disputes practice', 'hub' => 'Dispute Resolution' )[ $k ] ?? $k );
+		echo esc_html( array( 'practice' => 'Practice area', 'disputes-only' => 'Disputes practice', 'hub' => 'Dispute Resolution', 'dispute-area' => 'Area of dispute' )[ $k ] ?? $k );
 	} elseif ( 'skrine_disputes' === $col ) {
 		echo skrine_meta( $id, 'has_disputes' ) ? esc_html( skrine_meta( $id, 'd_title' ) ?: 'Yes' ) : '—';
 	}

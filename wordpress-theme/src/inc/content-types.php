@@ -121,6 +121,11 @@ function skrine_fields( $type ) {
 			'talks'        => array( 'Publications and talks', 'sections', 'Optional headings with "## ", then one item per line.', null, $profile ),
 			'rankings'     => array( 'Rankings and recognition', 'lines', 'One per line.', null, $profile ),
 			'quotes'       => array( 'Client quotes', 'quotes', 'The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific 2026"). Leave a blank line between quotes.', null, $profile ),
+			'pdf'          => array( 'Profile PDF ("Download profile")', 'file', 'Upload the profile as a PDF to the Media Library, then choose it here. Without one, the "Download profile" button is not shown.', null, $profile ),
+			'insights_add' => array( 'Insights: also show', 'lines', '"Insights from …" lists the talks, speaking events and SkrineCast episodes (News & Events) that name this person, automatically. One per line: the exact title of a story to add.', null, $profile ),
+			'insights_hide' => array( 'Insights: hide', 'lines', 'One per line: the exact title of a story to leave out.', null, $profile ),
+			'related_add'  => array( 'Related profiles: always show', 'people', 'Shown first under "Related profiles"; the rest are picked automatically (shared practice areas, then the same division). Only partners and consultants have profiles.', null, $profile ),
+			'related_hide' => array( 'Related profiles: never show', 'people', '', null, $profile ),
 		),
 		'skrine_alert'       => array(
 			'label'     => array( 'Label', 'select', '', array( '' => '(none)', 'Transaction News' => 'Transaction News', 'Employment Law Update' => 'Employment Law Update' ) ),
@@ -238,6 +243,10 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 		case 'skrine_job':
 			return $post->post_name ? home_url( 'job.html?j=' . rawurlencode( $post->post_name ) ) : home_url( 'careers.html#join' );
 		case 'skrine_practice':
+			// an area of dispute is a disputes page
+			if ( $post->post_name && 'dispute-area' === skrine_meta( $post->ID, 'kind' ) ) {
+				return home_url( 'practice-area-v2.html?disputes=' . rawurlencode( $post->post_name ) );
+			}
 			return $post->post_name ? home_url( 'practice-area-v2.html?area=' . rawurlencode( $post->post_name ) ) : home_url( 'capabilities-v2.html' );
 		case 'skrine_person':
 			$role = skrine_meta( $post->ID, 'group' );
@@ -349,6 +358,10 @@ function skrine_fields_box( $post ) {
 		if ( 'skrine_practice' === $post->post_type && 0 === strpos( $key, 'd_' ) ) {
 			$roles .= ' data-sk-disputes';
 		}
+		// practice areas: a field that applies only to some types (shown for those types only)
+		if ( ! empty( $def[5] ) ) {
+			$roles .= ' data-sk-kinds="' . esc_attr( implode( ' ', $def[5] ) ) . '"';
+		}
 		if ( 'heading' === $kind ) {
 			// a heading between groups of fields
 			echo '<tr class="skrine-field-heading"' . $roles . '><th colspan="2"><h3 style="margin:1.2em 0 0">' . esc_html( $label ) . '</h3>' // phpcs:ignore WordPress.Security.EscapeOutput
@@ -370,13 +383,23 @@ function skrine_fields_box( $post ) {
 				// chips + search; the names live in the hidden textarea (one per line)
 				echo '<div class="skrine-people" data-target="' . esc_attr( $id ) . '">';
 				echo '<ul class="skrine-people-chips" aria-label="Tagged people"></ul>';
-				echo '<input type="text" class="regular-text skrine-people-search" list="skrine-people-list" placeholder="Type a name, then pick it from the list" autocomplete="off"> ';
-				echo '<button type="button" class="button skrine-people-add">Add</button>';
+				// echo '<input type="text" class="regular-text skrine-people-search" list="skrine-people-list" placeholder="Type a name, then pick it from the list" autocomplete="off"> ';
+				// echo '<button type="button" class="button skrine-people-add">Add</button>';
+				// only people in People can be chosen (a dropdown, no typing)
+				echo skrine_people_select( 'skrine-people-select' ); // phpcs:ignore WordPress.Security.EscapeOutput
 				echo '<textarea hidden id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
 				echo '</div>';
-				$help = 'Pick Skrine people from the list: their names link to their profile (partners and consultants) or to the People page. '
-					. 'Someone outside Skrine can be typed in and added too; their name shows without a link. Drag to change the order.';
-				skrine_people_datalist();
+				// $help = 'Pick Skrine people from the list: their names link to their profile (partners and consultants) or to the People page. '
+				// 	. 'Someone outside Skrine can be typed in and added too; their name shows without a link. Drag to change the order.';
+				$help = 'Choose people from the list (everyone in People): their names link to their profile (partners and consultants) or to the People page. '
+					. 'Someone not in People can\'t be added; add them to People first. Drag to change the order.';
+				// skrine_people_datalist();
+				break;
+			case 'rows':
+				// a list of rows, each with the fields in $def[3]; saved as JSON (admin/rows.js draws it)
+				echo '<div class="skrine-rows" data-schema="' . esc_attr( wp_json_encode( $def[3] ) ) . '" data-title="' . esc_attr( key( $def[3] ) ) . '">';
+				echo '<ol class="skrine-rows-list"></ol><button type="button" class="button skrine-rows-add">Add</button>';
+				echo '<textarea hidden id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea></div>';
 				break;
 			case 'date':
 				echo '<input type="date" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
@@ -435,6 +458,158 @@ function skrine_people_list() {
 	return $out;
 }
 
+/* a dropdown of everyone in People, grouped by role (the people pickers) */
+function skrine_people_select( $class, $selected = '' ) {
+	$groups = array();
+	foreach ( skrine_people_list() as $p ) {
+		$groups[ $p[1] ? $p[1] : 'Other' ][] = $p[0];
+	}
+	$out = '<select class="' . esc_attr( $class ) . '"><option value="">Choose a person…</option>';
+	foreach ( $groups as $role => $names ) {
+		$out .= '<optgroup label="' . esc_attr( $role ) . '">';
+		foreach ( $names as $n ) {
+			$out .= '<option value="' . esc_attr( $n ) . '"' . selected( $selected, $n, false ) . '>' . esc_html( $n ) . '</option>';
+		}
+		$out .= '</optgroup>';
+	}
+	return $out . '</select>';
+}
+
+/* is this name someone in People? The same rules, in the same order, as js/people-links.js (which links
+   names on the site): exact; one name the start of the other; every word of the People name in it
+   ("Nurul Syafinas binti Ibrahim" → "Syafinas Ibrahim"); every word of it in the People name
+   ("Claudia Cheah" → "Claudia Cheah Pek Yee"); one letter out in one word ("Yaakob" → "Yaacob").
+   Partners first, then consultants, senior associates, associates. Returns the name as in People, or "". */
+function skrine_person_known( $name ) {
+	static $list = null, $cache = array();
+	if ( null === $list ) {
+		$order = array( 'Partner' => 0, 'Consultant' => 1, 'Senior Associate' => 2, 'Associate' => 3 );
+		$list  = skrine_people_list();
+		usort( $list, function ( $a, $b ) use ( $order ) {
+			return ( isset( $order[ $a[1] ] ) ? $order[ $a[1] ] : 9 ) - ( isset( $order[ $b[1] ] ) ? $order[ $b[1] ] : 9 );
+		} );
+		foreach ( $list as $i => $p ) {
+			$list[ $i ][2] = skrine_person_slug( $p[0] );
+		}
+	}
+	$key = skrine_person_slug( $name );
+	if ( '' === $key ) {
+		return '';
+	}
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	$words = explode( '-', $key );
+	$tests = array(
+		function ( $k ) use ( $key ) { return $k === $key; },
+		function ( $k ) use ( $key ) { return 0 === strpos( $k, $key . '-' ) || 0 === strpos( $key, $k . '-' ); },
+		function ( $k ) use ( $words ) { $ks = explode( '-', $k ); return count( $ks ) > 1 && ! array_diff( $ks, $words ); },
+		function ( $k ) use ( $words ) { return count( $words ) > 1 && ! array_diff( $words, explode( '-', $k ) ); },
+		function ( $k ) use ( $words ) {
+			$ks = explode( '-', $k );
+			if ( count( $words ) < 2 || count( $ks ) !== count( $words ) ) {
+				return false;
+			}
+			$off = 0;
+			foreach ( $ks as $i => $w ) {
+				if ( $w === $words[ $i ] ) {
+					continue;
+				}
+				if ( ++$off > 1 || strlen( $w ) < 4 || ! skrine_one_edit( $w, $words[ $i ] ) ) {
+					return false;
+				}
+			}
+			return true;
+		},
+	);
+	foreach ( $tests as $test ) {
+		foreach ( $list as $p ) {
+			if ( $test( $p[2] ) ) {
+				return $cache[ $key ] = $p[0];
+			}
+		}
+	}
+	return $cache[ $key ] = '';
+}
+/* a and b differ by one letter (changed, added or missing) */
+function skrine_one_edit( $a, $b ) {
+	$la = strlen( $a );
+	$lb = strlen( $b );
+	if ( abs( $la - $lb ) > 1 ) {
+		return false;
+	}
+	$i = 0;
+	$j = 0;
+	$e = 0;
+	while ( $i < $la && $j < $lb ) {
+		if ( $a[ $i ] === $b[ $j ] ) {
+			$i++;
+			$j++;
+			continue;
+		}
+		if ( ++$e > 1 ) {
+			return false;
+		}
+		if ( $la > $lb ) {
+			$i++;
+		} elseif ( $la < $lb ) {
+			$j++;
+		} else {
+			$i++;
+			$j++;
+		}
+	}
+	return $e + ( $la - $i ) + ( $lb - $j ) <= 1;
+}
+
+/* (earlier version: exact, or every word of it in exactly one person's name) */
+function skrine_person_known_v1( $name ) {
+	static $all = null;
+	if ( null === $all ) {
+		$all = array();
+		foreach ( skrine_people_list() as $p ) {
+			$all[ $p[0] ] = skrine_name_words( $p[0] );
+		}
+	}
+	$name = trim( (string) $name );
+	if ( '' === $name ) {
+		return '';
+	}
+	if ( isset( $all[ $name ] ) ) {
+		return $name;
+	}
+	$w     = skrine_name_words( $name );
+	$found = array();
+	foreach ( $all as $full => $words ) {
+		if ( $w && ! array_diff( $w, $words ) ) {
+			$found[] = $full;
+		}
+	}
+	return 1 === count( $found ) ? $found[0] : '';
+}
+function skrine_name_words( $s ) {
+	$s = strtolower( remove_accents( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) );
+	// return array_values( array_filter( preg_split( '/[^a-z]+/', $s ) ) );
+	// "bin", "binti" and titles don't count ("Aufa binti Radzi" is "Aufa Radzi"), as in js/profile.js
+	$stop = array( 'bin', 'binti', 'to', 'puan', 'dato', 'sri' );
+	return array_values( array_filter( preg_split( '/[^a-z]+/', $s ), function ( $w ) use ( $stop ) {
+		return '' !== $w && ! in_array( $w, $stop, true );
+	} ) );
+}
+
+/* where a person's name links: the profile (partners, consultants) or the People page */
+function skrine_person_link( $name ) {
+	$full = skrine_person_known( $name );
+	foreach ( skrine_people_list() as $p ) {
+		if ( $p[0] === $full ) {
+			return in_array( $p[1], array( 'Partner', 'Consultant' ), true )
+				? 'profile.html?p=' . skrine_person_slug( $full )
+				: 'people.html?q=' . rawurlencode( $full );
+		}
+	}
+	return '';
+}
+
 /* the Skrine directory, once per screen, for the people pickers */
 function skrine_people_datalist() {
 	static $done = false;
@@ -466,8 +641,31 @@ add_action( 'save_post', function ( $post_id, $post ) {
 		}
 		$v = isset( $in[ $key ] ) ? $in[ $key ] : '';
 		switch ( $def[1] ) {
-			case 'lines':
 			case 'people':
+				// only people in People; a name saved earlier (e.g. imported) stays until it is removed
+				$before = skrine_lines( get_post_meta( $post_id, '_sk_' . $key, true ) );
+				$v      = implode( "\n", array_filter( skrine_lines( sanitize_textarea_field( $v ) ), function ( $n ) use ( $before ) {
+					return '' !== skrine_person_known( $n ) || in_array( $n, $before, true );
+				} ) );
+				break;
+			case 'rows':
+				// only the fields of the schema, each cleaned (selects: one of their choices)
+				$rows = json_decode( (string) $v, true );
+				$out  = array();
+				foreach ( is_array( $rows ) ? $rows : array() as $r ) {
+					if ( ! is_array( $r ) ) {
+						continue;
+					}
+					$row = array();
+					foreach ( $def[3] as $k => $f ) {
+						$x         = isset( $r[ $k ] ) ? (string) $r[ $k ] : '';
+						$row[ $k ] = 'textarea' === $f[1] ? sanitize_textarea_field( $x ) : ( 'select' === $f[1] ? ( isset( $f[2][ $x ] ) ? $x : '' ) : sanitize_text_field( $x ) );
+					}
+					$out[] = $row;
+				}
+				$v = wp_json_encode( $out, JSON_UNESCAPED_UNICODE );
+				break;
+			case 'lines':
 			case 'sections':
 			case 'quotes':
 			case 'textarea':
@@ -515,6 +713,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		wp_enqueue_script( 'skrine-people-links', get_template_directory_uri() . '/js/people-links.js', array( 'skrine-people-data' ), SKRINE_VERSION, true );
 		wp_enqueue_script( 'skrine-admin-fields', get_template_directory_uri() . '/admin/fields.js', array( 'jquery', 'skrine-people-links' ), SKRINE_VERSION, true );
 		wp_enqueue_style( 'skrine-admin', get_template_directory_uri() . '/admin/admin.css', array(), SKRINE_VERSION );
+		// lists of rows (Dispute Resolution's Areas of Dispute)
+		wp_enqueue_script( 'skrine-admin-rows', get_template_directory_uri() . '/admin/rows.js', array( 'jquery' ), SKRINE_VERSION, true );
 	}
 } );
 

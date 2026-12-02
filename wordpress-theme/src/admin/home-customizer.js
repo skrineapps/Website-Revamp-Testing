@@ -72,6 +72,50 @@
           return $f;
         }
 
+        // one person / several people: chosen from everyone in People (no typing)
+        if (type === "person" || type === "people") {
+          var people = CFG.people || [];
+          var $sel = $("<select></select>").attr("id", id).addClass("widefat").append('<option value="">Choose a person…</option>');
+          var groups = {};
+          people.forEach(function (p) { (groups[p[1] || "Other"] = groups[p[1] || "Other"] || []).push(p[0]); });
+          $.each(groups, function (role, list) {
+            var $g = $("<optgroup></optgroup>").attr("label", role);
+            list.forEach(function (n) { $g.append($("<option></option>").attr("value", n).text(n)); });
+            $sel.append($g);
+          });
+          var known = function (n) { return people.some(function (p) { return p[0] === n; }); };
+          if (type === "person") {
+            // a name saved before that is written differently (e.g. a short form) stays selectable
+            if (val && !known(val)) $sel.append($("<option></option>").attr("value", val).text(val + " (as saved)"));
+            $sel.val(val).on("change", function () {
+              item[key] = $sel.val();
+              if (key === titleKey) $row.find(".sk-row-title").first().text(heading(item, $row.index()));
+              save();
+            });
+            return $f.append($sel);
+          }
+          // several: chips in order, one name per line ("Name | link" saved earlier keeps its name)
+          var names = String(val).split(/\r?\n/).map(function (l) { return l.split("|")[0].trim(); }).filter(Boolean);
+          var $chips = $('<ul class="sk-chips"></ul>');
+          var draw = function () {
+            $chips.empty();
+            names.forEach(function (n, i) {
+              var $c = $('<li class="sk-chip"></li>').text(n + (known(n) ? "" : " (as saved)") + " ");
+              $('<button type="button" class="button-link" aria-label="Remove">×</button>').on("click", function () {
+                names.splice(i, 1); item[key] = names.join("\n"); draw(); save();
+              }).appendTo($c);
+              $chips.append($c);
+            });
+          };
+          draw();
+          $sel.on("change", function () {
+            var n = $sel.val();
+            if (n && names.indexOf(n) < 0) { names.push(n); item[key] = names.join("\n"); draw(); save(); }
+            $sel.val("");
+          });
+          return $f.append($chips, $sel);
+        }
+
         var $in;
         if (type === "textarea") $in = $('<textarea rows="4"></textarea>');
         else if (type === "select") {
@@ -85,7 +129,7 @@
           if (key === titleKey) $row.find(".sk-row-title").first().text(heading(item, $row.index()));
           save();
         });
-        if (key === "names") $f.append('<span class="sk-hint">One per line: Name | profile link (the link is optional).</span>');
+        // if (key === "names") $f.append('<span class="sk-hint">One per line: Name | profile link (the link is optional).</span>');
         if (type === "url") $f.append('<span class="sk-hint">A page of this site (e.g. people.html) or a full address.</span>');
         return $f.append($in);
       }

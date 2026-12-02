@@ -406,7 +406,9 @@ for (const group of Object.keys(GROUP_LABEL)) {
       quotes: (pr.quotes || []).map((q) => q.quote + (q.source ? "\n— " + q.source : "")).join("\n\n"),
     });
     people.push({
-      key: group + "-" + profileSlug(p.name), title: p.name, order: i,
+      // (the profile's spelling of the name when there is one, e.g. "Dato’" with a curly apostrophe)
+      // key: group + "-" + profileSlug(p.name), title: p.name, order: i,
+      key: group + "-" + profileSlug(p.name), title: pr ? pr.name : p.name, order: i,
       body: pr ? (pr.overview || []).map((t) => `<!-- wp:paragraph -->\n<p>${escHtml(t)}</p>\n<!-- /wp:paragraph -->`).join("\n\n") : "",
       image: img("people/" + (p.photo || p.name + ".png")),
       meta,

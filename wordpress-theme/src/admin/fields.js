@@ -48,7 +48,8 @@
 
   function describe(name) {
     var f = window.SkrinePeople && window.SkrinePeople.find(name);
-    if (!f) return { text: "Not at Skrine: no link", linked: false };
+    // if (!f) return { text: "Not at Skrine: no link", linked: false };
+    if (!f) return { text: "Not in People: remove, or add them to People first", linked: false };
     var to = f.group === "partners" || f.group === "consultants" ? "links to profile" : "links to People page";
     var who = f.person.name !== name ? f.person.name + ", " : "";
     return { text: who + ROLE[f.group] + " · " + to, linked: true };
@@ -57,7 +58,8 @@
   function initPicker(box) {
     var area = document.getElementById(box.data("target"));
     var chips = box.find(".skrine-people-chips");
-    var search = box.find(".skrine-people-search");
+    // var search = box.find(".skrine-people-search");
+    var pick = box.find(".skrine-people-select");   // a dropdown of everyone in People (no typing)
     var names = area.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
     var dragFrom = null;
 
@@ -86,14 +88,23 @@
         chips.append(li);
       });
     }
+    // function add() {
+    //   var v = $.trim(search.val());
+    //   if (!v) return;
+    //   if (names.indexOf(v) === -1) names.push(v);
+    //   search.val("");
+    //   save();
+    //   render();
+    //   search.trigger("focus");
+    // }
     function add() {
-      var v = $.trim(search.val());
+      var v = $.trim(pick.val());
       if (!v) return;
       if (names.indexOf(v) === -1) names.push(v);
-      search.val("");
+      pick.val("");
       save();
       render();
-      search.trigger("focus");
+      pick.trigger("focus");
     }
     // the names were changed from outside (Import from Word): read them again
     box.on("skrine:reload", function () {
@@ -101,13 +112,15 @@
       render();
       $(area).trigger("change");
     });
-    box.on("click", ".skrine-people-add", add);
-    search.on("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
-    // picking from the list adds straight away
-    search.on("input", function () {
-      var v = search.val();
-      if ($('#skrine-people-list option').filter(function () { return this.value === v; }).length) add();
-    });
+    // box.on("click", ".skrine-people-add", add);
+    // search.on("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    // // picking from the list adds straight away
+    // search.on("input", function () {
+    //   var v = search.val();
+    //   if ($('#skrine-people-list option').filter(function () { return this.value === v; }).length) add();
+    // });
+    // choosing someone from the dropdown adds them straight away
+    pick.on("change", add);
     render();
   }
   $(function () { $(".skrine-people").each(function () { initPicker($(this)); }); });

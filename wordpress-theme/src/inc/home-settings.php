@@ -105,7 +105,8 @@ function skrine_home_lists() {
 			'list'        => array( 'List under it', 'textarea' ),
 			'note_number' => array( 'Note: number (optional)', 'text' ),
 			'note_text'   => array( 'Note: words (optional)', 'text' ),
-			'names'       => array( 'Names that open under the note (optional)', 'textarea' ),
+			// 'names'       => array( 'Names that open under the note (optional)', 'textarea' ),
+			'names'       => array( 'People that open under the note (optional; each links to their profile)', 'people' ),
 		), 'source' ),
 		array( 'awards_roll', 'skrine_home_awards', 'Firm awards', 'The awards that roll over on their own; the newest first.', array(
 			'title'   => array( 'Award (large text)', 'text' ),
@@ -114,12 +115,13 @@ function skrine_home_lists() {
 			'source'  => array( 'Who gave it (in the index)', 'text' ),
 		), 'title' ),
 		array( 'ranked', 'skrine_home_awards', 'Individually ranked lawyers', 'The portrait cards that drift past. Photo: a cut-out PNG (transparent background), at least 400 px tall.', array(
-			'name'      => array( 'Name', 'text' ),
+			// 'name'      => array( 'Name', 'text' ),
+			'name'      => array( 'Lawyer (from People)', 'person' ),
 			'tier'      => array( 'Ranking (large)', 'text' ),
 			'directory' => array( 'Directory and year (tag on the photo)', 'text' ),
 			'area'      => array( 'Practice area', 'text' ),
 			'photo'     => array( 'Photo', 'image' ),
-			'link'      => array( 'Profile link', 'url' ),
+			'link'      => array( 'Link (leave empty for their profile)', 'url' ),
 		), 'name' ),
 	);
 }
@@ -269,7 +271,10 @@ add_shortcode( 'skrine_home_awards', function () {
 						. '<ul class="award-names" id="awardNames' . $i . '" hidden>';
 					foreach ( $names as $n ) {
 						$parts = array_map( 'trim', explode( '|', $n, 2 ) );
-						$out  .= '<li>' . ( ! empty( $parts[1] ) ? '<a href="' . esc_url( skrine_home_href( $parts[1] ) ) . '">' . esc_html( $parts[0] ) . '</a>' : esc_html( $parts[0] ) ) . '</li>';
+						// $out  .= '<li>' . ( ! empty( $parts[1] ) ? '<a href="' . esc_url( skrine_home_href( $parts[1] ) ) . '">' . esc_html( $parts[0] ) . '</a>' : esc_html( $parts[0] ) ) . '</li>';
+						// a person chosen from People links to their profile (a link saved earlier is kept)
+						$href  = ! empty( $parts[1] ) ? $parts[1] : skrine_person_link( $parts[0] );
+						$out  .= '<li>' . ( $href ? '<a href="' . esc_url( skrine_home_href( $href ) ) . '">' . esc_html( $parts[0] ) . '</a>' : esc_html( $parts[0] ) ) . '</li>';
 					}
 					$out .= '</ul>';
 				} else {
@@ -304,7 +309,9 @@ add_shortcode( 'skrine_home_awards', function () {
 		$cards = '';
 		foreach ( $ranked as $r ) {
 			$r      = $r + array( 'tier' => '', 'directory' => '', 'area' => '', 'photo' => '', 'link' => '' );
-			$cards .= '<li><a class="rs-card" href="' . esc_url( skrine_home_href( $r['link'] ? $r['link'] : 'people.html' ) ) . '">'
+			// $cards .= '<li><a class="rs-card" href="' . esc_url( skrine_home_href( $r['link'] ? $r['link'] : 'people.html' ) ) . '">'
+			$href   = $r['link'] ? $r['link'] : ( skrine_person_link( $r['name'] ) ?: 'people.html' );
+			$cards .= '<li><a class="rs-card" href="' . esc_url( skrine_home_href( $href ) ) . '">'
 				. '<span class="rs-photo">' . ( $r['photo'] ? '<img src="' . esc_url( skrine_home_src( $r['photo'] ) ) . '" alt="" loading="lazy">' : '' )
 				. ( $r['directory'] ? '<span class="rs-dir">' . esc_html( $r['directory'] ) . '</span>' : '' ) . '</span>'
 				. '<span class="rs-body"><span class="rs-tier">' . esc_html( $r['tier'] ) . '</span><span class="rs-name">' . esc_html( $r['name'] ) . '</span>'
@@ -442,6 +449,16 @@ function skrine_home_clean_list( $json, $schema ) {
 				case 'textarea':
 					$row[ $k ] = sanitize_textarea_field( $v );
 					break;
+				case 'person':
+					// only someone in People (a short form of their name, saved earlier, is kept)
+					$row[ $k ] = '' !== skrine_person_known( $v ) ? sanitize_text_field( $v ) : '';
+					break;
+				case 'people':
+					$row[ $k ] = implode( "\n", array_filter( array_map( function ( $l ) {
+						$n = trim( explode( '|', $l )[0] );
+						return '' !== skrine_person_known( $n ) ? $n : '';
+					}, skrine_lines( sanitize_textarea_field( $v ) ) ) ) );
+					break;
 				case 'select':
 					$row[ $k ] = isset( $f[2][ $v ] ) ? $v : key( $f[2] );
 					break;
@@ -464,7 +481,9 @@ function skrine_home_clean_list( $json, $schema ) {
 add_action( 'customize_controls_enqueue_scripts', function () {
 	wp_enqueue_media();
 	wp_enqueue_script( 'skrine-home-customizer', get_template_directory_uri() . '/admin/home-customizer.js', array( 'customize-controls', 'jquery', 'jquery-ui-sortable' ), SKRINE_VERSION, true );
-	wp_localize_script( 'skrine-home-customizer', 'SKRINE_HOME_CUSTOMIZER', array( 'home' => home_url( '/' ) ) );
+	// wp_localize_script( 'skrine-home-customizer', 'SKRINE_HOME_CUSTOMIZER', array( 'home' => home_url( '/' ) ) );
+	// people: [ name, role ] for the person pickers (only people in People can be chosen)
+	wp_localize_script( 'skrine-home-customizer', 'SKRINE_HOME_CUSTOMIZER', array( 'home' => home_url( '/' ), 'people' => skrine_people_list() ) );
 	wp_enqueue_style( 'skrine-home-customizer', get_template_directory_uri() . '/admin/home-customizer.css', array(), SKRINE_VERSION );
 } );
 

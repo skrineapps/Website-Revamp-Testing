@@ -98,7 +98,10 @@ function skrine_china_lists() {
 			'name_en'   => array( 'Name: English (small, under it)', 'text' ),
 			'body_zh'   => array( 'Write-up: Chinese 中文', 'textarea' ),
 			'body_en'   => array( 'Write-up: English (optional)', 'textarea' ),
-			'people'    => array( 'Lawyers to show (optional)', 'textarea' ),
+			// 'people'    => array( 'Lawyers to show (optional)', 'textarea' ),
+			'person'       => array( 'Lawyer to show (optional, from People)', 'person' ),
+			'person_zh'    => array( 'Lawyer: Chinese name 中文名 (optional)', 'text' ),
+			'person_shown' => array( 'Lawyer: shorter name to show (optional)', 'text' ),
 			'checklist' => array( 'Link to "Setting up in Malaysia"', 'select', array( 'no' => 'No', 'yes' => 'Yes: "See the full checklist below"' ) ),
 			'link'      => array( 'English practice page', 'url' ),
 		), 'name_en' ),
@@ -114,7 +117,8 @@ function skrine_china_lists() {
 			'note_en'       => array( 'Note: English (optional)', 'textarea' ),
 		), 'tag_en' ),
 		array( 'team', 'skrine_china_team', 'Team members', 'The name must match the person in People, so the card links to their profile and uses their photo.', array(
-			'name'    => array( 'Name (as in People)', 'text' ),
+			// 'name'    => array( 'Name (as in People)', 'text' ),
+			'name'    => array( 'Lawyer (from People)', 'person' ),
 			'name_zh' => array( 'Chinese name 中文名 (optional)', 'text' ),
 			'role_en' => array( 'Role: English', 'text' ),
 			'role_zh' => array( 'Role: Chinese 中文 (optional)', 'text' ),
@@ -310,7 +314,11 @@ add_shortcode( 'skrine_china_practices', function () {
 	$out = '';
 	$i   = 0;
 	foreach ( skrine_china_list( 'practices' ) as $p ) {
-		$p = $p + array( 'name_zh' => '', 'name_en' => '', 'body_zh' => '', 'body_en' => '', 'people' => '', 'checklist' => 'no', 'link' => '' );
+		$p = $p + array( 'name_zh' => '', 'name_en' => '', 'body_zh' => '', 'body_en' => '', 'people' => '', 'person' => '', 'person_zh' => '', 'person_shown' => '', 'checklist' => 'no', 'link' => '' );
+		// the lawyer chip: chosen from People (an older "Name | 中文名 | name to show" list still works)
+		if ( '' !== trim( $p['person'] ) ) {
+			$p['people'] = $p['person'] . ' | ' . $p['person_zh'] . ' | ' . $p['person_shown'];
+		}
 		if ( '' === trim( $p['name_zh'] ) && '' === trim( $p['name_en'] ) ) {
 			continue;
 		}

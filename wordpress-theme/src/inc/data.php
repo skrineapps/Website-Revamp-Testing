@@ -333,6 +333,12 @@ function skrine_build_set( $set ) {
 					'rankings'    => skrine_lines( skrine_meta( $p->ID, 'rankings' ) ),
 					'quotes'      => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
 					'source'      => '',
+					// "Download profile" (empty: no button), and the editors' additions to the automatic lists
+					'cv'           => (string) skrine_meta( $p->ID, 'pdf' ),
+					'insightsAdd'  => skrine_lines( skrine_meta( $p->ID, 'insights_add' ) ),
+					'insightsHide' => skrine_lines( skrine_meta( $p->ID, 'insights_hide' ) ),
+					'related'      => array_map( 'skrine_person_slug', array_map( 'skrine_person_known', skrine_lines( skrine_meta( $p->ID, 'related_add' ) ) ) ),
+					'relatedHide'  => array_map( 'skrine_person_slug', array_map( 'skrine_person_known', skrine_lines( skrine_meta( $p->ID, 'related_hide' ) ) ) ),
 				);
 			}
 			return array( 'SKRINE_PROFILES' => (object) $profiles );

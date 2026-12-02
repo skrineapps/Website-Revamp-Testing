@@ -165,6 +165,16 @@
     scored.sort(function (a, b) { return b.score - a.score || a.tie - b.tie; });
     return scored.slice(0, count).map(function (x) { return x.k; });
   }
+  // WordPress: the people chosen to always show come first, those to never show are left out,
+  // and the rest are picked as above
+  function relatedFor(self, count) {
+    var me = PROFILES[self] || {};
+    var hide = me.relatedHide || [];
+    var picked = (me.related || []).filter(function (k) { return k && k !== self && PROFILES[k] && hide.indexOf(k) < 0; });
+    if (!me.related && !me.relatedHide) return relatedProfiles(self, count);
+    var auto = relatedProfiles(self, Object.keys(PROFILES).length).filter(function (k) { return picked.indexOf(k) < 0 && hide.indexOf(k) < 0; });
+    return picked.concat(auto).slice(0, Math.max(count, picked.length));
+  }
 
   if (!P) {
     document.getElementById("pfHero").hidden = true;
@@ -244,7 +254,9 @@
   cv.setAttribute("download", slug + "-skrine-profile.pdf");
   cv.appendChild(icon("fa-solid fa-download"));
   cv.appendChild(document.createTextNode(" Download profile"));
-  actions2.appendChild(cv);
+  // actions2.appendChild(cv);
+  // WordPress: P.cv is the PDF chosen on the person (empty = none uploaded, so no button)
+  if (P.cv !== "") actions2.appendChild(cv);
 
 
   var fig = document.getElementById("pfPortrait");
@@ -609,6 +621,22 @@
   var given = window.SkrineProfile ? window.SkrineProfile.givenName(P.name) : P.name;
   // Insights = talks, speaking engagements, events and SkrineCast only (written work is under Publications)
   var insights = feed.filter(function (it) { return it.type === "Speaking" || it.type === "SkrineCast"; });
+  // WordPress: stories added by title (any News & Events story), and ones to leave out
+  var tkey = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  if ((P.insightsAdd || []).length) {
+    var want = P.insightsAdd.map(tkey);
+    NEWS.forEach(function (n) {
+      if (want.indexOf(tkey(n.title)) < 0 || insights.some(function (it) { return tkey(it.title) === tkey(n.title); })) return;
+      insights.push({ type: n.category === "SkrineCast" ? "SkrineCast" : "Speaking", date: n.date, title: n.title, sub: "",
+        img: n.image ? (/^(https?:)?\/\//.test(n.image) ? n.image : "images/news/" + encodeURIComponent(n.image)) : "",
+        href: "news.html?n=" + encodeURIComponent(linkSlug(n.title)) });
+    });
+    insights.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  }
+  if ((P.insightsHide || []).length) {
+    var drop = P.insightsHide.map(tkey);
+    insights = insights.filter(function (it) { return drop.indexOf(tkey(it.title)) < 0; });
+  }
 
   if (insights.length) {
     var nw = section("insights", "Talks & events", "Insights from " + given);
@@ -807,7 +835,8 @@
     mh.appendChild(el("h2", "pf-section-title", "Related profiles"));
     more.appendChild(mh);
     var mb = el("div", "pf-section-body");
-    mb.appendChild(otherProfiles(slug, relatedProfiles(slug, 6)));
+    // mb.appendChild(otherProfiles(slug, relatedProfiles(slug, 6)));
+    mb.appendChild(otherProfiles(slug, relatedFor(slug, 6)));
     var all = el("a", "pf-all-link");
     all.href = "people.html";
     all.appendChild(document.createTextNode("See everyone at Skrine "));

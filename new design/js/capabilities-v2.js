@@ -204,8 +204,9 @@
   // banner photo, or (photos off) the quotes band; disputes pages use the dispute resolution quotes
   function heroFor(page, isDisputes) {
     if (!NO_PHOTO) return bannerFor(page.img);
-    // WordPress: the practice area's own accolades (Practice Areas → Accolades); none = no band
-    if (!isDisputes && Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
+    // WordPress: the page's own accolades (Practice Areas → Accolades, or a disputes page's); none = no band
+    // if (!isDisputes && Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
+    if (Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
@@ -1590,8 +1591,12 @@
           // areas without their own write-up borrow the opening line of the practice / sector they belong to
           var intro = (target.intro || [])[0];
           if (!intro && target.parent) { var par = parentOf(target); intro = par && (par.intro || [])[0]; }
-          if (intro) pvInner.appendChild(el("p", "cv2-pv-text", firstSentence(intro)));
-          var gs = (target.groups || []).map(function (g) { return g.title; }).filter(Boolean).slice(0, 4);
+          // if (intro) pvInner.appendChild(el("p", "cv2-pv-text", firstSentence(intro)));
+          // var gs = (target.groups || []).map(function (g) { return g.title; }).filter(Boolean).slice(0, 4);
+          // WordPress: the Areas of Dispute row's own preview text and "matters we handle", when written
+          if (r.preview) pvInner.appendChild(el("p", "cv2-pv-text", r.preview));
+          else if (intro) pvInner.appendChild(el("p", "cv2-pv-text", firstSentence(intro)));
+          var gs = r.tags && r.tags.length ? r.tags.slice(0, 4) : (target.groups || []).map(function (g) { return g.title; }).filter(Boolean).slice(0, 4);
           if (gs.length) {
             pvInner.appendChild(el("p", "cv2-pv-label", "Matters we handle"));
             var tags = el("ul", "cv2-pv-tags");

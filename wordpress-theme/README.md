@@ -95,10 +95,42 @@ the 25 practice areas with today's content (`seed/practices.json`, from `tools/p
 | **Insights** | Alerts with the listed practice labels and Publications with the listed topics, newest first (up to 10); **Also show** / **Hide** by exact title |
 | **Disputes side** | Tick to give the practice area a disputes side: its own title, page address, Overview, Key Contacts, Our Work, Recognition, Selected Matters and Insights. On the practice area's page these appear in the Disputes box and join Recognition, Selected Matters (red cards) and Insights, as now; the disputes page is `practice-area-v2.html?disputes=<address>` |
 
-Sectors, the disputes pages under sectors and under Dispute Resolution (Civil, Commercial, Aviation, Maritime),
-and the Dispute Resolution list itself are still data from the design (`content/practice-base.json`); the
-Dispute Resolution list only links to disputes sides that exist. For search engines and AI crawlers each page
-also prints its text (overview, Our Work, Key Contacts) into the HTML; the design's script replaces it.
+### Dispute Resolution and the areas of dispute
+
+- **Dispute Resolution** is the Practice Area of the type *Dispute Resolution*: accolades, overview, key contacts,
+  recognition, and **Areas of Dispute**, the list on its page. Each row: the name in the list, the page it
+  opens (a disputes side, an area of dispute, a practice area page, or *Coming soon*), and optionally its own
+  preview text and "matters we handle" (empty: made from that page, as before). Add, delete, reorder.
+- **Areas of dispute** that are not part of a practice area (Civil, Commercial; Aviation and Maritime under
+  their sectors) are Practice Areas of the type *Area of dispute*, with **Part of** (Dispute Resolution or a
+  sector). They have no tile; their page is `practice-area-v2.html?disputes=<address>`.
+- Every disputes page (an area of dispute, or a practice area's disputes side) has its own **Accolades**,
+  overview, key contacts, Our Work, recognition, selected matters and insights.
+
+The edit screen shows only the fields that apply to the chosen type. Sectors are still data from the design
+(`content/practice-base.json`, which also keeps the design's Areas of Dispute list as a fallback). For search
+engines and AI crawlers each page also prints its text (overview, Our Work, Key Contacts) into the HTML; the
+design's script replaces it.
+
+## People (wp-admin → People)
+
+One entry per person; **Skrine → Import** brings in all 107 (46 partners, 5 consultants, 19 senior associates,
+37 associates) with the 51 partner and consultant profiles. The People page and profiles are drawn by the
+design's own scripts, from this content.
+
+| For | Fields |
+|---|---|
+| Everyone | Photo (featured image), name (title), role (Partner / Consultant / Senior Associate / Associate), order, practice areas for search and filters |
+| Partners and consultants | Division; overview (the text); email, phone; key practice areas; Experience, Credentials, Publications and talks (each: `## Heading` then one item per line; add headings and items freely); rankings; client quotes (accolades); **Profile PDF** ("Download profile"; no PDF, no button); **Insights: also show / hide** (by story title; the rest are picked automatically from News & Events talks, speaking events and SkrineCast naming them); **Related profiles: always show / never show** (people pickers; the rest are picked automatically) |
+| Senior associates | Key practice areas, qualifications and memberships, shown in their details pop-up |
+
+## People are chosen, not typed
+
+Every field that names Skrine people is a dropdown of everyone in **People**: Key Contacts, deal lawyers,
+alert / publication authors, news people, event speakers (wp-admin), and the home page's ranked lawyers and
+award names and the China / India Desk teams (Customizer). Someone not in People can't be added: add them to
+People first. Names saved earlier that aren't in People (e.g. from the import) stay, marked "Not in People",
+until an editor removes them. A short form of a name ("Claudia Cheah") counts as the person it belongs to.
 
 ## Other pages
 
