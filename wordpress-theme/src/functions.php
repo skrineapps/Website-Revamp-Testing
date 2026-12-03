@@ -13,7 +13,7 @@
  * inc/story-settings.php Appearance → Customize → Our Story: the "Our values" section
  * inc/china-desk-settings.php  Appearance → Customize → China Desk (English and Chinese)
  * inc/india-desk-settings.php  Appearance → Customize → India Desk
- * inc/life-pages.php    Appearance → Customize → Professional Development, Skrine Dragons (every text and photo, with focal points)
+ * inc/life-pages.php    Appearance → Customize → Professional Development, Skrine Dragons, Sports & Social (every text and photo, with focal points)
  * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
  * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
  * inc/page-content.php   editable page wording
@@ -35,7 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // define( 'SKRINE_VERSION', '2.3.0' ); // 2.3.0: Professional Development (Customizer), Life at Skrine stories, photo focal points in the Customizer
 // define( 'SKRINE_VERSION', '2.4.0' ); // 2.4.0: Careers (Customizer), jobs can be hidden
-define( 'SKRINE_VERSION', '2.5.0' ); // 2.5.0: Skrine Dragons (Customizer); the Life at Skrine pages share one set of code
+// define( 'SKRINE_VERSION', '2.5.0' ); // 2.5.0: Skrine Dragons (Customizer); the Life at Skrine pages share one set of code
+define( 'SKRINE_VERSION', '2.6.0' ); // 2.6.0: Sports & Social (Customizer); story videos from any YouTube link
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

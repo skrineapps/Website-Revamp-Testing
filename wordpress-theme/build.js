@@ -11,7 +11,7 @@
 // - content/china-desk-defaults.json: the China Desk's content as designed (Appearance → Customize → China Desk)
 // - content/india-desk-defaults.json: the India Desk's content as designed (Appearance → Customize → India Desk)
 // - content/careers-defaults.json: the Careers page as designed (Appearance → Customize → Careers)
-// - content/professional-development-defaults.json, skrine-dragons-defaults.json: those Life at Skrine pages as
+// - content/professional-development-defaults.json, skrine-dragons-defaults.json, sports-social-defaults.json: those Life at Skrine pages as
 //   designed (Appearance → Customize → each page); their stories are seed/life.json (Life at Skrine in wp-admin)
 // - content/practice-base.json + seed/practices.json: practice areas (Practice Areas in wp-admin; tools/practice-seed.js)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
@@ -265,7 +265,7 @@ function buildPage(file, slug, isHome) {
   }
   // the Life at Skrine pages: each in its own panel of Appearance → Customize (inc/life-pages.php, same short ids);
   // their stories are Life at Skrine stories (inc/life.php)
-  const LIFE_PAGES = { "professional-development": ["pd", "development"], "skrine-dragons": ["dr", "dragons"] };
+  const LIFE_PAGES = { "professional-development": ["pd", "development"], "skrine-dragons": ["dr", "dragons"], "sports-social": ["ss", "socials"] };
   if (LIFE_PAGES[slug]) {
     const ed = lifePageEditable(inner, ...LIFE_PAGES[slug]);
     inner = ed.html;
@@ -559,8 +559,8 @@ write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
-Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development and Skrine Dragons in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.5.0
+Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
+Version: 2.6.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

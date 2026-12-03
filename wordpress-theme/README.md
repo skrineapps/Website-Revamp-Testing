@@ -139,6 +139,22 @@ Every photo has its focal point. In the **Race diary** the newest story is featu
 added from the Race diary section's "add a story" link, or with **Add New Skrine Dragons story** on Life at Skrine
 filtered to Skrine Dragons, is filed under Skrine Dragons by itself, so its page carries the "Skrine Dragons" tag.
 
+## Sports & Social: Appearance > Customize > Sports & Social
+
+Built like Skrine Dragons. Shortcut: **Skrine > Sports & Social**. Starting values: `content/sports-social-defaults.json`.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Title, the line under it, the **banner photo**, the **pinned photo** and its caption |
+| **Work hard, play together** | The **photo** (and its description), the **small photos** under it with their captions, small label, heading, quote (optional), write-up |
+| **On the calendar** | Small label, heading, the list (heading + text each; add, remove, reorder; four sit in one row) |
+| **Moments** | Small label and heading. The stories themselves: **Life at Skrine** (below), section Sports & Social |
+| **Explore more**, **Join us panel** | As on Professional Development |
+
+Every photo has its focal point. In **Moments** the newest story is featured at the top by default; a story added
+from the section's "add a story" link (or **Add New Sports & Social story** on the filtered list) carries the
+"Sports & Social" tag by itself.
+
 ## Life at Skrine (wp-admin → Life at Skrine)
 
 The **Recent talks** on Professional Development, the **Recent moments** on Careers, and the stories on Skrine Dragons, Sports & Social, Social
@@ -153,7 +169,7 @@ SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their wr
 | The story at the top ("Latest") | Automatic: the **newest** story. Tick **Featured** to put another one there instead |
 | Card photo, and the photo at the top of its page | **Featured image** (landscape, at least 1200 × 630 px; talk posters 1200 × 627) and **Photo position** for the cards (previews show the talk card, the other sections' cards and "More stories"). At the top of the page it is shown whole |
 | Write-up | The text editor ("Heading 2" gives a section heading) |
-| Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos** (YouTube embed addresses, one per line) |
+| Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos**: one per line, the YouTube or Vimeo link as copied (watch, youtu.be, Shorts or the embed code all work), shown under the write-up |
 | Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
 
 Add a talk from the **Recent talks** section of the Customizer ("add a talk"), or a race-diary story from Skrine

@@ -35,8 +35,24 @@ function skrine_life_fields() {
 		'image_focus' => array( 'Photo position', 'focus', 'Click the part of the featured image that must stay in view on the cards; the previews show how they crop it. Set the photo itself under "Featured image" (on the right).' ),
 		// (the same guidance as News' gallery)
 		'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer, when there are two or more photos. Recommended: 4 to 12 photos (up to 20 is fine). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order.' ),
-		'videos'      => array( 'Videos', 'lines', 'Optional. One YouTube embed address per line, e.g. https://www.youtube.com/embed/abc123 (YouTube → Share → Embed: the address inside src="…").' ),
+		'videos'      => array( 'Videos', 'lines', 'Optional, shown under the write-up. One video per line: paste its YouTube or Vimeo link as it is (e.g. https://www.youtube.com/watch?v=abc123, https://youtu.be/abc123, a Shorts link, or YouTube → Share → Embed code).' ),
 	);
+}
+
+/* a video as pasted (a YouTube watch / youtu.be / Shorts / embed link, an embed code, or a Vimeo link) → the address
+   the story page plays in its frame; anything else is left out */
+function skrine_life_video( $line ) {
+	$line = html_entity_decode( trim( (string) $line ), ENT_QUOTES, 'UTF-8' );
+	if ( preg_match( '#src=["\']([^"\']+)["\']#i', $line, $m ) ) { // a pasted <iframe …> embed code
+		$line = $m[1];
+	}
+	if ( preg_match( '#^(?:https?:)?//(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/)|youtube-nocookie\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{11})#i', $line, $m ) ) {
+		return 'https://www.youtube.com/embed/' . $m[1];
+	}
+	if ( preg_match( '#^(?:https?:)?//(?:www\.|player\.)?vimeo\.com/(?:video/)?(\d+)#i', $line, $m ) ) {
+		return 'https://player.vimeo.com/video/' . $m[1];
+	}
+	return '';
 }
 
 /* the story's page address (?n=…): its slug, kept clean of emoji and accents */
@@ -92,9 +108,7 @@ function skrine_life_data() {
 				$gallery[] = $u;
 			}
 		}
-		$videos = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'videos' ) ), function ( $u ) {
-			return (bool) preg_match( '#^https://(www\.)?(youtube\.com|youtube-nocookie\.com)/embed/#i', $u );
-		} ) );
+		$videos = array_values( array_filter( array_map( 'skrine_life_video', skrine_lines( skrine_meta( $p->ID, 'videos' ) ) ) ) );
 		$full[ $slug ] = array(
 			'slug'    => $slug,
 			'section' => $section,

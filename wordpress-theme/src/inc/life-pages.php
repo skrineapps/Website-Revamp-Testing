@@ -1,7 +1,7 @@
 <?php
 /**
  * The Life at Skrine pages (Professional Development, Skrine Dragons, …): each edited in its own panel of
- * Appearance → Customize, with a live preview. They share one layout, so one set of code serves them all;
+ * Appearance → Customize, with a live preview: Professional Development, Skrine Dragons, Sports & Social. They share one layout, so one set of code serves them all;
  * skrine_life_pages() lists them.
  *
  * Each page's layout comes from the theme (content/<slug>.html, written by build.js from the design page via
@@ -44,6 +44,7 @@ function skrine_life_pages() {
 			'story'    => 'talk',
 			'feature'  => 'Our programme',
 			'person'   => 'Committee head',
+			'band'     => 'Three pillars',
 		),
 		'dr' => array(
 			'slug'     => 'skrine-dragons',
@@ -57,6 +58,21 @@ function skrine_life_pages() {
 			'story'    => 'story',
 			'feature'  => 'Our crew',
 			'person'   => '',
+			'band'     => '',
+		),
+		'ss' => array(
+			'slug'     => 'sports-social',
+			'section'  => 'socials',
+			'title'    => 'Sports & Social',
+			'mod'      => 'skrine_ss_',
+			'panel'    => 'skrine_ss',
+			'menu'     => 'skrine-ss',
+			'priority' => 27,
+			'stories'  => 'Moments',
+			'story'    => 'story',
+			'feature'  => 'Work hard, play together',
+			'person'   => '',
+			'band'     => 'On the calendar',
 		),
 	);
 }
@@ -89,7 +105,7 @@ function skrine_lp_sections( $p ) {
 		$m . 'programme' => array( $pg['feature'], 'The photo' . ( $pg['person'] ? ' with the ' . strtolower( $pg['person'] ) . ' beside it' : ( ! empty( $d['stack'] ) ? ' and the small photos under it' : '' ) ) . ', and the write-up.' ),
 	);
 	if ( isset( $d['band'] ) && 'pillars' === $d['band'] ) {
-		$out[ $m . 'pillars' ] = array( 'Three pillars', '' );
+		$out[ $m . 'pillars' ] = array( $pg['band'] ? $pg['band'] : 'The list', '' );
 	}
 	$out[ $m . 'talks' ] = array( $pg['stories'], 'The heading above the list. The list itself is in <a href="' . esc_url( $stories ) . '" target="_blank">Life at Skrine</a> (section "' . esc_html( $pg['title'] ) . '"): <a href="' . esc_url( $new ) . '" target="_blank">add a ' . $pg['story'] . '</a> (it is filed under ' . esc_html( $pg['title'] ) . ' already), or open one to edit its title, date, write-up, main photo and gallery. They are listed newest first, and the newest is featured at the top, unless one is ticked "Featured".' );
 	$out[ $m . 'more' ]  = array( 'Explore more', 'The cards linking to the other Life at Skrine pages.' );
@@ -168,7 +184,7 @@ function skrine_lp_lists( $p ) {
 		), 'caption' );
 	}
 	if ( isset( $d['band'] ) && 'pillars' === $d['band'] ) {
-		$out[] = array( 'pillars', $m . 'pillars', 'Pillars', 'Three read best; up to four sit in one row on a laptop. Put **two stars** round words to make them bold.', array(
+		$out[] = array( 'pillars', $m . 'pillars', 'The list', 'Each: a heading and a short text (add, remove, reorder). Up to four sit in one row on a laptop; three read best as one row. Put **two stars** round words to make them bold.', array(
 			'title' => array( 'Heading', 'text' ),
 			'text'  => array( 'Text', 'textarea' ),
 		), 'title' );
