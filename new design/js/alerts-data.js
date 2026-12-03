@@ -1,12 +1,75 @@
 /* =========================================================
    SKRINE — Alerts (Insights)
-   Source: skrine.com/insights/alerts — 104 alerts, Jul–Nov 2026.
+   Source: skrine.com/insights/alerts — 111 alerts, Jul–Dec 2026.
    - topic:    filter group, from the practice named in the alert's author credit
                ("Alert by … of the X Practice of Skrine"); null when not credited
    - label:    series prefix shown as a tag (e.g. Transaction News)
    - excerpt:  opening paragraph, shortened
    ========================================================= */
 window.SKRINE_ALERTS = [
+ {
+  "title": "Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees",
+  "label": null,
+  "date": "2026-12-03",
+  "topic": "Restructuring & Insolvency",
+  "practice": "Insolvency and Restructuring (Disputes)",
+  "authors": "Brenda Chan",
+  "excerpt": "In Alliance Investment Bank Malaysia Berhad v Gula Perak Bhd (In Liquidation) & Other Appeals [2026] MLRAU 147, the Court of Appeal (comprising Ravinthran N Paramaguru, Faizah Jamaludin and Evrol Mariette Peters JJCA) set aside a…"
+ },
+ {
+  "title": "Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund",
+  "label": null,
+  "date": "2026-12-03",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": "Faith Chan",
+  "excerpt": "The Inland Revenue Board of Malaysia (“HASiL”) issued two media statements on 29 November 2026 (“MS 1”) and 1 December 2026 (“MS 2”)1 to clarify the position on the stamping of purchase orders (“POs”) and quotations for the…"
+ },
+ {
+  "title": "Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute",
+  "label": null,
+  "date": "2026-12-02",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property Litigation",
+  "authors": "Valerie Chung Shu En",
+  "excerpt": "For many property investors, the prospect of generating income through short-term rentals is an attractive option. The proliferation of online accommodation platforms has made it increasingly convenient for property owners to…"
+ },
+ {
+  "title": "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026",
+  "label": null,
+  "date": "2026-12-01",
+  "topic": "Competition & Trade",
+  "practice": "Competition Law",
+  "authors": "Tan Shi Wen, Lee Li Zhu",
+  "excerpt": "The Competition Commission (Amendment) Act 2026 and the Competition (Amendment) Act 2026 (collectively, Amendment Acts”), which were gazetted on 23 October 2026, came into operation on 1 December 2026."
+ },
+ {
+  "title": "Trouble Brewing: Geographical Indications in Malaysia",
+  "label": null,
+  "date": "2026-12-01",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property",
+  "authors": "Anna Tan Ling Er",
+  "excerpt": "A short while ago, on 9 September 2025, Malaysia saw its first reported prosecution under the Geographical Indications Act 2022 (“GI Act 2022”), involving the alleged misuse of the registered geographical indication (“GI”) –…"
+ },
+ {
+  "title": "Malaysia CCUS Roadmap 2050: What the Roadmap Means for Industry",
+  "label": null,
+  "date": "2026-11-30",
+  "topic": "Corporate & M&A",
+  "practice": "Oil & Gas and Energy",
+  "authors": "Fariz Abdul Aziz, Samson Kong",
+  "excerpt": "On 24 November 2026, the Minister of Economy launched the Malaysia CCUS Roadmap 2050: Towards Green Economy1 (“Roadmap”) at the APAC CCUS & Hydrogen Decarbonisation Summit 2026 in Kuala Lumpur.2 The Roadmap, published by the…"
+ },
+ {
+  "title": "High Court considers the right to hold hybrid meetings under section 327(1) of the Companies Act 2016",
+  "label": null,
+  "date": "2026-11-30",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": "To' Puan Janet Looi, Pravinan Lai",
+  "excerpt": "In Dato’ Chang See Tum and 5 Ors v Royal Selangor Golf Club & 10 Ors [2026] 7 AMR 743 (“RSGC Case”), the plaintiffs were members of the 1st Defendant (“Club”), a premier golf club in the Klang Valley that was founded in 1893. The…"
+ },
  {
   "title": "Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31",
   "label": null,

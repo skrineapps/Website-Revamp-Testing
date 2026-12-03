@@ -67,7 +67,7 @@ window.SKRINE_PEOPLE = {
     { name: "Chen Kah Leng", areas: ["Corporate Advisory"] },
     { name: "Lee Tatt Boon", areas: ["IP & Notary Public"] },
     { name: "Kok Chee Kheong", areas: ["Professional Development & Knowledge Management", "Editor-in-Chief, Skrine's Legal Insights"] },
-    { name: "Wong Chee Lin", areas: ["Banking & Finance Litigation", "Restructuring and Insolvency"] }
+    { name: "Wong Chee Lin", areas: ["Commercial Litigation and Arbitration", "International Arbitration", "Banking & Finance Litigation", "Restructuring and Insolvency"] }
   ],
 
   seniorAssociates: [
