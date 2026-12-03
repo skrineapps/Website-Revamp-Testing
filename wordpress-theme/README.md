@@ -77,6 +77,30 @@ design's content (`content/india-desk-defaults.json`, from `india-desk.html` via
 | **Legal & regulatory alerts** | Small label, heading, the alerts (title, date, link; sorted newest first) |
 | **Contact band** | Small label and heading |
 
+## Careers: Appearance > Customize > Careers
+
+Every heading, paragraph, button and photo on the page is editable. Shortcuts: **Skrine > Careers**, or the button on
+the page's edit screen. Fields start with the design's content (`content/careers-defaults.json`, from `careers.html`
+via `tools/careers-editable.js`), so the page looks exactly as designed until something is changed.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Small label, heading, the write-up about Life at Skrine, the line in italics, both buttons, and the **four photos** beside them with their captions |
+| **How we look after our people** | Small label, heading, the list (heading + text; add, remove, reorder) |
+| **Photo carousel** | The photos and their captions (add, remove, reorder; the strip loops by itself) |
+| **01 Professional Development** … **04 Skrine Awards** | Name in the chapter bar, the **large photo** (and its description), the small photos under it (Dragons, Sports & Social), the person beside it (Professional Development, chosen from People), the long-service years (Awards), the faint word behind, heading, quote, write-up, row of tags, list, the heading above the recent moments, and the button |
+| **Join us** | Small label, heading, write-up; for Lawyer, Pupil, Attachment and Office Support: name, tag, text, note, button, the label above the list, and the list (Pupil, Attachment) |
+| **Join us panel** | Small label, heading, text, both buttons |
+
+- **Recent moments** under each chapter are automatic: the **three newest** Life at Skrine stories of that section
+  (below). A story ticked "Hide from the list" is left out. A chapter button with an empty link opens its newest story
+  (as Skrine Awards does by default).
+- **Open roles** under Lawyer and Office Support are the **Jobs** (wp-admin → Jobs, "Listed under"). A new job shows at
+  the top of its list. To take a role down without deleting it, tick **Hide from the website** on the job: it leaves
+  the Careers page, its own page and the sitemap, and shows "Hidden from the website" in the Jobs list; untick to bring
+  it back.
+- Photo positions and the `*stars*` marks work as on Professional Development (below).
+
 ## Professional Development: Appearance > Customize > Professional Development
 
 Every text and photo on the page is editable; the breadcrumb and the "01 / 04" chapter mark are part of the design.
@@ -100,7 +124,7 @@ design's content (`content/professional-development-defaults.json`, from `profes
 
 ## Life at Skrine (wp-admin → Life at Skrine)
 
-The **Recent talks** on Professional Development, and the stories on Skrine Dragons, Sports & Social, Social
+The **Recent talks** on Professional Development, the **Recent moments** on Careers, and the stories on Skrine Dragons, Sports & Social, Social
 Responsibility and the Skrine Awards. Each story has its own page (`life-story.html?n=<its address>`) with its own
 SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
 (`seed/life.json`). The pages are drawn by the design's scripts (`js/life.js`, `js/life-story.js`), as before.
@@ -226,7 +250,7 @@ design's own scripts, from this content.
 
 Every field that names Skrine people is a dropdown of everyone in **People**: Key Contacts, deal lawyers,
 alert / publication authors, news people, event speakers (wp-admin), and the home page's ranked lawyers and
-award names, the China / India Desk teams and Professional Development's committee head (Customizer). Someone not in People can't be added: add them to
+award names, the China / India Desk teams and the Professional Development committee head on Professional Development and Careers (Customizer). Someone not in People can't be added: add them to
 People first. Names saved earlier that aren't in People (e.g. from the import) stay, marked "Not in People",
 until an editor removes them. A short form of a name ("Claudia Cheah") counts as the person it belongs to.
 
@@ -275,7 +299,7 @@ The "Also coming up" cards under each event are the next three events.
 | Page / content | Edit in |
 |---|---|
 | **Alerts** list page and each alert's page | **Alerts** menu: title, article (headings become "On this page"), summary, topic, series label, practice, authors, footnotes, optional photo |
-| Publications, News, Upcoming Events, People, Jobs, Life at Skrine stories | Their own menus (News, Upcoming Events and Life at Skrine: see above) |
+| Publications, News, Upcoming Events, People, Jobs, Life at Skrine stories | Their own menus (News, Upcoming Events, Life at Skrine and hiding a job: see above) |
 | Other pages' wording | Pages > (page) > Edit: one Custom HTML block per section |
 | Menu | Appearance > Menus |
 | Footer | Appearance > Customize |

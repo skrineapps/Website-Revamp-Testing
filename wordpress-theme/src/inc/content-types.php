@@ -225,6 +225,8 @@ function skrine_fields( $type ) {
 			'sections'    => array( 'Role details', 'sections', 'Start each part with "## " (e.g. "## Requirements"), then one point per line. Start a line with "- " to make it a sub-point of the line above. Leave a blank line between parts.' ),
 			'location'    => array( 'Location', 'text', 'e.g. "Damansara Heights, Kuala Lumpur".' ),
 			'apply_to'    => array( 'Send applications for this role to', 'text', 'Optional. Email address(es), separated by commas. Leave empty to use the address in Skrine → Settings.' ),
+			// take a role down without deleting it (inc/data.php leaves it out of everything visitors see)
+			'hidden'      => array( 'Hide from the website', 'checkbox', 'Not listed on the Careers page, and its page no longer opens. Nothing is deleted: untick to show it again' ),
 		),
 		// practice areas: inc/practices.php hands these to the design's script (same shape as js/practice-data-v2.js)
 		'skrine_practice'    => skrine_practice_fields(),

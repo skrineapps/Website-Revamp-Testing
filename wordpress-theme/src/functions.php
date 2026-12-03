@@ -14,6 +14,7 @@
  * inc/china-desk-settings.php  Appearance → Customize → China Desk (English and Chinese)
  * inc/india-desk-settings.php  Appearance → Customize → India Desk
  * inc/pd-settings.php    Appearance → Customize → Professional Development (every text and photo, with focal points)
+ * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
  * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
  * inc/page-content.php   editable page wording
  * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
@@ -32,7 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKRINE_VERSION', '2.3.0' ); // 2.3.0: Professional Development (Customizer), Life at Skrine stories, photo focal points in the Customizer
+// define( 'SKRINE_VERSION', '2.3.0' ); // 2.3.0: Professional Development (Customizer), Life at Skrine stories, photo focal points in the Customizer
+define( 'SKRINE_VERSION', '2.4.0' ); // 2.4.0: Careers (Customizer), jobs can be hidden
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -53,6 +55,7 @@ require get_template_directory() . '/inc/story-settings.php';
 require get_template_directory() . '/inc/china-desk-settings.php';
 require get_template_directory() . '/inc/india-desk-settings.php';   // after china-desk-settings.php (shared helpers)
 require get_template_directory() . '/inc/pd-settings.php';
+require get_template_directory() . '/inc/careers-settings.php';   // after pd-settings.php (shared helpers)
 require get_template_directory() . '/inc/page-content.php';
 require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';

@@ -135,6 +135,14 @@ function skrine_query( $type ) {
 	);
 	if ( $type === 'skrine_deal' || $type === 'skrine_job' ) {
 		$args['orderby'] = array( 'menu_order' => 'ASC', 'date' => 'DESC' );
+		if ( $type === 'skrine_job' ) {
+			// a job ticked "Hide from the website" is left out of the Careers page, its own page and the sitemap
+			$args['meta_query'] = array(
+				'relation' => 'OR',
+				array( 'key' => '_sk_hidden', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_sk_hidden', 'value' => '1', 'compare' => '!=' ),
+			);
+		}
 	} elseif ( $type === 'skrine_person' ) {
 		$args['orderby'] = array( 'menu_order' => 'ASC', 'title' => 'ASC' );
 	} else {

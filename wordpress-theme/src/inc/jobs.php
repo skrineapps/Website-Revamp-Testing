@@ -2,6 +2,7 @@
 /**
  * Jobs and job applications.
  *   [skrine_jobs group="Lawyer"]  the "Open roles" list on the Careers page, from Jobs in wp-admin
+ *                                  (newest first by default; a job ticked "Hide from the website" is left out)
  *   job.html?j=<slug>              the role page; its application form posts here (action skrine_apply)
  * Each application is saved under Jobs → Applications (the CV in a private folder, not the Media
  * Library) and emailed, with the CV attached, to the address in Skrine → Settings or on the job.
@@ -27,6 +28,14 @@ add_shortcode( 'skrine_jobs', function ( $atts ) {
 	}
 	return $out !== '' ? $out : '<li><span>No open roles at the moment. Follow us on LinkedIn to hear about new ones first.</span></li>';
 } );
+
+/* wp-admin → Jobs: "Hidden" beside a job that is ticked "Hide from the website" */
+add_filter( 'display_post_states', function ( $states, $post ) {
+	if ( 'skrine_job' === $post->post_type && skrine_meta( $post->ID, 'hidden' ) ) {
+		$states['skrine_hidden'] = 'Hidden from the website';
+	}
+	return $states;
+}, 10, 2 );
 
 /* ---------- where applications go ---------- */
 function skrine_default_apply_to() {

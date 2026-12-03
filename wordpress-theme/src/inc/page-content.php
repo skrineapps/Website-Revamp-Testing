@@ -16,7 +16,9 @@ function skrine_customizer_pages() {
 	// return array( 'home', 'our-story' );
 	// return array( 'home', 'our-story', 'china-desk', 'india-desk' );
 	// (+ Professional Development: inc/pd-settings.php)
-	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development' );
+	// return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development' );
+	// (+ Careers: inc/careers-settings.php)
+	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers' );
 }
 
 function skrine_page_post( $slug ) {
