@@ -120,6 +120,13 @@ function skrine_import_item( $type, $r ) {
 	if ( ! empty( $r['category'] ) ) {
 		skrine_set_term( $id, $r['category'], 'skrine_news_cat' );
 	}
+	// an archive article: its section, by its key (created first, skrine_import_collections)
+	if ( ! empty( $r['collection'] ) ) {
+		$t = get_term_by( 'slug', $r['collection'], 'skrine_collection' );
+		if ( $t ) {
+			wp_set_object_terms( $id, array( (int) $t->term_id ), 'skrine_collection' );
+		}
+	}
 	if ( ! empty( $r['image'] ) ) {
 		$aid = skrine_media_id( $r['image'] );
 		if ( $aid ) {
@@ -144,14 +151,34 @@ function skrine_import_steps() {
 		'jobs'         => array( 'Jobs', 20 ),
 		'practices'    => array( 'Practice Areas', 10 ),
 		'sectors'      => array( 'Sectors', 10 ),
+		'archive'      => array( 'Archive', 25 ),
 		'pages'        => array( 'Page wording', 6 ),
 	);
+}
+
+/* the Archive's sections (COVID-19, Legal Insights) with their details, before their articles */
+function skrine_import_collections() {
+	foreach ( skrine_seed( 'archive-collections' ) as $i => $c ) {
+		$t = get_term_by( 'slug', $c['key'], 'skrine_collection' );
+		if ( $t ) {
+			continue;
+		}
+		$new = wp_insert_term( $c['title'], 'skrine_collection', array( 'slug' => $c['key'] ) );
+		if ( is_wp_error( $new ) ) {
+			continue;
+		}
+		foreach ( array( 'short', 'range', 'intro', 'label' ) as $k ) {
+			update_term_meta( $new['term_id'], 'skrine_' . $k, isset( $c[ $k ] ) ? $c[ $k ] : '' );
+		}
+		update_term_meta( $new['term_id'], 'skrine_order', (string) ( $i + 1 ) );
+	}
 }
 
 function skrine_import_types() {
 	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job' );
 	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice' );
-	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector' );
+	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector' );
+	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive' );
 }
 
 function skrine_import_total( $step ) {
@@ -166,6 +193,9 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 	$total = skrine_import_total( $step );
 	$end   = min( $total, $offset + $batch );
 
+	if ( $step === 'archive' && 0 === (int) $offset ) {
+		skrine_import_collections();
+	}
 	if ( $step === 'media' ) {
 		$list = skrine_seed( 'media' );
 		for ( $i = $offset; $i < $end; $i++ ) {
@@ -248,7 +278,7 @@ function skrine_import_page() {
 		<p>This copies the website's content into WordPress so it can be edited here:</p>
 		<ul class="ul-disc">
 			<li><strong>Images</strong> go into the <a href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>">Media Library</a>.</li>
-			<li><strong>People, Alerts, Publications, News, Deals, Jobs, Practice Areas and Sectors</strong> become posts in their own menus on the left (Upcoming Events starts empty).</li>
+			<li><strong>People, Alerts, Publications, News, Deals, Jobs, Practice Areas, Sectors and the Archive</strong> become posts in their own menus on the left (Upcoming Events starts empty).</li>
 			<li><strong>Page wording</strong> goes into each page under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>">Pages</a>.</li>
 		</ul>
 		<p>It runs in small steps and takes a few minutes. Keep this tab open until it says it's finished. Running it again is safe: anything already imported is skipped.</p>

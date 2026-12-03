@@ -92,6 +92,16 @@ function skrine_content_types() {
 				'order' => 'Position in the Careers list (lower comes first).',
 			),
 		),
+		'skrine_archive'     => array(
+			'plural'   => 'Archive',
+			'singular' => 'Archive Item',
+			'icon'     => 'dashicons-archive',
+			'supports' => array( 'title', 'editor', 'revisions' ),
+			'notes'    => array(
+				'title'  => 'The article\'s title. Put it in a Section (right) to list it on that section\'s page; or give it a Type instead to list it in the Archive\'s main list. To remove it from the Archive for good: Move to Trash, then Delete Permanently.',
+				'editor' => 'The article\'s text, shown on its own page with an "Archived" note. The date (Publish box) is its publication date.',
+			),
+		),
 		'skrine_sector'      => array(
 			'plural'   => 'Sectors',
 			'singular' => 'Sector',
@@ -152,6 +162,7 @@ function skrine_fields( $type ) {
 			'authors'   => array( 'Authors', 'people', '' ),
 			'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
+			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Alerts page (or elsewhere on the site), kept in the Archive\'s list; its page still opens' ),
 		),
 		'skrine_publication' => array(
 			// 'publisher' => array( 'Publisher', 'text', 'e.g. Lexology, Chambers and Partners.' ),
@@ -161,11 +172,13 @@ function skrine_fields( $type ) {
 			'authors'   => array( 'Contributors', 'people', '' ),
 			'has_full'  => array( 'Full publication', 'checkbox', 'There is a link or the original PDF (shows "Read the full publication"; without it the pop-up says "The full text is available from the publisher.")' ),
 			'pdf'       => array( 'PDF or link', 'file', 'Upload the PDF to the Media Library and choose it, or paste the link to the publication.' ),
+			'archived'  => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Publications page (or elsewhere on the site), kept in the Archive\'s list' ),
 		),
 		'skrine_news'        => array(
 			'people'      => array( 'Featuring', 'people', '' ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the main image that must stay in view. It is shown whole at the top of the story and on the News & Events cards; the previews show where it is cropped (the "More news" cards under other stories). For a portrait photo, click the faces. Set the photo itself under "Featured image" (on the right).' ),
 			'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer. Recommended: 4 to 12 photos (up to 20 is fine; most stories have 1 to 6). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order; the main image needn\'t be repeated here.' ),
+			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on News & Events (or elsewhere on the site), kept in the Archive\'s list; its page still opens, marked "Archived"' ),
 		),
 		'skrine_event'       => array(
 			'date'           => array( 'Date', 'date', 'The (first) day of the event.' ),
@@ -203,6 +216,8 @@ function skrine_fields( $type ) {
 		),
 		// practice areas: inc/practices.php hands these to the design's script (same shape as js/practice-data-v2.js)
 		'skrine_practice'    => skrine_practice_fields(),
+		// the Archive's items: inc/archive.php
+		'skrine_archive'     => skrine_archive_fields(),
 		// sectors: inc/sectors.php
 		'skrine_sector'      => skrine_sector_fields(),
 	);
@@ -279,6 +294,11 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			return $post->post_name ? home_url( 'job.html?j=' . rawurlencode( $post->post_name ) ) : home_url( 'careers.html#join' );
 		case 'skrine_sector':
 			return $post->post_name ? home_url( 'sector-v2.html?sector=' . rawurlencode( $post->post_name ) ) : home_url( 'sectors-v2.html' );
+		case 'skrine_archive':
+			// its own page, in its section (or among the items outside the sections)
+			$col = get_the_terms( $post->ID, 'skrine_collection' );
+			$key = ( $col && ! is_wp_error( $col ) ) ? $col[0]->slug : '_items';
+			return $post->post_name ? home_url( 'archive-article.html?c=' . rawurlencode( $key ) . '&a=' . rawurlencode( $post->post_name ) ) : home_url( 'archive.html' );
 		case 'skrine_practice':
 			// an area of dispute is a disputes page
 			if ( $post->post_name && 'dispute-area' === skrine_meta( $post->ID, 'kind' ) ) {
@@ -303,7 +323,9 @@ add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector' ), true ) ? false : $use;
 	// (publications too: the write-up, then its fields, on one page)
 	// (news too: the write-up, its tag, photos and preview on one page, inc/news-tools.php)
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event' ), true ) ? false : $use;
+	// (archive items too: the text, then its details, on one page)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */

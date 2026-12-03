@@ -127,6 +127,20 @@ estimated from the text (about 220 words a minute); the share buttons and "More 
 - **Filter (Alerts → Topics):** each topic can be hidden from the Alerts filter or given a position (numbered
   topics first, in order; the rest by how many alerts they have). Renaming a topic renames it in the filter.
 
+## The Archive (wp-admin → Archive)
+
+The Archive page, its sections and their articles, edited in wp-admin. **Skrine → Import** brings in the two
+sections (COVID-19 Legal Updates & Guidance, Legal Insights newsletter) and all 640 articles with their text, at
+their current addresses. The year rail builds itself.
+
+| To | Do |
+|---|---|
+| Remove something from the Archive for good | Archive (for an article), or Alerts / Publications / News (for those): **Move to Trash**, then **Delete Permanently** under Trash |
+| Add a section below COVID-19 and Legal Insights | Archive → **Sections** → Add: title, line under it, introduction, label on its articles, position. Then add Archive items and tick that section |
+| Add a type (a filter button) | Archive → **Types** → Add, e.g. "Brochures"; add Archive items with that Type (no section): each is a row in the Archive's list, opening its text, or its link / PDF. Alerts, Publications and News & Events have their buttons already, shown when they have items |
+| Move an alert, publication or news story into the Archive | Tick **Archive** on it: it leaves its page (and the rest of the site), and is listed in the Archive; an alert's or story's own page still opens, marked "Archived" |
+| The date rule | Archive → **Settings**: publications and news before this date (1 Jan 2025, as now) are also listed in the Archive while staying on their pages. Clear it to list only what is ticked |
+
 ## Publications (wp-admin → Publications)
 
 The Publications page lists the newest first, in year sections (a new year starts its own section with its

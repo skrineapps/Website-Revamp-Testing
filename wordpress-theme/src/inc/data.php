@@ -180,7 +180,12 @@ function skrine_build_set( $set ) {
 						$item['focus'] = $focus;
 					}
 				}
-				$list[] = $item;
+				// $list[] = $item;
+				// ticked "Archive": kept in the Archive (inc/archive.php), not on the Alerts page or elsewhere; its page still opens
+				$archived = (bool) skrine_meta( $p->ID, 'archived' );
+				if ( ! $archived ) {
+					$list[] = $item;
+				}
 				if ( trim( $p->post_content ) !== '' ) {
 					$slug          = skrine_slugify( $p->post_title );
 					$notes         = array();
@@ -197,6 +202,7 @@ function skrine_build_set( $set ) {
 						'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
 						'body'     => array( skrine_body( $p ) ),
 						'notes'    => $notes,
+						'archived' => $archived,
 					);
 				}
 			}
@@ -234,7 +240,11 @@ function skrine_build_set( $set ) {
 				if ( trim( $p->post_content ) !== '' ) {
 					$item['body'] = skrine_paragraphs( $p->post_content );
 				}
-				$list[] = $item;
+				// $list[] = $item;
+				// ticked "Archive": in the Archive only (inc/archive.php)
+				if ( ! skrine_meta( $p->ID, 'archived' ) ) {
+					$list[] = $item;
+				}
 			}
 			return array( 'SKRINE_PUBLICATIONS' => $list );
 
@@ -255,7 +265,13 @@ function skrine_build_set( $set ) {
 				if ( $focus ) {
 					$item['focus'] = $focus;
 				}
-				$list[] = $item;
+				// $list[] = $item;
+				// ticked "Archive": in the Archive only (inc/archive.php); its story page still opens, marked "Archived"
+				$archived = (bool) skrine_meta( $p->ID, 'archived' );
+				if ( ! $archived ) {
+					$list[] = $item;
+				}
+				$item['archived'] = $archived;
 				if ( trim( $p->post_content ) !== '' ) {
 					$slug    = skrine_slugify( $p->post_title );
 					$gallery = array();
@@ -299,7 +315,12 @@ function skrine_build_set( $set ) {
 			$events = array_values( array_filter( $events, function ( $e ) use ( $today ) {
 				return ( isset( $e['endDate'] ) ? $e['endDate'] : $e['date'] ) >= $today;
 			} ) );
-			return array( 'SKRINE_NEWS' => $list, 'SKRINE_NEWS_FULL' => (object) $full, 'SKRINE_UPCOMING' => $events, 'SKRINE_NEWS_CATS' => (object) $cats );
+			// (+ the Archive's date rule, for the "Archived" note on a story's page, js/news-page.js)
+			return array( 'SKRINE_NEWS' => $list, 'SKRINE_NEWS_FULL' => (object) $full, 'SKRINE_UPCOMING' => $events, 'SKRINE_NEWS_CATS' => (object) $cats, 'SKRINE_ARCHIVE_BEFORE' => skrine_archive_before() );
+
+		case 'archive':
+			// the Archive's sections, their articles, its list and filter types (inc/archive.php)
+			return skrine_archive_data();
 
 		case 'deals':
 			$list = array();
@@ -493,6 +514,7 @@ function skrine_set_types() {
 		'profiles'     => 'skrine_person',
 		'jobs'         => 'skrine_job',
 		'practices'    => 'skrine_practice',
+		'archive'      => 'skrine_archive',
 	);
 }
 

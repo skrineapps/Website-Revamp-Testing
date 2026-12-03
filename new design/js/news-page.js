@@ -60,7 +60,10 @@
   document.getElementById("nwTitle").textContent = D.title;
 
   // older stories live in the Archive (same cut-off as js/archive.js)
-  if (D.date < "2025-01-01") {
+  // if (D.date < "2025-01-01") {
+  // (WordPress: ticked "Archive", or before the date in Archive → Settings, window.SKRINE_ARCHIVE_BEFORE)
+  var arcBefore = window.SKRINE_ARCHIVE_BEFORE !== undefined ? window.SKRINE_ARCHIVE_BEFORE : "2025-01-01";
+  if (D.archived || (arcBefore && D.date < arcBefore)) {
     var note = el("p", "archive-note");
     note.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i><span><strong>Archived</strong> · published ' +
       A.longDate(D.date) + '. This story is kept for reference. <a href="archive.html?type=news">Browse the archive</a></span>';

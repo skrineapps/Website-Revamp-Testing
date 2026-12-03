@@ -132,6 +132,8 @@ const DATA_SETS = {
   alerts: ["alerts-data.js", "alerts-full-data.js"], publications: ["publications-data.js"], news: ["news-data.js", "news-full-data.js"],
   people: ["people-data.js"], profiles: ["profiles-data.js"], jobs: ["jobs-data.js"],
   practices: ["practice-data-v2.js"],
+  // the Archive's sections and their articles (inc/archive.php)
+  archive: ["archive-collections.js", "archive-data/index.js"],
 };
 const pageMeta = {};
 function shellFor(html, slug) {
@@ -163,6 +165,12 @@ function shellFor(html, slug) {
     }
   }
   if (slug === "home") s = s.replace(/([ \t]*)<script src="[^"]*\/js\/home\.js"><\/script>/, `$1<?php skrine_data( 'deals' ); ?>\n$&`);
+  // the Archive page: its list, filter types and sections from WordPress (before js/archive.js; nothing until imported)
+  if (slug === "archive") {
+    const re = /([ \t]*)<script src="[^"]*\/js\/archive\.js"><\/script>/;
+    if (!re.test(s)) throw new Error("archive.html: archive.js not found");
+    s = s.replace(re, `$1<?php skrine_data( 'archive' ); ?>\n$&`);
+  }
   // <base> first in <head>, so relative URLs built in JS resolve from the site root
   s = s.replace(/<head>/i, `<head>\n  <base href="${HOME}">\n  <script>
   /* With <base> at the site root, "#section" links would point at the home page. Keep them on this page. */
@@ -456,6 +464,34 @@ write("seed/jobs.json", JSON.stringify(jobs));
 const PR = practiceSeed(ND);
 write("seed/practices.json", JSON.stringify(PR.seeds));
 write("seed/sectors.json", JSON.stringify(PR.sectorSeeds));   // Sectors in wp-admin (inc/sectors.php)
+
+// the Archive: its sections (COVID-19, Legal Insights) and every article with its text (inc/archive.php)
+{
+  const AW = {};
+  vm.runInNewContext(read(path.join(ND, "js/archive-collections.js")) + read(path.join(ND, "js/archive-data/index.js")), { window: AW });
+  const COLS = AW.SKRINE_ARCHIVE_COLLECTIONS, INDEX = AW.SKRINE_ARCHIVE_INDEX;
+  const TEXT = {};
+  for (const f of fs.readdirSync(path.join(ND, "js/archive-data")).filter((x) => x !== "index.js")) {
+    vm.runInNewContext(read(path.join(ND, "js/archive-data", f)), { window: { SKRINE_ARCHIVE_TEXT: TEXT } });
+  }
+  const cols = Object.keys(COLS).map((key) => Object.assign({ key }, COLS[key]));
+  const items = [];
+  let missing = 0;
+  for (const key of Object.keys(INDEX)) {
+    INDEX[key].forEach((it, i) => {
+      const blocks = (TEXT[key + "-" + it.date.slice(0, 4)] || {})[it.slug];
+      if (!blocks) missing++;
+      items.push({
+        key: key + ":" + it.slug, slug: it.slug, title: it.title, date: it.date, order: i, collection: key,
+        body: (blocks || []).join("\n"), meta: { issue: it.issue || "", authors: (it.authors || []).join("\n"), link: "" },
+      });
+    });
+  }
+  if (!items.length) throw new Error("archive data format changed");
+  write("seed/archive-collections.json", JSON.stringify(cols));
+  write("seed/archive.json", JSON.stringify(items));
+  console.log(`archive: ${cols.length} sections · ${items.length} articles` + (missing ? ` (${missing} without text)` : ""));
+}
 write("content/practice-base.json", JSON.stringify(PR.base) + "\n");
 // WordPress refuses SVG uploads; those stay theme files
 const mediaList = [...media].filter((r) => fs.existsSync(path.join(OUT, r)) && !/\.svg$/i.test(r)).sort();

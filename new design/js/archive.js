@@ -7,7 +7,9 @@
    - year rail (left) jumps to a year; search and type filters on top
    - compact ruled rows: date · type · title
    ========================================================= */
-window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
+// window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
+// (WordPress sets its own, Archive → Settings; empty there = no date rule)
+if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
 (function () {
   "use strict";
   var BEFORE = window.SKRINE_ARCHIVE_BEFORE;
@@ -36,8 +38,34 @@ window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
     ITEMS.push({ type: "news", label: "News & Events", date: n.date, title: n.title, meta: n.category || "",
       href: "news.html?n=" + encodeURIComponent(s), ext: false });
   });
+  /* WordPress hands the whole list over (window.SKRINE_ARCHIVE_LIST): items ticked "Archive" in Alerts,
+     Publications and News, those before the date in Archive → Settings, and the Archive's own items,
+     each { type, label, date, title, meta, href, ext }. Also its types (filter buttons) and sections. */
+  if (window.SKRINE_ARCHIVE_LIST) ITEMS = window.SKRINE_ARCHIVE_LIST.slice();
   ITEMS.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   ITEMS.forEach(function (it) { it._hay = norm(it.title + " " + it.meta + " " + it.label); });
+
+  // the filter buttons: All, then each type that has items
+  var TYPES = window.SKRINE_ARCHIVE_TYPES;
+  var typesEl = document.querySelector(".arc-types");
+  if (TYPES && typesEl) {
+    var has = {};
+    ITEMS.forEach(function (it) { has[it.type] = 1; });
+    typesEl.innerHTML = '<button type="button" data-type="all" aria-pressed="true">All</button>' +
+      TYPES.filter(function (t) { return has[t.key]; }).map(function (t) {
+        return '<button type="button" data-type="' + esc(t.key) + '" aria-pressed="false">' + esc(t.label) + "</button>";
+      }).join("");
+  }
+  // the sections (COVID-19, Legal Insights and any added): one card each, in order
+  var COLS = window.SKRINE_ARCHIVE_COLLECTIONS;
+  var colsEl = document.querySelector(".arc-collections");
+  if (COLS && colsEl) {
+    colsEl.innerHTML = Object.keys(COLS).filter(function (k) { return !COLS[k].hidden; }).map(function (k) {
+      return '<a class="arc-collection" href="archive-collection.html?c=' + encodeURIComponent(k) + '"><strong>' + esc(COLS[k].title) + "</strong>" +
+        (COLS[k].range ? "<span>" + esc(COLS[k].range) + "</span>" : "") + '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+    }).join("");
+    colsEl.closest("section").hidden = !colsEl.children.length;
+  }
 
   var state = { q: "", type: "all" };
   var railEl = document.getElementById("arcRail");
@@ -56,12 +84,14 @@ window.SKRINE_ARCHIVE_BEFORE = "2025-01-01";
     listEl.innerHTML = ys.map(function (y) {
       return '<section class="arc-year" id="y' + y + '"><h2 class="arc-year-head">' + y + '<span>' + years[y].length + "</span></h2><ul>" +
         years[y].map(function (it) {
-          return '<li><a class="arc-row" href="' + esc(it.href) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : "") + ">" +
+          // (WordPress: an item with nothing to open, e.g. a publication without its PDF, is a plain row)
+          var tag = it.href ? "a" : "span";
+          return '<li><' + tag + ' class="arc-row"' + (it.href ? ' href="' + esc(it.href) + '"' : "") + (it.ext ? ' target="_blank" rel="noopener"' : "") + ">" +
             '<time datetime="' + it.date + '">' + fmt(it.date) + "</time>" +
-            '<span class="arc-type arc-type--' + it.type + '">' + esc(it.label) + "</span>" +
+            '<span class="arc-type arc-type--' + esc(it.type) + '">' + esc(it.label) + "</span>" +
             '<span class="arc-title">' + esc(it.title) + (it.meta ? "<small>" + esc(it.meta) + "</small>" : "") + "</span>" +
-            '<i class="fa-solid ' + (it.ext ? "fa-arrow-up-right-from-square" : "fa-arrow-right") + '" aria-hidden="true"></i>' +
-            "</a></li>";
+            (it.href ? '<i class="fa-solid ' + (it.ext ? "fa-arrow-up-right-from-square" : "fa-arrow-right") + '" aria-hidden="true"></i>' : "") +
+            "</" + tag + "></li>";
         }).join("") + "</ul></section>";
     }).join("");
 

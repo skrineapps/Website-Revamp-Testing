@@ -30,7 +30,9 @@
   document.title = D.title + " | " + C.short + " | Skrine";
   var crumb = document.getElementById("arCrumbCol");
   crumb.textContent = C.short;
-  crumb.href = "archive-collection.html?c=" + key;
+  // crumb.href = "archive-collection.html?c=" + key;
+  // (WordPress: an archive item outside the sections belongs to a hidden one; it leads back to the Archive)
+  crumb.href = C.hidden ? "archive.html" : "archive-collection.html?c=" + key;
   var back = document.getElementById("arBackCol");
   back.href = crumb.href;
   back.firstChild.textContent = "All " + C.short + " ";
@@ -62,7 +64,9 @@
   var holder = el("p", "col-loading", "Loading the article…");
   body.appendChild(holder);
   var s = document.createElement("script");
-  s.src = "js/archive-data/" + fileKey + ".js";
+  // s.src = "js/archive-data/" + fileKey + ".js";
+  // (WordPress: window.SKRINE_ARCHIVE_TEXT_URL gives the address of that year's text)
+  s.src = window.SKRINE_ARCHIVE_TEXT_URL ? window.SKRINE_ARCHIVE_TEXT_URL(key, D.date.slice(0, 4)) : "js/archive-data/" + fileKey + ".js";
   s.onload = function () { fill((window.SKRINE_ARCHIVE_TEXT || {})[fileKey] || {}); };
   s.onerror = function () { fill({}); };
   document.body.appendChild(s);
