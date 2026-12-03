@@ -1,11 +1,11 @@
 <?php
 /**
  * The Life at Skrine pages (Professional Development, Skrine Dragons, …): each edited in its own panel of
- * Appearance → Customize, with a live preview: Professional Development, Skrine Dragons, Sports & Social. They share one layout, so one set of code serves them all;
+ * Appearance → Customize, with a live preview: Professional Development, Skrine Dragons, Sports & Social, Social Responsibility, Skrine Awards. They share one layout, so one set of code serves them all;
  * skrine_life_pages() lists them.
  *
  * Each page's layout comes from the theme (content/<slug>.html, written by build.js from the design page via
- * tools/life-page-editable.js). Everything inside the page is editable except the breadcrumb, the "01 / 04"
+ * tools/life-page-editable.js). Everything inside the page is editable except the breadcrumb, the "01 / 05"
  * chapter mark and a band that is a route of places (Skrine Dragons' "On the water"):
  *   [skrine_lp_text p="…" k="…"]   a heading, line or paragraph
  *   [skrine_lp_img p="…" k="…"]    a photo (banner, pin, photo), with its focal point
@@ -73,6 +73,34 @@ function skrine_life_pages() {
 			'feature'  => 'Work hard, play together',
 			'person'   => '',
 			'band'     => 'On the calendar',
+		),
+		'sr' => array(
+			'slug'     => 'social-responsibility',
+			'section'  => 'responsibility',
+			'title'    => 'Social Responsibility',
+			'mod'      => 'skrine_sr_',
+			'panel'    => 'skrine_sr',
+			'menu'     => 'skrine-sr',
+			'priority' => 28,
+			'stories'  => 'Giving back',
+			'story'    => 'story',
+			'feature'  => 'Skrine for the Greater Good',
+			'person'   => '',
+			'band'     => 'Our initiatives',
+		),
+		'aw' => array(
+			'slug'     => 'skrine-awards',
+			'section'  => 'awards',
+			'title'    => 'Skrine Awards',
+			'mod'      => 'skrine_aw_',
+			'panel'    => 'skrine_aw',
+			'menu'     => 'skrine-aw',
+			'priority' => 29,
+			'stories'  => 'Award days',
+			'story'    => 'story',
+			'feature'  => 'Recognition',
+			'person'   => '',
+			'band'     => 'How we say thank you',
 		),
 	);
 }

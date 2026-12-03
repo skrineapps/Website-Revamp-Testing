@@ -341,14 +341,7 @@ function skrine_build_set( $set ) {
 			// same shape as js/jobs-data.js
 			$list = array();
 			foreach ( skrine_query( 'skrine_job' ) as $p ) {
-				$list[] = array(
-					'slug'     => $p->post_name,
-					'group'    => skrine_meta( $p->ID, 'group' ) ?: 'Lawyer',
-					'title'    => $p->post_title,
-					'intro'    => skrine_lines( skrine_meta( $p->ID, 'intro' ) ),
-					'sections' => skrine_sections( skrine_meta( $p->ID, 'sections' ), true ),
-					'location' => skrine_meta( $p->ID, 'location' ),
-				);
+				$list[] = skrine_job_item( $p );
 			}
 			return array( 'SKRINE_JOBS' => $list );
 
@@ -456,6 +449,35 @@ function skrine_event_item( $p, $over = array() ) {
 		'image'         => $thumb > 0 ? (string) wp_get_attachment_image_url( $thumb, '1536x1536' ) : '',
 		'body'          => '' !== $body ? array( $body ) : array(),
 	) );
+}
+
+/* one job, in the shape of js/jobs-data.js; $over: unsaved values for the edit screen's preview (inc/job-tools.php) */
+function skrine_job_item( $p, $over = array() ) {
+	$m     = function ( $k ) use ( $p, $over ) {
+		return array_key_exists( $k, $over ) ? $over[ $k ] : skrine_meta( $p->ID, $k );
+	};
+	$group = $m( 'group' ) ?: 'Lawyer';
+	$by    = $m( 'apply_by' );
+	if ( 'form' !== $by && 'email' !== $by ) {
+		$by = 'Lawyer' === $group ? 'email' : 'form'; // the usual way for the group
+	}
+	// candidates are shown one address to write to: the job's first, else the firm's
+	$to = skrine_emails( $m( 'apply_to' ) );
+	if ( ! $to ) {
+		$to = skrine_emails( get_option( 'skrine_apply_to', skrine_default_apply_to() ) );
+	}
+	return array(
+		'slug'       => isset( $over['slug'] ) ? $over['slug'] : $p->post_name,
+		'group'      => $group,
+		'title'      => isset( $over['title'] ) ? $over['title'] : $p->post_title,
+		'intro'      => skrine_lines( $m( 'intro' ) ),
+		'sections'   => skrine_sections( $m( 'sections' ), true ),
+		'location'   => $m( 'location' ),
+		'applyBy'    => $by,
+		'applyEmail' => $to ? $to[0] : skrine_default_apply_to(),
+		'closed'     => '1' === (string) $m( 'closed' ),
+		'closedNote' => (string) $m( 'closed_note' ),
+	);
 }
 
 function skrine_deal_item( $p ) {

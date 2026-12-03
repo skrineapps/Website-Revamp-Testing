@@ -22,7 +22,8 @@ function skrine_customizer_pages() {
 	// (+ Skrine Dragons: inc/life-pages.php)
 	// return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers', 'skrine-dragons' );
 	// (+ Sports & Social: inc/life-pages.php)
-	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers', 'skrine-dragons', 'sports-social' );
+	// (+ Contact Us: inc/contact-settings.php)
+	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers', 'skrine-dragons', 'sports-social', 'social-responsibility', 'skrine-awards', 'contact' );
 }
 
 function skrine_page_post( $slug ) {

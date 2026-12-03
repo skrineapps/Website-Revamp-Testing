@@ -23,8 +23,10 @@ add_shortcode( 'skrine_jobs', function ( $atts ) {
 		if ( ( skrine_meta( $p->ID, 'group' ) ?: 'Lawyer' ) !== $atts['group'] ) {
 			continue;
 		}
-		$label = skrine_meta( $p->ID, 'short_title' ) ?: $p->post_title;
-		$out  .= '<li><a href="' . esc_attr( 'job.html?j=' . rawurlencode( $p->post_name ) ) . '">' . esc_html( $label ) . '</a></li>' . "\n";
+		$label  = skrine_meta( $p->ID, 'short_title' ) ?: $p->post_title;
+		$closed = '1' === (string) skrine_meta( $p->ID, 'closed' );
+		$out   .= '<li' . ( $closed ? ' class="is-closed"' : '' ) . '><a href="' . esc_attr( 'job.html?j=' . rawurlencode( $p->post_name ) ) . '">' . esc_html( $label )
+			. ( $closed ? ' <small class="cr-role-closed">Applications closed</small>' : '' ) . '</a></li>' . "\n";
 	}
 	return $out !== '' ? $out : '<li><span>No open roles at the moment. Follow us on LinkedIn to hear about new ones first.</span></li>';
 } );
@@ -39,7 +41,7 @@ add_filter( 'display_post_states', function ( $states, $post ) {
 
 /* ---------- where applications go ---------- */
 function skrine_default_apply_to() {
-	return 'victoria.foo@skrine.com';
+	return 'hr@skrine.com';
 }
 
 function skrine_emails( $list ) {
@@ -152,6 +154,16 @@ function skrine_apply_handler() {
 	$job      = $job_slug ? get_page_by_path( $job_slug, OBJECT, 'skrine_job' ) : null;
 	$job_id   = $job && $job->post_status === 'publish' ? (int) $job->ID : 0;
 	$d['role'] = $job_id ? $job->post_title : ( $get( 'role' ) ?: 'General application' );
+	if ( $job_id ) {
+		// a role that is closed, hidden or applied for by email takes no form applications
+		$item = skrine_job_item( $job );
+		if ( $item['closed'] || skrine_meta( $job_id, 'hidden' ) ) {
+			skrine_apply_fail( 'Applications for this role are closed.' );
+		}
+		if ( 'email' === $item['applyBy'] ) {
+			skrine_apply_fail( 'Please apply for this role by email to ' . $item['applyEmail'] . '.' );
+		}
+	}
 
 	// the CV
 	if ( empty( $_FILES['cv'] ) || ! isset( $_FILES['cv']['error'] ) || $_FILES['cv']['error'] !== UPLOAD_ERR_OK ) { // phpcs:ignore WordPress.Security.NonceVerification

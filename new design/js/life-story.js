@@ -18,7 +18,7 @@
     socials: { label: "Sports & Social", page: "sports-social.html" },
     development: { label: "Professional Development", page: "professional-development.html" },
     responsibility: { label: "Social Responsibility", page: "social-responsibility.html" },
-    awards: { label: "Skrine Awards", page: "careers.html#awards" }
+    awards: { label: "Skrine Awards", page: "skrine-awards.html" }
   };
   var el = A.el;
 

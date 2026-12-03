@@ -9,7 +9,7 @@
  *   [skrine_cr_fan]                 the four photos at the top, with captions
  *   [skrine_cr_values]              How we look after our people: the list
  *   [skrine_cr_marquee]             the carousel of photos, with captions
- *   [skrine_cr_life]                the four Life at Skrine chapters (bar, photos, write-ups, recent moments)
+ *   [skrine_cr_life]                the five Life at Skrine chapters (bar, photos, write-ups, recent moments)
  *   [skrine_cr_routes]              Join us: Lawyer, Pupil, Attachment, Office Support
  *
  * Each chapter's "Recent moments" are the three newest Life at Skrine stories of its section (wp-admin →
@@ -40,7 +40,8 @@ function skrine_cr_chapters() {
 		'development' => array( 'num' => '01', 'flip' => false, 'grey' => false, 'extra' => 'lead', 'name' => 'Professional Development' ),
 		'dragons'     => array( 'num' => '02', 'flip' => true, 'grey' => false, 'extra' => 'stack', 'name' => 'Skrine Dragons' ),
 		'socials'     => array( 'num' => '03', 'flip' => false, 'grey' => true, 'extra' => 'stack', 'name' => 'Sports & Social' ),
-		'awards'      => array( 'num' => '04', 'flip' => true, 'grey' => true, 'extra' => 'service', 'name' => 'Skrine Awards' ),
+		'responsibility' => array( 'num' => '04', 'flip' => true, 'grey' => false, 'extra' => 'stack', 'name' => 'Social Responsibility' ),
+		'awards'      => array( 'num' => '05', 'flip' => false, 'grey' => true, 'extra' => 'service', 'name' => 'Skrine Awards' ),
 	);
 }
 
@@ -68,7 +69,7 @@ function skrine_cr_sections() {
 		$out[ 'skrine_cr_ch_' . $k ] = array( $c['num'] . ' ' . $c['name'],
 			'The chapter\'s photos and write-up. Its recent moments are the three newest stories in <a href="' . esc_url( $stories ) . '" target="_blank">Life at Skrine</a> (section "' . esc_html( $c['name'] ) . '"): <a href="' . esc_url( $new ) . '" target="_blank">add one</a>, or tick "Hide from the list" on a story to leave it out.' );
 	}
-	$out['skrine_cr_join']  = array( 'Join us', 'The heading and the four ways in. The "Open roles" under Lawyer and Office Support are the <a href="' . esc_url( $jobs ) . '" target="_blank">Jobs</a>: a new job shows at the top of its list, and "Hide from the website" on a job takes it down without deleting it.' );
+	$out['skrine_cr_join']  = array( 'Join us', 'The heading and the four ways in. The "Open roles" under Lawyer and Office Support are the <a href="' . esc_url( $jobs ) . '" target="_blank">Jobs</a>: a new job shows at the top of its list. Each job has two switches (also in the Jobs list): Applications Open / Closed (closed roles stay listed, marked "Applications closed"), and On the website Shown / Hidden.' );
 	$out['skrine_cr_panel'] = array( 'Join us panel', 'The panel at the foot of the page.' );
 	return $out;
 }

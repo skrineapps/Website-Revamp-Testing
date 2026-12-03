@@ -38,8 +38,17 @@
 .sub-card .ct-row { margin-bottom: 0; }
 .sub-done { padding: clamp(28px, 3vw, 40px); border-radius: 20px; background: var(--white); text-align: center; box-shadow: 0 1px 0 var(--grey-300), 0 18px 40px -26px rgba(0, 0, 0, 0.35); }
 .sub-done:focus { outline: none; }
+/* after sending, the form is hidden and a message shown: the form's own layout (display: grid) must not keep it on screen */
+.ct-form[hidden], .ct-field[hidden], .sub-done[hidden], .unsub-who[hidden] { display: none; }
 .sub-done i { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-size: 22px; }
 .sub-done h2 { font: 700 22px/1.3 var(--font-display); color: var(--ink); }
 .sub-done p { margin-top: 8px; color: var(--ink-soft); }
 .ct-error { margin-top: 12px; font-size: 14.5px; color: var(--red); }
+/* Unsubscribe (unsubscribe.html, js/unsubscribe.js) */
+.sub-intro a { color: var(--red); font-weight: 700; }
+.unsub-who { margin-bottom: 6px; }
+.unsub-label { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey-700); }
+.unsub-email { margin-top: 6px; font: 700 20px/1.35 var(--font-display); color: var(--ink); word-break: break-all; }
+.unsub-help { margin-top: 14px; font-size: 14.5px; line-height: 1.6; color: var(--grey-700); }
+.unsub-again { margin-top: 20px; }
 @media (max-width: 900px) { .sub-layout { grid-template-columns: minmax(0, 1fr); } }

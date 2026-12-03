@@ -38,6 +38,7 @@ function skrine_default_redirects() {
 		'/more/life-at-skrine/skrine-dragons → skrine-dragons.html',
 		'/more/life-at-skrine/socials-and-sports → sports-social.html',
 		'/more/life-at-skrine/professional-development → professional-development.html',
+		'/more/life-at-skrine/skrine-awards → skrine-awards.html',
 		'/more/life-at-skrine* → careers.html#life',
 		'/more/social-responsibility* → social-responsibility.html',
 		'/more/contact → contact.html',
@@ -149,18 +150,7 @@ add_action( 'admin_menu', function () {
 }, 20 );
 
 add_action( 'admin_init', function () {
-	register_setting( 'skrine_settings', 'skrine_apply_to', array(
-		'type'              => 'string',
-		'default'           => skrine_default_apply_to(),
-		'sanitize_callback' => function ( $v ) {
-			$ok = skrine_emails( $v );
-			if ( ! $ok ) {
-				add_settings_error( 'skrine_apply_to', 'skrine_apply_to', 'Please enter at least one valid email address for job applications.' );
-				return get_option( 'skrine_apply_to', skrine_default_apply_to() );
-			}
-			return implode( ', ', $ok );
-		},
-	) );
+	// (job applications, form emails and sending: Skrine → Email & forms, inc/mail-settings.php)
 	register_setting( 'skrine_settings', 'skrine_redirects', array(
 		'type'              => 'string',
 		'default'           => skrine_default_redirects(),
@@ -174,48 +164,7 @@ function skrine_settings_page() {
 		<h1>Skrine settings</h1>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'skrine_settings' ); ?>
-			<h2>Job applications</h2>
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row"><label for="skrine_apply_to">Send applications to</label></th>
-					<td>
-						<input type="text" class="regular-text" id="skrine_apply_to" name="skrine_apply_to" value="<?php echo esc_attr( get_option( 'skrine_apply_to', skrine_default_apply_to() ) ); ?>">
-						<p class="description">Email address(es), separated by commas. Each application arrives with the CV attached, and is also kept under
-							<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=skrine_application' ) ); ?>">Jobs → Applications</a>.
-							A single job can send to a different address (on the job's edit screen).</p>
-					</td>
-				</tr>
-			</table>
-
-			<h2>Website forms</h2>
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row"><label for="skrine_enquiry_to">Send enquiries to</label></th>
-					<td>
-						<input type="text" class="regular-text" id="skrine_enquiry_to" name="skrine_enquiry_to" value="<?php echo esc_attr( get_option( 'skrine_enquiry_to', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
-						<p class="description">The Contact page form. Email address(es), separated by commas; empty = the site admin. Each enquiry is also kept under
-							<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=skrine_enquiry' ) ); ?>">Forms → Enquiries</a>.</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="skrine_subscribe_to">Tell about new subscribers</label></th>
-					<td>
-						<input type="text" class="regular-text" id="skrine_subscribe_to" name="skrine_subscribe_to" value="<?php echo esc_attr( get_option( 'skrine_subscribe_to', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
-						<p class="description">The Subscribe page. Subscribers are listed under
-							<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=skrine_subscriber' ) ); ?>">Forms → Subscribers</a>.</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">Email delivery</th>
-					<td>
-						<p><?php echo esc_html( function_exists( 'skrine_mail_status' ) ? skrine_mail_status() : '' ); ?></p>
-						<?php $skrine_mail_err = get_option( 'skrine_mail_last_error', '' ); ?>
-						<?php if ( $skrine_mail_err ) : ?>
-							<p class="description" style="color:#b32d2e">Last sending error: <?php echo esc_html( $skrine_mail_err ); ?></p>
-						<?php endif; ?>
-					</td>
-				</tr>
-			</table>
+			<p>Where form emails and job applications go, and how the website sends email: <a href="<?php echo esc_url( admin_url( 'admin.php?page=skrine-email' ) ); ?>">Skrine → Email &amp; forms</a>.</p>
 
 			<h2>Redirects from the old website</h2>
 			<p>Old skrine.com addresses are sent to the matching new page with a permanent redirect, so search rankings and saved links carry over.

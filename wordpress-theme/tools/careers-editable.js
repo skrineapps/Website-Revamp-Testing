@@ -3,7 +3,7 @@
 //   html:     the same markup with each editable part replaced by a shortcode (inc/careers-settings.php)
 //   defaults: the design's own content -> content/careers-defaults.json
 // Editable: every heading, paragraph, button and photo (with captions and focal points), the carousel,
-// the four Life at Skrine chapters and the four ways in under "Join us". Not editable: the layout itself
+// the five Life at Skrine chapters and the four ways in under "Join us". Not editable: the layout itself
 // (which chapter has a dragon-crew stack of photos, which the long-service years, …).
 // Each chapter's "Recent moments" are the newest Life at Skrine stories of its section (inc/life.php);
 // the design's lists are kept only for before the stories are imported.
@@ -27,7 +27,7 @@ const focusOf = (tag) => ((attr(tag, "style").match(/object-position:\s*([\d.]+%
 const one = (src, re, what) => { const m = String(src).match(re); if (!m) throw new Error("careers: not found: " + what); return m; };
 
 // the chapters, in the design's order, and the Life at Skrine section each lists its stories from
-const CHAPTERS = ["development", "dragons", "socials", "awards"];
+const CHAPTERS = ["development", "dragons", "socials", "responsibility", "awards"];
 const ROUTES = { Lawyer: "lawyer", Pupil: "pupil", Attachment: "attachment", "Office Support": "support" };
 
 module.exports = function careersEditable(inner) {
@@ -70,7 +70,7 @@ module.exports = function careersEditable(inner) {
   /* ---------- the carousel (the design repeats the photos once so the strip loops; the theme does that itself) ---------- */
   D.lists.marquee = polaroids(region(/(<div class="kit-marquee-track">)([\s\S]*?)(\s*<\/div>\s*<\/div>\s*<!-- =+ LIFE)/, "[skrine_cr_marquee]", "carousel"));
 
-  /* ---------- the four chapters ---------- */
+  /* ---------- the five chapters ---------- */
   const life = region(/(<div class="cr-life">)([\s\S]*?)(<\/div><!-- \/\.cr-life -->)/, "\n[skrine_cr_life]\n", "life chapters");
   const nav = one(life, /<nav class="cr-chapters"[^>]*>([\s\S]*?)<\/nav>/, "chapter bar")[1];
   for (const c of CHAPTERS) {

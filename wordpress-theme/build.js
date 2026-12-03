@@ -23,6 +23,7 @@ const homeEditable = require("./tools/home-editable.js");
 const storyEditable = require("./tools/story-editable.js");
 const chinaDeskEditable = require("./tools/china-desk-editable.js");
 const indiaDeskEditable = require("./tools/india-desk-editable.js");
+const contactEditable = require("./tools/contact-editable.js");
 const lifePageEditable = require("./tools/life-page-editable.js");
 const careersEditable = require("./tools/careers-editable.js");
 const practiceSeed = require("./tools/practice-seed.js");
@@ -63,6 +64,14 @@ function patch(file, pairs) {
   }
   write("js/" + file, src);
 }
+// the home page announcement: without the design's ?notice= sample (the theme's comes from inc/announcement.php)
+{
+  const f = "announcement.js";
+  const src = read(path.join(ND, "js", f));
+  const out = src.replace(/\n[ \t]*\/\* sample:[\s\S]*?\/\* \/sample \*\/\r?\n/, "\n");
+  if (out === src) throw new Error(f + " has changed: sample not found");
+  write("js/" + f, out);
+}
 // hero: the photo, its focus and the value lines from Appearance → Customize → Home page (window.SKRINE_HOME)
 patch("hero-immersive.js", [
   ['photo.style.setProperty("--img", \'url("\' + IMG + PHOTO + \'")\');\n  photo.style.setProperty("--pos", art[1]);\n  photo.style.setProperty("--origin", ORIGIN);',
@@ -85,9 +94,9 @@ patch("life.js", [
   ["  var first = items[0];",
    "  var first = items.filter(function (x) { return x.featured; })[0] || items[0];\n" +
    "  function pos(it) { return it.focus ? ' style=\"object-position: ' + esc(it.focus) + '\"' : \"\"; }"],
-  ["'<img src=\"' + esc(first.image) + '\" alt=\"\">'", "'<img src=\"' + esc(first.image) + '\" alt=\"\"' + pos(first) + '>'"],
+  ["'<img src=\"' + esc(first.image || fallback) + '\" alt=\"\">'", "'<img src=\"' + esc(first.image || fallback) + '\" alt=\"\"' + pos(first) + '>'"],
   ["items.slice(1).map(", "items.filter(function (x) { return x !== first; }).map("],
-  ["'<img src=\"' + esc(it.image) + '\" alt=\"\" loading=\"lazy\">'", "'<img src=\"' + esc(it.image) + '\" alt=\"\" loading=\"lazy\"' + pos(it) + '>'"],
+  ["'<img src=\"' + esc(it.image || fallback) + '\" alt=\"\" loading=\"lazy\">'", "'<img src=\"' + esc(it.image || fallback) + '\" alt=\"\" loading=\"lazy\"' + pos(it) + '>'"],
 ]);
 // a story's page: the featured image at the top (hero), and photos from the Media Library (full addresses)
 patch("life-story.js", [
@@ -167,6 +176,8 @@ function shellFor(html, slug) {
   s = s.replace(/[ \t]*<title>[\s\S]*?<\/title>\n?/, "").replace(/[ \t]*<meta name="description"[^>]*>\n?/, "");
   // robots: WordPress / the SEO plugin decide (inc/search.php keeps the search page out of search engines)
   s = s.replace(/[ \t]*<meta name="robots"[^>]*>\n?/, "");
+  // Life at Skrine: the photo for stories without one (js/life.js) is in the theme
+  s = s.replace(/data-life-fallback="images\//, 'data-life-fallback="<?php echo esc_url( get_template_directory_uri() ); ?>/images/');
   // header and footer are drawn by inc/layout.php (Appearance → Menus and Appearance → Customize)
   let hf = 0;
   s = s.replace(/[ \t]*<!-- =+ HEADER =+ -->\n?/, "").replace(/[ \t]*<!-- =+ FOOTER =+ -->\n?/, "");
@@ -263,9 +274,23 @@ function buildPage(file, slug, isHome) {
     inner = ed.html;
     write("content/india-desk-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
   }
+  if (slug === "contact") {
+    // Contact Us: Appearance → Customize → Contact Us (inc/contact-settings.php); the form's boxes and the map stay as designed
+    const ed = contactEditable(inner, read(path.join(ND, "js/contact.js")));
+    inner = ed.html;
+    write("content/contact-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
+    // the design's payment PDF ("files/…") goes into the theme, where inc/contact-settings.php finds it
+    const pdf = ed.defaults.texts.pay_link;
+    if (/^files\/[^/]+$/.test(pdf)) {
+      const from = path.join(ND, decodeURIComponent(pdf));
+      if (!fs.existsSync(from)) throw new Error("contact: payment PDF not found: " + pdf);
+      fs.mkdirSync(path.join(OUT, "files"), { recursive: true });
+      fs.copyFileSync(from, path.join(OUT, decodeURIComponent(pdf)));
+    }
+  }
   // the Life at Skrine pages: each in its own panel of Appearance → Customize (inc/life-pages.php, same short ids);
   // their stories are Life at Skrine stories (inc/life.php)
-  const LIFE_PAGES = { "professional-development": ["pd", "development"], "skrine-dragons": ["dr", "dragons"], "sports-social": ["ss", "socials"] };
+  const LIFE_PAGES = { "professional-development": ["pd", "development"], "skrine-dragons": ["dr", "dragons"], "sports-social": ["ss", "socials"], "social-responsibility": ["sr", "responsibility"], "skrine-awards": ["aw", "awards"] };
   if (LIFE_PAGES[slug]) {
     const ed = lifePageEditable(inner, ...LIFE_PAGES[slug]);
     inner = ed.html;

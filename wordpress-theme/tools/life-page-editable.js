@@ -5,7 +5,7 @@
 //   html:     the same markup with each editable part replaced by a shortcode (inc/life-pages.php)
 //   defaults: the design's own content -> content/<slug>-defaults.json
 // p is the page's short id in the shortcodes (inc/life-pages.php, skrine_life_pages()), section its stories' section.
-// Not editable: the breadcrumb, the "02 / 04" chapter mark, a band that is a route of places (Skrine Dragons'
+// Not editable: the breadcrumb, the "02 / 05" chapter mark, a band that is a route of places (Skrine Dragons'
 // "On the water") and the stories list itself (Life at Skrine stories in wp-admin, drawn by js/life.js).
 // Inline styling is kept as simple marks: *word* = the red italic (<em>) or the brush stroke
 // (<span class="brush">), whichever the heading uses; **words** = bold (<strong>) in paragraphs.
@@ -90,7 +90,8 @@ module.exports = function lifePageEditable(inner, p, section) {
   if (D.band === "pillars") {
     spot("pillars_eyebrow", /(<section class="life-band life-wrap">\s*<header class="reveal">\s*<p class="kit-eyebrow">)([^<]*)(<\/p>)/);
     spot("pillars_title", /(<section class="life-band life-wrap">[\s\S]*?<h2 class="kit-title">)([\s\S]*?)(<\/h2>)/, true);
-    const pil = region(/(<section class="life-band life-wrap">[\s\S]*?<\/header>\s*)(<ol class="kit-list"[^>]*>[\s\S]*?<\/ol>)(\s*<\/section>)/, `[skrine_lp_pillars${P}]`, "pillars");
+    // (only the list of points: anything after it in the band stays as designed)
+    const pil = region(/(<section class="life-band life-wrap">[\s\S]*?<\/header>\s*)(<ol class="kit-list"[^>]*>(?:(?!<\/ol>)[\s\S])*<\/ol>)([\s\S]*?<\/section>)/, `[skrine_lp_pillars${P}]`, "pillars");
     D.pillars = all(pil, /<li[^>]*><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/li>/g).map((m) => ({ title: text(m[1]), text: marked(m[2]) }));
     if (!D.pillars.length) throw new Error(name + ": no pillars");
   }

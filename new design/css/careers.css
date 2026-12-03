@@ -235,6 +235,9 @@
 .cr-route-roles > ul:not(.kit-dash) li a::after { content: "\f061"; font: 900 12px "Font Awesome 6 Free"; color: var(--red); transition: transform 0.3s; }
 .cr-route-roles > ul:not(.kit-dash) li a:hover { color: var(--red); padding-left: 6px; }
 .cr-route-roles > ul:not(.kit-dash) li a:hover::after { transform: translateX(4px); }
+/* a role still listed whose applications are closed (Jobs in wp-admin) */
+.cr-route-roles li.is-closed a { color: var(--grey-700); }
+.cr-role-closed { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: var(--grey-100); font: 700 10.5px var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--grey-700); }
 .cr-route--pupil .cr-route-num { color: var(--red); }
 
 .cr-join .kit-painted { margin-top: clamp(48px, 6vw, 80px); }

@@ -1,4 +1,4 @@
-/* News story and Upcoming Event edit screens (inc/news-tools.php, inc/event-tools.php)
+/* News story, Upcoming Event and Job edit screens (inc/news-tools.php, inc/event-tools.php, inc/job-tools.php)
    - Preview on the site: the real page drawing the unsaved story or event, posted to
      news.html?n=skrine-preview or event.html?e=skrine-preview, at desktop or phone width
      (scaled to fit), refreshed as it changes.
@@ -6,8 +6,8 @@
 (function ($) {
   "use strict";
 
-  // news: SKRINE_NEWS_TOOLS; events: SKRINE_EVENT_TOOLS (with meta: the event's field names)
-  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS;
+  // news: SKRINE_NEWS_TOOLS; events and jobs: SKRINE_EVENT_TOOLS, SKRINE_JOB_TOOLS (with meta: their field names)
+  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS;
   if (!CFG) return;
 
   /* ---------- the story on the edit screen ---------- */
@@ -35,7 +35,10 @@
         sk_excerpt: $("#excerpt").val() || "",
         sk_thumb: thumb > 0 ? String(thumb) : ""
       };
-      CFG.meta.forEach(function (k) { ev["sk_meta[" + k + "]"] = $("#skrine_f_" + k).val() || ""; });
+      CFG.meta.forEach(function (k) {
+        var f = $("#skrine_f_" + k);
+        ev["sk_meta[" + k + "]"] = f.is(":checkbox") ? (f.prop("checked") ? "1" : "") : f.val() || "";
+      });
       return ev;
     }
     return {

@@ -27,6 +27,25 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 - Award badges: PNG with a transparent background, about 320 px tall, under 150 KB.
 - Individually ranked photos: cut-out PNG (transparent background), at least 400 px tall.
 
+## Home page announcement: Appearance > Customize > Home page announcement
+
+For an important announcement on the home page, such as an office closure. Shortcut: **Skrine > Announcement**.
+The preview shows it whenever it is switched on; the top of the section says whether it is showing now, scheduled or over,
+and the Dashboard shows a reminder while one is up.
+
+| Setting | What it does |
+|---|---|
+| **Show the announcement** | On / off |
+| **Design** | **Pop-up** (middle of the screen), **Pop-up with a photo** (photo beside the text; above it on a phone) or **Bar along the bottom of the screen** (quieter; shows the heading, the first line of text and the button) |
+| **Small picture, small red label, heading, text, small line under the text** | The wording. The heading is required; each line of text is a paragraph |
+| **Button** | Label and link (optional). A link to another site opens in a new tab. The pop-up always has a Close button |
+| **Photo** and its position | For the photo design only |
+| **Start date, End date** | Optional, in the site's time zone. Also checked in the visitor's browser, so a cached page starts and stops on time |
+| **How often** | **Once** (a visitor who closes it doesn't see it again until the announcement is changed) or **Every visit** |
+
+Visitors close it with the ✕, the Close button, Esc, or a click outside the pop-up. On the design files,
+`index.html?notice=popup`, `?notice=photo` and `?notice=bar` show a sample; the theme leaves the sample out.
+
 ## Our Story: Appearance > Customize > Our Story
 
 Only the **Our values** section is editable; the rest of the page is part of the design (its page content in
@@ -77,6 +96,21 @@ design's content (`content/india-desk-defaults.json`, from `india-desk.html` via
 | **Legal & regulatory alerts** | Small label, heading, the alerts (title, date, link; sorted newest first) |
 | **Contact band** | Small label and heading |
 
+## Contact Us: Appearance > Customize > Contact Us
+
+Everything inside the page is editable except the form's boxes (their names are what the enquiry handler reads)
+and the Google map, which is fixed in the template. Shortcuts: **Skrine > Contact Us**, or the button on the
+Contact Us page's edit screen. Fields start with the design's content (`content/contact-defaults.json`, from
+`contact.html` and `js/contact.js` via `tools/contact-editable.js`). Where enquiries are emailed is set in
+Skrine > Email & forms, not here.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Small label, title, paragraph, the quick contacts (small label, text, link; add, remove, reorder) |
+| **Enquiry form** | Small label, heading, the note under it, the sentence beside the tick box (the words "Personal Data Protection Notice" become the link to `pdpa-notice.html`), the button label and the thank-you message shown after sending |
+| **Who to contact** | Small label; the departments (heading, line under it, details one per line as `Label \| value \| small note`: email addresses and phone numbers are linked, fax numbers are not, words in (brackets) show lighter); the payment line (text, link label, screen-reader description, and a PDF from the Media Library or a link; the design's PDF is copied into the theme) |
+| **Visit our office** | Small label, heading, the address (small label, first line in bold, the other lines) and the "Get directions" button (label, link). The map cannot be changed. |
+
 ## Careers: Appearance > Customize > Careers
 
 Every heading, paragraph, button and photo on the page is editable. Shortcuts: **Skrine > Careers**, or the button on
@@ -88,17 +122,14 @@ via `tools/careers-editable.js`), so the page looks exactly as designed until so
 | **Top of the page** | Small label, heading, the write-up about Life at Skrine, the line in italics, both buttons, and the **four photos** beside them with their captions |
 | **How we look after our people** | Small label, heading, the list (heading + text; add, remove, reorder) |
 | **Photo carousel** | The photos and their captions (add, remove, reorder; the strip loops by itself) |
-| **01 Professional Development** … **04 Skrine Awards** | Name in the chapter bar, the **large photo** (and its description), the small photos under it (Dragons, Sports & Social), the person beside it (Professional Development, chosen from People), the long-service years (Awards), the faint word behind, heading, quote, write-up, row of tags, list, the heading above the recent moments, and the button |
+| **01 Professional Development** … **05 Skrine Awards** | Name in the chapter bar, the **large photo** (and its description), the small photos under it (Dragons, Sports & Social, Social Responsibility), the person beside it (Professional Development, chosen from People), the long-service years (Awards), the faint word behind, heading, quote, write-up, row of tags, list, the heading above the recent moments, and the button |
 | **Join us** | Small label, heading, write-up; for Lawyer, Pupil, Attachment and Office Support: name, tag, text, note, button, the label above the list, and the list (Pupil, Attachment) |
 | **Join us panel** | Small label, heading, text, both buttons |
 
 - **Recent moments** under each chapter are automatic: the **three newest** Life at Skrine stories of that section
   (below). A story ticked "Hide from the list" is left out. A chapter button with an empty link opens its newest story
   (as Skrine Awards does by default).
-- **Open roles** under Lawyer and Office Support are the **Jobs** (wp-admin → Jobs, "Listed under"). A new job shows at
-  the top of its list. To take a role down without deleting it, tick **Hide from the website** on the job: it leaves
-  the Careers page, its own page and the sitemap, and shows "Hidden from the website" in the Jobs list; untick to bring
-  it back.
+- **Open roles** under Lawyer and Office Support are the **Jobs** (wp-admin → Jobs, below).
 - Photo positions and the `*stars*` marks work as on Professional Development (below).
 
 ## Professional Development: Appearance > Customize > Professional Development
@@ -154,6 +185,34 @@ Built like Skrine Dragons. Shortcut: **Skrine > Sports & Social**. Starting valu
 Every photo has its focal point. In **Moments** the newest story is featured at the top by default; a story added
 from the section's "add a story" link (or **Add New Sports & Social story** on the filtered list) carries the
 "Sports & Social" tag by itself.
+
+## Social Responsibility: Appearance > Customize > Social Responsibility
+
+Built like Sports & Social (`social-responsibility.html`, chapter 04 of Life at Skrine). Shortcut:
+**Skrine > Social Responsibility**. Starting values: `content/social-responsibility-defaults.json`.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Title, the line under it, the **banner photo**, the **pinned photo** and its caption |
+| **Skrine for the Greater Good** | The **photo** (and its description), the **small photos** under it with their captions, small label, heading, write-up |
+| **Our initiatives** | Small label, heading, the list (heading + text each; add, remove, reorder; three sit in one row) |
+| **Giving back** | Small label and heading. The stories themselves: **Life at Skrine**, section Social Responsibility |
+| **Explore more**, **Join us panel** | As on Professional Development |
+
+## Skrine Awards: Appearance > Customize > Skrine Awards
+
+Built like Sports & Social (`skrine-awards.html`, chapter 05 of Life at Skrine). Shortcut: **Skrine > Skrine Awards**.
+Starting values: `content/skrine-awards-defaults.json`.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Title, the line under it, the **banner photo**, the **pinned photo** and its caption |
+| **Recognition** | The **photo** (and its description), the **small photos** under it with their captions, small label, heading, write-up |
+| **How we say thank you** | Small label, heading, the list (heading + text each; add, remove, reorder) |
+| **Award days** | Small label and heading. The stories themselves: **Life at Skrine**, section Skrine Awards |
+| **Explore more**, **Join us panel** | As on Professional Development |
+
+A story without a featured image shows the trophy photo in the list, so the list never has an empty frame.
 
 ## Life at Skrine (wp-admin → Life at Skrine)
 
@@ -401,44 +460,73 @@ If `index.html` content changes, refresh the importer's data with:
 - If the vendor's own News post type already uses the `/news-events/` URL, the two will clash.
   Change the slug in `inc/content-types.php` (`'news-events'`) and re-save Permalinks.
 
-## Website forms and email (structure in place, to finish before launch)
+## Jobs (wp-admin → Jobs)
 
-Code: `src/inc/forms.php` (with `src/inc/jobs.php` for job applications). The design's own
-`new design/js/forms.js` sends each form to `admin-ajax.php`; WordPress tells it where through
-`window.SKRINE_FORMS` (printed in the page head).
+Each open role has its own page (`job.html?j=<its address>`), linked from "Open roles" on the Careers page, and a
+**live preview** (desktop or phone) on its edit screen.
 
-| Form | Page | WordPress action | Fields WordPress reads | Kept in wp-admin |
-|---|---|---|---|---|
-| Enquiry | `contact.html` | `skrine_enquiry` | name, email, phone, subject, message, pdpa | Forms → Enquiries |
-| Subscribe | `subscribe.html` | `skrine_subscribe` | first_name, last_name, company, email, pdpa | Forms → Subscribers |
-| Job application | `job.html` | `skrine_apply` | (see jobs.php) + CV | Jobs → Applications |
+| On the site | Edit in the role |
+|---|---|
+| Group tag, title | **Listed under** (Lawyer / Pupil / Office Support), Title; **Name in the Careers list** if shorter |
+| Introduction | **Introduction**: one paragraph per line |
+| The write-up, part by part | **Role details**: each part has its own name (type over it to rename: Role, Requirements, What we offer…) and its points, one per line ("- " for a sub-point). Add, move and remove parts with the buttons; "Edit as plain text" to paste a whole write-up |
+| Location | **Location** |
+| How to apply | **Candidates apply by**: *Online form* (three steps: data protection, details and CV, review) or *Email to HR* (the page's button opens an email to HR). Left on "Usual", Lawyer roles are by email and the rest by form |
+| Where applications go | **Applications go to**: empty = Skrine → Email & forms (hr@skrine.com). By email, it is the address candidates see |
 
-Every submission: spam checks (security token, hidden trap field, minimum time on the form, 5 per hour
-per connection) → saved privately in wp-admin → emailed to the addresses in **Skrine → Settings →
-Website forms** (empty = the site admin) → `do_action( 'skrine_form_received', $form, $data, $post_id )`,
-the hook for a newsletter service or CRM later. Adding a form: add it to `skrine_form_specs()` and call
-`SkrineForms.wire(form, { action: "…" })` on the page.
+Two switches, on the role and in the Jobs list (a click there saves at once):
 
-**Email delivery (SMTP).** Everything is sent with `wp_mail()`. Either install an SMTP plugin
-(WP Mail SMTP, FluentSMTP, Post SMTP) and set it up there, or add to `wp-config.php` (never the theme):
+- **Applications: Open / Closed.** Closed: the role stays on the Careers page and its page still opens, marked
+  "Applications closed", with **Message when closed** and a button to the other roles; the form is gone and the
+  site refuses applications to it.
+- **On the website: Shown / Hidden.** Hidden: off the Careers page, its own page and the sitemap. Nothing is deleted.
 
-```php
-define( 'SKRINE_SMTP_HOST',   'smtp.office365.com' );   // the firm's mail server
-define( 'SKRINE_SMTP_PORT',   587 );
-define( 'SKRINE_SMTP_SECURE', 'tls' );                  // 'tls', 'ssl' or ''
-define( 'SKRINE_SMTP_USER',   'website@skrine.com' );
-define( 'SKRINE_SMTP_PASS',   '…' );
-define( 'SKRINE_MAIL_FROM',      'website@skrine.com' );
-define( 'SKRINE_MAIL_FROM_NAME', 'Skrine' );
-```
+Applications sent by the form are kept under **Jobs → Applications** (the CV in a private folder) and emailed with the
+CV attached.
 
-Skrine → Settings shows which of the two is in use, and the last sending error if there was one.
+## Email, forms and subscribers
 
-**Still to decide / do:** the recipient addresses and the sending mailbox; where subscribers go (a
-newsletter service via `skrine_form_received`, or export from wp-admin); a confirmation email to new
-subscribers (double opt-in) if the newsletter service doesn't send one; and, if a page cache is used,
-exclude `contact.html` and `subscribe.html` from it (the security token is per visit).
+**Skrine → Email & forms** is where everything about the website's emails is set:
 
-The Disclaimer, PDPA Notice and Subscribe pages are ordinary pages built from `new design/`
-(`disclaimer.html`, `pdpa-notice.html`, `subscribe.html`), so their wording is edited in WordPress
+- **Where form emails go:** job applications (default hr@skrine.com; a role can override it), Contact Us enquiries,
+  new subscribers. Every submission is also kept in wp-admin, so nothing is lost if an email doesn't arrive.
+- **Sending (SMTP):** the firm's mail server, so emails arrive and come from a Skrine address. One click fills in
+  Microsoft 365 or Google Workspace; then the mailbox and its password (kept encrypted with the site's own keys from
+  `wp-config.php`, never shown again). An SMTP plugin, or `SKRINE_SMTP_*` settings in `wp-config.php`, still work and
+  take priority; the page says which is in use, and shows the last sending error.
+- **Send a test email.**
+
+| Form | Page | WordPress action | Kept in wp-admin |
+|---|---|---|---|
+| Enquiry | `contact.html` | `skrine_enquiry` | Forms → Enquiries |
+| Subscribe | `subscribe.html` | `skrine_subscribe` | Forms → Subscribers |
+| Unsubscribe | `unsubscribe.html` | `skrine_unsubscribe` | (marks the subscriber Unsubscribed) |
+| Job application | `job.html` | `skrine_apply` | Jobs → Applications |
+
+Every form has spam checks (security token, hidden trap field, minimum time on the form, 5 per hour per connection).
+Code: `inc/forms.php`, `inc/jobs.php`, `inc/mail-settings.php`, `inc/subscribers.php`; the design's `js/forms.js`
+sends them.
+
+**Alert emails to subscribers** (`inc/subscribers.php`):
+
+- A new subscriber gets a short welcome email.
+- Each alert's edit screen has an **Email to subscribers** box: ticked for a new alert, so it is emailed when
+  published (once). For an alert already published, **Send to … subscribers now**. **Preview the email** and **Send a
+  test to me** work before publishing. The box then shows how many were sent. Imported alerts are never emailed.
+- The email: the Skrine logo, the photo, the label or topic, title, date and authors, the alert's **Excerpt** and a
+  "Read the alert" button; a footer with the address, the "not legal advice" line and **Unsubscribe**. One email per
+  subscriber (nobody sees other addresses), a few dozen at a time in the background. On a quiet site, ask the host to
+  run WordPress's scheduled tasks every minute (a real cron job).
+- **Forms → Alert emails:** switch alert emails and the welcome email on or off, the subject line (`{title}`), the
+  footer lines; the latest sends; how many subscribers; **download the list (CSV)**.
+- **Unsubscribing:** every email's link opens `unsubscribe.html` showing the address, with one button. Mail apps also
+  show their own one-click "Unsubscribe". Without the link, the page asks for the address and emails a confirmation
+  link, so nobody can take someone else off the list. Unsubscribed people stay in the list marked "Unsubscribed" (delete
+  them there if needed); signing up again brings them back.
+
+**Before launch:** set the SMTP mailbox and send a test; check the recipient addresses; if a page cache is used,
+exclude `contact.html`, `subscribe.html`, `unsubscribe.html` and `job.html` from it (the security token is per visit).
+
+The Disclaimer, PDPA Notice, Subscribe and Unsubscribe pages are ordinary pages built from `new design/`
+(`disclaimer.html`, `pdpa-notice.html`, `subscribe.html`, `unsubscribe.html`), so their wording is edited in WordPress
 like any other page.

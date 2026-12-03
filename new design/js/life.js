@@ -15,6 +15,8 @@
   function fmt(iso) { var p = iso.split("-"); return Number(p[2]) + " " + MON[Number(p[1]) - 1] + " " + p[0]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // a story without a photo shows the page's own picture (body[data-life-fallback]), never an empty frame
+  var fallback = document.body.getAttribute("data-life-fallback") || "";
   var items = list.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   var countEl = document.getElementById("lifeCount");
   if (countEl) countEl.textContent = items.length;
@@ -24,7 +26,7 @@
   var first = items[0];
   var html =
     '<a class="life-latest" href="' + esc(href(first)) + '">' +
-      '<span class="kit-frame life-latest-media">' + (first.image ? '<img src="' + esc(first.image) + '" alt="">' : "") + "</span>" +
+      '<span class="kit-frame life-latest-media">' + (first.image || fallback ? '<img src="' + esc(first.image || fallback) + '" alt="">' : "") + "</span>" +
       '<span class="life-latest-body">' +
         '<span class="brush-tag">Latest</span>' +
         '<time datetime="' + first.date + '">' + fmt(first.date) + "</time>" +
@@ -34,7 +36,7 @@
 
   html += '<ol class="life-grid">' + items.slice(1).map(function (it) {
     return '<li><a class="life-item" href="' + esc(href(it)) + '">' +
-      '<span class="life-item-media">' + (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy">' : "") + "</span>" +
+      '<span class="life-item-media">' + (it.image || fallback ? '<img src="' + esc(it.image || fallback) + '" alt="" loading="lazy">' : "") + "</span>" +
       '<span class="life-item-meta"><time datetime="' + it.date + '">' + fmt(it.date) + "</time></span>" +
       '<span class="life-item-title">' + esc(it.title) + "</span>" +
       "</a></li>";

@@ -13,6 +13,8 @@
  * inc/story-settings.php Appearance → Customize → Our Story: the "Our values" section
  * inc/china-desk-settings.php  Appearance → Customize → China Desk (English and Chinese)
  * inc/india-desk-settings.php  Appearance → Customize → India Desk
+ * inc/contact-settings.php     Appearance → Customize → Contact Us (everything but the form's boxes and the map)
+ * inc/announcement.php         Appearance → Customize → Home page announcement (pop-up, pop-up with a photo, or bar)
  * inc/life-pages.php    Appearance → Customize → Professional Development, Skrine Dragons, Sports & Social (every text and photo, with focal points)
  * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
  * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
@@ -26,6 +28,9 @@
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
  * inc/news-tools.php     News: one Tag per story (or a new one), live preview
  * inc/event-tools.php    Upcoming Events: live preview
+ * inc/job-tools.php      Jobs: role details part by part, Open / Closed and Shown / Hidden switches, live preview
+ * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
+ * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
  * inc/importer.php       Skrine → Import: design content and media into WordPress
  */
 
@@ -56,6 +61,8 @@ require get_template_directory() . '/inc/home-settings.php';
 require get_template_directory() . '/inc/story-settings.php';
 require get_template_directory() . '/inc/china-desk-settings.php';
 require get_template_directory() . '/inc/india-desk-settings.php';   // after china-desk-settings.php (shared helpers)
+require get_template_directory() . '/inc/contact-settings.php';
+require get_template_directory() . '/inc/announcement.php';
 require get_template_directory() . '/inc/life-pages.php';
 require get_template_directory() . '/inc/careers-settings.php';   // after life-pages.php (shared helpers)
 require get_template_directory() . '/inc/page-content.php';
@@ -68,4 +75,7 @@ require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
 require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
+require get_template_directory() . '/inc/job-tools.php';
+require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
+require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';

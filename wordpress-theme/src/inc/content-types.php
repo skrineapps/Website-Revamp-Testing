@@ -222,11 +222,21 @@ function skrine_fields( $type ) {
 			'group'       => array( 'Listed under', 'select', '', array( 'Lawyer' => 'Lawyer', 'Office Support' => 'Office Support', 'Pupil' => 'Pupil' ) ),
 			'short_title' => array( 'Name in the Careers list', 'text', 'Optional shorter name for the "Open roles" list on the Careers page, e.g. "Paralegal (Dispute Resolution)". Leave empty to use the title.' ),
 			'intro'       => array( 'Introduction', 'lines', 'Optional. One paragraph per line, shown under the title.' ),
-			'sections'    => array( 'Role details', 'sections', 'Start each part with "## " (e.g. "## Requirements"), then one point per line. Start a line with "- " to make it a sub-point of the line above. Leave a blank line between parts.' ),
+			// the write-up, part by part: each part's name and its points (inc/job-tools.php draws the editor;
+			// kept as "## Name" then one point per line, which inc/data.php reads)
+			'sections'    => array( 'Role details', 'jobsections', 'Each part is a heading on the role page with its points under it. Rename a part by typing over its name; add, remove or move parts with the buttons. One point per line; start a line with "- " to make it a sub-point of the line above.' ),
 			'location'    => array( 'Location', 'text', 'e.g. "Damansara Heights, Kuala Lumpur".' ),
-			'apply_to'    => array( 'Send applications for this role to', 'text', 'Optional. Email address(es), separated by commas. Leave empty to use the address in Skrine → Settings.' ),
+			'apply_head'  => array( 'How to apply', 'heading', '' ),
+			'apply_by'    => array( 'Candidates apply by', 'select', 'Online form: a three-step form on the role page (data protection consent, details and CV, review); each application is kept under Jobs → Applications and emailed with the CV attached. Email: the role page asks candidates to email their CV.', array(
+				''      => 'Usual for its group (Lawyer roles: email; Pupil and Office Support: online form)',
+				'form'  => 'Online form on the role page',
+				'email' => 'Email to HR',
+			) ),
+			'apply_to'    => array( 'Applications go to', 'text', 'Email: the address candidates write to. Online form: where each application is emailed. Leave empty for the address in Skrine → Email & forms (hr@skrine.com). Several addresses for the form: separate with commas.' ),
+			'closed'      => array( 'Applications', 'toggle', 'Closed: the role stays on the website, marked "Applications closed", and can\'t be applied for.', array( 'Open', 'Closed' ) ),
+			'closed_note' => array( 'Message when closed', 'text', 'Optional. Shown on the role page while applications are closed. Leave empty for "Applications for this role are now closed."' ),
 			// take a role down without deleting it (inc/data.php leaves it out of everything visitors see)
-			'hidden'      => array( 'Hide from the website', 'checkbox', 'Not listed on the Careers page, and its page no longer opens. Nothing is deleted: untick to show it again' ),
+			'hidden'      => array( 'On the website', 'toggle', 'Hidden: not listed on the Careers page, and its page no longer opens. Nothing is deleted: switch it back to show it again.', array( 'Shown', 'Hidden' ) ),
 		),
 		// practice areas: inc/practices.php hands these to the design's script (same shape as js/practice-data-v2.js)
 		'skrine_practice'    => skrine_practice_fields(),
@@ -462,6 +472,18 @@ function skrine_fields_box( $post ) {
 			case 'sections':
 			case 'quotes':
 				echo '<textarea class="large-text skrine-long" rows="10" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
+				break;
+			case 'jobsections':
+				// parts with their own names (admin/job-tools.js); the text box underneath is what is saved
+				echo '<div class="skrine-jobsec" data-target="' . esc_attr( $id ) . '"></div>';
+				echo '<textarea class="large-text skrine-long skrine-jobsec-src" rows="10" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
+				break;
+			case 'toggle':
+				// a switch; $def[3] = the words for off / on
+				$words = isset( $def[3] ) ? $def[3] : array( 'Off', 'On' );
+				echo '<label class="skrine-toggle"><input type="checkbox" role="switch" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( $value, '1', false ) . '>'
+					. '<span class="skrine-toggle-track" aria-hidden="true"></span>'
+					. '<span class="skrine-toggle-off">' . esc_html( $words[0] ) . '</span><span class="skrine-toggle-on">' . esc_html( $words[1] ) . '</span></label>';
 				break;
 			case 'people':
 				// chips + search; the names live in the hidden textarea (one per line)
@@ -836,7 +858,11 @@ add_action( 'save_post', function ( $post_id, $post ) {
 				$v = implode( ',', array_filter( array_map( 'absint', explode( ',', $v ) ) ) );
 				break;
 			case 'checkbox':
+			case 'toggle':
 				$v = $v ? '1' : '';
+				break;
+			case 'jobsections':
+				$v = sanitize_textarea_field( $v );
 				break;
 			case 'select':
 				$v = array_key_exists( $v, $def[3] ) ? $v : '';

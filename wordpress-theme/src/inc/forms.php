@@ -15,10 +15,9 @@
  *   5. do_action( 'skrine_form_received', $form, $data, $post_id ): the place to connect a newsletter
  *      service (Mailchimp, Brevo, …) or a CRM later
  *
- * Email delivery (SMTP)
- *   wp_mail() sends every email (forms and job applications). For reliable delivery, either
- *   - install an SMTP plugin (WP Mail SMTP, FluentSMTP, Post SMTP …) and set it up there, or
- *   - put the server details in wp-config.php (never in the theme or the database):
+ * Email delivery (SMTP): Skrine → Email & forms (inc/mail-settings.php). wp_mail() sends every email
+ *   (forms, job applications, alert emails). Set the firm's mail server there, or use an SMTP plugin, or
+ *   put the server details in wp-config.php (these take priority):
  *         define( 'SKRINE_SMTP_HOST',   'smtp.office365.com' );
  *         define( 'SKRINE_SMTP_PORT',   587 );
  *         define( 'SKRINE_SMTP_SECURE', 'tls' );            // 'tls', 'ssl' or ''
@@ -26,12 +25,11 @@
  *         define( 'SKRINE_SMTP_PASS',   '…' );
  *         define( 'SKRINE_MAIL_FROM',      'website@skrine.com' );
  *         define( 'SKRINE_MAIL_FROM_NAME', 'Skrine' );
- *     and the hook below uses them. With neither, WordPress sends with the server's own mail.
+ *     With none of these, WordPress sends with the server's own mail.
  *
  * TODO before going live
  *   - confirm the recipient addresses (Skrine → Settings) and the sending mailbox / SMTP account
- *   - decide where subscribers go (a newsletter service via skrine_form_received, or export from wp-admin)
- *   - add a confirmation email to the subscriber (double opt-in) if the newsletter service does not
+ *   - subscribers get a welcome email and each new alert by email (inc/subscribers.php)
  *   - if a page cache is used, exclude contact.html and subscribe.html (the security token is per visit)
  */
 
@@ -187,6 +185,12 @@ function skrine_form_handler() {
 			'numberposts' => 1,
 		) );
 		if ( $existing ) {
+			// someone who unsubscribed and signs up again is welcomed back (inc/subscribers.php)
+			if ( 'unsubscribed' === get_post_meta( $existing[0], '_skrine_status', true ) ) {
+				update_post_meta( $existing[0], '_skrine_form', $data );
+				do_action( 'skrine_subscriber_returned', $existing[0], $data );
+				wp_send_json_success();
+			}
 			wp_send_json_success( array( 'already' => true ) );
 		}
 	}
@@ -229,55 +233,4 @@ foreach ( array_keys( skrine_form_specs() ) as $skrine_form_action ) {
 	add_action( 'wp_ajax_nopriv_' . $skrine_form_action, 'skrine_form_handler' );
 }
 
-/* ---------- email delivery: SMTP from wp-config.php (skipped when an SMTP plugin is used) ---------- */
-add_action( 'phpmailer_init', function ( $phpmailer ) {
-	if ( ! defined( 'SKRINE_SMTP_HOST' ) || ! SKRINE_SMTP_HOST ) {
-		return;
-	}
-	$phpmailer->isSMTP();
-	$phpmailer->Host       = SKRINE_SMTP_HOST;
-	$phpmailer->Port       = defined( 'SKRINE_SMTP_PORT' ) ? (int) SKRINE_SMTP_PORT : 587;
-	$phpmailer->SMTPSecure = defined( 'SKRINE_SMTP_SECURE' ) ? SKRINE_SMTP_SECURE : 'tls';
-	$phpmailer->SMTPAuth   = defined( 'SKRINE_SMTP_USER' ) && SKRINE_SMTP_USER;
-	if ( $phpmailer->SMTPAuth ) {
-		$phpmailer->Username = SKRINE_SMTP_USER;
-		$phpmailer->Password = defined( 'SKRINE_SMTP_PASS' ) ? SKRINE_SMTP_PASS : '';
-	}
-} );
-add_filter( 'wp_mail_from', function ( $from ) {
-	return defined( 'SKRINE_MAIL_FROM' ) && is_email( SKRINE_MAIL_FROM ) ? SKRINE_MAIL_FROM : $from;
-} );
-add_filter( 'wp_mail_from_name', function ( $name ) {
-	return defined( 'SKRINE_MAIL_FROM_NAME' ) ? SKRINE_MAIL_FROM_NAME : $name;
-} );
-
-// the last sending error, shown in Skrine → Settings so problems are noticed
-add_action( 'wp_mail_failed', function ( $error ) {
-	update_option( 'skrine_mail_last_error', current_time( 'mysql' ) . ' — ' . $error->get_error_message(), false );
-} );
-
-/* a one-line status for Skrine → Settings */
-function skrine_mail_status() {
-	if ( defined( 'SKRINE_SMTP_HOST' ) && SKRINE_SMTP_HOST ) {
-		return 'SMTP from wp-config.php: ' . SKRINE_SMTP_HOST;
-	}
-	foreach ( array( 'wp-mail-smtp/wp_mail_smtp.php', 'fluent-smtp/fluent-smtp.php', 'post-smtp/postman-smtp.php' ) as $plugin ) {
-		if ( function_exists( 'is_plugin_active' ) && is_plugin_active( $plugin ) ) {
-			return 'SMTP plugin: ' . dirname( $plugin );
-		}
-	}
-	return 'Not set up yet: the server\'s own mail is used. Add an SMTP plugin or the SKRINE_SMTP_* settings in wp-config.php.';
-}
-
-/* ---------- Skrine → Settings: where form emails go ---------- */
-add_action( 'admin_init', function () {
-	foreach ( array( 'skrine_enquiry_to', 'skrine_subscribe_to' ) as $opt ) {
-		register_setting( 'skrine_settings', $opt, array(
-			'type'              => 'string',
-			'default'           => '',
-			'sanitize_callback' => function ( $v ) {
-				return implode( ', ', skrine_emails( $v ) );
-			},
-		) );
-	}
-} );
+/* email delivery (SMTP) and where form emails go: Skrine → Email & forms (inc/mail-settings.php) */

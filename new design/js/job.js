@@ -5,8 +5,11 @@
      your details + CV upload, review & submit.
      On WordPress (window.SKRINE_FORMS set by the theme) the application and CV are sent
      to the site, saved and emailed; on the static site it only shows the confirmation.
+   - Each role is applied for by the online form or by email (applyBy; without it, as usual for
+     the group: Lawyer roles by email), and can be closed (closed: shown, marked "Applications
+     closed", nothing to apply with)
    - Other open roles
-   Data: js/jobs-data.js
+   Data: js/jobs-data.js (in WordPress: Jobs in wp-admin)
    ========================================================= */
 (function () {
   "use strict";
@@ -29,6 +32,10 @@
   var type = J.group === "Pupil" ? "Pupillage" : "Full-time";
   document.getElementById("jbCrumb").textContent = J.title;
   document.getElementById("jbGroup").textContent = J.group;
+  if (J.closed) {
+    var shut = el("span", "alert-tag jb-closed-tag", "Applications closed");
+    document.getElementById("jbGroup").parentNode.appendChild(shut);
+  }
   document.getElementById("jbTitle").textContent = J.title;
   var meta = document.getElementById("jbMeta");
   [["fa-solid fa-location-dot", place], ["fa-regular fa-clock", type], ["fa-solid fa-briefcase", J.group === "Office Support" ? "Office Support" : "Legal"]].forEach(function (m) {
@@ -70,10 +77,11 @@
   /* ---------- side card ---------- */
   document.getElementById("jbCardTitle").textContent = J.title;
   var facts = document.getElementById("jbCardFacts");
-  // lawyer roles have no online form: candidates email HR (as on skrine.com)
-  var byEmail = J.group === "Lawyer";
-  // [["Location", place], ["Type", type], ["Apply by", "Online form below"]].forEach(function (f) {
-  [["Location", place], ["Type", type], ["Apply by", byEmail ? "Email hr@skrine.com" : "Online form below"]].forEach(function (f) {
+  // by email (candidates write to HR) or by the online form below; Lawyer roles by email unless set
+  var byEmail = J.applyBy ? J.applyBy === "email" : J.group === "Lawyer";
+  var hrEmail = J.applyEmail || "hr@skrine.com";
+  var how = J.closed ? "Applications closed" : byEmail ? "Email " + hrEmail : "Online form below";
+  [["Location", place], ["Type", type], [J.closed ? "Status" : "Apply by", how]].forEach(function (f) {
     var d = el("div");
     d.appendChild(el("dt", null, f[0]));
     d.appendChild(el("dd", null, f[1]));
@@ -83,10 +91,24 @@
 
   /* ---------- application form ---------- */
   document.getElementById("jbApplyRole").textContent = J.title;
-  if (byEmail) {
+  if (J.closed) {
+    // closed: the card says so, points to the other roles, and there is nothing to apply with
+    var card = document.querySelector(".jb-card");
+    card.classList.add("is-closed");
+    card.querySelector(".jb-card-eyebrow").textContent = "Applications closed";
+    var shutBtn = card.querySelector(".jb-card-btn");
+    shutBtn.href = "careers.html#join";
+    shutBtn.className = "btn btn--outline jb-card-btn";
+    shutBtn.textContent = "See open roles ";
+    shutBtn.appendChild(A.icon("fa-solid fa-arrow-right"));
+    var shutNote = card.querySelector(".jb-card-note");
+    shutNote.textContent = J.closedNote || "Applications for this role are now closed.";
+    card.insertBefore(shutNote, shutBtn);
+    document.getElementById("apply").hidden = true;
+  } else if (byEmail) {
     // the side card is the only apply point: its button emails HR, and the
     // Apply section below (form or email panel) is not shown at all
-    var mail = "mailto:hr@skrine.com?subject=" + encodeURIComponent("Application: " + J.title);
+    var mail = "mailto:" + hrEmail + "?subject=" + encodeURIComponent("Application: " + J.title);
     var cardBtn = document.querySelector(".jb-card-btn");
     cardBtn.href = mail;
     cardBtn.textContent = "Email your application ";
@@ -257,7 +279,7 @@
     var li = el("li");
     var a = el("a", "jb-more-item");
     a.href = "job.html?j=" + encodeURIComponent(j.slug);
-    a.appendChild(el("span", "jb-more-group", j.group));
+    a.appendChild(el("span", "jb-more-group", j.group + (j.closed ? " · Applications closed" : "")));
     a.appendChild(el("span", "jb-more-title", j.title));
     a.appendChild(A.icon("fa-solid fa-arrow-right jb-more-go"));
     li.appendChild(a);

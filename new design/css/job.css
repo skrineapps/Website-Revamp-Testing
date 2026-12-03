@@ -37,6 +37,11 @@
 .jb-card-facts dd { margin: 0; font-weight: 700; color: var(--ink); text-align: right; }
 .jb-card-btn { width: 100%; justify-content: center; }
 .jb-card-note { margin-top: 12px; font-size: 13px; color: var(--grey-700); text-align: center; }
+/* a role whose applications are closed: still shown, nothing to apply with */
+.jb-closed-tag { margin-left: 8px; background: var(--grey-100); color: var(--grey-700); }
+.jb-card.is-closed { border-top-color: var(--grey-500); }
+.jb-card.is-closed .jb-card-eyebrow { color: var(--grey-700); }
+.jb-card.is-closed .jb-card-note { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: var(--grey-100); font-size: 14px; color: var(--ink); text-align: left; }
 
 /* =========================================================
    Application form
