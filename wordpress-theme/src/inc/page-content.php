@@ -15,10 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 function skrine_customizer_pages() {
 	// return array( 'home', 'our-story' );
 	// return array( 'home', 'our-story', 'china-desk', 'india-desk' );
-	// (+ Professional Development: inc/pd-settings.php)
+	// (+ Professional Development: inc/pd-settings.php, now inc/life-pages.php)
 	// return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development' );
 	// (+ Careers: inc/careers-settings.php)
-	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers' );
+	// return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers' );
+	// (+ Skrine Dragons: inc/life-pages.php)
+	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development', 'careers', 'skrine-dragons' );
 }
 
 function skrine_page_post( $slug ) {

@@ -11,8 +11,8 @@
 // - content/china-desk-defaults.json: the China Desk's content as designed (Appearance → Customize → China Desk)
 // - content/india-desk-defaults.json: the India Desk's content as designed (Appearance → Customize → India Desk)
 // - content/careers-defaults.json: the Careers page as designed (Appearance → Customize → Careers)
-// - content/professional-development-defaults.json: Professional Development as designed (Appearance → Customize →
-//   Professional Development); its talks are seed/life.json (Life at Skrine in wp-admin)
+// - content/professional-development-defaults.json, skrine-dragons-defaults.json: those Life at Skrine pages as
+//   designed (Appearance → Customize → each page); their stories are seed/life.json (Life at Skrine in wp-admin)
 // - content/practice-base.json + seed/practices.json: practice areas (Practice Areas in wp-admin; tools/practice-seed.js)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
 // - inc/pages.php, inc/topic-map.php: generated lists; everything else is copied from src/
@@ -23,7 +23,7 @@ const homeEditable = require("./tools/home-editable.js");
 const storyEditable = require("./tools/story-editable.js");
 const chinaDeskEditable = require("./tools/china-desk-editable.js");
 const indiaDeskEditable = require("./tools/india-desk-editable.js");
-const pdEditable = require("./tools/pd-editable.js");
+const lifePageEditable = require("./tools/life-page-editable.js");
 const careersEditable = require("./tools/careers-editable.js");
 const practiceSeed = require("./tools/practice-seed.js");
 
@@ -263,12 +263,13 @@ function buildPage(file, slug, isHome) {
     inner = ed.html;
     write("content/india-desk-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
   }
-  if (slug === "professional-development") {
-    // Professional Development: Appearance → Customize → Professional Development (inc/pd-settings.php);
-    // its talks are Life at Skrine stories (inc/life.php)
-    const ed = pdEditable(inner);
+  // the Life at Skrine pages: each in its own panel of Appearance → Customize (inc/life-pages.php, same short ids);
+  // their stories are Life at Skrine stories (inc/life.php)
+  const LIFE_PAGES = { "professional-development": ["pd", "development"], "skrine-dragons": ["dr", "dragons"] };
+  if (LIFE_PAGES[slug]) {
+    const ed = lifePageEditable(inner, ...LIFE_PAGES[slug]);
     inner = ed.html;
-    write("content/professional-development-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
+    write(`content/${slug}-defaults.json`, JSON.stringify(ed.defaults, null, 1) + "\n");
   }
   if (slug === "practice-area-v2") {
     // the page's text printed for search engines (inc/practices.php); the design's script replaces it
@@ -558,8 +559,8 @@ write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
-Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Professional Development and Careers in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.4.0
+Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development and Skrine Dragons in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
+Version: 2.5.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

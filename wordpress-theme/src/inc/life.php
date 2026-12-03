@@ -33,7 +33,8 @@ function skrine_life_fields() {
 		'featured'    => array( 'Featured', 'checkbox', 'Feature at the top of its page (as "Latest"). Leave unticked to feature the newest story, which is the usual way; if several are ticked, the newest of them is featured' ),
 		'unlisted'    => array( 'Hide from the list', 'checkbox', 'Not listed on its section page (its own page still opens, e.g. when linked from elsewhere)' ),
 		'image_focus' => array( 'Photo position', 'focus', 'Click the part of the featured image that must stay in view on the cards; the previews show how they crop it. Set the photo itself under "Featured image" (on the right).' ),
-		'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up (with a full-screen viewer) when there are two or more photos. Each at least 1600 px on the long side, JPG under 500 KB. Drag to change the order.' ),
+		// (the same guidance as News' gallery)
+		'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer, when there are two or more photos. Recommended: 4 to 12 photos (up to 20 is fine). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order.' ),
 		'videos'      => array( 'Videos', 'lines', 'Optional. One YouTube embed address per line, e.g. https://www.youtube.com/embed/abc123 (YouTube → Share → Embed: the address inside src="…").' ),
 	);
 }
@@ -168,7 +169,20 @@ add_action( 'pre_get_posts', function ( $q ) {
 	$q->set( 'meta_value', sanitize_key( $_GET['skrine_section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 } );
 
-/* a new story from "Add New Story" on the Professional Development panel starts in that section */
+/* "Add New" on a list filtered by section (e.g. Skrine Dragons) files the new story under that section too */
+add_action( 'admin_footer-edit.php', function () {
+	$screen = get_current_screen();
+	$sec    = isset( $_GET['skrine_section'] ) ? sanitize_key( $_GET['skrine_section'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! $screen || 'skrine_life' !== $screen->post_type || ! isset( skrine_life_sections()[ $sec ] ) ) {
+		return;
+	}
+	$url   = admin_url( 'post-new.php?post_type=skrine_life&section=' . $sec );
+	$label = 'Add New ' . preg_replace( '/\s*\(.*\)$/', '', skrine_life_sections()[ $sec ] ) . ' story';
+	echo '<script>document.querySelectorAll(".page-title-action").forEach(function (a) { a.href = ' . wp_json_encode( $url ) . '; a.textContent = ' . wp_json_encode( $label ) . '; });</script>';
+} );
+
+/* a new story from an "add" link (a Customizer panel, or the filtered list above) starts in that section,
+   so it is tagged and listed there, e.g. "Skrine Dragons", without choosing */
 add_action( 'add_meta_boxes_skrine_life', function ( $post ) {
 	if ( 'auto-draft' === $post->post_status && ! empty( $_GET['section'] ) && isset( skrine_life_sections()[ sanitize_key( $_GET['section'] ) ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		update_post_meta( $post->ID, '_sk_section', sanitize_key( $_GET['section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification

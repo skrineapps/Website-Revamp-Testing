@@ -106,7 +106,7 @@ via `tools/careers-editable.js`), so the page looks exactly as designed until so
 Every text and photo on the page is editable; the breadcrumb and the "01 / 04" chapter mark are part of the design.
 Shortcuts: **Skrine > Professional Development**, or the button on the page's edit screen. Fields start with the
 design's content (`content/professional-development-defaults.json`, from `professional-development.html` via
-`tools/pd-editable.js`), so the page looks exactly as designed until something is changed.
+`tools/life-page-editable.js`), so the page looks exactly as designed until something is changed.
 
 | Section | What can be edited |
 |---|---|
@@ -121,6 +121,23 @@ design's content (`content/professional-development-defaults.json`, from `profes
   how the page crops it (banner on laptop and phone, the 4:3 frames, the circle). An empty photo keeps the design's.
 - **Headings** keep the design's styling: put `*stars*` round the word in red italics (e.g. `Recent *talks*`) or on
   the brush stroke (e.g. `How we keep *growing*`); each heading's help says which. In paragraphs, `**two stars**` is bold.
+
+## Skrine Dragons: Appearance > Customize > Skrine Dragons
+
+Built like Professional Development (the Life at Skrine pages share one set of code: `inc/life-pages.php`, with
+`tools/life-page-editable.js`). Shortcut: **Skrine > Skrine Dragons**. Starting values: `content/skrine-dragons-defaults.json`.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Title, the line under it, the **banner photo**, the **pinned photo** and its caption |
+| **Our crew** | The **photo** (and its description), the **small photos** under it with their captions (add, remove, reorder), small label, heading, the **quote** (empty: none), write-up |
+| **On the water** | Not editable: the route of places is part of the design |
+| **Race diary** | Small label and heading. The stories themselves: **Life at Skrine** (below), section Skrine Dragons |
+| **Explore more**, **Join us panel** | As on Professional Development |
+
+Every photo has its focal point. In the **Race diary** the newest story is featured at the top by default. A story
+added from the Race diary section's "add a story" link, or with **Add New Skrine Dragons story** on Life at Skrine
+filtered to Skrine Dragons, is filed under Skrine Dragons by itself, so its page carries the "Skrine Dragons" tag.
 
 ## Life at Skrine (wp-admin → Life at Skrine)
 
@@ -139,8 +156,10 @@ SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their wr
 | Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos** (YouTube embed addresses, one per line) |
 | Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
 
-Add a talk from the **Recent talks** section of the Customizer ("add a talk") or Life at Skrine → Add New with the
-section Professional Development. Until the import has run, the pages use the design's own `js/life-data.js` and
+Add a talk from the **Recent talks** section of the Customizer ("add a talk"), or a race-diary story from Skrine
+Dragons' **Race diary** section; either starts in the right section. On Life at Skrine filtered by a section, the
+Add New button becomes "Add New (section) story" and does the same. The **Photo gallery** takes the same photos as
+News: 4 to 12 recommended (up to 20), each at least 1600 px on the long side (2000 px ideal), JPG under 500 KB. Until the import has run, the pages use the design's own `js/life-data.js` and
 `js/life-full-data.js`.
 
 ## Practice Areas (wp-admin → Practice Areas)

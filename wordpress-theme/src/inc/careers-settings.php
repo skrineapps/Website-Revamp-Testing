@@ -233,7 +233,7 @@ function skrine_cr_lead_photo( $k ) {
 function skrine_cr_polaroid( $p, $class = '', $attrs = '', $lazy = true ) {
 	$p = $p + array( 'image' => '', 'caption' => '', 'focus' => '' );
 	return '<figure class="kit-polaroid' . $class . '"' . $attrs . '>'
-		. ( $p['image'] ? '<img src="' . esc_url( skrine_home_src( $p['image'] ) ) . '" alt=""' . ( $lazy ? ' loading="lazy"' : '' ) . skrine_pd_pos( $p['focus'] ) . '>' : '' )
+		. ( $p['image'] ? '<img src="' . esc_url( skrine_home_src( $p['image'] ) ) . '" alt=""' . ( $lazy ? ' loading="lazy"' : '' ) . skrine_lp_pos( $p['focus'] ) . '>' : '' )
 		. '<figcaption>' . esc_html( $p['caption'] ) . '</figcaption></figure>';
 }
 
@@ -275,7 +275,7 @@ add_shortcode( 'skrine_cr_text', function ( $atts ) {
 		switch ( $f[3] ) {
 			case 'em':
 			case 'brush':
-				return skrine_pd_marks( skrine_cr( $k ), $f[3] );
+				return skrine_lp_marks( skrine_cr( $k ), $f[3] );
 			case 'textarea':
 				return nl2br( esc_html( trim( (string) skrine_cr( $k ) ) ), false );
 			default:
@@ -333,7 +333,7 @@ add_shortcode( 'skrine_cr_values', function () {
 		if ( '' === trim( $v['title'] . $v['text'] ) ) {
 			continue;
 		}
-		$out .= '<li class="reveal"><h3>' . esc_html( $v['title'] ) . '</h3>' . ( '' !== trim( $v['text'] ) ? '<p>' . skrine_pd_marks( $v['text'] ) . '</p>' : '' ) . '</li>' . "\n";
+		$out .= '<li class="reveal"><h3>' . esc_html( $v['title'] ) . '</h3>' . ( '' !== trim( $v['text'] ) ? '<p>' . skrine_lp_marks( $v['text'] ) . '</p>' : '' ) . '</li>' . "\n";
 	}
 	return $out;
 } );
@@ -358,13 +358,13 @@ function skrine_cr_chapter( $k, $c ) {
 	$right = $c['flip'] ? 'left' : 'right';
 	list( $src, $alt, $focus ) = skrine_cr_image( $k . '_photo' );
 
-	$media = '<figure class="kit-frame' . ( $c['grey'] ? ' kit-frame--grey' : '' ) . '">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '"' . skrine_pd_pos( $focus ) . '>' : '' ) . '</figure>' . "\n";
+	$media = '<figure class="kit-frame' . ( $c['grey'] ? ' kit-frame--grey' : '' ) . '">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '"' . skrine_lp_pos( $focus ) . '>' : '' ) . '</figure>' . "\n";
 	if ( 'lead' === $c['extra'] ) {
 		$name  = trim( $t( 'lead_name' ) );
 		$photo = skrine_cr_lead_photo( $k );
 		if ( '' !== $name || '' !== trim( $t( 'lead_line' ) ) ) {
 			$media .= '<figure class="cr-lead">'
-				. ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_pd_pos( get_theme_mod( 'skrine_cr_focus_' . $k . '_lead', skrine_cr_design_image( $k . '_lead' )['focus'] ) ) . '>' : '' )
+				. ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_lp_pos( get_theme_mod( 'skrine_cr_focus_' . $k . '_lead', skrine_cr_design_image( $k . '_lead' )['focus'] ) ) . '>' : '' )
 				. '<figcaption>' . ( '' !== $name ? '<strong>' . esc_html( $name ) . '</strong>' : '' ) . esc_html( $t( 'lead_line' ) ) . '</figcaption></figure>' . "\n";
 		}
 	} elseif ( 'stack' === $c['extra'] ) {
@@ -388,11 +388,11 @@ function skrine_cr_chapter( $k, $c ) {
 	}
 
 	$copy = '<p class="cr-num"><b>' . $c['num'] . '</b> ' . esc_html( $t( 'num' ) ) . '</p>' . "\n"
-		. '<h2 class="kit-title">' . skrine_pd_marks( $t( 'title' ) ) . '</h2>' . "\n";
+		. '<h2 class="kit-title">' . skrine_lp_marks( $t( 'title' ) ) . '</h2>' . "\n";
 	if ( '' !== trim( $t( 'quote' ) ) ) {
 		$copy .= '<blockquote class="cr-quote">' . esc_html( trim( $t( 'quote' ) ) ) . '</blockquote>' . "\n";
 	}
-	$copy .= skrine_pd_paras( $t( 'text' ) );
+	$copy .= skrine_lp_paras( $t( 'text' ) );
 	$tags  = skrine_cr_lines( $k . '_tags' );
 	if ( $tags ) {
 		$copy .= '<ul class="kit-inline">' . "\n";
@@ -405,11 +405,11 @@ function skrine_cr_chapter( $k, $c ) {
 	if ( $bullets ) {
 		$copy .= '<ul class="kit-dash">' . "\n";
 		foreach ( $bullets as $x ) {
-			$copy .= '<li>' . skrine_pd_marks( $x ) . '</li>' . "\n";
+			$copy .= '<li>' . skrine_lp_marks( $x ) . '</li>' . "\n";
 		}
 		$copy .= '</ul>' . "\n";
 	}
-	$copy   .= skrine_pd_paras( $t( 'after' ) );
+	$copy   .= skrine_lp_paras( $t( 'after' ) );
 	$moments = skrine_cr_moments( $k );
 	if ( $moments ) {
 		$copy .= '<h3 class="kit-moments-head">' . esc_html( $t( 'moments' ) ) . '</h3>' . "\n" . '<ul class="kit-moments">' . "\n";
@@ -536,7 +536,7 @@ add_action( 'customize_register', function ( $wp ) {
 				$wp->add_control( 'skrine_cr_alt_' . $key, array( 'label' => $label . ': description', 'description' => 'What the photo shows, for visitors who can\'t see it (screen readers) and for search engines.', 'section' => $section, 'type' => 'text', 'priority' => $p++ ) );
 			}
 			$fallback = preg_match( '/^(\w+)_lead$/', $key, $m ) ? skrine_cr_lead_photo( $m[1] ) : skrine_home_src( $design['src'] );
-			$wp->add_setting( 'skrine_cr_focus_' . $key, array( 'default' => $design['focus'], 'sanitize_callback' => 'skrine_pd_clean_focus' ) );
+			$wp->add_setting( 'skrine_cr_focus_' . $key, array( 'default' => $design['focus'], 'sanitize_callback' => 'skrine_lp_clean_focus' ) );
 			$wp->add_control( new Skrine_Customize_Focus_Control( $wp, 'skrine_cr_focus_' . $key, array(
 				'label'         => $label . ': position',
 				'description'   => 'Click the part of the photo that must stay in view; the small previews show how it is cropped on the page.',
