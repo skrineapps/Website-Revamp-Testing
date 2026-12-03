@@ -21,6 +21,65 @@
     return /^(https?:)?\/\//.test(v) ? v : base + String(v).replace(/^\//, "");
   }
 
+  /* a photo's focal point: click the photo to set the point to keep in view ("x% y%"; "" = the middle).
+     getSrc() gives the photo, get() / set() the value; shapes: [[w, h, preview width, caption]…]. */
+  function focusPicker($box, getSrc, get, set, shapes) {
+    $box.addClass("sk-focus").empty();
+    var $pick = $('<div class="sk-focus-pick" title="Click the part to keep in view"><img alt=""><span class="sk-focus-dot" aria-hidden="true"></span></div>');
+    var $prev = $('<div class="sk-focus-previews"></div>');
+    (shapes || []).forEach(function (s) {
+      $prev.append($("<figure></figure>")
+        .append($('<div class="sk-focus-prev"><img alt=""></div>').css({ aspectRatio: s[0] + " / " + s[1], width: s[2] + "px" }))
+        .append($("<figcaption></figcaption>").text(s[3])));
+    });
+    var $none = $('<p class="sk-focus-none">Choose the photo first.</p>');
+    var $label = $('<span class="sk-focus-label"></span>');
+    var $reset = $('<button type="button" class="button-link">Centre</button>');
+    $box.append($pick, $prev, $none, $("<p></p>").append($reset, " ", $label));
+
+    function point() {
+      var m = /^(\d{1,3})% (\d{1,3})%$/.exec(get() || "");
+      return m ? [+m[1], +m[2]] : [50, 50];
+    }
+    function draw() {
+      var url = getSrc();
+      $pick.toggle(!!url); $prev.toggle(!!url && !!(shapes || []).length); $none.toggle(!url);
+      $box.find("img").each(function () { if (url && this.getAttribute("src") !== url) this.src = url; });
+      var p = point();
+      $pick.find(".sk-focus-dot").css({ left: p[0] + "%", top: p[1] + "%" });
+      $prev.find("img").css("object-position", p[0] + "% " + p[1] + "%");
+      $label.text(get() ? "Position: " + get() : "Position: centre");
+    }
+    $pick.on("click", function (e) {
+      var r = this.getBoundingClientRect();
+      var x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+      var y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)));
+      set(x + "% " + y + "%");
+      draw();
+    });
+    $reset.on("click", function () { set(""); draw(); });
+    draw();
+    return draw;
+  }
+
+  // a single photo's focal point, following the image setting it belongs to (inc/home-customizer-controls.php)
+  api.controlConstructor.skrine_focus = api.Control.extend({
+    ready: function () {
+      var control = this, p = control.params;
+      var base = p.base || "/";
+      var image = function () {
+        var s = p.imageSetting && api(p.imageSetting);
+        var v = s ? s.get() : "";
+        return src(v || p.fallback || "", base);
+      };
+      var redraw = focusPicker(control.container.find(".sk-focus"), image,
+        function () { return control.setting.get() || ""; },
+        function (v) { control.setting.set(v); },
+        p.shapes);
+      if (p.imageSetting) api(p.imageSetting, function (s) { s.bind(redraw); });
+    }
+  });
+
   api.controlConstructor.skrine_list = api.Control.extend({
     ready: function () {
       var control = this;
@@ -64,12 +123,25 @@
               if (a.width) { item.width = a.width; item.height = a.height; }
               if (!item.alt && schema.alt && a.alt) { item.alt = a.alt; $row.find("[data-key=alt]").val(a.alt); }
               draw(); $pick.text("Change"); save();
+              $row.trigger("sk:image"); // a "focus" field on this item follows the new photo
             });
             frame.open();
           });
-          $clear.on("click", function () { item[key] = ""; delete item.width; delete item.height; draw(); $pick.text("Choose image"); save(); });
+          $clear.on("click", function () { item[key] = ""; delete item.width; delete item.height; draw(); $pick.text("Choose image"); save(); $row.trigger("sk:image"); });
           $f.append($prev, $('<span class="sk-img-btns"></span>').append($pick, " ", $clear));
           return $f;
+        }
+
+        // the focal point of this item's photo (def[2]: the image field it follows; def[3]: preview shapes)
+        if (type === "focus") {
+          var $box = $("<div></div>");
+          var redraw = focusPicker($box,
+            function () { return src(item[def[2] || "image"], base); },
+            function () { return item[key] || ""; },
+            function (v) { item[key] = v; save(); },
+            def[3]);
+          $row.on("sk:image", redraw);
+          return $f.append($box);
         }
 
         // one person / several people: chosen from everyone in People (no typing)

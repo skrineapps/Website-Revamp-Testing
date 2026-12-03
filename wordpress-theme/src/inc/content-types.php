@@ -58,6 +58,18 @@ function skrine_content_types() {
 				'thumbnail' => 'Optional photo or event banner, shown whole under the heading. Landscape at least 1600 × 900 px, JPG under 500 KB. Leave it empty for no photo.',
 			),
 		),
+		// the talks on Professional Development and the other Life at Skrine stories (inc/life.php)
+		'skrine_life'        => array(
+			'plural'   => 'Life at Skrine',
+			'singular' => 'Story',
+			'icon'     => 'dashicons-welcome-learn-more',
+			'supports' => array( 'title', 'editor', 'thumbnail', 'revisions' ),
+			'notes'    => array(
+				'title'     => 'The talk\'s or story\'s title. The date is the "Published on" date in the Publish box (click Edit beside it to change it). Its page lists the newest first; the newest is featured at the top unless another story is ticked "Featured".',
+				'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading.',
+				'thumbnail' => 'The featured image: on the story\'s card and at the top of its page (shown whole there). Landscape, at least 1200 × 630 px (talk posters: 1200 × 627), JPG under 500 KB. Set "Photo position" below for the cards.',
+			),
+		),
 		'skrine_person'      => array(
 			'plural'   => 'People',
 			'singular' => 'Person',
@@ -220,6 +232,8 @@ function skrine_fields( $type ) {
 		'skrine_archive'     => skrine_archive_fields(),
 		// sectors: inc/sectors.php
 		'skrine_sector'      => skrine_sector_fields(),
+		// Life at Skrine stories (Professional Development talks …): inc/life.php
+		'skrine_life'        => skrine_life_fields(),
 	);
 	return isset( $f[ $type ] ) ? $f[ $type ] : array();
 }
@@ -288,6 +302,9 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 		case 'skrine_event':
 			// its own page (event.html?e=…, js/event-page.js)
 			return home_url( 'event.html?e=' . rawurlencode( skrine_slugify( $post->post_title ) ) );
+		case 'skrine_life':
+			// its own page (life-story.html?n=…, js/life-story.js)
+			return home_url( 'life-story.html?n=' . rawurlencode( skrine_life_slug( $post ) ) );
 		case 'skrine_deal':
 			return home_url( '/#deals' );
 		case 'skrine_job':
@@ -325,7 +342,9 @@ add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// (news too: the write-up, its tag, photos and preview on one page, inc/news-tools.php)
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event' ), true ) ? false : $use;
 	// (archive items too: the text, then its details, on one page)
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive' ), true ) ? false : $use;
+	// (Life at Skrine stories too: the write-up, then section, photo position and gallery, on one page)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -544,6 +563,16 @@ function skrine_focus_attrs( $type ) {
 			),
 			'note'   => 'At the top of the story and on the News & Events cards the photo is shown whole, so nothing is cut there.',
 			'min'    => array( 1600, 900 ),
+		),
+		// measured on the section pages: Professional Development's cards are poster-shaped (1200 × 627), the others 16:10
+		'skrine_life' => array(
+			'shapes' => array(
+				array( 1200, 627, 160, 'Talk card (Professional Development)' ),
+				array( 16, 10, 130, 'Story card (other sections)' ),
+				array( 411, 213, 120, '"More stories" card' ),
+			),
+			'note'   => 'At the top of the story\'s own page the photo is shown whole, so nothing is cut there.',
+			'min'    => array( 1200, 630 ),
 		),
 	);
 	if ( ! isset( $set[ $type ] ) ) {

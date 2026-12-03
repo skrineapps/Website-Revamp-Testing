@@ -50,6 +50,8 @@ function skrine_item_pages() {
 		'practice-area-v2' => array( 'area', 'skrine_practice' ),
 		// and each sector
 		'sector-v2'        => array( 'sector', 'skrine_sector' ),
+		// and each Life at Skrine story, e.g. a Professional Development talk (inc/life.php)
+		'life-story'       => array( 'n', 'skrine_life' ),
 	);
 }
 
@@ -71,6 +73,9 @@ function skrine_item_map( $type ) {
 				if ( in_array( skrine_meta( $p->ID, 'group' ), array( 'partners', 'consultants' ), true ) ) {
 					$map[ skrine_person_slug( $p->post_title ) ] = $p->ID;
 				}
+			} elseif ( $type === 'skrine_life' ) {
+				// every story has a page, by its own address (inc/life.php)
+				$map[ skrine_life_slug( $p ) ] = $p->ID;
 			} elseif ( $type === 'skrine_event' ) {
 				// every event has a page, with or without a write-up
 				$map[ skrine_slugify( $p->post_title ) ] = $p->ID;

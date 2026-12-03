@@ -462,6 +462,10 @@ function skrine_home_clean_list( $json, $schema ) {
 				case 'select':
 					$row[ $k ] = isset( $f[2][ $v ] ) ? $v : key( $f[2] );
 					break;
+				case 'focus':
+					// a photo's focal point, "x% y%" (empty = the middle)
+					$row[ $k ] = preg_match( '/^\d{1,3}% \d{1,3}%$/', trim( $v ) ) ? trim( $v ) : '';
+					break;
 				default:
 					$row[ $k ] = sanitize_text_field( $v );
 			}

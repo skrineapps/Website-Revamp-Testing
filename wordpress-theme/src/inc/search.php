@@ -24,6 +24,8 @@ add_action( 'wp_head', function () {
 			'SKRINE_NEWS_FULL'    => skrine_data_url( 'news', 'news-full-data.js' ),
 			'SKRINE_PUBLICATIONS' => skrine_data_url( 'publications', 'publications-data.js' ),
 			'SKRINE_JOBS'         => skrine_data_url( 'jobs', 'jobs-data.js' ),
+			// Life at Skrine stories (inc/life.php)
+			'SKRINE_LIFE'         => skrine_data_url( 'life', 'life-data.js' ),
 		),
 	);
 	echo '<script>window.SKRINE_SEARCH = ' . wp_json_encode( $cfg, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . ";</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput

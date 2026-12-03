@@ -77,6 +77,48 @@ design's content (`content/india-desk-defaults.json`, from `india-desk.html` via
 | **Legal & regulatory alerts** | Small label, heading, the alerts (title, date, link; sorted newest first) |
 | **Contact band** | Small label and heading |
 
+## Professional Development: Appearance > Customize > Professional Development
+
+Every text and photo on the page is editable; the breadcrumb and the "01 / 04" chapter mark are part of the design.
+Shortcuts: **Skrine > Professional Development**, or the button on the page's edit screen. Fields start with the
+design's content (`content/professional-development-defaults.json`, from `professional-development.html` via
+`tools/pd-editable.js`), so the page looks exactly as designed until something is changed.
+
+| Section | What can be edited |
+|---|---|
+| **Top of the page** | Title, the line under it, the **banner photo**, the **pinned photo** and its caption |
+| **Our programme** | The **photo** (and its description for screen readers), the **committee head** (chosen from People; their photo in People is used, or choose one), the small label and line beside them, small label, heading, write-up |
+| **Three pillars** | Small label, heading, the pillars (heading + text; add, remove, reorder; four sit in one row) |
+| **Recent talks** | Small label and heading. The talks themselves: **Life at Skrine** (below) |
+| **Explore more** | Small label, heading, the cards (photo, page name, red line, link; they tilt by themselves) |
+| **Join us panel** | Small label, heading, text, both buttons (label + link; an empty label hides the button) |
+
+- **Photo position (focal point):** under every photo, click the part that must stay in view; small previews show
+  how the page crops it (banner on laptop and phone, the 4:3 frames, the circle). An empty photo keeps the design's.
+- **Headings** keep the design's styling: put `*stars*` round the word in red italics (e.g. `Recent *talks*`) or on
+  the brush stroke (e.g. `How we keep *growing*`); each heading's help says which. In paragraphs, `**two stars**` is bold.
+
+## Life at Skrine (wp-admin → Life at Skrine)
+
+The **Recent talks** on Professional Development, and the stories on Skrine Dragons, Sports & Social, Social
+Responsibility and the Skrine Awards. Each story has its own page (`life-story.html?n=<its address>`) with its own
+SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
+(`seed/life.json`). The pages are drawn by the design's scripts (`js/life.js`, `js/life-story.js`), as before.
+
+| On the site | Edit in the story |
+|---|---|
+| Title, date | Title, and "Published on" in the Publish box. Each page lists its stories newest first |
+| Which page it is on | **Section** (Professional Development, Skrine Dragons, …). Life at Skrine lists can be filtered by section |
+| The story at the top ("Latest") | Automatic: the **newest** story. Tick **Featured** to put another one there instead |
+| Card photo, and the photo at the top of its page | **Featured image** (landscape, at least 1200 × 630 px; talk posters 1200 × 627) and **Photo position** for the cards (previews show the talk card, the other sections' cards and "More stories"). At the top of the page it is shown whole |
+| Write-up | The text editor ("Heading 2" gives a section heading) |
+| Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos** (YouTube embed addresses, one per line) |
+| Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
+
+Add a talk from the **Recent talks** section of the Customizer ("add a talk") or Life at Skrine → Add New with the
+section Professional Development. Until the import has run, the pages use the design's own `js/life-data.js` and
+`js/life-full-data.js`.
+
 ## Practice Areas (wp-admin → Practice Areas)
 
 One entry per practice area. **Add New** creates a practice area: its tile appears on the Practice Areas page
@@ -184,7 +226,7 @@ design's own scripts, from this content.
 
 Every field that names Skrine people is a dropdown of everyone in **People**: Key Contacts, deal lawyers,
 alert / publication authors, news people, event speakers (wp-admin), and the home page's ranked lawyers and
-award names and the China / India Desk teams (Customizer). Someone not in People can't be added: add them to
+award names, the China / India Desk teams and Professional Development's committee head (Customizer). Someone not in People can't be added: add them to
 People first. Names saved earlier that aren't in People (e.g. from the import) stay, marked "Not in People",
 until an editor removes them. A short form of a name ("Claudia Cheah") counts as the person it belongs to.
 
@@ -233,7 +275,7 @@ The "Also coming up" cards under each event are the next three events.
 | Page / content | Edit in |
 |---|---|
 | **Alerts** list page and each alert's page | **Alerts** menu: title, article (headings become "On this page"), summary, topic, series label, practice, authors, footnotes, optional photo |
-| Publications, News, Upcoming Events, People, Jobs | Their own menus (News and Upcoming Events: see above) |
+| Publications, News, Upcoming Events, People, Jobs, Life at Skrine stories | Their own menus (News, Upcoming Events and Life at Skrine: see above) |
 | Other pages' wording | Pages > (page) > Edit: one Custom HTML block per section |
 | Menu | Appearance > Menus |
 | Footer | Appearance > Customize |

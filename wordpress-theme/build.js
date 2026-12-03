@@ -10,6 +10,8 @@
 // - content/our-story-defaults.json: Our Story's values section as designed (Appearance → Customize → Our Story)
 // - content/china-desk-defaults.json: the China Desk's content as designed (Appearance → Customize → China Desk)
 // - content/india-desk-defaults.json: the India Desk's content as designed (Appearance → Customize → India Desk)
+// - content/professional-development-defaults.json: Professional Development as designed (Appearance → Customize →
+//   Professional Development); its talks are seed/life.json (Life at Skrine in wp-admin)
 // - content/practice-base.json + seed/practices.json: practice areas (Practice Areas in wp-admin; tools/practice-seed.js)
 // - seed/*.json: alerts, publications, news, deals and the images for Skrine → Import
 // - inc/pages.php, inc/topic-map.php: generated lists; everything else is copied from src/
@@ -20,6 +22,7 @@ const homeEditable = require("./tools/home-editable.js");
 const storyEditable = require("./tools/story-editable.js");
 const chinaDeskEditable = require("./tools/china-desk-editable.js");
 const indiaDeskEditable = require("./tools/india-desk-editable.js");
+const pdEditable = require("./tools/pd-editable.js");
 const practiceSeed = require("./tools/practice-seed.js");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -72,6 +75,24 @@ patch("spotlight-options.js", [
   ['var ROOT = "new%20design/";', 'var ROOT = "";'],
   ["return window.SkrineTopicImage ? ROOT", "if (a.image) return a.image;\n    return window.SkrineTopicImage ? ROOT"],
   ['function pubCover(p) { return ROOT + "images/publications/"', 'function pubCover(p) { if (/^(https?:)?\\/\\//.test(p.cover)) return p.cover; return ROOT + "images/publications/"'],
+]);
+
+// Life at Skrine section pages (Professional Development's "Recent talks" …): a story ticked "Featured" in wp-admin
+// is featured instead of the newest, and each card keeps its photo position (inc/life.php)
+patch("life.js", [
+  ["  var first = items[0];",
+   "  var first = items.filter(function (x) { return x.featured; })[0] || items[0];\n" +
+   "  function pos(it) { return it.focus ? ' style=\"object-position: ' + esc(it.focus) + '\"' : \"\"; }"],
+  ["'<img src=\"' + esc(first.image) + '\" alt=\"\">'", "'<img src=\"' + esc(first.image) + '\" alt=\"\"' + pos(first) + '>'"],
+  ["items.slice(1).map(", "items.filter(function (x) { return x !== first; }).map("],
+  ["'<img src=\"' + esc(it.image) + '\" alt=\"\" loading=\"lazy\">'", "'<img src=\"' + esc(it.image) + '\" alt=\"\" loading=\"lazy\"' + pos(it) + '>'"],
+]);
+// a story's page: the featured image at the top (hero), and photos from the Media Library (full addresses)
+patch("life-story.js", [
+  ['  var IMG = "images/life/";', '  var IMG = "images/life/";\n  function pic(g) { return /^(https?:)?\\/\\//.test(g) ? g : IMG + g; }'],
+  ["var heroSrc = D.gallery.length ? IMG + D.gallery[0] : D.image;", "var heroSrc = D.hero || (D.gallery.length ? pic(D.gallery[0]) : D.image);"],
+  ["img.src = IMG + g;", "img.src = pic(g);"],
+  ["lbImg.src = IMG + D.gallery[cur];", "lbImg.src = pic(D.gallery[cur]);"],
 ]);
 
 /* ---------- design data (for the seeds) ---------- */
@@ -134,6 +155,8 @@ const DATA_SETS = {
   practices: ["practice-data-v2.js"],
   // the Archive's sections and their articles (inc/archive.php)
   archive: ["archive-collections.js", "archive-data/index.js"],
+  // Life at Skrine stories: the Professional Development talks and the other sections' stories (inc/life.php)
+  life: ["life-data.js", "life-full-data.js"],
 };
 const pageMeta = {};
 function shellFor(html, slug) {
@@ -237,6 +260,13 @@ function buildPage(file, slug, isHome) {
     const ed = indiaDeskEditable(inner);
     inner = ed.html;
     write("content/india-desk-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
+  }
+  if (slug === "professional-development") {
+    // Professional Development: Appearance → Customize → Professional Development (inc/pd-settings.php);
+    // its talks are Life at Skrine stories (inc/life.php)
+    const ed = pdEditable(inner);
+    inner = ed.html;
+    write("content/professional-development-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
   }
   if (slug === "practice-area-v2") {
     // the page's text printed for search engines (inc/practices.php); the design's script replaces it
@@ -452,7 +482,25 @@ const jobs = JW.SKRINE_JOBS.map((j, i) => {
   };
 });
 
-for (const r of [...alerts, ...news]) for (const m of (r.body || "").matchAll(/(?<![\w./-])images\/[^"'\s)&<>?]+/g)) img(decodeURIComponent(m[0]));
+// Life at Skrine stories (Professional Development talks, Skrine Dragons, Sports & Social, Social Responsibility,
+// Skrine Awards): js/life-full-data.js, one post each. Featured image: the first gallery photo (the list photo is
+// the same picture, smaller), else the list photo. Stories with a page but not in their section's list stay
+// unlisted ("Hide from the list"), so the pages look as before.
+const LW = {};
+vm.runInNewContext(read(path.join(ND, "js/life-data.js")) + read(path.join(ND, "js/life-full-data.js")), { window: LW });
+const lifeListed = new Set(Object.values(LW.SKRINE_LIFE).flat().map((x) => x.slug));
+const lifeCard = {};
+for (const it of Object.values(LW.SKRINE_LIFE).flat()) lifeCard[it.slug] = it.image;
+const life = Object.values(LW.SKRINE_LIFE_FULL).map((f) => ({
+  key: f.slug, slug: f.slug, title: f.title, date: f.date,
+  image: (f.gallery.length && img("images/life/" + f.gallery[0])) || img(lifeCard[f.slug] || f.image || ""),
+  gallery: f.gallery.map((g) => img("images/life/" + g)).filter(Boolean),
+  body: (f.body || []).join("\n"),
+  meta: { section: f.section, videos: (f.videos || []).join("\n"), unlisted: lifeListed.has(f.slug) ? "" : "1", featured: "" },
+}));
+if (life.length < 10) throw new Error("life data format changed");
+
+for (const r of [...alerts, ...news, ...life]) for (const m of (r.body || "").matchAll(/(?<![\w./-])images\/[^"'\s)&<>?]+/g)) img(decodeURIComponent(m[0]));
 
 write("seed/people.json", JSON.stringify(people));
 write("seed/alerts.json", JSON.stringify(alerts));
@@ -460,6 +508,7 @@ write("seed/publications.json", JSON.stringify(publications));
 write("seed/news.json", JSON.stringify(news));
 write("seed/deals.json", JSON.stringify(deals));
 write("seed/jobs.json", JSON.stringify(jobs));
+write("seed/life.json", JSON.stringify(life));
 // practice areas: one post each (Practice Areas in wp-admin); sectors and the other disputes pages stay as data for now
 const PR = practiceSeed(ND);
 write("seed/practices.json", JSON.stringify(PR.seeds));
@@ -503,8 +552,8 @@ write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
-Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals and Jobs are edited in wp-admin; the home page in Appearance → Customize → Home page (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.2.0
+Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs and Life at Skrine stories are edited in wp-admin; the home page in Appearance → Customize → Home page (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
+Version: 2.3.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine
@@ -512,5 +561,6 @@ Text Domain: skrine
 /* All styling lives in /css; each page template loads what it needs. */
 `);
 
+console.log(`life at skrine: ${life.length} stories (${life.filter((x) => x.meta.section === "development").length} talks) · ${life.reduce((a, x) => a + x.gallery.length, 0)} gallery photos`);
 console.log(`pages ${pages.length + 1} · alerts ${alerts.length} (${alerts.filter((a) => a.body).length} full) · publications ${publications.length} · news ${news.length} (${news.filter((n) => n.body).length} full) · deals ${deals.length} · jobs ${jobs.length}`);
 console.log(`media to import: ${mediaList.length} · missing images: ${[...media].length - mediaList.length}`);

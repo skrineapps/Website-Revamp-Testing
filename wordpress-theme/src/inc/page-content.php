@@ -14,7 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
    (inc/home-settings.php, inc/story-settings.php, inc/china-desk-settings.php): their page content is not used */
 function skrine_customizer_pages() {
 	// return array( 'home', 'our-story' );
-	return array( 'home', 'our-story', 'china-desk', 'india-desk' );
+	// return array( 'home', 'our-story', 'china-desk', 'india-desk' );
+	// (+ Professional Development: inc/pd-settings.php)
+	return array( 'home', 'our-story', 'china-desk', 'india-desk', 'professional-development' );
 }
 
 function skrine_page_post( $slug ) {

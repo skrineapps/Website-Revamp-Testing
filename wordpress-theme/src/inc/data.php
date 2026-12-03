@@ -405,6 +405,10 @@ function skrine_build_set( $set ) {
 		case 'practices':
 			// same shape as js/practice-data-v2.js (inc/practices.php)
 			return array( 'SKRINE_CAPABILITIES_V2' => skrine_practices_data() );
+
+		case 'life':
+			// same shape as js/life-data.js and js/life-full-data.js (inc/life.php)
+			return skrine_life_data();
 	}
 	return array();
 }
@@ -515,6 +519,7 @@ function skrine_set_types() {
 		'jobs'         => 'skrine_job',
 		'practices'    => 'skrine_practice',
 		'archive'      => 'skrine_archive',
+		'life'         => 'skrine_life',
 	);
 }
 
