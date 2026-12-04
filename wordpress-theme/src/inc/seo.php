@@ -139,8 +139,10 @@ function skrine_meta_description() {
 		$meta = skrine_page_meta();
 		$d    = isset( $meta[ $slug ] ) ? $meta[ $slug ][1] : get_bloginfo( 'description' );
 	}
-	$d = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( (string) $d, ENT_QUOTES, 'UTF-8' ) ) ) );
-	return mb_strlen( $d ) > 300 ? rtrim( mb_substr( $d, 0, 297 ) ) . '…' : $d;
+	// $d = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( html_entity_decode( (string) $d, ENT_QUOTES, 'UTF-8' ) ) ) );
+	// return mb_strlen( $d ) > 300 ? rtrim( mb_substr( $d, 0, 297 ) ) . '…' : $d;
+	// (Google shows about 160 characters: cut there, at a word — inc/seo-keywords.php)
+	return skrine_seo_trim( $d, 160 );
 }
 
 // without an SEO plugin: the design's home title, and a description on every page

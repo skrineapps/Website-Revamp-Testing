@@ -412,6 +412,42 @@ adjustments the build makes to the theme's copies of the scripts are in `build.j
 home.js path fixes) and `tools/js-patches.json`; the build stops if a script has changed so a fix no longer fits.
 The home page's editable spots are found in `index.html` by `tools/home-editable.js`.
 
+## SEO keywords (Skrine → SEO keywords, with Rank Math)
+
+`inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the
+27 practice areas (with Dispute Resolution and its areas) and the 11 sectors. It is put into each item's Rank Math
+box at the end of **Skrine → Import**, and again whenever a practice area, sector, partner or consultant profile,
+alert or job is published:
+
+- **Only empty boxes are filled.** Anything typed in Rank Math is kept.
+- New practice areas and sectors get "<title> lawyers Malaysia" and "<title> Lawyers in Malaysia | Skrine".
+- Partners and consultants get their name ("<name>", "<name> Skrine") and "<name> | Partner | Skrine".
+- Alerts get their practice areas as topics, e.g. "employment law Malaysia". With no practice area chosen, the box is
+  left for the writer.
+- Jobs get "<title> job Kuala Lumpur".
+- The disputes pages (`practice-area-v2.html?disputes=…`) have no Rank Math box: their title is the disputes title
+  ("Banking and Finance Disputes in Malaysia | Skrine") and their description is the first paragraph of the
+  disputes Overview.
+- Descriptions that are left empty come from the item (the Overview's first paragraph, the alert's summary),
+  cut to 160 characters at a word.
+
+**Skrine → SEO keywords** lists the plan and what is in Rank Math now, and has a button to fill the empty boxes
+again or to put the plan back. To change the plan for everyone, edit `inc/seo-keywords.php` and rebuild.
+
+**Alerts** (`inc/alert-seo.php`): each alert with an article has its own page, title, description and Rank Math box.
+Its title and text are also printed into the page, so it can be read without JavaScript (search engines, AI tools,
+link previews), and the Alerts page prints every alert as a plain dated list. The design's scripts replace both, so
+the pages look the same. Each alert also carries Article structured data: its dates, its authors (only people still
+at Skrine, linked to their profiles), its practice areas and Skrine as publisher. With Rank Math this replaces Rank
+Math's own Article, which would name the WordPress user who posted it.
+
+**News** (`inc/news-seo.php`) works the same way. Each story's title, date, tag, featured people, photo and text are
+printed into `news.html?n=…`, and News & Events prints every story as a plain dated list. Each story carries
+NewsArticle structured data, with Skrine as author and the people it features who are still at Skrine.
+
+The wording avoids "leading", "best", "top" and the like (the Legal Profession (Publicity) Rules 2001 limit
+self-praise).
+
 ## Build
 
 ```powershell

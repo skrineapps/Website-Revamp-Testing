@@ -308,6 +308,30 @@ function buildPage(file, slug, isHome) {
     if (!re.test(inner)) throw new Error(slug + ": container not found");
     inner = inner.replace(re, "$1" + (slug === "sector-v2" ? "[skrine_sector_page]" : "[skrine_sector_index]") + "$2");
   }
+  if (slug === "alert") {
+    // the alert's title and text printed for reading without JavaScript (inc/alert-seo.php); alert-page.js replaces them
+    const t = /(<h1 class="ar-title" id="arTitle">)(<\/h1>)/, b = /(<article class="ar-body" id="arBody" aria-labelledby="arTitle">)(<\/article>)/;
+    if (!t.test(inner) || !b.test(inner)) throw new Error("alert: title or body not found");
+    inner = inner.replace(t, "$1[skrine_alert_title]$2").replace(b, "$1[skrine_alert_body]$2");
+  }
+  if (slug === "alerts") {
+    // every alert as a plain dated list (inc/alert-seo.php); alerts.js replaces it with the cards
+    const re = /(<div id="alertList">)(<\/div>)/;
+    if (!re.test(inner)) throw new Error("alerts: list not found");
+    inner = inner.replace(re, "$1[skrine_alert_index]$2");
+  }
+  if (slug === "news") {
+    // the story's title and text printed for reading without JavaScript (inc/news-seo.php); news-page.js replaces them
+    const t = /(<h1 class="ar-title" id="nwTitle">)(<\/h1>)/, b = /(<article class="ar-body nw-body" id="nwBody" aria-labelledby="nwTitle">)(<\/article>)/;
+    if (!t.test(inner) || !b.test(inner)) throw new Error("news: title or body not found");
+    inner = inner.replace(t, "$1[skrine_news_title]$2").replace(b, "$1[skrine_news_body]$2");
+  }
+  if (slug === "news-events") {
+    // every story as a plain dated list (inc/news-seo.php); news-events.js replaces it with the cards
+    const re = /(<div class="ne-grid" id="neGrid">)(<\/div>)/;
+    if (!re.test(inner)) throw new Error("news-events: grid not found");
+    inner = inner.replace(re, "$1[skrine_news_index]$2");
+  }
   if (slug === "capabilities-v2") {
     // every practice area as a plain link list for search engines; the tiles replace it
     const re = /(<div class="pa-grid" id="paGridV2" role="list">)(<\/div>)/;
@@ -593,7 +617,7 @@ Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.6.0
+Version: 2.7.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

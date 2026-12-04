@@ -239,6 +239,10 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 		}
 		if ( $step === 'pages' ) {
 			update_option( 'skrine_import_done', 1 );
+			// everything is in: fill the empty Rank Math boxes with the keyword plan (inc/seo-keywords.php)
+			if ( function_exists( 'skrine_seo_fill_all' ) ) {
+				skrine_seo_fill_all( false );
+			}
 		}
 		skrine_bump_data();
 	}

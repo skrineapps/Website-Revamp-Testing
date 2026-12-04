@@ -23,6 +23,9 @@
  * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
  * inc/forms.php          Contact enquiries and Subscribe (Forms menu), email sending / SMTP settings
  * inc/seo.php            titles, descriptions, canonical links, sitemaps (with or without an SEO plugin)
+ * inc/seo-keywords.php   the keyword plan: fills the Rank Math boxes, Skrine → SEO keywords
+ * inc/alert-seo.php      alerts for search engines: text without JavaScript, Article structured data
+ * inc/news-seo.php       news stories for search engines: the same, with NewsArticle structured data
  * inc/redirects.php      redirects from the old site's addresses, Skrine → Settings
  * inc/search.php         site search: where the search page and the latest content are
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
@@ -41,7 +44,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.3.0' ); // 2.3.0: Professional Development (Customizer), Life at Skrine stories, photo focal points in the Customizer
 // define( 'SKRINE_VERSION', '2.4.0' ); // 2.4.0: Careers (Customizer), jobs can be hidden
 // define( 'SKRINE_VERSION', '2.5.0' ); // 2.5.0: Skrine Dragons (Customizer); the Life at Skrine pages share one set of code
-define( 'SKRINE_VERSION', '2.6.0' ); // 2.6.0: Sports & Social (Customizer); story videos from any YouTube link
+// // define( 'SKRINE_VERSION', '2.6.0' ); // 2.6.0: Sports & Social (Customizer); story videos from any YouTube link
+define( 'SKRINE_VERSION', '2.7.0' ); // 2.7.0: SEO keyword plan pre-filled into Rank Math (inc/seo-keywords.php)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -70,6 +74,9 @@ require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';
 require get_template_directory() . '/inc/forms.php';
 require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/seo-keywords.php';   // after seo.php
+require get_template_directory() . '/inc/alert-seo.php';      // after seo-keywords.php
+require get_template_directory() . '/inc/news-seo.php';       // after seo-keywords.php
 require get_template_directory() . '/inc/redirects.php';
 require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
