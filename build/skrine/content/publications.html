@@ -1,0 +1,72 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Insights</p>
+  <h1 class="page-title">Publications</h1>
+  <p class="page-intro">Chapters and guides written by our lawyers for leading international legal publications — Lexology, Chambers, ICLG and more.</p>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="pub-spotlight reveal" id="pubSpotlight" aria-label="Latest publication"></section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="alerts-toolbar" id="browse">
+  <label class="alerts-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="pubSearch" placeholder="Search publications" aria-label="Search publications by title, author or publisher" autocomplete="off">
+  </label>
+
+  <div class="topic-filter" data-filter="topic">
+    <button type="button" class="topic-toggle" aria-expanded="false">
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+      <span>Topic:</span> <strong class="topic-current">All topics</strong>
+      <i class="fa-solid fa-chevron-down topic-caret" aria-hidden="true"></i>
+    </button>
+    <div class="topic-panel" hidden>
+      <p class="topic-panel-title">Filter by topic</p>
+      <div class="topic-chips"></div>
+    </div>
+  </div>
+
+  <div class="topic-filter" data-filter="publisher">
+    <button type="button" class="topic-toggle" aria-expanded="false">
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+      <span>Publisher:</span> <strong class="topic-current">All publishers</strong>
+      <i class="fa-solid fa-chevron-down topic-caret" aria-hidden="true"></i>
+    </button>
+    <div class="topic-panel" hidden>
+      <p class="topic-panel-title">Filter by publisher</p>
+      <div class="topic-chips"></div>
+    </div>
+  </div>
+
+  <label class="year-select">
+    <span class="sr-only">Year</span>
+    <select id="pubYear" aria-label="Filter by year"><option value="">All years</option></select>
+    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+  </label>
+
+  <p class="alerts-results" id="pubResults" aria-live="polite"></p>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div id="pubList"></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="alerts-empty" id="pubEmpty" hidden>
+  <i class="fa-regular fa-face-meh" aria-hidden="true"></i>
+  <p>No publications match your search.</p>
+  <button type="button" class="btn btn--outline" id="pubReset">Show all publications</button>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<noscript><p class="page-intro">Please enable JavaScript to view the publications.</p></noscript>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="archive-cta reveal">Looking for older publications? <a href="archive.html?type=pub">Browse the archive <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+<!-- /wp:html -->

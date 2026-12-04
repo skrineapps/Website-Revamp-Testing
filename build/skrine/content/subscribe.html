@@ -1,0 +1,63 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Insights</p>
+  <h1 class="page-title">Subscribe</h1>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="sub-layout">
+  <div class="sub-intro reveal">
+    <p>Skrine publishes regular communications and updates on legal issues across a wide variety of practice areas. These communications and updates are intended to provide general information and are not to be taken as legal advice.</p>
+    <p>If you have an interest in receiving these email updates, please subscribe here.</p>
+    <ul class="sub-points">
+      <li>Legal alerts on new laws, regulations and decisions</li>
+      <li>Transaction news and firm announcements</li>
+      <li>Unsubscribe at any time from any email</li>
+    </ul>
+  </div>
+
+  <div class="reveal">
+    
+    <form class="ct-form sub-card" id="subscribeForm" novalidate>
+      <div class="ct-row">
+        <div class="ct-field">
+          <input type="text" id="s-first" name="first_name" placeholder=" " autocomplete="given-name" required>
+          <label for="s-first">First name <b aria-hidden="true">*</b></label>
+        </div>
+        <div class="ct-field">
+          <input type="text" id="s-last" name="last_name" placeholder=" " autocomplete="family-name" required>
+          <label for="s-last">Last name <b aria-hidden="true">*</b></label>
+        </div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-field">
+          <input type="text" id="s-company" name="company" placeholder=" " autocomplete="organization">
+          <label for="s-company">Company</label>
+        </div>
+        <div class="ct-field">
+          <input type="email" id="s-email" name="email" placeholder=" " autocomplete="email" required>
+          <label for="s-email">Email address <b aria-hidden="true">*</b></label>
+        </div>
+      </div>
+
+      <label class="ct-consent">
+        <input type="checkbox" name="pdpa" value="1" required>
+        <span class="ct-check" aria-hidden="true"></span>
+        <span>By ticking this box, I agree that I have read Skrine's <a href="pdpa-notice.html">Personal Data Protection Notice</a> and consent to the processing of my personal data in accordance with the Notice.</span>
+      </label>
+
+      <p class="ct-error" id="subscribeError" role="alert" hidden></p>
+      <div class="ct-submit-row">
+        <button type="submit" class="btn btn--solid">Subscribe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </form>
+
+    <div class="sub-done" id="subscribeDone" tabindex="-1" role="status" hidden>
+      <i class="fa-solid fa-check" aria-hidden="true"></i>
+      <h2>Thank you for subscribing</h2>
+      <p>You will receive Skrine's legal updates by email.</p>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->

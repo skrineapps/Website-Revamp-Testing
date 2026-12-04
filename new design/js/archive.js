@@ -22,7 +22,8 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   // same slug rule as js/news-events.js / js/article-common.js
   function slugify(s) {
-    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+    // (Chinese titles gave an empty address) return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
   }
 
   var NEWS_FULL = window.SKRINE_NEWS_FULL || {};

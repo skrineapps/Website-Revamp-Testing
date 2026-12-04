@@ -1,0 +1,130 @@
+/* =========================================================
+   SKRINE — One upcoming event (event.html, js/event-page.js)
+   Builds on the home page's Upcoming Events pieces (.ev-when, .ev-date, .ev-tags,
+   .ev-chip in style.css) and the news story layout (.nw-layout, .nw-side, .nw-facts
+   in article.css).
+   ========================================================= */
+
+/* ---------- head: date panel + the event at a glance ---------- */
+.evp-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  margin-bottom: clamp(32px, 4vw, 52px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+.evp-when { justify-content: flex-end; min-height: 100%; }
+.evp-when .ev-date b { font-size: clamp(72px, 7vw, 112px); }
+.evp-intro { padding: clamp(26px, 3.4vw, 52px); min-width: 0; }
+.evp-title { margin: 16px 0 0; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.16; }
+.evp-info { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 0; padding: 0; list-style: none; }
+.evp-info li { display: inline-flex; align-items: baseline; gap: 9px; font-weight: 700; font-size: 15px; color: var(--ink); }
+.evp-info i { color: var(--red); width: 14px; text-align: center; }
+.evp-lede { margin: 18px 0 0; max-width: 64ch; font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
+.evp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.evp-actions .btn i.fa-calendar-plus, .evp-card-actions .btn i.fa-calendar-plus { margin-right: 2px; }
+
+/* the photo, when there is one: shown whole, a little shorter than a news photo */
+.evp-hero .nw-hero-frame { aspect-ratio: 2.6 / 1; }
+
+/* ---------- sections ---------- */
+.evp-main-col { min-width: 0; }
+.evp-section + .evp-section { margin-top: clamp(40px, 4.4vw, 60px); }
+.evp-h {
+  position: relative;
+  margin: 0 0 20px;
+  padding-top: 18px;
+  font: 700 clamp(21px, 1.8vw, 26px)/1.3 var(--font-display);
+  color: var(--ink);
+}
+.evp-h::before { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 3px; background: var(--red); }
+.evp-body > :first-child { margin-top: 0; }
+
+/* what you'll take away: numbered rows */
+.evp-take { margin: 0; padding: 0; list-style: none; counter-reset: take; border-top: 1px solid var(--grey-100); }
+.evp-take li {
+  counter-increment: take;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--grey-100);
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.evp-take li::before { content: counter(take, decimal-leading-zero); font: 700 15px/1.6 var(--font-display); color: var(--red); }
+
+/* speakers: the people chips, a little larger */
+.evp-speakers { display: flex; flex-wrap: wrap; gap: 12px; }
+.evp-speaker { padding: 10px 26px 10px 10px; }
+.evp-speaker .ar-avatar { width: 56px; height: 56px; font-size: 18px; }
+.evp-speaker .ar-person-name { font-size: 16px; }
+
+/* ---------- side panel ---------- */
+.evp-card { border-radius: 0 0 14px 14px; background: var(--white); box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.35); }
+.evp-card .evp-facts { box-shadow: none; border-radius: 0; }
+.evp-facts dd { max-width: 62%; }
+.evp-card-actions { display: grid; gap: 10px; padding: 6px 20px 20px; }
+.evp-wide { justify-content: center; width: 100%; }
+
+/* ---------- also coming up ---------- */
+.evp-next { margin-top: clamp(56px, 6vw, 88px); }
+.evp-next-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.evp-next-card {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.evp-next-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.evp-next-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.evp-next-text small { font: 700 11.5px var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+.evp-next-title { font: 700 16px/1.35 var(--font-display); transition: color 0.2s; }
+.evp-next-text em { font: normal 400 13px/1.5 var(--font-body); color: var(--ink-soft); }
+.evp-next-go { margin-top: 4px; color: var(--grey-500); transition: transform 0.3s var(--ease), color 0.3s; }
+.evp-next-card:hover .evp-next-title { color: var(--red); }
+.evp-next-card:hover .evp-next-go { color: var(--red); transform: translateX(3px); }
+
+/* ---------- not on the calendar ---------- */
+.evp-missing { display: grid; justify-items: start; gap: 4px; }
+.evp-missing .page-title { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; }
+.evp-missing .page-intro { max-width: 60ch; }
+.evp-missing[hidden], .evp-section[hidden], .evp-next[hidden] { display: none; }
+.evp-missing .ne-up-empty-icon { margin-bottom: 18px; }
+.evp-missing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.evp-missing-actions .btn { margin-top: 24px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .evp-next-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  /* the header already gives the date, time, place and buttons: the details card follows the speakers */
+  .evp-side { order: 0; }
+  .evp-head { grid-template-columns: minmax(0, 1fr); }
+  .evp-when { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .evp-when .ev-next { flex-basis: 100%; }
+  .evp-when .ev-date { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .evp-when .ev-date b { font-size: 64px; margin-bottom: 0; }
+  .evp-when .ev-date small { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .evp-actions .btn { flex: 1 1 100%; justify-content: center; }
+  .evp-hero .nw-hero-frame { aspect-ratio: 4 / 3; }
+  .evp-take li { grid-template-columns: 34px minmax(0, 1fr); font-size: 15.5px; }
+  .evp-facts dd { max-width: 58%; }
+}
+
+@media print {
+  .evp-actions, .evp-card-actions, .evp-next { display: none !important; }
+}

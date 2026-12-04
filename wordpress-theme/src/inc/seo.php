@@ -100,7 +100,8 @@ add_filter( 'request', function ( $qv ) {
 		return $qv;
 	}
 	list( $param, $type ) = $pages[ $qv['pagename'] ];
-	$slug = isset( $_GET[ $param ] ) ? sanitize_title( wp_unslash( $_GET[ $param ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	// $slug = isset( $_GET[ $param ] ) ? sanitize_title( wp_unslash( $_GET[ $param ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$slug = isset( $_GET[ $param ] ) ? skrine_item_key( wp_unslash( $_GET[ $param ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	if ( $slug === '' || ! skrine_type_ready( $type ) ) {
 		return $qv;
 	}
@@ -272,7 +273,8 @@ function skrine_param_canonical( $url ) {
 	$params = array( 'practice-area' => 'area', 'practice-area-v2' => 'disputes', 'sector' => 'sector', 'life-story' => 'n' );
 	$slug   = skrine_template_slug();
 	if ( $url && isset( $params[ $slug ] ) && ! empty( $_GET[ $params[ $slug ] ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		$url = add_query_arg( $params[ $slug ], sanitize_title( wp_unslash( $_GET[ $params[ $slug ] ] ) ), $url ); // phpcs:ignore WordPress.Security.NonceVerification
+		// $url = add_query_arg( $params[ $slug ], sanitize_title( wp_unslash( $_GET[ $params[ $slug ] ] ) ), $url ); // phpcs:ignore WordPress.Security.NonceVerification
+		$url = add_query_arg( $params[ $slug ], rawurlencode( skrine_item_key( wp_unslash( $_GET[ $params[ $slug ] ] ) ) ), $url ); // phpcs:ignore WordPress.Security.NonceVerification
 	}
 	return $url;
 }

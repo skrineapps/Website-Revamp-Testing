@@ -1,0 +1,125 @@
+{
+ "texts": {
+  "title": "Sports & Social",
+  "intro": "Good teams are built outside the office too. Fun is how we build our team spirit.",
+  "pin_caption": "Quiz Night 2019",
+  "programme_eyebrow": "Work hard, play together",
+  "programme_title": "Fun is *part of* how we work",
+  "programme_quote": "",
+  "programme_text": "We believe a team that enjoys time together works better together. That is why our calendar is full of trips, socials, sport and celebrations, open to **everyone in the firm**, and often to their families too.\n\nAbove all, the **Annual Dinner** is a firm tradition: the night we celebrate our culture and our heritage together, alongside Founders' Day and our firm anniversaries.",
+  "pillars_eyebrow": "On the calendar",
+  "pillars_title": "Something for *everyone*",
+  "talks_eyebrow": "Moments",
+  "talks_title": "Sports & Social *stories*",
+  "more_eyebrow": "Explore more",
+  "more_title": "More of life at *Skrine*",
+  "join_eyebrow": "Careers",
+  "join_title": "Join us and *live it*",
+  "join_text": "Lawyer, pupil, attachment student or office support: there is a place for you in the crew.",
+  "join_btn1": {
+   "label": "Find your role",
+   "url": "careers.html#join"
+  },
+  "join_btn2": {
+   "label": "Life at Skrine",
+   "url": "careers.html"
+  }
+ },
+ "images": {
+  "banner": {
+   "src": "images/careers/cover-sports-social.jpg",
+   "alt": "",
+   "focus": "50% 46%"
+  },
+  "pin": {
+   "src": "images/careers/social-quiz-2019.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "photo": {
+   "src": "images/life/socials/bowling-night.jpg",
+   "alt": "Skrine colleagues together at a bowling night",
+   "focus": ""
+  }
+ },
+ "stack": [
+  {
+   "image": "images/careers/social-bowling.jpg",
+   "caption": "Inter-house bowling",
+   "focus": ""
+  },
+  {
+   "image": "images/careers/social-quiz-2019.jpg",
+   "caption": "Quiz Night 2019",
+   "focus": ""
+  },
+  {
+   "image": "images/life/socials/2020-02-welcoming-the-year-of-the-rat.jpg",
+   "caption": "Chinese New Year, 2020",
+   "focus": ""
+  }
+ ],
+ "band": "pillars",
+ "pillars": [
+  {
+   "title": "Company trips",
+   "text": "Every two years, the whole firm travels together."
+  },
+  {
+   "title": "Family Day",
+   "text": "An annual day out with the families behind our people."
+  },
+  {
+   "title": "Lawyers' socials",
+   "text": "Quarterly get-togethers across practice groups."
+  },
+  {
+   "title": "Team-building",
+   "text": "Activities that turn colleagues into teammates."
+  },
+  {
+   "title": "Mini dragon boat races",
+   "text": "A taste of the Skrine Dragons for everyone."
+  },
+  {
+   "title": "Sports club",
+   "text": "Volleyball, netball, bowling and more."
+  },
+  {
+   "title": "Inter-floor competitions",
+   "text": "Friendly rivalry between floors, all in good fun."
+  },
+  {
+   "title": "Annual Dinner",
+   "text": "Our tradition celebrating the firm's culture and heritage."
+  }
+ ],
+ "more": [
+  {
+   "name": "Social Responsibility",
+   "caption": "Skrine for the Greater Good",
+   "link": "social-responsibility.html",
+   "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Skrine Awards",
+   "caption": "Loyalty, recognised",
+   "link": "skrine-awards.html",
+   "image": "images/careers/cover-awards.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Professional Development",
+   "caption": "Always learning",
+   "link": "professional-development.html",
+   "image": "images/careers/pd-ai.jpg",
+   "focus": ""
+  }
+ ],
+ "tilts": [
+  "-3deg",
+  "2deg",
+  "-2deg"
+ ]
+}

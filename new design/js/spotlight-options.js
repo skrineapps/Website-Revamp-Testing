@@ -48,7 +48,9 @@
   // same slug rule as js/article-common.js
   function slugify(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+      // (Chinese titles gave an empty address) .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+      // (cut at 80 before: long alert titles clashed) .replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+      .replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 140).replace(/-$/, "");
   }
   function arrow() { return ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>'; }
 

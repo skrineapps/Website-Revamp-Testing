@@ -1,0 +1,123 @@
+{
+ "texts": {
+  "lead": "The India Desk at Skrine supports cross-border trade, investment and commercial activity between Malaysia and India.",
+  "email": "indiadesk@skrine.com",
+  "contact_label": "Contact us",
+  "overview_eyebrow": "Overview",
+  "overview_title": "Who we help",
+  "overview_lede": "We work with businesses moving in both directions between Malaysia and India, with integrated legal support from first investment to dispute resolution.",
+  "counsel_title": "Working with Indian counsel",
+  "counsel_text": "Where Indian law advice is required, Skrine works closely with leading Indian law firms and professional advisers to deliver coordinated and commercially aligned outcomes.",
+  "advice_eyebrow": "Services",
+  "advice_title": "What we advise on",
+  "arbitration_eyebrow": "Arbitration in Malaysia",
+  "arbitration_title": "Why resolve disputes here",
+  "arbitration_intro": "As commercial activity between Malaysia and India expands, parties increasingly seek efficient and neutral forums for resolving cross-border disputes. The India Desk advises on dispute resolution strategies that make effective use of:",
+  "arbitration_statement": "Together, these position Malaysia as a compelling forum for international arbitration in the region.",
+  "arbitration_close": "The Desk also keeps clients informed of relevant legal developments, policy shifts and enforcement trends, supporting sound transaction structuring, risk management and dispute preparedness.",
+  "team_eyebrow": "Our people",
+  "team_title": "Team members",
+  "alerts_eyebrow": "Thought leadership",
+  "alerts_title": "Legal & regulatory alerts",
+  "contact_eyebrow": "Get in touch",
+  "contact_title": "Speak with the India Desk"
+ },
+ "who": [
+  {
+   "tag": "Malaysia → India",
+   "icon": "fa-plane-departure",
+   "title": "Malaysian businesses",
+   "text": "We assist Malaysian corporates, investors and financial institutions pursuing India-linked opportunities."
+  },
+  {
+   "tag": "India → Malaysia",
+   "icon": "fa-plane-arrival",
+   "title": "Indian businesses",
+   "text": "We advise Indian businesses on establishing, operating and expanding their presence in Malaysia."
+  }
+ ],
+ "advice": [
+  {
+   "icon": "fa-briefcase",
+   "title": "Transactions and advisory",
+   "items": "Corporate and commercial transactions\nMergers and acquisitions\nProject development\nFinancing\nRegulatory and compliance matters\nEmployment\nTax structuring\nData protection\nIntellectual property"
+  },
+  {
+   "icon": "fa-scale-balanced",
+   "title": "Disputes and trade",
+   "items": "Dispute resolution\nInternational arbitration\nLitigation strategy\nTrade remedies\nTariffs and anti-dumping measures\nOther trade-related regulatory actions"
+  }
+ ],
+ "points": [
+  {
+   "title": "Modern arbitration framework"
+  },
+  {
+   "title": "Specialist judiciary"
+  },
+  {
+   "title": "Established institutional arbitration infrastructure"
+  },
+  {
+   "title": "Strong record in enforcing arbitral awards"
+  },
+  {
+   "title": "Procedural flexibility"
+  },
+  {
+   "title": "Legal certainty"
+  },
+  {
+   "title": "Competitive cost structures"
+  }
+ ],
+ "team": [
+  {
+   "name": "Ashok Kumar Mahadev Ranai",
+   "role": "Partner · Construction and Energy Disputes",
+   "photo": "current design/images/people/Ashok.png"
+  },
+  {
+   "name": "Fariz Abdul Aziz",
+   "role": "Partner · Oil & Gas, M&A, Maritime",
+   "photo": "current design/images/people/Fariz.png"
+  },
+  {
+   "name": "Loshini Ramarmuty",
+   "role": "Partner · Construction Litigation and Arbitration",
+   "photo": "current design/images/people/Loshini.png"
+  },
+  {
+   "name": "Tatvaruban Subramaniam",
+   "role": "Partner · General and Construction Litigation",
+   "photo": "current design/images/people/Tatvaruban.png"
+  },
+  {
+   "name": "Manshan Singh",
+   "role": "Partner · Trade, Customs and Sanctions",
+   "photo": "current design/images/people/Manshan.png"
+  }
+ ],
+ "alerts": [
+  {
+   "title": "Legal & Regulatory Alert (July 2026 – August 2026)",
+   "date": "2026-09-11",
+   "link": "https://www.skrine.com/experience/regional-desks/india-desk/alerts/september-2026/legal-regulatory-alert-july-2026-august-2026"
+  },
+  {
+   "title": "Legal & Regulatory Alert (March 2026 – June 2026)",
+   "date": "2026-06-15",
+   "link": "https://www.skrine.com/experience/regional-desks/india-desk/alerts/june-2026/legal-regulatory-alert-march-2026-%E2%80%93-june-2026"
+  },
+  {
+   "title": "Legal & Regulatory Alert (17 March 2026)",
+   "date": "2026-03-17",
+   "link": "https://www.skrine.com/experience/regional-desks/india-desk/alerts/march-2026/legal-regulatory-alert-17-march-2026"
+  },
+  {
+   "title": "Legal & Regulatory Alert (Late 2025 – January 2026)",
+   "date": "2026-02-24",
+   "link": "https://www.skrine.com/experience/regional-desks/india-desk/alerts/february-2026/bank-negara-malaysia-issues-replacement-policy-1"
+  }
+ ]
+}

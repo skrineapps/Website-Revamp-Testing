@@ -1,0 +1,126 @@
+/* =========================================================
+   SKRINE — People: partner practice areas on phones
+   Styles for js/people-mobile-cards.js: a tap on a partner card
+   slides up a sheet with every practice area. Scoped to phone
+   widths (640 px and below); above that nothing here shows, so
+   laptop and desktop keep their hover effects unchanged.
+   Uses the site colour variables, so all designs restyle it.
+   ========================================================= */
+
+/* hidden until a tap opens it on a phone */
+.mc-sheet { display: none; }
+
+@media (max-width: 640px) {
+
+  /* ---------- no hover effect on phones ----------
+     Phones treat a touch as a hover: a tap would start the flip / fade and then
+     open the profile, and a finger starting a scroll on a card would flip it.
+     Hold every hover state at rest; the sheet shows the practice areas instead. */
+  .mc-3 .photo-card--flip:hover .pd-flip { transform: none; }
+  .mc-3 .photo-card--fade:hover .pd-panel::before { opacity: 0; }
+  .mc-3 .photo-card--fade:hover .pd-panel > *,
+  .mc-3 .photo-card--fade:hover .pd-panel .pd-back-areas li,
+  .mc-3 .photo-card--fade:hover .pd-panel .pd-go { opacity: 0; transform: translateY(12px); }
+  .mc-3 .photo-card--fade:hover .photo-card-info { opacity: 1; }
+  .mc-3 #grid-partners .photo-card:hover .photo-card-img { transform: scale(1.02); }
+  .mc-3 #grid-partners .photo-card:hover .photo-card-info { transform: translateZ(30px); }
+
+  /* =========================================================
+     Sheet: a tap slides up a panel with every practice area
+     ========================================================= */
+  .mc-sheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 200; }
+  .mc-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 12, 14, 0.5);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .mc-sheet-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 14px 20px 28px;
+    border-radius: 20px 20px 0 0;
+    background: var(--white);
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.25);
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 0.7, 0.2, 1);
+    outline: none;
+  }
+  .mc-sheet.is-open .mc-sheet-backdrop { opacity: 1; }
+  .mc-sheet.is-open .mc-sheet-panel { transform: none; }
+  html.mc-sheet-open { overflow: hidden; }
+
+  .mc-sheet-handle { display: block; width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 4px; background: var(--grey-300); }
+  .mc-sheet-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--grey-100);
+    color: var(--ink);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .mc-sheet-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+  .mc-sheet-photo {
+    position: relative;
+    flex: 0 0 72px;
+    height: 88px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #f4f4f4 0%, #d6d6d6 45%, #9d9d9d 100%);
+  }
+  .mc-sheet-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .mc-sheet-name { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .mc-sheet-role { margin-top: 4px; font: 700 11px var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-500); }
+  .mc-sheet-label {
+    margin: 22px 0 10px;
+    font: 700 11px var(--font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .mc-sheet-areas { list-style: none; margin: 0; padding: 0; }
+  .mc-sheet-areas li {
+    position: relative;
+    padding: 9px 0 9px 18px;
+    border-top: 1px solid var(--grey-100);
+    font: 600 15px/1.4 var(--font-body);
+    color: var(--ink);
+  }
+  .mc-sheet-areas li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 17px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  .mc-sheet-go { display: flex; justify-content: center; width: 100%; margin-top: 20px; }
+
+  /* initials when a photo is missing */
+  .mc-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    color: rgba(195, 32, 48, 0.75);
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .mc-sheet-backdrop, .mc-sheet-panel { transition: none; }
+}

@@ -1,0 +1,432 @@
+{
+ "texts": {
+  "hero_eyebrow": "Careers · Since 1963",
+  "hero_title": "Life at *Skrine*",
+  "hero_lead": "Our culture is something people notice. We give individual talent room to grow, reward initiative and fresh ideas, and keep the friendly, close-knit spirit that has defined the firm for six decades. It is why so many of our partners and senior associates first joined us as pupils.",
+  "hero_motto": "Integrity is the cornerstone of our practice.",
+  "hero_btn1": {
+   "label": "Experience life here",
+   "url": "#life"
+  },
+  "hero_btn2": {
+   "label": "Find your role",
+   "url": "#join"
+  },
+  "values_eyebrow": "How we look after our people",
+  "values_title": "A firm that takes *care* of its own",
+  "development_nav": "Professional Development",
+  "development_wm": "Learn",
+  "development_lead_name": "Claudia Cheah Pek Yee",
+  "development_lead_line": "Partner and head of our Professional Development committee, with more than 25 years in dispute resolution",
+  "development_num": "Life at Skrine",
+  "development_title": "Professional *Development*",
+  "development_quote": "",
+  "development_tags": "",
+  "development_bullets": "At least **two legal talks every month**\n**Accredited by the Bar Council Malaysia** for CPD points\nAn annual calendar of international conferences, with partners and senior lawyers sharing what they learn",
+  "development_text": "Our lawyers and pupils keep learning through a programme run by a committee of partners and supported by a legally qualified Knowledge Management Officer.",
+  "development_after": "",
+  "development_moments": "Recent talks",
+  "development_cta": {
+   "label": "Explore Professional Development",
+   "url": "professional-development.html"
+  },
+  "dragons_nav": "Skrine Dragons",
+  "dragons_wm": "Dragons",
+  "dragons_num": "Life at Skrine",
+  "dragons_title": "Skrine *Dragons*",
+  "dragons_quote": "“The only dragon boat team backed by a legal firm in Malaysia.”",
+  "dragons_tags": "",
+  "dragons_bullets": "",
+  "dragons_text": "Since 2005, partners, associates, staff and pupils have trained, travelled and raced side by side. The crew has paddled in Penang, Sabah, Malacca, Hong Kong and Boracay, and was the only Malaysian team at the IDBF 8th Club Crew World Championships.",
+  "dragons_after": "",
+  "dragons_moments": "Recent moments",
+  "dragons_cta": {
+   "label": "Explore Skrine Dragons",
+   "url": "skrine-dragons.html"
+  },
+  "socials_nav": "Sports & Social",
+  "socials_wm": "Social",
+  "socials_num": "Life at Skrine",
+  "socials_title": "Sports & *Social*",
+  "socials_quote": "",
+  "socials_tags": "Company trips\nFamily days\nLawyers' socials\nTeam-building\nMini dragon boat races\nSports club\nInter-floor competitions",
+  "socials_bullets": "",
+  "socials_text": "Good teams are built outside the office too. Our calendar is full of reasons to get together:",
+  "socials_after": "And every year, the **Annual Dinner** brings the whole firm together to celebrate our culture and heritage.",
+  "socials_moments": "Recent moments",
+  "socials_cta": {
+   "label": "Explore Sports & Social",
+   "url": "sports-social.html"
+  },
+  "responsibility_nav": "Social Responsibility",
+  "responsibility_wm": "Giving",
+  "responsibility_num": "Life at Skrine",
+  "responsibility_title": "Social *Responsibility*",
+  "responsibility_quote": "",
+  "responsibility_tags": "",
+  "responsibility_bullets": "**Skrine x Project ID**: workshops for young people since 2021\nVolunteer drives with the **Pertiwi Soup Kitchen**\nRunning and sharing our knowledge with **TFM**",
+  "responsibility_text": "As one of the oldest law firms in the country, Skrine believes it has a responsibility to contribute to civil society. Our people volunteer their time and skills in the communities where we live and work.",
+  "responsibility_after": "",
+  "responsibility_moments": "Recent moments",
+  "responsibility_cta": {
+   "label": "Explore Social Responsibility",
+   "url": "social-responsibility.html"
+  },
+  "awards_nav": "Skrine Awards",
+  "awards_wm": "Awards",
+  "awards_service": "5\n10\n15\n20\n25\n30+",
+  "awards_num": "Life at Skrine",
+  "awards_title": "Skrine *Awards*",
+  "awards_quote": "",
+  "awards_tags": "",
+  "awards_bullets": "A **Staff Provident Fund** for our people\n**Long-service awards** at 5, 10, 15, 20, 25 and 30 years and beyond\nYearly **academic and sporting awards**, with cash prizes for staff's children who excel",
+  "awards_text": "Loyalty is recognised here, and so are the families behind our people.",
+  "awards_after": "",
+  "awards_moments": "Recent moments",
+  "awards_cta": {
+   "label": "Explore Skrine Awards",
+   "url": "skrine-awards.html"
+  },
+  "join_eyebrow": "Join us",
+  "join_title": "Your Skrine story *starts here*",
+  "join_lead": "The crew, the talks, the celebrations: all of it can be yours. We look for highly motivated people with integrity, grit and team spirit, and in return offer challenging, complex work alongside some of Malaysia's leading lawyers. Pick your way in.",
+  "lawyer_name": "Lawyer",
+  "lawyer_tag": "",
+  "lawyer_text": "Challenging, complex work for clients in Malaysia and abroad, with a team that has your back.",
+  "lawyer_note": "Only shortlisted candidates will be notified.",
+  "lawyer_btn": {
+   "label": "",
+   "url": ""
+  },
+  "lawyer_label": "Open roles",
+  "lawyer_items": "",
+  "pupil_name": "Pupil",
+  "pupil_tag": "Where many of our partners began",
+  "pupil_text": "A structured pupillage with senior practitioners as mentors. We take up to 20–25 pupils at any one time.",
+  "pupil_note": "",
+  "pupil_btn": {
+   "label": "Apply for pupillage",
+   "url": "job.html?j=pupil#apply"
+  },
+  "pupil_label": "What you get",
+  "pupil_items": "A workstation near your pupil-master\nRotation between two practice areas\nConference allowance and our Professional Development programme\nEarly exposure to local and international work\nBar activities, sports and pro bono work",
+  "attachment_name": "Attachment",
+  "attachment_tag": "",
+  "attachment_text": "The Skrine Structured Attachment Programme for law students: in person, with your own lawyer mentor, real assignments, talks and an internal moot.",
+  "attachment_note": "Applications for 2026 closed on 22 May 2026. Watch this space for the next intake.",
+  "attachment_btn": {
+   "label": "",
+   "url": ""
+  },
+  "attachment_label": "2026 programme",
+  "attachment_items": "Session 1 · 29 Jun – 24 Jul 2026\nSession 2 · 3 – 28 Aug 2026",
+  "support_name": "Office Support",
+  "support_tag": "",
+  "support_text": "The team that keeps the firm running, and a full part of everything in Life at Skrine.",
+  "support_note": "",
+  "support_btn": {
+   "label": "",
+   "url": ""
+  },
+  "support_label": "Open roles",
+  "support_items": "",
+  "panel_eyebrow": "Ready when you are",
+  "panel_title": "Ready to *paddle* with us?",
+  "panel_text": "Choose a role above to see how to apply, or follow us on LinkedIn to hear about new roles first.",
+  "panel_btn1": {
+   "label": "View open roles",
+   "url": "#join"
+  },
+  "panel_btn2": {
+   "label": "Follow on LinkedIn",
+   "url": "https://www.linkedin.com/company/skrine/"
+  }
+ },
+ "images": {
+  "development_photo": {
+   "src": "images/careers/pd-ai.jpg",
+   "alt": "An in-house Professional Development talk at Skrine",
+   "focus": ""
+  },
+  "development_lead": {
+   "src": "current design/images/people/Claudia.png",
+   "alt": "",
+   "focus": ""
+  },
+  "dragons_photo": {
+   "src": "images/careers/cover-dragons.jpg",
+   "alt": "The Skrine Dragons racing a dragon boat",
+   "focus": ""
+  },
+  "socials_photo": {
+   "src": "images/careers/cover-sports-social.jpg",
+   "alt": "Skrine colleagues celebrating a bowling championship win",
+   "focus": ""
+  },
+  "responsibility_photo": {
+   "src": "images/life/responsibility/2023-03-skrine-x-project-id.jpg",
+   "alt": "Skrine lawyers running a Project ID workshop for young people",
+   "focus": ""
+  },
+  "awards_photo": {
+   "src": "images/careers/social-anniversary-56.jpg",
+   "alt": "Skrine partners and staff at the firm's 56th anniversary",
+   "focus": ""
+  }
+ },
+ "lists": {
+  "fan": [
+   {
+    "image": "images/careers/cover-sports-social.jpg",
+    "caption": "Bowling champions",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/social-anniversary-56.jpg",
+    "caption": "Our 56th anniversary",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/pd-ai.jpg",
+    "caption": "An in-house talk",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/dragons-melaka-2026.jpg",
+    "caption": "Champions in Melaka, 2026",
+    "focus": ""
+   }
+  ],
+  "values": [
+   {
+    "title": "You and your family",
+    "text": "Fair pay and benefits that look after our people and the families who support them."
+   },
+   {
+    "title": "Work–life balance",
+    "text": "Demanding work, with room for life outside the office."
+   },
+   {
+    "title": "An open door",
+    "text": "Partners are approachable. Questions and ideas are welcome at every level."
+   },
+   {
+    "title": "Training that never stops",
+    "text": "Structured development from your first day as a pupil onwards."
+   },
+   {
+    "title": "Camaraderie",
+    "text": "Teams that work, train, celebrate and give back to the community together."
+   },
+   {
+    "title": "Integrity",
+    "text": "The standard behind everything we do, for our clients and for each other."
+   }
+  ],
+  "marquee": [
+   {
+    "image": "images/life/dragons/2026-07-podium-bound-skrine-dragons-bring-home-double-silver.jpg",
+    "caption": "Double silver, 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/life/socials/2019-04-skrine-s-13th-inter-house-bowling-championship.jpg",
+    "caption": "Inter-house bowling",
+    "focus": ""
+   },
+   {
+    "image": "images/life/responsibility/2022-11-pertiwi-soup-kitchen-the-return.jpg",
+    "caption": "Pertiwi Soup Kitchen",
+    "focus": ""
+   },
+   {
+    "image": "images/life/socials/2019-10-quiz-night-2019.jpg",
+    "caption": "Quiz Night 2019",
+    "focus": ""
+   },
+   {
+    "image": "images/life/dragons/2025-05-10th-sabah-fcas-international-dragon-boat-race-2025.jpg",
+    "caption": "Sabah, 2025",
+    "focus": ""
+   },
+   {
+    "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+    "caption": "KL marathon 2022",
+    "focus": ""
+   },
+   {
+    "image": "images/life/socials/2020-02-welcoming-the-year-of-the-rat.jpg",
+    "caption": "Chinese New Year, 2020",
+    "focus": ""
+   },
+   {
+    "image": "images/life/dragons/2026-01-skrine-dragons-first-training-session-of-2026.jpg",
+    "caption": "First paddle of 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/life/socials/2018-10-annual-volleyball-and-netball-competition.jpg",
+    "caption": "Volleyball & netball",
+    "focus": ""
+   },
+   {
+    "image": "images/life/responsibility/2023-03-skrine-x-project-id.jpg",
+    "caption": "Skrine x Project ID",
+    "focus": ""
+   }
+  ],
+  "dragons_stack": [
+   {
+    "image": "images/careers/dragons-podium-2026.jpg",
+    "caption": "Double silver, 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/dragons-training-2026.jpg",
+    "caption": "First paddle of 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/dragons-sabah-2025.jpg",
+    "caption": "Sabah, 2025",
+    "focus": ""
+   }
+  ],
+  "socials_stack": [
+   {
+    "image": "images/careers/social-bowling.jpg",
+    "caption": "Inter-house bowling",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/social-quiz-2019.jpg",
+    "caption": "Quiz Night 2019",
+    "focus": ""
+   },
+   {
+    "image": "images/life/socials/bowling-night.jpg",
+    "caption": "Bowling night",
+    "focus": ""
+   }
+  ],
+  "responsibility_stack": [
+   {
+    "image": "images/life/responsibility/2022-11-pertiwi-soup-kitchen-the-return.jpg",
+    "caption": "Pertiwi Soup Kitchen",
+    "focus": ""
+   },
+   {
+    "image": "images/life/responsibility/2026-07-skrine-x-project-id-role-model-sharing-session.jpg",
+    "caption": "Role model sharing, 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+    "caption": "KL Marathon, 2022",
+    "focus": ""
+   }
+  ]
+ },
+ "moments": {
+  "development": [
+   {
+    "link": "",
+    "date": "2026-08-20",
+    "when": "20 Aug 2026",
+    "title": "Key Issues in Medical Negligence Claims"
+   },
+   {
+    "link": "",
+    "date": "2026-08-05",
+    "when": "05 Aug 2026",
+    "title": "Litigation Fundamentals 101: A Roadmap for New Lawyers"
+   },
+   {
+    "link": "",
+    "date": "2026-06-11",
+    "when": "11 Jun 2026",
+    "title": "Highlights of the Cross Border Insolvency Act 2026"
+   }
+  ],
+  "dragons": [
+   {
+    "link": "",
+    "date": "2026-07-19",
+    "when": "19 Jul 2026",
+    "title": "Podium Bound: Skrine Dragons Bring Home Double Silver"
+   },
+   {
+    "link": "",
+    "date": "2026-06-28",
+    "when": "28 Jun 2026",
+    "title": "Champions at the Melaka Dragon Boat Championships 2026"
+   },
+   {
+    "link": "",
+    "date": "2026-01-24",
+    "when": "24 Jan 2026",
+    "title": "Skrine Dragons First Training Session of 2026"
+   }
+  ],
+  "socials": [
+   {
+    "link": "",
+    "date": "2021-05-01",
+    "when": "01 May 2021",
+    "title": "Skrine's 58th Anniversary"
+   },
+   {
+    "link": "",
+    "date": "2020-05-04",
+    "when": "04 May 2020",
+    "title": "Skrine Founders' Day 2020"
+   },
+   {
+    "link": "",
+    "date": "2020-02-06",
+    "when": "06 Feb 2020",
+    "title": "Welcoming the Year of the Rat"
+   }
+  ],
+  "responsibility": [
+   {
+    "link": "life-story.html?n=skrine-x-project-id-role-model-sharing-session",
+    "date": "2026-07-26",
+    "when": "26 Jul 2026",
+    "title": "Skrine x Project ID: Role Model Sharing Session"
+   },
+   {
+    "link": "life-story.html?n=skrine-x-project-id-cv-writing-and-interview-skills",
+    "date": "2025-09-27",
+    "when": "27 Sep 2025",
+    "title": "Skrine x Project ID: CV Writing and Interview Skills"
+   },
+   {
+    "link": "life-story.html?n=skrine-x-project-id-mediation-for-everyday-conflicts",
+    "date": "2024-10-05",
+    "when": "05 Oct 2024",
+    "title": "Skrine x Project ID: Mediation for Everyday Conflicts"
+   }
+  ],
+  "awards": [
+   {
+    "link": "life-story.html?n=long-service-gratuity-2019",
+    "date": "2019-09-15",
+    "when": "15 Sep 2019",
+    "title": "Long Service Gratuity 2019"
+   },
+   {
+    "link": "life-story.html?n=skrine-academic-sporting-award-2019",
+    "date": "2019-05-02",
+    "when": "02 May 2019",
+    "title": "Skrine Academic & Sporting Award 2019"
+   },
+   {
+    "link": "life-story.html?n=long-service-awards-2019",
+    "date": "2019-01-05",
+    "when": "05 Jan 2019",
+    "title": "Long Service Awards 2019"
+   }
+  ]
+ }
+}

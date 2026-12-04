@@ -1,14 +1,14 @@
 /* =========================================================
-   SKRINE — Alerts: full content for a few example pages
+   SKRINE — Alerts: full content
    Keyed by slug. body = array of clean HTML blocks (p, h2, ul, ol).
-   Source: skrine.com (fetched Nov 2026). Lawyer links point to our
+   Source: skrine.com (12 fetched Nov 2026; the other 99 fetched 4 Dec 2026). Lawyer links point to our
    profile pages where one exists, otherwise to the People page.
    Add more pages by adding entries in the same shape; the listing
    page links a card to its full page when an entry exists here.
    ========================================================= */
 window.SKRINE_ALERTS_FULL = {
- "court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-g": {
-  "slug": "court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-g",
+ "court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-guarantees": {
+  "slug": "court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-guarantees",
   "title": "Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees",
   "label": null,
   "date": "2026-12-03",
@@ -58,8 +58,8 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
- "inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-go": {
-  "slug": "inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-go",
+ "inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-goods-or-services-and-conditions-for-refund": {
+  "slug": "inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-goods-or-services-and-conditions-for-refund",
   "title": "Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund",
   "label": null,
   "date": "2026-12-03",
@@ -95,8 +95,8 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
- "buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dis": {
-  "slug": "buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dis",
+ "buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dispute": {
+  "slug": "buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dispute",
   "title": "Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute",
   "label": null,
   "date": "2026-12-02",
@@ -180,8 +180,8 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
- "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enf": {
-  "slug": "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enf",
+ "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enforced-from-1-december-2026": {
+  "slug": "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enforced-from-1-december-2026",
   "title": "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026",
   "label": null,
   "date": "2026-12-01",
@@ -482,8 +482,8 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
- "high-court-considers-the-right-to-hold-hybrid-meetings-under-section-327-1-of-th": {
-  "slug": "high-court-considers-the-right-to-hold-hybrid-meetings-under-section-327-1-of-th",
+ "high-court-considers-the-right-to-hold-hybrid-meetings-under-section-327-1-of-the-companies-act-2016": {
+  "slug": "high-court-considers-the-right-to-hold-hybrid-meetings-under-section-327-1-of-the-companies-act-2016",
   "title": "High Court considers the right to hold hybrid meetings under section 327(1) of the Companies Act 2016",
   "label": null,
   "date": "2026-11-30",
@@ -545,8 +545,529 @@ window.SKRINE_ALERTS_FULL = {
   ],
   "notes": []
  },
- "principal-hub-tax-incentives-rules-amended-to-remove-distinction-between-new-com": {
-  "slug": "principal-hub-tax-incentives-rules-amended-to-remove-distinction-between-new-com",
+ "sneak-peek-securities-commission-malaysia-unveils-sukuk-prisma-at-cop-31": {
+  "slug": "sneak-peek-securities-commission-malaysia-unveils-sukuk-prisma-at-cop-31",
+  "title": "Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31",
+  "label": null,
+  "date": "2026-11-25",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Sarah Aida binti Mohammad Ali",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>During the 2027 Malaysian Budget Speech, the Prime Minister and Minister of Finance of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim, announced income tax deductions for the issuance costs for a new sukuk, Sukuk PRISMA, to be introduced in 2027.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>On 17 November 2026, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) gave a sneak peek of Sukuk PRISMA on the global stage at the 31<sup>st</sup> United Nations Climate Change Conference (COP 31) in Antalya, Türkiye.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>Sukuk PRISMA represents the next strategic evolution of Malaysia&rsquo;s landmark Sustainable and Responsible Investment (SRI) Sukuk framework introduced in 2014 and will expand the capital market&rsquo;s scope beyond conventional green and social categories to encompass broader climate adaptation, resilience and transitional financing, including projects for flood mitigation, coastal protection, agriculture and resilience of power grids. The SC targets investments of up to RM100 billion over 5 years to finance sustainable projects under Sukuk PRISMA.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>Sukuk PRISMA aligns Malaysia's national priorities with the ASEAN Taxonomy for Sustainable Finance, the International Capital Market Association (ICMA) Principles, the UN Sustainable Development Goals and internationally accepted Shariah standards. It will also support sukuk issuances denominated in ringgit and major hard currencies, enabling access to international capital and connecting global investors with high-impact sustainable investment opportunities.</p>",
+   "<p>SC Chairman Dato' Mohammad Faiz Azmi said, &ldquo;The framework introduces a broader and clearer thematic classification to support national sustainability agenda, making it more investable, enhances investor understanding and strengthens Malaysia&rsquo;s position as a leader in sustainable and Islamic finance.&rdquo;</p>",
+   "<p>Further, Sukuk PRISMA will advance the aspirations of Malaysia&rsquo;s Capital Market Masterplan 2026-2030 (CMP) by facilitating greater private capital mobilisation towards sustainable development priorities while strengthening Malaysia's leadership in sustainable and Islamic finance.</p>",
+   "<p>The SC will issue the Sukuk PRISMA Framework in the first quarter of 2027. Ahead of its issuance, the SC will undertake engagements with issuers, investors and other market participants to support market readiness and encourage early adoption.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Sarah%20Aida%20binti%20Mohammad%20Ali\">Sarah Aida binti Mohammad Ali</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "See Paragraph 73 of the 2027 Malaysian Budget Speech and Appendix 15 of the Appendices on Tax Measures for the 2027 Malaysian Budget."
+   },
+   {
+    "n": 2,
+    "html": "The SC&rsquo;s Media Release can be accessed <u><a href=\"https://www.sc.com.my/resources/media/media-release/sc-unveils-sukuk-prisma-at-cop-31-to-mobilise-global-capital-for-climate-adaptation-and-resilience\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "Appendix 15 of the Appendices on Tax Measures for the 2027 Malaysian Budget."
+   }
+  ]
+ },
+ "bank-negara-issues-policy-document-on-open-finance": {
+  "slug": "bank-negara-issues-policy-document-on-open-finance",
+  "title": "Bank Negara issues Policy Document on Open Finance",
+  "label": null,
+  "date": "2026-11-25",
+  "topic": "Banking & Finance",
+  "practice": "Banking & Finance",
+  "authors": [
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   },
+   {
+    "name": "Chong Zhi Shin",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>On 17 November 2026, Bank Negara Malaysia (&lsquo;<strong>BNM</strong>&rsquo;) issued a <a href=\"https://www.bnm.gov.my/documents/20124/938039/pd-openfinance-nov26.pdf\" target=\"_blank\" rel=\"noopener\">Policy Document on Open Finance</a> (&lsquo;<strong>Policy Document</strong>&rsquo;) which sets out the regulatory framework for the implementation of open finance<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>in a manner that is efficient, resilient and secure.</p>",
+   "<p>The Policy Document also seeks to ensure that sharing of data is conducted in full compliance with the Personal Data Protection Act 2010 (&lsquo;<strong>PDPA</strong>&rsquo;) and other relevant data privacy and protection requirements, and to promote responsible data sharing that strikes an appropriate balance between financial innovation and prudent management of risks.</p>",
+   "<p>The Policy Document applies to the following financial service providers:</p>",
+   "<ul><li>a licensed bank under the Financial Services Act 2013 (&lsquo;<strong>FSA</strong>&rsquo;);</li><li>a licensed investment bank under the FSA;</li><li>a licensed Islamic bank under the Islamic Financial Services Act 2013 (&lsquo;<strong>IFSA</strong>&rsquo;);</li><li>a licensed insurer under the FSA;</li><li>a licensed takaful operator under the IFSA;</li><li>a prescribed development financial institution under the Development Financial Institutions Act 2002; and</li><li>an eligible e-money issuer<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> as defined in BNM&rsquo;s Policy Document on Electronic Money (&lsquo;<strong>EMI</strong>&rsquo;),</li></ul>",
+   "<p>(severally an &lsquo;<strong>FSP</strong>&rsquo; and collectively &lsquo;<strong>FSPs</strong>&rsquo;).</p>",
+   "<p>The Policy Document sets out BNM&rsquo;s requirements and expectations relating to, among others:</p>",
+   "<ul><li>the criteria under which FSPs are mandated to participate as data providers and data consumers in open finance, guided by the principle of reciprocity;</li><li>the scope of customer information that data providers are required to share upon obtaining customer consent;</li><li>the timeline for mandated participation and for the sharing of customer information;</li><li>the management of customer consent throughout its lifecycle which encompasses the act of obtaining, monitoring, renewing and revoking consent;</li><li>the measures and controls to safeguard customer information; and</li><li>the management of technology and cyber risks associated with open finance.</li></ul>",
+   "<p>The Policy Document is divided into three main parts, namely:</p>",
+   "<ul><li><strong>Part A</strong> which provides an overview;</li><li><strong>Part B</strong> which sets out the policy requirements; and</li><li><strong>Part C</strong> which sets out the definition of mandated FSPs, scope of prescribed information and transition arrangements.</li></ul>",
+   "<h2>Part A &ndash; Overview</h2>",
+   "<p>Paragraph 2.1 of the Policy Document sets out the FSPs to whom the Policy Documents is applicable (<em>see third paragraph above</em>).</p>",
+   "<p>The Policy Document came into effect upon its issuance date, i.e. 17 November 2026, except where otherwise stated explicitly in the Policy Document. It supersedes BNM&rsquo;s Industry Letter on Updates on Participation Timelines for Open Finance issued on 1 September 2026.</p>",
+   "<p>Paragraph 5.2 sets out the definitions applicable to the Policy Document and Paragraph 6.1 sets out the related policy documents and legal instruments issued by BNM which the Policy Document must be read together with.</p>",
+   "<h2>Part B &ndash; Policy Requirements</h2>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1)</strong></td><td><strong>Governance (roles and responsibilities of board and senior management)</strong><br> <br> The roles and responsibilities of the board and senior management of an FSP for the implementation of arrangements relating to open finance are set out in paragraphs 8.3 to 8.7 of the Policy Document.</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2)</strong></td><td><strong>Participation and scope of information sharing </strong><br> An FSP may participate either as a data provider<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> or data consumer<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> in an open finance platform, subject to compliance with all applicable regulatory and platform-specific requirements.<br> <br> Paragraph 9.5 makes it compulsory for a mandated FSP to participate in an open finance platform as a data provider. A &lsquo;mandated FSP&rsquo; is defined in paragraph 1 of Appendix 1 of the Policy Document as an FSP that meets any of the following criteria: a licensed bank, or licensed Islamic bank, with an aggregate distinct count of individual and SME active customers larger than 250,000, whether at an entity level or at the banking group level; a prescribed development financial institution with an aggregate distinct count of individual and SME active customers larger than 250,000; or an eligible EMI operating a network-based e-money solution with an aggregate distinct count of active users larger than 5,000,000. Upon receiving a customer&rsquo;s request to share their information through the platform, the mandated FSP shall make available the scope of specified information<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> to the relevant data consumer as set out in paragraph 11.1 of the Policy Document. <br> <br> A mandated FSP is also required under paragraph 9.7 of the Policy Document to participate in an open finance platform as a data consumer and to develop interfaces that enable a customer to interact with the platform and permit the retrieval of the customer&rsquo;s information from other data providers through the FSP as a data consumer. At a minimum, the FSP shall develop the following interfaces: <strong>document submission interfaces </strong>that support standardised, machine-readable data transmission; and <strong>single account view interfaces </strong>integrated into internet and mobile banking channels.</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>3)</strong></td><td><strong>Transition Arrangements</strong> <br> A mandated FSP&rsquo;s obligations as a data provider as specified under paragraph 9.5 and as a data consumer as specified under paragraph 9.7 of the Policy Document shall commence in accordance with the timeline specified in Appendix 2 of the Policy Document (<em>see discussion on Part C of the Policy Document below</em>).</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>4)</strong></td><td><strong>Consent management </strong> <em>Obtaining Consent </em> Paragraph 11.1 of the Policy Document requires an FSP participating in an open finance arrangement<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup>, whether as a data provider or a data consumer, to ensure that a secure, verifiable and digital mechanism is in place to obtain consent from a customer prior to disclosing, accessing or processing any customer information. In this regard, consent shall be sought and obtained in the following manner<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup>: <strong>Specific</strong> &ndash; the data consumer must ensure that the terms seeking the customer&rsquo;s consent are clear, concise and written in plain language and include the person to whom the disclosure is to be made, the purpose of such disclosure and the information that will be disclosed. <strong>Voluntary </strong>&ndash; the data consumer shall not, as a condition of providing a financial product/service, compel, coerce or mislead a customer to give consent of their information to third parties beyond what is necessary for the provision of the financial product/service or the performance of the contract with the customer. <strong>Explicit and deliberate</strong> &ndash; a customer must explicitly opt in or deliberately agree to the disclosure of their information to a data consumer by taking an active step to indicate consent. <strong>Revocable upon request </strong>&ndash; a customer must be allowed to revoke their consent given for the disclosure of information at any time unless such disclosure is necessary for the data consumer to comply with any legal or contractual requirements. <em>Managing and monitoring consent </em> An FSP participating in an open finance arrangement, whether as a data provider or data consumer, shall establish and maintain a <strong>digital dashboard</strong> that customers can access to manage and monitor the consent granted under the arrangement. The consent dashboard must, among others: enable the customer to renew consent at any time, and to receive timely notice of consent expiry; and reflect real-time status of the consent and is updated immediately upon any renewal, revocation or expiry of consent. <em>Consent validity, expiry and renewal </em> A data consumer shall ensure that any customer consent granted under an open finance arrangement is time-bound and remains valid only for the duration to fulfil the specific purpose for which it was granted. In this regard: for purposes of <strong>one-time data access </strong>&ndash; consent is used strictly to retrieve customer information on <strong>a single occasion only</strong>, in accordance with the specific purpose for which the consent was granted; and for purposes of <strong>recurring data access</strong> &ndash; consent remains valid for <strong>no longer than six months</strong> from the date it was granted, unless revoked earlier by the customer. Once the consent period expires, the data provider shall immediately cease any disclosure of customer information previously authorised by the customer and the data consumer shall cease all access to customer information unless the consumer renews the consent. The renewed consent must be obtained in the same manner and subject to the same conditions as the original consent, as outlined in paragraph 11.1 of the Policy Document. <em>Consent revocation through data consumer&rsquo;s consent dashboard</em> Upon receipt of a customer&rsquo;s request to revoke consent through a data consumer&rsquo;s consent dashboard under an open finance arrangement: the data consumer shall immediately cease any further access to customer information under the revoked consent and promptly notify the corresponding data provider of the consent revocation; and upon receipt of a consent revocation notification, the data provider shall immediately cease any further disclosure of customer information to the affected data consumer and prevent any subsequent disclosures. <em>Consent revocation through data provider&rsquo;s consent dashboard</em> Upon receipt of a customer&rsquo;s request to revoke consent through a data provider&rsquo;s consent dashboard under an open finance arrangement, the data provider shall immediately cease any further disclosure of customer information under the revoked consent and promptly notify the corresponding data consumer of the consent revocation. <em>Record-keeping and audit</em> An FSP shall: log all consent records and actions in an auditable format and retain the records for seven years or as required under any applicable laws and regulatory requirements; make available to customers relevant data logs, including when and by whom their information was accessed; and ensure that its consent records and management processes are properly documented and readily available for review upon request by BNM.</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>5)</strong></td><td><strong>Customer Protection </strong> <em>Management of customer information</em> <strong>Data privacy and confidentiality &ndash;</strong> an FSP shall establish and implement data governance and privacy policies and procedures to safeguard the confidentiality and integrity of customer information collected, accessed, shared, transmitted, disclosed, stored and used through an open financing arrangement.<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup> <strong>Data Security</strong> - an FSP shall ensure that any transmission of customer information through an open finance arrangement is conducted through secure means and implement technical and operational safeguards to: (i) prevent theft, loss, misuse or unauthorised access, modification or disclosure of customer information; and (ii) detect and resolve errors and irregularities when they occur.<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup> <strong>Third-party arrangements</strong> &ndash; a data consumer shall not onward disclose customer information obtained from a data provider to another data consumer or any other third or fourth party for that party&rsquo;s own use except where: (i) explicit customer consent has been obtained in line with the requirements stipulated in paragraph 11.1 of the Policy Document; and (ii) the data consumer has complied with the requirements applicable to third-party arrangements set out in paragraph 12.10 of the Policy Document. Additionally, a data consumer must ensure that any third-party service provider involved in handling customer information, whether related to an open finance arrangement, complies with relevant requirements relating to data privacy, confidentiality and security.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup> <strong>Customer information breaches</strong> - an FSP that experiences a customer information breach arising from an open finance arrangement must comply with all requirements as stipulated in paragraph 11 of the Policy Document on Management of Customer Information and Permitted Disclosures on customer information breaches, and all other obligations as specified under applicable law, e.g. the PDPA. <em>Handling disputes and complaints</em> <strong>Clear accountability and liability</strong> &ndash; an FSP shall ensure that the accountabilities and responsibilities in relation to its participation in an open finance arrangement are clearly stipulated and documented, and includes a clear delineation of responsibilities between all parties. <strong>Complaints handling and redress</strong> &ndash; an FSP shall formulate and implement effective and transparent complaints handling policies, procedures and processes and ensure that the procedures incorporated in its complaint handling policies comply with the relevant requirements set out in the Policy Document on Complaints Handling. <em>Management of technology risk </em> An FSP shall extend its technology operations management practices and cyber risk management capabilities and cybersecurity controls are appropriately extended to support its open finance activities. It must also comply with technology and operational requirements of the open finance platform in which the FSP is a participant, provided that such requirements are consistent with the Policy Document and applicable legal and regulatory requirements.</td></tr></tbody></table></div>",
+   "<h2>Part C &ndash; Transition Arrangements</h2>",
+   "<p>Appendix 2 of the Policy Document sets out the transitional arrangements for the implementation of open finance.</p>",
+   "<ol><li>The obligations of a mandated FSP as a <strong>data provider</strong> as specified under paragraph 9.5 of the Policy Document shall commence as follows:</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Timeline for </strong><br> <strong>Commencement </strong><br> <strong>of Obligations</strong></td><td><strong>Mandated FSP</strong></td></tr><tr><td>By 1 January 2028</td><td>A licensed bank, or a licensed Islamic bank, with an aggregate distinct count of individual and SME active customers<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup> larger than 1,000,000, whether at an entity level or at the banking group level.</td></tr><tr><td>By 1 January 2029</td><td>A licensed bank, or a licensed Islamic bank, with an aggregate distinct count of individual and SME active customers larger than 250,000, whether at an entity level or at the banking group level.<br> An eligible EMI operating a network-based e-money solution with an aggregate distinct count of active users<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup> larger than 5,000,000.</td></tr><tr><td>By 1 January 2030</td><td>A prescribed development financial institution, with an aggregate distinct count of individual and SME active customers larger than 250,000.</td></tr></tbody></table></div>",
+   "<ol><li>The obligations of a mandated FSP as a <strong>data consumer</strong> as specified under paragraph 9.7 of the Policy Document shall commence as follows:</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Timeline for </strong><br> <strong>Commencement </strong><br> <strong>of Obligations</strong></td><td><strong>Mandated FSP</strong></td></tr><tr><td>By 1 January 2029</td><td>A licensed bank, or a licensed Islamic bank, with an aggregate distinct count of individual and SME active customers larger than 250,000, whether at an entity level or at the banking group level.<br> An eligible EMI operating a network-based e-money solution with an aggregate distinct count of active users larger than 5,000,000.</td></tr><tr><td>By 1 January 2030</td><td>A prescribed development financial institution, with an aggregate distinct count of individual and SME active customers larger than 250,000.</td></tr></tbody></table></div>",
+   "<ol><li>In relation to items 1 and 2, the threshold for a mandated FSP to commence its obligations is based on the maximum distinct count of active customers or users at any point within the 12 months preceding the effective commencement date. For the avoidance of doubt, where an FSP exceeds the applicable customer count threshold at any point after the commencement date specified for that category of mandated FSP, the FSP shall comply with the corresponding obligations no later than 12 months from the date on which it first meets the applicable threshold.</li><li>An FSP that is mandated as a data provider shall commence the sharing of the following types of information based on the following timeline:</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Timeline </strong></td><td><strong>Customer information mandated for sharing</strong></td></tr><tr><td>By 1 January 2028</td><td>For all mandated FSPs where obligations are in force, account and transaction information of deposit account<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup>, e-money account, charge card, and credit card, where relevant, for individual<br> customers.</td></tr><tr><td>By 1 January 2030</td><td>For mandated FSPs with an aggregate distinct count of SME active customers or users larger than thirty thousand (30,000), account and transaction information of deposit account, e-money account, charge card, and credit card, where relevant, for individual and SME customers.</td></tr></tbody></table></div>",
+   "<p>It is to be noted that other FSPs, mandated or otherwise, with an aggregate distinct count of SME customers lower than 30,000 may still participate in the sharing of SME information on a voluntary and reciprocal basis.<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup></p>",
+   "<h2>Frequently Asked Questions</h2>",
+   "<p>To assist FSPs in interpreting and implementing the requirements set out in the Policy Document, BNM has issued a set of Frequently Asked Questions (&lsquo;<strong>FAQs</strong>&rsquo;) on 17 November 2026. The FAQs can be accessed <a href=\"https://www.bnm.gov.my/documents/20124/938039/faq-openfinance-nov26.pdf\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<h2>Comments</h2>",
+   "<p>The Policy Document reflects the changes made to an exposure draft issued on 18 November 2025 (&lsquo;<strong>Exposure Draft</strong>&rsquo;). As a general observation, the main changes to the Exposure Draft are three-fold. First, the implementation dates for mandated participation and sharing of customer information by licensed banks, licensed Islamic banks and prescribed development financial institutions have been deferred by one year as compared to the proposed dates set out in the Exposure Draft<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup>.</p>",
+   "<p>Second, for licensed banks, licensed Islamic banks and prescribed development financial institutions, the applicable thresholds of accounts to qualify as a mandated FSP have been increased and are now based only on their user base of active customers<sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup>. Third, the safeguards provided in the Policy Document for customer information have been substantially enhanced.</p>",
+   "<p>The advent of open finance which introduces consent driven data sharing will strengthen operational efficiency, transparency and accountability in the financial services sector in Malaysia.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner) and <a href=\"people.html?q=Chong%20Zhi%20Shin\">Chong Zhi Shin</a> (Associate) of the Banking &amp; Finance Practice. </em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The expression &lsquo;open finance&rsquo; refers to a framework which facilitates consent-driven sharing of customer information across the financial sector in a secure, open, accessible, interoperable and timely manner."
+   },
+   {
+    "n": 2,
+    "html": "An &lsquo;eligible e-money issuer&rsquo; refers to a person approved by BNM under section 11 or section 15(1)(e) of the FSA or section 11 of the IFSA to issue e-money who has satisfied the criteria set out in Appendix 1 of BNM&rsquo;s Policy Document on Electronic Money."
+   },
+   {
+    "n": 3,
+    "html": "A &lsquo;data provider&rsquo; refers to an FSP that holds customer information and is responsible for responding to any authorised information sharing request initiated by the customer in relation to an open finance arrangement by making available to the corresponding data consumer the customer information specified."
+   },
+   {
+    "n": 4,
+    "html": "A &lsquo;data consumer&rsquo; refers to an FSP that is authorised by the customer to access their information from a data provider upon obtaining the customer&rsquo;s consent for the provision of any financial product or service in relation to an open finance arrangement."
+   },
+   {
+    "n": 5,
+    "html": "The expression &lsquo;scope of specified information&rsquo; is defined in paragraph 2 of the Policy Document and refers to the scope of financial information relating to a customer that a data provider is obligated to share with a data consumer, namely (a) transaction information for the most recent 12 months, including the date, time, amount, currency, description, debit or credit indicator and such other information as may be specified by BNM from time to time; and (b) the current outstanding balance of an account, subject to the customer&rsquo;s consent."
+   },
+   {
+    "n": 6,
+    "html": "This refers to a contractual relationship established between a data provider and data consumer to enable the permissioned sharing of customer information through an open finance platform."
+   },
+   {
+    "n": 7,
+    "html": "The consent sought and obtained shall be in line with the PDPA and paragraph 13.1 (item 8) of the Policy Document on Management of Customer Information and Permitted Disclosures."
+   },
+   {
+    "n": 8,
+    "html": "The governance and policies shall be in line with paragraph 10.6 of the Policy Document on Management of Customer Information and Permitted Disclosures."
+   },
+   {
+    "n": 9,
+    "html": "The safeguards shall be in line with paragraph 10.12 of the Policy Document on Management of Customer Information and Permitted Disclosures."
+   },
+   {
+    "n": 10,
+    "html": "The requirements in the Policy Document on Management of Customer Information and Permitted Disclosures, the Policy Document on Risk Management in Technology, and the Policy Document on Outsourcing must be complied with."
+   },
+   {
+    "n": 11,
+    "html": "The expression &lsquo;active customer&rsquo; refers to any person who uses or has used any financial service or product offered by any FSP, excluding persons whose only accounts with the FSP are closed, suspended or dormant."
+   },
+   {
+    "n": 12,
+    "html": "The expression &lsquo;active user&rsquo; refers to an e-money user who conducts at least one financial transaction per month to make payment or funds transfer using e-money or to reload e-money into the e-money account."
+   },
+   {
+    "n": 13,
+    "html": "The expression &lsquo;deposit account&rsquo; includes savings accounts, current accounts, fixed deposits, and Islamic deposit products."
+   },
+   {
+    "n": 14,
+    "html": "See footnote 33 of the Policy Document."
+   },
+   {
+    "n": 15,
+    "html": "The implementation timeframe for mandated FSPs which are eligible e-money issuers remains unchanged under the Policy Document."
+   },
+   {
+    "n": 16,
+    "html": "For the purposes of customer count for EMIs, the Exposure Draft included only active users."
+   }
+  ]
+ },
+ "valuation-differences-do-not-establish-negligence-court-of-appeal-dismisses-banks-claim-against-panel-valuers": {
+  "slug": "valuation-differences-do-not-establish-negligence-court-of-appeal-dismisses-banks-claim-against-panel-valuers",
+  "title": "Valuation Differences Do Not Establish Negligence: Court of Appeal Dismisses Bank’s Claim Against Panel Valuers",
+  "label": null,
+  "date": "2026-11-24",
+  "topic": "Dispute Resolution",
+  "practice": "Banking and Finance (Litigation)",
+  "authors": [
+   {
+    "name": "Kelly Ho",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>In <strong><em>Bank Islam Malaysia Bhd v Mohd Nasir bin Saat (yang menjalankan amalan penilaian di atas nama dan gaya Nasir Sabaruddin &amp; associates pada masa yang material) &amp; Ors</em></strong> [2026] MLJU 3796, the Court of Appeal dismissed a bank&rsquo;s appeal against the dismissal of its claim against its panel valuers. The decision highlights the importance of prudent lending and financing approval practices, while reaffirming the professional standard of care expected of valuers and clarifying that a significant difference between valuations does not, in itself, establish negligence.</p>",
+   "<h2>Relevant Facts</h2>",
+   "<p>Bank Islam Malaysia Berhad (&ldquo;<strong>Bank</strong>&rdquo;) granted a housing loan of approximately RM4.35 million before instructing its panel valuers to value the property. The Bank&rsquo;s Letter of Offer nevertheless made disbursement conditional on a valuation of at least RM5.9 million and reserved the right to revise or reduce the amount of the financing if the valuation was lower. The valuers assessed the property at RM5.9 million, and the financing was disbursed.</p>",
+   "<p>The borrower defaulted without paying a single monthly instalment. Subsequent valuations obtained by the Bank from other valuers placed the property&rsquo;s value significantly lower, at between RM4.3 million and RM4.5 million. The property was eventually sold at auction for approximately RM2.39 million. The Bank sued the valuers for the alleged overvaluation, claiming approximately RM1.18 million in damages.</p>",
+   "<h2>Decision of the High Court</h2>",
+   "<p>The High Court dismissed the Bank&rsquo;s claim. It held that the Bank had approved the financing amount before commissioning the valuation and was bound by its Letter of Offer. It further held that the valuers had not been negligent, rejected the Bank&rsquo;s claim of loss, and that, in any event, the action was time-barred.</p>",
+   "<p>The Bank appealed against the High Court&rsquo;s decision.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The Court of Appeal unanimously dismissed the appeal and affirmed the High Court&rsquo;s decision. Its principal findings are summarised below.</p>",
+   "<h2><em>a) Whether the High Court erred in failing to consider and appreciate the pre-condition terms for disbursement under the Letter of Offer</em></h2>",
+   "<h2>Financing Approval Before Valuation</h2>",
+   "<p>Although Clause 2 of the Letter of Offer allowed the Bank to revise or reduce the financing amount if the property&rsquo;s valuation fell below RM5.9 million, the Court of Appeal emphasised that the Bank had approved the financing facility before obtaining the valuation report. It further held that the Letter of Offer, once accepted by the borrower, constituted a binding and enforceable contract. On these facts, the Bank could not shift responsibility to the valuers for the borrower&rsquo;s subsequent default in repayment.</p>",
+   "<h2><em>b) Whether the High Court erred in finding that the valuers were not negligent </em></h2>",
+   "<h2>Professional Judgment, Not an Exact Science</h2>",
+   "<p>The Court of Appeal stressed that valuation is a matter of informed professional judgment rather than an exact science. Even a significant difference between valuations, as there was in this case, does not, without more, establish negligence.</p>",
+   "<p>The applicable test is whether the valuer exercised the degree of skill and care expected of an ordinarily competent professional valuer possessing the requisite expertise in property valuation. On the evidence, the Court found that the valuers had met that standard as they had, among other factors, applied all necessary and correct standards and processes as required by the Malaysian Valuation Standards, including obtaining reasonable comparisons based on location, accessibility, development concept, construction material, type of development and construction, in determining a reasonable value, notwithstanding that the comparables used and values differed from the other valuers.</p>",
+   "<h2><em>c) Whether the High Court was wrong in concluding that the Bank had suffered no loss when the auction price was clearly less than the disbursement amount</em></h2>",
+   "<h2>A Shortfall Does Not Automatically Establish the Valuers&rsquo; Liability</h2>",
+   "<p>The Court of Appeal found this ground to be without merit, emphasising that the Bank had determined the financing amount before commissioning the valuation and that its own witness confirmed that financing approval was based entirely on the Bank&rsquo;s assessment of the borrower&rsquo;s repayment capability. In these circumstances, the Court considered it inappropriate for the Bank to blame the valuers for the borrower&rsquo;s default.</p>",
+   "<h2><em>d) Whether the High Court was wrong in finding that the Bank&rsquo;s claim was time-barred notwithstanding the statutory COVID-19 extension</em></h2>",
+   "<h2>Limitation and the Importance of Pleadings</h2>",
+   "<p>The Court of Appeal held that, even applying the discoverability principle, the Bank had discovered or ought to have discovered the alleged negligence by 28 November 2014 at the latest, when it received the lower valuation. As the action was commenced in December 2020, more than six years later, the claim was time-barred. The Court further declined to consider the application of section 12 of the Temporary Measures for Reducing the Impact of the Coronavirus Disease 2019 (COVID-19) Act 2020, which extended certain limitation periods to 31 December 2020, as the Bank had not pleaded the provision. The Court reiterated that parties are bound by their pleadings.</p>",
+   "<h2>Key Takeaways</h2>",
+   "<p>The Court of Appeal&rsquo;s decision confirms that a difference in valuations, even when accompanied by a substantial recovery shortfall, does not by itself establish a valuer&rsquo;s liability. A lender must demonstrate that the valuer failed to meet the applicable professional standard and that the loss claimed was attributable to that failure.</p>",
+   "<p>The decision also serves as a reminder that lenders should exercise due care in their own financing approval processes before disbursement. A borrower&rsquo;s subsequent default does not, without more, entitle a lender to shift responsibility for the resulting losses to its panel valuers.</p>",
+   "<p><em>Case Note by <a href=\"people.html?q=Kelly%20Ho%20Suet%20Chen\">Kelly Ho</a> (Associate) of the Banking and Finance (Litigation) Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "united-states-tightens-export-controls-on-advanced-semiconductors-implications-for-malaysias-data-centre-industry": {
+  "slug": "united-states-tightens-export-controls-on-advanced-semiconductors-implications-for-malaysias-data-centre-industry",
+  "title": "United States Tightens Export Controls on Advanced Semiconductors: Implications for Malaysia’s Data Centre Industry",
+  "label": null,
+  "date": "2026-11-20",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 16 November 2026, the United States Department of Commerce, through its Bureau of Industry and Security (&ldquo;<strong>BIS</strong>&rdquo;), announced new export controls on advanced semiconductors under an Interim Final Rule titled &lsquo;<em>Addressing Remote Access to Advanced Semiconductors</em>&rsquo; (&ldquo;<strong>IFR</strong>&rdquo;)<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>.</p>",
+   "<p>The IFR introduces additional licensing requirements for advanced semiconductors destined for Malaysia, Singapore, Indonesia, Thailand and Brazil. It also seeks to prevent companies in restricted countries, including China, from accessing advanced computing capabilities through overseas data centres.</p>",
+   "<p>The IFR took effect on 19 November 2026 and may have significant implications for Malaysia&rsquo;s growing data centre industry, particularly in Johor.</p>",
+   "<h2>What Are the New US Export Controls?</h2>",
+   "<p>Essentially, the IFR introduces three key restrictions:</p>",
+   "<ol><li><strong>First, additional export licensing requirements.</strong> A US export licence will be required for the export, re-export or in-country transfer of specified advanced semiconductors, including certain high-performance artificial intelligence (&ldquo;<strong>AI</strong>&rdquo;) chips, to or within Malaysia, Singapore, Indonesia, Thailand and Brazil. However, the licensing requirement does not apply to certain transactions involving companies headquartered in the US, or ultimate parent companies are headquartered in the US, provided the relevant reporting requirements are met.</li></ol>",
+   "<ol><li><strong>Second, restrictions on overseas data centres providing computing power to certain foreign companies.</strong> A US export licence will also be required for specified advanced computing equipment intended for use in data centres that provide access to more than 12 million aggregate Total Processing Performance (TPP) to companies headquartered in, or whose ultimate parent companies are headquartered in, Macau or Country Group D:5, including China<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>. This restriction extends to remote access to computing power, including through interconnected data centres, even where the relevant equipment is physically located outside China. A limited exception applies to qualifying commercial recommender systems. Existing data centres providing computing power above the threshold as stated above to affected companies will have 90 days from the IFR effective date to obtain the necessary US authorisation if they wish to continue providing such services.</li></ol>",
+   "<ol><li><strong>Third, stricter controls on semiconductor manufacturers and chip packaging companies</strong>. The IFR introduces additional licensing requirements for semiconductor manufacturers and outsourced semiconductor assembly and testing companies involved in producing or exporting certain advanced chips designed by companies that are not approved or authorised under US export control rules. It also tightens the conditions in which manufacturers may overcome the presumption that certain advanced chips are subject to US export controls, particularly where the chips are located in or have their ultimate parent companies headquartered in, countries falling within Country Groups D:1, D:4 or D:5, or Malaysia, Singapore, Indonesia, Thailand and Brazil.</li></ol>",
+   "<h2>Malaysia&rsquo;s Existing Export Controls on Advanced AI Chips</h2>",
+   "<p>Malaysia had already introduced export controls on advanced AI chips before the announcement of the IFR. On 14 July 2025, the Ministry of Investment, Trade and Industry (&ldquo;<strong>MITI</strong>&rdquo;) issued the <em>Directive of the Strategic Trade Controller No. 1/2025: Declaration of Unlisted Items under Section 12 of the Strategic Trade Act 2010</em> (&ldquo;<strong>Directive</strong>&rdquo;)<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>, which was subsequently revised on 8 December 2025.</p>",
+   "<p>Under the Strategic Trade Act 2010 (&ldquo;<strong>STA 2010</strong>&rdquo;), &ldquo;unlisted items&rdquo; refer to items that are not expressly included in Malaysia&rsquo;s Strategic Items List but may nevertheless be controlled because they could be used for restricted activities.</p>",
+   "<p>The Directive specifically identifies categories of advanced AI chips and related equipment subject to such controls, including items falling within category codes 3U090, 3A001.u, 4U090, 4A003.u, 4A004.u, 4A005.u, 5U992, 5A002.u and 5A004.u, subject to the technical specifications set out in Annex I of the Directive.</p>",
+   "<p>Companies intending to export, tranship or bring in transit advanced AI chips meeting the prescribed specifications must submit an AI Chip Assessment (AICA) Form to MITI&rsquo;s Strategic Trade Secretariat at least 30 days before the intended transaction. MITI will assess the application and determine whether an export, transhipment or transit permit is required under the STA 2010. Accordingly, businesses dealing with advanced AI chips must consider compliance with both the US export controls and Malaysia&rsquo;s STA 2010. Obtaining approval under one regime does not automatically satisfy the requirements of the other.</p>",
+   "<p>The Minister of Investment, Trade and Industry Datuk Seri Johari Abdul Ghani has also made a timely announcement on 12 November 2026 regarding a new requirement to disclose data centre operations information, including electricity usage and the number of graphics processing unit (GPU) chips imported, which will be embedded in law to enable the government to monitor data centre operations.</p>",
+   "<p>In response to the announcement of the IFR by the US, Datuk Seri Johari Abdul Ghani emphasised that data centre operators in Malaysia must comply with the new US restrictions on AI chips or stop operating in Malaysia. The Minister added that operators seeking US-origin graphics processing units (GPUs) must follow Washington&rsquo;s licensing rules and buyer due diligence procedures.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></p>",
+   "<h2>Implications for Data Centre Operators in Malaysia and Data Centre deals</h2>",
+   "<p>The IFR may have significant implications for Malaysian data centre operators, particularly those providing computing infrastructure or services to Chinese-headquartered technology companies.</p>",
+   "<p>Malaysian data centre operators should review their existing customer arrangements, identify whether their computing equipment is subject to US export controls and assess whether their operations fall within the new licensing requirements. This includes conducting due diligence on customers and their ultimate parent companies to determine whether computing power is being provided, directly or indirectly, to restricted entities.</p>",
+   "<p>The additional licensing and compliance requirements may also affect the procurement of advanced AI chips, equipment deliveries, future expansion plans and the continued provision of computing services to certain customers.</p>",
+   "<p>Importantly, operators already providing computing services that fall within the new end-use restrictions should assess whether a US export licence must be obtained within 90 days from the effective date of the IFR.</p>",
+   "<p>Lenders and investors to data centre deals should check that documents, diligence and covenants address equipment classification, customer ownership and end use. Contracted capacity that cannot lawfully be delivered could be a revenue risk and should be addressed by CPs, warranties and covenants in the transaction documents.</p>",
+   "<h2>Conclusion</h2>",
+   "<p>The IFR marks a significant expansion of US export controls, extending beyond the physical movement of advanced semiconductors to restrictions on access to computing power through overseas data centres.</p>",
+   "<p>These developments highlight the growing importance of export-control compliance in Malaysia&rsquo;s semiconductor and data centre industries. Businesses dealing with advanced AI chips should therefore assess their obligations under both the US Export Administration Regulations and Malaysia&rsquo;s STA 2010 to ensure compliance and minimise potential disruptions to their operations. We will continue to monitor developments and assist clients in adapting their customer diligence, contractual safeguards and licensing approach as the requirements evolve.</p>",
+   "<p><em>Please contact </em><a href=\"profile.html?p=manshan-singh\"><strong><em>Manshan Singh</em></strong></a><em> (Partner) of our Trade and Customs Group or <a href=\"profile.html?p=tan-wei-xian\"><strong>Tan Wei Xian</strong></a> (Partner) of our Corporate M&amp;A practice for further information.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology\" target=\"_blank\" rel=\"noopener\">Interim Final Rule titled &lsquo;Addressing Remote Access to Advanced Semiconductors&rsquo;</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "List of nations in Country Group D:5 under US export controls: Afghanistan, Belarus, Central African Republic, China (Mainland and Hong Kong), Congo, Cuba, Eritrea, Haiti, Iran, Iraq, North Korea, Myanmar, Lebanon, Libya, Nicaragua, Russia, Somalia, South Sudan, Sudan, Syria, Venezuela, Zimbabwe."
+   },
+   {
+    "n": 3,
+    "html": "<u><a href=\"https://www.miti.gov.my/miti/resources/STA%20Folder/PDF%20file/%5BFINAL%5D_updated_8_Dec_2025_Directive_Unlisted_Category_AI_Chips_as_of_14_July_2025.pdf\" target=\"_blank\" rel=\"noopener\">Directive of the Strategic Trade Controller No. 1/2025: Declaration of Unlisted Items under Section 12 of the Strategic Trade Act 2010</a></u>."
+   },
+   {
+    "n": 4,
+    "html": "<u><a href=\"https://www.thestar.com.my/news/nation/2026/11/19/comply-with-us-chip-rules-or-quit-says-johari\" target=\"_blank\" rel=\"noopener\"><em>Comply with US chip rules or quit, says Johari</em></a></u>; The Star Online; 19 November 2026."
+   }
+  ]
+ },
+ "court-of-appeal-upholds-competition-appeal-tribunals-decision-to-set-aside-rm17365-million-in-penalties-imposed-by-mycc": {
+  "slug": "court-of-appeal-upholds-competition-appeal-tribunals-decision-to-set-aside-rm17365-million-in-penalties-imposed-by-mycc",
+  "title": "Court of Appeal Upholds Competition Appeal Tribunal’s Decision to Set Aside RM173.65 Million in Penalties Imposed by MyCC",
+  "label": null,
+  "date": "2026-11-19",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>The Court of Appeal&rsquo;s decision in <strong><em>Suruhanjaya Persaingan v Tribunal Rayuan Persaingan &amp; 24 Ors</em></strong> [2026] 7 AMR 317 concerns an appeal by the Malaysia Competition Commission (&ldquo;<strong>MyCC</strong>&rdquo;) against the High Court&rsquo;s dismissal of its application for leave to commence judicial review proceedings to challenge a decision of the Competition Appeal Tribunal (&ldquo;<strong>CAT</strong>&rdquo;). The central issue was whether MyCC, having exercised its quasi-judicial functions under the Competition Act 2010 (&ldquo;<strong>Competition Act</strong>&rdquo;), had the requisite <em>locus standi</em> to challenge a decision of its own appellate tribunal, CAT.</p>",
+   "<h2>CAT&rsquo;s Decision</h2>",
+   "<p>In September 2020, MyCC found that the 2<sup>nd</sup> to 24<sup>th</sup> Respondents had infringed section 4 of the Competition Act, which prohibits anti-competitive horizontal and vertical agreements, and imposed financial penalties totalling RM173,655,300.</p>",
+   "<p>Dissatisfied with MyCC&rsquo;s decision, the 2<sup>nd</sup> to 24<sup>th</sup> Respondents appealed to CAT pursuant to section 51 of the Competition Act. In September 2022, CAT allowed the appeals and set aside MyCC&rsquo;s decision, including the financial penalties imposed.</p>",
+   "<h2>The High Court&rsquo;s Decision</h2>",
+   "<p>Following CAT&rsquo;s decision, MyCC filed an <em>ex parte</em> application for leave to commence judicial review proceedings to challenge CAT&rsquo;s decision (&ldquo;<strong>Leave Application</strong>&rdquo;).</p>",
+   "<p>The High Court dismissed MyCC&rsquo;s Leave Application on two principal grounds.</p>",
+   "<p>First, MyCC does not have <em>locus standi</em> to challenge CAT&rsquo;s decision as MyCC was not a &ldquo;person adversely affected&rdquo; within the meaning of Order 53 rule 2(4) of the Rules of Court 2012. Applying the Court of Appeal&rsquo;s decision in <strong><em>Malaysian Airline System Bhd v Competition Commission &amp; Another Appeal</em> </strong>[2022] 1 CLJ 856 (&ldquo;<strong>the MAS Decision</strong>&rdquo;), the High Court held that MyCC, having discharged its quasi-judicial functions, had become <em>functus officio</em> and therefore lacked the requisite standing to challenge a decision of CAT, its own appellate authority.</p>",
+   "<p>Second, MyCC had failed to disclose material documents concerning its own proposed amendments to the Competition Act, which sought to introduce a statutory right for MyCC to appeal against CAT&rsquo;s decisions. The High Court found that such non-disclosure constituted a breach of MyCC&rsquo;s duty of full and frank disclosure required for the purposes of its Leave Application.</p>",
+   "<p>Dissatisfied with the High Court&rsquo;s decision, MyCC appealed to the Court of Appeal.</p>",
+   "<h2>The Court of Appeal&rsquo;s Decision</h2>",
+   "<p>On 18 August 2026, the Court of Appeal unanimously dismissed MyCC&rsquo;s appeal and affirmed the High Court&rsquo;s decision. The Court of Appeal&rsquo;s decision focused on the issues set out below.</p>",
+   "<h2>(a) MyCC Lacked the Requisite <em>Locus Standi</em> to Challenge CAT&rsquo;s Decision</h2>",
+   "<p>The Court of Appeal affirmed the principle established in the MAS Decision that MyCC, having exercised its quasi-judicial functions and issued its final determination under section 40 of the Competition Act, became <em>functus officio</em> and therefore lacked the requisite <em>locus standi</em> to challenge a decision of CAT which is its own statutory appellate authority.</p>",
+   "<p>The Court of Appeal emphasised that, upon making its final determination, MyCC had discharged its statutory adjudicative functions and no longer possessed any personal or proprietary interest in the outcome of an appeal before CAT. MyCC was therefore not a &ldquo;person adversely affected&rdquo; within the meaning of Order 53 rule 2(4) of the Rules of Court 2012.</p>",
+   "<p>The Court further held that the statutory framework under the Competition Act established a clear appellate hierarchy whereby CAT was entrusted with reviewing MyCC&rsquo;s decisions. Accordingly, MyCC was required to respect and abide by CAT&rsquo;s decisions, and permitting MyCC to challenge the decision of its own appellate authority would undermine the hierarchical structure established by Parliament and result in what was described in the MAS Decision as &ldquo;administrative insubordination&rdquo;.</p>",
+   "<h2>(b) The MAS Decision Was Not Rendered <em>Per Incuriam</em></h2>",
+   "<p>The Court of Appeal rejected MyCC&rsquo;s contention that the MAS Decision was rendered <em>per incuriam</em> and that the Court of Appeal should therefore depart from the doctrine of <em>stare decisis</em>.</p>",
+   "<p>The Court explained that the doctrine of <em>per incuriam</em>, meaning &ldquo;through want of care&rdquo; or &ldquo;through inadvertence&rdquo;, is a narrow exception to the doctrine of <em>stare decisis</em>. It applies only where a court has rendered a decision without considering a binding authority or statutory provision which, had it been considered, would necessarily have compelled a different conclusion. The <em>per incuriam</em> doctrine does not permit a subsequent court to revisit a precedent merely because different arguments or additional authorities might have led to a different conclusion, but is confined to cases where the earlier decision overlooked a binding statutory provision or authority that would necessarily have led to a different outcome.</p>",
+   "<p>In this regard, the Court of Appeal held that the MAS Decision was correctly decided upon a consideration of the statutory framework under the Competition Act, particularly sections 40, 51, 58 and 60.</p>",
+   "<p>The Court emphasised that while Parliament had expressly conferred a right of appeal against decisions of MyCC, it had not conferred upon MyCC any corresponding right to challenge a decision of CAT. In particular, section 58(3) of the Competition Act expressly provides that CAT&rsquo;s decisions are final and binding on the parties to the appeal.</p>",
+   "<p>The Court held that the absence of such a statutory right was both deliberate and significant. Had Parliament intended to confer upon MyCC a further right of recourse against CAT&rsquo;s decisions, it could have expressly provided for such a right. The courts could not, through judicial interpretation, create a right of appeal which Parliament had chosen not to confer.</p>",
+   "<p>The Court also distinguished the authorities relied upon by MyCC concerning local planning authorities and customs authorities, holding that those cases arose under materially different statutory frameworks and did not establish any general principle that a primary decision-maker was entitled to challenge the decision of its own appellate tribunal.</p>",
+   "<p>Accordingly, the Court of Appeal concluded that MyCC had failed to establish that the MAS Decision overlooked any binding authority or statutory provision which would have resulted in a different outcome. There was therefore no basis to depart from the MAS Decision.</p>",
+   "<h2>(c) Distinction Between MyCC&rsquo;s Regulatory and Adjudicatory Functions</h2>",
+   "<p>The Court of Appeal also rejected MyCC&rsquo;s argument that, as a statutory regulator responsible for enforcing competition law, it should be entitled to challenge CAT&rsquo;s decisions.</p>",
+   "<p>The Court emphasised that the relevant consideration was not whether MyCC was generally a regulatory body, but rather the nature of the particular function exercised by MyCC when making the decision under challenge.</p>",
+   "<p>In this case, MyCC had conducted investigations, issued a proposed decision, received written and oral representations, conducted a hearing, considered the evidence and ultimately made a finding of infringement and imposed financial penalties under section 40 of the Competition Act.</p>",
+   "<p>The Court held that these processes bore the essential characteristics of adjudication rather than regulatory policy-making. MyCC was determining whether specific enterprises had infringed the Competition Act and imposing consequences arising from those findings, rather than formulating industry-wide policies or establishing future regulatory standards.</p>",
+   "<p>Accordingly, MyCC was acting in a quasi-judicial capacity and became <em>functus officio</em> upon issuing its final determination.</p>",
+   "<p>The Court further distinguished the Indian Supreme Court&rsquo;s decision in <strong><em>Airports Economic Regulatory Authority of India v Delhi International Airport Ltd &amp; Ors</em> </strong>[2024] 10 SCR 1404, which MyCC had relied upon, on the basis that it concerned a regulatory tariff determination under a materially different statutory framework. Unlike the Malaysian Competition Act, the Indian legislative framework also expressly provided a statutory right of appeal to the relevant competition authority.</p>",
+   "<h2>(d) No Violation of Articles 8 and 121 of the Federal Constitution</h2>",
+   "<p>The Court of Appeal rejected MyCC&rsquo;s contention that denying it the right to challenge CAT&rsquo;s decisions amounted to unequal treatment contrary to Article 8 of the Federal Constitution.</p>",
+   "<p>The Court held that the principle of equality before the law under Article 8 does not require identical treatment of all statutory bodies. The Article permits differential treatment where the distinction is based on a reasonable classification founded upon an intelligible differentia, and where that distinction bears a rational nexus to the object sought to be achieved by the legislation. The Court opined that the distinction between MyCC and other statutory authorities, including local planning authorities and customs authorities, was justified by their respective statutory functions, institutional and appellate structures.</p>",
+   "<p>The Court found that the distinction was neither arbitrary nor discriminatory, but reflected Parliament&rsquo;s intention to maintain a clear separation between MyCC as the primary decision-maker and CAT as its appellate authority.</p>",
+   "<p>The Court also rejected MyCC&rsquo;s reliance on Article 121 of the Federal Constitution and its argument that the MAS Decision improperly restricted the supervisory jurisdiction of the High Court.</p>",
+   "<p>Importantly, the Court clarified that CAT&rsquo;s decisions were not immune from judicial scrutiny and remained amenable to judicial review on recognised public law grounds, including illegality, irrationality, procedural impropriety and jurisdictional error.</p>",
+   "<p>However, the existence of the High Court&rsquo;s supervisory jurisdiction did not mean that MyCC was entitled to invoke that jurisdiction. Having exercised its quasi-judicial functions and become <em>functus officio</em>, MyCC was not the proper party to challenge CAT&rsquo;s decision on its merits.</p>",
+   "<h2>(e) MyCC&rsquo;s Failure to Make Full and Frank Disclosure</h2>",
+   "<p>Separately, the Court of Appeal affirmed the High Court&rsquo;s finding that MyCC had breached its duty of full and frank disclosure in its Leave Application.</p>",
+   "<p>The Court reiterated that an applicant seeking relief on an <em>ex parte</em> basis was under a duty of utmost good faith to disclose all material facts, including those adverse to its own case, to enable the Court to exercise its discretion on a fully informed basis.</p>",
+   "<p>In this case, MyCC had failed to disclose two material documents issued by MyCC itself on 25 April 2022, namely:</p>",
+   "<ol><li>The Consultation Paper on the Proposed Amendments to the Competition Act; and</li><li>The Salient Points of the Proposed Amendments to the Competition Act.</li></ol>",
+   "<p>These documents revealed that MyCC had proposed the introduction of section 58A into the Competition Act to confer upon itself a statutory right of appeal to the High Court against CAT&rsquo;s decisions, following the MAS Decision.</p>",
+   "<p>The Court held that these documents were directly relevant to MyCC&rsquo;s Leave Application as they demonstrated MyCC&rsquo;s own acknowledgment that, under the existing statutory framework, it did not possess the requisite right to challenge CAT&rsquo;s decisions.</p>",
+   "<p>By failing to disclose these documents, MyCC had deprived the High Court of material information directly relevant to the exercise of its discretion. The Court emphasised that MyCC, as a statutory regulator entrusted with the enforcement of competition law, was under a particularly high obligation to act with integrity, fairness and candour in its dealings with the Court.</p>",
+   "<p>Accordingly, the Court of Appeal upheld the High Court&rsquo;s finding that MyCC had failed to discharge its duty of full and frank disclosure, which constituted a further ground for dismissing its application for leave to commence judicial review proceedings.</p>",
+   "<p>In conclusion, the Court of Appeal unanimously dismissed MyCC&rsquo;s appeal with costs for each set of solicitors representing the Respondents.</p>",
+   "<h2>Comments</h2>",
+   "<p>The decision is significant as it reaffirms that MyCC, having exercised its <em>quasi-judicial</em> functions, lacks the requisite <em>locus standi</em> to challenge decisions of CAT. It also clarifies the distinction between the regulatory and adjudicatory functions of statutory bodies and reinforces the principle that any right of appeal must be expressly conferred by legislation. Further, the decision highlights the importance of full and frank disclosure in <em>ex parte</em> application for leave to commence judicial review.</p>",
+   "<p>However, it will be a matter of time before the Court of Appeal&rsquo;s decision in the MAS Decision, affirmed unequivocally in this appeal, will cease to be good law. When the Competition (Amendment) Act 2026 comes into operation<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>, a new section 58A will be introduced into the Competition Act which <em>inter alia</em> grants any person, including the MyCC, a right of appeal from a decision of the CAT to the High Court on questions of law or the amount of the financial penalty.</p>",
+   "<p><em>The 17<sup>th</sup>, 18<sup>th</sup> and 20<sup>th</sup> Respondents in this appeal were represented by <a href=\"profile.html?p=manshan-singh\">Manshan Singh</a> (Partner), <a href=\"profile.html?p=tan-shi-wen\">Tan Shi Wen</a> (Partner) and <a href=\"people.html?q=Lim%20Shu%20Yi\">Lim Shu Yi</a> (Associate) of the Competition Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Competition (Amendment) Act 2026 will come into operation on a date to be appointed by the Minister of Domestic Trade and Cost of Living by notification in the <em>Gazette</em>."
+   }
+  ]
+ },
+ "court-of-appeal-whole-turnover-agreement-does-not-contravene-the-moneylenders-act-1951": {
+  "slug": "court-of-appeal-whole-turnover-agreement-does-not-contravene-the-moneylenders-act-1951",
+  "title": "Court of Appeal: Whole Turnover Agreement does not contravene the Moneylenders Act 1951",
+  "label": null,
+  "date": "2026-11-18",
+  "topic": "Banking & Finance",
+  "practice": "Banking and Finance",
+  "authors": [
+   {
+    "name": "Claudia Cheah",
+    "role": "partners"
+   },
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>In <strong><em>SA Puncak Management Sdn Bhd v KL Petrogas Sdn Bhd (under receivership) (and Another Appeal)</em></strong> [2026] 7 AMR 605, the Court of Appeal answered in the negative, the question as to whether a &ldquo;<em>whole turnover agreement&rdquo;</em> contravened section 5(1) of the Moneylenders Act 1951 (&ldquo;<strong>MA</strong>&rdquo;), which the learned judge, Wong Kian Kheong JCA, one of the members of the panel of presiding judges, described as a &ldquo;novel question of law&rdquo;.</p>",
+   "<h2>Brief Facts</h2>",
+   "<p>KL Petrogas Sdn Bhd (&ldquo;<strong>KLP</strong>&rdquo;) is an oil and gas company. Technip Energies MMHE JV (&ldquo;<strong>TMJV</strong>&rdquo;) appointed KLP to perform works in respect of a natural gas project, for which KLP would issue invoices (&ldquo;<strong>KLP&rsquo;s invoices</strong>&rdquo;) to TMJV for works carried out on the project.</p>",
+   "<p>SA Puncak Management Sdn Bhd (&ldquo;<strong>SAPM</strong>&rdquo;) carries on the business of factoring and financing. To finance the project, KLP obtained an Islamic factoring facility (&ldquo;<strong>Islamic factoring facility</strong>&rdquo;) and an Islamic pre-factoring facility (&ldquo;<strong>Islamic pre-factoring facility</strong>&rdquo;) from SAPM.</p>",
+   "<p>The Islamic factoring facility operated as follows:</p>",
+   "<ol><li>SAPM would purchase KLP's invoices (which had not been paid by TMJV to KLP) up to 80% of their value (\"<strong>factored KLP's invoices</strong>\");</li><li>KLP's interest in the factored KLP's invoices would be assigned to SAPM;</li><li>TMJV would pay directly to SAPM with regard to the factored KLP's invoices; and</li><li>SAPM charged KLP with a profit based on the duration of the financing and certain fees.</li></ol>",
+   "<p>Pursuant to the Islamic pre-factoring facility:</p>",
+   "<ol><li>KLP \"sold\" all its future billing to SAPM;</li><li>SAPM would pay directly to KLP's suppliers and subcontractors (\"<strong>KLP's suppliers/ subcontractors</strong>\"); and</li><li>SAPM would charge KLP with a profit and certain fees.</li></ol>",
+   "<p>KLP commenced proceedings in the High Court against SAPM and five of its directors. Various issues were raised in the High Court, including whether the Islamic factoring agreement and the Islamic pre-factoring agreement was each a moneylending activity.</p>",
+   "<h2>Decision of the High Court</h2>",
+   "<p>The High Court held that:</p>",
+   "<ol><li>the Islamic factoring facility was a \"genuine factoring arrangement\" and did not constitute \"moneylending\"; and</li><li>the Islamic pre-factoring facility constituted moneylending.</li></ol>",
+   "<p>The reasons for the High Court&rsquo;s finding that the Islamic pre-factoring facility constituted moneylending include the following:</p>",
+   "<ol><li>SAPM's advances to KLP were not made against existing KLP's invoices but against KLP's general need for working capital;</li><li>KLP's obligation to repay SAPM's advances was not limited to KLP's invoices. SAPM could recover the advances from KLP regardless of whether KLP's invoices were paid by TMJV or otherwise;</li><li>the Islamic pre-factoring facility was secured by a debenture. In a \"true factoring\", KLP's invoices as the \"purchased receivables\", served as the \"primary security\" through an absolute assignment of KLP's invoices from KLP to SAPM;</li><li>SAPM imposed monthly profit on KLP notwithstanding the fact that: (i) no disbursement was made by SAPM in the month in question for the benefit of KLP (\"<strong>relevant month</strong>\"); (ii) there was no payment by TMJV for the relevant month; and (iii) SAPM had terminated the Islamic pre-factoring facility; and</li><li>the timing of the \"pre-factoring\" advances was \"telling\", in that SAPM made advances for KLP's benefit even before KLP's invoices were issued.</li></ol>",
+   "<p>SAPM appealed against the decision. This case note will focus solely on the Court of Appeal&rsquo;s decision on whether the Islamic pre-factoring agreement contravened the provisions of the MA, and for proper context, refer to the Court&rsquo;s findings on the legality of the Islamic factoring agreement.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p><em>Meaning of &ldquo;whole turnover agreement&rdquo;</em></p>",
+   "<p>Wong Kian Kheong JCA, who delivered the unanimous decision of the Court of Appeal, proceeded by outlining the mechanics of a debt financing agreement that takes the form of &ldquo;<em>whole turnover agreement</em>&rdquo; (which is also known as a \"<em>receivables purchase agreement</em>\", \"<em>whole turnover factoring</em>\" and \"<em>whole turnover invoice discounting</em>\"). According to the learned judge:</p>",
+   "<p>&ldquo;&hellip; A whole turnover agreement between a financier (\"X\") and borrower (\"Y\") provides for:</p>",
+   "<ol><li>X to advance money to Y with Y's assignment to X of all of Y's \"<em>future receivables</em>\" or Y's future book debts (\"Y's assignment\"); and</li><li>Y's assignment shall take effect on a date stated in the whole turnover agreement which is:</li><li><em>before</em> Y has issued any invoice to Y's debtor(s)</li><li><em>before</em> Y's receivables are due to be paid to Y; and</li><li><em>before</em> any debt has accrued in favour of, and is payable to, Y.</li></ol>",
+   "<p><em>Whether the Islamic pre-factoring facility contravened the MA</em></p>",
+   "<p>According to the Court of Appeal, sections 5(1) and 5(2) of the MA prohibit a person from:</p>",
+   "<ol><li>carrying on in any way the business of moneylending;</li><li>advertising in any way the business of moneylending;</li><li>announcing himself in any way as carrying on the business of moneylending; and</li><li>holding himself out in any way as carrying on the business of moneylending</li></ol>",
+   "<p>unless that person is licensed under MA (\"<strong>prohibition (moneylending business)</strong>\").</p>",
+   "<p>Accordingly, it was clear to the Court of Appeal that sections 5(1) and (2) of the MA does not prohibit a mere \"activity of moneylending\" as framed in the relevant questions and determined by the High Court. Rather, the prohibitions are aimed at unlicensed &ldquo;business of moneylending.&rdquo;</p>",
+   "<p>In support of its construction regarding the prohibition (moneylending business), the Court of Appeal referred to:</p>",
+   "<ol><li>the long title to the MA which states that Act is for the &ldquo;<em>regulation and control of the business of moneylending, the protection of borrowers of the monies lent in the course of such business</em> &hellip;&rdquo;;</li><li>the definition of \"moneylender\" which is defined in section 2 of the MA to mean &ldquo;<em>any person who carries on or advertises or announces himself or holds himself out in any way as carrying on the business of moneylending, whether or not he carries on any other business</em>&rdquo;;</li><li>the definitions of \"moneylending\" and \"moneylending agreement\" in section 2 of the MA which refer to a \"moneylender\" who, as defined in section 2 of the MA, is a person who carries on the business of moneylending;</li><li>the Federal Court decision in <strong><em>Ngui Mui Khin &amp; Anor v Gillespie Bros &amp; Co Ltd</em></strong> [1980] 2 MLJ 9 at 12, where Salleh Abas FJ (as he then was) held that &ldquo;<em>the [MA] does not apply to moneylending but only to moneylenders. It does not make every moneylending transaction illegal and unenforceable. It is only a moneylending transaction of a moneylender which is the subject-matter of [MA]&hellip;</em>&rdquo;.</li><li>the Federal Court decision of <strong><em>Yeep Mooi v Chu Chin Chua &amp; Ors</em></strong> [1981] 1 MLJ 14 at 15 which referred to <strong><em>Gillespie Bros &amp; Co Ltd</em></strong> and held that the MA does not strike at moneylending but at moneylenders and at the loans lent by them, and that the MA is never intended to apply to an individual, or any member of the public who lends money even at interest, unless he does so as a business.</li></ol>",
+   "<p>Based on the foregoing, the Court of Appeal held that the High Court had committed an error of law by:</p>",
+   "<ol><li>not taking into account the prohibition (moneylending business) as explained by the Court of Appeal in the preceding paragraph; and</li><li>deciding that the Islamic pre-factoring facility constituted an \"activity of moneylending\".</li></ol>",
+   "<p>Secondly, the Court of Appeal was also of the view that the Islamic pre-factoring facility cannot constitute a business of moneylending as prohibited by section 5(1) of the MA for the following reasons:</p>",
+   "<ol><li>The purpose of the Islamic pre-factoring facility was to finance KLP's need for working capital with regard to the project, its other business ventures and operations (including the payment of the salaries of KLP's employees) (\"<strong>debt financing</strong>\"). The debt financing in the form of the Islamic pre-factoring facility, was clear from SAPM's direct payments of KLP's debts to KLP's suppliers/ subcontractors, employees and creditors. In contradistinction to SAPM's Islamic pre-factoring facility as a debt financing, a moneylender merely lends money to the borrower and does not finance the borrower's business by paying directly to the borrower's creditors and/or employees;</li></ol>",
+   "<ol><li>SAPM is not in the business of moneylending. On the contrary, it conducts a business in debt financing, including entering into whole turnover agreements. In this case, SAPM had granted the Islamic pre-factoring facility to KLP in the ordinary course of SAPM's business in debt financing;</li><li>The Islamic pre-factoring facility was not a sham or façade for SAPM to conduct a moneylending business;</li><li>The validity of a whole turnover agreement had been recognised by the New Zealand High Court in <strong><em>Commercial Factors Ltd v Maxwell Printing Ltd</em></strong> [1994] 1 NZLR 724;</li><li>If the Malaysian Parliament had intended for MA to prohibit whole turnover agreements, it would have expressly provided for such prohibition in MA. However, there is no prohibition of whole turnover agreements in sections 5(1) and (2) or in any other provision in MA;</li><li>Malaysian case law has recognised the validity of a floating charge created by a company (\"<strong>borrower</strong>\") in favour of the borrower's financier and the floating charge is intended to secure the borrower's repayment of the loan to the financier. If a borrower can create a security in the form of a floating charge which includes all of the borrower's future assets, future book debts and future receivables, there should not be any objection in principle and policy why Malaysian case law should not recognise whole turnover agreements regarding future book debts;</li></ol>",
+   "<ol><li>In <strong><em>Lori Malaysia Bhd (Interim Receiver) v Arab-Malaysian Finance Bhd</em></strong> [1999] 3 MLJ 81 at 99, the Federal Court had cautioned that courts should be slow to find illegality and strike down commercial transactions. For this reason, our courts should be slow to invalidate genuine debt financing in the form of whole turnover agreements; and</li><li>There are many countries outside Malaysia which have recognised whole turnover agreements as a lawful tool of debt financing. There is no policy consideration why Malaysia should not follow suit. If otherwise, Malaysian businesses would be deprived of a valuable source of debt financing in the form of whole turnover agreements. If whole turnover agreements are unlawful by virtue of section 5(1) of the MA, Malaysian businesses have to seek for debt financing outside Malaysia and enter into whole turnover agreements with foreign financiers with foreign law as the applicable law that govern the whole turnover agreements.</li></ol>",
+   "<p>Lastly, the Court of Appeal held that even assuming the Islamic pre-factoring facility contravened section 5(1) of the MA, SAPM was exempted from all provisions of the MA by reason of section 2A(2) of the MA read with paragraph 2(1)(c)(iii) of the Moneylenders (Exemption) Order 2005 [P.U.(B) 219/2005] which remained in force notwithstanding the repeal of the Banking and Financial Institutions Act 1989, by virtue of the saving provisions in section 283(k) of the Islamic Financial Services Act 2013 and section 272(l) of the Financial Services Act 2013.</p>",
+   "<h2>Comments</h2>",
+   "<p>This decision by the Court of Appeal has contributed to the corpus of Malaysian case law on factoring by answering a novel question of law. It has also laid to rest the concerns raised by the High Court&rsquo;s decision on the legality of whole turnover agreements in Malaysia.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=claudia-cheah-pek-yee\">Claudia Cheah</a> (Partner) and <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner) of the Banking and Finance Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "court-of-appeal-affirms-the-burden-to-dispel-suspicious-circumstances-surrounding-a-will": {
+  "slug": "court-of-appeal-affirms-the-burden-to-dispel-suspicious-circumstances-surrounding-a-will",
+  "title": "Court of Appeal Affirms the Burden to Dispel Suspicious Circumstances Surrounding a Will",
+  "label": null,
+  "date": "2026-11-17",
+  "topic": "Dispute Resolution",
+  "practice": "Probate & Administration",
+  "authors": [
+   {
+    "name": "Wong Shun Yong",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>A will may bear the testator&rsquo;s signature, be witnessed by two individuals and even be prepared by an established institution. But does that necessarily make it valid? Not quite.</p>",
+   "<p>In <strong><em>Manogaran a/l Singraveloo &amp; Ors v Amanah Raya Bhd &amp; Anor</em> </strong>[2026] MLJU 2722, the Court of Appeal affirmed that the validity of a will depends not merely on its execution, but also on whether the testator understood and approved its contents, particularly where suspicious circumstances surround its preparation.</p>",
+   "<h2>The Competing Wills</h2>",
+   "<p>This appeal concerned the estate of Madam Subbamah a/p Munusamy (&ldquo;<strong>Deceased</strong>&rdquo;), who passed away on 19 May 2013, leaving behind 10 surviving children.</p>",
+   "<p>During her lifetime, the Deceased had purportedly executed two wills with substantially different provisions.</p>",
+   "<p>The first will, dated 24 April 1976 (&ldquo;<strong>1976 Will</strong>&rdquo;), was prepared by a legal firm and provided for the equal distribution of her estate among her children.</p>",
+   "<p>However, on 2 June 2011, the Deceased purportedly executed a subsequent will (&ldquo;<strong>2011 Will</strong>&rdquo;) prepared by Amanah Raya Berhad (&ldquo;<strong>Amanah Raya</strong>&rdquo;), which named one of her sons as the sole beneficiary of her entire estate. Amanah Raya was also appointed as the executor.</p>",
+   "<p>The 2011 Will only surfaced in 2018, approximately five years after the Deceased&rsquo;s passing, in the course of an application for letters of administration in respect of her estate.</p>",
+   "<p>Four of the Deceased&rsquo;s children challenged the validity of the 2011 Will on several grounds, including lack of testamentary capacity, absence of knowledge and approval, undue influence and forgery.</p>",
+   "<p>Following a 13-day trial, the High Court upheld the validity of the 2011 Will, finding that the Deceased had understood its contents and executed it voluntarily.</p>",
+   "<p>Dissatisfied, the four children appealed to the Court of Appeal.</p>",
+   "<h2>Who Bears the Burden of Proving a Will?</h2>",
+   "<p>One of the main issues before the Court of Appeal was the burden of proof when the validity of a will is challenged.</p>",
+   "<p>The Court of Appeal affirmed that the burden of proving testamentary capacity, due execution, and knowledge and approval of the contents lies on the party propounding the will. Importantly, where suspicious circumstances surround the preparation or execution of a will, the party relying on it must affirmatively dispel those suspicions.</p>",
+   "<p>This is distinct from allegations of undue influence, fraud or forgery, which must be established by the party challenging the will.</p>",
+   "<p>The Court of Appeal further emphasised that where testamentary capacity is called into question, the challenger is not necessarily required to adduce medical evidence proving that the testator lacked capacity. Rather, the burden rests on the party propounding the will to establish affirmatively that the testator possessed the requisite capacity at the material time.</p>",
+   "<p>Similarly, due execution of a will cannot be equated with the testator&rsquo;s knowledge and approval of its contents. The mere fact that a will was signed and witnessed does not necessarily establish that the testator understood the nature and effect of its provisions.</p>",
+   "<h2>The Suspicious Circumstances Surrounding the 2011 Will</h2>",
+   "<p>In allowing the appeal, the Court of Appeal identified several suspicious circumstances which, in its view, had not been adequately considered by the High Court or satisfactorily dispelled by the respondents.</p>",
+   "<ol><li><em>First, the involvement of the sole beneficiary in preparing the will.</em> The son who stood to inherit the entirety of the Deceased&rsquo;s estate had personally completed the will instruction form (<em>Borang Wasiat</em>) at Amanah Raya, including identifying himself as the sole beneficiary. Further, Amanah Raya had not enquired whether the Deceased had previously executed a will, while the son did not disclose the existence of the 1976 Will, which provided for equal distribution among the children, despite his knowledge of the existence of the 1976 Will. The Court of Appeal noted that where a person involved in preparing a will stands to receive a substantial benefit under it, the circumstances warrant heightened judicial scrutiny.</li></ol>",
+   "<ol><li><em>Second, uncertainty over the Deceased&rsquo;s understanding of the will.</em> The 2011 Will was prepared in English. However, evidence showed that the Deceased had previously required assistance from Tamil-speaking professionals when executing other legal documents. Although Amanah Raya&rsquo;s officers testified that the contents of the 2011 Will had been explained to the Deceased in Bahasa Melayu, there was no evidence that they could communicate in Tamil. There were also no contemporaneous notes or supporting records produced to substantiate the explanations allegedly given to the Deceased. The Court of Appeal disagreed with the High Court&rsquo;s finding that the Deceased should be assumed to have understood English, emphasising that judicial findings must be grounded in evidence rather than assumptions or speculation.</li></ol>",
+   "<ol><li><em>Third, the Deceased&rsquo;s age and medical circumstances.</em> The Deceased was approximately 80 years old when the 2011 Will was executed and had undergone 2 cataract operations in the preceding year. The Court observed that greater precautions should have been taken to establish the Deceased&rsquo;s testamentary capacity and understanding of the 2011 Will. While the absence of a medical assessment does not, in itself, invalidate a will, such an assessment may be important in dispelling suspicious circumstances.</li></ol>",
+   "<ol><li><em>Fourth, the circumstances surrounding the emergence of the 2011 Will.</em> The Court also considered the fact that the 2011 Will only emerged several years after the Deceased&rsquo;s death, together with the sole beneficiary&rsquo;s failure to respond to earlier enquiries from his siblings and their solicitors concerning the existence of the will. These matters, viewed collectively with the substantial departure from the Deceased&rsquo;s previous testamentary arrangements, reinforced the Court&rsquo;s concerns over whether the 2011 Will truly reflected her intentions.</li></ol>",
+   "<h2>The Court of Appeal&rsquo;s Decision</h2>",
+   "<p>The Court of Appeal, by a majority decision, allowed the appeal and set aside the High Court&rsquo;s decision.</p>",
+   "<p>The Court found that the High Court had failed to properly appreciate the suspicious circumstances surrounding the preparation and execution of the 2011 Will, which had not been affirmatively dispelled by the respondents.</p>",
+   "<p>Having found that the deficiencies concerning the Deceased&rsquo;s knowledge and approval of the 2011 Will were sufficient to undermine its validity, the Court considered the issue as to whether the Deceased's signature had been forged to be academic, and did not make an express finding on the same.</p>",
+   "<p>Consequently, the Court declared that the 2011 Will was invalid and had not revoked the 1976 Will. The 1976 Will was restored as the Deceased&rsquo;s last will to proceed for probate.</p>",
+   "<h2>Practical Lessons for Preparing a Will</h2>",
+   "<p>The decision in <strong><em>Manogaran</em></strong> serves as an important reminder to testators, beneficiaries, and solicitors that compliance with the formal requirements of execution is not always sufficient to establish a will&rsquo;s validity.</p>",
+   "<p>Particular care should be exercised where a testator is elderly, has language or communication difficulties, or where a beneficiary is actively involved in preparing a will from which they stand to benefit substantially.</p>",
+   "<p>In such circumstances, practical safeguards may include obtaining independent legal advice, ensuring that the contents of the will are explained in a language the testator understands, maintaining contemporaneous records of the testator&rsquo;s instructions and, where appropriate, obtaining medical confirmation of testamentary capacity.</p>",
+   "<p><em>Case Note by <a href=\"people.html?q=Wong%20Shun%20Yong\">Wong Shun Yong</a> (Associate) of the Probate &amp; Administration Sub-Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "court-of-appeal-federal-courts-decision-in-wiramuda-is-retrospective": {
+  "slug": "court-of-appeal-federal-courts-decision-in-wiramuda-is-retrospective",
+  "title": "Court of Appeal: Federal Court’s Decision in Wiramuda is Retrospective",
+  "label": null,
+  "date": "2026-11-16",
+  "topic": null,
+  "practice": null,
+  "authors": [
+   {
+    "name": "Kok Chee Kheong",
+    "role": "consultants"
+   },
+   {
+    "name": "Karen Tan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>In <strong><em>Ketua Pengarah Hasil Dalam Negeri v Lush Development Sdn Bhd &amp; Another Appeal</em></strong> [2026] 7 MLRA 532 (&ldquo;<strong><em>Lush Development</em></strong>&rdquo;), the Court of Appeal held that the landmark decision by the Federal Court in <strong><em>Wiramuda (M) Sdn Bhd v Ketua Pengarah Hasil Dalam Negeri</em></strong> [2023] 4 MLJ 753 (&ldquo;<strong><em>Wiramuda</em></strong>&rdquo;) has retrospective effect.</p>",
+   "<h2>Relevant Facts</h2>",
+   "<p>The instant case started like most other land acquisition cases. On 19 October 2016, the Selangor State Authority compulsorily acquired seven parcels of land belonging to Lush Development Sdn Bhd (&ldquo;<strong>Taxpayer</strong>&rdquo;) for which the Taxpayer received RM22,470,845 in compensation.</p>",
+   "<p>At that time, section 4C (&ldquo;<strong>section 4C</strong>&rdquo;) of the Income Tax Act 1967 (&ldquo;<strong>ITA</strong>&rdquo;) deemed gains or profits arising from the compulsory acquisition of stock-in-trade as taxable business income. The Taxpayer filed its Form C return for the year of assessment 2017 on 28 February 2018, treating the compensation as taxable under section 4C. Under the self-assessment system, this became a deemed assessment under section 90 of the ITA. The Taxpayer did not appeal under section 99, so the assessment became final under section 97.</p>",
+   "<p>Then things took a turn &hellip; On 9 December 2022, the Federal Court in <strong><em>Wiramuda </em></strong>held that section 4C was unconstitutional as it contravened article 13(2) of the Federal Constitution (&ldquo;<strong>Constitution</strong>&rdquo;). Neither the Federal Court&rsquo;s order nor its grounds of judgment issued on 31 May 2023 addressed the issue as to whether the decision would apply prospectively or retrospectively.</p>",
+   "<p>On 21 February 2023, the Taxpayer wrote a letter (&ldquo;<strong>Taxpayer&rsquo;s Letter</strong>&rdquo;) to the Ketua Pengarah Hasil Dalam Negeri (&ldquo;<strong>the Revenue</strong>&rdquo;), requesting it to, among others, recognise and apply <em>Wiramuda</em>, reverse the tax treatment of the compensation and refund the tax paid by the Taxpayer under section 4C.</p>",
+   "<p>The Taxpayer&rsquo;s Letter further stated that if the Revenue did not respond by 6 March 2023, the Taxpayer would treat its silence as a rejection. No reply came. On 8 March 2023, the Taxpayer applied for leave to commence judicial review, seeking, among other things, certiorari to quash the deemed decision and mandamus orders requiring the Revenue to act.</p>",
+   "<p>Leave to commence judicial review was granted on 13 September 2023. The Revenue&rsquo;s challenges to the grant of leave were struck out by the Court of Appeal and the Federal Court on 16 May 2024 and 10 September 2024, respectively.</p>",
+   "<p>Following the unsuccessful challenges to the grant of leave, the Revenue wrote on 8 October 2024 to the Federal Court panel that decided <em>Wiramuda,</em> seeking clarification as to whether its decision applied retrospectively or prospectively. The panel replied on 5 November 2024, stating that the question ought to have been raised at the hearing of <em>Wiramuda</em>, and that having delivered its decision and issued its sealed order and grounds, it was <em>functus officio</em>.</p>",
+   "<h2>The Decision of the High Court</h2>",
+   "<p>On 29 July 2025, the High Court allowed the Taxpayer&rsquo;s judicial review application. It held that <em>Wiramuda</em> applied retrospectively in the absence of a specific directive to the contrary by the Federal Court. The High Court further held that the Revenue was obliged to apply <em>Wiramuda</em> and that its failure to do so in light of the Taxpayer&rsquo;s Letter was an unlawful failure to give effect to <em>Wiramuda</em>.</p>",
+   "<p>The High Court held that sections 97, 99 and 111 of the ITA did not defeat the Taxpayer&rsquo;s public-law and constitutional claim. It ordered a refund of the tax paid under section 4C, with interest at 5% a year from 8 March 2023, the date the judicial review application was filed.</p>",
+   "<h2>The Decision of the Court of Appeal</h2>",
+   "<p>The Revenue appealed the decision.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>The appeal raised five main questions namely: (i) whether <em>Wiramuda</em> applied retrospectively or prospectively; (ii) whether the Revenue&rsquo;s non-response to the Taxpayer&rsquo;s Letter, by itself, constituted a &lsquo;decision, action or omission&rsquo; amenable to judicial review under O. 53 r. 2(4) of the Rules of Court 2012 (&ldquo;<strong>ROC 2012</strong>&rdquo;); (iii) whether, independently of the Taxpayer&rsquo;s Letter, the Taxpayer had a reviewable complaint founded on the Revenue&rsquo;s continuing duty to give effect to <em>Wiramuda</em>; (iv) whether sections 97, 99 and 111 of the ITA barred the claim; and (v) whether the award of interest was correctly made.</p>",
+   "<p>The Court of Appeal dismissed the Revenue&rsquo;s appeal. The reasons for the Court of Appeal&rsquo;s decision are summarised below.</p>",
+   "<p><em>Issue 1 &ndash; Does Wiramuda apply retrospectively?</em></p>",
+   "<p>The Court of Appeal held that <em>Wiramuda</em> applied retrospectively. It further held that the benefit of the decision was not limited to the taxpayer in <em>Wiramuda</em>, or to cases already pending on 9 December 2022.</p>",
+   "<p>The Revenue raised two alternative arguments in support of prospective overruling. Its primary contention was that, as a matter of constitutional principle, a decision invalidating a legislative provision as unconstitutional should, as the norm, operate prospectively only, to protect reliance interests and avoid administrative and fiscal chaos. It cited 12 cases, including cases from Malaysia, India, Ireland and the United States of America, in support of its contention.</p>",
+   "<p>The alternative argument by the Revenue was that if <em>Wiramuda</em> is to apply retrospectively, the retrospective effect is to be confined to the litigant in that case and to cases already pending before the courts and not to closed transactions or unfiled claims. In support of this contention, the Revenue referred to the judgment by Lord Nicholls in <strong><em>Re Spectrum Plus Ltd; National Westminster Bank plc v Spectrum Plus Ltd</em></strong> [2005] UKHL 41 (&ldquo;<strong>Re Spectrum Plus</strong>&rdquo;).</p>",
+   "<p>The Revenue further submitted that if <em>Wiramuda</em> was applied retrospectively without restriction, it would open the floodgates to unlimited claims for refund by other taxpayers in a like position, exposing the Revenue to a liability of approximately RM600 million.</p>",
+   "<p>However, the Court of Appeal rejected the Revenue&rsquo;s contentions. According to the Court, the default rule is that a judgment is &ldquo;<em>retrospective in effect &hellip; unless a specific direction of prospectivity is expressed</em>&rdquo; (<strong><em>Public Prosecutor v Mohd Radzi Abu Bakar</em></strong> [2005] 6 MLJ 393 at [17]). Their Lordships also referred to <strong><em>Abdillah bin Labo Khan v Public Prosecutor</em></strong> [2002] 3 MLJ 298, <strong><em>Semenyih Jaya Sdn Bhd v Pentadbir Tanah Daerah Hulu Langat &amp; Another Case</em></strong> [2017] 3 MLJ 561 and <strong><em>Amir Hariri Abd Hadi v PP</em></strong> [2025] 4 MLJ 807 in support of this proposition.</p>",
+   "<p>As the Federal Court made no direction on the prospectivity of its decision in <em>Wiramuda</em>, their Lordships said that it was not open to the Court of Appeal, exercising a different and subordinate jurisdiction on a judicial review appeal to declare <em>Wiramuda</em> as implicitly prospective and thereby do indirectly what the Federal Court itself had declined to do when asked.</p>",
+   "<p>The Court of Appeal held that the cases cited by the Revenue did not support its primary contention. Their Lordships noted that in each of those cases, the courts had expressly chosen prospective effect after considering arguments on the point. Prospective overruling is an exception, not the automatic result of declaring a law invalid. It requires an express judicial choice, focused argument and substantial evidence of past reliance on the law.</p>",
+   "<p>The Court of Appeal also rejected the Revenue&rsquo;s alternative contention that the retrospective effect of <em>Wiramuda</em> be confined to the litigant in that case and to cases already pending before the courts. According to the Court of Appeal, every variation to the full retrospectivity of a judgment discussed in <em>Re Spectrum Plus</em> required the court making the declaration of invalidity to choose that approach on a proper evidential basis. The Federal Court chose none of them in <em>Wiramuda</em>. The Court of Appeal further held that, even on the Revenue&rsquo;s fallback formulation, the Taxpayer would succeed, having filed its application within three months of the decision in <em>Wiramuda</em>.</p>",
+   "<p>The Court of Appeal stressed that its reasons for rejecting the Revenue&rsquo;s alternative contention did not narrow the Court&rsquo;s primary basis for rejecting the Revenue&rsquo;s appeal, which is that any taxpayer who paid tax under section 4C would have a right to restitution from the moment it paid the unlawful tax. It was not a separate basis for limiting <em>Wiramuda</em> to taxpayers who had acted with particular diligence.</p>",
+   "<p>Their Lordships added that courts could not fashion, by inference and on a case-by-case basis, novel restrictions on a restitutionary right of this constitutional character. The Revenue could oppose such claims by relying on the defences of general application, e.g. the respective limitation periods that govern the particular mode by which the claim was brought, e.g. three months under O. 53 r. 3(6) of the ROC 2012 where the claim proceeds by judicial review or the limitation period generally applicable to a civil suit for restitution where proceedings are commenced by writ action, or on the equitable defences of laches, acquiescence and estoppel to the extent applicable on the facts of the particular claim.</p>",
+   "<p>The Court of Appeal was not persuaded by the Revenue&rsquo;s warning about opening the floodgates to claims. The Revenue&rsquo;s claim that 13 other refund claims totalled about RM600 million, and that full retrospectivity would create open-ended liability, was not supported by evidence. Further, the pool of potential claimants was not unlimited. Other taxpayers would have to initiate proceedings for judicial review within the three-month time limit prescribed in O. 53 r. 3(6) of the ROC 2012 or obtain an extension. As the ITA already provided ways to correct overpayments and give relief for payments made by error or mistake, recognising the Taxpayer&rsquo;s claim would not introduce any novel or unplanned-for category of liability into a system that is not used to it.</p>",
+   "<p><em>Issue 2 &ndash; Whether the Non-Response to the Taxpayer&rsquo;s Letter, by Itself, Can Found Judicial Review?</em></p>",
+   "<p>The High Court found that the Revenue&rsquo;s failure to respond to the Taxpayer&rsquo;s Letter within the time frame unilaterally set by the Taxpayer itself constituted a reviewable &ldquo;decision, action or omission&rdquo; within the meaning of O. 53 r. 2(4) of the ROC 2012. The High Court further found that the non-response was &ldquo;conscious and intentional&rdquo; and was sufficient to sustain judicial review on that footing. The Court of Appeal disagreed with these findings.</p>",
+   "<p>Their Lordships were unable to accept that a decision-maker&rsquo;s silence in the face of a deadline unilaterally imposed by the party who stands to benefit from the deadline can, without more, be elevated into a reviewable decision. Whilst O. 53 r. 2(4) covers an &lsquo;action or omission&rsquo;, it does not make every unanswered letter a decision that can be quashed by certiorari. Silence in response to the Taxpayer&rsquo;s unilaterally imposed deadline was, by itself, insufficient to support judicial review. According to the Court of Appeal, the point has been settled in <strong><em>Winsome Al-Yatama Sdn Bhd &amp; Anor v Pentadbir Tanah Kota Tinggi</em></strong> [2015] 9 CLJ 110, <strong><em>Sime Darby Property (Selangor) Sdn Bhd v Menteri Kewangan Malaysia</em></strong> [2023] MLJU 260, and the Federal Court&rsquo;s decision of 8 October 2025 in the consolidated <strong><em>Bulk Appeal Cases</em></strong><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</p>",
+   "<p>For the reasons set out above, the Court of Appeal accepted the Revenue&rsquo;s submission that silence or omission, without more, in response to a deadline unilaterally fixed by the applicant, does not by itself found judicial review under O. 53 r. 2(4). To that extent, the High Court&rsquo;s reasoning insofar as it rested on treating the non-response to the Taxpayer&rsquo;s Letter as the operative reviewable decision could not stand.</p>",
+   "<p><em>Issue 3 - The Independent Ground: The Revenue&rsquo;s Continuing Duty to Give Effect to Wiramuda</em></p>",
+   "<p>The Court&rsquo;s decision in relation to Issue 2 did not dispose of the appeal in favour of the Revenue as the Taxpayer&rsquo;s complaint was not confined solely to the Taxpayer&rsquo;s Letter and the Revenue&rsquo;s failure to answer it within the time fixed by the Taxpayer.</p>",
+   "<p>The Taxpayer had submitted an alternative ground for judicial review based on <strong><em>Arumugam Pillai v Government of Malaysia </em></strong>[1980] 2 MLJ 283, which recognises that once the apex court has ruled on a tax-related issue, the Director General, as an arm of the Executive, is bound by the doctrine of <em>stare decisis</em>, to apply the ruling uniformly to all persons affected by it. That duty crystallised, and the Revenue came under it, immediately upon the Federal Court&rsquo;s decision in <em>Wiramuda</em> on 9 December 2022. It did not depend on, and was not created by, the Taxpayer&rsquo;s subsequent issue of the Taxpayer&rsquo;s Letter.</p>",
+   "<p>Viewed in this light, the Revenue&rsquo;s continuing failure from 9 December 2022 to recognise section 4C&rsquo;s unconstitutionality and to cease retaining tax collected under it amounted to an &lsquo;omission&rsquo; in carrying out a public duty under O. 53 r. 2(4). The Taxpayer&rsquo;s application, filed on 8 March 2023, was within three months of the omission first arising, as required by O. 53 r. 3(6).</p>",
+   "<p>Relying on <strong><em>V Paul Raj Chelladurai v Jabatan Telekom Malaysia Bhd &amp; Ors </em></strong>[2000] 3 MLJ 652, the Revenue argued that the Court of Appeal had no jurisdiction to uphold judicial review on the ground of illegality based on the Revenue&rsquo;s failure to give effect to the <em>Wiramuda</em> decision as that ground was not pleaded in the O. 53 statement or the originating notice of motion. The Court was not receptive to the Revenue&rsquo;s argument.</p>",
+   "<p>Following the Federal Court&rsquo;s decision in <strong><em>Acexide Technology Sdn Bhd &amp; Anor v Chang Heng Keong &amp; Another Appeal</em></strong> [2026] 7 CLJ 687, the pleading omission of this kind under O. 53 r. 3(2) did not deprive the court of jurisdiction, although the relief granted may be liable to be set aside later. Their Lordships also noted that the Federal Court had held in that case that this kind of pleading contention could not be recast as a jurisdictional challenge and raised for the first time on appeal.</p>",
+   "<p><em>Sub-issue &ndash; Certiorari or Mandamus?</em></p>",
+   "<p>The Court of Appeal then proceeded to consider the appropriate form of relief to be granted.</p>",
+   "<p>In light of the Court of Appeal&rsquo;s findings in relation to Issue 2, i.e. that the Revenue&rsquo;s non-response to the Taxpayer&rsquo;s Letter, standing alone, did not crystallise into a reviewable decision, there was no &ldquo;deemed decision&rdquo; in existence capable of being quashed by certiorari. By reason thereof, the grant of certiorari by the High Court on that basis could not be sustained.</p>",
+   "<p>However, as the Court of Appeal had upheld the Taxpayer&rsquo;s judicial review on the independent ground set out under Issue 3 above, i.e. that the Revenue has been, since 9 December 2022, in continuing breach of its independent public duty to apply <em>Wiramuda</em> uniformly to affected taxpayers, could be properly characterised as an &ldquo;omission&rdquo; within the meaning of O. 53 r. 2(4) which can be remedied by mandamus compelling the Revenue to recognise and give effect to <em>Wiramuda</em> by refunding the tax paid under section 4C together with appropriate interest. In this regard, the Court of Appeal noted that the Taxpayer&rsquo;s prayers for mandamus, in addition to certiorari, were decisive. Accordingly, the High Court&rsquo;s order was affirmed as orders in the nature of mandamus, rather than certiorari.</p>",
+   "<p><em>Issue 4 &ndash; Sections 97, 99 and 111 of the ITA</em></p>",
+   "<p>The Revenue&rsquo;s contention that the assessment dated 28 February 2018 had become final and conclusive under sections 97 and 99 of the ITA in the absence of an appeal by the Taxpayer to the Special Commissioners of Income Tax was rejected by the Court of Appeal.</p>",
+   "<p>Section 97 made an assessment final only for the purposes of the ITA. It could not make an unconstitutional provision valid, allow the Executive to retain money contrary to articles 13(2) and 96 of the Constitution, or remove the High Court&rsquo;s supervisory jurisdiction.</p>",
+   "<p>Section 99 permits an appeal to the Special Commissioners against the quantum or factual basis of an assessment. It did not empower the Special Commissioners to grant certiorari, mandamus, constitutional declarations or the public-law recovery of money sought in this case. The case was not about whether the 2017 assessment had been correctly calculated. It was about the Revenue&rsquo;s refusal, after <em>Wiramuda</em>, to recognise that the law supporting the assessment had been declared void.</p>",
+   "<p>The Court of Appeal also rejected the Revenue&rsquo;s contention that the Taxpayer&rsquo;s claim was barred under section 111 of the ITA which, among others, imposes a five-year limitation on claims for repayment of overpaid tax, and on the principle <em>generalia specialibus non derogant</em>, i.e. that general provisions do not override specific ones. The Court of Appeal held that section 111 dealt with refunds of overpayments under assessments that remained valid and did not apply to recovering money collected under a provision later declared unconstitutional and void from the outset.</p>",
+   "<p>The Court also held that the <em>generalia specialibus non derogant</em> maxim did not assist the Revenue in the present case. The maxim seeks to resolve conflicts between a general provision and a specific provision that both otherwise apply to the same subject matter. In the present case, section 111 did not on its true construction extend to the subject matter, which concerns restitution founded on constitutional invalidity, as opposed to correction of an overpayment under an admittedly valid charge. As there was no conflict to resolve, the maxim could not be engaged.</p>",
+   "<p><em>Issue 5 - Interest</em></p>",
+   "<p>The Court of Appeal did not accept the Revenue&rsquo;s submission that interest ought not to be awarded as the tax was levied and paid in good faith under a then-valid statutory provision.</p>",
+   "<p>Citing <strong><em>Woolwich Equitable Building Society v Inland Revenue Commissioners (No 2)</em></strong> [1992] 3 All ER 737 and <strong><em>Pelangi Sdn Bhd v Ketua Pengarah Hasil Dalam Negeri </em></strong>[2012] 1 MLJ 825, the Court said that interest awarded upon the restitution of unlawfully retained tax is compensatory in nature. It reflects the fact that the Revenue had the benefit of what is, in substance, an interest-free loan derived from the collection of a tax subsequently held to be unlawful, and that the taxpayer has correspondingly been deprived of the use of its own money. The good faith of the parties at the time of collection was beside the point. The question is whether the Revenue had since that time, had the use of money belonging to the Taxpayer.</p>",
+   "<p>Further, the Court of Appeal considered the award of interest by the High Court at 5% p.a. from 8 March 2023 (i.e. the date on which the Taxpayer applied for leave to commence judicial review) to be a moderate exercise of discretion by the High Court under section 11 of the Civil Law Act 1956: interest did not run from the date of payment of the tax under section 4C by the Taxpayer, leaving out more than six years, and the rate was less than the 8% the Taxpayer had sought.</p>",
+   "<h2>Comments</h2>",
+   "<p>Although the decision in <strong><em>Lush Development</em></strong> does not break new legal ground, the Court of Appeal&rsquo;s in-depth and well-reasoned analysis of the established principles on the doctrine of prospective overruling and the administrative-law remedies of mandamus and certiorari make the grounds of judgment in this case a helpful resource.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=kok-chee-kheong\">Kok Chee Kheong</a> (Consultant) and <a href=\"people.html?q=Karen%20Tan%20Wee%20Sean\">Karen Tan</a> (Senior Associate) of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Revenue also brought a separate appeal against the High Court&rsquo;s decision in <strong><em>Tanda Bestari Development Sdn Bhd v Ketua Pengarah Hasil Dalam Negeri</em></strong> [2025] MLRHU 2116. The parties in that appeal agreed to be bound by the Court of Appeal&rsquo;s decision in the instant case."
+   },
+   {
+    "n": 2,
+    "html": "The Court of Appeal did not identify the names or citations of the <strong><em>Bulk Appeal Cases</em></strong>. However, it appears from paragraphs [42] and [46] of the Court of Appeal&rsquo;s judgment that these appeals concerned applications for judicial review arising from the Minister of Finance&rsquo;s failure to respond to requests for the exercise of discretionary powers under sections 127(3A) and 135 of the ITA."
+   }
+  ]
+ },
+ "principal-hub-tax-incentives-rules-amended-to-remove-distinction-between-new-companies-update": {
+  "slug": "principal-hub-tax-incentives-rules-amended-to-remove-distinction-between-new-companies-update",
   "title": "Principal Hub Tax Incentives Rules Amended to Remove Distinction between New Companies (Update)",
   "label": null,
   "date": "2026-11-11",
@@ -584,8 +1105,8 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
- "skrine-advises-totalenergies-on-its-acquisition-of-a-30-operated-interest-in-the": {
-  "slug": "skrine-advises-totalenergies-on-its-acquisition-of-a-30-operated-interest-in-the",
+ "skrine-advises-totalenergies-on-its-acquisition-of-a-30-operated-interest-in-the-lang-lebah-and-b14-gas-fields-offshore-sarawak": {
+  "slug": "skrine-advises-totalenergies-on-its-acquisition-of-a-30-operated-interest-in-the-lang-lebah-and-b14-gas-fields-offshore-sarawak",
   "title": "Skrine advises TotalEnergies on its acquisition of a 30% operated interest in the Lang Lebah and B14 gas fields offshore Sarawak",
   "label": "Transaction News",
   "date": "2026-11-06",
@@ -605,6 +1126,84 @@ window.SKRINE_ALERTS_FULL = {
    "<p><a href=\"https://worldoil.com/news/2026/11/2/totalenergies-acquires-30-operated-interest-in-lang-lebah-b14-gas-fields-offshore-malaysia/\" target=\"_blank\" rel=\"noopener\">https://worldoil.com/news/2026/11/2/totalenergies-acquires-30-operated-interest-in-lang-lebah-b14-gas-fields-offshore-malaysia/</a></p>"
   ],
   "notes": []
+ },
+ "starting-basic-salary-guidelines-to-be-introduced-from-june-2027": {
+  "slug": "starting-basic-salary-guidelines-to-be-introduced-from-june-2027",
+  "title": "Starting Basic Salary Guidelines to be Introduced from June 2027",
+  "label": "Employment Law Update",
+  "date": "2026-11-06",
+  "topic": "Employment",
+  "practice": "Employment Law",
+  "authors": [
+   {
+    "name": "Foo Siew Li",
+    "role": "partners"
+   },
+   {
+    "name": "Hannis Fakhrina",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 9 October 2026, the Prime Minister and Minister of Finance of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim, tabled the <a href=\"https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/bs27.pdf\" target=\"_blank\" rel=\"noopener\">2027 Malaysian Budget</a> in the Dewan Rakyat (<em>House of Representatives</em>) of the Malaysian Parliament and announced, amongst other things, the following:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1.</strong></td><td><strong>Increase in minimum wage</strong><br> With effect from June 2027, the minimum monthly wage will be increased from RM1,700 to RM2,000.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> Micro, small and medium enterprises<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (MSMEs) with annual sales of less than RM50 million will be exempted from this requirement.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2.</strong></td><td><strong>Increase in minimum wage for semi-skilled workers and graduates</strong><br> The Government proposes to reform the workers&rsquo; income framework, starting with the introduction of a minimum monthly wage of RM2,500 for semi-skilled workers and graduates.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></td></tr></tbody></table></div>",
+   "<p>On 16 October 2026, Human Resources Minister Datuk Seri R Ramanan announced that the Human Resources Ministry is preparing a set of Starting Basic Salary Guidelines based on the Malaysian Standard Classification of Occupations (&ldquo;MASCO&rdquo;), which is aimed at providing more comprehensive starting basic salary benchmarks according to job types and qualification levels.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
+   "<p>For graduate-level jobs, Datuk Seri Ramanan said his Ministry had proposed salary benchmarks for MASCO categories 1 to 3, covering graduates with degrees, diplomas and Malaysian Advanced Skills Diplomas at Level 5.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> He also added that for semi-skilled jobs, including holders of Malaysian Skills Certificates at Levels 1 and 2, the Ministry will align this approach with the Starting Basic Salary Guidelines, enabling the starting basic salary framework to be expanded more comprehensively across MASCO categories 1 to 8.<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup></p>",
+   "<p>The Minister added that, \"[<em>t</em>]<em>he ministry aims to publish and implement these guidelines alongside the implementation of the Minimum Wage Order in June 2027</em>.&rdquo;<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<p>During a Question-and-Answer session before the Dewan Rakyat on 28 October 2026, in response to concerns raised in the House that employers might lower the qualification requirements for positions from degree level to diploma or Sijil Pelajaran Malaysia (SPM) level to avoid paying the stipulated starting salaries for graduates,<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup> the Deputy Human Resources Minister, Datuk Khairul Firdaus Akbar Khan, stated that amendments to the National Wages Consultative Council Act 2011 would be introduced to incorporate educational qualification levels to enable the mandatory setting of minimum starting salaries for graduates in the future.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup> He added that &ldquo;<em>Once this element is incorporated, employers cannot simply or arbitrarily disregard employees&rsquo; qualifications when determining their positions</em>&rdquo;.<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></p>",
+   "<h2>Comments</h2>",
+   "<p>Ahead of June 2027, businesses are advised to review their job grading structures, the qualification requirements for their positions and their salary scales for graduate and semi-skilled hires, and ensure that the qualification requirements for each position reflect the genuine requirements of the role. Businesses should also closely monitor the publication of the new Minimum Wages Order and the developments in the introduction of the Starting Basic Salary Guidelines.</p>",
+   "<p>Further down the time horizon, businesses should also look out for the amendments to the National Wages Consultative Council Act 2011 that will impose mandatory minimum starting salaries for graduates.</p>",
+   "<p>While the Government&rsquo;s efforts to increase the wages in Malaysia are laudable and will be welcomed by employees, the increase in wages must be matched by a corresponding increase in productivity. Otherwise, where businesses are unable to absorb the increased costs, the sustainability of businesses and the livelihoods of their employees may be jeopardised.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=foo-siew-li\">Foo Siew Li</a> (Partner) and <a href=\"people.html?q=Hannis%20Fakhrina\">Hannis Fakhrina</a> (Associate) of the Employment Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Paragraph 32 of the 2026 Malaysian Budget Speech."
+   },
+   {
+    "n": 2,
+    "html": "Refer to <u><a href=\"https://smemalaysia.org/media/Guideline_New_SME_Definition_updated.pdf\" target=\"_blank\" rel=\"noopener\">Guideline for New SME Definition</a></u> issued by SME Corp Malaysia for criteria for Micro, Small and Medium Enterprises."
+   },
+   {
+    "n": 3,
+    "html": "Paragraph 32 of the 2026 Malaysian Budget Speech."
+   },
+   {
+    "n": 4,
+    "html": "<em>ibid</em>."
+   },
+   {
+    "n": 5,
+    "html": "&ldquo;Ministry to introduce starting basic salary guidelines &ndash; Ramanan&rdquo;, The New Straits Time, 16 October 2026, <u><a href=\"https://www.nst.com.my/business/economy/2026/10/1556883/ministry-introduce-starting-basic-salary-guidelines-ramanan\" target=\"_blank\" rel=\"noopener\">https://www.nst.com.my/business/economy/2026/10/1556883/ministry-introduce-starting-basic-salary-guidelines-ramanan</a></u>"
+   },
+   {
+    "n": 6,
+    "html": "<em>ibid.</em>"
+   },
+   {
+    "n": 7,
+    "html": "<em>ibid.</em>"
+   },
+   {
+    "n": 8,
+    "html": "<em>ibid.</em>"
+   },
+   {
+    "n": 9,
+    "html": "<em>ibid.</em>"
+   },
+   {
+    "n": 10,
+    "html": "&lsquo;Employers cannot arbitrarily lower job qualification requirements&rsquo;, The New Straits Time, 28 October 2026, <u><a href=\"https://www.nst.com.my/business/corporate/2026/10/1565392/employers-cannot-arbitrarily-lower-job-qualification\" target=\"_blank\" rel=\"noopener\">https://www.nst.com.my/business/corporate/2026/10/1565392/employers-cannot-arbitrarily-lower-job-qualification</a></u>."
+   },
+   {
+    "n": 11,
+    "html": "<em>ibid.</em>"
+   }
+  ]
  },
  "2026-updates-to-malaysias-food-laws-and-regulations": {
   "slug": "2026-updates-to-malaysias-food-laws-and-regulations",
@@ -719,6 +1318,2084 @@ window.SKRINE_ALERTS_FULL = {
    }
   ]
  },
+ "ame-elite-enters-into-joint-venture-with-uem-sunrise-for-rm4-billion-industrial-development-in-gerbang-nusajaya-johor-singapore-special-econ": {
+  "slug": "ame-elite-enters-into-joint-venture-with-uem-sunrise-for-rm4-billion-industrial-development-in-gerbang-nusajaya-johor-singapore-special-econ",
+  "title": "AME Elite enters into joint venture with UEM Sunrise for RM4 billion industrial development in Gerbang Nusajaya, Johor-Singapore Special Economic Zone",
+  "label": "Transaction News",
+  "date": "2026-11-03",
+  "topic": "Transaction News",
+  "practice": "Transaction News",
+  "authors": [],
+  "body": [
+   "<p>On 30 October 2026, AME Development Sdn Bhd (&ldquo;<strong>AMED</strong>&rdquo;), a wholly owned subsidiary of AME Elite Consortium Berhad (&ldquo;<strong>AMEEC</strong>&rdquo;), and UEM Land Berhad (&ldquo;<strong>UEML</strong>&rdquo;), a wholly owned subsidiary of UEM Sunrise Berhad (&ldquo;<strong>UEMS</strong>&rdquo;), announced the formation of a 50:50 joint venture to develop 402.1 acres of freehold industrial land in Gerbang Nusajaya, Iskandar Puteri, Johor, within the Johor-Singapore Special Economic Zone (JS-SEZ) (&ldquo;<strong>Land</strong>&rdquo;) with an estimated gross development value (GDV) of RM4.0 billion.</p>",
+   "<p>The collaboration brings together AMEEC's expertise in built-to-suit and industrial park development with UEMS's strategic landbank and township development experience. The development is expected to attract domestic and foreign investment in high-value industries including electrical and electronics (E&amp;E), medical devices, and advanced logistics.</p>",
+   "<p>The joint venture company, Gerbang Synergy Sdn Bhd (&ldquo;<strong>GSSB</strong>&rdquo;) will acquire the Land for a purchase consideration of RM972.1 million from Nusajaya Rise Sdn Bhd, a wholly owned subsidiary of UEMS.</p>",
+   "<p>GSSB will also appoint AMED as a project manager to oversee the planning, development, and execution of the industrial development of the Land.</p>",
+   "<p>The Land will be developed in three phases, with the first phase expected to commence by end-2027.</p>",
+   "<p>Skrine acted as legal counsel to AMED in the transaction. The lawyers involved are Partners <a href=\"profile.html?p=sheba-gumis\"><strong>Sheba Gumis</strong></a>, <a href=\"profile.html?p=jesy-ooi\"><strong>Jesy Ooi</strong></a><strong>,</strong> and <a href=\"profile.html?p=engy-tan\"><strong>Engy Tan</strong></a>, Senior Associate <a href=\"people.html?q=Joey%20Tiw\"><strong>Joey Tiw</strong></a> and <a href=\"people.html?q=Chin%20Ching%20Yee%2C%20Joen\"><strong>Joen Chin</strong></a><strong>,</strong> Associate <a href=\"people.html?q=Sarah%20Aida%20binti%20Mohammad%20Ali\"><strong>Sarah Aida</strong></a>; and Pupil Raniya Shah.</p>",
+   "<p>Media coverage of the transaction can be accessed at:</p>",
+   "<h2><a href=\"https://theedgemalaysia.com/node/823990\" target=\"_blank\" rel=\"noopener\"><em>https://theedgemalaysia.com/node/823990</em></a></h2>",
+   "<h2><a href=\"https://www.thestar.com.my/business/business-news/2026/10/30/uem-sunrise-ame-elite-form-jv-for-rm4bil-johor-industrial-park\" target=\"_blank\" rel=\"noopener\"><em>https://www.thestar.com.my/business/business-news/2026/10/30/uem-sunrise-ame-elite-form-jv-for-rm4bil-johor-industrial-park</em></a></h2>",
+   "<h2><a href=\"https://www.nst.com.my/business/corporate/2026/10/1567091/uem-sunrise-ame-elite-team-rm4bil-industrial-park\" target=\"_blank\" rel=\"noopener\"><em>https://www.nst.com.my/business/corporate/2026/10/1567091/uem-sunrise-ame-elite-team-rm4bil-industrial-park</em></a></h2>",
+   "<h2><a href=\"https://www.businesstoday.com.my/2026/10/30/uem-sunrise-partners-ame-elite-to-develop-rm4-billion-johors-industrial-park/\" target=\"_blank\" rel=\"noopener\"><em>https://www.businesstoday.com.my/2026/10/30/uem-sunrise-partners-ame-elite-to-develop-rm4-billion-johors-industrial-park/</em></a></h2>",
+   "<h2><a href=\"https://www.edgeprop.my/content/1918103/uem-sunrise-ame-elite-plan-rm4b-industrial-park-gerbang-nusajaya\" target=\"_blank\" rel=\"noopener\"><em>https://www.edgeprop.my/content/1918103/uem-sunrise-ame-elite-plan-rm4b-industrial-park-gerbang-nusajaya</em></a></h2>",
+   "<h2><a href=\"https://www.bharian.com.my/bisnes/korporat/2026/10/1692651/uem-sunrise-ame-elite-bangun-taman-perindustrian-rm4-bilion-di-johor\" target=\"_blank\" rel=\"noopener\"><em>https://www.bharian.com.my/bisnes/korporat/2026/10/1692651/uem-sunrise-ame-elite-bangun-taman-perindustrian-rm4-bilion-di-johor</em></a></h2>"
+  ],
+  "notes": []
+ },
+ "new-directions-and-revised-guidelines-on-company-names-issued": {
+  "slug": "new-directions-and-revised-guidelines-on-company-names-issued",
+  "title": "New Directions and revised Guidelines on Company Names issued",
+  "label": null,
+  "date": "2026-11-03",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Faith Chan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;) has on 29 October 2026 caused to be gazetted the <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzk4MTI0L1BVQiA0MzlfMjAyNi5wZGZ8NGE2ZTQ4YTNkYmYxZGI5OTQ4MTg3ZGIxMjNkZmUxY2EyMTkzZTBjNzkzZmQwZjhlMzAwMmU5NWY1ODhkYmRiMw%3D%3D\" target=\"_blank\" rel=\"noopener\">Directions of the Minister under Paragraph 26(1)(d) and section 564</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>2026 Directions</strong>&rdquo;) of the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;).</p>",
+   "<p>On 30 October 2026, the Registrar issued a set of revised <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/GARIS%20PANDUAN%20NAMA%20SYARIKAT%20(BI)_301026.pdf\" target=\"_blank\" rel=\"noopener\">Guidelines on Company Names</a> (&ldquo;<strong>Revised Guidelines</strong>&rdquo;).</p>",
+   "<h2>The 2026 Directions</h2>",
+   "<p>Under the 2026 Directions, the Minister of Domestic Trade and Cost of Living (&ldquo;<strong>Minister</strong>&rdquo;) has directed the Registrar not to accept the names listed in the Schedule to the 2026 Directions (&ldquo;<strong>2026 Schedule</strong>&rdquo;) for the registration of a company name under section 26(1)(d) and section 564 of the CA 2016.</p>",
+   "<p>Section 26(1)(d) of the CA 2016 relates to applications for the incorporation of a new company under the CA 2016 and applications for a proposed change of name of a company incorporated under the CA 2016, while section 564 of the CA 2016 applies to the registration of a foreign company and applications for a proposed change of name of a foreign company registered under the CA 2016.</p>",
+   "<p>Prior to the 2026 Directions being gazetted, the Minister had issued a Direction of the Minister under Paragraph 26(1)(d) and section 564 that was gazetted on 9 March 2017<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>2017 Direction</strong>&rdquo;).</p>",
+   "<p>We will now highlight the differences between the 2026 Schedule and the Schedule to the 2017 Direction (&ldquo;<strong>2017 Schedule</strong>&rdquo;), by first setting out <em>verbatim</em> the provisions of each paragraph of the 2026 Schedule followed by our comments on the comparison with the corresponding provisions of the 2017 Schedule.</p>",
+   "<p><em>Paragraph 1 of the 2026 Schedule</em></p>",
+   "<p>Names suggesting any connection with a member of the royal family or royal patronage including names containing words such as &ldquo;Royal&rdquo;, &ldquo;King&rdquo;, &ldquo;Queen&rdquo;, &ldquo;Prince&rdquo;, &ldquo;Princess&rdquo;, &ldquo;Crown&rdquo;, &ldquo;<em>Raja Muda</em>&rdquo;, &ldquo;<em>Yang Mulia</em>&rdquo; or &ldquo;<em>Yang Maha Mulia</em>&rdquo;.</p>",
+   "<p>The terms &ldquo;Regent&rdquo; and &ldquo;Imperial&rdquo; in paragraph (i) of the 2017 Schedule have been omitted from the 2026 Schedule and the terms &ldquo;<em>Raja Muda</em>&rdquo;, &ldquo;<em>Yang Mulia</em>&rdquo; and &ldquo;<em>Yang Maha Mulia</em>&rdquo; have been added to paragraph 1 of the 2026 Schedule.</p>",
+   "<p><em>Paragraph 2 of the 2026 Schedule</em></p>",
+   "<p>Names suggesting any connection with a Federal Government or State Government department, statutory body, authority or government agency or local authority including names containing words such as &ldquo;Federal&rdquo;, &ldquo;State&rdquo; or &ldquo;National&rdquo;.</p>",
+   "<p>The only difference between paragraph 2 of the 2026 Schedule and paragraph (ii) of the 2017 Schedule is the omission of the word &ldquo;municipality&rdquo; from the 2026 Schedule.</p>",
+   "<p><em>Paragraph 3 of the 2026 Schedule</em></p>",
+   "<p>Names suggesting any connection with any ASEAN, Commonwealth or foreign government, the United Nation or any other international organisation including names containing words such as &ldquo;ASEAN&rdquo;, &ldquo;UNESCO&rdquo;, &ldquo;NATO&rdquo;, &ldquo;EEC&rdquo; or &ldquo;OPEC&rdquo;.</p>",
+   "<p>The only difference between paragraph 3 of the 2026 Schedule and paragraph (iii) of the 2017 Schedule is the omission of the words &ldquo;or cartel&rdquo; after the phrase &ldquo;international organisation&rdquo;.</p>",
+   "<p><em>Paragraph 4 of the 2026 Schedule</em></p>",
+   "<p>Names suggesting connection with any political party, society, trade union, co-operative society or building society.</p>",
+   "<p>Paragraph 4 of the 2026 Schedule and paragraph (iv) of the 2017 Schedule are identical.</p>",
+   "<p><em>Paragraph 5 of the 2026 Schedule</em></p>",
+   "<p>Names including the following words or any word which has similar or like meaning:</p>",
+   "<p>&ldquo;Trust&rdquo;, &ldquo;Unit Trust&rdquo;, &ldquo;Bank&rdquo;, &ldquo;Exchange&rdquo;, &ldquo;Bumiputera&rdquo;, &ldquo;Bureau&rdquo;, &ldquo;Made in Malaysia&rdquo;, &ldquo;Chamber of Manufacturers&rdquo;, &ldquo;Chamber of Commerce and Industry&rdquo;, &ldquo;Executor&rdquo;, &ldquo;Fair Price&rdquo;, &ldquo;Institute&rdquo;, &ldquo;Insurance&rdquo;, &ldquo;Guarantee&rdquo;, &ldquo;Banker&rdquo;, &ldquo;Finance&rdquo;, &ldquo;Treasury&rdquo;, &ldquo;Credit&rdquo;, &ldquo;College&rdquo;, &ldquo;Council&rdquo;, &ldquo;Leasing&rdquo;, &ldquo;Registry&rdquo;, &ldquo;Investment&rdquo;, &ldquo;Consumer&rdquo;, &ldquo;Prime&rdquo;, &ldquo;Chartered&rdquo;, &ldquo;Fund&rdquo;, &ldquo;University&rdquo;, &ldquo;Banking&rdquo;, &ldquo;Foundation&rdquo;.</p>",
+   "<p>Paragraph 5 of the 2026 Schedule and paragraph (v) of the 2017 Schedule are substantively identical, except for the different order in which the words are listed, and &ldquo;Bumiputra&rdquo; has been updated to &ldquo;Bumiputera&rdquo;.</p>",
+   "<p><em>Paragraph 6 of the 2026 Schedule</em></p>",
+   "<p>Names that are misleading as to the identity, nature, objects or purposes of a company or misleading in any other manner.</p>",
+   "<p>Paragraph 6 of the 2026 Schedule and paragraph (vi) of the 2017 Schedule are substantively identical.</p>",
+   "<p><em>Paragraph 7 of the 2026 Schedule</em></p>",
+   "<p>Names that are insulting or likely to be considered insulting by the public.</p>",
+   "<p>Paragraph (vii) of the 2017 Schedule differs from paragraph 7 of the 2026 Schedule as the former reads, &ldquo;Names that are blasphemous or likely to be offensive to members of the public&rdquo;.</p>",
+   "<p><em>Paragraph 8 of the 2026 Schedule</em></p>",
+   "<p>Names or words that are&mdash;</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>(a)</td><td>controlled under any written law or by any Federal Government or State Government agency, department or local authority; or</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>(b)</td><td>applied to be controlled by any Federal Government or State Government agency, department, local authority or any party.</td></tr></tbody></table></div>",
+   "<p>The 2017 Schedule does not have an equivalent provision to paragraph 8 of the 2026 Schedule.</p>",
+   "<p><em>Revocation of the 2017 Direction</em></p>",
+   "<p>The 2017 Direction has been revoked with effect from 30 October 2026 pursuant to a Revocation of Direction by the Minister gazetted on 29 October 2026<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>.</p>",
+   "<h2>The Revised Guidelines</h2>",
+   "<p>The Revised Guidelines supersede the Guidelines on Company Names issued by the Registrar on 14 July 2026 (&ldquo;<strong>Superseded Guidelines</strong>&rdquo;).</p>",
+   "<p>The Revised Guidelines are substantially similar to the Superseded Guidelines except for some minor drafting amendments and correction of errors in the paragraph numbering in the Superseded Guidelines which do not warrant elaboration. Our article on the Superseded Guidelines may be accessed <a href=\"alert.html?a=companies-commission-of-malaysia-issues-revised-guidelines-on-company-names\">here</a>.</p>",
+   "<h2>Comment</h2>",
+   "<p>Persons who seek to incorporate a local company, register a foreign company or change the name of a local or foreign company should take note of the requirements set out in the 2026 Directions as well as the Revised Guidelines.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Faith%20Chan\">Faith Chan</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(B) 439/2026."
+   },
+   {
+    "n": 2,
+    "html": "G.N. 4620/2017."
+   },
+   {
+    "n": 3,
+    "html": "G.N. 36152/2017."
+   }
+  ]
+ },
+ "rules-for-tax-deduction-of-expenses-for-renovation-of-office-premises-to-residential-house-gazetted": {
+  "slug": "rules-for-tax-deduction-of-expenses-for-renovation-of-office-premises-to-residential-house-gazetted",
+  "title": "Rules for Tax Deduction of Expenses for Renovation of Office Premises to Residential House Gazetted",
+  "label": null,
+  "date": "2026-11-02",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzkzMzg4L1AuVS4gKEEpIDM3MF8yMDI2LnBkZnxhOTdmMDdmNDRiNzJlMjQ0YjI0ZWYyMWNiODZlZDA1NDhkNzJhYzExMDFlZmQ5NzViZjg4MjE0ZTJiYTI2MTUx\" target=\"_blank\" rel=\"noopener\">Income Tax (Deduction for Expenditure in relation to Cost of Renovation and Conversion of Office Premise to Residential House) Rules 2026</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>Rules</strong>&rdquo;) were gazetted on 27 October 2026. The Rules have effect from year of assessment 2026 and apply to qualifying expenses incurred from 1 January 2026 to 31 December 2027.</p>",
+   "<h2>Eligible deduction</h2>",
+   "<p>In determining the adjusted income of a person resident in Malaysia from its business in Malaysia in a basis period for a year of assessment, a deduction equal to 10% of the <em>cost of renovation and conversion</em> incurred by the person from 1 January 2026 until 31 December 2027 shall be allowed, subject to the total allowable deduction being limited to RM10 million.</p>",
+   "<p>For the purposes of the Rules:</p>",
+   "<ol><li>the &ldquo;<em>cost of renovation and conversion</em>&rdquo; means the cost of expenditure for the renovation and conversion of an office premise into a residential house incurred for the purposes specified in the First Schedule of the Rules, but shall not include the cost for the purposes specified in the Second Schedule of the Rules, which is certified by an external auditor; and</li><li>the office premise must:</li></ol>",
+   "<ul><li>have been used for administrative and office management activities for a period of more than ten years and is no longer in use; and</li><li>not include a shophouse.</li></ul>",
+   "<p>The deductible expenses as specified in the First Schedule of the Rules are as follows:</p>",
+   "<ol><li>Fixtures and fittings</li><li>Flooring</li><li>General electrical installation</li><li>Wall covering (including paint work)</li><li>Fixed partitions</li><li>Door, window, grill and roller shutter</li><li>False ceiling and cornices</li><li>Water system</li><li>Gas system</li><li>Air-conditioning system</li></ol>",
+   "<p>The non-deductible expenses as specified in the Second Schedule of the Rules are as follows:</p>",
+   "<ol><li>Designer fee</li><li>Professional fee</li><li>Purchase of antique (i.e. an object or work of art which, represents a previous era in human society, is a collectable item due to its age, rarity, craftsmanship or other unique features and appreciates in value over time)</li></ol>",
+   "<h2>Conditions for deduction</h2>",
+   "<p>To qualify for a deduction under the Rules, a person claiming that deduction must satisfy the following:</p>",
+   "<ol><li>the residential house development plan has been approved by the local authority;</li><li>the residential house is used exclusively for human habitation and does not include a premise partly used for administrative and office management activities; and</li><li>the residential house is rented out after the renovation and conversion have been carried out.</li></ol>",
+   "<h2>Non-application</h2>",
+   "<p>The Rules shall not apply to a person who has made a claim in relation to the cost of renovation and conversion of office premise under:</p>",
+   "<ol><li>any allowable expenses under section 33(1) of the Income Tax Act 1967 (&ldquo;<strong>the Act</strong>&rdquo;);</li><li>any capital allowance under Schedule 2 of the Act; or</li><li>any capital allowance under Schedule 3 of the Act.</li></ol>",
+   "<h2>Comments</h2>",
+   "<p>The Rules implement a measure that had been announced by the Prime Minister and Finance Minister of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim in his 2026 Malaysian Budget Speech<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</p>",
+   "<p>The Rules may assist in urban renewal by encouraging stakeholders, such as office building owners, entrepreneurs and developers, to convert office buildings that are no longer in use into residential premises. The following critical points of the Rules must be noted:</p>",
+   "<ol><li>the office premises must have been used for more than 10 years and is no longer in use;</li><li>the renovated and converted residential premises must be used exclusively for human habitation;</li><li>the renovated and converted residential premises must be rented out (not sold);</li><li>subject to a maximum deduction of RM10 million, the deductible expenses are those specified in the First Schedule and not the expenses specified in the Second Schedule;</li><li>the deductible expenses must be incurred between 1 January 2026 and 31 December 2027;</li><li>shophouses are ineligible for deductions under the Rules; and</li><li>the Rules only apply to renovation and conversion of disused office premises, and do not apply to the demolition of an existing building and construction of new residential premises in its place.</li></ol>",
+   "<p>In light of the strict qualifying criteria imposed on deductions under the Rules, the extent to which the Rules will contribute towards the successful repurposing of disused office premises to residential use remains to be seen.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 370/2026."
+   },
+   {
+    "n": 2,
+    "html": "See paragraph 220 of the <u><a href=\"https://belanjawan.mof.gov.my/pdf/belanjawan2026/ucapan/bs26.pdf\" target=\"_blank\" rel=\"noopener\">2026 Malaysian Budget Speech</a></u>."
+   }
+  ]
+ },
+ "bank-negara-malaysia-issues-revised-policy-document-on-framework-on-electronic-trading-platforms": {
+  "slug": "bank-negara-malaysia-issues-revised-policy-document-on-framework-on-electronic-trading-platforms",
+  "title": "Bank Negara Malaysia issues Revised Policy Document on Framework on Electronic Trading Platforms",
+  "label": null,
+  "date": "2026-10-30",
+  "topic": "Banking & Finance",
+  "practice": "Banking and Finance",
+  "authors": [
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   },
+   {
+    "name": "Javene Fan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>On 26 October 2026, Bank Negara Malaysia (&ldquo;<strong>BNM</strong>&rdquo;) issued a revised <a href=\"https://www.bnm.gov.my/documents/20124/855632/pd_electronic+trading+platforms_oct2026.pdf/\" target=\"_blank\" rel=\"noopener\">Policy Document on the Framework for Electronic Trading Platforms</a> (&ldquo;<strong>Policy Document</strong>&rdquo;) that will come into effect on 1 November 2026.</p>",
+   "<h2>Application of the Policy Document</h2>",
+   "<p>The Policy Document applies to the following:</p>",
+   "<ol><li>an applicant, i.e. a market participant who intends to submit or has submitted an application to BNM for approval under paragraph 8.1 of the Policy Document to operate an electronic trading platform; and</li><li>a market participant approved by BNM under paragraph 8.4 of the Policy Document to operate an electronic trading platform in the wholesale financial markets.</li></ol>",
+   "<p>​An &lsquo;<em>electronic trading platform</em>&rsquo; refers to any facility, system, trading venue, marketplace or organisation which, by electronic means, brings together multiple market participants to negotiate, conclude or execute buying and selling of financial instruments in the money market or foreign exchange market based on established rules, methods or standard market conventions, and includes an electronic broking platform.</p>",
+   "<p>An &lsquo;<em>electronic broking platform</em>&rsquo; refers to any facility, system, trading venue, marketplace or organisation which, by electronic means, brings together multiple market participants to conclude buying and selling of financial instruments in the money market or foreign exchange market based on established rules, methods or standard market conventions, and brokerage fees is paid as consideration for the conclusion of trade.</p>",
+   "<p>The Policy Document does not apply to &ndash;</p>",
+   "<ol><li>an operator of a recognised market registered, or a stock market of an approved stock exchange, under the Capital Markets and Services Act 2007 which offers facilities to trade financial instruments other than in the money market or foreign exchange market;</li><li>a stock market operated by an overseas stock exchange which is under the regulatory or supervisory oversight of the relevant authority, or any facility offered by such stock exchange<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>;</li><li>a proprietary single-bank platform offered solely for bilateral transactions undertaken with the bank for financial instruments in the money market or foreign exchange market;</li><li>a general-purpose communication tool or system; or</li><li>an electronic trading platform offered by a third-party technology provider under a white-label arrangement, where clients brand and operate the electronic trading platform as their own<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</li></ol>",
+   "<h2>Related and superseded documents</h2>",
+   "<p>The Policy Document supersedes the policy document of the same name issued on 8 November 2019 (&ldquo;<strong>Superseded Policy Document</strong>&rdquo;) and is to be read together with the policy documents and legal instruments set out in Paragraph 6.1 of the Policy Document.</p>",
+   "<h2>Approval and renewal requirements</h2>",
+   "<p>A market participant who intends to operate an electronic trading platform is required to obtain the prior written approval of BNM under paragraph 8.1 of the Policy Document. The documents and information to be provided in an application to BNM are set out in paragraph 8.3 of the Policy Document.</p>",
+   "<p>An application for renewal of an approval must be submitted to BNM at least 90 days before the expiry of the approval period.</p>",
+   "<p>Any approval, or renewal thereof, under Paragraphs 8.4 and 8.7 respectively of the Policy Document is for a five-year period or such other period as may be specified by BNM and may be subject to conditions.</p>",
+   "<p>Before submitting an application, an applicant must conduct the independent internal and external reviews set out in paragraph 8.9 of the Policy Document. An approved platform operator is required to submit to BNM a post-implementation review report, conducted by an independent internal or external auditor within six months from the date of the effective implementation of the electronic trading platform. The approved platform operator is required to consult BNM on the scope of the post-implementation review.</p>",
+   "<h2>Scope of activities</h2>",
+   "<p>An approved platform operator is permitted to offer ancillary services or functionalities in addition to its electronic trading platform services approved by BNM under the Policy Document. An approved platform operator intending to implement any changes to the scope of services and functionalities of its electronic trading platform shall notify BNM by e-mail at <a href=\"mailto:fmd@bnm.gov.my\">fmd@bnm.gov.my</a> before implementing the changes.</p>",
+   "<p>An approved platform operator is required to consider the issues outlined in paragraphs 9.3 to 9.5 of the Policy Document in relation to its activities and any changes that it proposes to make to its electronic trading platform.</p>",
+   "<h2>Operational requirements</h2>",
+   "<p>An approved platform operator is required to comply with the operational requirements set out in <strong>Part C</strong> (paragraphs 10 to 16) of the Policy Document, which are summarised as follows:</p>",
+   "<ol><li>establish and implement effective policies on due diligence on prospective users prior to their onboarding;</li><li>establish, maintain and publish proper rules, criteria and procedures for the use of its electronic trading platform;</li><li>establish and implement information technology security and protection policies for the operations of its electronic trading platform;</li><li>establish and implement policies and procedures for record keeping, which must at a minimum, include data and details of transactions executed on its electronic trading platform and of trade disputes and their resolution;</li><li>conduct a risk assessment prior to the use of cloud storage services if the approved platform operator proposes to use such services to warehouse its data;</li><li>establish and implement business continuity arrangements in relation to its electronic trading platform to address disruptive incidents, including system failure; and</li><li>conduct a thorough testing of system functionalities and capabilities of its electronic trading platform before deployment and conduct periodic capacity testing of critical systems.</li></ol>",
+   "<h2>Governance requirements</h2>",
+   "<p>An approved platform operator is required to comply with governance requirements set out in <strong>Part D</strong> (paragraphs 17 and 18) of the Policy Document, which are summarised as follows:</p>",
+   "<ol><li>requirement for the board of directors to establish and oversee the effective implementation of the policies and procedures (including policies and procedures on management of conflicts) relating to the operations of an electronic trading platform; and</li><li>responsibility of its senior management to effectively implement the policies and procedures established by the board.</li></ol>",
+   "<h2>Reporting requirements</h2>",
+   "<p>An approved platform operator is required to comply with reporting requirements set out in <strong>Part E</strong> (paragraph 19) of the Policy Document, which are summarised as follows:</p>",
+   "<ol><li>monitor the intraday trading activities on their electronic trading platforms (e.g. capacity utilisation) and inform BNM of any irregularities in the trading patterns; and</li><li>submit to BNM a complete list of its onshore users (both banking and non-banking institutions) at the end of each calendar quarter and other information, in particular statistical and transactional information, concluded on and relating to the electronic trading platform as may be required by BNM from time to time.</li></ol>",
+   "<p>The information in sub-paragraphs (1) and (2) above is to be submitted to BNM by email at <a href=\"mailto:fmd@bnm.gov.my\">fmd@bnm.gov.my</a> within 10 business days from the date on which the submission is required.</p>",
+   "<h2>Frequently Asked Questions</h2>",
+   "<p>To provide further clarity on common queries in relation to the Policy Document, BNM has issued a set of Frequently Asked Questions (&ldquo;<strong>FAQs</strong>&rdquo;) on 26 October 2026. To access the FAQs, please click <a href=\"https://www.bnm.gov.my/documents/20124/855632/faq_electronic+trading+platforms_oct2026.pdf/\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<h2>Format of application forms</h2>",
+   "<p>Two forms of application are appended as Appendix 1 and Appendix 2 of the FAQs.</p>",
+   "<h2>Comments</h2>",
+   "<p>Apart from drafting refinements, the Policy Document has introduced several enhancements to the requirements of the Superseded Policy Document. These enhancements include the following:</p>",
+   "<ol><li>new requirements have been introduced specifically to apply to an &ldquo;applicant&rdquo;, i.e. a market participant who intends to apply or has applied for BNM&rsquo;s approval to operate an electronic trading platform;</li><li>the duration of an approval has been increased from a maximum of three years under the Superseded Policy Document to a maximum of five years under the Policy Document;</li><li>an approved platform operator is now under a mandatory requirement to monitor intra-day trading activity on its electronic trading platform;</li><li>clarifying that the Policy Document does not apply to (a) a general-purpose communication tool or system; and (b) an electronic trading platform offered by a technology-service provider under a white-label arrangement with its client who operates the electronic trading platform as its own.</li></ol>",
+   "<p><em>Article by <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner) and <a href=\"people.html?q=Javene%20Fan%20Pooi%20Ling\">Javene Fan</a></em><a href=\"people.html\"> </a><em>(Senior Associate) of the Banking and Finance Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "This excludes any stock market or facility operated by an affiliate of such overseas stock exchange (including but not limited to a subsidiary, holding company or sister company)."
+   },
+   {
+    "n": 2,
+    "html": "The electronic trading platform branded and operated by the client shall be subject to the requirements of the Policy Document."
+   }
+  ]
+ },
+ "court-of-appeal-clarifies-distinction-between-late-delivery-and-defective-delivery-of-vacant-possession": {
+  "slug": "court-of-appeal-clarifies-distinction-between-late-delivery-and-defective-delivery-of-vacant-possession",
+  "title": "Court of Appeal Clarifies Distinction Between Late Delivery and Defective Delivery of Vacant Possession",
+  "label": null,
+  "date": "2026-10-29",
+  "topic": "Real Estate",
+  "practice": "Real Estate",
+  "authors": [
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   },
+   {
+    "name": "Javene Fan Pooi Ling",
+    "role": "seniorAssociates"
+   },
+   {
+    "name": "Chong Zhi Shin",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 29 August 2026, the Court of Appeal in <strong>Mayland Universal Sdn. Bhd. v Kong Aik Weng &amp; Ors </strong>[2026] 6 MLRA 751 allowed the Appellant&rsquo;s appeal against the decision of the High Court dated 5 December 2024 and held that the High Court had erred in law by conflating the <strong>time for delivery of vacant possession</strong> with the <strong>manner of delivery</strong>. The Court of Appeal reaffirmed that a breach relating to the manner of delivery does not entitle purchasers to liquidated damages for late delivery under Clause 25(2) of the Schedule H statutory form of sale and purchase agreement prescribed under the Housing Development (Control and Licensing) Regulations 1989 (&ldquo;<strong>Schedule H</strong>&rdquo;).</p>",
+   "<h2>Background Facts</h2>",
+   "<p>The developer, Mayland Universal Sdn. Bhd. (&ldquo;<strong>Appellant</strong>&rdquo;), developed a service apartment project known as &ldquo;Residensi Dorsett Sri Hartamas&rdquo;. The respondents were purchasers of units in the development (&ldquo;<strong>Respondents</strong>&rdquo;) who had entered into sale and purchase agreements governed under the Housing Development (Control and Licensing) Act 1966 and Schedule H (individually, &ldquo;<strong>SPA</strong>&rdquo; and collectively, &ldquo;<strong>SPAs</strong>&rdquo;). The relevant clauses of the SPA are as follows:</p>",
+   "<ul><li><strong>Clause 25(1)</strong> required the Appellant to deliver vacant possession of the parcels within 36 months from the date of the SPA.</li><li><strong>Clause 27</strong> prescribed the manner in which vacant possession was to be delivered, including the requirement that separate strata titles be issued by the appropriate authority.</li><li><strong>Clause 28</strong> permitted the Appellant to apply to the Controller of Housing for written certification authorising delivery of vacant possession notwithstanding that separate strata titles had not been issued for reasons not attributable to the developer.</li></ul>",
+   "<p>In August 2018, the Appellant applied to the Controller for certification under Clause 28 of the SPAs. On 25 January 2019, the Controller granted conditional approval permitting the Appellant to deliver vacant possession without the strata titles. Thereafter, between March and June 2019, vacant possession of the units was delivered to the Respondents within the contractual 36-month period.</p>",
+   "<p>Notwithstanding that the Respondents had received the keys and physical possession of their respective units within the stipulated timeframe, the Respondents commenced proceedings claiming liquidated damages under Clause 25(2) of their respective SPAs on the basis that vacant possession was incomplete and defective as the separate strata titles had not yet been issued and the Controller's certification was not furnished together with the delivery.</p>",
+   "<h2>The High Court&rsquo;s Decision</h2>",
+   "<p>The High Court held that delivery of vacant possession was incomplete and defective because it was not accompanied by the strata titles or the Controller&rsquo;s certification. The Respondents were therefore held entitled to compensation for liquidated damages. Dissatisfied with the High Court&rsquo;s decision, the Appellant appealed to the Court of Appeal.</p>",
+   "<h2>The issues for determination at the Court of Appeal</h2>",
+   "<p>The Court of Appeal considered three issues in determining the Appellant&rsquo;s appeal:</p>",
+   "<ol><li>whether the High Court had erred in conflating the manner of delivery of vacant possession with the time of delivery;</li><li>whether delivery of vacant possession without the strata title constituted a breach of Clause 25 of the SPA; and</li><li>whether an award of liquidated damages would unjustly enrich the Respondents.</li></ol>",
+   "<h2>The Court of Appeal&rsquo;s Findings</h2>",
+   "<p>The Court of Appeal allowed the appeal on the following grounds:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(i)</strong></td><td><strong>Time of delivery and manner of delivery of vacant possession are distinct concepts</strong></td></tr></tbody></table></div>",
+   "<p>The Court of Appeal held the High Court had erred in law by conflating the manner of delivery of vacant possession with the time of delivery. In coming to this conclusion, the Court relied on <strong><em>Remeggious Krishnan v SKS Southern Sdn Bhd</em></strong> [2023] 3 MLRA 386, wherein the Federal Court held that &ldquo;the time frame for delivery of vacant possession is quite separate from the manner of delivery of vacant possession&rdquo;. A breach in the manner of delivery could not trigger a claim for liquidated damages for late delivery of vacant possession.</p>",
+   "<p>In the instant case, as vacant possession had been physically delivered within the stipulated timeframe, i.e. within 36 months, any contention regarding the absence of strata titles and the non-attachment of the Controller&rsquo;s certification at the time of delivery of vacant possession related only to the manner of delivery of vacant possession under Clause 27 of the SPA and not the stipulated timeframe for delivery under Clause 25 of the SPA.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(ii)</strong></td><td><strong>Breaches in the manner of delivery give rise to Compensatory Damages, not Liquidated Damages</strong></td></tr></tbody></table></div>",
+   "<p>The Court of Appeal held that Parliament has provided a saving provision in Clause 28 of the SPA to insulate the vendor or developer from being sued for late delivery of vacant possession as a result of a breach in the manner of delivery of vacant possession. Any claim arising from a defective manner of delivery must be pursued as a claim for compensatory damages. In particular, under Clause 28(4) of the SPA, a purchaser may seek compensatory damages in the event there is a delay by the developer or vendor in handing over the separate strata title <em>after such title has been issued</em>.</p>",
+   "<p>The Court of Appeal also held that the Appellant had obtained the Controller's approval before delivering vacant possession, thereby invoking the saving provision in Clause 28(1) of the SPA. Consequently, the Appellant had satisfied its obligations under Clauses 25 and 27 of the SPA.The Court regarded the Appellant&rsquo;s failure to furnish the Controller&rsquo;s certification as, at most, a <strong>technical or trivial breach</strong> of Clause 28(1) of the SPA and such a breach could be compensated with compensatory damages and did not justify the imposition of liquidated damages.</p>",
+   "<p>Further, the Court of Appeal held that if the Respondents intend to make a claim against the Appellant with respect to the breach of its <em>obligation to obtain the strata titles</em>, the Respondents could rely on <strong>section 74 of the Contracts Act 1950 (&ldquo;CA 1950&rdquo;) </strong>to seek compensation for any loss caused to them which naturally arose in the usual course of things from the breach.</p>",
+   "<p>The Court of Appeal also drew a distinction between compensation for loss or damage caused by breach of contract within the meaning of section 74 of CA 1950 and compensation for breach of contract where a penalty is stipulated for within the meaning of section 75 of CA 1950. The breach in this case falls within the ambit of section 74 of CA 1950.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(iii)</strong></td><td><strong>Unjust enrichment</strong></td></tr></tbody></table></div>",
+   "<p>The Court of Appeal held that the compensation stipulated as liquidated damages in Clause 25(2) of the SPA is meant to compensate a purchaser by way of monetary compensation for being deprived of the enjoyment and possession of a property which he has paid for in return for a developer&rsquo;s promise to deliver the property on such stipulated time.</p>",
+   "<p>In the present case, the Respondents had received vacant possession and had been enjoying occupation of their units since 2019. A mere technical non-compliance, i.e., failure to furnish the Controller&rsquo;s certificate together with the delivery of vacant possession, could not reasonably justify compensation within Clause 25(2) of the SPA.</p>",
+   "<p>The Court of Appeal added that if compensation is allowed under Clause 25(2) of the SPA on the basis of the Appellant's trivial breach, it would be tantamount to unjustly enriching the Respondents and ignoring the true purpose of Clause 25(1) of the SPA, as the Respondents suffered no actual loss, which is clearly not within the intention of Parliament. In <strong><em>Obata-Ambak Holdings Sdn Bhd v Prema Bonanza Sdn Bhd &amp; Other Appeals</em></strong> [2024] 6 MLRA 1, the apex court also refused liquidated damages where its operation would unjustly enrich purchasers.</p>",
+   "<p>For the reasons stated above, the Court of Appeal allowed the Appellant&rsquo;s appeal and set aside the High Court&rsquo;s order.</p>",
+   "<h2>Conclusion</h2>",
+   "<p>The Court of Appeal's decision is noteworthy as it provides guidance on the relationship between Clauses 25, 27 and 28 of the Schedule H SPA and the form of claims that arise from the breach of these provisions. The decision also reaffirms the Federal Court&rsquo;s decision in <strong><em>Remeggious Krishnan</em></strong> which held that a distinction must be drawn between breaches relating to the timing of delivery and manner of delivery.</p>",
+   "<p>Purchasers seeking to claim liquidated damages under Clause 25(2) must establish that vacant possession was delivered outside the contractual timeframe. Mere defects in the manner of delivery, including issues relating to strata titles or supporting documentation, will not automatically trigger entitlement to liquidated damages. Instead, such claims will generally fall within the realm of compensatory damages under the CA 1950 and require proof of actual loss.</p>",
+   "<p>The decision also reflects the courts' continued emphasis on preventing contractual remedies from operating in a manner that produces unjust enrichment. For developers, the judgment provides reassurance that technical or procedural non-compliance will not necessarily result in substantial liquidated damages liability where vacant possession has in fact been delivered on time. For purchasers, the decision underscores the importance of demonstrating actual loss where complaints relate to the manner rather than the timing of delivery.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner), <a href=\"people.html?q=Javene%20Fan%20Pooi%20Ling\">Javene Fan Pooi Ling</a> (Senior Associate) and <a href=\"people.html?q=Chong%20Zhi%20Shin\">Chong Zhi Shin</a> (Associate) of the Real Estate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "first-move-or-final-outcome-does-a-winding-up-order-preserve-an-overturned-adjudication-decision": {
+  "slug": "first-move-or-final-outcome-does-a-winding-up-order-preserve-an-overturned-adjudication-decision",
+  "title": "First Move or Final Outcome: Does a Winding-Up Order Preserve an Overturned Adjudication Decision?",
+  "label": null,
+  "date": "2026-10-28",
+  "topic": "Dispute Resolution",
+  "practice": "Dispute Resolution",
+  "authors": [
+   {
+    "name": "Nimalan Devaraja",
+    "role": "partners"
+   },
+   {
+    "name": "Tatvaruban Subramaniam",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>Under Section 13 of the Construction Industry Payment and Adjudication Act 2012 (\"<strong>CIPAA 2012</strong>\"), an adjudication decision is binding until it is set aside, the subject matter is settled in writing, or the dispute is finally decided by arbitration or the court. This \"<em>temporary finality</em>\" allows a successful claimant to enforce the adjudication decision under Section 28 of CIPAA 2012 and, if it remains unpaid, to wind up the non-paying party, even while the underlying dispute is still being litigated or arbitrated. The rationale is to enable the claimant to address short-term cashflow needs while the primary dispute remains litigated.</p>",
+   "<p>This raises a question that had not previously been decided by the Malaysian courts: what happens to the adjudicated debt when the court later decides the underlying dispute the other way, especially after the same has been enforced through a winding-up order?</p>",
+   "<p>In <strong><em>YS Chong Enterprise Sdn Bhd (dalam likuidasi) v Perkasa Jauhari Sdn Bhd (dalam likuidasi) and another appeal</em></strong> [2026] MLJU 2959 (\"<strong><em>YS Chong Case</em></strong>\"), the Court of Appeal held that the winding-up order does not preserve the adjudicated debt. Once the dispute is finally decided by the court, the adjudication decision and its Section 28 enforcement order cease to have effect. Therefore, the adjudicated sum cannot be used as a set-off under Section 526 of the Companies Act 2016 (\"<strong>CA 2016</strong>\"). The Court of Appeal also decided, for the first time, when a dispute is \"<em>finally decided</em>\" for the purposes of Section 13(c) of CIPAA 2012.</p>",
+   "<h2>Background Facts</h2>",
+   "<p>The Respondent, Perkasa Jauhari Sdn Bhd (\"<strong>Perkasa</strong>\"), engaged the Appellant, YS Chong Enterprise Sdn Bhd (\"<strong>YS Chong</strong>\"), as a sub-contractor for the MRT Lembah Kelang: Sungai Buloh-Kajang line project for a fixed contract sum of RM4.54 million. A payment dispute arose on the final account. By way of the Revised Final Claim, YS Chong claimed about RM2.5 million for additional structural steel work, while Perkasa in its Statement of Final Account, claimed that a sum of RM 2.8 million was due from YS Chong arising from debit notes and liquidated ascertained damages (\"<strong>LAD</strong>\") for delay.</p>",
+   "<p>In April 2018, Perkasa commenced proceedings in the High Court against YS Chong on the said dispute (\"<strong>the Civil Suit</strong>\"), and YS Chong counterclaimed.</p>",
+   "<p>Before the Civil Suit was determined, YS Chong commenced adjudication under CIPAA 2012. The subject matter of the adjudication and of the Civil Suit (in terms of the claim and set-off raised by both parties) were substantially the same. On 1 August 2018, the adjudicator allowed YS Chong's claim and dismissed Perkasa's LAD set-off (\"<strong>Adjudication Decision</strong>\"). YS Chong subsequently obtained an order to enforce the Adjudication Decision under Section 28 of CIPAA 2012 on 21 November 2018 (\"<strong>Enforcement Order</strong>\"), which Perkasa did not appeal.</p>",
+   "<p>Perkasa did not pay. YS Chong presented a winding-up petition based on the Enforcement Order, and Perkasa was wound up on 5 August 2019 (\"<strong>Perkasa Winding-Up Order</strong>\"). Perkasa appealed against the Perkasa Winding-Up Order but withdrew the appeal on 2 March 2021.</p>",
+   "<p>Notwithstanding the above, the Civil Suit proceeded to trial. On 21 July 2020, the High Court allowed Perkasa's claim and dismissed YS Chong's counterclaim (\"<strong>Civil Suit Judgment</strong>\"). YS Chong was unsuccessful in one appeal which did not meet the threshold for leave to appeal to the Federal Court. Another appeal was withdrawn.</p>",
+   "<p>Perkasa, acting through its liquidator, then served a statutory demand on YS Chong for RM3,600,325.18 under various judgments, including the Civil Suit Judgment, and related costs orders. YS Chong did not pay. Following a winding up petition filed by Perkasa on 21 November 2022 (&ldquo;<strong>YS Chong Winding-Up Commencement Date</strong>&rdquo;), YS Chong was wound up on 11 March 2025 (\"<strong>YS Chong Winding-Up Order</strong>\").</p>",
+   "<p>On appeal, YS Chong argued that the Adjudication Decision and Enforcement Order still represented a debt of RM2,599,443.65 owed by Perkasa, which should be set off under Section 526 of CA 2016 against the RM3,600,325.18, leaving a net balance of RM1,000,881.53 (which YS Chong had paid into Court as a condition for a stay of execution of the Winding-Up Order). YS Chong further argued that the Perkasa Winding-Up Order had confirmed the adjudicated debt, so that the debt could no longer be challenged by reason of res judicata or issue estoppel.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The Court of Appeal dismissed the appeals and affirmed the YS Chong Winding-Up Order. This case note addresses three of the Court's findings, namely:</p>",
+   "<ol><li>When a dispute is \"<em>finally decided by arbitration or the court</em>\" under Section 13(c) of CIPAA 2012;</li><li>The effect of a final decision of the court on an adjudication decision that has been enforced under Section 28 of CIPAA 2012; and</li><li>Whether a winding-up order founded on an adjudication decision preserves the adjudicated debt by way of res judicata or issue estoppel.</li></ol>",
+   "<h2>Issue 1 &ndash; A dispute is \"<em>finally decided</em>\" when the court of first instance or the arbitral tribunal delivers its decision on the merits</h2>",
+   "<p>The Court identified two possible readings of the phrase \"<em>finally decided</em>\" in Section 13(c) of CIPAA 2012:</p>",
+   "<ol><li>That the dispute must be decided and no longer open to appeal; or</li><li>That the phrase describes the nature of the decision itself, namely a final decision on the merits as opposed to an interim or interlocutory one, so that Section 13(c) is engaged when the court of first instance or the arbitral tribunal delivers its decision, regardless of any appeal.</li></ol>",
+   "<p>Ong Chee Kwan JCA, delivering the judgment of the Court, preferred the second reading for three reasons:</p>",
+   "<ol><li>As a matter of ordinary language, \"<em>finally decided</em>\" is read as an adjective describing the nature of the decision, which is a final decision on the merits as opposed to one which is interim, partial or interlocutory.</li><li>Section 13(c) of CIPAA 2012 applies to both arbitration and court proceedings, so the phrase must bear the same consistent meaning for both modes. Pursuant to Section 36 of the Arbitration Act 2005 (&ldquo;<strong>AA 2005</strong>&rdquo;), an arbitral award is final and binding; this is subject only to the setting aside of the award under Section 37. If \"<em>finally decided</em>\" required all appeals to first be exhausted, an adjudication decision would cease to bind upon the issuance of an arbitral award, but would continue to bind for years if the dispute is litigated through the Court process (including the multi-tier appellate hierarchy). The Court found that Section 13(c) of CIPAA 2012 was not intended to operate so differently depending on the forum.</li><li>The <em>&ldquo;temporary finality&rdquo;</em> objective of CIPAA 2012 exists to bridge the gap between the rapid adjudication regime and the final resolution which litigation or arbitration will provide. Once the court of first instance or the tribunal has decided the merits on full evidence, that purpose has been served. A pending appeal from a first-instance judgment does not revive the cashflow rationale for treating the adjudication decision as binding. Any protective measures, such as a stay, should be directed at the first-instance judgment, not at the adjudication decision.</li></ol>",
+   "<p>The Court noted that it was not referred to any Malaysian decision on the issue of when a dispute is &ldquo;<em>finally decided by arbitration or the court</em>&rdquo;. It therefore left open the question of what happens if a first-instance judgment that has triggered Section 13(c) is later reversed on appeal, as that did not arise on the facts of this case.</p>",
+   "<p>Applying this, the Adjudication Decision ceased to be binding on 21 July 2020 when the Civil Suit Judgment was delivered. It follows thereafter that the effect of the Enforcement Order, which conferred upon the Adjudication Decision the status of a judgement for execution under Section 28(3) of the CIPAA 2012, was correspondingly extinguished when the Adjudication Decision ceased to be binding.</p>",
+   "<h2>Issue 2 &ndash; The Section 28 enforcement order falls away with the adjudication decision</h2>",
+   "<p>The Court explained that an order under Section 28 of CIPAA 2012 only allows an adjudication decision to be enforced \"<em>as if it were a judgment</em>\" of the High Court. The Enforcement Order did not change the adjudication decision into an independent judgment debt. Its effect lasts only as long as the adjudication decision remains binding under Section 13 of CIPAA 2012. Once the Adjudication Decision ceased to be binding upon the Civil Suit Judgment, the effect of the Enforcement Order as a judgment was also extinguished.</p>",
+   "<p>In reaching this conclusion, the Court considered the High Court decisions in <strong><em>ASM Development (KL) Sdn Bhd v Econpile (M) Sdn Bhd</em></strong> [2020] MLJU 282 (\"<strong><em>ASM Development</em></strong>\") and <strong><em>Maju Holdings Sdn Bhd v Spring Energy Sdn Bhd</em></strong> [2020] MLJU 1196 (\"<strong><em>Maju Holdings</em></strong>\"). <strong><em>ASM Development</em></strong> held that an adjudication decision enforced under Section 28 of CIPAA 2012 (by the very nature of <em>&ldquo;temporary finality</em>&rdquo;) remains a disputable decision, unlike an arbitral award entered as a judgment under Section 38 of the AA 2005. <strong><em>Maju Holdings</em></strong> departed from that view, holding that the difference in wording between the two provisions is a distinction without a difference. In <strong><em>Maju Holdings</em></strong>, the court found that once a High Court makes an order under Section 28(2) of CIPAA 2012, that order is, in every sense of the matter for enforcement, a judgment or order of the High Court, no different from any other judgment or order the High Court makes in the exercise of its judicial power. A Section 28 order cannot be an undisputed debt for execution but disputed debt for winding-up purposes.</p>",
+   "<p>The Court in the <strong><em>YS Chong Case</em></strong> adopted the reasoning in <strong><em>Maju Holdings</em></strong>. For as long as it subsists, a judgment under Section 28 of CIPAA 2012 is a judgement of the High Court in its full sense for purposes of execution and of winding-up, in the same way as a judgment under Section 38 of the AA 2005. The only difference is that a judgment pursuant to Section 28 of CIPAA 2012 is extinguished upon a final decision of the underlying dispute pursuant to Section 13(c) of CIPAA 2012, whereas a judgment enforcing an arbitration award is not affected by a later court decision on the same dispute.</p>",
+   "<p>The Court emphasised that this extinguishment operates prospectively from the date of the final decision. Acts done and orders made on the strength of the Enforcement Order before 21 July 2020, including the Perkasa Winding-Up Order, are not rendered void. They simply cannot be relied on by YS Chong as a continuing source of a debt to be set off.</p>",
+   "<h2>Issue 3 &ndash; A winding-up order does not give rise to res judicata or issue estoppel on the adjudicated debt</h2>",
+   "<p>YS Chong argued that the Perkasa Winding-Up Order made on 5 August 2019, constitutes a final and conclusive determination that the adjudicated debt was due and owing. Therefore, it was argued that the Civil Suit Judgment can no longer seek to extinguish the adjudicated debt which had been accepted by the winding-up court.</p>",
+   "<p>The Court rejected this argument. A winding-up court does not decide the merits of the underlying debt. It only decides whether the statutory requirements for winding-up are met, namely a valid demand, the requisite sum and the company's inability to pay, and whether there is a genuine and substantial dispute over the debt. The YS Chong Winding-Up Order determined only that Perkasa had failed to satisfy a demand founded on the Adjudication Decision and Enforcement Order as they then stood. The merits of the payment dispute were, at that time, still pending trial in the Civil Suit.</p>",
+   "<p>Perkasa's withdrawal of its appeal against the Perkasa Winding-Up Order on 2 March 2021 also did not assist YS Chong. By that date, the Adjudication Decision had already ceased to be binding under Section 13(c) when the Civil Suit Judgment was delivered on 21 July 2020, so there was no binding decision left to be preserved. The Court described the withdrawal as a non-event.</p>",
+   "<p>Similarly, as the adjudicated debt under the Adjudication Decision had been extinguished upon the Civil Suit Judgment being delivered on 21 July 2020, there was no debt owed by Perkasa to YS Chong under the Adjudication Decision or Enforcement Order on the YS Chong Winding-Up Commencement Date (i.e. 21 November 2022). With no mutual debt, the set off mechanism under Section 526 of CA 2016 did not apply, and the statutory demand correctly stated the full sum of RM3,600,325.18.</p>",
+   "<h2>Principles from the Court of Appeal</h2>",
+   "<p>The decision establishes the following principles:</p>",
+   "<ol><li>A dispute is \"<em>finally decided</em>\" under Section 13(c) of CIPAA 2012 when the court of first instance delivers its judgment, or the arbitral tribunal delivers its award, on the merits of the dispute referred to adjudication. It is not necessary to wait until all appeals are exhausted.</li><li>Court proceedings need not be brought to set aside the adjudication decision. It is enough that the same dispute is finally decided by the court or arbitration tribunal.</li><li>An order under Section 28 of CIPAA 2012 is, while it subsists, an undisputed judgment debt for the purposes of execution and winding-up. However, it is extinguished together with the adjudication decision upon a final decision under Section 13(c) of CIPAA 2012.</li><li>The extinguishment is prospective. Steps taken and orders made on the strength of the enforcement order before the final decision, including any winding-up order, remain valid but cannot be relied upon after the final decision.</li><li>A winding-up order founded on an adjudication decision does not decide the merits of the underlying dispute, and does not give rise to res judicata or issue estoppel that preserves the adjudicated debt.</li><li>Once the adjudication decision has ceased to be binding, the adjudicated sum is not a debt that can be set off under Section 526 of CA 2016.</li></ol>",
+   "<h2>Commentary</h2>",
+   "<p>The decision in the <strong><em>YS Chong Case</em></strong> should be read together with the Court of Appeal's earlier decision in <strong><em>VKPT Sdn Bhd v LLC Infra Sdn Bhd </em></strong><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> [2026] CLJU 2298, also delivered by Ong Chee Kwan JCA. <strong><em>VKPT</em></strong> held that registration under Section 28 of CIPAA 2012 makes an adjudicated debt indisputable for winding-up purposes, and that a final decision of the underlying dispute extinguishes the entire adjudication decision. The <strong><em>YS Chong</em> <em>Case </em></strong>confirms that this indisputability lasts only while the adjudication decision remains binding under Section 13. A winding-up order already made remains valid, but it does not keep the adjudicated debt alive.</p>",
+   "<p>The decision has the following practical consequences:</p>",
+   "<ol><li>A party relying on an adjudication decision cannot treat a pending appeal against an adverse first-instance judgment as keeping the adjudication decision alive. From the date of that judgment, the adjudication decision is no longer binding. Any protection due to the pending appeal must be sought against the first-instance judgment itself, for example by way of a stay of execution.</li><li>A claimant that winds up the non-paying party on an adjudicated debt, while the underlying dispute is still pending, takes the risk that the court later decides the dispute against it. If that happens, the claimant cannot set off the adjudicated sum against the judgment sum, and may face the full judgment debt. It may also need the leave of the winding-up court to pursue its own claims against the company in liquidation, as YS Chong's struck-out appeal for its counterclaim shows.</li></ol>",
+   "<p>In closing, it should be reiterated that the Court of Appeal has expressly left open as to what happens where a first-instance judgment that has triggered Section 13(c) of CIPAA 2012 is reversed on appeal. Whether the adjudication decision revives in that situation remains to be decided.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=nimalan-devaraja\">Nimalan Devaraja</a> (Partner) and <a href=\"profile.html?p=tatvaruban-subramaniam\">Tatvaruban Subramaniam</a> (Partner) of the Dispute Resolution Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our case note on <strong><em>VKPT</em> <em>Sdn Bhd v LLC Infra Sdn Bhd</em></strong> can be accessed <u><a href=\"alert.html?a=construction-adjudication-and-insolvency-when-exactly-does-an-adjudicated-debt-become-indisputable\">here</a></u>."
+   }
+  ]
+ },
+ "common-property-is-not-for-sale-the-court-of-appeal-in-leadmont-properties-and-the-limits-of-a-financiers-protection": {
+  "slug": "common-property-is-not-for-sale-the-court-of-appeal-in-leadmont-properties-and-the-limits-of-a-financiers-protection",
+  "title": "Common Property is Not for Sale: The Court of Appeal in Leadmont Properties and the Limits of a Financier’s Protection",
+  "label": null,
+  "date": "2026-10-27",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>In many strata developments, areas such as car parks, rooftops, landscaped areas and entrance lobbies are commonly intended to form part of the common property for the use and benefit of the proprietors generally and are managed by the joint management body or management corporation on their behalf. Disputes arise where, after the sale of the parcels, a developer seeks to have such areas designated as accessory parcels, registers them in its own name or that of a related company, and subsequently deals with them by way of sale or as security for financing.</p>",
+   "<p>The Court of Appeal&rsquo;s recent decision in <strong><em>Leadmont Properties Sdn Bhd v PJ Centrestage JMB and other appeals</em></strong> (Civil Appeal Nos. B-01(C)(W)-302-06/2023, B-01(C)(W)-303-06/2023 and B-01(C)(W)-318-06/2023) (&ldquo;<strong><em>Leadmont Properties</em></strong>&rdquo;), with grounds delivered on 10.09.2026, is significant in this regard. The Court held, in substance, that the developer could not treat the disputed areas as its own property in the circumstances of that case. The decision is also of particular interest to financiers, as certain of the disputed common areas had been charged as security for financing facilities. This article examines the Court&rsquo;s findings on the status of the disputed areas as common property and the implications of the decision for financiers whose security interests were affected.</p>",
+   "<h2>Background</h2>",
+   "<p>The dispute concerned PJ Centrestage, a mixed development in Petaling Jaya comprising SOHO units, serviced apartments and retail lots (&ldquo;<strong>Project</strong>&rdquo;). The Project&rsquo;s marketing brochure represented that various facilities, including the sauna, swimming pool, gymnasium and jacuzzi, were provided for the use of all parcel owners.</p>",
+   "<p>The developer, Cherish Springs Sdn Bhd (&ldquo;<strong>Developer</strong>&rdquo;), sold the parcels to purchasers under statutory sale and purchase agreements (&ldquo;<strong>SPA</strong>&rdquo;) and deeds of mutual covenants (&ldquo;<strong>DMC</strong>&rdquo;). Vacant possession was delivered in mid-2014, and the Joint Management Body of the Project (&ldquo;<strong>JMB</strong>&rdquo;) was established on 23.05.2015.</p>",
+   "<p>The SPA and DMC contained materially identical definitions of &ldquo;common property&rdquo;, as follows:-</p>",
+   "<p><em> \"Common Property\" in relation to the [Development Area (Centrestage)], means so much of the [Development Area (Centrestage)] as in not comprised in any parcel (including accessory parcels), such as the structural elements of the buildings, stairs, stairways, fire escape, entrances and exits, corridors, lobbies, fixtures and fittings, lifts, refuse chutes, refuse bins, drains water tanks, sewers, pipes, wires, cables and ducts that serve more than one parcel, and all other facilities and installations and any part of the [Lands] used or capable of being used or enjoyed in common by all the occupiers of the Said Building, as shown in the Strata Plan.&rdquo;</em></p>",
+   "<p>After the parcels had been sold and the Certificate of Completion and Compliance had been issued, the Developer applied to the Land Office for subdivision of the building and obtained strata titles in its own name in respect of a number of areas as accessory parcels. This was notwithstanding that none of the approved building plans had identified those areas as accessory parcels. The Developer subsequently obtained approval for further amendments to the building plans in October 2015. The areas concerned included 342 car park bays, basement areas, landscape areas, the Level 6 and Level 14 rooftops (the latter marketed to purchasers as housing the pool, gym and sauna), the retail entrance and reception area, and five external façade areas used for billboards.</p>",
+   "<p>Some of these areas were sold to Leadmont Properties Sdn Bhd (&ldquo;<strong>Leadmont</strong>&rdquo;), a company controlled by the same directors and shareholders as the Developer. Leadmont then used the areas as security for financing facilities obtained from two banks (&ldquo;<strong>Banks</strong>&rdquo;) by assigning to the Banks its rights under the sale and purchase agreements entered into with the Developer, together with the rental proceeds arising from those areas.</p>",
+   "<p>The JMB subsequently commenced proceedings to recover the disputed areas as common property. On 01.06.2022, the Shah Alam High Court allowed the JMB&rsquo;s claim. Leadmont and the Banks appealed, but the Court of Appeal, comprising Azizah binti Nawawi CJSS, Azimah binti Omar FCJ and Mohd Firuz bin Jaffril JCA, unanimously dismissed the appeals.</p>",
+   "<h2>Which law applies: the BCPA 2007 or the SMA 2013?</h2>",
+   "<p>The first issue before the Court was whether the dispute fell to be determined under the Building and Common Property (Maintenance and Management) Act 2007 (&ldquo;<strong>BCPA 2007</strong>&rdquo;) or the Strata Management Act 2013 (&ldquo;<strong>SMA 2013</strong>&rdquo;). Although technical in appearance, the issue was fundamental to the outcome of the appeals. The BCPA 2007 was repealed and replaced by the SMA 2013 with effect from 01.06.2015. The appellants contended that the High Court had erred in determining the dispute by reference to the repealed BCPA 2007.</p>",
+   "<p>The significance of the issue lies in the different statutory treatment of &ldquo;common property&rdquo; under the two regimes. Section 2 of the BCPA 2007 defined &ldquo;common property&rdquo; as so much of the development area as was not comprised in any parcel, and expressly included, among other things, &ldquo;<em>the exterior of all common parts of the building, playing fields and recreational area, driveways, car parks, and parking areas, open spaces, landscape areas, walls and fences</em>&rdquo;.</p>",
+   "<p>The SMA 2013 adopts a different formulation. In relation to a subdivided building, section 2 defines &ldquo;common property&rdquo; by reference to what is not comprised in any parcel, including any accessory parcel, or any provisional block as shown in the certified strata plan, and which is used or capable of being used by the occupiers of two or more parcels. The Strata Titles Act 1985 (&ldquo;<strong>STA 1985</strong>&rdquo;) adopts a substantially similar approach. Unlike the BCPA 2007, neither provision expressly identifies car parks or landscape areas as common property.</p>",
+   "<p>The distinction is material. Under the SMA 2013, an area identified in the certified strata plan as an accessory parcel would, on the face of the statutory definition, fall outside the scope of &ldquo;common property&rdquo;. The Developer could therefore have relied on the subsequent designation of the disputed areas as accessory parcels to argue that they were never, or were no longer, common property. Under the BCPA 2007, however, car parks and landscape areas fall within the statutory definition of common property. Further, section 45 of the BCPA 2007 prohibits parties from contracting out of, varying or excluding the operation of the Act.</p>",
+   "<p>There was an additional difficulty for the appellants. While the statutory definition under the BCPA 2007 was wider, the definitions of &ldquo;common property&rdquo; contained in the purchasers&rsquo; SPAs and DMCs adopted the narrower formulation. Those contractual definitions expressly excluded &ldquo;<em>accessory parcels</em>&rdquo; and referred to areas &ldquo;<em>as shown in the Strata Plan</em>&rdquo;.</p>",
+   "<p>The Court of Appeal nevertheless held that the BCPA 2007 governed the dispute. At [40] to [47] of the judgment, the Court reasoned that the material rights and obligations had arisen and crystallised while the BCPA 2007 remained in force. The BCPA 2007 came into force on 12.04.2007. The purchasers&rsquo; SPAs and DMCs were entered into after that date, vacant possession was delivered in June and July 2014, and the JMB was established on 23.05.2015 pursuant to section 7(2) of the BCPA 2007. All of these events occurred before the repeal of the BCPA 2007 on 01.06.2015. The subsequent repeal did not operate retrospectively to extinguish rights which had already accrued under the earlier statute.</p>",
+   "<p>Accordingly, the status of the disputed areas fell to be determined by reference to the statutory regime in force when those rights arose. The fact that certain of the impugned acts occurred only after 01.06.2015 did not alter that conclusion. These included the approval of the amended building plans on 16.10.2015 and the subsequent assignments in favour of the Banks. The Court&rsquo;s reasoning is therefore best understood as protecting rights which had already accrued, rather than as requiring every subsequent dealing concerning the disputed areas to have taken place before the repeal. In other words, the Developer could not, by taking steps after 01.06.2015, retrospectively defeat rights which had already vested in the purchasers under the BCPA 2007.</p>",
+   "<p>The Court also distinguished its earlier decision in <strong><em>Perantara Properties Sdn Bhd v JMC-Kelana Square &amp; another appeal</em></strong> [2016] 5 CLJ 367. There, the developer of Kelana Square had excluded the car parks from common property in sale and purchase agreements signed in 1995, more than a decade before the BCPA 2007 existed. As the BCPA 2007 was not retrospective in effect, it could not operate to rewrite or override those contractual arrangements, and the developer was entitled to retain the car parks. In <strong><em>Leadmont Properties</em></strong>, the agreements were signed after the BCPA 2007 came into force, so the Act applied to them in full.</p>",
+   "<h2>A developer cannot turn common property into private assets</h2>",
+   "<p>Having decided that the BCPA 2007 applied, the Court of Appeal upheld the High Court&rsquo;s finding that all the disputed areas were common property. None of the approved building plans, dated from 2011 to 2015, had shown them as accessory parcels. The Court held that the car parks and landscape areas fell squarely within the express words of Section 2 of the BCPA 2007, while the rooftops, reception area and façade areas were areas capable of being used or enjoyed in common by the occupiers of the Project. In the Court&rsquo;s view, the Developer&rsquo;s subsequent attempt to carve out these areas as accessory parcels was merely &ldquo;an afterthought&rdquo;, intended to deprive the JMB of property which had always formed part of the common property.</p>",
+   "<p>Several further points reinforced this conclusion. First, Section 45 of the BCPA 2007 provides that the Act prevails notwithstanding any contrary stipulation in an agreement entered into after its commencement, and that no agreement may annul, vary or exclude its provisions. The statutory character of the disputed areas therefore could not be altered by the subsequent sale by the Developer to Leadmont or by Leadmont&rsquo;s assignment of its rights to the Banks.</p>",
+   "<p>Secondly, the purchasers&rsquo; sale and purchase agreements are statutory contracts under the Housing Development (Control and Licensing) Regulations 1989, which is social legislation, so the purchasers&rsquo; interests must be given paramount consideration over those of the developer (<strong><em>Ang Ming Lee &amp; Ors v Menteri Kesejahteraan Bandar &amp; Anor and another appeal</em></strong> [2020] 1 CLJ 162).</p>",
+   "<p>Thirdly, the amendments to the building plans were effected only after the parcels had been sold, the Certificate of Completion and Compliance had been issued, vacant possession had been delivered and the JMB had been established. There was no evidence that the purchasers or the JMB had been informed of, or consented to, those amendments. The Court therefore held that the subsequent amendments were unlawful and could not operate to deprive the purchasers and the JMB of rights which had already accrued.</p>",
+   "<p>The Court also affirmed the High Court&rsquo;s findings that the Developer had obtained the subdivision and strata titles by misrepresenting to the Land Office that the disputed areas were not common property, which amounted to fraud under Section 340(2)(a) of the National Land Code 1965 (&ldquo;<strong>NLC</strong>&rdquo;), following <strong><em>Malaysia Land Properties Sdn Bhd v Waldorf and Windsor Joint Management Body</em></strong> [2014] 6 CLJ 821. Since the Developer and Leadmont were controlled by the same family, shared the same address and company secretary, and dealt with each other on a &ldquo;sweetheart&rdquo; basis, the Court lifted the corporate veil, following <strong><em>Ideal Advantage Sdn Bhd v Perbadanan Pengurusan Palm Spring @ Damansara and another appeal</em></strong> [2020] 4 MLJ 93. The sale to Leadmont breached the STA 1985 and was void under Section 24 of the Contracts Act 1950.</p>",
+   "<h2>What about the Banks&rsquo; interest?</h2>",
+   "<ul><li><em>The Banks&rsquo; security and the Court of Appeal&rsquo;s reasoning</em></li></ul>",
+   "<p>The Banks&rsquo; security comprised assignments of Leadmont&rsquo;s rights under its sale and purchase agreements with the Developer, to which the Developer had consented, together with powers of attorney and assignments of the rental proceeds. While these instruments were registered with the Companies Commission of Malaysia as charges over Leadmont&rsquo;s assets, no interest in the disputed strata titles was registered at the Land Office.</p>",
+   "<p>The Court of Appeal held that the Banks&rsquo; equitable security interests could not be sustained. The Developer, having no valid interest in the disputed common areas, had nothing capable of being transferred to Leadmont; Leadmont, in turn, acquired nothing capable of being assigned to the Banks. The Court further held that, as the Banks had no registered interest in the land, they could not rely on the protection afforded by the proviso to section 340(3) of the NLC to a subsequent purchaser in good faith and for valuable consideration. An unregistered equitable interest could not override the illegality.</p>",
+   "<p>The Court also appears to have attached weight to the fact that the JMB was already in existence at the material time, and to the manner in which the secured areas were described in the security documentation, which included descriptions such as &ldquo;<em>Level 6 (Hall) Block B with accessory parcel areas (rooftop)</em>&rdquo;. In the Court&rsquo;s view, these circumstances called for further inquiry. The Court also expressed the view that the ordinary <em>bona fide</em> purchaser doctrine had limited application in the present circumstances, since the dispute concerned the unlawful appropriation of common property belonging to a statutory management body rather than an ordinary contest between private proprietors.</p>",
+   "<p>In reaching its conclusion on the need for further enquiry, the Court of Appeal relied on its earlier decision in <strong><em>Malayan Banking Bhd v Mohd Affandi Ahmad &amp; Anor</em></strong> [2023] 10 CLJ 406, and in particular paragraph [46] of that decision. That passage states that a chargee must prove it exercised all due diligence in critically examining the legitimacy of the transaction, not only on the face of the register but also on the documents involved in the transaction itself, and that the bank must critically look into the transactional documents, including payments and receipts, leading up to the sale and purchase.</p>",
+   "<p>There is, however, considerable difficulty with that reliance. The Court of Appeal&rsquo;s decision in <strong><em>Mohd Affandi</em></strong> (<strong><em>Malayan Banking Bhd v Mohd Affandi bin Ahmad &amp; Anor and another appeal</em></strong> [2024] 1 MLJ 1) was subsequently reversed by the Federal Court in <strong><em>Malayan Banking Bhd v Mohd Affandi bin Ahmad &amp; Anor </em></strong>[2024] 6 MLJ 220, which allowed the bank&rsquo;s appeal on 03.07.2024 and delivered its written grounds on 04.10.2024.</p>",
+   "<p>The Federal Court specifically considered the passage relied on in <strong><em>Leadmont Properties</em></strong> and described the Court of Appeal&rsquo;s approach as imposing a commercially unrealistic burden on financial institutions. In answering the third leave question, which asked whether a bank must critically look into the transactional documents (payments and receipts) leading up to the sale and purchase even though the transaction had been completed and title registered in the chargor&rsquo;s name, the Federal Court answered in the negative. It also held that a bank is not required to investigate illegality in the underlying sale and purchase agreement, nor to show that it was &ldquo;impossible&rdquo; to discover any unlawfulness.</p>",
+   "<p>The Federal Court emphasised that Section 89 of the NLC gives conclusiveness to the register and held that the English doctrine of constructive notice has no application under the Torrens system in the absence of fraud, deceit or dishonesty. It specifically rejected an approach which would require financiers to trace and investigate the provenance of completed land transactions despite the register showing the chargor as proprietor and the land as free from encumbrances. Accordingly, with respect, the reliance in <strong><em>Leadmont Properties</em></strong> on the earlier Court of Appeal decision in <strong><em>Mohd Affandi</em></strong> appears difficult to reconcile with the Federal Court&rsquo;s subsequent ruling, which is the higher and later authority on the extent of a financier&rsquo;s duty under the proviso to section 340(3). The Federal Court&rsquo;s decision makes clear that a financier is not under a general duty to investigate the legality of a completed underlying transaction merely because it subsequently takes security over the registered proprietor&rsquo;s interest.</p>",
+   "<p>Notwithstanding the aforesaid, whether the outcome in <strong><em>Leadmont Properties</em></strong> would have been different had the Federal Court&rsquo;s decision in <strong><em>Mohd Affandi</em></strong> been applied remains to be seen, particularly as the Banks have since obtained leave to appeal to the Federal Court.</p>",
+   "<ul><li><em>Reconciling Leadmont Properties with Target Term and First Residence </em></li></ul>",
+   "<p><strong><em>Leadmont Properties</em></strong> should be read against two other recent decisions on car parks sold as accessory parcels to a developer&rsquo;s related company: <strong><em>Target Term Sdn Bhd v Waldorf and Windsor Management Corp and another appeal</em></strong> [2024] 6 MLJ 598 (&ldquo;<strong><em>Target Term</em></strong>&rdquo;), which has since been upheld by the Federal Court, and the High Court decision in <strong><em>Perbadanan Pengurusan First Residence v TSI Property Management Sdn Bhd &amp; Anor and another case</em></strong> [2026] MLJU 2583 (&ldquo;<strong><em>First Residence</em></strong>&rdquo;). In both cases, the claims advanced by the relevant owners&rsquo; bodies were unsuccessful.</p>",
+   "<p>In <strong><em>Target Term</em></strong>, the Court of Appeal held that, since the STA 1985 defines common property by exclusion, car park lots shown as accessory parcels in the certified strata plan cannot in law be construed as common property. The Court also held that the sale of those accessory parcels to a related company for a car park business was not illegal. It further held that <strong><em>Ideal Advantage</em></strong> had been impliedly overruled in so far as it treated the renting of car park lots as a prohibited &ldquo;dealing&rdquo;. In <strong><em>First Residence</em></strong>, the High Court applied <strong><em>Target Term</em></strong> and treated the certified strata plan and schedule of parcels as conclusive. It rejected the allegation of fraud because no officer from the Land Office or JUPEM was called to say that they had been misled and held that common directorship between the developer and the purchaser was not sufficient to establish fraud.</p>",
+   "<p><strong><em>Leadmont</em></strong><em> <strong>Properties</strong></em> however, is distinguishable on its materially different factual matrix. In both <strong><em>Target Term</em></strong> and <strong><em>First Residence</em></strong>, the accessory parcels had been created and sold to the related company at an early stage, and there was no evidence that the disputed areas had previously been designated, represented or held out as common property. In <strong><em>Target Term</em></strong>, for example, the certified strata plan expressly identified the relevant car park lots as accessory parcels, and there was no indication in the judgment that those areas had subsequently been converted from common property into accessory parcels. In <strong><em>Leadmont Properties</em></strong>, by contrast, none of the approved building plans identified the disputed areas as accessory parcels. Further, the rooftop facilities had been marketed to purchasers as facilities intended for the use of the owners generally. More importantly, the disputed areas were only subsequently converted into accessory parcels pursuant to the Developer&rsquo;s subdivision application, after the parcels had already been sold, the Certificate of Completion and Compliance had been issued, vacant possession had been delivered and the JMB had been established.</p>",
+   "<p>The High Court in <strong><em>First Residence</em></strong> itself also recognised this distinction when it distinguished <strong><em>Malaysia Land Properties</em></strong>, where the disputed area had been designated as common property in the approved plans and sales brochures. <strong><em>Leadmont Properties</em></strong> also turned on the BCPA 2007, which expressly includes car parks and landscape areas in the definition of common property, a point that does not appear to have been argued in either of the other two cases.</p>",
+   "<h2>Conclusion</h2>",
+   "<p><strong><em>Leadmont Properties</em></strong> confirms that, where areas were not designated as accessory parcels in the approved building plans and were instead represented to purchasers as common facilities for their collective use, a developer cannot subsequently appropriate those areas as private assets simply by amending the building plans, obtaining subdivision or entering into transactions with related companies. In developments where the purchasers&rsquo; rights arose under the BCPA 2007, the express inclusion of car parks and landscape areas within the statutory definition of common property, together with the prohibition against contracting out under section 45, further strengthens the purchasers&rsquo; position.</p>",
+   "<p>For financiers, <strong><em>Leadmont Properties</em></strong> should be read together with the Federal Court&rsquo;s decision in <strong><em>Mohd Affandi</em></strong>, which remains the governing authority on the position of a registered chargee. A financier holding a registered charge is generally entitled to rely on the register and is not required to investigate completed transactions to which it was not a party.</p>",
+   "<p>That said, <strong><em>Leadmont Properties</em></strong> serves as a useful reminder of the greater risks involved where security is taken by way of assignment rather than a registered charge. An assignee cannot rely on the protection afforded by the proviso to section 340(3) of the NLC 1965 and its security is only as good as the rights acquired by the assignor. Lenders should therefore conduct appropriate due diligence to ensure that the property intended to be secured is properly identified as a parcel or accessory parcel in the relevant building and strata plans and is not described or represented as common property or a common facility in the plans, sale and purchase agreements or marketing materials. Particular care should also be taken where a JMB or management corporation has already been established, where there are inconsistencies in the description of the property, or where the transaction involves related parties.</p>",
+   "<p><strong><em>Note: </em></strong><em>Since the delivery of the Court of Appeal&rsquo;s grounds of judgment, the Banks have obtained leave to appeal to the Federal Court against the Court of Appeal&rsquo;s decision. It will therefore be interesting to see how the Federal Court addresses the issues raised and ultimately determines the appeal.</em></p>",
+   "<p><em>Case Commentary by <a href=\"people.html?q=Anson%20Liow\">Anson Liow</a> (Associate) of the Banking and Finance (Litigation) Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "income-tax-exemption-for-foreign-sourced-dividends-brought-into-malaysia-extended": {
+  "slug": "income-tax-exemption-for-foreign-sourced-dividends-brought-into-malaysia-extended",
+  "title": "Income Tax Exemption for Foreign Sourced Dividends Brought into Malaysia Extended",
+  "label": null,
+  "date": "2026-10-26",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The income tax exemption for foreign sourced dividend income received in Malaysia which was due to expire on 31 December 2026 under the Income Tax (Exemption) Order 2022<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>E.O. 6/2022</strong>&rdquo;) has been extended for an additional four years from 1 January 2027 to 31 December 2030 pursuant to the <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzg0MTU1L1BVQSAzNjcucGRmfDUxYzZmMWQ3MzgzOTY1NTVlYWZhOTg1MjhiNzgwNGI1NmIxMTk3ZmU5YzEyMzRlM2RkNmI1OTM4M2ZiY2Q2OGU%3D\" target=\"_blank\" rel=\"noopener\">Income Tax (Dividend Income Received in Malaysia from Outside Malaysia) (Exemption) Order 2026</a><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>E.O. 2026</strong>&rdquo;).</p>",
+   "<p>E.O. 2026 exempts a qualifying person from the payment of income tax in respect of the gross income of that qualifying person from dividend income received in Malaysia from outside Malaysia in a basis period for a year of assessment.</p>",
+   "<p>To qualify for the exemption under the E.O. 2026, a qualifying person shall, in the basis period for a year of assessment, comply with the conditions imposed by the Minister of Finance as specified in the guidelines issued by the Director General of Inland Revenue pursuant to the Income Tax Act 1967, which shall include the following conditions:</p>",
+   "<ol><li>the dividend income that is exempted has been subjected to tax of a similar character to income tax under the law of the territory which the income arises and the highest rate of tax of a similar character to income tax under the law of the territory which the income arises at that time is not less than 15%; or</li><li>the qualifying person shall:</li></ol>",
+   "<ul><li>employ an adequate number of employees in Malaysia; and</li><li>incur an adequate amount of operating expenditure in Malaysia.</li></ul>",
+   "<p>For the purposes of E.O. 2026:</p>",
+   "<ol><li>&ldquo;a qualifying person&rdquo; means a person resident in Malaysia who is:</li></ol>",
+   "<ul><li>an individual who has dividend income received in Malaysia from outside Malaysia in relation to a partnership business in Malaysia;</li><li>a limited liability partnership registered under the Limited Liability Partnerships Act 2012;</li><li>a company incorporated or registered under the Companies Act 2016;</li><li>a company incorporated under the Labuan Companies Act 1990 which has made an election under section 3A of the Labuan Business Activity Tax Act 1990 to be charged to tax in accordance with the Income Tax Axt 1967;</li><li>a co-operative society; or</li><li>a trust body.</li></ul>",
+   "<ol><li>&ldquo;dividend income received in Malaysia from outside Malaysia&rdquo; means dividend income arising from outside Malaysia which is brought into Malaysia.</li></ol>",
+   "<p>E.O. 2026 shall not apply to a person carrying on the business of banking, insurance or sea or air transport.</p>",
+   "<h2>Comments</h2>",
+   "<p>The conditions for tax exemption under E.O. 2026 are substantially similar to those set out in E.O. 6/2022, save for the extension of the exemption to cooperative societies and trust bodies which was mentioned in the 2026 Malaysian Budget<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 235/2022 as amended by P.U.(A) 157/2024."
+   },
+   {
+    "n": 2,
+    "html": "P.U.(A) 367/2026."
+   },
+   {
+    "n": 3,
+    "html": "Refer to Appendix 8 of the Tax Measures Appendices to the 2026 Malaysian Budget Speech."
+   }
+  ]
+ },
+ "court-of-appeal-absence-of-contemporaneous-attestation-of-share-transfer-form-invalidates-share-transfer": {
+  "slug": "court-of-appeal-absence-of-contemporaneous-attestation-of-share-transfer-form-invalidates-share-transfer",
+  "title": "Court of Appeal: Absence of contemporaneous attestation of share transfer form invalidates share transfer",
+  "label": null,
+  "date": "2026-10-26",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Kok Chee Kheong",
+    "role": "consultants"
+   },
+   {
+    "name": "Francine Ariel Paul",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>In <strong><em>Kathryn Ma Wai Fong (as executrix of the estate of Wong Kie Nai) v Wong Kie Chie &amp; 22 Ors</em></strong> [2026] 5 AMR 337, the Court of Appeal had to consider the validity of the transfer of shares using pre-signed unattested share transfer forms.</p>",
+   "<h2>Background Facts</h2>",
+   "<p>Datuk Seri Wong Tuong Kwang (&ldquo;<strong>WTK</strong>&rdquo;) was the founder of the WTK Group. Before undergoing a heart bypass surgery in 1993, WTK signed blank share transfer forms for his shareholdings in 20 companies comprised in the WTK Group and entrusted them to the group's chief accountant (&ldquo;<strong>PW2</strong>&rdquo;), with instructions that the forms be given to his three sons if he did not survive the operation. WTK survived, and the forms remained with PW2.</p>",
+   "<p>In August 2004, while WTK was critically ill, his second son Datuk Wong Kie Nai (&ldquo;<strong>WKN</strong>&rdquo;) obtained the pre-signed forms from PW2, had them completed, and used them to transfer all of WTK's shares in the 20 companies to himself. After WTK's death in November 2004, WKN became the administrator of WTK&rsquo;s estate. Following WKN's death in 2013, some of the shares were transmitted to his widow, Kathryn Ma Wai Fong (&ldquo;<strong>KM</strong>&rdquo;), as executrix of WKN&rsquo;s estate.</p>",
+   "<p>WTK&rsquo;s youngest son, Wong Kie Chie (&ldquo;<strong>WKC</strong>&rdquo;), challenged the transfers, alleging that they were fraudulent, unauthorized, and void. He sought declarations that the transfers were invalid, rectification of the companies' registers, restoration of the shares to WTK's estate, accounts of dividends and benefits derived from the shares, and related relief.</p>",
+   "<p>KM defended the transfers as a valid <em>inter vivos</em> gift from WTK to WKN, disputed WKC's standing to sue, and counterclaimed that WKC, Datuk Wong Kie Yik (the eldest son of WTK) and PW2 had conspired to dilute WKN's shareholding and control within the WTK Group and that the present action formed part of that conspiracy.</p>",
+   "<h2>Decision of the High Court</h2>",
+   "<p>After a full trial, the High Court ruled in favour of WKC, holding that the share transfers were invalid, restoring the shares to WTK's estate and dismissing KM's counterclaim. KM appealed against the decision.</p>",
+   "<h2>Key findings</h2>",
+   "<p>The key findings set out in the grounds of judgment of the Court of Appeal included the following:</p>",
+   "<ol><li>In August 2004, WKN issued various instructions to the Head of the Company Secretarial Department in the WTK Group (&ldquo;<strong>PW3</strong>&rdquo;), including to:</li></ol>",
+   "<ol><li>fill up WTK&rsquo;s pre-signed blank share transfer forms so as to transfer all the shares from WTK (transferor) to WKN (transferee); and</li><li>attest WTK&rsquo;s signature on WTK&rsquo;s pre-signed blank share transfer forms as transferor and backdate WTK&rsquo;s pre-signed share transfer forms;</li></ol>",
+   "<ol><li>PW3 informed WKN that she could not attest the signatures of WTK as the transferor in the pre-signed blank share transfer forms because the forms were not signed by WTK in her presence;</li><li>In view of PW3&rsquo;s above statement, WKN instructed PW3 to hand over all the share transfer forms to WKN after PW3 had inserted all the details requested by WKN (except for PW3's attestation of the signatures of WTK and WKN);</li><li>PW3 did not attest the signatures of WTK (as the transferor) in the share transfer forms but carried out all of WKN's instructions with regard to the information to be inserted in the share transfer forms and handed over all the unattested share transfer forms to WKN;</li><li>Thereafter, WKN instructed his personal assistant (\"<strong>PW4</strong>\") to attest WTK's signatures as the transferor and WKN's signatures as the transferee on all the unattested share transfer forms;</li><li>PW4 carried out the above instructions given to her by WKN. It is to be noted that at the time PW4 purportedly attested WKN's signatures as the transferee on all the unattested share transfer forms, WKN had previously signed all the unattested share transfer forms as the transferee in the absence of PW4. In other words, PW4 did not attest WKN's signatures on the unattested share transfer forms at the time when WKN signed the unattested share transfer forms; and</li><li>WKN handed the completed share transfer forms to PW3 who then effected the transfer of all the shares from WTK to WKN.</li></ol>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>Although nine issues were raised for consideration by the Court of Appeal, this case note will focus solely on the question as to whether the transfer of shares was invalid due to a breach of section 103(1) of the Companies Act 1965 (&ldquo;<strong>CA 1965</strong>&rdquo;) read with regulations 3(1), 3(2) and Form 32A in the Second Schedule of the Companies Regulations 1966 (&ldquo;<strong>CR 1966</strong>&rdquo;) because:</p>",
+   "<ol><li>WTK&rsquo;s signature (as the transferor) in the share transfer forms in February 1993 were not attested by any person; and</li><li>PW4 did not attest the signatures of WKN (as the transferee) in the share transfer forms in August 2004.</li></ol>",
+   "<p>Section 103(1) of the CA 1965, <em>inter alia</em>, prohibits a company from registering a transfer of shares unless a &ldquo;proper instrument of transfer&rdquo; in the prescribed form has been delivered to the company. The section further provides that the foregoing shall be without prejudice to a company&rsquo;s power to register as shareholder, a person to whom the right to any shares has been transmitted by operation of law.</p>",
+   "<p>After outlining the provisions of section 103(1) of the CA 1965, regulations 3(1), 3(2) and Form 32A in the Second Schedule of the CR 1966 (&ldquo;<strong>Form 32A</strong>&rdquo;), the learned Judge, Wong Kian Kheong JCA, set out the Court of Appeal&rsquo;s considered view of section 103, regulations 3(1) and 3(2) read with Form 32A as follows:</p>",
+   "<ol><li>the contents of a share transfer form were prescribed by regulation 3(1) of the CR 1966 to be in Form 32A;</li><li>by virtue of regulation 3(2) of the CR 1966, strict compliance with Form 32A is not necessary provided that there is \"substantial compliance\" with Form 32A;</li><li>Form 32A had expressly provided for two mandatory conditions (\"<strong>two conditions</strong>&rdquo;), namely:</li></ol>",
+   "<ol><li>both the transferor and transferee of the shares shall sign \"in the presence of\" a witness (\"<strong>attestor</strong>\"). The words \"in the presence of\" clearly require a contemporaneous attestation (\"<strong>contemporaneous attestation requirement</strong>\"); and</li><li>an attestor must not witness the signature of the attestor's spouse and vice versa.</li></ol>",
+   "<ol><li>If the two conditions are not complied with:</li></ol>",
+   "<ol><li>there is no \"substantial compliance\" with Form 32A as required by regulation 3(2) of the CR 1966; and</li><li>there is no \"proper instrument of transfer in the prescribed form\" which has been delivered to the company within the meaning of section 103(1) of the CA 1965. It is to be noted that section 103(1) of the CA 1965:</li></ol>",
+   "<ol><li>applies notwithstanding anything in the company's articles of association; and</li><li>only allows one exception, namely the two conditions (Form 32A) do not apply when a transfer of shares in a company has been transmitted by operation of law.</li></ol>",
+   "<p>The Court of Appeal was satisfied that in this case, there was clear and credible evidence from PW2, PW3 and PW4 that the contemporaneous attestation requirement was not complied with in respect of WTK's signatures (as the transferor) and WKN's signatures (as the transferee) of the pre-signed share transfer forms.</p>",
+   "<p>In view of the breach of the contemporaneous attestation requirement, the Court of Appeal affirmed the High Court's decision that the transfer of the shares had breached section 103(1) of the CA 1965 read with regulations 3(1) and 3(2) of the CR 1966 and Form 32A and the transfer of shares was therefore void and should be set aside.</p>",
+   "<h2>Comments</h2>",
+   "<p>Based on its interpretation of section 103(1) of the CA 1965, regulations 3(1) and 3(2) of the CR 1966 and Form 32A, the Court of Appeal has determined that:</p>",
+   "<ol><li>&ldquo;strict compliance&rdquo; is not mandatory, but there must be &ldquo;substantial compliance&rdquo; with Form 32A;</li><li>both the transferor and transferee of the shares must sign the shares transfer form \"in the presence of\" an attestor;</li><li>the words \"in the presence of\" require a contemporaneous attestation by the attestor of the execution of the Form 32A by the transferor or transferee, as the case may be;</li><li>the absence of contemporaneous attestation means:</li></ol>",
+   "<ol><li>there is no &ldquo;substantial compliance&rdquo; with Form 32A as required under regulation 3(b) of the CR 1966; and</li><li>no \"proper instrument of transfer in the prescribed form\" has been delivered to the company within the meaning of section 103(1) of the CA 1965,</li></ol>",
+   "<p>and the purported transfer of shares is void and liable to be set aside.</p>",
+   "<p>The CA 1965 and the CR 1966 have been replaced by the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;) and the Companies Regulations 2017 (&ldquo;<strong>CR 2017</strong>&rdquo;) respectively. In this regard:</p>",
+   "<ol><li>unlike section 103(1) of the CA 1965, section 105(1) of the CA 2016 does not stipulate the use of a &ldquo;proper instrument in the prescribed form&rdquo;; instead, it provides, <em>inter alia</em>, that a shareholder may transfer his shares in a company by a &ldquo;<em>duly executed and stamped instrument of transfer</em>&rdquo;;</li><li>unlike regulations 3(1) and 3(2) of the CR 1966, the CR 2017 does not specify the use of &ldquo;prescribed forms&rdquo; or the requirement for &ldquo;substantial compliance&rdquo; with the prescribed forms;</li><li>Form 32A has been replaced by a new securities transfer form (&ldquo;<strong>securities transfer form</strong>&rdquo;). The requirement to use the securities transfer form for the purposes of the CA 2016 is based on: (i) section 20C(2) of the Companies Commission of Malaysia Act 2001, which provides, <em>inter alia</em>, that the person to whom guidelines, practice notes, notices or circulars applies shall comply with and give effect to such guidelines, practice notes, notices or circulars; and (ii) paragraph 16 of Practice Directive 1/2017, which stipulates that the documents to be used by directors, officers, members or companies (including the securities transfer form) are as set out in Schedule C of the SSM&rsquo;s website; and</li><li>as in the case of Form 32A, the securities transfer form includes a requirement for the said form to be signed by the transferor and transferee &ldquo;in the presence of&rdquo; an attestor.</li></ol>",
+   "<p>In view of the different legal requirements under the CA 2016 and CR 2017, the question arises as to whether the &ldquo;contemporaneous attestation requirement&rdquo; laid down by the Court of Appeal in relation to Form 32A applies under the new statutory regime.</p>",
+   "<p>The requirement for Form 32A to be signed by the transferor and the transferee &ldquo;<em>in the presence of</em>&rdquo; an attestor has been retained in the securities transfer form. The Court of Appeal has held that the failure to comply with this requirement could render the transfer of shares void as there is no &ldquo;<em>substantial compliance</em>&rdquo; and &ldquo;<em>no proper instrument of transfer in prescribed form</em>&rdquo; as required under regulation 3(2) of the CR 1966 and section 103(1) of the CA 1965 respectively.</p>",
+   "<p>Section 105(1) of the CA 2016 requires shares to be transferred by a &ldquo;<em>duly executed and stamped instrument of transfer</em>&rdquo;. The expression &ldquo;<strong><em>duly</em></strong>&rdquo; has been defined in the <em>Shorter Oxford Dictionary</em> to mean &ldquo;<em>In due manner, order; &hellip; correctly, properly&hellip;; sufficiently</em>&rdquo;. As a securities transfer form is required to be signed by the transferor and the transferee, as the case may be, &ldquo;in the presence of&rdquo; an attestor, it is arguable that non-compliance with this requirement could render the transfer of shares pursuant to the form to be void on grounds that a securities transfer form which is not signed in the presence of an attestor is not a &ldquo;<em>duly executed instrument of transfer</em>&rdquo; within the meaning of section 105(1) of the CA 2016.</p>",
+   "<p>A difficulty that may arise from this case is the Court of Appeal has stated that the words &ldquo;<em>in the presence of</em>&rdquo; in Form 32A &ldquo;<em>clearly require a contemporaneous attestation</em>&rdquo;, i.e. that the attestor must sign the transfer form at the same time (or immediately after) the party whose signature he is attesting signs the form. It is respectfully submitted that this requirement sets an unduly high bar for compliance. In our view, the attesting by the attestor of signing of a share transfer form at a subsequent date or time after the transferor or transferee (as the case may be) has signed the same will not prejudice the interests of any party <strong>provided that</strong> the attestor was present and did witness the signing of the securities transfer form by the transferor or transferee, as the case may be. If these conditions are satisfied, the absence of contemporaneity in attestation would not detract from the requirement under section 105(1) of the CA 2016 for the securities transfer form to be signed &ldquo;<em>in the presence of</em>&rdquo; a witness.</p>",
+   "<p>As there are no reported decisions to date on section 105(1) of the CA 2016, it remains to be seen whether a Malaysian Court will insist on strict compliance with the contemporaneous attestation requirement in a situation where an attestor who was present and witnessed the signing of a securities transfer form by the transferor or the transferee (as the case may be) signs the form at a later date.</p>",
+   "<p><em>Case commentary by <a href=\"profile.html?p=kok-chee-kheong\">Kok Chee Kheong</a> (Consultant) and <a href=\"people.html?q=Francine%20Ariel%20Paul\">Francine Ariel Paul</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "snapshots-of-the-2027-malaysian-budget": {
+  "slug": "snapshots-of-the-2027-malaysian-budget",
+  "title": "Snapshots of the 2027 Malaysian Budget",
+  "label": null,
+  "date": "2026-10-23",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Chong Cai Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Prime Minister and Minister of Finance of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim, tabled the <a href=\"https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/bs27.pdf\" target=\"_blank\" rel=\"noopener\">2027 Malaysian Budget</a> in the Dewan Rakyat (<em>House of Representatives</em>) of the Malaysian Parliament on 9 October 2026.</p>",
+   "<p>Themed &ldquo;<strong><em>The Fifth MADANI Budget: Reaching for the Skies, while Anchored on our Values</em></strong>&rdquo;, the 2027 Malaysian Budget is the largest in the country&rsquo;s history. Its allocation of RM510 billion surpasses the previous record of RM470 billion under the 2026 Malaysian Budget.</p>",
+   "<p>The 2027 Malaysian Budget encompasses numerous initiatives, including subsidies and cash payments to help the lower and middle-income segments of Malaysian society mitigate the effects of the rising cost of living, and measures to alleviate financing difficulties encountered by micro, small and medium enterprises<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>MSMEs</strong>&rdquo;) which form the backbone of Malaysian industry.</p>",
+   "<p>As we have already highlighted the key tax measures that form part of the 2027 Malaysian Budget in our earlier article<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>Tax Measures Article</strong>&rdquo;), this article mainly outlines the non-tax initiatives that may be of particular interest to companies, business owners and investors. Significant tax measures will be briefly dealt with, and cross-referenced to the relevant sections of the Tax Measures Article.</p>",
+   "<p>References in this article to Paragraphs are references to Paragraphs of the 2027 Malaysian Budget Speech.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1.</strong></td><td><strong>Review of income tax rates for resident individuals</strong></td></tr></tbody></table></div>",
+   "<p>It is proposed that the taxable income bands for resident individuals be restructured with effect from Year of Assessment (&ldquo;<strong>YA</strong>&rdquo;) 2027 as follows:</p>",
+   "<ul><li>reduction of 1% in the tax rate for the chargeable income band of RM70,001 to RM100,000 from 19% to 18%;</li><li>introduction of a new chargeable income band of RM100,001 to RM150,000 with the tax rate reduced by 1% from 25% to 24%. The tax rate for the chargeable income band of RM150,001 to RM400,000 remains at 25%;</li><li>revision of the chargeable income band of RM600,001 to RM2,000,000 into RM600,001 to RM1,000,000 with the tax rate remaining at 28%; and</li><li>reduction of the threshold for the tax rate of 30% from the chargeable income band exceeding RM2,000,000 to the chargeable income band exceeding RM1,000,000.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></li></ul>",
+   "<p>Refer to Section 2 of our Tax Measures Article for details of the proposed revised structure of the chargeable income bands and income tax rates for resident individuals.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2.</strong></td><td><strong>Increase in individual income tax relief for individuals and dependent relatives</strong></td></tr></tbody></table></div>",
+   "<p>Effective from YA 2027, the individual income tax relief for individuals and dependent relatives will be increased from RM9,000 to RM12,000.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>3.</strong></td><td><strong>Reduction of income tax rates for MSMEs</strong></td></tr></tbody></table></div>",
+   "<p>​It is proposed that, for MSMEs, the tax rate applicable to the first chargeable income band of up to RM150,000 and the second chargeable income band of RM150,001 to RM600,000 be reduced by 1%, effective YA 2027.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
+   "<p>The current and the new income tax rates for MSMEs are set out in the table in Section 1 of our Tax Measures Article.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>4.</strong></td><td><strong>Increase in minimum wage</strong></td></tr></tbody></table></div>",
+   "<p>With effect from June 2027, the minimum monthly wage will be increased from RM1,700 to RM2,000.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> MSMEs with annual sales of less than RM50 million will be exempted from this requirement.<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>5.</strong></td><td><strong>Increase in minimum wage for semi-skilled workers and graduates</strong></td></tr></tbody></table></div>",
+   "<p>The Government proposes to reform the workers&rsquo; income framework, starting with the introduction of a minimum monthly wage of RM2,500 for semi-skilled workers and graduates.<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>6.</strong></td><td><strong>Tenaga Nasional Berhad to strengthen the National Grid</strong></td></tr></tbody></table></div>",
+   "<p>Tenaga Nasional Berhad (TNB) will invest RM15 billion to strengthen the National Grid.<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup> This initiative is most welcome in light of the anticipated significant increase in electricity consumption as data centres come on stream.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>7.</strong></td><td><strong>E-commerce Bill</strong></td></tr></tbody></table></div>",
+   "<p>The E-commerce Bill which seeks, among others, to strengthen accountability among online platforms and sellers, will be tabled at the next Parliament sitting.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<p>The Deputy Minister of Domestic Trade and Cost of Living, Datuk Dr. Fuziah Salleh, has confirmed that the drafting of the Bill has been completed and is being refined. The Deputy Minister has also confirmed that the Bill will be tabled at the first meeting of the Malaysian Parliament in 2027.<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></p>",
+   "<p>Apart from protecting consumers, the Bill will clarify the responsibilities of online marketplace operators, vendors and users, including the obligations of foreign platform operators and sellers who sell goods and services to Malaysian consumers.<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>8.</strong></td><td><strong>Government-Owned Entities Bill</strong></td></tr></tbody></table></div>",
+   "<p>​A Government-Owned Entities Bill will be drafted to strengthen the governance of entities entrusted with managing the rakyat&rsquo;s money and assets. The Bill will cover Government companies and statutory bodies with the aim of preventing a recurrence of abuses such as the 1MDB scandal and the Tabung Haji crisis.<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup> The 2027 Malaysian Budget Speech does not provide an indicative timeframe for the tabling of the Bill in the Malaysian Parliament.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>9.</strong></td><td><strong>The Bumiputera Agenda</strong></td></tr></tbody></table></div>",
+   "<p>The Government continues to advance the Bumiputera agenda with many initiatives that provide economic opportunities for Bumiputeras. These initiatives include, among others, the following:</p>",
+   "<ul><li>the value of Government procurement reserved for G1&ndash;G4 Bumiputera contractors will be increased from RM4 billion in 2026 to RM7.5 billion in 2027;</li><li>for maintenance, repair and upgrading works on Government facilities, the procurement threshold for direct awards will be allowed up to RM200,000<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup> and for quotation, up to RM3 million;</li><li>Unit Peneraju Agenda Bumiputera<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup> (&ldquo;<strong>TERAJU</strong>&rdquo;) will provide financing of up to RM1 billion;</li><li>Government-linked Companies (GLCs) and Petroliam Nasional Berhad (PETRONAS) are targeting RM45 billion in procurement from Bumiputera companies;</li><li>Government-linked Investment Companies (GLICs) will invest RM2 billion to empower Bumiputera companies; for example, Ekuiti Nasional Berhad (Ekuinas) and Pelaburan Hartanah Berhad (PHB) will assist Bumiputera companies towards public listings and strengthen strategic property ownership, while a RM250 million Dana Ciptawan will be established by Khazanah Nasional Berhad (&ldquo;<strong>Khazanah</strong>&rdquo;) and TERAJU to support the growth of mid-tier Bumiputera companies; and</li><li>a centralised solar park for Government buildings will be developed with an investment of RM1.5 billion. This will create opportunities for Bumiputera construction, engineering and maintenance companies. Under the Large Scale Solar programme (LSS6) solar project, 150 megawatts will be allocated to Bumiputera companies to support their participation in the clean energy industry.<sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup></li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>10.</strong></td><td><strong>Islamic finance</strong></td></tr></tbody></table></div>",
+   "<p>To further develop Malaysia as an Islamic fund management hub, Shariah-compliant fund management service providers will be given a 40% income tax exemption for YA 2028 to YA 2030 for providing fund management services to certain categories of investors.<sup><a href=\"#note-17\" id=\"ref-17\">17</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>11.</strong></td><td><strong>Sukuk Prisma</strong></td></tr></tbody></table></div>",
+   "<p>​From 2027, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) will introduce Sukuk Prisma to expand the use of the capital market to attract sustainability-focused investments to finance sustainable projects in the following areas:</p>",
+   "<ul><li>climate change adaptation;</li><li>water and food security;</li><li>biodiversity resilience; and</li><li>blue economy.</li></ul>",
+   "<p>It is proposed that an income tax deduction be given on the issuance cost of Sukuk Prisma approved or authorised by, or lodged with, the SC.<sup><a href=\"#note-18\" id=\"ref-18\">18</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>12.</strong></td><td><strong>Tokenised Retail Savings Sukuk</strong></td></tr></tbody></table></div>",
+   "<p>​The Government will introduce a tokenised retail sukuk using blockchain technology to enable Malaysians to invest in Government sukuk and choose where their money goes: education, healthcare or social protection for the poor.<sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>13.</strong></td><td><strong>Expansion of the SFO Scheme in Forest City to Multi-Family Offices</strong></td></tr></tbody></table></div>",
+   "<p>The Single Family Office (&ldquo;<strong>SFO</strong>&rdquo;) scheme in Forest City will be expanded to provide for the establishment of Multi-Family Offices where licensed fund managers will be allowed to provide services to several families, including approved SFO funds.<sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>14.</strong></td><td><strong>Development of Penang as Malaysia&rsquo;s Technology Finance Centre</strong></td></tr></tbody></table></div>",
+   "<p>To develop Penang as the country&rsquo;s Technology Finance Centre, Khazanah and InvestPenang will establish a RM100 million Strategic Investment Fund to back semiconductor and advanced manufacturing companies in their early stage of growth.<sup><a href=\"#note-21\" id=\"ref-21\">21</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>15.</strong></td><td><strong>Revamp of tax incentive for Global Services Hub</strong></td></tr></tbody></table></div>",
+   "<p>The tax incentives for Global Services Hub (&ldquo;<strong>GSH</strong>&rdquo;) will be enhanced from 1 January 2027. The enhancements include:</p>",
+   "<ul><li>preferential tax rate of 5% on income from GSH activities for new companies;</li><li>preferential tax rate of 5% on income exceeding a specified baseline for existing Principal Hub or GSH companies;</li><li>the GSH incentive period will be extended in five-year increments, up to a maximum of 30 years; and</li><li>GSH companies managing treasury and funds will be exempt from withholding tax on interest payments and stamp duty on intercompany loan agreements.<sup><a href=\"#note-22\" id=\"ref-22\">22</a></sup></li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>16.</strong></td><td><strong>Relocation to Automotive Hi-Tech Valley</strong></td></tr></tbody></table></div>",
+   "<p>To encourage wholly Malaysian-owned automotive vendors to relocate their operations to the Automotive Hi-Tech Valley in Tanjong Malim, Perak, a tax deduction of up to RM5 million will be granted for qualifying relocation expenditure incurred from 1 January 2027 to 31 December 2030.<sup><a href=\"#note-23\" id=\"ref-23\">23</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>17.</strong></td><td><strong>Bridging the financing gap for MSMEs</strong></td></tr></tbody></table></div>",
+   "<ul><li>The Government has pledged that it and various agencies will provide RM6.6 billion for microfinancing in 2027.<sup><a href=\"#note-24\" id=\"ref-24\">24</a></sup></li><li>The Government has further committed to increase the total value of loans and financing guarantees from RM50 billion in 2026 to RM57 billion in 2027.<sup><a href=\"#note-25\" id=\"ref-25\">25</a></sup></li></ul>",
+   "<p>Refer to Paragraphs 130 to 134 for a description of some of the facilities and the identities of the credit providers who will provide these facilities.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>18.</strong></td><td><strong>Enhancement of tax incentives for adoption of green and sustainable technology</strong></td></tr></tbody></table></div>",
+   "<p>To encourage greater adoption of green and sustainable technology among companies, tax incentives will be enhanced and extended until 31 December 2030:</p>",
+   "<ul><li>Companies undertaking green and sustainable technology projects and electric vehicle charging stations will be eligible for an Investment Tax Allowance of up to 100%.</li><li>Companies purchasing green technology assets for their own use will be eligible for an Investment Tax Allowance of up to 100%.<sup><a href=\"#note-26\" id=\"ref-26\">26</a></sup></li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>19.</strong></td><td><strong>Initiatives relating to alternative financing</strong></td></tr></tbody></table></div>",
+   "<ul><li><em>Equity Crowdfunding</em> (&ldquo;<strong>ECF</strong>&rdquo;) &ndash; the current tax exemption granted to individuals investing on ECF platforms will be extended to 31 December 2030;<sup><a href=\"#note-27\" id=\"ref-27\">27</a></sup></li><li><em>Peer-to-peer (&ldquo;</em><strong>P2P</strong><em>&rdquo;) financing</em> &ndash; stamp duty payable on agreements for loan or financing raised on P2P platforms will be capped at RM10.00 from 1 January 2027 to 31 December 2030;<sup><a href=\"#note-28\" id=\"ref-28\">28</a></sup></li><li><em>Angel investors</em>: the current tax exemption granted to angel investors will be extended to 31 December 2030;<sup><a href=\"#note-29\" id=\"ref-29\">29</a></sup> and</li><li>To attract private capital through ECF and P2P platforms, the Government will allocate RM270 million to support SMEs, mid-tier companies and social enterprises.<sup><a href=\"#note-30\" id=\"ref-30\">30</a></sup></li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>20.</strong></td><td><strong>Strengthening the maritime industry</strong></td></tr></tbody></table></div>",
+   "<p>​To strengthen the domestic maritime industry, full income tax exemption for Malaysian shipping companies will be extended until YA 2036. Stamp duty on loan agreements to finance the purchase or construction of Malaysian ships will be fixed at RM2,000 for loans of up to RM100 million, and RM5,000 for loans exceeding RM100 million.<sup><a href=\"#note-31\" id=\"ref-31\">31</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>21.</strong></td><td><strong>Amendments to bankruptcy law</strong></td></tr></tbody></table></div>",
+   "<p>​The following three measures were announced in relation to bankruptcy law:</p>",
+   "<ul><li>commencing 2027, the threshold for commencing bankruptcy proceedings will be raised from RM100,000 to RM150,000<sup><a href=\"#note-32\" id=\"ref-32\">32</a></sup>;</li><li>to expedite the process of obtaining bankruptcy relief, the Second Chance Fast Track Policy will be expanded to include primary caregivers who are family members of persons with disabilities (PWDs), chronic patients, senior citizens, gig workers and individuals with irregular income; and</li><li>automatic discharge as early as three years under section 33C of the Insolvency Act 1967 will continue to be strengthened to expedite the discharge of eligible bankrupt individuals.<sup><a href=\"#note-33\" id=\"ref-33\">33</a></sup></li></ul>",
+   "<p>It is difficult to see the rationale for giving preferential treatment to gig workers and individuals with irregular income for the purposes of the Second Chance Fast Track Policy, especially in light of the proposed increase in the bankruptcy threshold to RM150,000.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>22.</strong></td><td><strong>Spouses of Category I Employment Pass holders allowed to work</strong></td></tr></tbody></table></div>",
+   "<p>From 1 January 2027, spouses of expatriates holding a Category I Employment Pass who themselves hold a Dependant Pass will be allowed to work in Malaysia, subject to certain prescribed conditions. This will help Malaysia remain a destination of choice for top talent without their spouses having to give up their careers.<sup><a href=\"#note-34\" id=\"ref-34\">34</a></sup></p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>23.</strong></td><td><strong>Improving road safety</strong></td></tr></tbody></table></div>",
+   "<p>Two initiatives to improve safety for road users are as follows:</p>",
+   "<ul><li>the Road Transport Act 1987 will be amended to mandate drivers under the influence of alcohol or drugs to pay compensation to their victims; and</li><li>telematics systems will be mandated on commercial vehicles to monitor speed, location and high-risk driving patterns, including linking alcohol detection devices prior to driver start-up. Implementation will be voluntary throughout 2027 while the Government develops a driver database for enforcement purposes.<sup><a href=\"#note-35\" id=\"ref-35\">35</a></sup></li></ul>",
+   "<h2>Comments</h2>",
+   "<p>For business operators, the most far-reaching measure announced in the 2027 Malaysian Budget is probably the increase of the minimum monthly wage from RM1,700 to RM2,000 with effect from June 2027. This is likely to increase the cost of doing business in Malaysia. Coupled with that is the announcement that the Government plans to increase the monthly minimum wage for semi-skilled workers and graduates to RM2,500. If the latter is implemented in 2027, it will further drive up the cost of doing business in Malaysia.</p>",
+   "<p>A tax measure that was not mentioned in the 2027 Malaysian Budget Speech is the proposal to cap stamp duty on loan or financing agreements for <strong>foreign currency loans from banks in Malaysia</strong> at RM2,000 for amounts of up to RM100 million, and RM5,000 for amounts exceeding RM100 million.<sup><a href=\"#note-36\" id=\"ref-36\">36</a></sup> This represents a significant reduction from the present <em>ad valorem</em> rate of 0.5% on the amount of the foreign loan or financing, and will be welcomed by borrowers seeking to borrow in foreign currency. However, it is noted that to qualify for the relief, the loan must be obtained from banks in Malaysia. It remains to be seen whether the term &ldquo;banks in Malaysia&rdquo; include foreign-owned banks incorporated in Malaysia.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Chong%20Cai%20Yi\">Chong Cai Yi</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Refer to <a href=\"https://smemalaysia.org/media/Guideline_New_SME_Definition_updated.pdf\" target=\"_blank\" rel=\"noopener\">Guideline for New SME Definition</a> issued by SME Corp Malaysia for criteria for MSMEs."
+   },
+   {
+    "n": 2,
+    "html": "Our article on the Tax Measures under the 2027 Malaysian Budget can be read <u>here</u>."
+   },
+   {
+    "n": 3,
+    "html": "Paragraphs 29 and 30. See Section 2 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 4,
+    "html": "Paragraph 29. See Section 3 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 5,
+    "html": "Paragraph 127. See Section 1 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 6,
+    "html": "Paragraph 32."
+   },
+   {
+    "n": 7,
+    "html": "Paragraph 32."
+   },
+   {
+    "n": 8,
+    "html": "Paragraph 32. The 2027 Malaysian Budget Speech does not indicate when this measure will be implemented."
+   },
+   {
+    "n": 9,
+    "html": "Paragraph 112."
+   },
+   {
+    "n": 10,
+    "html": "Paragraph 138."
+   },
+   {
+    "n": 11,
+    "html": "<u><a href=\"https://www.thestar.com.my/news/nation/2026/10/19/e-commerce-bill-to-be-tabled-in-first-meeting-next-year\" target=\"_blank\" rel=\"noopener\"><em>E-commerce Bill to be tabled in first meeting next year</em></a></u>; The Star Online, 19 October 2026."
+   },
+   {
+    "n": 12,
+    "html": "Ibid."
+   },
+   {
+    "n": 13,
+    "html": "Paragraph 185."
+   },
+   {
+    "n": 14,
+    "html": "This will be made an exception to the default requirement for &ldquo;open tender&rdquo; under the Government Procurement Act 2026 which is expected to come into operation in 2027."
+   },
+   {
+    "n": 15,
+    "html": "The English translation of &ldquo;Unit Peneraju Agenda Bumiputera&rdquo; is &ldquo;Bumiputera Agenda Steering Unit&rdquo;."
+   },
+   {
+    "n": 16,
+    "html": "Paragraphs 65 to 72."
+   },
+   {
+    "n": 17,
+    "html": "Paragraph 73. See Section 6 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 18,
+    "html": "Paragraph 73. See Section 7 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 19,
+    "html": "Paragraph 63."
+   },
+   {
+    "n": 20,
+    "html": "Paragraph 146."
+   },
+   {
+    "n": 21,
+    "html": "Paragraph 37."
+   },
+   {
+    "n": 22,
+    "html": "Paragraph 143. See Section 4 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 23,
+    "html": "Paragraph 37."
+   },
+   {
+    "n": 24,
+    "html": "Paragraph 130."
+   },
+   {
+    "n": 25,
+    "html": "Paragraphs 132 to 135. It is unclear from the 2027 Malaysian Budget Speech whether the RM57 billion financing and guarantees is solely allocated to SMEs or includes the RM6.6 billion allocated for microfinancing."
+   },
+   {
+    "n": 26,
+    "html": "Paragraph 113. See Section 11 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 27,
+    "html": "Paragraph 141. See Section 15 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 28,
+    "html": "Paragraph 128. See Section 14 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 29,
+    "html": "Paragraph 141. See Section 16 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 30,
+    "html": "Paragraph 141."
+   },
+   {
+    "n": 31,
+    "html": "Paragraph 144. See Section 8 of the Tax Measures Article for further details."
+   },
+   {
+    "n": 32,
+    "html": "The increase in threshold will entail an amendment to section 5(1)(a) of the Insolvency Act 1967."
+   },
+   {
+    "n": 33,
+    "html": "Paragraph 80."
+   },
+   {
+    "n": 34,
+    "html": "Paragraph 143."
+   },
+   {
+    "n": 35,
+    "html": "Paragraph 108."
+   },
+   {
+    "n": 36,
+    "html": "See Section 5 of the Tax Measures Article for further details."
+   }
+  ]
+ },
+ "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-gazetted-update": {
+  "slug": "competition-commission-amendment-act-2026-and-competition-amendment-act-2026-gazetted-update",
+  "title": "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 Gazetted - Update",
+  "label": null,
+  "date": "2026-10-23",
+  "topic": "Competition & Trade",
+  "practice": "Competition Law",
+  "authors": [
+   {
+    "name": "Lee Li Zhu",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Competition Commission (Amendment) Act 2026 and the Competition (Amendment) Act 2026 were gazetted on 23 October 2026. The Amendment Acts will come into operation on a date to be appointed by the Minister of Domestic Trade and Cost of Living by notification in the <em>Gazette</em>.</p>",
+   "<p>Our article summarising the main amendments to be introduced under the Amendment Acts (whilst they were in the form of Parliamentary Bills) can be read <a href=\"alert.html?a=malaysia-introduces-significant-reforms-to-its-competition-law-framework\">here</a>.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Lee%20Li%20Zhu\">Lee Li Zhu</a> (Associate) of the Competition Law Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "bank-negara-malaysia-launches-ssds-for-the-issue-of-tokenised-bonds-and-sukuk": {
+  "slug": "bank-negara-malaysia-launches-ssds-for-the-issue-of-tokenised-bonds-and-sukuk",
+  "title": "Bank Negara Malaysia launches SSDS+ for the issue of tokenised bonds and sukuk",
+  "label": null,
+  "date": "2026-10-22",
+  "topic": "Banking & Finance",
+  "practice": "Fintech",
+  "authors": [
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>On 20 October 2026, Bank Negara Malaysia (&ldquo;<strong>BNM</strong>&rdquo;) issued a <a href=\"https://www.bnm.gov.my/-/ssdsplus\" target=\"_blank\" rel=\"noopener\">media release</a> announcing the launch of SSDS+ - the next-generation platform for the issuance, depository and safekeeping of tokenised bonds and sukuk.</p>",
+   "<p>According to BNM, SSDS+ builds on the existing Scripless Securities Depository System (SSDS), the central securities depository for the wholesale financial market. SSDS+ is integrated with RENTAS+, enabling secure payment and settlement services around the clock. SSDS+ will manage tokenised securities transfer and ownership records of digital securities, while RENTAS+ will facilitate the corresponding secure transfer of payments for bond purchases in central bank issued currency.</p>",
+   "<p>BNM further stated that in addition to wholesale issuances, SSDS+ is ready to support the issuance of tokenised government and corporate retail bonds.</p>",
+   "<p>It will be recalled that the Prime Minister and Minister of Finance of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim had announced the following measures in his <a href=\"https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/bs27.pdf\" target=\"_blank\" rel=\"noopener\">2027 Malaysian Budget Speech</a> on 9 October 2026:</p>",
+   "<ol><li>the Government will introduce a tokenised retail sukuk using blockchain technology to enable Malaysians to invest in Government sukuk and choose where their money goes: education, healthcare or social protection for the poor<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>; and</li><li>the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) will introduce <em>Sukuk Prisma</em>, which aims to expand the use of the capital market to attract sustainability-focused investments to finance sustainable projects<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</li></ol>",
+   "<p>With the launch of the SSDS+, it is possible that the Government&rsquo;s retail sukuk will be issued using that platform. It is likely that issuers of securities under the <em>Sukuk Prisma</em> framework will be accorded the option to issue the securities in tokenised form under the SSDS+ platform.</p>",
+   "<p>We now await the issue of the relevant regulatory instruments by BNM and the SC for further details of the SSDS+ and the tokenised bonds and sukuk framework.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner) of the Fintech Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "See Paragraph 63 of the 2027 Malaysian Budget Speech."
+   },
+   {
+    "n": 2,
+    "html": "See Paragraph 73 of the 2027 Malaysian Budget Speech."
+   }
+  ]
+ },
+ "federal-court-outlines-factors-to-be-considered-when-dismissing-a-person-who-double-hats-as-an-executive-director-and-an-employee-of-a-compa": {
+  "slug": "federal-court-outlines-factors-to-be-considered-when-dismissing-a-person-who-double-hats-as-an-executive-director-and-an-employee-of-a-compa",
+  "title": "Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company",
+  "label": null,
+  "date": "2026-10-20",
+  "topic": "Employment",
+  "practice": "Employment Law",
+  "authors": [
+   {
+    "name": "Adryenne Lim Sue Yee",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>It is trite that an individual may concurrently hold the positions of director and employee. This much is settled by the Court of Appeal in the case of <strong>Gopala Krishnan v Sealand Marine</strong>.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> However, the question of whether a particular director is, in fact, an employee remains one that must be determined through a careful examination of the facts and circumstances of each case.</p>",
+   "<p>This question is significant for companies because the existence of an employment relationship determines whether employment obligations and protections apply to a director. Misapprehending the nature of that relationship may give rise to legal and practical complications, particularly when the company seeks to bring the individual&rsquo;s engagement to an end, given that the removal of a director and the termination of an employee are subject to different procedures and legal requirements.</p>",
+   "<p>Companies would be amiss in assuming that the absence of a written employment contract renders the question of a director&rsquo;s employment status moot. Such an assumption is a misapprehension of the law, as a written employment contract is not a prerequisite for establishing an employment relationship.</p>",
+   "<p>The Federal Court case of <strong>Acexide Technology Sdn Bhd v Chang Heng Keong &amp; Another Appeal,</strong><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> discussed in this article, illustrates the issues that may arise in determining a director&rsquo;s employment status, as well as the potential consequences of failing to distinguish between the individual&rsquo;s capacity as a director and as an employee.</p>",
+   "<h2>Background facts</h2>",
+   "<p>In this case, the Federal Court considered two related appeals, namely Appeal 198 and Appeal 199, that were heard together. The parties to these appeals are as follows:</p>",
+   "<ol><li>Appellant (both Appeals): Acexide Technology Sdn Bhd;</li><li>2<sup>nd</sup> Appellant (both Appeals): Industrial Court, who is a nominal party;</li><li>Respondent (Appeal 198): Woon Kim Choy (&ldquo;<strong>Woon</strong>&rdquo;);</li><li>Respondent (Appeal 199): Chang Heng Keong (&ldquo;<strong>Chang</strong>&rdquo;);</li></ol>",
+   "<p>Woon and Chang, together with Lim BH (&ldquo;<strong>Lim</strong>&rdquo;), were promoters of the Appellant. They were also directors and held shares in the Appellant. Woon and Chang held 10% and 36% of the shares in the Appellant, respectively. The remaining 54% of the shares were held by Lim and his son, Jovin (&ldquo;<strong>Jovin</strong>&rdquo;). Together, Lim and Jovin were the majority shareholders of the Appellant.</p>",
+   "<p>Lim, Woon and Chang were referred to in the Appellant&rsquo;s company documents as the Appellant&rsquo;s managing director, technical director and project director, respectively.</p>",
+   "<p>On 6 November 2019, at the Appellant&rsquo;s Extraordinary General Meeting (&ldquo;<strong>EGM</strong>&rdquo;) convened at the behest of Lim, Lim and Jovin exercised their majority votes to pass resolutions to remove Woon and Chang as directors of the Appellant. In response, Woon and Chang initiated various proceedings, including unjust dismissal representations against the Appellant to the Director General of Industrial Relations.</p>",
+   "<p>When the matters came before the Industrial Court, the issue for determination was whether Woon and Chang were &ldquo;workmen&rdquo; under section 20 of the Industrial Relations Act 1967 (&ldquo;<strong>IRA</strong>&rdquo;). The Industrial Court answered the question in the negative. Woon and Chang&rsquo;s judicial review applications to the High Court were unsuccessful. On appeal, the Court of Appeal held that Woon and Chang were workmen and ordered compensation in lieu of reinstatement and backwages. The Appellant appealed against the decision of the Court of Appeal.</p>",
+   "<h2>Issues before the Federal Court</h2>",
+   "<p>The Appellant raised a total of 11 questions, which may be categorised into three groups, as follows:</p>",
+   "<ol><li>The adequacy of the statement pursuant to Order 53 of the Rules of Court 2012;</li><li>Whether Woon and Chang were workmen;</li><li>The validity of the consequential order made by the Court of Appeal</li></ol>",
+   "<p>This article will only examine the questions grouped under Item 2 above. These questions may be distilled into the following key issues:</p>",
+   "<ol><li>Whether a director who does not report to any controlling party or answer to any superior or who is not subject to any supervision could be a &ldquo;workman&rdquo;?</li><li>Whether the absence of an employment contract, specific job description or factors such as control on working hours, leave and attendance records negates the existence of a contract of employment under the IRA?</li><li>Whether the removal of a director by the shareholders of the company constitutes dismissal and is justiciable by the Industrial Court under section 20(3) of the IRA?</li></ol>",
+   "<h2>The Federal Court&rsquo;s decision</h2>",
+   "<h2><em>Whether a director who does not report to any controlling party or answer to any superior or who is not subject to any supervision could be a </em><em>&ldquo;</em><em>workman</em><em>&rdquo;</em></h2>",
+   "<p>According to the Federal Court, the question raised by the Appellant was based on the premise that, since Woon and Chang were both directors and decision makers of the Appellant, there was no higher authority they could report to. The underlying contention was that, in the absence of such a superior&ndash;subordinate relationship, an employment relationship could not exist between them and the Appellant.</p>",
+   "<p>The Federal Court held that such a premise was flawed and that the superior-subordinate relationship did exist. Woon and Chang, in their position as technical director and project director, must have reported either to Lim (the managing director) or the board of directors. The apex court added that the fact that Woon and Chang were themselves members of the board was irrelevant. As Woon and Chang, as company employees, had to answer to &ldquo;a higher authority&rdquo;, their Lordships concluded that the employer-employee or superior-subordinate relationship did exist.</p>",
+   "<p>Although the point was not raised by the Appellant, the Federal Court further opined that it is inconsequential that as directors on the board Woon and Chang would have an interest in matters concerning their roles as employees or executive directors when such matters were brought before the board for consideration and decision. This is by reason that even if Woon and Chang must abstain from any deliberation or decision-making on matters affecting them, the board could still operate by virtue of the presence or participation of other members of the board.</p>",
+   "<p><strong><em>Whether the absence of an employment contract, specific job description or factors such as control on working hours, leave and attendance records negates the existence of a contract of employment under the IRA </em></strong></p>",
+   "<p>As a starting point, the Federal Court agreed that for an executive director to be considered as a &ldquo;workman&rdquo; under the IRA, there must be a &ldquo;contract of employment&rdquo; pursuant to section 2 of the IRA.</p>",
+   "<p>However, the absence of a written contract of employment between Woon and Chang and the Appellant did not mean that there was no employer-employee relationship as a contract of employment may, by virtue of the definition of &ldquo;workman&rdquo; in section 2 of the IRA, be written, oral, express or implied.</p>",
+   "<p>The Federal Court referred to its earlier decision in <strong>Hoh Kiang Ngan v Mahkamah Perusahaan Malaysia &amp; Anor</strong><sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> which held that that to ascertain whether a person is an employee, regard must be had not only to the nature, degree and extent of control of his duties and functions, but significantly also the conduct of the parties at the material time. In this regard, the Federal Court took into account, amongst others, the following factors in holding that Woon and Chang were workmen: the Appellant made EPF and SOCSO contributions on their behalf; they were listed in the Appellant&rsquo;s register of employees; and the relevant payroll slips recorded that they were paid a salary instead of director&rsquo;s fees.</p>",
+   "<p>The Federal Court added that it agreed in principle with the Appellant&rsquo;s submission (including Industrial Court decisions cited) that statutory contributions, designations, payroll entries cannot by themselves establish a contract of employment in the absence of a superior-subordinate relationship. rejected their application to the instant appeal for the following reasons:</p>",
+   "<ol><li>the Appellant&rsquo;s principal premise that there was no superior-subordinate or master-servant relationship in the present case was devoid of merit for the reasons stated in the Federal Court&rsquo;s decision; and</li><li>the fact that EPF and SOCSO contributions were made, and the deduction of monthly income tax on salaries are proper indicia of a contract of employment which were not rebutted by the Appellant.</li></ol>",
+   "<p><strong><em>Whether the removal of a director by the shareholders of the company constitutes dismissal and is justiciable by the Industrial Court under section 20(3) of the IRA</em></strong></p>",
+   "<p>The Federal Court affirmed that the removal of a director pursuant to section 206 of the Companies Act 2016 is distinct from the dismissal of an employee, even where the individual concurrently performs both the roles of a director and an employee. Accordingly, the removal of Woon and Chang as directors by majority vote at the EGM did not, in itself, bring their employment with the Appellant to an end.</p>",
+   "<p>However, based on the facts of the case, as evidenced by the minutes of the EGM which stated that Woon and Chang were discharged of all their duties and that the Appellant would no longer pay &ldquo;salaries&rdquo; to them, the Federal Court was satisfied that Woon and Chan were dismissed as employees.</p>",
+   "<h2>Key takeaways</h2>",
+   "<p>The key takeaways from this Federal Court decision, among others, are as follows:</p>",
+   "<ol><li>The absence of a written employment contract does not preclude the existence of an employment relationship.</li><li>Holding decision-making powers does not necessarily preclude an employment relationship.</li><li>The company&rsquo;s documentation and conduct should reflect the intended nature of the relationship. Relevant considerations may include whether payments are made as directors&rsquo; fees or salary and whether statutory contributions associated with employment are made.</li><li>Statutory contributions, designations, payroll entries cannot by themselves establish a contract of employment in the absence of a superior-subordinate or master-servant relationship.</li><li>The circumstances surrounding a director&rsquo;s removal may have consequences for their employment status. Where the intention is to remove an individual only as a director, the company should ensure that its resolutions, communications and subsequent conduct do not also bring the employment relationship to an end.</li><li>The true nature of the relationship should be assessed before any adverse action is taken. This enables the company to identify the applicable legal requirements and follow the appropriate procedures.</li></ol>",
+   "<p><em>Case Note by <a href=\"people.html?q=Adryenne%20Lim\">Adryenne Lim Sue Yee</a> (Senior Associate) of the Employment Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "2023] 5 CLJ 917."
+   },
+   {
+    "n": 2,
+    "html": "2026] 5 MLRA 455."
+   },
+   {
+    "n": 3,
+    "html": "1995] 3 MLJ 369."
+   }
+  ]
+ },
+ "same-category-different-use-when-a-management-corporation-may-impose-different-rates-in-a-non-mixed-development": {
+  "slug": "same-category-different-use-when-a-management-corporation-may-impose-different-rates-in-a-non-mixed-development",
+  "title": "Same category, different use: When a management corporation may impose different rates in a non-mixed development",
+  "label": null,
+  "date": "2026-10-19",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>The recent decision of the Court of Appeal in <strong><em>Ho Phoy Kwang &amp; Anor v The Summit Subang USJ Management Corporation &amp; Ors</em> </strong>[2026] 6 MLRA 721, delivered by a unanimous panel comprising Azhahari Kamal Ramli, Ahmad Kamal Md Shahid and Nadzarin Wok Nordin JJCA, concerns a fundamental question in strata management law: what is the scope of the power of a management corporation (\"<strong>MC</strong>\") to determine and impose different rates of maintenance charges and sinking fund contributions on parcels used for &ldquo;significantly different purposes&rdquo;.</p>",
+   "<p>The appellants, co-proprietors of a parcel in The Summit Subang USJ (\"<strong>The Summit</strong>\"), challenged resolutions passed over several years that imposed different rates for retail, office, hotel and car park components comprised in The Summit. They contended that these resolutions were <em>ultra vires</em> the Strata Titles Act 1985 (\"<strong>STA</strong>\") and the Strata Management Act 2013 (\"<strong>SMA</strong>\"), unlawful, and void <em>ab initio</em>. The Court of Appeal dismissed the appeal, affirming both the validity of the differential rates and the High Court's earlier decision ([2024] MLRHU 1779).</p>",
+   "<h2>Background Facts</h2>",
+   "<p>The Summit is a commercial development comprising 556 parcels in Subang USJ. Although the land use of all 556 parcels is registered as \"perniagaan\" (commercial), the parcels were in fact used and operated for four different purposes: as retail units, an office tower, a hotel, and a car park. A total of 943,610 aggregate share units were allocated across the development.</p>",
+   "<p>The 1st respondent is the MC of The Summit. The 2nd respondent, the trustee for AmFIRST Real Estate Investment Trust, is the proprietor of various parcels including the hotel, car park, office and retail parcels, holding 822,590 share units &mdash; a substantial 87% of the aggregate. This gave the 2nd respondent effective majority control of the MC. The 3rd to 16th respondents were other parcel proprietors who supported the appellants' court application.</p>",
+   "<p>Between the 1st annual general meeting (\"<strong>AGM</strong>\") on 15 December 2012 and the extraordinary general meeting (\"<strong>EGM</strong>\") on 4 August 2018, and at subsequent AGMs in 2019 and 2020, the MC passed resolutions determining and imposing different rates of maintenance charges for the different components. For example, retail parcels were charged RM2.55 per share unit (rising to RM3.05 after the 2018 EGM), office parcels RM1.88 (rising to RM2.23), while hotel and car park parcels were initially charged RM0.00 before the EGM and thereafter only RM0.05 and RM0.09 respectively. At the 4 August 2018 EGM, the MC also passed a resolution designating certain property as \"exclusive common property\" to be controlled and managed by the receiving proprietor and the remainder as \"shared common property.\"</p>",
+   "<p>The appellants did not exercise their statutory rights under the SMA to challenge the resolutions &mdash; they did not convene an EGM or seek the Commissioner of Buildings' assistance &mdash; and did not object to the operational budget when tabled at the 2018 EGM. Instead, on 30 April 2021, they commenced legal proceedings seeking, <em>inter alia</em>, declarations that the resolutions imposing different rates were void, an order imposing a single rate in proportion to allocated share units, and the appointment of an administrator under section 76 of the SMA. The High Court dismissed the application, prompting the appeal.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The Court of Appeal, in a judgment delivered by Nadzarin Wok Nordin JCA, identified two core issues: (i) whether the MC could determine and impose different rates of charges for different types of parcels in a single commercial development; and (ii) whether the MC could designate \"exclusive common property\" and \"shared common property\" to justify different rates.</p>",
+   "<p><strong>The statutory interpretation of section 60(3)(b).</strong> The Court began from the premise that an MC is a creature of statute, whose powers, duties, rights and obligations are confined within the four corners of the SMA and, where applicable, the STA. Turning to section 60(3)(b) of the SMA, the Court held that a plain reading showed the provision to be clear and unambiguous. The MC may, at a general meeting, determine the amount to be raised, raise it by imposing charges on proprietors in proportion to their share units, and <em>determine different rates of charges in respect of parcels used for significantly different purposes</em> and in respect of provisional blocks. The Court held that the words \"in proportion to the share units\" were to be interpreted as \"in accordance with the share units\", so as to allow the MC to determine different rates for components utilising significantly different facilities, and it was not Parliament's intention that only one uniform rate should apply.</p>",
+   "<p>Applying the earlier Court of Appeal decisions in <strong><em>Aikbee Timbers Sdn Bhd &amp; Anor v Yii Sing Chiu &amp; Anor And Another Appeal</em> </strong>[2024] 2 MLRA 196 and <strong><em>AUM Capital Sdn Bhd v Menara UOA Bangsar Management Corporation</em> </strong>[2024] 3 MLRA 428 (authorities to which the Court considered itself bound) the Court confirmed that an MC is permitted to set and charge multiple rates under sub-sections 60(3)(b) and (4) of the SMA where parcels are used for \"significantly different purposes.\" The Court endorsed <em>Aikbee Timbers'</em> observation that the test for chargeable rates is whether they are \"<em>just and reasonable</em>\".</p>",
+   "<p><strong>Distinguishing the appellants' principal authority.</strong> The appellants relied heavily on <strong><em>Muhamad Nazri Muhamad v JMB Menara Rajawali &amp; Anor</em> </strong>[2020] 4 MLRA 288. The Court held this case inapplicable on two grounds. First, it concerned a joint management body (\"<strong>JMB</strong>\"), not an MC &mdash; and section 60(3)(b)'s express power to fix differential rates is conferred only on an MC, not a JMB<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>. Second, in <em>Muhamad Nazri</em> the weightage factor had been assigned to share units computed under the First Schedule and section 8 of the SMA, whereas here the charges were determined in accordance with the Certificate of Share Units formula (\"<strong>SIFUS</strong>\") certified by the Director of Lands and Mines (&ldquo;<strong>PTG</strong>&rdquo;) under the STA. Because the SIFUS had been issued by the PTG at a time predating the SMA's commencement in Selangor, the Court in <em>Muhamad Nazri</em> held the charges to have been validly imposed.</p>",
+   "<p><strong>The evidence of \"significantly different facilities.\"</strong> The Court found that each component of The Summit utilised significantly different facilities. This was established by an expert report, together with affidavits from facilities suppliers and component proprietors, showing separate provisioning of cleaning, lift maintenance, security, waste disposal and air-conditioning services. These affidavits went unrebutted, as the appellants declined the opportunity to cross-examine the witnesses notwithstanding a Court of Appeal direction on 18 September 2023. Applying section 103 of the Evidence Act 1950, the Court held the respondents had discharged their burden of proof. The Court also noted the inequality that a uniform rate would produce: proprietors of the hotel tower and car park would bear 16% and 36% respectively of operating expenditure (some RM19.5 million for the shopping complex and RM2.07 million for the office tower) that had nothing to do with their own parcels. Accordingly, the Court of Appeal held that the different chargeable rates in this instance was not only justified but was just and reasonable.</p>",
+   "<p><strong>Exclusive common property.</strong> On the second issue, the Court held that regulation 4 of the Third Schedule of the Strata Management (Maintenance and Management) Regulations 2015 authorised the MC to control, manage and administer common property for the benefit of all proprietors, and permitted it to grant, by written agreement, exclusive use and enjoyment of specified common property to a proprietor for a defined period. The minutes of the 4 August 2018 EGM evidenced that proprietors had deliberated on section 70(3) of the SMA and the rationale for exclusive common property. The operational budget and the multiple rates were therefore proper and in accordance with the SMA.</p>",
+   "<p><strong>Failure to exhaust statutory remedies.</strong> Finally, the Court held that the appellants, having failed to exercise their statutory rights and remedies under sub-regulations 11(2)(a) and (b) of the Second Schedule to the SMA (namely, to convene an EGM or seek the Commissioner of Buildings' assistance to challenge the resolutions), were barred from making the application. Since the 1st AGM in 2012 up to the 2018 EGM, the charges had remained unchanged and were adopted by the proprietors; the appellants had not objected to the operational budget.</p>",
+   "<p>Consequently, the issue of appointing an administrator was moot and academic. The appeal was dismissed with costs. The appellants did not apply for leave to appeal further to the Federal Court.</p>",
+   "<h2>Commentary</h2>",
+   "<p>The decision in <strong><em>Ho Phoy Kwang</em></strong> is the latest in a developing line of Court of Appeal authorities on the scope of section 60(3)(b) of the SMA and the interpretation of \"<em>used for significantly different purposes</em>\".<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>In <strong><em>Aikbee Timbers</em></strong> (against which leave to appeal to the Federal Court was not allowed), the application was straightforward as Pearl Suria involved a mixed development with residential and commercial parcels, whereby different rates were imposed by both developer (during the developer management period) and the MC based on the different category of use, and the Court held that commercial owners should not be made to share the expenses for facilities reserved for residents only. The appellant in <strong><em>Ho Phoy Kwang </em></strong>had thus sought to rely on <strong><em>Aikbee Timbers </em></strong>to contend that &ldquo;<em>significantly different purposes</em>&rdquo; was limited to different category of land use, and could not be extended to different types of uses in the same category (i.e. office, hotel, retail, car park &ndash; all of which were still under the commercial category).</p>",
+   "<p>Court of Appeal decisions subsequent to <strong><em>Aikbee Timbers</em></strong> have addressed developments with parcels in the same category but different usage as follows:-</p>",
+   "<ol><li>In <strong><em>Yong Kein Sin v Perbadanan Pengurusan Springtide Residences</em></strong> [2025] 5 MLRA 433 (Che Mohd Ruzima Ghazali, Wong Kian Kheong, Azhahari Kamal Ramli JJCA),<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> the Court of Appeal rejected the &ldquo;<em>just and reasonable</em>&rdquo; test in <strong><em>Aikbee Timbers</em></strong> for developments managed by MCs and struck down the imposition of different rates between apartments and villas in an all-residential development, holding that because both were residential they were not \"used for significantly different purposes\" even though the villa proprietors had limited use of the common property. Notably, it also applied <strong><em>Muhamad Nazri </em></strong>and <strong><em>AUM Capital </em></strong>(the same authorities referred to by the Court of Appeal in <strong><em>Ho Phoy Kwang</em></strong>) in concluding that taking into account the specific amount of usage of different elements of common property for the purpose of imposing different rates did not accord with the legislative intent of section 60 of SMA. This Court of Appeal decision is currently pending appeal at the Federal Court.</li></ol>",
+   "<ol><li>In <strong><em>Perbadanan Pengurusan PD1 v SCP Assets Sdn Bhd </em></strong>[2025] MLRAU 203 (S Nantha Balan, Lim Chong Fong, Ahmad Kamal Md Shahid JJCA),<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> the Court of Appeal was also faced with an MC charging different rates within a purely commercial development but with different types of parcels, namely, office, shop, and carpark. The Court of Appeal similarly distinguished<strong><em> Aikbee Timbers </em></strong>for being a mixed development, and held that since all the PD1 Complex parcels were commercial only, it warranted sharing from a sole common property maintenance expenditure. Therefore, the imposition of different rates was unlawful. The Court of Appeal nonetheless scrutinised the computation relied on by the appellant to justify the different rates and found that it was done principally based on the differences in size and was not cogently done based on the actual maintenance costs of the common property reasonably required for the differing usage. The Court of Appeal found that the computation was in fact a collateral attempt to redress the inequities of the share units allocated by PTG. Leave to appeal to the Federal Court was not allowed.</li></ol>",
+   "<ol><li>In <strong><em>Perbadanan Pengurusan Hatten Square Lot 1348 v Tribunal Pengurusan Strata Putrajaya &amp; Brickworks Realty Sdn Bhd</em></strong> [2025] MLRHU 93 (Ahmad Kamal Md Shahid J as he then was), the High Court had initially allowed a judicial review application against a Strata Tribunal Award which had declared invalid differential rates charged by the JMB for different types of parcels within a purely commercial development (retail, car park, hotel suites), on the basis that there were additional facilities with exclusive components stated within the sale and purchase agreement itself. However, this part of the High Court order was reversed on appeal by the Court of Appeal on 19 November 2025 solely on the ground that it was the JMB that had imposed the rates and hence section 60(3) did not apply.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> There was thus no consideration of whether the facts would have amounted to &ldquo;<em>used for significantly different purposes</em>&rdquo; within the meaning of section 60(3). Leave to appeal to the Federal Court was not allowed.</li></ol>",
+   "<p>On the face of it, the facts of <strong><em>Ho Phoy Kwang</em> </strong>appear similar to <strong><em>SCP Assets </em></strong>&ndash; a purely commercial development in which differential rates were imposed for retail, office, hotel and car park parcels. If one were to apply the strict, category of land use-based interpretation taken in <strong><em>Yong Kein Sin</em></strong>, those rates should have failed. Yet it has been upheld by the Court of Appeal which scrutinised all the evidence for the justification for the differently imposed rates and ultimately held that the different chargeable rates were not only justified but just and reasonable. The apparent distinguishing factor is that the Court in <strong><em>Ho Phoy Kwang </em></strong>was satisfied that it was a genuine computation based on exclusive and shared usage (here, the rates were imposed as a whole on the different types of parcels i.e. between office, retail, hotel, car park), whereas the Court in <strong><em>SCP Assets </em></strong>found the computation to be a collateral attempt to redress the inequities of the share units allocated by PTG (here, the computation was arbitrary and different rates were imposed between the same type of parcels depending on the different blocks and floors).</p>",
+   "<p>Given the pending Federal Court appeal against <strong><em>Yong Kein Sin</em></strong>, <strong><em>Ho Phoy Kwang </em></strong>may not have the final say on this subject. Should the &ldquo;<em>just and reasonable</em>&rdquo; test be upheld by the Federal Court in <strong><em>Yong Kein Sin</em></strong> however, <sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> <strong><em>Ho Phoy Kwang </em></strong>will serve as useful guidance on the evidentiary threshold for an MC to justifiably impose different rates of maintenance charges and sinking fund contribution within a non-mixed development.</p>",
+   "<p><em>Case Commentary by <a href=\"profile.html?p=ashok-kumar-mahadev-ranai\">Ashok Kumar </a>(Partner) and <a href=\"profile.html?p=brenda-chan\">Brenda Chan</a> (Partner) of the Strata Management (Disputes) Sub-Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Although <em>Ho Phoy Kwang </em>was concerned with the powers of an MC and thus distinguished <em>Muhamad Nazri </em>on that basis, it bears highlighting that <em>Muhamad Nazri </em>was decided before the Federal Court case of <em>Innab Salil &amp; Ors v Verve Suites Mont&rsquo; Kiara Management Corp</em> [2020] 12 MLJ 16 which regarded the SMA as a social legislation necessitating flexibility in interpretation to avoid an unjust outcome. The subsequent Court of Appeal case of <em>Aikbee Timbers</em> (cited by the Court of Appeal in <em>Ho Phoy Kwang</em>) had decided that the developer was also allowed to charge differential rates during the development management period despite section 52(2) not expressly stating the same as in section 60(3)(b)."
+   },
+   {
+    "n": 2,
+    "html": "<em>Aikbee Timbers Sdn Bhd &amp; Anor v Yii Sing Chiu &amp; Anor And Another Appeal</em> [2024] 2 MLRA 196; <em>Yong Kein Sin v Perbadanan Pengurusan Springtide Residences</em> [2025] 5 MLRA 433, <em>Perbadanan Pengurusan PD1 v SCP Assets Sdn Bhd</em> [2025] MLRAU 203"
+   },
+   {
+    "n": 3,
+    "html": "This case does not appear to have been raised by the appellant or considered by the Court of Appeal in <em>Ho Phoy Kwang</em>."
+   },
+   {
+    "n": 4,
+    "html": "This case also does not appear to have been raised by the appellant or considered by the Court of Appeal in <em>Ho Phoy Kwang</em>."
+   },
+   {
+    "n": 5,
+    "html": "The Court of Appeal&rsquo;s decision is not reported, but broad grounds were sighted from the notes of proceeding in Court of Appeal Civil Appeal No. W-01(A)-477-07/2024 - <em>Brickworks Realty Sdn Bhd v Perbadanan Pengurusan Hatten Square Lot 1348 </em>(Azizul Azmi Adnan, Mohd Firuz Jafffril, Latifah Haji Mohd Tahar JJCA)."
+   },
+   {
+    "n": 6,
+    "html": "Leave was granted in <em>Yong Kein Sin </em>to appeal to the Federal Court on the question of law of whether the test for determining if parcels are &ldquo;<em>used for significantly different purposes</em>&rdquo; under section 60(3) is based on a) the principle of just and reasonable as laid down in <em>Aikbee Timbers</em> where the charges should reflect the availability of the common property for use and the extent of usage of the common property&rdquo; or b) the principle as held in <em>Yong Kein Sin </em>and <em>AUM Capital</em> which is solely based on the different types of parcels without considering the availability of the common property for use and the extent of usage of the common property."
+   }
+  ]
+ },
+ "tax-measures-under-the-2027-malaysian-budget": {
+  "slug": "tax-measures-under-the-2027-malaysian-budget",
+  "title": "Tax Measures under the 2027 Malaysian Budget",
+  "label": null,
+  "date": "2026-10-16",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The Prime Minister and Minister of Finance of Malaysia, Dato&rsquo; Seri Anwar bin Ibrahim, tabled the 2027 Malaysian Budget in the Malaysian Parliament on 9 October 2026.</p>",
+   "<p>Included in the 2027 Malaysian Budget are Appendices relating to 36 proposed tax measures.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> In this article, we highlight some of the tax measures that may be of interest to taxpayers and stakeholders in various sectors of the business community.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1.</strong></td><td><strong>Reduction of income tax rates for micro, small and medium enterprises</strong><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, Micro, Small and Medium Enterprises<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> (&ldquo;<strong>MSMEs</strong>&rdquo;) are subject to income tax at the rates set out in column 2 of the table below.</p>",
+   "<p>It is proposed that the tax rate for each of the first chargeable income band of RM150,000 and the second chargeable income band of RM150,001 to RM600,000 be reduced by 1%. The new income tax rates for MSMEs will then be as set out in column 3 of the table below.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Chargeable Income Band</strong><br> <strong>(1)</strong></td><td><strong>Current Tax Rate (%)</strong><br> <strong>(2)</strong></td><td><strong>Proposed New Tax Rate (%)</strong><br> <strong>(3)</strong></td></tr><tr><td>First RM150,000</td><td>15</td><td>14</td></tr><tr><td>RM150,001 to RM600,000</td><td>17</td><td>16</td></tr><tr><td>Exceeding RM600,000</td><td>24</td><td>24</td></tr></tbody></table></div>",
+   "<p>Effective Date: From Year of Assessment (&ldquo;<strong>YA</strong>&rdquo;) 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2.</strong></td><td><strong>Review of income tax rates for resident individual</strong><sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></td></tr></tbody></table></div>",
+   "<p>It is proposed that the taxable income bands for resident individuals be restructured as follows:</p>",
+   "<ul><li>reduction of 1% for chargeable income band of RM70,001 to RM100,000 from 19% to 18%;</li><li>creation of a new chargeable income band of RM100,001 to RM150,000 with a reduction of 1% from 25% to 24%. The tax rate for the chargeable income band of RM150,001 to RM400,000 remains at 25%;</li><li>revision of the chargeable income band of RM600,001 to RM2,000,000 into RM600,001 to RM1,000,000 with the tax rate remaining at 28%; and</li><li>revision of the chargeable income band exceeding RM2,000,000 to exceeding RM1,000,000 with the tax rate of 30%.</li></ul>",
+   "<p>Upon the implementation of this proposal, the new structure of chargeable income bands and income tax rates for resident individuals will be as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Chargeable Income Band (RM)</strong></td><td><strong>Tax Rate (%)</strong></td></tr><tr><td>0 &ndash; 5,000</td><td>0</td></tr><tr><td>5,001 &ndash; 20,000</td><td>1</td></tr><tr><td>20,001 - 35,000</td><td>3</td></tr><tr><td>35,001 &ndash; 50,000</td><td>6</td></tr><tr><td>50,001 &ndash; 70,000</td><td>11</td></tr><tr><td>70,001 &ndash; 100,000</td><td>18</td></tr><tr><td>100,001 &ndash; 150,000</td><td>24</td></tr><tr><td>150,001 &ndash; 400,000</td><td>25</td></tr><tr><td>400,001 &ndash; 600,000</td><td>26</td></tr><tr><td>600,001 &ndash; 1,000,000</td><td>28</td></tr><tr><td>Exceeding 1,000,000</td><td>30</td></tr></tbody></table></div>",
+   "<p>Effective Date: From YA 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>3.</strong></td><td><strong>Increase in individual income tax relief for individual and dependent relatives</strong><sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></td></tr></tbody></table></div>",
+   "<p>The individual income tax relief for individual and dependent relatives is to be increased from RM9,000 to RM12,000.</p>",
+   "<p>Effective Date: From YA 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>4.</strong></td><td><strong>Revamp of tax incentive for Global Services Hub</strong><sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, the tax incentives for Global Services Hub (&ldquo;<strong>GSH</strong>&rdquo;) are as follows:</p>",
+   "<ul><li>corporate income tax rate of 5% or 10% determined through an outcome-based approach, subject to conditions such as minimum annual operating expenditure and high-value employment; and</li><li>individual income tax at the rate of 15% for three consecutive YAs for three non-citizen individuals holding key posts or C-Suite.</li></ul>",
+   "<p>The tax incentive is effective for applications received by the Malaysian Investment Development Authority (&ldquo;<strong>MIDA</strong>&rdquo;) from 14 October 2023 until 31 December 2027.</p>",
+   "<p>It is proposed that the GSH tax incentives be reviewed as follows:</p>",
+   "<ul><li>A new company is a company that has not carried out GSH or Principal Hub (&ldquo;<strong>PH</strong>&rdquo;) activities.</li><li>An existing company is:</li></ul>",
+   "<ol><li>a company that has been previously approved for the GSH or PH tax incentive; and</li><li>a company that will undertake additional new services for an extension application.</li></ol>",
+   "<ul><li>The base income for an existing company is the average income for the last three years.</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td rowspan=\"2\"><strong>Subject</strong></td><td><strong>New Company</strong></td><td colspan=\"2\"><strong>Existing Company</strong></td></tr><tr><td><strong>GSH Income</strong></td><td><strong>≤ Base Income</strong></td><td><strong>&gt; Base Income</strong></td></tr><tr><td><strong>Tax Rate</strong></td><td><strong>5%</strong></td><td><strong>15%</strong></td><td><strong>5%</strong></td></tr><tr><td><strong>Incentive Period</strong></td><td colspan=\"3\">Every five years up to a maximum of 30 years.<br> (Subject to the company's performance/commitment during the preceding and subsequent incentive periods).</td></tr><tr><td><strong>Qualifying Services</strong></td><td colspan=\"3\">a. regional P&amp;L/ Business Management Unit;<br> b. strategic business planning; and<br> c. corporate development.</td></tr><tr><td><strong>Additional Services</strong></td><td colspan=\"3\">Must undertake a minimum of two qualifying activities under the following service categories:<br> a. strategic services; or<br> b. business services (including Treasury Fund Management (&ldquo;<strong>TFM</strong>&rdquo;)); or<br> c. shared services.</td></tr><tr><td><strong>Exempted Income</strong></td><td colspan=\"3\">a. service income; or<br> b. service and trading income; and<br> c. TFM activity income as prescribed by the Minister of Finance.</td></tr><tr><td><strong>Treasury Fund Management</strong></td><td colspan=\"3\">GSH company undertaking TFM activities specifically for cash pooling via onshore intermediaries be given the following additional incentives:<br> a. withholding tax exemption on interest paid to non-residents; and<br> b. stamp duty exemption of 100% on loan agreements between companies in foreign currencies.<br> Additional incentives (a) and (b) are also expanded to the Johor-Singapore Special Economic Zone (JS-SEZ) incentive package.</td></tr></tbody></table></div>",
+   "<p>Effective Date: For applications received by MIDA from 1 January 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>5.</strong></td><td><strong>Reduction of stamp duty on foreign currency loan or financing agreements from banks in Malaysia</strong><sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup></td></tr></tbody></table></div>",
+   "<p>Currently, foreign currency loan or financing agreements are subject to ad valorem stamp duty at a rate of 0.5%.</p>",
+   "<p>It is proposed that the maximum limit of stamp duty to be imposed on loan or financing agreements in foreign currency <strong>from banks in Malaysia</strong> be as follows:</p>",
+   "<ul><li>RM2,000 for loan or financing up to RM100 million; and</li><li>RM5,000 for loan or financing exceeding RM100 million.</li></ul>",
+   "<p>Effective Date: For loan or financing agreements executed from 1 January 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>6.</strong></td><td><strong>Reduction and extension of income tax exemption for Shariah-compliant fund management services provider companies</strong><sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, a resident company providing Shariah-compliant fund management services approved by the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) is given an income tax exemption of 60% on statutory income derived from management of Shariah-compliant funds as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Investor Category</strong></td><td><strong>Tax Exemption Period (YA)</strong></td></tr><tr><td>Foreign investors in Malaysia</td><td>2007 &ndash; 2027</td></tr><tr><td>Local investors</td><td>2008 - 2027</td></tr><tr><td>Business Trust investors and Real Estate Investment Trust (REIT) investors in Malaysia</td><td>2014 - 2027</td></tr></tbody></table></div>",
+   "<p>It is proposed that the income tax exemption for resident Shariah-compliant fund management service providers be reviewed as follows:</p>",
+   "<ul><li>the income tax exemption be extended for three years; and</li><li>the income tax exemption rate be fixed at 40% on statutory income derived from management of Shariah-compliant funds.</li></ul>",
+   "<p>Effective Date: From YA 2028 to YA 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>7.</strong></td><td><strong>Income tax deduction on issuance costs of Sukuk Prisma</strong><sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, income tax deduction is given on the issuance costs for issuing Sustainable and Responsible Investment (SRI) Sukuk from YA 2016 until YA 2017.</p>",
+   "<p>From 2027, the SC will introduce <strong>Sukuk Prisma</strong>, which aims to expand the use of the capital market to attract sustainability-focused investments to finance sustainable projects in the following areas:</p>",
+   "<ul><li>climate change adaptation;</li><li>water and food security;</li><li>biodiversity resilience; and</li><li>blue economy.</li></ul>",
+   "<p>It is proposed that an income tax deduction be given on the issuance cost of Sukuk Prisma approved or authorised by, or lodged with, the SC.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<p>Effective Date: From YA 2027 to YA 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>8.</strong></td><td><strong>Review of tax incentives for shipping companies</strong><sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></td></tr></tbody></table></div>",
+   "<p>The current incentives are as follows:</p>",
+   "<ul><li>From YA 2012, Malaysian shipping companies are given income tax exemption of 70% under Section 54A of the Income Tax Act 1967.</li><li>Full tax exemption is also given to Malaysian shipping companies until YA 2026 under the Income Tax (Exemption for Malaysian Ships) Order 2024<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup>, subject to each ship complying with the following conditions:</li></ul>",
+   "<ol><li>annual operating expenditure in Malaysia of at least RM250,000; and</li><li>employment of four Malaysian onshore employees comprising a chief executive officer, an administrative and finance officer, an operating officer and an officer responsible for health, protection, safety and environmental affairs.</li></ol>",
+   "<ul><li>Full stamp duty exemption is granted on instruments executed by a Labuan entity in relation with a Labuan business activity under the Stamp Duty (Exemption) (No. 3) Order 2012<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup>.</li></ul>",
+   "<p>It is proposed that the tax incentives for Malaysian shipping companies be reviewed as follows:</p>",
+   "<ul><li>Full income tax exemption be granted to Malaysian shipping companies subject to the following conditions:</li></ul>",
+   "<ol><li>strategic management and effective control implemented in Malaysia;</li><li>annual operating expenditure in Malaysia of at least RM250,000 for each Malaysian ship; and</li><li>employment of at least four Malaysian citizens with an average monthly salary of RM15,000 for each Malaysian ship.</li></ol>",
+   "<ul><li>The maximum limit of stamp duty imposed on loan or financing agreements for the purchase or construction of Malaysian ships be set as follows:</li></ul>",
+   "<ol><li>RM2,000 for loan or financing amounting up to RM100 million; and</li><li>RM5,000 for loan or financing exceeding RM100 million.</li></ol>",
+   "<ul><li>Full stamp duty exemption on instruments executed by a Labuan entity in connection with a Labuan business activity under the Stamp Duty (Exemption) (No. 3) Order 2012 is maintained.</li></ul>",
+   "<p>Effective Date:</p>",
+   "<ul><li>Income tax exemption: From YA 2027 until YA 2036.</li><li>Imposition of stamp duty at a maximum limit: For loan or financing agreements executed from 1 January 2027.</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>9.</strong></td><td><strong>Extension and enhancement of stamp duty exemption for purchase of first residential home</strong><sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently and until 31 December 2027, stamp duty exemption of 100% is given on loan agreements and instruments of transfer for the purchase by Malaysian citizens of their first residential home priced up to RM500,000.</p>",
+   "<p>It is proposed that the stamp duty exemption for the purchase of first residential home be revised as follows:</p>",
+   "<ul><li>Homes priced up to RM500,000 Stamp duty exemption of 100% be given on loan agreements and instruments of transfer.</li><li>Homes priced up to RM750,000 Stamp duty exemption be given on loan agreements and instruments of transfer as follows:&lt;</li></ul>",
+   "<ol><li>100% exemption on the first RM500,000 of the home price; and</li><li>50% exemption on the remaining home price exceeding RM500,000 up to RM750,000.</li></ol>",
+   "<p>Effective Date: For loan agreements and instruments of transfer involving sale and purchase agreements executed from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>10.</strong></td><td><strong>Reintroduction of stamp duty exemption for revival of abandoned housing projects</strong><sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup></td></tr></tbody></table></div>",
+   "<p>It is proposed that the 100% stamp duty exemption (which had expired on 31 December 2025) be reintroduced on loan agreements and instruments of transfer executed by rescue contractors or developers and original buyers in relation to the revival of abandoned housing projects certified by the Ministry of Housing and Local Government as follows:</p>",
+   "<ul><li>Rescue contractor or developer</li></ul>",
+   "<ol><li>Loan agreements for financing purposes; and</li><li>Instruments of transfer for the transfer of land or abandoned housing projects.</li></ol>",
+   "<ul><li>Original buyer of the abandoned house</li></ul>",
+   "<ol><li>Loan agreements for additional financing purposes; and</li><li>Instruments of transfer for residential homes.</li></ol>",
+   "<p>Effective Date: For loan agreements and instruments of transfer executed from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>11.</strong></td><td><strong>Review of Green Technology Tax Incentive</strong><sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup></td></tr></tbody></table></div>",
+   "<p>Companies presently undertaking green activities are eligible for the following Green Technology Tax Incentives:</p>",
+   "<ul><li>Green Investment Tax Allowance (&ldquo;<strong>GITA</strong>&rdquo;) Project (Business Purposes)</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Qualifying Activity</strong></td><td><strong>GITA </strong><br> <strong>(%)</strong></td><td><strong>Statutory Income to be Set-off (%)</strong></td><td><strong>Incentive Period</strong></td></tr><tr><td>Tier 1<br> Green Hydrogen</td><td>100</td><td>100 or 70</td><td>5 + 5 years</td></tr><tr><td>Tier 2<br> a. Integrated Waste Management<br> b. Electric Vehicle Charging Station</td><td>100</td><td>100</td><td>5 years</td></tr><tr><td>Tier 3<br> a. Biomass<br> b. Biogas<br> c. Mini Hydro<br> d. Geothermal<br> e. Solar<br> f. Wind energy</td><td>100</td><td>70</td><td>5 years</td></tr></tbody></table></div>",
+   "<p>The tax incentive is effective for applications received by MIDA from 1 January 2024 until 31 December 2026.</p>",
+   "<ul><li>GITA Assets (Own Consumption)</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Qualifying Activity</strong></td><td><strong>GITA </strong><br> <strong>(%)</strong></td><td><strong>Statutory Income to be Set-off (%)</strong></td><td><strong>Incentive Period</strong></td></tr><tr><td>Tier 1 a.List of qualifying assets approved by the Finance Minister b. Battery Energy Storage System (BESS) c. Green Building</td><td>100</td><td>70</td><td rowspan=\"2\">For the purchase of qualifying GITA assets verified by the Malaysian Green Technology Change Corporation (&ldquo;<strong>MGTC</strong>&rdquo;) from 1 January 2024 until 31 December 2026.</td></tr><tr><td>Tier 2<br> a. List of qualifying assets approved by the Finance Minister<br> b. Renewable Energy System<br> c. Energy efficiency</td><td>60</td><td>70</td></tr></tbody></table></div>",
+   "<ul><li>Green Income Tax Exemption (GITE) Solar System Leasing</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Tier</strong></td><td><strong>Tax Exemption on Statutory Income (%)</strong></td><td><strong>Incentive Period</strong></td></tr><tr><td>&gt;3MW - ≤10MW</td><td rowspan=\"2\">70</td><td>5 years</td></tr><tr><td>&gt;10MW - ≤30MW</td><td>10 years</td></tr></tbody></table></div>",
+   "<p>The tax incentive is effective for applications received by MIDA from 1 January 2024 until 31 December 2026.</p>",
+   "<p>It is proposed that the Green Technology Tax Incentive be reviewed as follows:</p>",
+   "<ul><li>GITA Project (Business Purposes)</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Qualifying Activity</strong></td><td><strong>GITA </strong><br> <strong>(%)</strong></td><td><strong>Statutory Income to be Set-off (%)</strong></td><td><strong>Incentive Period</strong></td></tr><tr><td>Tier 1 a.Green Hydrogen b.Ocean Thermal Energy Conversion</td><td>100</td><td>100 or 70</td><td>5 + 5 years</td></tr><tr><td>Tier 2<br> a. Electric Vehicle Charging Station<br> b. Renewable Energy System (Biomass, Biogas, Mini Hydro, Geothermal, Wind energy)</td><td>60</td><td>70</td><td>5 years</td></tr></tbody></table></div>",
+   "<ul><li>GITA Assets (Own Consumption)</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Qualifying Activity</strong></td><td><strong>GITA </strong><br> <strong>(%)</strong></td><td><strong>Statutory Income to be Set-off (%)</strong></td></tr><tr><td>Tier 1<br> a. List of qualifying assets approved by the Finance Minister: Bus, Van, Panel MPV, Movers, Terminal Tractor, Forklift, Lorry/Light Truck, Lorry and Heavy Vehicle (including prime mover) Electric vehicle infrastructure (locally produced) Waste composting and recycling system (locally produced) Wastewater recycling and rainwater harvesting system (locally produced) b. Renewable Energy Integrated System (Biomass, Biogas, Mini Hydro, Solar, Geothermal, Wind Energy) + Battery Energy Storage System (BESS)/Energy Storage System (ESS).</td><td>100</td><td>70</td></tr><tr><td>Tier 2<br> a. List of qualifying assets approved by the Finance Minister: Electric vehicle infrastructure Waste composting and recycling system Wastewater recycling and rainwater harvesting system b. Renewable Energy System (Biomass, Biogas, Mini Hydro, Geothermal, Wind Energy)</td><td>60</td><td>70</td></tr></tbody></table></div>",
+   "<p>The company shall apply to MGTC within 24 months from the date of purchase of the qualifying GITA asset.</p>",
+   "<h2>Effective Date</h2>",
+   "<ul><li>GITA Project: For applications received by MIDA from 1 January 2027 until 31 December 2030.</li><li>GITA Assets: For the purchase of qualifying green technology assets verified by MGTC from 1 January 2027 until 31 December 2030.</li></ul>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>12.</strong></td><td><strong>Remission of stamp duty on second tier reverse factoring agreements by Mid-Tier Companies</strong><sup><a href=\"#note-17\" id=\"ref-17\">17</a></sup></td></tr></tbody></table></div>",
+   "<p>The Supplier Financing Programme by Mid-Tier Companies<sup><a href=\"#note-18\" id=\"ref-18\">18</a></sup> (&ldquo;<strong>MTCs</strong>&rdquo;) adopts the reverse factoring concept which involves two instruments, namely a credit facility agreement (first tier) and an agreement for the utilisation of the excess credit facility (second tier). Both agreements must be executed between the MTC and a financial institution and are subject to ad valorem stamp duty at a rate of 0.5%.</p>",
+   "<p>It is proposed that stamp duty in excess of RM10 be remitted on second tier agreements between MTCs and financial institutions for excess credit facility given to MSMEs, subject to the following conditions:</p>",
+   "<ul><li>the MSME suppliers have fulfilled contracts for the supply of goods or services to MTCs; and</li><li>the MSME suppliers are not the parent company, subsidiary or related to the MTCs.</li></ul>",
+   "<p>Stamp duty on first tier agreements remains at the ad valorem rate of 0.5%.</p>",
+   "<p>Effective Date: For second tier agreements executed between MTCs and financial institutions from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>13.</strong></td><td><strong>Enhancement of capital allowance treatment for small value assets</strong><sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently: (i) capital allowance for small value assets not exceeding RM2,000 per asset is fully claimable subject to a limit of RM20,000 for each YA; and (ii) MSMEs are eligible to fully claim capital allowance on small value assets without any limit on overall annual claim.</p>",
+   "<p>It is proposed that the capital allowance treatment for small value assets be enhanced as follows:</p>",
+   "<ul><li>the value of each small value asset for claiming capital allowance be increased from RM2,000 to RM3,000; and</li><li>the overall capital allowance limit for small value assets claimable by companies other than MSMEs be increased from RM20,000 to RM30,000 for each YA.</li></ul>",
+   "<p>Effective Date: From YA 2027.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>14.</strong></td><td><strong>Remission of stamp duty on loan or financing agreements through peer-to-peer platforms</strong><sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup></td></tr></tbody></table></div>",
+   "<p>The present 100% stamp duty exemption on loan or financing agreements for loans raised by MSMEs from investors on peer-to-peer (&ldquo;<strong>P2P</strong>&rdquo;) platforms registered with and recognised by the SC will expire on 31 December 2026.</p>",
+   "<p>It is proposed that remission of stamp duty exceeding RM10 be given on P2P loan or financing agreements executed between MSMEs and investors.</p>",
+   "<p>Effective Date: For loan or financing agreements executed from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>15.</strong></td><td><strong>Extension of tax incentive for equity crowdfunding</strong><sup><a href=\"#note-21\" id=\"ref-21\">21</a></sup></td></tr></tbody></table></div>",
+   "<p>Equity Crowdfunding (&ldquo;<strong>ECF</strong>&rdquo;) investors (investing individually or through a limited liability partnership as nominee) are eligible for income tax exemption on individual aggregate income equivalent to 50% of the investment amount subject to the following conditions:</p>",
+   "<ul><li>the amount eligible for tax exemption is limited to RM50,000 for each YA;</li><li>the deductible amount is limited to 10% of the aggregate income for each YA, and any excess amount that cannot be deducted is to be disregarded;</li><li>the investors, investee companies and total investment amount must be verified by the SC;</li><li>the investors must not have family ties with the investee company;</li><li>the investments made must be through an ECF platform approved by the SC; and</li><li>the investments cannot be fully or partially disposed within two years from the date of investment.</li></ul>",
+   "<p>It is proposed that this tax incentive, which applies to investment made until 31 December 2026, be extended for four years.</p>",
+   "<p>Effective Date: For investment made from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>16.</strong></td><td><strong>Extension of tax incentive for angel investors</strong><sup><a href=\"#note-22\" id=\"ref-22\">22</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, angel investors who invest in ordinary shares of technology start-up companies at the pre-seed and seed stage are eligible for tax exemption on their individual aggregate income equivalent to the amount of investment made in the technology start-up companies.</p>",
+   "<p>It is proposed that this tax incentive, which applies to investment made until 31 December 2026, be extended for four years.</p>",
+   "<p>Effective Date: For investment made from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>17.</strong></td><td><strong>Extension of Accelerated Capital Allowance on Capital Expenditure for Plant, Machinery and ICT Equipment</strong><sup><a href=\"#note-23\" id=\"ref-23\">23</a></sup></td></tr></tbody></table></div>",
+   "<p>Accelerated Capital Allowance (ACA) is given on qualifying capital expenditure to be fully claimed by companies within two years as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>No.</strong></td><td><strong>Qualifying Capital Expenditure</strong></td><td><strong>Capital Allowance Rate</strong></td></tr><tr><td>1.</td><td>Procurement of heavy machinery from local manufacturers</td><td rowspan=\"4\"><br> Initial Allowance: 20%<br> <br> Annual Allowance: 40%</td></tr><tr><td>2.</td><td>Procurement of plant and general machinery from local manufacturers</td></tr><tr><td>3.</td><td>Purchase of ICT equipment and computer software package</td></tr><tr><td>4.</td><td>Consultation, licensing and incidental fees related to the development of customised computer software</td></tr></tbody></table></div>",
+   "<p>The tax incentive is effective for qualifying capital expenditure incurred from 11 October 2025 until 31 December 2026.</p>",
+   "<p>It is proposed that this tax incentive be extended for four years.</p>",
+   "<p>Effective Date: For qualifying capital expenditure incurred from 1 January 2027 until 31 December 2030.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>18.</strong></td><td><strong>Review of stamp duty remission for loan or financing under the CAKNA Scheme</strong><sup><a href=\"#note-24\" id=\"ref-24\">24</a></sup></td></tr></tbody></table></div>",
+   "<p>Presently, the CAKNA Scheme provides two avenues of financing to MSMEs and small contractors that have secured Government contracts, namely:</p>",
+   "<ul><li>CAKNA I: Assists MSMEs to obtain early payment for completed Government contracts through the sale of approved invoices to banking institutions; and</li><li>CAKNA II: Assists small contractors in financing the timely implementation and completion of Government contracts valued up to RM1.5 million.</li></ul>",
+   "<p>Remission is given on stamp duty exceeding RM10 for the principal loan or financing agreements as follows:</p>",
+   "<ul><li>CAKNA I: Agreements executed from 1 March 2021 until 31 December 2028; and</li><li>CAKNA II: Agreements executed from 1 January 2024 until 31 December 2025.</li></ul>",
+   "<p>It is proposed that the stamp duty remission on principal loan or financing agreements under the CAKNA Scheme executed by MSMEs and small contractors be reviewed as follows:</p>",
+   "<ul><li>The remission on stamp duty exceeding RM10 for agreements under the CAKNA I Scheme executed from 1 January 2029 be extended for two years; and</li><li>The remission on stamp duty exceeding RM10 for agreements under the CAKNA II Scheme executed from 1 January 2027 be reintroduced for four years.</li></ul>",
+   "<p>Upon the implementation of the proposal, the stamp duty remission for agreements under both CAKNA I and CAKNA II will be extended to 31 December 2030.</p>",
+   "<p>Effective Date:</p>",
+   "<ul><li>CAKNA I: For loan or financing agreements executed from 1 January 2029 until 31 December 2030.</li><li>CAKNA II: For loan or financing agreements executed from 1 January 2027 until 31 December 2030.</li></ul>",
+   "<h2>Comments</h2>",
+   "<p>While the proposed tax measures have been outlined in the Appendices to the 2027 Malaysian Budget Speech, the actual scope of some of these measures will become clear only after the income tax and stamp duty exemption or remission orders have been gazetted.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) of the Tax Practice and Chong Cai Yi (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/tax-measures.pdf\" target=\"_blank\" rel=\"noopener\">https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/tax-measures.pdf</a></u>"
+   },
+   {
+    "n": 2,
+    "html": "Appendix 11 of the Tax Measures."
+   },
+   {
+    "n": 3,
+    "html": "Refer to <u><a href=\"https://smemalaysia.org/media/Guideline_New_SME_Definition_updated.pdf\" target=\"_blank\" rel=\"noopener\">Guideline for New SME Definition</a></u> issued by SME Corp Malaysia."
+   },
+   {
+    "n": 4,
+    "html": "Appendix 1 of the Tax Measures."
+   },
+   {
+    "n": 5,
+    "html": "Appendix 2 of the Tax Measures."
+   },
+   {
+    "n": 6,
+    "html": "Appendix 23 of the Tax Measures."
+   },
+   {
+    "n": 7,
+    "html": "Appendix 19 of the Tax Measures."
+   },
+   {
+    "n": 8,
+    "html": "Appendix 13 of the Tax Measures."
+   },
+   {
+    "n": 9,
+    "html": "Appendix 15 of the Tax Measures."
+   },
+   {
+    "n": 10,
+    "html": "The income tax deduction granted on the issuance cost of SRI Sukuk remains effective until YA 2027."
+   },
+   {
+    "n": 11,
+    "html": "Appendix 24 of the Tax Measures."
+   },
+   {
+    "n": 12,
+    "html": "P.U.(A) 184/2024."
+   },
+   {
+    "n": 13,
+    "html": "P.U.(A) 268/2012."
+   },
+   {
+    "n": 14,
+    "html": "Appendix 16 of the Tax Measures."
+   },
+   {
+    "n": 15,
+    "html": "Appendix 17 of the Tax Measures."
+   },
+   {
+    "n": 16,
+    "html": "Appendix 25 of the Tax Measures."
+   },
+   {
+    "n": 17,
+    "html": "Appendix 22 of the Tax Measures."
+   },
+   {
+    "n": 18,
+    "html": "According to Malaysia External Trade Development Corporation (MATRADE), Mid-Tier Companies (MTCs) are companies with annual revenues between RM50 million and RM500 million in the manufacturing sector and RM20 million to RM500 million in the services sector."
+   },
+   {
+    "n": 19,
+    "html": "Appendix 12 of the Tax Measures."
+   },
+   {
+    "n": 20,
+    "html": "Appendix 21 of the Tax Measures."
+   },
+   {
+    "n": 21,
+    "html": "Appendix 26 of the Tax Measures."
+   },
+   {
+    "n": 22,
+    "html": "Appendix 27 of the Tax Measures."
+   },
+   {
+    "n": 23,
+    "html": "Appendix 28 of the Tax Measures."
+   },
+   {
+    "n": 24,
+    "html": "Appendix 20 of the Tax Measures."
+   }
+  ]
+ },
+ "mycc-imposes-rm118-million-penalty-on-six-enterprises-for-bid-rigging-in-sabah-food-supply-tender": {
+  "slug": "mycc-imposes-rm118-million-penalty-on-six-enterprises-for-bid-rigging-in-sabah-food-supply-tender",
+  "title": "MyCC imposes RM1.18 million penalty on six enterprises for bid-rigging in Sabah food supply tender",
+  "label": null,
+  "date": "2026-10-14",
+  "topic": "Competition & Trade",
+  "practice": "Competition Law",
+  "authors": [
+   {
+    "name": "Tan Shi Wen",
+    "role": "partners"
+   },
+   {
+    "name": "Lee Li Zhu",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Malaysia Competition Commission (&ldquo;<strong>MyCC</strong>&rdquo;) issued its <a href=\"https://www.mycc.gov.my/sites/default/files/pdf/decision/%5B20260929%5D%20Final%20Decision%20PMS%20Case_Redacted%20Public%20Version%20-%20latest%20%283%29.pdf\" target=\"_blank\" rel=\"noopener\">finding of infringement decision dated 21 September 2026</a> against six enterprises, namely, Borneo Kreatif Enterprise PLT (&ldquo;<strong>Borneo Kreatif</strong>&rdquo;), Man Prospek Niaga (&ldquo;<strong>Man Prospek</strong>&rdquo;), Bawah Bayu Trading PLT, Fatijaya Corporation, Mediha Trading and Teras Maju Enterprise (individually a &ldquo;<strong>Party</strong>&rdquo; and collectively the &ldquo;<strong>Parties</strong>&rdquo;), for infringing section 4(1) read with sections 4(2)(d) and 4(3) of the Competition Act 2010 by engaging in bid-rigging practices in relation to a tender issued in 2022 for the supply of raw, fresh and dry food to the Pusat Pemulihan Penagihan Narkotik Papar, Agensi Antidadah Kebangsaan (&ldquo;<strong>AADK</strong>&rdquo;) in Sabah for a period of three (3) years (&ldquo;<strong>AADK Tender</strong>&rdquo;), valued at approximately RM5.71 million.</p>",
+   "<p>The investigation was initiated following information received from Perbendaharaan Malaysia Sabah (&ldquo;<strong>PMS</strong>&rdquo;) concerning possible collusion among bidders participating in the AADK Tender. The MyCC commenced its investigation on <strong>12 June 2024</strong>, which included a search and seizure operation conducted on <strong>26 June 2024</strong> at the premises of Zirbad Resources Sdn. Bhd. (&ldquo;<strong>Zirbad Resources</strong>&rdquo;), an entity associated with several of the Parties, the issuance of nine notices requesting information and documents, and the recording of statements from nine individuals.</p>",
+   "<p>The MyCC found that the Parties had engaged in coordinated bid-rigging conduct facilitated by Adham, a director of Zirbad Resources, who provided administrative, financial and logistical assistance to the Parties in relation to their participation in the AADK Tender. The arrangement involved the preparation of tender documents at premises associated with Zirbad Resources and the exchange and coordination of bid prices through a centralised pricing document known as <em>Senarai Harga Tender AADK Papar 2022</em>. During its search and seizure operation, the MyCC also recovered email credentials, e-procurement account details, contact information and pricing materials relating to multiple Parties at the premises of Zirbad Resources. The MyCC considered that these materials, together with the evidence of pricing discussions and the centralised preparation of tender documents, demonstrated that the Parties' bids were not prepared independently.</p>",
+   "<p>In particular, the MyCC found that the centralised pricing document contained bid prices attributed to all six Parties and had been prepared before the tender submission deadline. The MyCC's comparison of the document with the relevant procurement records revealed that the prices recorded for Borneo Kreatif and Man Prospek corresponded precisely with the prices subsequently submitted by both Parties for the AADK Tender. This was further supported by recorded statements from the Parties, including admissions that bid prices were shared and discussed, and that tender documents were prepared at Zirbad Resources' premises. The MyCC considered that these findings demonstrated a common understanding among the Parties to coordinate their bids rather than independently determine their respective tender prices.</p>",
+   "<p>The AADK Tender was ultimately awarded to Borneo Kreatif for RM5,714,520.00. However, the MyCC found that all six Parties had knowingly participated in the coordinated bidding arrangement, notwithstanding that the remaining five Parties were not awarded the tender. The MyCC further found that the arrangement created a false appearance of independent competitive bidding and undermined the integrity of the procurement process. In this regard, the MyCC concluded that the Parties had entered into a horizontal agreement with the object of bid-rigging, which is deemed to have the object of significantly preventing, restricting or distorting competition under section 4(2) of the Competition Act 2010, without the need to establish actual anti-competitive effects.</p>",
+   "<p>Following its finding of an infringement by all the Parties, the MyCC imposed a total financial penalty of RM1,177,664.64 on the six Parties for infringing the section 4 prohibition of the Competition Act 2010. The MyCC also directed the Parties to implement a competition law compliance programme, to be conducted by competition law experts or legal practitioners twice a year for a period of two years, involving their proprietors and/or partners and employees directly involved in the preparation and submission of tenders.</p>",
+   "<p>The MyCC had issued a proposed decision to the Parties on 16 June 2026 in relation to the AADK Tender.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> Subsequently, on 8 September 2026, all six Parties admitted liability for the infringement and agreed to the proposed financial penalties without seeking any reduction. The Parties also requested that the financial penalties be paid by way of instalments, which the MyCC allowed over a period of twelve equal monthly instalments.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=tan-shi-wen\">Tan Shi Wen</a> (Partner) and <a href=\"people.html?q=Lee%20Li%20Zhu\">Lee Li Zhu</a> (Associate) of the Competition Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our alert on the proposed decision can be accessed <u><a href=\"https://www.skrine.com/insights/alerts/june-2026/mycc-issues-proposed-decision-against-six-enterpri\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   }
+  ]
+ },
+ "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-to-be-enforced-from": {
+  "slug": "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-to-be-enforced-from",
+  "title": "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 to be enforced from 14 October 2026 (Update)",
+  "label": null,
+  "date": "2026-10-13",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>The Communications and Multimedia (Amendment) Act 2026 and Malaysian Communications and Multimedia Commission (Amendment) Act 2026 were gazetted on 07 October 2026. The Minister of Communications has appointed 14 October 2026 as the date on which both the Amendment Acts will come into operation.</p>",
+   "<p>Our article on the salient features of the Amendment Acts (whilst they were Parliamentary Bills) can be accessed <a href=\"alert.html?a=amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-passed-by-dewan-rak\">here</a>.</p>",
+   "<p><em>For further information, please contact <a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong>Charmayne Ong</strong></a> (Partner), <a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong>Natalie Lim</strong></a> (Partner) and <a href=\"profile.html?p=jillian-chia-yan-ping\"><strong>Jillian Chia</strong></a> (Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "new-ship-registration-and-licensing-regulations-to-take-effect-on-1-january-2027": {
+  "slug": "new-ship-registration-and-licensing-regulations-to-take-effect-on-1-january-2027",
+  "title": "New Ship Registration and Licensing Regulations to Take Effect on 1 January 2027",
+  "label": null,
+  "date": "2026-10-13",
+  "topic": "Maritime & Shipping",
+  "practice": "Maritime and Shipping",
+  "authors": [
+   {
+    "name": "Eric Gabriel Gomez",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>As we have summarised in our article of 28 August 2026<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>, the Merchant Shipping (Amendment) Act 2017 came into operation in Peninsular Malaysia and the Federal Territory of Labuan on 1 September 2026, substantially modernising the regulatory framework under the Merchant Shipping Ordinance 1952 (&ldquo;<strong>MSO 1952</strong>&rdquo;).</p>",
+   "<p>Following the gazetting of the Merchant Shipping (Domestic Shipping Licence) Regulations 2026, which also came into effect on 1 September 2026<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>, the Minister of Transport has continued to roll out further subsidiary legislation to give effect to the modernised framework.</p>",
+   "<p>The latest of these is the <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzIzNjA0L1BVQSAzMzRfMjAyNi5wZGZ8NmI4MDgwNzFkMjBiMjQ2NDQ2MTc0YTRlYThlZGI0MjJiM2I5MTM1MzI5ZjdlNjk2ODE2ZTVlODczYzI1ZGNiOA%3D%3D\" target=\"_blank\" rel=\"noopener\">Merchant Shipping (Registration and Licensing of Ships) Regulations 2026</a><sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> (&ldquo;<strong>the Regulations</strong>&rdquo;), which will come into effect on 1 January 2027. The Regulations, which will revoke the Boat Rules 1953, introduce a consolidated framework which governs the registration of Malaysian ships and the licensing of ships below fifteen net tonnages.</p>",
+   "<h2>Registration of a Malaysian Ship</h2>",
+   "<p>Under the Regulations, an owner or master of a ship must apply to the Registrar of Ships (&ldquo;<strong>the Registrar</strong>&rdquo;) to register his ship as a Malaysian ship in accordance with Section 20 of the MSO 1952, and any application for re-registration of a ship is deemed to be an application for a new registration.</p>",
+   "<p>If the Registrar is satisfied that the requirements relating to the registration have been fulfilled, the Registrar shall register the ship in accordance with Section 25 of MSO 1952 and, further, shall issue a certificate of registry in accordance with Section 28 of the MSO 1952 upon payment of the registration fee as specified in the First Schedule of the Regulations.</p>",
+   "<p>Alternatively, the Registrar may refuse to register a ship if he is satisfied that the owner or master of the ship has not complied with the requirements, in which case the Registrar must serve a notice stating the refusal and the grounds for such refusal to the owner or master of the ship within fourteen working days from the date of the application.</p>",
+   "<h2>Marking of Ships</h2>",
+   "<p>Before a ship is registered, it must be marked permanently and conspicuously, to the satisfaction of the Registrar, with the name of the ship on each bow, the name of the port of registry on the stern, the official number and registered tonnage on the main beam, and a scale denoting the draught of water in metric units on each side of the stem and stern post. These markings must be in accordance with the lettering size and colour requirements specified in the Regulations.</p>",
+   "<h2>Ship Prefix, Suffix and Change of Name</h2>",
+   "<p>An owner or master of a ship who wishes to reserve a prefix or suffix for a ship must apply to the Registrar specifying the proposed prefix or suffix, accompanied by the fee prescribed in the Second Schedule of the Regulations.</p>",
+   "<p>An owner of a Malaysian ship cannot change the name of the ship, or cause or permit any such change, without the prior written permission of the Registrar and upon payment of a RM100 fee.</p>",
+   "<h2>Licensing of Ships</h2>",
+   "<p>Subject to Section 54 of the MSO 1952,<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> an owner or master of a ship below fifteen net tonnages must apply to the licensing officer for a licence in accordance with Section 57 of the MSO 1952. Any application for renewal of a licence issued under the Regulations is deemed to be an application for a new licence.</p>",
+   "<p>If the licensing officer is satisfied that the requirements for a licence have been fulfilled, the licensing officer shall issue a licence to the owner or master of a ship in accordance with Section 59 of the MSO 1952, upon payment of the fee specified in the Third Schedule of the Regulations.</p>",
+   "<p>Alternatively, the licensing officer may refuse to issue a licence if he is satisfied that the owner or master of the ship has not complied with the requirements for a licence, in which case the licensing officer must serve a notice stating the refusal and the grounds for such refusal to the owner or master of the ship within fourteen working days from the date of the application.</p>",
+   "<p>A licensing officer may revoke a licence if he is satisfied that the ship is operated in contravention of any terms or conditions of the licence, the ship is no longer fit for the purposes for which it was licensed, or if the licence was obtained by fraud or misrepresentation. The licensee must be given written notice at least fourteen working days before any revocation and must be given the opportunity to submit a written representation, although the licensing officer may revoke a licence immediately on the grounds of public safety.</p>",
+   "<h2>Licences under the Boat Rules 1953</h2>",
+   "<p>Although the Boat Rules 1953 (&ldquo;<strong>Revoked Rules</strong>&rdquo;) will be revoked when the Regulations come into effect on 1 January 2027, any licence renewed or issued under the Revoked Rules before the effective date of the Regulations shall be deemed, from that date, to have been renewed or issued under the Regulations.</p>",
+   "<p>Further, any application for the renewal of a licence under the Revoked Rules which is pending before 1 January 2027 will continue to be dealt with according with the Revoked Rules as if they had not been revoked.</p>",
+   "<h2>Conclusion</h2>",
+   "<p>The Regulations consolidate the procedural requirements and fee structure for registering Malaysian ships and licensing smaller vessels under the recently modernised MSO 1952. In particular, ship owners and masters should take note of the following:</p>",
+   "<ol><li>Given that the Regulations treat applications for re-registration and licence renewal as fresh applications, full compliance with the prevailing substantive requirements will need to be demonstrated on each application cycle rather than relying on previous approvals.</li><li>The detailed marking requirements for ships ought to be checked and verified before submitting any registration application.</li></ol>",
+   "<p><em>Alert by <a href=\"people.html?q=Eric%20Gabriel%20Gomez\">Eric Gabriel Gomez</a> (Senior Associate) of the Maritime and Shipping Practice Group of Skrine. </em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "To access this article, please click <u><a href=\"alert.html?a=merchant-shipping-amendment-act-2017-finally-comes-into-force-key-changes-to-malaysias-shipping-laws\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "To access our overview of the Merchant Shipping (Domestic Shipping Licence) Regulations 2026, please click <u><a href=\"alert.html?a=new-domestic-shipping-licence-regulations-take-effect-on-1-september-2026\">here</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "P.U.(A) 334/2026."
+   },
+   {
+    "n": 4,
+    "html": "Section 54 of the MSO 1952 (as amended by the Merchant Shipping (Amendment) Act 2017) provides that any ship below fifteen net tonnage in any part of Malaysian waters for the purpose of (i) trade or business; (ii) the transportation of any person other than for trade or business; or (iii) sports, leisure or recreational activity, shall obtain a licence (save for ships exempted under Section 55)."
+   }
+  ]
+ },
+ "bank-negara-malaysia-issues-exposure-draft-of-policy-document-for-proper-advice-practices-for-insurance-and-takaful-business": {
+  "slug": "bank-negara-malaysia-issues-exposure-draft-of-policy-document-for-proper-advice-practices-for-insurance-and-takaful-business",
+  "title": "Bank Negara Malaysia issues Exposure Draft of Policy Document for Proper Advice Practices for Insurance and Takaful Business",
+  "label": null,
+  "date": "2026-10-12",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Kok Chee Kheong",
+    "role": "consultants"
+   },
+   {
+    "name": "Sarah Aida binti Mohammad Ali",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>Bank Negara Malaysia (&ldquo;<strong>BNM</strong>&rdquo;) issued an <a href=\"https://www.bnm.gov.my/documents/20124/948107/ED_on_Proper_Advice_Practices_for_Insurance_Takaful_Business.pdf\" target=\"_blank\" rel=\"noopener\">Exposure Draft of a Policy Document for Proper Advice Practices for Insurance and Takaful Business</a> (&ldquo;<strong>PD</strong>&rdquo;) on 30 September 2026. The PD sets out BNM&rsquo;s proposed requirements and guidance applicable to financial service providers and intermediaries involved in the provision of advice, recommendation and sale of insurance and takaful products.</p>",
+   "<h2>Overview</h2>",
+   "<p>The PD aims, among others, to:</p>",
+   "<ol><li>establish minimum standards and expectations for financial service providers and intermediaries in providing suitable, fair and customer-focused advice throughout the sales and advisory process for insurance or takaful products;</li><li>protect policy owners&rsquo;/ takaful participants&rsquo; interests by ensuring they receive sufficient and appropriate information and recommendations that are suitable and aligned with their needs, objectives and financial circumstances when purchasing insurance or takaful products; and</li><li>promote a culture of professionalism, accountability and responsible conduct among financial service providers and intermediaries to ensure fair treatment of customers.</li></ol>",
+   "<p>The PD sets out the minimum requirements that financial service providers and intermediaries must comply with throughout the sales and advisory process, including:</p>",
+   "<ol><li>Governance, oversight and accountability;</li><li>Customer suitability and affordability assessment;</li><li>Pre-sales key customer disclosures;</li><li>Customer fact-finding and needs-based assessment;</li><li>Product recommendation, record of advice and confirmation of advice;</li><li>Safeguards for investment-linked products;</li><li>Sales quality review and monitoring; and</li><li>Telemarketing channel controls.</li></ol>",
+   "<h2>Applicability and scope</h2>",
+   "<p>The PD applies to:</p>",
+   "<ol><li>financial service providers, namely: a licensed insurer, licensed takaful operator, licensed bank, licensed Islamic bank, prescribed development financial institution, approved insurance broker, approved takaful broker, approved financial adviser, and approved Islamic financial adviser (&ldquo;<strong>FSP</strong>&rdquo;); and</li><li>individuals and firms (including representatives, agents and their related parties) involved in recommending, arranging or selling of insurance or takaful products to customers (individually an &ldquo;<strong>intermediary</strong>&rdquo; and collectively, &ldquo;<strong>intermediaries</strong>&rdquo;) on behalf of, or pursuant to an arrangement with, a licensed insurer or licensed takaful operator (&ldquo;<strong>licensed ITO</strong>&rdquo;).</li></ol>",
+   "<p>The PD applies to all individual life insurance and family takaful products, as well as all medical and health insurance/ takaful (&ldquo;<strong>MHIT</strong>&rdquo;) products, including MHIT standalone policies/ takaful certificates, and MHIT riders purchased upon or after the inception of the base life insurance policy/ family takaful certificate, and any new policies recommended to replace, convert or switch an existing policy/ takaful certificate, including where proceeds (in whole or in part) are used to fund the new policy/ takaful certificate where the change results in increased benefits or a material change in product features.</p>",
+   "<p>However, the PD does not apply to the following insurance or takaful products: sold through digital channels<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> or mail service channels, group life insurance policies/ family takaful certificates, business insurance policies/ takaful certificates (including keyman insurance or takaful), simple term insurance policies/ takaful certificates sold as ancillary products to loan/ financing (including mortgage reducing term assurance policies/ mortgage reducing term/ takaful certificates), pre-packaged simple employee benefit products that are marketed at the workplace, additions (top-ups), exclusions (deletions), renewals, reinstatements and changes to existing in-force policies/certificates, and Perlindungan Tenang plans.</p>",
+   "<h2>Effective Date</h2>",
+   "<p>BNM has proposed that the PD shall come into effect six months after the issuance date of the finalised PD.</p>",
+   "<h2>Related and superseded documents</h2>",
+   "<p>The PD is to be read together with other relevant policy documents and legal instruments that have been issued by BNM, including the 18 policy documents set out in paragraph 6.1 of the PD.</p>",
+   "<p>The PD supersedes the Guidelines on Proper Advice Practices for Life Insurance/ Family Takaful Business issued on 17 August 2012 (BNM/RH/GL/010-16).</p>",
+   "<h2>Effective oversight, accountability and internal controls</h2>",
+   "<p><em>Responsibilities of the board and senior management</em></p>",
+   "<p>The board and senior management of a FSP shall ensure that the governance arrangements with respect to the FSP&rsquo;s sales and advisory practices commensurate with the nature, scale and complexity of its business and are consistent with the requirements of the PD and other relevant policy documents issued by BNM<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</p>",
+   "<p>The board shall oversee the formulation and maintain effective oversight of the FSP&rsquo;s internal governance and control framework for ethical sales and advisory practices to ensure that such practices are being conducted fairly, transparently and in the best interests of customers.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>The senior management of a FSP shall:</p>",
+   "<ol><li>be responsible for establishing, implementing and maintaining an effective internal governance and control framework that promotes sales and advisory practices that are fair, transparent and in the best interests of customers<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>;</li><li>ensure that appropriate independent oversight arrangements are established and maintained to monitor and assess the effectiveness of the FSP's internal governance and control framework for ethical sales and advisory practices, including the effectiveness of its pre-issuance verification controls and post-issuance sales quality review processes<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>;</li><li>ensure that conduct risks associated with sales and advisory practices are identified, assessed, monitored and managed on an ongoing basis across all stages of the product lifecycle<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup>; and</li><li>ensure that appropriate measures are taken to address and remediate identified instances of mis-selling, unsuitable recommendations, poor customer understanding, and inappropriate sales and advisory practices<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup>.</li></ol>",
+   "<p>In line with paragraph 8 of the Policy Document on Complaints Handling, a FSP is required to ensure that complaints relating to the provision of advice are monitored, analysed and escalated to the senior management and board, in a manner that clearly differentiates between vulnerable consumers and other customers, so that due regard is given to vulnerable consumers who may be at heightened risk of customer detriment.</p>",
+   "<p>A FSP shall ensure that its intermediaries involved in selling of and advising on insurance or takaful products comply with the requirements of the PD. Notwithstanding any failure by an intermediary to comply with such requirements, the FSP remains accountable for ensuring compliance with the PD.</p>",
+   "<p><em>Independent Oversight Functions</em></p>",
+   "<p>A FSP shall ensure that the independent oversight arrangements established by the FSP comply with the requirements set out in paragraphs 7.10 and 7.11 of the PD.</p>",
+   "<h2>Customer suitability and affordability assessment</h2>",
+   "<p>The aim of a customer suitability and affordability assessment is to promote robust assessments of affordability by a licensed ITO in a manner that allows customers to meet both current and future payment obligations, thereby reducing their vulnerability to unexpected adverse events and income shocks.</p>",
+   "<p>A licensed ITO is required to ensure that customer suitability and affordability assessments are incorporated into the product governance processes of insurance or takaful products throughout the product lifecycle, including at the product design, distribution and periodic product reviews.</p>",
+   "<p>A licensed ITO shall establish and implement appropriate customer suitability and affordability assessment methodologies using relevant and credible internal and external data sources<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup>. Such methodologies shall take into account differences in affordability constraints across customer segments. A licensed ITO shall incorporate relevant customer insights into its customer suitability and affordability assessment and product governance processes<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>.</p>",
+   "<p>For investment-linked products, including investment-linked products with MHIT riders, a licensed ITO shall assess the sustainability of premiums/ takaful contributions throughout the expected duration of the product, taking into account, where applicable, the factors set out in paragraph 8.8 of the PD.</p>",
+   "<p>In addition, a licensed ITO shall:</p>",
+   "<ol><li>establish appropriate customer suitability and affordability indicators and thresholds to facilitate the ongoing monitoring of customer suitability and affordability outcomes arising from the sale and distribution of its products; and</li><li>conduct periodic reviews of customer suitability and affordability assessment outcomes and take timely remedial actions where material affordability risks are identified.</li></ol>",
+   "<h2>Customer Fact-Find</h2>",
+   "<p><em>Key disclosures prior to customer fact-find</em></p>",
+   "<p>An intermediary must provide a written disclosure to the customer at the earliest reasonable opportunity when advising on insurance or takaful products (i.e. at the beginning of the Customer Fact-Find (&ldquo;<strong>CFF</strong>&rdquo;) form), on the particulars set out in paragraph 9.2 of the PD, which among others, include:</p>",
+   "<ol><li>the name, address and contact information of the intermediary;</li><li>the licensed ITO that the intermediary represents;</li><li>the range of products that the intermediary is allowed to advise on or sell; and</li><li>any conflicts of interest that may affect the advice provided by the intermediary.</li></ol>",
+   "<p>The objective of the disclosures by the intermediary is to promote transparency and enable the customer to understand the products that the intermediary is authorised to advise on or sell, and the licensed ITO or licensed ITOs that the intermediary represents or from which the products may be sourced, and to identify any actual or potential conflicts of interest that may affect the advice and recommendations provided.</p>",
+   "<p>Before requesting complete customer disclosure and conducting the needs-based assessment in accordance with the PD, an intermediary shall ask the customer at the beginning of the CFF form to identify financial priorities they intend to address or specific types of insurance or takaful coverage they intend to obtain through the sales and advisory process.</p>",
+   "<p><em>Complete Customer Disclosure</em></p>",
+   "<p>Before providing any advice or recommendation on and/or selling any insurance or takaful products, a licensed ITO shall ensure:</p>",
+   "<ol><li>CFF forms are designed to facilitate customers to disclose accurate and relevant information to support product recommendations that are suitable for the customer's needs, objectives, financial circumstances, and risk profile; and</li><li>intermediaries obtain complete customer disclosure from the customer in accordance with the requirements of the PD.</li></ol>",
+   "<p>The objective of the CFF form and the complete customer disclosure requirement is to ensure that an intermediary consistently obtains sufficient and relevant information from customers to support robust customer fact-finding and needs-based assessments.</p>",
+   "<p>A licensed ITO shall ensure that its CFF form shall at minimum include the information set out in paragraph 9.6 of the PD.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<p><em>Needs-based assessment</em></p>",
+   "<p>An intermediary shall obtain and consider information disclosed by a customer in accordance with the complete customer disclosure requirements in the CFF form to enable the intermediary to provide proper advice and make suitable recommendations on insurance or takaful products.</p>",
+   "<p>An intermediary must conduct a needs-based assessment of the customer&rsquo;s personal and financial circumstances to identify the customer&rsquo;s financial needs, objectives, priorities and risk appetite before recommending any insurance or takaful products. The needs-based assessment shall take into consideration the factors enumerated in paragraph 9.10 of the PD.</p>",
+   "<p>An intermediary may utilise the information previously collected from the customer, provided that the customer confirms that the information remains relevant and up to date. A licensed ITO may also request other information from the customer, as reasonably considered relevant.</p>",
+   "<p>If a customer declines to provide the information required under the complete customer disclosure requirement set out in paragraph 9.4 of the PD, the intermediary must inform the customer that the sale will not be able to proceed without complete information, as this may result in the customer entering into an insurance policy/ takaful certificate that is not appropriate to the customer&rsquo;s needs, objectives, and financial circumstances.</p>",
+   "<p>A FSP must have controls in place to ensure that the intermediaries preserve the confidentiality of the information disclosed by the customer.</p>",
+   "<p>An intermediary is required to sign an undertaking in the CFF form to preserve the confidentiality of information disclosed by the customer and must not release such information to any third party and must restrict the use of such information only for the purpose of recommending insurance or takaful products.</p>",
+   "<h2>Product recommendations and advice</h2>",
+   "<p>An intermediary shall not recommend any purchase of insurance or takaful products unless the intermediary can demonstrate that the recommendation is suitable for the customer, having regard to the facts disclosed by the customer, the needs-based assessment conducted by the intermediary, and other relevant facts about the customer which are made available to the intermediary.</p>",
+   "<p>When recommending an insurance or takaful product, an intermediary must:</p>",
+   "<ol><li>provide clear explanation and take reasonable steps to ensure the customer understands the recommended product before making a final decision to purchase;</li><li>demonstrate that the recommendation is suitable and affordable for the customer&rsquo;s identified needs, objectives and financial circumstances;</li><li>ensure all information provided and explained to the customer is clear, fair and not misleading; and</li><li>refrain from making unfair or misleading comparisons or criticisms of insurance or takaful products offered by other licensed ITOs that the intermediary does not represent.</li></ol>",
+   "<p>An intermediary shall provide and use customer-specific product materials, including, at least, the Product Disclosure Sheet (PDS) and product illustration, where applicable, to clearly explain all the main features and considerations of the insurance or takaful products recommended to the customer, including the factors listed in paragraph 10.4 of the PD.</p>",
+   "<p><em>Record of Advice </em></p>",
+   "<p>The product recommendations, if any, to a customer must be stated in a Record of Advice section of the CFF form and include:</p>",
+   "<ol><li>the types of products identified as suitable, term of policy/ takaful certificate, name of insured/ takaful participant, sum assured/ participated and additional benefits; and</li><li>the explanation or reasons for the recommendation and why the products are likely to satisfy the customer&rsquo;s financial needs, objectives, and financial circumstances.</li></ol>",
+   "<p>If an intermediary is unable to recommend a suitable insurance or takaful product in line with the needs and affordability of a customer, the intermediary shall not recommend any product to the customer and shall record its decision in the Record of Advice section of the CFF form.</p>",
+   "<p>A FSP shall ensure that, where an intermediary recommends the termination or surrender of an existing insurance policy/takaful certificate and its replacement with a new policy/ takaful certificate, the intermediary clearly explains to the customer and includes in the Record of Advice the information set out in paragraph 10.7 of the PD.</p>",
+   "<p><em>Confirmation of Advice</em></p>",
+   "<p>After the purchase of the insurance or takaful product, the licensed ITO must issue a &lsquo;Confirmation of Advice&rsquo; (&ldquo;<strong>CA</strong>&rdquo;) to the policy owner/ takaful participant together with the insurance policy/ takaful certificate. The CA shall contain a summary of the fact-finding, product recommendation and key features of the insurance or takaful product (if any).</p>",
+   "<p>The licensed ITO and the intermediary shall retain the CA signed by the intermediary for the duration of the policy/ takaful certificate. The CA must be made available by the licensed ITO or the intermediary in the event of complaints or disputes.</p>",
+   "<h2>Sales controls for investment-linked products</h2>",
+   "<p>As part of the CFF, intermediaries shall gauge a customer&rsquo;s interest in purchasing investment-linked products and prior experience with financial products and services (including investment-linked products) within the vulnerable consumer<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup> identification questionnaire. Product recommendations arising from the CFF and needs-based assessment may include investment-linked products for vulnerable consumers only where the customer:</p>",
+   "<ol><li>has prior experience with financial products and services (including investment-linked products), or has expressed an interest in purchasing investment-linked products; and</li><li>has provided consent for the remainder of the sales journey to be recorded via audio or video<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup>.</li></ol>",
+   "<p>Where the conditions set out in paragraphs (a) and (b) above are not met, investment-linked products shall not form part of the product recommendation to vulnerable consumers.</p>",
+   "<p><em>Confirmation of Understanding</em></p>",
+   "<p>A licensed ITO must ensure intermediaries obtain a confirmation of understanding<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup> from vulnerable consumers who agree to purchase a recommended investment-linked product.<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup></p>",
+   "<h2>Sales quality review</h2>",
+   "<p>A licensed ITO shall establish and implement robust internal policies, procedures and controls to ensure the quality of sales and advisory practices conducted by its staff and intermediaries. Such policies, procedures and controls shall include:</p>",
+   "<ol><li>pre-issuance verification controls to identify and address potential mis-selling risks prior to policy/ takaful certificate issuance; and</li><li>post-issuance sales quality review processes to assess whether customers have received appropriate advice and understood the key features, risks and obligations associated with the product purchased.</li></ol>",
+   "<p>A licensed ITO shall ensure the pre-issuance verification controls and post-issuance sales quality review is conducted by an independent party such as a staff who is not directly or indirectly involved in the sale of the recommended insurance policy/takaful certificate.</p>",
+   "<p><em>Pre-issuance verification controls and post-issuance sales quality review</em></p>",
+   "<p>The requirements for pre-issuance verification controls are set out in paragraphs 12.4 to 12.14 of the PD whereas the requirements for post-issuance sales quality review are set out in paragraphs 12.15 to 12.19 of the PD.</p>",
+   "<p><em>Monitoring and Reporting</em></p>",
+   "<p>A licensed ITO is required to establish and implement a monitoring framework to support the oversight arrangements referred to in paragraph 7.4 of the PD and assess the effectiveness of its sales and advisory practices, including its pre-issuance verification controls, post-issuance sales quality review processes and other sales quality assurance measures. At a minimum, the monitoring framework shall include periodic reviews of the matters specified in paragraph 12.21 of the PD.</p>",
+   "<p>A licensed ITO shall submit periodic reports to its senior management on significant findings arising from the monitoring activities, including material indicators of potential mis-selling, unsuitable recommendations, poor customer understanding, or other inappropriate sales and advisory practices that may result in poor customer outcomes, emerging trends and corrective actions undertaken.</p>",
+   "<p>To ensure that the advice and recommendation given by a newly appointed intermediary is sound, the supervisor of the agent/ salaried staff shall evaluate the advice and recommendation given by the new agent/ salaried staff during his first year of appointment. The one-year period shall also apply to an agent/ salaried staff who joins another licensed ITO.</p>",
+   "<h2>Telemarketing channel controls</h2>",
+   "<p>A FSP may market insurance or takaful products and provide information on the key features, terms and conditions of such products through telemarketers. However, a FSP shall not permit telemarketers to conclude the sale of its insurance or takaful products, either on a standalone basis or as a rider, over the telephone. Instead, the FSP shall refer<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup> customers who are interested to make a purchase to an intermediary who is qualified to conduct the needs-based assessment in line with the requirements under paragraphs 9 and 10 of the PD.</p>",
+   "<p>A FSP shall ensure that telemarketing personnel provide clear, fair and not misleading disclosures to customers, including at a minimum, the information set out in paragraph 13.4 of the PD.</p>",
+   "<p>A FSP shall:</p>",
+   "<ol><li>maintain appropriate controls to ensure that its telemarketing personnel adhere to approved telemarketing scripts and disclosure requirements;</li><li>ensure that telemarketing calls relating to insurance or takaful products are recorded and retained for at least seven years;</li><li>conduct periodic reviews of recorded telemarketing calls on a risk-based approach to assess compliance with its approved scripts, disclosure requirements and telemarketing procedures; and</li><li>establish escalation procedures for material deviations from approved scripts, disclosure requirements or telemarketing procedures.</li></ol>",
+   "<p>Where deficiencies or non-compliance are identified, a FSP shall take timely remedial actions, which may include, but are not limited to: customer remediation, retraining of telemarketing personnel, enhanced supervision and monitoring, disciplinary actions, and enhancements to internal controls and procedures.</p>",
+   "<p>A FSP shall provide periodic management reporting to its senior management on the effectiveness of telemarketing controls, including information relating to: outcomes of telemarketing call reviews, identified control breaches and exceptions, customer complaints arising from telemarketing activities, and remedial actions undertaken.</p>",
+   "<h2>Close of consultation period</h2>",
+   "<p>Feedback on the PD must be submitted electronically to BNM by 31 January 2027 through this <a href=\"https://forms.cloud.microsoft/pages/responsepage.aspx?id=zQDHqiHHUUaY3beFRMlP1rfh8U0gvn5HmFCFJ1FDX6BUQjJTNFRJODdVVVlEMEFDWVkzTjIwTklKUC4u&amp;route=shorturl\" target=\"_blank\" rel=\"noopener\">link</a>.</p>",
+   "<h2>Comments</h2>",
+   "<p>FSPs, including in particular Licensed ITOs, should review their existing governance arrangements for sales and advisory practices for insurance and takaful products to ensure they remain aligned with the final PD when it is issued by BNM.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=kok-chee-kheong\">Kok Chee Kheong</a> (Consultant) and <a href=\"people.html?q=Sarah%20Aida%20binti%20Mohammad%20Ali\">Sarah Aida binti Mohammad Ali</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "This exclusion applies only where no advice or recommendation is provided by an intermediary. The PD continues to apply where staff or intermediaries use digital tools or applications to conduct customer fact-finding, needs-based assessment, product recommendation, record of advice or sales quality review."
+   },
+   {
+    "n": 2,
+    "html": "Other policy documents include, among others, the Policy Documents on Corporate Governance, Fair Treatment of Financial Consumers, Complaints Handling and, where applicable, Shariah Governance."
+   },
+   {
+    "n": 3,
+    "html": "Refer to paragraph 7.2 of the PD for further details."
+   },
+   {
+    "n": 4,
+    "html": "Refer to paragraph 7.3 of the PD for further details."
+   },
+   {
+    "n": 5,
+    "html": "Refer to paragraph 7.4 of the PD for further details."
+   },
+   {
+    "n": 6,
+    "html": "Refer to paragraph 7.5 of the PD for further details."
+   },
+   {
+    "n": 7,
+    "html": "Refer to paragraph 7.6 of the PD for further details."
+   },
+   {
+    "n": 8,
+    "html": "Refer to paragraph 8.5 and footnote 13 of the PD for examples of credible internal and external data sources."
+   },
+   {
+    "n": 9,
+    "html": "Refer to paragraph 8.7 of the PD for examples of sources of information for customer insights."
+   },
+   {
+    "n": 10,
+    "html": "A licensed ITO should refer to Appendix 1 of the PD for detailed information to be obtained from the customer."
+   },
+   {
+    "n": 11,
+    "html": "The expression &ldquo;vulnerable consumer&rdquo; is defined in the Policy Document on Fair Treatment of Financial Consumers and the requirements pertaining to such customers are set out under Principle 7 of that policy document."
+   },
+   {
+    "n": 12,
+    "html": "Refer to paragraph 11.3 of the PD for the technical requirements relating to audio or video recordings."
+   },
+   {
+    "n": 13,
+    "html": "The requirement for a confirmation of understanding is in addition to the CA."
+   },
+   {
+    "n": 14,
+    "html": "Refer to paragraphs 11.6 to 11.8 of the PD for requirements relating to the confirmation of understanding."
+   },
+   {
+    "n": 15,
+    "html": "A FSP is required to obtain the customer&rsquo;s explicit consent before referring or transferring the customer to a qualified intermediary."
+   }
+  ]
+ },
+ "securities-commission-malaysia-and-securities-and-futures-commission-of-hong-kong-announce-single-submission-arrangement-for-dual-listing-in": {
+  "slug": "securities-commission-malaysia-and-securities-and-futures-commission-of-hong-kong-announce-single-submission-arrangement-for-dual-listing-in",
+  "title": "Securities Commission Malaysia and Securities and Futures Commission of Hong Kong Announce Single Submission Arrangement for Dual Listing in Malaysia and Hong Kong",
+  "label": null,
+  "date": "2026-10-09",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Phua Pao Yii",
+    "role": "partners"
+   },
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Chong Cai Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>On 23 July 2026, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) and the Securities and Futures Commission of Hong Kong (&ldquo;<strong>SFC</strong>&rdquo;) entered into a <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=b922da08-1fa7-44ae-beb2-e439c530edd5\" target=\"_blank\" rel=\"noopener\">Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework</a> (&ldquo;<strong>MOU</strong>&rdquo;).</p>",
+   "<p>The objectives of the MOU are twofold. First, it seeks to introduce a framework for the mutual recognition and cross-listing of collective investment schemes (&ldquo;<strong>MRF Framework</strong>&rdquo;), and second, to introduce a simplified dual initial public offering (&ldquo;<strong>IPO</strong>&rdquo;) listing framework between the two jurisdictions.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>To implement the MRF Framework, the SC revised the Guidelines for the Offering, Marketing and Distribution of Foreign Funds with effect from 23 July 2026.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<h2>Single Submission Arrangement for Dual IPO</h2>",
+   "<p>Following the implementation of the MRF Framework, the SC and the SFC unveiled the simplified regulatory procedures and submission arrangements on 30 September 2026 to operationalise the simplified dual IPO listing framework set out in the MOU (&ldquo;<strong>Single Submission Arrangement</strong>&rdquo;).<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> In this regard:</p>",
+   "<ol><li>the SC has published the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=43f7edbf-df11-4e95-abbb-eb1808a5caec\" target=\"_blank\" rel=\"noopener\">Guidance for listing of Hong Kong companies on the Main Market of Bursa Malaysia Securities Berhad</a><a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=43f7edbf-df11-4e95-abbb-eb1808a5caec\" target=\"_blank\" rel=\"noopener\"> </a>(&ldquo;<strong>Guidance</strong>&rdquo;); and</li><li>the SFC has issued a <a href=\"https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=26EC59\" target=\"_blank\" rel=\"noopener\">Circular on the Single Submission Arrangement for Dual Listings in Hong Kong and Malaysia</a><a href=\"https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=26EC59\" target=\"_blank\" rel=\"noopener\">.</a></li></ol>",
+   "<p>The SC has cautioned that the Guidance provides a general summary of the key requirements as at the date of its issuance.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> It is not intended to be exhaustive and should not be regarded as a checklist or a substitute for the applicable legal and regulatory requirements.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
+   "<p>Under the Single Submission Arrangement, an applicant seeking a primary listing on either the Main Board of the Stock Exchange of Hong Kong (&ldquo;<strong>SEHK</strong>&rdquo;) or the Main Market of Bursa Malaysia Securities Berhad (&ldquo;<strong>Bursa Malaysia</strong>&rdquo;) and a simultaneous secondary listing on the other market, is only required to submit a single listing application together with a single listing document.</p>",
+   "<p>The key features of the simplified dual IPO listing framework include:</p>",
+   "<ul><li><strong>Single Listing Document:</strong> Applicants may rely on a single listing document to meet the statutory and listing requirements of both markets.</li><li><strong>Single Application Submission:</strong> Applicants seeking a simultaneous dual listing in Malaysia and Hong Kong may submit a single listing application through a centralised and coordinated process, thereby removing the burden of separate submissions in each market.</li><li><strong>Dedicated Dual-Listing Review Teams:</strong> Both regulators have established dedicated teams and communication channels to serve as direct contact points for applicants and their advisers. This ensures coordinated regulatory oversight, active case management and seamless cross-agency handling throughout the listing process.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup></li><li><strong>Coordinated Regulatory Review:</strong> The SC, SFC and the SEHK have established coordinated review processes to align timelines, thereby minimising duplication and streamlining regulatory queries to the applicants.</li></ul>",
+   "<p>The Single Submission Arrangement is expected to reduce regulatory duplication and compliance costs at the IPO application stage.</p>",
+   "<p>In summary, the submission process under the Single Submission Arrangement is as follows:</p>",
+   "<ol><li>an applicant seeking a primary listing in Hong Kong and a secondary listing in Malaysia is required to submit its listing application to the SEHK;</li><li>an applicant seeking a primary listing in Malaysia and a secondary listing in Hong Kong is required to submit its listing application to the SC;</li><li>for a primary listing in Hong Kong:</li></ol>",
+   "<ol><li>the full application materials required by the SEHK and the SC are to be submitted to the SEHK in a submission package comprising two separate clearly identified parts, one for the SEHK application materials and the other for the SC application materials;</li><li>a single prospectus, incorporating the SC&rsquo;s requirements, is to be submitted to the SEHK;</li><li>a single set of regulatory queries will be issued by the SEHK and the applicant is to submit its response to the SEHK;</li></ol>",
+   "<ol><li>for a primary listing in Malaysia:</li></ol>",
+   "<ol><li>the full application materials required by the SC and the SEHK are to be submitted to the SC in a submission package comprising two separate clearly identified parts, one for the SC application materials and the other for the SEHK application materials;</li><li>a single prospectus, incorporating the SEHK&rsquo;s requirements, is to be submitted to the SC;</li><li>a single set of regulatory queries will be issued by the SC and the applicant is to submit its response to the SC;</li></ol>",
+   "<ol><li>any application for a waiver or relief from compliance with the guidelines or listing requirements is to be submitted as part of the application materials;</li><li>where a secondary listing is sought in Malaysia, the applicant must:</li></ol>",
+   "<ol><li>comply with the Main Market Listing Requirements of Bursa Malaysia (&ldquo;<strong>MAIN LR</strong>&rdquo;) relating to a secondary listing; and</li><li>concurrently submit to the SEHK, its listing application and supporting documents for the listing and quotation of its shares on the Main Market of Bursa Malaysia as part of the SC application materials; and</li></ol>",
+   "<ol><li>where a primary listing is sought in Malaysia, the applicant must:</li></ol>",
+   "<ol><li>comply with the MAIN LR relating to a primary listing;</li><li>concurrently submit to the SC, its listing application and supporting documents for the listing and quotation of its shares on the Main Market of Bursa Malaysia.</li></ol>",
+   "<h2>Key provisions of the Guidance</h2>",
+   "<p>The salient provisions of the Guidance include the following:</p>",
+   "<p><em>Regulatory regime and regulators</em></p>",
+   "<p>An applicant is subject to Malaysia&rsquo;s corporate and capital markets regulatory framework. Key legislation, regulations and guidelines include:</p>",
+   "<ol><li>Capital Markets and Services Act 2007 (&ldquo;<strong>CMSA</strong>&rdquo;);</li><li>Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;);</li><li>Malaysian Code on Take-Overs and Mergers 2016 (&ldquo;<strong>Code</strong>&rdquo;);</li><li>Rules on Take-Overs, Mergers and Compulsory Acquisitions 2016 (&ldquo;<strong>Rules</strong>&rdquo;);</li><li>Equity Guidelines;</li><li>Prospectus Guidelines; and</li><li>MAIN LR.</li></ol>",
+   "<p>The SC is the principal regulator responsible for the regulation and supervision of Malaysia's capital markets and the administration of the applicable securities laws, whilst the Companies Commission of Malaysia and Bursa Malaysia are responsible for the administration and enforcement of the CA 2016 and the MAIN LR, respectively.</p>",
+   "<p><em>Comparable jurisdiction</em></p>",
+   "<p>A foreign corporation seeking a listing on Bursa Malaysia must be incorporated in a jurisdiction where the legal and regulatory framework provides standards that are broadly equivalent to those applicable in Malaysia, particularly in relation to:</p>",
+   "<ol><li>corporate governance;</li><li>protection of shareholders and minority interests; and</li><li>regulation of take-overs and mergers.</li></ol>",
+   "<p>Where the laws and regulations applicable to the applicant do not provide standards equivalent to those required in Malaysia, the SC may consider the listing application if the equivalent standards can be achieved through amendments to the applicant&rsquo;s constituent documents or other appropriate measures.</p>",
+   "<p>The applicant must obtain all necessary approvals, consents or clearances from the relevant authorities, where required, prior to submitting its listing application to the SC.</p>",
+   "<p>The applicant must comply with all applicable Malaysian laws, regulations and restrictions relating to dealings with specified persons and restricted jurisdictions, including any directions issued by Bank Negara Malaysia (&ldquo;<strong>BNM</strong>&rdquo;) from time to time.</p>",
+   "<p>Where compliance is required under both the Malaysian and Hong Kong regulatory frameworks, the more stringent requirement would apply unless otherwise specified by the relevant regulator or exchange. Notwithstanding this, the SC may, upon application, grant an exemption from, or a variation to, the requirements under its guidelines if the SC is satisfied that such variation is not contrary to the intended purpose of the relevant provisions in the guidelines or there are mitigating factors which justify such exemption or variation.</p>",
+   "<p><em>Eligibility and suitability for listing</em></p>",
+   "<p>The applicant must comply with the eligibility requirements prescribed under the Equity Guidelines, the MAIN LR, and all other applicable Malaysian laws and regulations. The applicant and its advisers are encouraged to engage with the SC at an early stage and consult the SC prior to the submission of a listing application.</p>",
+   "<p>Notwithstanding the applicant&rsquo;s compliance with the applicable requirements, the SC may refuse a listing application where it considers that the applicant or its business is not suitable for listing or where the proposed listing is contrary to the public interest.</p>",
+   "<p><em>Registration as a foreign company</em></p>",
+   "<p>The applicant must also be registered as a foreign company under the CA 2016 prior to its listing on Bursa Malaysia. It must maintain its registration and comply with all applicable continuing obligations under the CA 2016 throughout its listing.</p>",
+   "<p><em>Corporate and shareholding structure</em></p>",
+   "<p>The share capital structure of the applicant must comply with applicable Malaysian laws and regulatory requirements. Bearer form securities or securities that confer ownership by possession are not eligible for listing on Bursa Malaysia.</p>",
+   "<p>The applicant must not have a shareholding structure that results in disproportionate voting rights, including through dual-class shares, weighted voting rights or similar arrangements, as such structures are not permitted under the CA 2016.</p>",
+   "<p><em>Representative in Malaysia</em></p>",
+   "<p>The applicant must maintain a registered office in Malaysia and appoint a duly authorised resident representative to receive communications, notices and regulatory correspondence on its behalf, and to facilitate compliance with applicable Malaysian laws and regulatory requirements.</p>",
+   "<p><em>Securities registration and transfer arrangements</em></p>",
+   "<p>An applicant must establish and maintain appropriate arrangements for the registration, transfer and administration of securities in Malaysia, including maintaining a branch register that is open for inspection by its Malaysian shareholders.</p>",
+   "<p>The applicant must also clearly disclose the following in the prospectus:</p>",
+   "<ol><li>the fungibility of its securities between Malaysia and Hong Kong;</li><li>the procedures for transferring securities between Bursa Malaysia Depository Sdn Bhd and Hong Kong&rsquo;s Central Clearing and Settlement System (CCASS);</li><li>any restrictions on the deposit, withdrawal, or transfer of securities between Malaysia and Hong Kong; and</li><li>the rights, interests, and protections afforded to investors under such arrangements.</li></ol>",
+   "<p><em>Board composition and corporate governance</em></p>",
+   "<p>The applicant must comply with the corporate governance requirements prescribed under the CMSA, the Equity Guidelines and the MAIN LR, including making the requisite corporate governance disclosures and reporting on the application of the principles and practices set out in the Malaysian Code on Corporate Governance (&ldquo;<strong>MCCG</strong>&rdquo;).</p>",
+   "<p>The applicant must adopt and maintain a fit and proper policy governing the appointment and re-election of directors, and ensure that all directors satisfy the applicable fit and proper criteria and eligibility requirements.</p>",
+   "<p>The board of directors must be constituted in accordance with the MAIN LR, including the requirements relating to board independence and gender diversity. In particular, the board must comprise at least two independent directors or one third of the board, whichever is higher, and at least one woman director.<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup></p>",
+   "<p>The applicant must also comply with the following director residency requirements:</p>",
+   "<ol><li>where its operations are entirely or predominantly Malaysian-based, a majority of its directors must have their principal or only place of residence within Malaysia; and</li><li>where its operations are entirely or predominantly foreign-based, at least two independent directors whose principal or only place of residence is within Malaysia, of whom at least one must be a member of the applicant&rsquo;s audit committee.</li></ol>",
+   "<p>The nominating committee and audit committee must be constituted in accordance with the composition requirements prescribed under the MAIN LR.</p>",
+   "<p><em>Public spread and Bumiputera Equity Requirements</em></p>",
+   "<p>The applicant must comply with any applicable foreign ownership restrictions, equity participation requirements and licensing conditions imposed under Malaysian laws or by the relevant sector regulators.</p>",
+   "<p>The applicant must satisfy the minimum public shareholding spread requirements prescribed by Bursa Malaysia. Where applicable, the applicant must also comply with any Bumiputera equity participation requirements imposed by the SC<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup> <sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>.</p>",
+   "<p><em>Financial reporting and audit requirements</em></p>",
+   "<p>The applicant must prepare its financial statements in accordance with the approved accounting standards under the Financial Reporting Act 1997 and ensure that its financial statements are audited in accordance with the auditing and financial reporting standards accepted by the SC and Bursa Malaysia.</p>",
+   "<p>The applicant must appoint an external auditor and ensure that its financial statements are audited by an auditor registered or recognised by the Audit Oversight Board (AOB) of the SC.</p>",
+   "<p><em>Shareholder protection standard</em></p>",
+   "<p>Unless otherwise determined by the SC, compliance by an applicant incorporated in Hong Kong with the shareholder protection requirements under its Home Jurisdiction Standards will generally be regarded as providing shareholder protection standards that are substantially equivalent to those applicable in Malaysia. Nevertheless, the SC may, on a case-by-case basis, impose such conditions or additional measures as it considers necessary based on the circumstances of the applicant.</p>",
+   "<p>Where the Home Jurisdiction Standards do not provide shareholder protection that is substantially equivalent to the shareholder protection standards in Malaysia, or where such protection may be modified, limited or overridden by the applicant&rsquo;s constituent documents, or where any change results in the Home Jurisdiction Standards no longer providing shareholder protection standards that are substantially equivalent to the standards applicable in Malaysia, the applicant must immediately notify the SC and address the relevant differences through amendments to its constituent documents or other appropriate measures.</p>",
+   "<p><em>Compliance with Malaysian Code on Take-Overs and Mergers</em></p>",
+   "<p>The applicant is required to demonstrate that the Home Jurisdiction Standards accord an equivalent level of protection to offeree shareholders as those provided under the CMSA, the Malaysian Take-Over Code<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup>, the Code and the Rules (collectively, &ldquo;<strong>Malaysian TOM Requirements</strong>&rdquo;).</p>",
+   "<p>The applicant must disclose any material difference between the Home Jurisdiction Standards and the Malaysian TOM Requirements.</p>",
+   "<p>The differences between the Malaysian TOM Requirements and the provisions of the SFC&rsquo;s Codes on Takeovers and Mergers and Share Buy-backs are set out in Appendix I of the Guidance.</p>",
+   "<p><em>Compliance with BNM&rsquo;s Foreign Exchange Policy</em></p>",
+   "<p>The applicant must comply with all applicable requirements under the Foreign Exchange Policy Notices issued by BNM.</p>",
+   "<p><em>Specific requirements for secondary listing</em></p>",
+   "<p>An applicant seeking a secondary listing on the Main Market of Bursa Malaysia must comply with the following requirements, subject to such additional requirements, modifications or exceptions as may be prescribed by the SC:</p>",
+   "<ol><li>the applicant must already have a primary listing on the Main Board of the SEHK and be in full compliance with the listing rules of SEHK;</li><li>the applicant must have at least two directors whose principal or only place of residence is within Malaysia; and</li><li>at least one of the Malaysian resident directors must be a member of the applicant&rsquo;s audit committee.</li></ol>",
+   "<p>The applicant is exempt from the application and reporting requirements of the MCCG, as long as it maintains full compliance with the primary listing rules and corporate governance framework of its home jurisdiction.</p>",
+   "<p>The applicant may apply for a waiver from compliance with any part of Division 2 of Part VI of the CMSA on Take-overs, Mergers and Compulsory Acquisitions, the Code and the Rules on such terms and conditions as may be imposed by the SC.<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></p>",
+   "<h2>Amendments to SC Guidelines</h2>",
+   "<p>To operationalise the Single Submission Arrangement and the simplified dual IPO listing framework, the SC has on 30 September 2026 amended the following guidelines:</p>",
+   "<ul><li>Guidelines on Submission of Corporate and Capital Market Product Proposals &ndash; a summary of the amendments can be accessed <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=a72fe979-4b7b-4d27-a762-7aa239f45db3\" target=\"_blank\" rel=\"noopener\">here</a>;</li><li>Prospectus Guidelines - a summary of the amendments can be accessed <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=5c316850-5cc3-4ae0-8310-447f633d1cdf\" target=\"_blank\" rel=\"noopener\">here</a>;</li><li>Equity Guidelines - a summary of the amendments can be accessed <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=f9221458-0de4-4bfd-90d7-db391ab0a9f5\" target=\"_blank\" rel=\"noopener\">here</a>; and</li><li>Licensing Handbook - a summary of the amendments can be accessed <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=670e4fb1-3d59-4c78-bcd5-76cd5622b35c\" target=\"_blank\" rel=\"noopener\">here</a>.</li></ul>",
+   "<h2>Comments</h2>",
+   "<p>It is hoped that the initiatives under the MOU will add more vibrancy and depth to the Malaysian capital market and serve as an impetus for the SC to enter into similar arrangements with capital market regulators in other jurisdictions.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=phua-pao-yii\">Phua Pao Yii</a> (Partner), <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Chong%20Cai%20Yi\">Chong Cai Yi</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our Alert on the salient terms of the MOU can be accessed <u><a href=\"alert.html?a=malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "Our summary on the main amendments to Guidelines for the Offering, Marketing and Distribution of Foreign Funds can be accessed <u><a href=\"alert.html?a=securities-commission-malaysia-issues-revised-guidelines-for-the-offering-marketing-and-distribution-of-foreign-funds\">here</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "The SC&rsquo;s media release can be accessed <u><a href=\"https://www.sc.com.my/resources/media/media-release/sc-hong-kong-sfc-announce-single-submission-arrangement-to-streamline-simultaneous-listings-in-malaysia-and-hong-kong\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 4,
+    "html": "Paragraph 6 of the Guidance."
+   },
+   {
+    "n": 5,
+    "html": "Paragraph 7 of the Guidance."
+   },
+   {
+    "n": 6,
+    "html": "The SC&rsquo;s dedicated team for Malaysia-Hong Kong dual listing may be contacted at <u><a href=\"mailto:HK-Malaysia-duallistings@seccom.com.my\">HK-Malaysia-duallistings@seccom.com.my</a></u> while the SFC&rsquo;s team may be contacted at <u><a href=\"mailto:HK-Malaysia-duallistings@sfc.hk\">HK-Malaysia-duallistings@sfc.hk</a></u>."
+   },
+   {
+    "n": 7,
+    "html": "The applicant is encouraged to have at least 30% women directors on its board, consistent with the recommendation under the MCCG."
+   },
+   {
+    "n": 8,
+    "html": "For further information in relation to Bumiputera equity requirements, please refer to the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=03ee3c81-a970-458f-b01c-2dc1b885da9f\" target=\"_blank\" rel=\"noopener\">FAQ on Bumiputera Equity Requirement for Public Listed Companies</a> and Paragraph 1 of Appendix III of the Guidance."
+   },
+   {
+    "n": 9,
+    "html": "An applicant with predominantly foreign-based operations may be exempted from the Bumiputera equity requirements."
+   },
+   {
+    "n": 10,
+    "html": "The Malaysian Take-Over Code has been superseded by the Code and the Rules."
+   },
+   {
+    "n": 11,
+    "html": "Refer to Appendix II of the Guidance for further information in relation to a waiver application."
+   }
+  ]
+ },
+ "malaysian-government-launches-the-human-rights-due-diligence-guide-for-businesses-in-malaysia": {
+  "slug": "malaysian-government-launches-the-human-rights-due-diligence-guide-for-businesses-in-malaysia",
+  "title": "Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia",
+  "label": null,
+  "date": "2026-10-08",
+  "topic": "Employment",
+  "practice": "Employment Law",
+  "authors": [
+   {
+    "name": "Teng Wei Hun",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The <a href=\"https://strapi.bheuu.gov.my/uploads/FINAL_HRDD_GUIDE_2026_BHEUU_80803b7a07.pdf\" target=\"_blank\" rel=\"noopener\">Human Rights Due Diligence Guide for Businesses in Malaysia</a> (&ldquo;<strong>Guide</strong>&rdquo;) was launched by Minister in the Prime Minister&rsquo;s Department (Law and Institutional Reform), Dato&rsquo; Sri Azalina Othman Said, on 7 October 2026 during the National Conference On Business and Human Rights 2026.</p>",
+   "<p>The Guide is intended to help Malaysian businesses, regardless of size or industry, understand and progressively implement human rights due diligence (&ldquo;<strong>HRDD</strong>&rdquo;) in their operations and business relationships.</p>",
+   "<p>The Guide is one of the initiatives under Malaysia's National Action Plan on Business and Human Rights (NAPBHR) 2025-2030, and draws on internationally recognised standards, including the United Nations Guiding Principles on Business and Human Rights (UNGPs), the OECD Guidelines for Multinational Enterprises on Responsible Business Conduct, the OECD Due Diligence Guidance for Responsible Business Conduct, and relevant International Labour Organization (ILO) standards.</p>",
+   "<p>Business activities, whether through direct operations, products, services or business relationships, can affect the rights and well-being of workers, consumers, communities and other individuals. The Guide positions HRDD as a practical, risk-based process for identifying and addressing these impacts before they escalate into harm, disputes or reputational damage.</p>",
+   "<p>According to the Guide, businesses are expected to build on existing systems, such as human resources policies, occupational safety and health frameworks, procurement processes, risk management systems, and grievance mechanisms, rather than create parallel structures.</p>",
+   "<h2>The six-steps of HRDD</h2>",
+   "<p>In line with the UNGPs and OECD Due Diligence Guidance for Responsible Business, the Guide provides six interconnected steps that businesses can apply as an ongoing process. The steps are summarised below:</p>",
+   "<p>Step 1: <em>Embed Human Rights Commitment into Policies and Management</em></p>",
+   "<p>Businesses should secure senior leadership commitment and assign responsibility for human rights to an appropriate function, then develop or strengthen a human rights policy that expresses a clear commitment, defines its scope, and sets out the business's approach to prevention, remediation and grievance handling. The policy should be communicated to employees, suppliers and other stakeholders and integrated into day-to-day decision-making, and should be periodically reviewed and updated in light of feedback and changing risks.</p>",
+   "<p>Step 2: <em>Identify and Assess Human Rights Risks and Impacts</em></p>",
+   "<p>Businesses should map their operations, business relationships and the individuals or groups who may be affected, then identify actual and potential impacts across areas such as forced labour, child labour, discrimination, safety, wages and working hours, engaging affected rightsholders (individuals whose human rights may be affected by a business&rsquo;s activities, products or services) where appropriate. Identified impacts should be assessed and prioritised by severity and likelihood, and the business should determine whether it causes, contributes to, or is directly linked to each impact, since this shapes the appropriate response under Step 3.</p>",
+   "<p>Step 3: <em>Take Action to Prevent, Mitigate and Address Impacts</em></p>",
+   "<p>Businesses should integrate the findings from Step 2 into relevant policies, procedures and decisions, such as supplier contracts, procurement practices and recruitment and safety standards, and take reasonable steps to prevent or mitigate potential impacts. Where an actual adverse impact has occurred, the business should act according to its level of involvement, whether by ceasing its own conduct or using leverage over a business partner, and should ensure workers and other stakeholders have access to an effective operational-level grievance mechanism.</p>",
+   "<p>Step 4: <em>Track Implementation and Results</em></p>",
+   "<p>Businesses should set simple, relevant indicators linked to the risks identified and actions taken, and collect both quantitative data and qualitative feedback from affected workers and stakeholders to assess whether a response is actually working. Where an action proves ineffective or only partially effective, the business should adjust its approach, which may include strengthening supplier engagement, revising internal practices, or developing further corrective measures as part of a continuous improvement cycle.</p>",
+   "<p>Step 5: <em>Communicate How Impacts are Addressed</em></p>",
+   "<p>Businesses should communicate relevant information, such as their human rights commitments, significant risks identified, actions taken, and access to grievance mechanisms, through channels proportionate to their size and context, including sustainability reports, company websites or direct employee and supplier communications. Communication should be accessible and meaningful to its intended audience.</p>",
+   "<p>Step 6: <em>Provide for or Cooperate in Remediation when Appropriate</em></p>",
+   "<p>Where an actual adverse impact has caused harm, businesses should determine whether remediation is required based on their involvement, and should engage affected persons to understand the harm suffered and the remedy they consider appropriate. Appropriate remediation may take the form of restitution, compensation, rehabilitation, apology, corrective action or guarantees of non-repetition, and should be implemented, monitored and used to draw lessons that prevent similar impacts from recurring.</p>",
+   "<p>These steps are not meant to be completed once and shelved. Businesses are expected to reassess their human rights risks regularly, particularly where there are changes to operations, workforce, business relationships or the broader operating environment.</p>",
+   "<h2>HRDD Self-Assessment Checklist and Policy Templates</h2>",
+   "<p>The Guide also provides a sample HRDD self-assessment checklist, policy templates and sample action plan which may be useful for businesses intending to conduct their own assessment.</p>",
+   "<h2>Commentary</h2>",
+   "<p>While the Guide is not law, its release is welcomed as it provides some guidance to employers and business owners on the process and underlying principles of conducting HRDD.</p>",
+   "<p>Although lacking in prescriptive obligations for businesses to comply with, the Guide signals the Malaysian Government&rsquo;s expectation of businesses, across all sizes and sectors, to progressively move beyond baseline legal compliance towards a more structured approach to identifying and addressing human rights risks in their operations and value chains.</p>",
+   "<p>Additionally, businesses with regional or international footprints should be mindful of parallel developments, including supply chain and sustainability due diligence requirements in other jurisdictions, which may impose more stringent and prescriptive obligations on Malaysian suppliers and subsidiaries wherein failure to comply may attract sanctions from the relevant foreign authorities.</p>",
+   "<p>Businesses that begin reviewing their existing policies and processes against the six-step HRDD provided in the Guide now will be better positioned to respond as these expectations, whether from regulators, customers, investors or business partners, continue to develop. Early identification of human rights risks will minimise supply chain disruptions, risks to reputational damage and disputes.</p>",
+   "<p><em>Article by <a href=\"people.html?q=Teng%20Wei%20Hun\">Teng Wei Hun</a> (Senior Associate) of the Employment Law Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-gazetted-update": {
+  "slug": "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-gazetted-update",
+  "title": "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 Gazetted (Update)",
+  "label": null,
+  "date": "2026-10-08",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>The Communications and Multimedia (Amendment) Act 2026 and Malaysian Communications and Multimedia Commission (Amendment) Act 2026 were gazetted on 7 October 2026. Both Amendment Acts will come into operation on a date to be appointed by the Minister of Communications.</p>",
+   "<p>Our article on the salient features of the Amendment Acts can be accessed <a href=\"alert.html?a=amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-passed-by-dewan-rak\">here</a>.</p>",
+   "<p><em>For further information, please contact <a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong>Charmayne Ong</strong> </a>(Partner), <a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong>Natalie Lim</strong></a> (Partner) and <a href=\"profile.html?p=jillian-chia-yan-ping\"><strong>Jillian Chia</strong></a> (Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "public-consultation-paper-on-artificial-intelligence-and-personal-data-protection-framework": {
+  "slug": "public-consultation-paper-on-artificial-intelligence-and-personal-data-protection-framework",
+  "title": "Public Consultation Paper on Artificial Intelligence and Personal Data Protection Framework",
+  "label": null,
+  "date": "2026-10-07",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>The Department of Personal Data Protection (&ldquo;<strong>JPDP</strong>&rdquo;) issued its <a href=\"https://www.pdp.gov.my/ppdpv1/wp-content/uploads/2026/10/Public_Consultation_Paper_No_1_2026_Personal_Data_Protection_Framework.pdf\" target=\"_blank\" rel=\"noopener\">Public Consultation Paper No. 1/2026</a> (&ldquo;<strong>PCP</strong>&rdquo;) on 5 October 2026 to seek feedback from the public on the proposed development of the Artificial Intelligence (&ldquo;<strong>AI</strong>&rdquo;) and Personal Data Protection Framework (&ldquo;<strong>the proposed Framework</strong>&rdquo;).</p>",
+   "<p>The rapid advancement of AI technologies, automation, data analytics, Internet of Things (IOT), cloud computing and General-Purpose AI Models has increased the use of personal data across various sectors, creating opportunities for innovation and productivity while raising challenges relating to confidentiality and privacy compliance.</p>",
+   "<p>JPDP has accordingly put forward the proposed Framework as a primary reference document to (i) clarify the roles and obligations of data controllers and data processors under the Personal Data Protection Act 2010 (&ldquo;<strong>PDPA</strong>&rdquo;); (ii) outline best practices for personal data processing across AI models; (iii) strengthen data governance by enhancing accountability, transparency, technical security, risk management, and the protection of data subjects&rsquo; rights throughout the AI lifecycle.</p>",
+   "<p>In developing the proposed Framework, JPDP has taken into account international regulatory developments, including AI legislation by the European Union, AI governance principles from the Organisation for Economic Co-operation and Development (OECD), and guidelines, frameworks and advisories on AI issued by overseas personal data protection authorities in Hong Kong, the Philippines, Singapore and the United Kingdom.</p>",
+   "<p>The PCP seeks to gather public views and feedback regarding aspects that will be or should be addressed in the proposed Framework.</p>",
+   "<p>The proposed Framework is structured according to the AI system lifecycle and comprises 10 parts, summarised as follows:</p>",
+   "<ul><li><strong>Part A (Introduction)</strong>: Sets out the background, purpose and scope of application of the proposed Framework under the PDPA for the processing of personal data through AI systems.</li><li><strong>Part B (Key Definitions and Concepts)</strong>: Introduces definitions and AI-specific concepts used in the proposed Framework, including \"AI system\", \"AI service provider\", \"General-Purpose AI Model\", \"Anonymisation\", \"De-identification\" and \"Pseudonymisation\".</li><li><strong>Part C (Legal Basis)</strong>: Confirms that the use of AI systems does not create a separate legal basis for processing personal data, and addresses lawful collection and use, notice to data subjects, consent-based processing, processing of sensitive personal data, and processing without consent or under available exemptions.</li><li><strong>Part D (Development and Testing)</strong>: Sets requirements for data collection, preparation, development, testing and validation, including addressing foreseeable issues and material errors before deployment.</li><li><strong>Part E (Deployment and Operation)</strong>: Governs the deployment, operational use, ongoing monitoring, modification, retraining and continued use, and retirement and decommissioning of AI systems that process personal data.</li><li><strong>Part F (Procurement and External AI)</strong>: Requires due diligence on AI service providers, clear allocation of roles and responsibilities (including whether a provider acts as a data processor or third party), and governs cross-border processing and transfer of personal data and ongoing oversight of external AI systems and service providers.</li><li><strong>Part G (Data Subject Rights)</strong>: Sets out how the rights of access, correction, withdrawal of consent and data portability apply to personal data processed through AI systems, and requires data controllers to facilitate these rights.</li><li><strong>Part H (Safeguards and Fairness)</strong>: Establishes fairness obligations against biased or discriminatory outcomes, technical security safeguards, personal data breach management (including notification under section 12B of the PDPA), and accuracy and data integrity requirements.</li><li><strong>Part I (Governance and Risk Management)</strong>: Requires governance arrangements, internal policies and training, periodic review, a risk-based approach including Data Protection Impact Assessments where appropriate, and transparency of AI-related processing.</li><li><strong>Part J (Documentation and Audit)</strong>: Mandates documentation and record-keeping across the AI system lifecycle, periodic review and audit, the ability to demonstrate compliance to the Personal Data Protection Commissioner on request, and continued oversight of external providers and AI systems.</li></ul>",
+   "<p>Interested parties and members of the public may submit their views and feedback on the PCP to JPDP by <strong>23 October 2026</strong> via the following channels:</p>",
+   "<ul><li><a href=\"https://upc.mpc.gov.my/view-consultation/296\" target=\"_blank\" rel=\"noopener\">Unified Public Consultation Platform (UPC)</a>; or</li><li><a href=\"https://forms.gle/GKfBZXgGZUevgWa79\" target=\"_blank\" rel=\"noopener\">Official Google Form</a>.</li></ul>",
+   "<h2>Comments</h2>",
+   "<p>In an age of increasingly rapid adoption of AI by business owners, the PCP and the eventual introduction of the governing framework are timely as they will provide guidance to stakeholders on key issues that have to be addressed in dealing with personal data when adopting AI.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a><em> (Head/Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner) and </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner) of the Personal Data Protection Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "the-malaysian-anti-corruption-commission-establishes-five-pillars-to-combat-corruption": {
+  "slug": "the-malaysian-anti-corruption-commission-establishes-five-pillars-to-combat-corruption",
+  "title": "The Malaysian Anti-Corruption Commission Establishes Five Pillars to Combat Corruption",
+  "label": null,
+  "date": "2026-10-05",
+  "topic": "Regulatory & Compliance",
+  "practice": "White Collar Crimes",
+  "authors": [
+   {
+    "name": "Lim Koon Huan",
+    "role": "partners"
+   },
+   {
+    "name": "Manshan Singh",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>At a recent interview in conjunction with the 59<sup>th</sup> anniversary of the Malaysian Anti-Corruption Commission (&ldquo;<strong>MACC</strong>&rdquo;), the Chief Commissioner Datuk Seri Abd Halim bin Aman announced that five pillars will guide the MACC&rsquo;s administration and direction in its ongoing fight against the scourge of corruption in Malaysia.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>The five pillars are:</p>",
+   "<p>First Pillar &ndash; Integrity</p>",
+   "<p>Second Pillar &ndash; Fair Enforcement</p>",
+   "<p>Third Pillar &ndash; Proactive Prevention</p>",
+   "<p>Fourth Pillar &ndash; Greater Use of Technology</p>",
+   "<p>Fifth Pillar &ndash; Public Trust.</p>",
+   "<p>Datuk Seri Abd Halim elaborated that the First Pillar, namely Integrity, is the main bulwark in the fight against corruption and cannot be compromised whether in decision-making, conducting investigations or carrying out daily responsibilities. This means that the MACC would act against corruption regardless of rank, position or background of those investigated. The same standards of integrity would be expected from the MACC&rsquo;s officers.</p>",
+   "<p>The Second Pillar, i.e. Fair Enforcement, means that enforcement must be grounded in the law, evidence and principles of justice, and without fear, favour or influence from vested interests.</p>",
+   "<p>According to the MACC Chief Commissioner, the Third Pillar &ndash; Proactive Intervention - reflects the MACC&rsquo;s push to identify systemic weaknesses and close loopholes before they develop into more serious corruption and cause greater losses. The Third Pillar would include strengthening public education and awareness, as well as examining practices, systems and procedures in public bodies to identify weaknesses that could be manipulated for corrupt purposes.</p>",
+   "<p>Technology and transparency form the Fourth Pillar, whereby the MACC will expand the use of digital technology, data analytics and artificial intelligence (AI) to strengthen its operational capabilities. Datuk Seri Abd Halim added that the combination of these tools could allow investigators to process large volumes of information faster, identify anomalies, trace financial flows and uncover connections that might be difficult to detect through conventional methods.</p>",
+   "<p>The MACC Chief Commissioner stressed that Public Trust is the fifth and ultimately, crucial pillar, &ldquo;<em>Trust cannot be demanded. It has to be built through action, performance, integrity and consistency</em>&rdquo;,</p>",
+   "<p>Datuk Seri Abd Halim added that for the current year, the MACC had identified four enforcement priorities: government procurement, enforcement, public funds, special government allocations and government revenue. He added that these areas were selected as they involved substantial sums of money as well as powers and responsibilities entrusted to certain stakeholders. Any corruption, abuse of power or leakage in these areas would ultimately affect the public.</p>",
+   "<p>During the interview, the MACC Chief Commissioner also disclosed some interesting statistics for January to August 2026 in relation to the discharge of the MACC&rsquo;s functions, including the following:</p>",
+   "<ul><li>5,239 pieces of information received</li><li>842 investigation papers opened</li><li>803 arrests, of which:</li></ul>",
+   "<ul><li>311 involved civil servants</li><li>352 involved receiving bribes</li><li>78 involved giving bribes</li><li>278 involved false claims</li><li>62 involved abuse of position</li><li>12 involved money laundering</li><li>21 involved other offences</li></ul>",
+   "<p>The outline of the five guiding pillars for the MACC is a welcomed announcement by Datuk Seri Abd Halim who assumed the role of Malaysia&rsquo;s top graft buster upon the retirement of Tan Sri Azam Baki in May 2026.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=lim-koon-huan\">Lim Koon Huan</a> (Partner) and <a href=\"profile.html?p=manshan-singh\">Manshan Singh</a> (Partner) of the White Collar Crimes Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The news report of the interview with Datuk Seri Abd Halim bin Aman can be accessed <u><a href=\"https://www.nst.com.my/news/nation/2026/10/1545088/five-pillars-steer-macc-it-enters-sixth-decade\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   }
+  ]
+ },
+ "amendments-to-employment-insurance-system-legislation-come-into-operation-on-1-october-2026": {
+  "slug": "amendments-to-employment-insurance-system-legislation-come-into-operation-on-1-october-2026",
+  "title": "Amendments to Employment Insurance System Legislation come into operation on 1 October 2026",
+  "label": null,
+  "date": "2026-10-01",
+  "topic": "Employment",
+  "practice": "Employment Law",
+  "authors": [
+   {
+    "name": "Teng Wei Hun",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The Employment Insurance System (Amendment) Act 2026 (&ldquo;<strong>Amendment Act</strong>&rdquo;) comes into operation on 1 October 2026 except for Section 11 of the Amendment Act which only comes into operation on 2 January 2027.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> Section 11 of the Amendment Act introduces the new Sections 45A to 45H in the principal Act, which is now renamed as the &ldquo;<em>Employment Insurance System and Employment Services Act 2017</em>&rdquo;.</p>",
+   "<p>In response to concerns raised by industry stakeholders on the substantial fine to be imposed on employers who fail to notify the Social Security Organisation (&ldquo;<strong>SOCSO</strong>&rdquo;) of job vacancies or newly created positions within seven days, the revised Section 45F provides a reduced fine as follows:</p>",
+   "<ol><li>For the first offence, a fine not exceeding RM1,000;</li><li>For the second offence, a fine of not exceeding RM3,000;</li><li>For the third or subsequent offence, a fine of not exceeding RM5,000.</li></ol>",
+   "<p>Our previous article that provides a summary of the salient provisions of the Amendment Act (while it was a Parliamentary Bill) can be accessed <a href=\"https://www.skrine.com/insights/alerts/november-2025/employment-insurance-system-amendment-bill-2025-ex\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p>Pursuant to the Employment Insurance System (Benefit and Re-Employment Placement Programme) (Amendment) Regulations 2026<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>Amendment Regulations</strong>&rdquo;) which also comes into operation on 1 October 2026, the Employment Insurance System (Benefit and Re-Employment Placement Programme) Regulations 2018<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> have been renamed as the &ldquo;<em>Employment Insurance System and Employment Services (Benefit and Re-Employment Placement Programme) Regulations 2018</em>&rdquo;. The principal amendments introduced under the Amendment Regulations are new provisions for submission of claims for mobility assistance allowance and a new form known as &ldquo;SIPF 1A&rdquo; for this new category of claim.</p>",
+   "<h2>Comment</h2>",
+   "<p>Employers should take note of the requirement under the law, which takes effect from 2 January 2027, to notify SOCSO of job vacancies or newly created positions within the stipulated timeline as failure to do so will attract fines.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Teng%20Wei%20Hun\">Teng Wei Hun</a> (Senior Associate) of the Employment Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzQwNTM4L1BVQiAzOTFfMjAyNi5wZGZ8OWZkYTcxN2FlODA4NjRlOTk5YmVkNDY3MTJhOGQ4ODgzNmFiNDQwZWUwMDY1NzJlNjdhMjM5YzdjOThmNjkxMw%3D%3D\" target=\"_blank\" rel=\"noopener\">P.U. (B) 391/2026</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "<u><a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzQwNTAyL1BVQSAzNDZfMjAyNi5wZGZ8ZDNmN2VmYjE5Zjk1ZWIyYzRlMjhkZWZmZTNlOGIyYmQzNjdhMDgyZjZlMmFkZDlkODYwMWQyMDg0YzIyYzQ4ZQ%3D%3D\" target=\"_blank\" rel=\"noopener\">P.U. (A) 346/2026</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "P.U. (A) 354/2018."
+   }
+  ]
+ },
+ "function-over-form-high-court-rules-on-the-proper-approach-to-tariff-classification": {
+  "slug": "function-over-form-high-court-rules-on-the-proper-approach-to-tariff-classification",
+  "title": "Function Over Form: High Court Rules on the Proper Approach to Tariff Classification",
+  "label": null,
+  "date": "2026-09-30",
+  "topic": "Competition & Trade",
+  "practice": "Trade and Customs",
+  "authors": [
+   {
+    "name": "Lim Koon Huan",
+    "role": "partners"
+   },
+   {
+    "name": "Manshan Singh",
+    "role": "partners"
+   },
+   {
+    "name": "Ho Pui Yan",
+    "role": "associates"
+   },
+   {
+    "name": "Lim Shu Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Key Takeaways</strong> A tariff heading that is specific only as to a good&rsquo;s physical design and mechanism does not automatically prevail, under GRI 3(a), over a competing heading that is equally specific as to its intended purpose and function. Where such a tie arises, classification must ultimately be resolved by reference to the good&rsquo;s essential character under GRI 3(b), assessed by its predominant function and intended use, and not by physical design features alone. A physical or mechanical feature that is merely incidental to a good&rsquo;s function should not be elevated over its essential character &ndash; to do so would reduce classification to a mere exercise in mechanical description.</td></tr></tbody></table></div>",
+   "<h2>Introduction</h2>",
+   "<p>The classification of goods under the correct tariff code is far from a mechanical exercise. Under the Customs Duties Order 2025, goods are classified according to the General Rules for the Interpretation of the Harmonized System (&ldquo;<strong>GRI</strong>&rdquo;), a set of six rules derived from the International Convention on the Harmonized Commodity Description and Coding System<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>. The GRI are applied strictly in sequence: resort to any one rule is only permissible where the rules preceding it have failed to resolve the classification.</p>",
+   "<p>The first rule, GRI 1, provides the starting point for classification. It requires classification to be determined according to the terms of the headings and any relevant Section or Chapter Notes. This is where most straightforward classifications end. GRI 2 addresses goods which are presented in an incomplete or unfinished state, as well as goods consisting of mixtures or combinations of materials or substances. GRI 3 is engaged where goods are <em>prima facie</em> classifiable under two or more headings and operates in three descending steps:</p>",
+   "<ol><li>First, under GRI 3(a), the heading providing the most specific description is preferred over headings providing a more general description;</li><li>If this does not resolve classification, GRI 3(b) requires classification according to the material or component which gives the goods their essential character, particularly in the case of mixtures, composite goods and retail sets; and</li><li>Finally, where neither GRI 3(a) nor GRI 3(b) resolves the matter, GRI 3(c) requires classification under the heading which occurs last in numerical order among those equally meriting consideration.</li></ol>",
+   "<p>A recurring difficulty in applying GRI 3(a) is that goods often satisfy more than one heading for different reasons &ndash; one heading may describe their physical form, while another may describe their function or intended use. Which of these, if either, is the &ldquo;most specific&rdquo; description? This question came before the High Court in <strong><em>Jindar Sdn Bhd v Director General of Customs, Royal Malaysian Customs Department &amp; Anor</em> </strong>[2025] 8 AMR 343 (&ldquo;<strong><em>Jindar</em></strong>&rdquo;), an appeal under Section 141W of the Customs Act 1967 concerning the classification of imported crawler tractors.</p>",
+   "<p>In a decision with implications well beyond the tractors in question, the learned High Court Judge Wong Siong Tung held that a heading which is specific only as to the goods&rsquo; physical design and mechanism does not, for that reason alone, prevail over a competing heading that is equally specific as to the goods&rsquo; intended purpose and function. Where such a tie arises, the High Court Judge held that classification must ultimately be resolved by reference to the essential character of the goods under GRI 3(b), assessed by their function and predominant use, rather than by design features alone.</p>",
+   "<h2>What did the High Court decide in <em>Jindar</em>?</h2>",
+   "<p>The Appellant, Jindar Sdn Bhd, imported two crawler tractors manufactured and designed for agricultural use. The tractors had, prior to importation, been certified by the exporting country, Thailand, as agricultural tractors under the ASEAN Trade in Goods Agreement.</p>",
+   "<p>Notwithstanding this, the 1<sup>st</sup> Respondent, the Director General of Customs, classified the tractors under tariff code 8701.30.0000 (\"<strong>track-laying tractors</strong>\") pursuant to the Customs Duties Order 2017<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>, attracting a 5% import duty, on the basis that the tractors moved on tracks rather than on wheels. The Customs Appeal Tribunal upheld this classification, and the Appellant appealed to the High Court, contending that the tractors ought to be classified under tariff codes 8701.91.1000 and 8701.92.1000 (\"<strong>agricultural tractors</strong>\"), which are exempt from duty.</p>",
+   "<p>Before the High Court, the Respondents&rsquo; case was that GRI 3(a) required the most specific description to prevail, and that &ldquo;track-laying tractors&rdquo; was the more specific description because it precisely matched the tractors&rsquo; physical design and mechanism. On the Respondents&rsquo; submission, the tractors&rsquo; intended agricultural use was irrelevant as there was no ambiguity as to the correct classification based on physical design alone. The Appellant, on the other hand, maintained that the track system is a mere physical characteristic of the tractors, and that classification must follow the essential function and intended agricultural use of the tractors.</p>",
+   "<p>Working through the GRI in sequence, the High Court Judge found that GRI 1 could not resolve the classification, since the wording of both competing subheadings was capable of covering the tractors. GRI 2 was also inapplicable, as the tractors are complete machines. As such, this left GRI 3 to be considered.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>Applying GRI 3(a), the High Court Judge rejected the Respondents&rsquo; submission that &ldquo;track-laying tractors&rdquo; was the more specific description. In His Lordship&rsquo;s view, the two competing subheadings were equally specific: &ldquo;track-laying tractors&rdquo; was specific as to the tractors&rsquo; physical design and mechanism, whereas &ldquo;agricultural tractors&rdquo; was equally specific as to the tractors&rsquo; intended purpose and function.</p>",
+   "<p>The analysis accordingly proceeded to GRI 3(b), where the High Court considered which characteristic imparted the essential character of the tractors. In this regard, the High Court Judge held that the application of GRI 3(b) must be guided primarily by the function and predominant use of the tractors, rather than by their design features alone. To hold otherwise, the High Court Judge observed, would elevate form over substance, reducing classification to a mere exercise in mechanical description<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>.</p>",
+   "<p>On the facts, the High Court Judge found that the tractors were manufactured and intended for agricultural purposes. Their track system was no more than a design feature intended to improve traction on soil and did not alter their essential identity as agricultural machinery. Accordingly, the High Court Judge held that the 1<sup>st</sup> Respondent had erred in law by wrongly elevating a secondary attribute of the tractors, namely their mode of movement by tracks, over their essential agricultural purpose.</p>",
+   "<p>The High Court Judge went on to observe, in the alternative, that even if genuine uncertainty remained as to the tractors&rsquo; essential character under GRI 3(b), GRI 3(c) would still point to the same outcome, since the \"agricultural tractors\" subheadings occur later in numerical order than the \"track-laying tractors\" subheading.</p>",
+   "<p>On this basis, the High Court allowed the Appellant&rsquo;s appeal, holding that the tractors ought properly to have been classified as &ldquo;agricultural tractors&rdquo; under tariff codes 8701.91.1000 and 8701.92.1000.</p>",
+   "<h2>Conclusion</h2>",
+   "<p>The decision in <strong><em>Jindar</em></strong> is a significant clarification of how GRI 3(a) and GRI 3(b) operate in practice, and appears to be the first reported Malaysian decision on the sequential, step-by-step approach to be taken in applying the GRI. It confirms that a subheading is not to be treated as &ldquo;more specific&rdquo;, and thereby automatically prevailing, simply because it matches the physical design or mechanism of the goods in question. A competing subheading that is equally specific as to the goods&rsquo; intended function stands on the same footing, and the tie between them cannot be resolved by GRI 3(a) alone. The classifying authority must move on to GRI 3(b) and resolve the matter by reference to the essential character of the goods, assessed by their predominant function and intended use.</p>",
+   "<p>For importers, the practical significance of the decision lies in the evidential weight it places on marketing materials, design intent and actual end-use in determining the proper classification of goods, wherever physical design and intended function compete as bases for classifying them under more than one tariff heading.</p>",
+   "<p>It should be noted that the High Court Judge&rsquo;s decision in <strong><em>Jindar</em></strong> is currently under appeal before the Court of Appeal. It will be interesting to see how the Malaysian appellate courts interpret the application of GRI 3(a) and GRI 3(b), bearing in mind the significance of such a decision for future classification disputes involving goods with both distinct physical characteristics and specific functional purposes.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=lim-koon-huan\">Lim Koon Huan</a> (Partner), <a href=\"profile.html?p=manshan-singh\">Manshan Singh</a> (Partner), <a href=\"people.html?q=Ho%20Pui%20Yan\">Ho Pui Yan</a> (Associate) and <a href=\"people.html?q=Lim%20Shu%20Yi\">Lim Shu Yi</a> (Associate) of the Trade and Customs Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Paragraph 4(1) and the Second Schedule of the Customs Duties Order 2025."
+   },
+   {
+    "n": 2,
+    "html": "The Customs Duties Order 2017 [P.U.(A) 5/2017], which was in force at the material time, has since been revoked and replaced by the Customs Duties Order 2022 [P.U.(A) 114/2022] with effect from 1 June 2022, which was itself subsequently revoked and replaced by the Customs Duties Order 2025 [P.U.(A) 384/2025] with effect from 1 November 2025. This does not affect the substance of the decision, as the GRI remain the same under each Customs Duties Order."
+   },
+   {
+    "n": 3,
+    "html": "The High Court referred to <strong><em>Loblaws Companies Ltd v Canada (Border Services Agency, President)</em></strong> [2011] CITT No. 68 (para 17); <strong><em>Sigvaris Corporation v President of the Canada Border Services Agency</em></strong> [2009] CITT No. 3 (para 14); and <strong><em>Kawasaki Motors Europe NV v Inspecteur van de Belastingdienst/ Douane</em></strong> [2016] All ER (D) 138 (Oct) as authorities for the adoption of a structured and sequential approach to applying the GRI."
+   },
+   {
+    "n": 4,
+    "html": "The learned Judge cited <strong><em>Customs and Excise Commissioners v Mechanical Services (Trailer Engineers) Ltd</em></strong> [1979] 1 WLR 305 in support of this principle of law."
+   }
+  ]
+ },
+ "court-of-appeal-absence-of-statutory-framework-precludes-the-recognition-of-nuptial-agreements-in-malaysia": {
+  "slug": "court-of-appeal-absence-of-statutory-framework-precludes-the-recognition-of-nuptial-agreements-in-malaysia",
+  "title": "Court of Appeal: Absence of Statutory Framework Precludes the Recognition of Nuptial Agreements in Malaysia",
+  "label": null,
+  "date": "2026-09-29",
+  "topic": "Dispute Resolution",
+  "practice": "Family Law",
+  "authors": [
+   {
+    "name": "Trevor Jason Mark Padasian",
+    "role": "partners"
+   },
+   {
+    "name": "Isabelle Chip Oi-Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The case of <strong><em>HCL v PTL &amp; Anor </em></strong>[2026] 8 CLJ 675 established a legal precedent regarding the current unenforceability of nuptial agreements in Malaysia. The decision is significant for its interpretation of Section 56 of the Law Reform (Marriage and Divorce) Act 1976 (&ldquo;<strong>LRMDA 1976</strong>&rdquo;), which contemplates the making of rules of court to enable parties to refer matrimonial agreements to the Court.</p>",
+   "<h2>Facts</h2>",
+   "<p>The Appellant Wife (&ldquo;<strong>Appellant</strong>&rdquo;<strong>)</strong> and the 1<sup>st</sup> Respondent Husband (&ldquo;<strong>1<sup>st</sup> Respondent</strong>&rdquo;) married on 12 July 1997 and had five children together, in addition to the Appellant&rsquo;s daughter from a previous marriage. Less than a month after the marriage, they entered into a post-nuptial agreement on 9 August 1997 (&ldquo;<strong>Agreement</strong>&rdquo;). Notably, the Agreement provided for spousal and child maintenance and contained a clause allowing the 1<sup>st</sup> Respondent to maintain at least one mistress during the marriage. Following the irretrievable breakdown of the marriage, and on grounds that included an allegation of the 1<sup>st</sup> Respondent&rsquo;s adultery with the 2<sup>nd</sup> Respondent, the Appellant commenced divorce proceedings in January 2021.</p>",
+   "<p>The High Court dissolved the marriage and held that the Agreement was valid and binding. Both sides appealed.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The Court of Appeal found that the High Court&rsquo;s decision was generally not plainly wrong, save in respect of three matters:</p>",
+   "<ol><li>the validity and enforceability of the Agreement (&ldquo;<strong>Issue 1</strong>&rdquo;);</li><li>the percentage of the Appellant's entitlement to certain company shares (&ldquo;<strong>Issue 2</strong>&rdquo;); and</li><li>the treatment of shares in companies acquired by the 1<sup>st</sup> Respondent before the marriage (&ldquo;<strong>Issue 3</strong>&rdquo;).</li></ol>",
+   "<h2><em>Issue 1: Whether the post-nuptial Agreement was valid and enforceable</em></h2>",
+   "<p><strong>Section 56 </strong>of the<strong> LRMDA 1976</strong> provides that rules of court may be made to allow any party to a marriage to refer any agreement relating to, arising from or connected with proceedings for divorce which are contemplated or have commenced, to the court for a review of their reasonableness, and for the issuance of an appropriate direction on the enforceability and the effect of the agreement. However, the Court observed that neither the <strong>Divorce and Matrimonial Proceedings Rules 1980 </strong>nor the present <strong>Rules of Court 2012</strong> contain provisions regulating agreements contemplated under <strong>Section 56 </strong>of the<strong> LRMDA 1976.</strong></p>",
+   "<p>The Court of Appeal held that the legislative intention underlying <strong>Section 56 </strong>of the<strong> LRMDA 1976 </strong>could not be fully implemented until the necessary rules were promulgated. A complete procedural mechanism is needed for the Court to properly scrutinise, evaluate or endorse such agreements.</p>",
+   "<p>The Court of Appeal held that the word <strong>&ldquo;may&rdquo;</strong> in <strong>Section 56 </strong>of the<strong> LRMDA 1976</strong> has a permissive or mandatory effect. It relied on the observations of Lee Swee Seng J (now FCJ) in <strong><em>Maya Maju (M) Sdn Bhd v Putrajaya Homes Sdn Bhd</em></strong> [2018] CLJU 1245, where His Lordship explained that although \"may\" is generally permissive, it can become mandatory when the option is exercised.</p>",
+   "<p>As such, the Court concluded that until rules are enacted pursuant to <strong>Section 56 </strong>of the<strong> LRMDA 1976</strong>, pre-nuptial and post-nuptial agreements ought not to be regarded as valid, admissible and enforceable for matrimonial proceedings under the <strong>LRMDA 1976</strong>.</p>",
+   "<p>Notably, the Court of Appeal&rsquo;s finding on the invalidity of the Agreement did not disturb the decree of divorce issued by the High Court. The trial judge&rsquo;s independent finding that the marriage had broken down irretrievably due to irreconcilable differences was sufficient, on its own, to sustain the divorce order.</p>",
+   "<h2><em>Issue 2: Whether the Appellant was entitled to 25% or 20% of the shares in the companies owned by the 1<sup>st</sup> Respondent</em></h2>",
+   "<p>The second issue concerned the percentage of the Appellant&rsquo;s entitlement to shares in companies owned by the 1<sup>st</sup> Respondent. The High Court had initially pronounced orally that the Appellant was entitled to 25% of the shares but subsequently recorded her entitlement as 20% in the final order without explanation.</p>",
+   "<p>The Court of Appeal held that this was a mistake which ought to be rectified.</p>",
+   "<h2><em>Issue 3: Whether the Appellant was entitled to a share in the companies acquired by the 1<sup>st</sup> Respondent before the marriage</em></h2>",
+   "<p>The third issue arose from the 1<sup>st</sup> Respondent&rsquo;s cross-appeal concerning shares in two companies. The High Court had ordered that 25% of the shares in these companies be transferred to the Appellant. However, the Court of Appeal found that the companies had been acquired by the 1<sup>st</sup> Respondent before the marriage.</p>",
+   "<p>The Court referred to <strong>Section 76(5)</strong> of the <strong>LRMDA 1976</strong>, which treats premarital assets as matrimonial assets where they have been substantially improved during the marriage by the other spouse or through joint efforts. As the statutory requirement was not satisfied, the High Court&rsquo;s order transferring 25% of those shares to the Appellant was erroneous.</p>",
+   "<p>The Court of Appeal allowed the appeal in part and allowed the cross-appeal, varying the High Court&rsquo;s decision to reflect its decision on Issues 2 and 3 above.</p>",
+   "<h2>Comments</h2>",
+   "<p>The Court of Appeal&rsquo;s decision, subject to an appeal to the Federal Court, if any, clarifies the current legal position in Malaysia on nuptial agreements.</p>",
+   "<p>While the earlier High Court decision in <strong><em>Lim Thian Kiat v Teresa Haesook Lim Nee Teresa Haesook</em></strong> [1997] 5 CLJ 358 upheld a post-nuptial deed because it was entered into voluntarily and with legal advice, this recent Court of Appeal ruling significantly shifts the legal focus. It moves away from whether a matrimonial agreement is voluntarily entered into, fair or reasonable on its facts and instead identifies a fundamental procedural barrier, i.e. the absence of statutory procedural rules to facilitate the consideration and recognition of such agreements.</p>",
+   "<p>Certain quarters in Malaysian society may point out that certain foreign jurisdictions, such as England, recognise nuptial agreements<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>, and Singapore gives weight to nuptial agreements<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>, and argue that recognising nuptial agreements respects autonomy and provides financial certainty that can protect marital stability. However, unless and until the procedural hurdles outlined by the Court of Appeal in this case are overcome, the legal position in Malaysia is that nuptial agreements are generally unenforceable for the purposes of divorce proceedings.</p>",
+   "<p>As <strong>Section 56</strong> of the <strong>LRMDA 1976</strong> applies to agreements which relate to, arise from or are connected with proceedings for divorce which are contemplated or have commenced, an interesting question which the Court of Appeal was not required to address in this case is whether a nuptial agreement entered into voluntarily by the parties would be enforceable when the agreement is entered into voluntarily without any intention to divorce in the first place. Significantly, <strong>Section 56</strong> is worded from the perspective of the parties who are allowed to refer any nuptial agreement to the Family Court for review or the issuance of an appropriate direction on the enforceability and the effect of the agreement. However, it arguably does not expressly negative any of the High Court&rsquo;s statutory powers or powers under its inherent jurisdiction.</p>",
+   "<p>Further, <strong>Section 47 </strong>of the<strong> LRMDA 1976</strong> permits the Family Court in Malaysia to apply the principles of law which are conformable to the principles of the High Court of Justice in England. In respect of the phrase &ldquo;<em>conformable to the principles on which the High Court of Justice in England</em>&rdquo;, the High Court case of <strong><em>Ananda Dharmalingam v Chantella Honeybee Sargon</em></strong> [2006] 6 MLJ 179 explains that <strong>Section 47 </strong>of the<strong> LRMDA 1976</strong> provides for the importation of English principles when the Family Court decides matrimonial cases in Malaysia<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>. This, coupled with its inherent jurisdiction, may arguably be the basis for our Family Court to review and if necessary enforce a nuptial agreement entered into voluntarily by the parties. Indeed, <strong>Section 56 </strong>of the<strong> LRMDA 1976</strong> arguably does not and cannot provide a basis for excluding English matrimonial law principles. However, in view of the Court of Appeal&rsquo;s decision in this case, it is unlikely that this view would find acceptance by the Malaysian Courts.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=trevor-jason-mark-padasian\">Trevor Jason Mark Padasian</a> (Partner) and <a href=\"people.html?q=Isabelle%20Chip%20Oi-Yi\">Isabelle Chip Oi-Yi </a>(Associate) of the Family Law Practice of Skrine. </em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The High Court&rsquo;s decision is reported in <strong><em>HCL v PTL &amp; Anor</em></strong> [2024] 5 CLJ 117."
+   },
+   {
+    "n": 2,
+    "html": "See <strong><em>Radmacher (formerly Granatino) v Granatino</em></strong> [2010] UKSC 42; <strong><em>M v M (Pre-nuptial Agreement) </em></strong>[2002] 1 FLR 654; <em>K v K</em> [2003] 1 FLR 120."
+   },
+   {
+    "n": 3,
+    "html": "See <strong><em>Surindar Singh v Sita Jaswant Kaur</em></strong> [2014] SGCA 37 and <strong><em>TQ v TR and Another Appeal</em></strong> [2009] SGCA 6."
+   },
+   {
+    "n": 4,
+    "html": "Paragraph 15 of the grounds of judgment."
+   }
+  ]
+ },
+ "expiry-review-of-anti-dumping-duties-on-imports-of-cold-rolled-coils-of-alloy-and-non-alloy-steel-originating-or-exported-from-the-peoples-r": {
+  "slug": "expiry-review-of-anti-dumping-duties-on-imports-of-cold-rolled-coils-of-alloy-and-non-alloy-steel-originating-or-exported-from-the-peoples-r",
+  "title": "Expiry Review of Anti-Dumping Duties on Imports of Cold Rolled Coils of Alloy and Non-Alloy Steel Originating or Exported from The People’s Republic of China",
+  "label": null,
+  "date": "2026-09-28",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 25 September 2026, the Government of Malaysia initiated an expiry review investigation on imports of Cold Rolled Coils of Alloy and Non-Alloy Steel of a thickness between 0.20 millimetres to 2.60 millimetres and width between 700 millimetres to 1,300 millimetres excluding tin mill black plate and imported for the purpose of automotive end-usage of all grades and specifications, classified under the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature 7209.15.0000, 7209.16.1000, 7209.16.9000, 7209.17.1000, 7209.17.9000, 7209.18.9900, 7225.50.1000 and 7225.50.9000<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>subject merchandise</strong>&rdquo;) originating or exported from the People&rsquo;s Republic of China (&ldquo;<strong>relevant country</strong>&rdquo;).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The existing anti-dumping duties imposed on the subject merchandise under the Customs (Anti-Dumping Duties) (Administrative Review) (No. 2) Order 2026<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> originating or exported from the relevant country range from 35.89% to 42.08% and have effect from 15 January 2026 to 8 October 2026.</p>",
+   "<p>The Petition was filed by Mycron Steel CRC Sdn Bhd (&ldquo;<strong>Petitioner</strong>&rdquo;), a domestic producer of the subject merchandise, on behalf of the Malaysian industry.</p>",
+   "<p>The Petitioner has stated that that the request of expiry review is based, among others, on the grounds that:</p>",
+   "<ol><li>the termination of the anti-dumping duties currently in force would be likely to lead to a continuation or recurrence of dumping and injury to the Malaysian Industry; and</li><li>the Petitioner has presented sufficient evidence of the dumping and injury to the Malaysian industry and the causal link between the imports of the subject merchandise with the alleged injury suffered by the domestic industry in Malaysia.</li></ol>",
+   "<p>All interested parties who wish to participate in the anti-dumping duties investigation may contact the Ministry of Investment, Trade and Industry (MITI) in writing to request for a copy of the questionnaire by 12 October 2026 and return the same by 26 October 2026 (being 15 and 30 days respectively from 25 September 2026, the date of the publication of the gazette notification of the initiation of the anti-dumping investigation).</p>",
+   "<p><em>Please contact (Partner), </em><a href=\"profile.html?p=manshan-singh\"><strong><em>Mr. Manshan Singh</em></strong></a><em> (Partner), </em><a href=\"people.html?q=Ho%20Pui%20Yan\"><strong><em>Ms. Ho Pui Yan</em></strong></a> <em>(Associate) or </em><a href=\"people.html?q=Lim%20Shu%20Yi\"><strong><em>Ms. Lim Shu Yi</em></strong></a><em> (Associate) of our Anti-Dumping and Trade Remedies Group for further information.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "It is to be noted that the Notice of Initiation states that the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature stated therein are provided only for information and have no binding effect on the classification of the subject merchandise."
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://lom.agc.gov.my/act-view.php?a=dHlwZT1wdWImbGFuZ3VhZ2U9Qkkmbm89UC5VLiAoQikgMzgxLzIwMjZ8YzU4MTU3Mjc2Njg1NTM0OWE5OWFhNjBkZDQ1OGUyMjFiMzFiOTEzOTA1ZjQ4MGVjNjJiZGE4NDYzODhmZTJlMw==\" target=\"_blank\" rel=\"noopener\">P.U.(B) 381/2026.</a>"
+   },
+   {
+    "n": 3,
+    "html": "<a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flom.agc.gov.my%2FprocessFile.php%3Ftoken%3DaHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zMzA1MTE4L1BVQSAyNF8yMDI2LnBkZnw5OTliY2Y1NjM0YTIyZWJhNTM4OTlmZGY3MGRiOGFiZjRlNDQzMDNmNDExNzk0OWY2N2M4YzhkZDAyMjI0ODE0&amp;data=05%7C02%7Csaiful.yazid%40skrine.com%7C63f6ee4a79534314740208df1d48fc32%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639261871476539426%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=QOme0zEiP36qL%2FT3V8YLZVeMSCUt3LOLx9tCzSOAYg0%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">P.U.(A) 24/2026</a>."
+   }
+  ]
+ },
+ "public-consultation-on-the-proposed-enhancements-to-the-communications-and-multimedia-licensing-regulations-2000": {
+  "slug": "public-consultation-on-the-proposed-enhancements-to-the-communications-and-multimedia-licensing-regulations-2000",
+  "title": "Public Consultation on the Proposed Enhancements to the Communications and Multimedia (Licensing) Regulations 2000",
+  "label": null,
+  "date": "2026-09-25",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [],
+  "body": [
+   "<p>On 21 September 2026, the Malaysian Communications and Multimedia Commission (&ldquo;<strong>MCMC</strong>&rdquo;) issued a Public Consultation Paper (&ldquo;<strong>PCP</strong>&rdquo;) to seek input on the proposed enhancements to the Communications and Multimedia (Licensing) Regulations 2000 (&ldquo;<strong>Licensing Regulations</strong>&rdquo;), which operationalise key aspects of the licensing framework under the Communications and Multimedia Act 1998 (&ldquo;<strong>CMA</strong>&rdquo;).</p>",
+   "<p>The proposed enhancements have been divided under 3 themes. We set out below an overview of the salient points discussed in the PCP:</p>",
+   "<h2>Theme 1: Alignment with the CMA</h2>",
+   "<h2>Renewal of Individual Licences</h2>",
+   "<p>The PCP proposes amending Regulation 11 of the Licensing Regulations to extend the deadline for submitting an individual licence renewal application from 60 days to six months before licence expiry, aligning the Licensing Regulations with the amended Section 34(1) of the CMA which requires renewal applications to be submitted at least six months before the licence expires.</p>",
+   "<h2>Deemed Licensing Framework</h2>",
+   "<p>The Licensing Regulations currently do not set out the requirements and obligations applicable to deemed licensees under the deeming mechanism in Section 46A of the CMA. The PCP proposes introducing a provision expressly requiring deemed licensees to provide the following to MCMC:</p>",
+   "<ol><li>details of the company and its business;</li><li>descriptions of the relevant facilities, services or applications;</li><li>details of their local representative and proof of appointment; and</li><li>such other information as may be required by MCMC.</li></ol>",
+   "<p>The provision will also clarify that deemed licensees are not subject to the registration fee requirements applicable to class licensees that register voluntarily.</p>",
+   "<p>It is to be noted that PCP does not provide any indication of the proposed new fees or rate of increase to be imposed.</p>",
+   "<h2>Theme 2: Licence Fee Framework Review</h2>",
+   "<p>The PCP proposes a review of fees for the following frameworks:</p>",
+   "<ol><li><strong>Individual Licence Fee Framework</strong>: A uniform increase to the fees listed under Table A of the First Schedule of the Licensing Regulations, save for the approval and application fees, considering the recent revision to the annual individual licence fee.</li><li><strong>Class Licence Fee Framework</strong>: A uniform increase to the fees listed under the Second Schedule of the Licensing Regulations, save for the registration fee, which will be split into two categories &ndash; Network Facilities Provider, Network Service Provider and Content Applications Service Provider class licences will be subject to a common registration fee, whereas Applications Service Provider class licences will be subject to a separate and higher fee due to their direct interface with end-users.</li><li><strong>Regulatory Fee Framework</strong>: Introduction of a regulatory fee framework applicable to class licensees operating from outside Malaysia. The proposed mechanism will enable the Minister of Communications to prescribe regulatory fees based on the level of regulatory oversight required and other relevant considerations.</li></ol>",
+   "<h2>Theme 3: Licensing Framework Modernisation and Updates</h2>",
+   "<h2>Modernisation of Licensing Definitions</h2>",
+   "<p>The PCP proposes updating selected definitions in Regulation 2 of the Licensing Regulations, including the removal of references to obsolete technologies, legacy services and outdated terminology, such as:</p>",
+   "<ol><li>&ldquo;<em>audiotext hosting service</em>&rdquo; &ndash; removing the reference to 600 short codes;</li><li>&ldquo;<em>Internet access service</em>&rdquo; &ndash; removing the references to dial-up connectivity and direct connection technology;</li><li>&ldquo;<em>messaging service</em>&rdquo; &ndash; substituting &ldquo;multimedia form&rdquo; with &ldquo;any form&rdquo;;</li><li>&ldquo;<em>public cellular service</em>&rdquo; &ndash; revising the definition to reflect current mobile technologies by allowing voice and data services to be provided either together or separately; and</li><li>&ldquo;<em>public switched data service</em>&rdquo; &ndash; removing the references to telegram, telex, ISDN and ATM services, with the definitions of these terms also to be removed.</li></ol>",
+   "<h2>Network Security Requirements</h2>",
+   "<p>The PCP proposes including compliance with relevant network security requirements as a standard licence condition applicable to all individual and class licensees, regardless of licence category. At present, this condition is imposed through special licence conditions attached to newly issued and renewed licences.</p>",
+   "<h2>Alignment with other Legislative Updates</h2>",
+   "<p>The PCP proposes amending Regulation 33A of the Licensing Regulations to extend the period for individual licensees to submit their audited accounts to MCMC from three months to six months after the end of their financial year, to align with the reporting and filing requirements under the Companies Act 2016.</p>",
+   "<h2>Comments</h2>",
+   "<p>The PCP comprises 10 questions, including general questions on respondents&rsquo; profiles, their assessment of the existing Licensing Regulations, and questions inviting views on the proposed enhancements under each of the three themes set out above. The deadline for submitting feedback on the PCP is 12.00pm on 20 October 2026. Interested parties are advised to take note of this deadline and submit any feedback by then.</p>",
+   "<p>The PCP can be accessed <a href=\"https://upc.mpc.gov.my/view-consultation/295\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner), and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a><em> (Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "contract-law-reform-in-malaysia-important-developments-for-the-commercial-sector-part-i": {
+  "slug": "contract-law-reform-in-malaysia-important-developments-for-the-commercial-sector-part-i",
+  "title": "Contract Law Reform in Malaysia: Important Developments for the Commercial Sector – Part I",
+  "label": null,
+  "date": "2026-09-23",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p><em>This article is the first of our <strong>Contract Law Reform in Malaysia</strong> series where we will examine the rationale and effects of changes that are proposed to be made to the Malaysian contract law regime, and in particular, the effects on the conduct of commercial transactions in Malaysia.</em></p>",
+   "<p>The Malaysian government is undertaking a legislative programme to modernise our laws for commerce and business. As part of that effort, the Committee for the Review and Reform of Contract Law (&ldquo;<strong>CRRCL</strong>&rdquo;) was established, chaired by the Honourable Justice of the Federal Court, Dato&rsquo; Seri Vazeer Alam bin Mydin Meera. The CRRCL&rsquo;s final report, titled the &lsquo;<strong>Final Report on the Review and Reform of Contract Law in Malaysia</strong>&rsquo; (the &ldquo;<strong>Report</strong>&rdquo;),<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> was published on 11 June 2026<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> and announced by Datuk Seri Azalina Othman Said, the Minister in the Prime Minister&rsquo;s Department for Law and Institutional Reform, to the Dewan Rakyat on 30 June 2026.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>The Report proposes substantial amendments to the <strong>Contracts Act 1950</strong> (&ldquo;<strong>CA 1950</strong>&rdquo;) and puts forward two new Bills &ndash; the <strong>Contracts (Rights of Third Parties) Bill</strong> and the <strong>Agency Bill</strong>.</p>",
+   "<h2>Significant Reforms to the Contracts Act 1950</h2>",
+   "<p>The CRRCL has proposed reforms for a wide range of provisions in the CA 1950. The proposed amendments we set out below are particularly noteworthy and significant.</p>",
+   "<p><em>Changes to Factors that Vitiate Free Consent</em></p>",
+   "<p>First, the proposed amendments to <strong>sections 14 </strong>and <strong>15</strong> seek to replace &lsquo;<strong><em>coercion</em></strong>&rsquo; with the concept of <em>&lsquo;<strong>duress</strong>&rsquo;</em>. &lsquo;Coercion&rsquo;, under the current regime, is relatively narrow in that it is limited to the commission of acts (or threats to commit acts) prohibited by the Penal Code, as well as the unlawful detaining of (or threat to detain) property. The concept of &lsquo;duress&rsquo; that is sought to be introduced would recognise a broader range of unlawful acts and illegitimate pressures, including economic pressures, which may induce or compel a party to contract.</p>",
+   "<p>Second, the CRRCL has proposed a new <strong>section 16A</strong> that introduces &lsquo;<strong><em>unconscionable dealing</em></strong>&rsquo; as a ground that vitiates consent. What constitutes &lsquo;unconscionability&rsquo; is to be assessed on a case-by-case basis, based on considerations such as the bargaining strength of parties, the reasonableness of any conditions imposed, the price or value of comparable goods or services, and the use of unfair tactics by a party.</p>",
+   "<p>Third, the CRRCL has proposed amendments to <strong>section 21</strong> such that a mutual mistake of fact essential to the agreement would not void the agreement if the mistake of fact was the subject of a warranty by one of the parties to the agreement. This new limitation is said to ensure that parties who have expressly or impliedly warranted a fact cannot later avoid the contract on the basis of mutual mistake, consistent with commercial expectations and fairness in contractual dealings.</p>",
+   "<p><em>Saving Agreements with an Element of Unlawfulness that is Severable</em></p>",
+   "<p>The proposed amendments to <strong>section 25</strong> would make express that an agreement with any part of its consideration or object unlawful would not on its own render the entire agreement void and unenforceable. If the unlawful part can be clearly separated from the lawful part(s) of the agreement, the latter would survive.</p>",
+   "<p><em>Removing the Rule in Stilk v Myrick &amp; Foakes v Beer</em></p>",
+   "<p>A new <strong>section 26A</strong> seeks to provide that a promise to perform a pre-existing contractual obligation, whether wholly or in part, is capable of being consideration for an agreement to vary a contract.</p>",
+   "<p>The proposed amendment would mark a departure from the general rule under common law, as enunciated in the seminal decisions of <em>Stilk v Myrick</em><sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> and <em>Foakes v Beer,</em><sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> that an agreement to vary an existing contract requires fresh consideration to be valid and enforceable. This rule was recently affirmed by the Malaysian Federal Court in <em>Kuala Dimensi Sdn Bhd v Port Kelang Authority</em>.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> The proposed section 26A, if enacted, would have the effect of reversing the effect of the Federal Court&rsquo;s decision<em>.</em></p>",
+   "<p><em>Clarifying the Ambit of the Right to Restrain Trade of Another</em></p>",
+   "<p><strong>Section 28</strong> governs agreements which seek to restrain another party from exercising a lawful profession, trade or business of any kind. The proposed amendments seek to clarify how a permissible constraint on the manner of trade is to be properly construed and enforced.</p>",
+   "<p>The proposed reforms permit the imposition of limited restraints which are reasonable, proportionate and necessary to protect the legitimate interests of parties, including by reference to duration, geographical area, and the scope of activities sought to be restricted.</p>",
+   "<p><em>Paving the Way for Permissible Time Limits to Enforce Rights</em></p>",
+   "<p>The proposed amendment to <strong>section 29</strong> would remove the prohibition against time limits to enforce contractual rights through legal proceedings. This proposal recognises that in modern practice, commercial parties often negotiate and agree to truncated timelines for legal action. It remains to be seen how this provision, if amended, will interact with applicable statutory limitation periods.</p>",
+   "<p><em>Streamlining Claims on Agreed Damages Clauses</em></p>",
+   "<p><strong>Section 75 </strong>which relates to agreed damages clauses, or liquidated ascertained damages clauses, has also received attention<strong>.</strong> The proposed amendment clarifies that the innocent party to a contract can only receive &lsquo;reasonable compensation&rsquo; from the defaulting party, irrespective of the amount that has been stated in an agreed damages clause. In a departure from the Federal Court&rsquo;s decision in <em>Cubic Electronics Sdn Bhd (in liquidation) v Mars Telecommunications Sdn Bhd,</em><sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup> the proposed amendment places the burden on the innocent party (rather than the defaulting party) to prove that the compensation claimed by them is not exorbitant or disproportionate to the greatest legitimate loss suffered.</p>",
+   "<p>The amended section 75 would also expressly provide that a party who becomes entitled to forfeit a deposit may do so, provided that the amount forfeited is reasonable.</p>",
+   "<p><em>Regulating Unfair Contract Terms</em></p>",
+   "<p>An entirely new <strong>Part XI</strong> is proposed to be added to the CA 1950, establishing a dedicated statutory regime governing the use of clauses which exempt or limit liability. The provisions have been modelled on the United Kingdom&rsquo;s Unfair Contract Terms Act 1977, with modifications for the Malaysian context. The proposed regime operates in two ways.</p>",
+   "<p>First, clauses which seek to exclude liability for death or personal injury resulting from negligence (<strong>section 193(1)</strong>) and exclude liability for the supply of goods without title (<strong>section 195(1)</strong>) would be prohibited.</p>",
+   "<p>Second, other exclusions of liability would only be enforceable if they are considered reasonable. These include clauses excluding liability for loss or damage caused by negligence (<strong>section 193(2)</strong>), exclusion clauses in written standard terms of business (<strong>section 194</strong>), exclusion of liability for breach of warranties implied by the Sale of Goods Act 1957 (<strong>section 195(2)</strong>), and the exclusion of liability for misrepresentation (<strong>section 197</strong>).</p>",
+   "<h2>Extending Rights to Third Parties</h2>",
+   "<p>The <strong>Contracts (Rights of Third Parties) Bill</strong> seeks to introduce a statutory exception to the common law doctrine of privity of contract. The proposed Bill follows the regime governing third party rights from the United Kingdom and Singapore, recognising that in the modern context, parties who are intended to benefit from a contract may be persons other than the contracting parties.</p>",
+   "<p>If this Bill is enacted into law, a person who is not party to a contract (i.e. the third party) will be permitted to enforce the contract where (i) the contract expressly provides for the third party to do so and/or (ii) the contract purports to confer a benefit on the third party, unless the contracting parties&rsquo; common intention, as construed from the contract, was otherwise.</p>",
+   "<p>The Bill also proposes to assign other rights and obligations to third parties who benefit from a contract, including measures which limit the entitlement of the contracting parties to vary terms that benefit the third party as well as provisions which ensure that the third party is bound by an arbitration agreement contained in the contract in question.</p>",
+   "<h2>Unifying the Law of Agency</h2>",
+   "<p>The existing <strong>Part X </strong>of the CA 1950, which currently governs agency, is proposed to be repealed and replaced with a standalone <strong>Agency Bill</strong>. The Bill seeks to, among other things, consolidate the law of agency and the law on powers of attorney; <strong>Part II</strong> of the Bill governs the former and <strong>Part III</strong> governs the latter.</p>",
+   "<p>Of particular note is <strong>Part IV</strong> of the Bill, which seeks to address the proliferation of &lsquo;electronic agents&rsquo; and artificial intelligence, and will introduce provisions to govern contracts entered or performed through an electronic agent as well as the responsibility of the principal for the acts of an electronic agent.</p>",
+   "<p>The Agency Bill defines &lsquo;electronic agents&rsquo; as a &lsquo;<em>computer program or an artificial intelligence system or an electronic or other automated means used independently to initiate an action or respond to electronic records or performances in whole or in part, without review or action by a natural person</em>&rsquo;.</p>",
+   "<h2>Looking Ahead</h2>",
+   "<p>The publication of the Report marks an increase in momentum in the ongoing discourse and efforts to update Malaysia&rsquo;s legal framework for commerce. Whilst the proposed reforms remain subject to further review and the parliamentary process, monitoring their progress and considering their potential implications on contractual arrangements and transactions at this early stage would leave commercial parties better placed once the position is settled.</p>",
+   "<p><em>Article written by <a href=\"profile.html?p=vijay-raj\">Vijay Raj</a> (Partner), <a href=\"profile.html?p=kailash-kalaiarasu\">Kailash Kalaiarasu</a> (Partner), and <a href=\"people.html?q=Arif%20Umar%20Faruq%20bin%20Faiz\">Arif Umar Faruq bin Faiz</a> (Senior Associate). </em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Report can be accessed <u><a href=\"https://strapi.bheuu.gov.my/uploads/LAPORAN_AKHIR_KAJIAN_PEMBAHARUAN_UNDANG_UNDANG_KONTRAK_DI_MALAYSIA_f791862295.pdf\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "Datuk Seri Vazeer Alam Mydin Meera, &lsquo;Opinion: A Once-in-a-generation opportunity to modernise Malaysian contract law&rsquo; (The Edge Malaysia, 11 June 2026). Thia Article can be read <a href=\"https://theedgemalaysia.com/node/806687\" target=\"_blank\" rel=\"noopener\">here</a>."
+   },
+   {
+    "n": 3,
+    "html": "A transcript of Datuk Seri Azalina Othman Said&rsquo;s statement in the Dewan Rakyat on 30 June 2026, Standing Order 14(1)(i) of the Dewan Rakyat, can be read <a href=\"https://hansard.parlimen.gov.my/hansard/dewan-rakyat/2026-06-30\" target=\"_blank\" rel=\"noopener\">here</a>."
+   },
+   {
+    "n": 4,
+    "html": "(1809) 2 Camp 317."
+   },
+   {
+    "n": 5,
+    "html": "(1884) 9 App Cas 605."
+   },
+   {
+    "n": 6,
+    "html": "2025] 5 MLJ 238."
+   },
+   {
+    "n": 7,
+    "html": "2019] 6 MLJ 15."
+   }
+  ]
+ },
+ "enhancement-of-malaysias-cress-framework-and-introduction-of-cress-acceleration-package": {
+  "slug": "enhancement-of-malaysias-cress-framework-and-introduction-of-cress-acceleration-package",
+  "title": "Enhancement of Malaysia’s CRESS Framework and Introduction of CRESS Acceleration Package",
+  "label": null,
+  "date": "2026-09-22",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>Overview</h2>",
+   "<p>On 18 September 2026, Malaysia&rsquo;s Ministry of Energy Transition and Water Transformation (&lsquo;<strong>Ministry</strong>&rsquo;) announced upcoming structural enhancements to the Corporate Renewable Energy Supply Scheme (&lsquo;<strong>CRESS</strong>&rsquo;)<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> following feedback from industry players. These changes are intended to address procedural, commercial and technical issues faced in undertaking CRESS projects.</p>",
+   "<p>In tandem with the amendments to the CRESS framework<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>, the Ministry has also introduced the CRESS Acceleration Package to fast-track the development and deployment of new renewable energy generation capacity across the country.</p>",
+   "<h2>Proposed Enhancements to CRESS</h2>",
+   "<p>The enhancements to the CRESS framework will focus on addressing the following matters:</p>",
+   "<ul><li><strong><em>CRESS procedures and contracting structures</em></strong> Key measures include setting a minimum contract duration of 10 years for the Bilateral Energy Supply Contract (&lsquo;<strong>BESC</strong>&rsquo;) and streamlining documentation processes. The stipulation of a minimum term for the BESC will provide renewable energy developers (&lsquo;<strong>REDs</strong>&rsquo;) and their financiers with greater long-term revenue certainty, thus making CRESS projects more bankable.</li></ul>",
+   "<ul><li><strong><em>Technical requirements</em></strong> Solar photovoltaic (PV) and battery energy storage system (BESS) configurations, system operations, and access to information on grid capacity will be refined. This will give REDs clearer visibility on operational requirements.</li></ul>",
+   "<ul><li><strong><em>Determination of the System Access Charge </em></strong> Since the inception of CRESS, the System Access Charge (&ldquo;<strong>SAC</strong>&rdquo;) has been viewed as a stumbling block to the commercial viability of participation. The initial SAC was set at 25 sen/kWh (firm output) and 45 sen/kWh (non-firm output), subject to a review every three years with any revision being capped at 15%. This was subsequently revised to 20 sen/kWh (firm output) and 40 sen/kWh (non-firm output). The Ministry has committed to improving the principles for the determination of the SAC starting from the fifth regulatory period in 2028. This is aimed at establishing a transparent and reasonable cost-charging structure, as well as ensuring non-participating consumers will not unfairly bear additional system costs.</li></ul>",
+   "<p>The above enhancements will address several commercial and technical hurdles that have previously constrained the development of CRESS projects.</p>",
+   "<h2>CRESS Acceleration Package</h2>",
+   "<p>As part of the efforts to facilitate the development of CRESS projects, the Ministry has also introduced the CRESS Acceleration Package which offers the following benefits:</p>",
+   "<ul><li><strong><em>Reduced SAC </em></strong> The SAC for firm output will be reduced to 14 sen/kWh.</li></ul>",
+   "<ul><li><strong><em>Mandatory term for BESC</em></strong> A minimum 10-year term will be enforced for the BESC.</li></ul>",
+   "<p>The CRESS Acceleration Package is open to both existing REDs and corporate consumers that are registered with the Single Buyer, as well as new participants.</p>",
+   "<p>The above features of the CRESS Acceleration Package will no doubt be attractive to REDs, corporate consumers and financiers alike given the lower SAC and long-term commitment for the sale and purchase of power. However, it is pertinent to note that these benefits are subject to compliance with one condition: <strong>the project must achieve commercial operations no later than 31 December 2028</strong>. Further, the Ministry has expressly stated that applications for an extension of time will not be considered. The enforcement of such a strict timeline is intended to ensure new renewable energy generation capacity development is genuinely accelerated.</p>",
+   "<p>If a project fails to achieve commercial operations by 31 December 2028, its eligibility under the CRESS Acceleration Package will be revoked, and the prevailing baseline SAC will apply.</p>",
+   "<h2>The Increased Potential of CRESS</h2>",
+   "<p>These enhancements, as well as the introduction of the CRESS Acceleration Package, strongly highlight the critical role of CRESS in driving Malaysia&rsquo;s energy transition journey. A surge in market activity is expected in the coming months as REDs and corporate consumers expedite efforts to execute project agreements and secure access to the grid ahead of the 31 December 2028 deadline.</p>",
+   "<p><em>For enquiries in relation to CRESS, please contact </em><a href=\"profile.html?p=richard-khoo-boo-hin\"><strong><em>Richard Khoo</em></strong></a><em> and </em><a href=\"profile.html?p=rachel-chiah\"><strong><em>Rachel Chiah</em></strong></a><em>, Partners of the Energy Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Ministry&rsquo;s media statement is available <u><a href=\"https://www.petra.gov.my/uploads/content-downloads/file_20260918154027.pdf\" target=\"_blank\" rel=\"noopener\"><strong>here</strong></a></u>."
+   },
+   {
+    "n": 2,
+    "html": "Our earlier Alerts on CRESS are available <u><a href=\"https://www.skrine.com/insights/alerts/january-2026-1/energy-commission-issues-updated-guidelines-for-ma\" target=\"_blank\" rel=\"noopener\"><strong>here</strong></a></u> and <u><a href=\"https://www.skrine.com/insights/alerts/september-2024/cress-guidelines-regulatory-framework-and-requirem\" target=\"_blank\" rel=\"noopener\"><strong>here</strong></a></u>."
+   }
+  ]
+ },
  "malaysias-cross-border-insolvency-act-2026-comes-into-operation": {
   "slug": "malaysias-cross-border-insolvency-act-2026-comes-into-operation",
   "title": "Malaysia’s Cross-Border Insolvency Act 2026 Comes into Operation",
@@ -772,6 +3449,3251 @@ window.SKRINE_ALERTS_FULL = {
    "<p>The new framework is a significant development in Malaysia&#39;s restructuring and insolvency landscape. Foreign representatives now have a statutory route to seek recognition and relief in Malaysia, Malaysian creditors benefit from express safeguards, and the courts have clear powers to facilitate cooperation and coordination in insolvencies spanning multiple jurisdictions.</p>",
    "<p>Attention will now turn to the first recognition applications under the Act and the development of Malaysia&rsquo;s cross-border insolvency jurisprudence.</p>",
    "<p><em>Article written by <a href=\"people.html\">Sharon Chong</a> (Partner) and <a href=\"people.html\">Charmaine Lionel</a> (Associate) of the Restructuring and Insolvency Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "delegate-at-your-own-risk-court-of-appeal-denies-a-liquidator-ratification-of-fees-for-wholesale-delegation-of-duties": {
+  "slug": "delegate-at-your-own-risk-court-of-appeal-denies-a-liquidator-ratification-of-fees-for-wholesale-delegation-of-duties",
+  "title": "Delegate at Your Own Risk : Court of Appeal Denies a Liquidator Ratification of Fees for Wholesale Delegation of Duties",
+  "label": null,
+  "date": "2026-09-17",
+  "topic": "Restructuring & Insolvency",
+  "practice": "Restructuring and Insolvency",
+  "authors": [
+   {
+    "name": "Claudia Cheah",
+    "role": "partners"
+   },
+   {
+    "name": "Calvin Tee",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>In <strong><em>Lim Aik @ Lim Yeok v Goh Siew Koon @ Eng Sing Kuan &amp; 5 Ors and 2 Other Appeals</em></strong> [2026] 5 AMR 828<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>, the Court of Appeal dismissed two appeals brought by Lim Aik, a former liquidator of Sin Hai Estate Sdn Bhd (In Liquidation) (&ldquo;<strong>Sin Hai</strong>&rdquo;), who sought retrospective ratification of fees, GST, and out-of-pocket expenses in excess of RM12 million paid out of the company's assets, and allowed in part a related appeal brought by two of the company's contributories. This decision confirms that a liquidator who wholesale delegates his statutory duties to a third-party, without the prior sanction of the winding up court and the contributories as a whole, cannot later obtain ratification of remuneration attributable to that delegated work, however competently or beneficially the work may have been carried out.</p>",
+   "<p>This decision further confirms that equitable doctrines such as restitution, unjust enrichment and <em>quantum meruit</em> cannot be invoked to circumvent an express statutory prohibition and that even for periods in which the liquidator acted lawfully, a claim for fees will not be allowed unless it is properly supported by evidence and strictly justified. Ratification <em>ex post facto</em> is not a matter of right and the court will act as a vigilant gatekeeper of the company's assets.</p>",
+   "<h2>Relevant Facts</h2>",
+   "<p>Sin Hai, an asset-rich company, was wound up with Lim Aik appointed as its liquidator on 27 September 2011. On 7 September 2012, approximately a year into his appointment, Lim Aik appointed PricewaterhouseCoopers Advisory Services Sdn Bhd (&ldquo;<strong>PWC</strong>&rdquo;) to assist him in all aspects of the liquidation of Sin Hai and thereafter paid PWC from Sin Hai's assets.</p>",
+   "<p>On 25 September 2012, Lim Aik filed Enclosure 114 to validate the appointment of PWC, validate the payments made to it and appoint a one Lim San Peen of PWC as joint liquidator. In response, two contributories of Sin Hai filed Enclosure 120 to remove Lim Aik as liquidator. The applications under both enclosures were dismissed by the High Court. Lim Aik did not appeal against the dismissal of Enclosure 114, but the contributories appealed against the dismissal of Enclosure 120. On appeal, the Court of Appeal allowed the contributories&rsquo; appeal and removed Lim Aik as liquidator on 14 December 2015.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> Leave to appeal to the Federal Court was not granted, so the removal became final.</p>",
+   "<p>Following Lim Aik&rsquo;s removal, the contributories filed Enclosure 334 on 14 January 2016 to recover the fees and expenses paid out of Sin Hai's assets to Lim Aik and PWC. In response, Lim Aik filed Enclosure 349 on 28 March 2016, seeking retrospective court approval and ratification for payments totalling RM9,176,586.02 already paid out of the assets of Sin Hai.</p>",
+   "<h2>The High Court's Decisions</h2>",
+   "<p>The High Court delivered two decisions. In the first (4 July 2022) it ratified only RM85,775, following clarification of the date Lim Aik commenced work. In the second (12 August 2022), the Court ratified RM1,179,172.31 for the period from 21 February 2012 (when he furnished the security deposit required by section 228(a) of the Companies Act 1965 (&ldquo;<strong>CA 1965</strong>&rdquo;)) to 7 September 2012 (when he delegated the liquidation to PWC), disallowed the balance, and ordered Lim Aik to refund the unratified portion of approximately RM10.8 million to Sin Hai.</p>",
+   "<p>The High Court held that Lim Aik&rsquo;s application by Enclosure 349 to ratify payments to PWC totalling RM9,176,586.02 was defeated by <em>res judicata</em>, since Enclosure 114 which sought substantially the same relief, had been dismissed and not appealed. On the merits, the High Court was of the view that where a liquidator is unable to perform the liquidation work entrusted to him personally, the proper course is for the liquidator to seek leave to vacate his position rather than delegate the entire work or engage in wholesale outsourcing. The High Court found that there was misconduct on the part of Lim Aik as he had abdicated his personal responsibilities by giving PWC <em>carte blanche</em> powers to essentially carry out the liquidation work.</p>",
+   "<p>Regarding Lim Aik&rsquo;s remuneration, the High Court took the view that since the payments made to PWC breached the CA 1965 as there was wholesale delegation of the liquidation work by Lim Aik to PWC without prior sanction by the court, the remuneration paid out to them was unlawful &ndash; save for the period when Lim Aik could be shown to be discharging his responsibilities as Sin Hai's liquidator prior to the unlawful abdication of his duties. The High Court accordingly declined to order retrospective ratification of the impugned remuneration on the basis of restitution, <em>quantum meruit</em> and unjust enrichment.</p>",
+   "<p>Three appeals were file to the Court of Appeal, two by Lim Aik and one by the contributories.</p>",
+   "<h2>The Court of Appeal's Decision</h2>",
+   "<p>The Court of Appeal, comprising Wong Kian Kheong, Lim Hock Leng and Latifah Mohd Tahar JJCA, heard the three appeals together.</p>",
+   "<p>On <em>res judicata</em>, the Court of Appeal agreed with the High Court that the dismissal of Enclosure 114, which was not appealed, barred the re-litigation through Enclosure 349 of substantially the same issue, namely the validation of PWC's appointment and the payments made to it. The Court held that Lim Aik's failure to appeal against the dismissal of Enclosure 114 meant he had, by conduct, accepted the correctness of that decision and was bound by issue estoppel.</p>",
+   "<p>The Court of Appeal next considered whether Lim Aik&rsquo;s conduct amounted to misconduct. It agreed with the High Court that it did. The Court examined the earlier findings concerning Lim Aik, including the unauthorised appointment of Lim San Peen of PWC as joint liquidator and the absence of validation for payments made to PWC and to a law firm. Most importantly, the earlier Court of Appeal had found that Lim Aik had wholly delegated his work to PWC.</p>",
+   "<p>The Court of Appeal held that section 236(2)(i) of the CA 1965 could only reasonably be understood as permitting the delegation of specific tasks which a liquidator could not personally perform for legitimate reasons. It did not permit wholesale delegation of the liquidation itself. The position of a liquidator is personal because the liquidator is an officer of the court and owes responsibilities directly to the court, creditors and contributories. By handing over the liquidation to PWC, Lim Aik had effectively abdicated the responsibilities for which he had personally been appointed. The Court of Appeal therefore found that Lim Aik&rsquo;s conduct constituted misconduct.</p>",
+   "<p>The Court of Appeal then considered Lim Aik&rsquo;s argument that he should nevertheless be compensated because the liquidation had benefited Sin Hai. Lim Aik relied on unjust enrichment, restitution and <em>quantum meruit</em>. He argued that the company had been enriched by the realisation and distribution of its assets and that refusing him any remuneration would result in a windfall for the company and its contributories.</p>",
+   "<p>The Court of Appeal rejected this argument. It agreed with the High Court that while the liquidation work itself was not unlawful, the wholesale delegation of that work and the unsanctioned appointment of PWC were unlawful. The Court therefore regarded the reliance on equitable principles as an attempt to circumvent the consequences of the statutory breach. The Court referred to the principle that equity cannot operate to defeat clear provisions of law (<em>Silver Corridor Sdn Bhd v Gallant Acres Sdn Bhd</em> [2016] 5 MLJ 1 (FC)), and concluded that allowing restitution in the circumstances would undermine the statutory prohibition against liquidators abdicating their personal responsibilities.</p>",
+   "<p>On the period before the unlawful delegation, the Court of Appeal agreed that Lim Aik's misconduct from 7 September 2012 onwards did not automatically disentitle him to fees for the earlier period, since there was a clear demarcation between when he was lawfully discharging his duties and when he abdicated them to PWC. However, the Court found that the High Court ought not to have ratified the sum of RM1,179,172.31 for that earlier period without more rigorous scrutiny. The Court of Appeal noted two things. First, that the Court of Appeal in the appeal involving Enclosure 120 had observed that the evidence produced by Lim Aik in the High Court to support his claim for fees was &ldquo;<em>woefully inadequate</em>&rdquo;. Further, the evidence suggested that there had been inflationary or excessive billing. The latter, said the Court, stood in the way of Lim Aik discharging his burden of proving that the remuneration sought is fair and reasonable. Accordingly, the Court set aside the High Court's order ratifying RM1,179,172.31 and remitted Lim Aik's claim for that period to the High Court to be taxed.</p>",
+   "<p>On the refund order, the Court of Appeal upheld the High Court's order requiring Lim Aik to refund the unratified sum of RM10,897,427.65 to Sin Hai, and relied on its general supervisory power over the conduct of liquidators under section 277(2) of the CA 1965 to reject Lim Aik&rsquo;s argument that no such order could be made in the absence of a formal application for a refund.</p>",
+   "<h2>Key Takeaways</h2>",
+   "<p>Although this decision does not break new legal ground, it is nevertheless an appropriate reminder that the office of a liquidator is personal and non-delegable. Save for the well-settled doctrine of <em>res judicata</em>, three points deserve emphasis from this decision.</p>",
+   "<p>First, whilst section 236(2)(i) of the CA 1965 (now substantially reproduced as sub-paragraph (j) of Part I of the Twelfth Schedule of the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;)) allows an agent to be engaged to do any business which the liquidator is unable to do, it is however not a licence for the liquidator to outsource the liquidation in its entirety. If the liquidator is genuinely unable to perform his duties or functions, the proper course is to seek leave to vacate office rather than outsource the liquidation in its entirety.</p>",
+   "<p>Second, equitable claims for restitution, unjust enrichment or <em>quantum meruit</em> cannot repair a breach of the statutory scheme. The company's receipt of a substantial benefit from the delegated work is irrelevant to the liquidator's entitlement.</p>",
+   "<p>Third, a liquidator bears the onus to show that his remuneration is fair and reasonable. Generalised templates, inflated hours and arbitrary percentage deductions will be viewed with caution. Most significantly, the Court affirmed that under section 277(2) of the CA 1965 (now substantially reproduced as section 510 of the CA 2016), judges act as \"<em>vigilant gatekeepers</em>\" and possess the broad authority to inquire into a liquidator's conduct and order the refund of unratified fees to the company's assets without the need for a separate formal motion. This is a practical lesson for liquidators to seek prior sanction for any engagement or remuneration that is significant and to keep proper records that will withstand taxation.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=claudia-cheah-pek-yee\">Claudia Cheah</a> (Partner) and <a href=\"people.html?q=Tee%20Wei-Herng%20Calvin\">Calvin Tee</a> (Senior Associate) of the Restructuring and Insolvency Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Lim Aik @ Lim Yeok v Goh Siew Koon @ Eng Sing Kuan &amp; Ors and another appeal [2026] MLJU 1960 (Court of Appeal, Putrajaya, Civil Appeal Nos M-02(IM)-1476-08 of 2022, M-02(IM)-1622-08 of 2022 and M-02(IM)-1665-09 of 2022), decided on 8 May 2026."
+   },
+   {
+    "n": 2,
+    "html": "The grounds of judgment of the appeal of Enclosure 120 can be seen at Goh Siew Koon @ Eng Sing Kuan &amp; Ors v Lim Jit Kim @ Lim Tian Jee &amp; Ors [2015] CLJU 1222"
+   }
+  ]
+ },
+ "public-consultation-paper-on-the-use-and-provisioning-of-international-roaming-based-connectivity-services-in-malaysia-including-through-esi": {
+  "slug": "public-consultation-paper-on-the-use-and-provisioning-of-international-roaming-based-connectivity-services-in-malaysia-including-through-esi",
+  "title": "Public Consultation Paper on the Use and Provisioning of International Roaming-Based Connectivity Services in Malaysia, Including Through eSIM Solutions",
+  "label": null,
+  "date": "2026-09-15",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [],
+  "body": [
+   "<p>On 1 September 2026, the Malaysian Communications and Multimedia Commission (&ldquo;<strong>MCMC</strong>&rdquo;) published a Public Consultation Paper (&ldquo;<strong>PCP</strong>&rdquo;) on the use and provisioning of international roaming-based connectivity services in Malaysia, including services enabled through foreign-issued SIMs, embedded SIMs (&ldquo;<strong>eSIM</strong>&rdquo;), foreign-issued International Mobile Subscriber Identities (&ldquo;<strong>IMSI</strong>&rdquo;) and long-term or permanent roaming arrangements.</p>",
+   "<h2>Areas of Consultation</h2>",
+   "<p>MCMC seeks to better understand the types of such services currently offered and used in Malaysia, the entities involved, and the benefits, risks and challenges associated with these services. The areas of consultation include:</p>",
+   "<ol><li>consumer awareness and transparency;</li><li>consumer protection;</li><li>regulatory visibility and accountability;</li><li>subscriber registration and verification;</li><li>fraud, scam prevention and security;</li><li>lawful access and public safety;</li><li>competition and market impact;</li><li>IoT and M2M connectivity requirements; and</li><li>future technology developments.</li></ol>",
+   "<h2>Consultation</h2>",
+   "<p>The international roaming-based connectivity services are understood to be unregulated in Malaysia to date, and MCMC therefore seeks stakeholders<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> views on potential regulatory mechanisms for such services in Malaysia by setting out eight questions in the PCP, namely:</p>",
+   "<ol><li>whether MCMC should regulate the provision of eSIM and/or permanent roaming services used in Malaysia;</li><li>if regulatory intervention is considered necessary, the most appropriate regulatory approach;</li><li>whether limits should be imposed on the duration of roaming usage in Malaysia, including whether 30 or 60 days would be an appropriate maximum period;</li><li>whether providers using foreign IMSIs and permanent roaming arrangements be required to obtain a licence under the Malaysian regulatory framework;</li><li>the impact on the mobile connectivity market if such services remain unregulated;</li><li>the consumer protection obligations that should apply to such providers operating in Malaysia;</li><li>the customer information that should be collected, retained and protected in relation to such services; and</li><li>the identity verification and subscriber registration measures that should apply.</li></ol>",
+   "<p>The deadline for submitting feedback on the PCP is 30 October 2026. Stakeholders are advised to take note of this deadline and submit their responses by then.</p>",
+   "<p>The PCP can be accessed <a href=\"https://www.mcmc.gov.my/skmmgovmy/media/General/pdf2/PC-Paper_Roaming-Based-Connectivity.pdf\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner), and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a><em> (Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "&ldquo;Stakeholders&rdquo; include, but is not limited to, Mobile Network Operators, Mobile Virtual Network Operators, IoT/M2M service providers, eSIM platform providers, distributors, resellers and aggregators, enterprise users, Industry associations and chambers of commerce, technology providers, system integrators, solution vendors, Ministries and Government Agencies, and consumers."
+   }
+  ]
+ },
+ "updates-on-the-artificial-intelligence-ai-governance-bill": {
+  "slug": "updates-on-the-artificial-intelligence-ai-governance-bill",
+  "title": "Updates on the Artificial Intelligence (AI) Governance Bill",
+  "label": null,
+  "date": "2026-09-15",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>Malaysia&rsquo;s Minister of Digital said on 11 September 2026 that the Ministry of Digital has completed drafting the AI Governance Bill after conducting workshops and engagement sessions and hopes to table the Bill in Parliament either by Q4 2026 or Q1 2027 at the latest<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>. Through the AI Governance Bill, the Malaysian Government seeks to introduce a comprehensive legislative framework addressing the use, development, and deployment of AI systems in Malaysia.</p>",
+   "<p>The Digital Minister shed further light on the approach that will be adopted by the Malaysian Government in the regulation of AI. First, AI governance will not focus solely on legislation but involve three main aspects, namely standards, regulations and laws. The Minister added that matters which could be addressed through standards are already being implemented through the establishment of MY-AI Standards under the Ministry of Digital in collaboration with SIRIM Berhad (SIRIM).</p>",
+   "<p>Second, the Minister added that AI-related matters that require regulation but do not necessarily warrant legislation could be addressed through regulations that could be implemented more quickly, given that AI technology is developing rapidly and new issues may arise at any time.</p>",
+   "<p>The Minister also said that the Malaysian Government is pursuing efforts to establish the enforcement structure to ensure that governance and enforcement mechanisms are in place once the AI Governance Bill is passed.</p>",
+   "<p>The Malaysian Government previously published a Public Consultation Paper on the AI Governance Bill, seeking feedback on the proposed provisions and approaches of the AI Governance Bill. Our previous alert on the key takeaways from the Public Consultation Paper can be accessed <a href=\"https://www.skrine.com/insights/alerts/july-2026/key-takeaways-of-the-public-consultation-paper-on\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner) and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a> <em>(Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://www.thestar.com.my/news/nation/2026/09/11/ai-governance-bill-expected-by-early-2027-says-gobind\" target=\"_blank\" rel=\"noopener\"><em>AI Governance Bill expected by early 2027, says Gobind</em></a></u>; The Star; 11 September 2026. Our earlier Alert on the AI Governance Bill can be accessed <u><a href=\"https://www.skrine.com/insights/alerts/december-2025/malaysia-to-introduce-comprehensive-legal-framewor\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   }
+  ]
+ },
+ "malaysian-government-revamps-schedule-of-serious-offences-in-anti-money-laundering-etc-act-2001": {
+  "slug": "malaysian-government-revamps-schedule-of-serious-offences-in-anti-money-laundering-etc-act-2001",
+  "title": "Malaysian Government revamps Schedule of Serious Offences in Anti-Money Laundering etc. Act 2001",
+  "label": null,
+  "date": "2026-09-14",
+  "topic": "Regulatory & Compliance",
+  "practice": "Compliance and Investigations",
+  "authors": [
+   {
+    "name": "Lim Koon Huan",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The Anti-Money Laundering, Anti-Terrorism Financing, Anti-Restricted Activity Financing and Proceeds of Unlawful Activities Act 2001 (&ldquo;<strong>Act</strong>&rdquo;) was amended as from 1 March 2026 pursuant to the Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities (Amendment) Act 2025 (&ldquo;<strong>Amendment Act</strong>&rdquo;).<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>One of the amendments introduced under the Amendment Act was the insertion, <em>inter alia</em>, of a new paragraph (aa) to the definition of &ldquo;<em>serious offence</em>&rdquo; in section 3(1) of the Act which reads, &ldquo;<em>any offence under the federal law in respect of which the punishment provided by the federal law is imprisonment for a period of one year or more.&rdquo; </em></p>",
+   "<p>The amendment to the definition of &ldquo;<em>serious offence</em>&rdquo; means that it will no longer be necessary to set out in the Second Schedule to the Act, the offences under federal law which is punishable with a term of imprisonment of one year or more.</p>",
+   "<p>Consequent to the above, the <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNjk2Nzg0L1BVQSAzMjBfMjAyNi5wZGZ8YmM4YjA5ZDFlMGRjZjIzMGJjYzVkYzUwNjM1Y2Q0YTc5MmYwNWU2Y2NmOTU5NGY5OWE2N2JlYTBhNTNlMjhlOQ%3D%3D\" target=\"_blank\" rel=\"noopener\">Anti-Money Laundering, Anti-Terrorism Financing, Anti-Restricted Activity Financing and Proceeds of Unlawful Activities (Amendment of Second Schedule) Order 2026</a> [P.U.(A) 320/2026] (&ldquo;<strong>Order</strong>&rdquo;) was gazetted on 8 September 2026, and came into force on the following day, namely 9 September 2026. The Order amends the Act by substituting the Second Schedule of the Act (&ldquo;<strong>Superseded Second Schedule</strong>&rdquo;) with the schedule set out in Order (&ldquo;<strong>New Second Schedule</strong>&rdquo;).</p>",
+   "<p>The amendment reduces the number of serious offences from approximately 468 listed in the Superseded Schedule to approximately 90 in the New Second Schedule. Examples of the effect of the amendment are as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>Legislation</td><td>Superseded Second Schedule (number of serious offences listed)</td><td>New Second Schedule (number of serious offences listed)</td></tr><tr><td>Penal Code</td><td>124</td><td>4</td></tr><tr><td>Malaysian Anti-Corruption Commission Act 2009</td><td>11</td><td>1</td></tr><tr><td>Companies Act 2016</td><td>20</td><td>3</td></tr><tr><td>Anti-Trafficking in Persons and Anti-Smuggling of Migrants Act 2007</td><td>24</td><td>1</td></tr><tr><td>Capital Markets and Services Act 2007</td><td>30</td><td>2</td></tr><tr><td>Financial Services Act 2013</td><td>20</td><td>0</td></tr><tr><td>Islamic Financial Services Act 2013</td><td>18</td><td>2</td></tr></tbody></table></div>",
+   "<p>The introduction of the new paragraph (aa) to the definition of &ldquo;<em>serious offence</em>&rdquo; under the Amendment Act has enabled the Second Schedule of the Act to be revamped to reduce the number of offences listed therein. However, legal practitioners must now recognise that the Second Schedule is no longer the all-encompassing determinant as to what constitutes a &ldquo;<em>serious offence</em>&rdquo; under the Act. Rather, practitioners must in each case examine the relevant federal law to determine whether the offence is punishable with imprisonment of one year or more so as to constitute a &ldquo;<em>serious offence</em>&rdquo; under the new paragraph (aa).</p>",
+   "<p><em>Alert by <strong><a href=\"profile.html?p=lim-koon-huan\">Lim Koon Huan</a></strong> (Partner) of the Compliance and Investigations Practice and<strong> <a href=\"profile.html?p=manshan-singh\">Manshan Singh</a></strong> (Partner) of the White Collar Crimes Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our article on the key amendments introduced under the Amendment Act can be accessed <u><a href=\"https://www.skrine.com/insights/alerts/april-2026/anti-money-laundering-act-enhanced\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   }
+  ]
+ },
+ "public-consultation-paper-on-gaming-sub-code": {
+  "slug": "public-consultation-paper-on-gaming-sub-code",
+  "title": "Public Consultation Paper on Gaming Sub-Code",
+  "label": null,
+  "date": "2026-09-11",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 9 September 2026, the Communications and Multimedia Content Forum of Malaysia (&ldquo;<strong>CMCF</strong>&rdquo;) published a <a href=\"https://contentforum.my/wp-content/uploads/2026/09/PC-Paper-Draft-Gaming-Subcode.pdf\" target=\"_blank\" rel=\"noopener\">public consultation paper for a proposed Gaming Sub-Code</a> (&ldquo;<strong>PCP</strong>&rdquo;). The CMCF intends for the proposed Gaming Sub-Code to supplement the existing Content Code and seeks to implement a self-regulatory framework for content, services, features, and commercial practices within online video games and video gaming services accessible in Malaysia.</p>",
+   "<p>This alert summarises some of the salient provisions of the proposed Gaming Sub-Code:</p>",
+   "<h2>Overall Approach and Scope</h2>",
+   "<p>The PCP proposes that the Gaming Sub-Code apply only to &ldquo;Online Games&rdquo;<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> and &ldquo;Gaming Services&rdquo;<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> accessible in Malaysia, and to connected features affecting safety, monetisation, advertising, user interaction, content accessibility, and account integrity. The proposed draft of the Gaming Sub-Code states that its scope of application covers entities that, among others, provide livestreaming services where gaming content constitutes a substantial portion of the service, operate companion communication platforms materially integrated with Gaming Services, and provide or operate user-generated content environments within or materially connected to a Gaming Service.</p>",
+   "<p>Crucially, the PCP proposes that the Gaming Sub-Code will not apply to offline games.</p>",
+   "<p>The PCP also proposes that the Gaming Sub-Code apply to all participants in the gaming value chain, including:</p>",
+   "<ul><li>Developers, defined as persons &ldquo;primarily responsible for the creation, design, programming, or development of an Online Game or Gaming Service, or of any material feature or component of one&rdquo;.</li><li>Publishers, defined as persons &ldquo;responsible for the publication, distribution, release, or commercial exploitation of an Online Game or Gaming Service, whether or not that person also developed or operates it&rdquo;.</li><li>Operators, defined as persons &ldquo;who operate, run, or control the ongoing provision of a Gaming Service to Users, including its accounts, features, moderation, monetisation, and community environments&rdquo;.</li><li>Platforms, defined as services &ldquo;through which an Online Game or Gaming Service is made available to users, including an application store, console ecosystem, operating system, or distribution or streaming service&rdquo;.</li><li>Advertisers, i.e., any person who advertises an Online Game or Gaming Service.</li><li>Gaming content creators, defined as persons &ldquo;who create, broadcast, stream, publish, promote, review, or comment on content relating to Online Games or Gaming Services, including livestreamers, video creators, casters, influencers, and gaming personalities&rdquo;.</li><li>Third-Party Virtual Currency Resellers, defined as persons &ldquo;who sell or make available Virtual Currency<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>, top-up credits, game vouchers, redemption codes, or prepaid game cards outside the primary game client, official game platform, or app store of a Gaming Service, under an authorised commercial arrangement with the Publisher or Operator&rdquo;.</li></ul>",
+   "<h2>Risk Assessment</h2>",
+   "<p>The PCP proposes that Operators and Publishers must take reasonable steps to assess the risk levels presented by a Gaming Service by having regard to several factors including, among others, the presence of offensive or violent content (e.g., sexual content, horror, substance use, mature themes), likelihood of access by children, presence of user-generated content, use of randomised or gambling-like mechanisms, possibility of inappropriate contact or harassment, and availability of trading/ marketplaces in the Gaming Service.</p>",
+   "<p>If a Gaming Service presents a significant risk of serious harm to children, Operators are to implement age assurance measures and must not market the game in a manner that is likely to appeal to children.</p>",
+   "<h2>High-Risk Features</h2>",
+   "<p>The PCP proposes that certain features of a Gaming Service are deemed to be &ldquo;High-Risk Features&rdquo;: (1) real-time voice communication with unknown users; (2) in-game direct messaging available to child accounts without verified parental/ guardian consent; (3) trading or gifting virtual items between users; (4) real-money purchases or paid Randomised Reward Mechanisms<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>; (5) user-generated content that is not subject to prior moderation; and (6) location-sharing, proximity-matching, or meet-up facilitation features.</p>",
+   "<p>A Gaming Service which includes any High-Risk Features should take reasonable and proportionate measures to mitigate any foreseeable risks, e.g., reporting tools, access conditions, age assurance, parental controls.</p>",
+   "<h2>Age Assurance and Protection of Children</h2>",
+   "<p>Regarding age assurance measures and those for the protection of children, the PCP proposes requiring, among others:</p>",
+   "<ul><li>All Online Games and Gaming Services to be rated in accordance with a recognised age classification framework (e.g., PEGI, ESRB, IARC) and that these classifications be displayed clearly prior to download, purchase, subscription, or access to the game.</li><li>Operators to implement age assurance measures proportionate to the risk presented by a Gaming Service. The PCP does not mandate specific measures to be adopted, only that the method reflects the risk presented by the particular Gaming Service.</li><li>Operators to implement parental control tools and other safeguards for children such as play-time limits, spending limits, restrictions on communication features and in-game purchases, etc.</li><li>Operators to implement default settings for accounts held by children which: (1) disable real-time voice communications with unknown users; (2) disable direct messaging from unknown users; (3) disable Paid Randomised Reward Mechanisms; (4) disable access to High-Risk Features; (5) set the profile, presence, and activity of the account to be private and non-searchable; and (6) disable the posting, sending, or opening of third-party links via in-game chat.</li><li>Safeguards to be implemented for Gaming Services with user interaction features, such as easy-to-use mute and block tools, safety prompts before accepting friend requests from unknown persons, restrictions on sharing personal information, etc.</li></ul>",
+   "<h2>Disclosure and Transparency</h2>",
+   "<p>The PCP proposes requiring Operators to disclose certain aspects/ features of the game to users, parents, and guardians. As examples, whether: (1) voice chat is available; (2) virtual currencies are used; (3) there is location-sharing; (4) there are loot boxes; and (5) there are available parental controls. The PCP also proposes that all such disclosures should be provided in both English and Malay.</p>",
+   "<h2>Monetisation</h2>",
+   "<p>Regarding games which offer in-game purchases, the PCP proposes requiring these games to disclose clearly: (1) the availability of such purchases; (2) the nature of the item, reward, benefit, etc.; (3) the use of Virtual Currency; (4) whether purchases affect gameplay progression or offer a competitive advantage; (5) whether subscriptions, season passes, battle passes, DLCs, or time-limited offers are present; and (6) material limitations to purchased items or Virtual Currency.</p>",
+   "<p>For games which include Randomised Reward Mechanisms (e.g., loot boxes or gacha mechanics), Operators should disclose the probability or the odds, ensure the mechanisms are not deceptive/ misleading, disclose whether rewards may affect gameplay progression or offer a competitive advantage, and avoid that materially obscure the chance-based, financial, or repetitive nature of the mechanism.</p>",
+   "<p>The PCP also proposes that Gaming Services offer tools allowing users, parents, and guardians to manage spending such as spending limits, purchase confirmations, and parental spending controls.</p>",
+   "<h2>Moderation</h2>",
+   "<p>The PCP proposes that Platforms and Operators should maintain moderation processes which are proportionate to the risk profile of the particular Gaming Service. Such processes may include content review processes, suspension of offending users, removal of harmful content, and escalation to authorities where required by law.</p>",
+   "<h2>Platform and Operator Responsibilities</h2>",
+   "<p>The PCP proposes imposing certain responsibilities onto Platforms and Operators making available access to Gaming Services. This includes, among others:</p>",
+   "<ul><li>Requiring Operators to incorporate Safety-by-Design<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> principles into the design, development, deployment, operation, and review of a Gaming Service. This includes implementing child-protective features as default settings and minimising collection of personal data from children.</li><li>Requiring Operators of Gaming Services directed at, or reasonably likely to be accessed by, children to conduct child safety risk assessments annually.</li><li>Requiring Platforms to take measures to support clear displays of game classifications, accurate disclosure of monetisation features, availability of parental control tools, reporting channels, action against harmful content, and cooperation with authorities.</li><li>Requiring Operators whose Gaming Service enables interaction or exchange of content between users to designate a gaming safety officer who is responsible for compliance with the sub-code and child safety matters, and who serves as a contact point for communication on those matters.</li><li>Requiring Operators to maintain a documented incident response process for serious safety incidents, being incidents involving credible threats to life or safety, child sexual exploitation or abuse material, grooming, sexual extortion, large-scale account compromise, or comparable serious harm.</li></ul>",
+   "<h2>Comments</h2>",
+   "<p>The PCP demonstrates the Malaysian Government&rsquo;s ongoing commitment to battling the dissemination of harmful content online and protecting the safety of children online. Notably, though the PCP states the Gaming Sub-Code will apply to all participants in the gaming value chain, the proposed requirements and responsibilities are primarily aimed at Operators and Platforms, and not Developers or Publishers. Among others, the proposed Gaming Sub-Code introduces a host of responsibilities onto Operators and Platforms to ensure that Gaming Services they make available are safe, particularly for use by children.</p>",
+   "<p>The PCP has a closing date of 24 October 2026 and interested parties are advised to submit their comments to the CMCF via the feedback form accessible <a href=\"https://www.surveymonkey.com/r/CQK88JZ\" target=\"_blank\" rel=\"noopener\">here</a> before the closing date.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner) and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a> <em>(Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "&ldquo;Online Game&rdquo; is defined in the proposed Gaming Sub-Code as &ldquo;any game made available through a network, whether played on a console, computer, mobile device, cloud-based system, streaming system, web browser, handheld gaming device, or other digital platform, and includes games with online, connected, network-enabled, interactive, or monetised features.&rdquo;"
+   },
+   {
+    "n": 2,
+    "html": "A &ldquo;Gaming Service&rdquo; is defined in the proposed Gaming Sub-Code as &ldquo;any digital or electronically accessible game, game-related service, or interactive entertainment environment made available over a Network, including associated social, communication, monetisation, livestreaming, advertising, User interaction, User-generated Content, marketplace, trading, account, or community features&rdquo;."
+   },
+   {
+    "n": 3,
+    "html": "&ldquo;Virtual Currency&rdquo; is defined in the proposed Gaming Sub-Code as &ldquo;any in-game or game-linked digital unit, token, credit, coin, gem, point, voucher, stored value, or similar representation of value used to purchase, redeem, unlock, exchange, or otherwise obtain access to content, features, items, rewards, upgrades, or benefits within a Gaming Service&rdquo;."
+   },
+   {
+    "n": 4,
+    "html": "A &ldquo;Randomised Reward Mechanism&rdquo; is defined in the proposed Gaming Sub-Code as &ldquo;any in-game or game-linked mechanism by which a user may obtain virtual items, rewards, benefits, advantages, cosmetic items, upgrades, progression benefits, or outcomes determined wholly or partly by chance, whether acquired directly or indirectly through payment, Virtual Currency, gameplay progression, advertising engagement, or any other form of consideration&rdquo;."
+   },
+   {
+    "n": 5,
+    "html": "&ldquo;Safety-by-Design&rdquo; is defined in the proposed Gaming Sub-Code as &ldquo;an approach to the design, development, deployment, operation, review, and improvement of a Gaming Service whereby reasonable and proportionate safeguards are built into the service, having regard to the risks reasonably foreseeable to arise from its features, audience, business model, and modes of use, especially where children are likely to access the service&rdquo;"
+   }
+  ]
+ },
+ "bursa-malaysia-berhad-issues-consultation-paper-on-proposed-full-dematerialisation-of-listed-securities": {
+  "slug": "bursa-malaysia-berhad-issues-consultation-paper-on-proposed-full-dematerialisation-of-listed-securities",
+  "title": "Bursa Malaysia Berhad issues Consultation Paper on Proposed Full Dematerialisation of Listed Securities",
+  "label": null,
+  "date": "2026-09-10",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Joey Tiw",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<h2>Background</h2>",
+   "<p>In April 2019, Bursa Malaysia Berhad (&ldquo;<strong>Bursa Malaysia</strong>&rdquo;) issued Consultation Paper 1/2019<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>CP1/19</strong>&rdquo;) to seek public feedback on the proposed amendments to the Rules of Bursa Malaysia Depository Sdn Bhd (&ldquo;<strong>Depository Rules</strong>&rdquo;), the Main Market Listing Requirements and ACE Market Listing Requirements (collectively, &ldquo;<strong>Listing Requirements</strong>&rdquo;) to facilitate &ldquo;dematerialisation&rdquo; in relation to securities listed on the Main Market or the ACE Market.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>&ldquo;Dematerialisation&rdquo; refers to the removal of the requirement for the issuance and custodianship of physical jumbo certificates as evidence of legal title or ownership of deposited securities with the Depository.</p>",
+   "<h2>Implementation of Dematerialisation</h2>",
+   "<p>Thereafter, Bursa Malaysia Depository Sdn Bhd (&ldquo;<strong>Depository</strong>&rdquo;) announced in July 2025<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>, amendments to the Depository Rules and the Procedures Manual for eRapid User (&ldquo;<strong>eRapid Procedures Manual</strong>&rdquo;) to implement Phase 1 of dematerialisation from 1 August 2025 involving the following securities (&ldquo;<strong>Specified Securities</strong>&rdquo;):</p>",
+   "<ol><li>securities of newly listed real estate investment trusts, exchange-traded funds, business trusts and structured warrants; and</li><li>provisional allotment letters of a rights issue and provisional letters of offer of a renounceable offer for sale undertaken by a listed issuer.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></li></ol>",
+   "<p>At that juncture, the Depository said that the dematerialisation of other securities, including existing securities held in custody by the Depository, will be assessed and reviewed at a later date, after the successful implementation of the dematerialisation of the Specified Securities.</p>",
+   "<p>From 1 August 2025 to 28 August 2026, 2,728 issuances of Specified Securities were conducted in dematerialised form without operational issues.</p>",
+   "<h2>Proposal for Full Implementation of Dematerialisation</h2>",
+   "<p>Following the successful implementation of Phase 1, Bursa Malaysia issued <a href=\"https://www.bursamalaysia.com/sites/5bb54be15f36ca0af339077a/assets/6a96754ecd34aa30ac97e8bf/CP_Demat_Phase_2__1Sep2026__Final.pdf\" target=\"_blank\" rel=\"noopener\">Consultation Paper 3/2026</a> (&ldquo;<strong>CP3/26</strong>&rdquo;) on 1 September 2026, seeking public feedback on proposed amendments to the Depository Rules and the Listing Requirements to implement Phase 2. Phase 2 will extend dematerialisation to all new issued securities that are not subject to Phase 1, i.e. the issuance and admission of securities in relation to an initial public offering on the MAIN Market, ACE Market and LEAP Market, new issue of securities such as rights issue, placement of securities or bonus issue, as well as all existing securities deposited with the Depository.</p>",
+   "<p>Under the existing scripless trading system, jumbo certificates are issued in the name of Bursa Malaysia Depository Nominees Sdn Bhd for all securities that are listed or to be listed (other than those dematerialised under Phase 1). The jumbo certificates represent legal ownership of the securities deposited with the Depository. The use of physical jumbo certificates will be fully dispensed with in Phase 2. In place thereof, an issuer will be required to deliver the following documents to the Depository evidencing the securities holdings in an issuer (collectively, dematerialised documents):</p>",
+   "<ol><li>confirmation that the relevant securities have been registered in the name of Bursa Malaysia Depository Nominees Sdn Bhd in the relevant register of securities holders maintained by the issuer;</li><li>an extract of the relevant register of securities holders maintained by the issuer; and</li><li>any other document that may be required by the Depository.</li></ol>",
+   "<p>To facilitate dematerialisation of securities deposited with the Depository, the full text of the amendments proposed to be made to the following instruments is set out in the Annexures of CP3/26 listed below:</p>",
+   "<ol><li>Depository Rules: <a href=\"https://www.bursamalaysia.com/sites/5bb54be15f36ca0af339077a/assets/6a964a12e6414a63696b5352/AnnA_DepoRules_Demat_Phase_2.pdf\" target=\"_blank\" rel=\"noopener\">Annexure A</a>;</li><li>MAIN Market Listing Requirements: <a href=\"https://www.bursamalaysia.com/sites/5bb54be15f36ca0af339077a/assets/6a964a25cd34aa31a097e8c9/AnnB_MainLR_Demat_Phase_2.pdf\" target=\"_blank\" rel=\"noopener\">Annexure B</a>;</li><li>ACE Market Listing Requirements: <a href=\"https://www.bursamalaysia.com/sites/5bb54be15f36ca0af339077a/assets/6a964a36e6414a63866b5352/AnnC_ACELR_Demat_Phase_2.pdf\" target=\"_blank\" rel=\"noopener\">Annexure C</a>.</li></ol>",
+   "<h2>Exceptions to Dematerialisation</h2>",
+   "<p>As was the case with Specified Securities, an exception to mandatory dematerialisation will be included in the Depository Rules for securities issued by foreign issuers where the law of its domicile or the place of incorporation or establishment does not facilitate dematerialisation. In such event, the foreign issuer must continue to furnish physical scrips representing deposited securities in the manner prescribed by the Depository<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>.</p>",
+   "<p>The Depository will continue to adopt the certificated approach for the deposit of bearer securities, in accordance with the Securities Industry (Central Depositories) Act 1991 and the existing Chapter 23A of the Depository Rules.</p>",
+   "<h2>Transitional Provisions</h2>",
+   "<p>A proposed new Rule 18.12 of the Depository Rules sets out the transitional provisions in relation to dematerialisation of securities of existing issuers that have their securities and the relevant physical scrips deposited with the Depository.</p>",
+   "<p>The Depository will return all physical scrips in its possession representing the securities deposited with it to the relevant issuers. Upon receipt of the physical scrips from the Depository, the issuer must:</p>",
+   "<ol><li>cancel such physical scrips;</li><li>do all things necessary to ensure that for so long as the securities are deposited with the Depository:</li></ol>",
+   "<ul><li>the Depository or its nominee company is vested with legal title to the deposited securities as bare trustee by having its name entered in the relevant register of securities holders; and</li><li>no new or additional scrips are issued in respect of such securities; and</li></ul>",
+   "<ol><li>comply with any other procedures prescribed by the Depository.</li></ol>",
+   "<p>Bursa Malaysia has advised that in preparing for dematerialisation, an issuer should review its constitution or constituent document to ensure that it does not prohibit dematerialisation.</p>",
+   "<h2>Consequential amendments</h2>",
+   "<p>It is stated in CP3/26 that corresponding amendments will be made to the relevant Procedures Manuals (i.e. Central Depository System Procedures Manual for Authorised Depository Agents, Central Depository System Procedures Manual for Authorised Direct Members, eRapid Procedures Manual, and CDS Guides for Depositors) (collectively, &ldquo;<strong>related documents</strong>&rdquo;) to set out the processes and relevant requirements governing the depositors, authorised depository agents, authorised direct members and issuers.</p>",
+   "<h2>Closing of Consultation</h2>",
+   "<p>Comments on the issues raised in CP3/26 must be submitted to Bursa Malaysia by 13 October 2026.</p>",
+   "<h2>Comments</h2>",
+   "<p>It was indicated in CP1/19 that existing issuers will be given two years from the date on which the amendments to the Depository Rules, the Listing Requirements and the related documents come into force, to amend their constituent documents and migrate to the dematerialised framework.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> As CP3/26 has not reiterated this time frame nor provided any alternative time-frame for the implementation of Phase 2 of dematerialisation, we await further announcements by Bursa Malaysia to shed light on these matters.</p>",
+   "<p>Apart from reducing costs and promoting more sustainable practices by dispensing with jumbo certificates, the implementation of Phase 2 of the dematerialisation framework will enhance operational efficiency and is expected to improve the time-to-market of the issuance process of securities that are listed or to be listed.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "CP1/19 can be accessed <u><a href=\"https://www.bursamalaysia.com/sites/5bb54be15f36ca0af339077a/assets/5cc04d475b711a730ef06263/CP_Demat-final_15Apr2019.pdf\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "Our write-up on CP1/19 can be accessed <u><a href=\"https://www.skrine.com/insights/alerts/april/bursa-malaysia-proposes-scripless-securities-for-l\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "The announcement by the Depository can be accessed <u><a href=\"https://www.bursamalaysia.com/sites/5d809dcf39fba22790cad230/assets/6870901de6414a20ccff8fb1/Circular_-_Phase_1_Demat__Issuance_11July2025__-_Issuer_merged___1_.pdf\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 4,
+    "html": "The dematerialisation only applied to the provisional allotment letters of a rights issue and the provisional letters of offer of a renounceable offer for sale and not to the underlying securities to be issued pursuant to the rights issue or renounceable offer for sale which are required to comply with the current requirement for the issue and delivery to the Depository of a jumbo certificate issued in the name of Bursa Malaysia Depository Nominees Sdn Bhd."
+   },
+   {
+    "n": 5,
+    "html": "Proposed new Rule 17.01C(3) of the Depository Rules."
+   },
+   {
+    "n": 6,
+    "html": "Paragraph 24 of CP1/19."
+   }
+  ]
+ },
+ "anti-dumping-duties-investigation-on-imports-of-cold-rolled-stainless-steel-products-in-coils-sheets-or-any-other-form-originating-or-export": {
+  "slug": "anti-dumping-duties-investigation-on-imports-of-cold-rolled-stainless-steel-products-in-coils-sheets-or-any-other-form-originating-or-export",
+  "title": "Anti-dumping Duties Investigation on Imports of Cold Rolled Stainless Steel Products in Coils, Sheets or any Other Form Originating or Exported from the Republic of Indonesia",
+  "label": null,
+  "date": "2026-09-10",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 9 September 2026, the Government of Malaysia initiated an anti-dumping duties investigation on imports of Cold Rolled Stainless Steel Products in Coils, Sheets or any Other Form classified under the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature 7219.31.00 00, 7219.32.00 00, 7219.33.00 00, 7219.34.00 00, 7219.35.00 00, 7219.90.00 00, 7220.20.10 00 and 7220.20.90 00<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>subject merchandise</strong>&rdquo;) originating or exported from the Republic of Indonesia (&ldquo;<strong>relevant country</strong>&rdquo;).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The Petition was filed by Bahru Stainless Sdn Bhd (&ldquo;<strong>Petitioner</strong>&rdquo;), a domestic producer of the subject merchandise, on behalf of the Malaysian industry.</p>",
+   "<p>The Petitioner has stated and provided evidence that the imports of the subject merchandise from the relevant country have increased in terms of absolute quantity. The Petitioner alleges that the increase in absolute quantity of imports from the relevant country has caused the domestic industry to suffer injury, namely, increase in import volume, reduction in market share, price undercutting, price depression, reduction in sales and turnover, low production and capacity utilisation, decrease in employment and wages, and increase in inventory.</p>",
+   "<p>All interested parties who wish to participate in the anti-dumping duties investigation may contact the Ministry of Investment, Trade and Industry (MITI) in writing to request for a copy of the questionnaire by 24 September 2026 and return the same by 9 October 2026 (being 15 and 30 days respectively from 9 September 2026, the date of the publication of the gazette notification of the initiation of the anti-dumping investigation).</p>",
+   "<p><em>Please contact </em><a href=\"profile.html?p=lim-koon-huan\"><strong><em>Ms. Lim Koon Huan</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=manshan-singh\"><strong><em>Mr. Manshan Singh</em></strong></a><em> (Partner), </em><a href=\"people.html?q=Ho%20Pui%20Yan\"><strong><em>Ms. Ho Pui Yan</em></strong></a> <em>(Associate) or </em><a href=\"people.html?q=Lim%20Shu%20Yi\"><strong><em>Ms. Lim Shu Yi</em></strong></a><a href=\"people.html\"> </a><em>(Associate) of our Anti-Dumping and Trade Remedies Group for further information.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "It is to be noted that the Notice of Initiation states that the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature stated therein are provided only for information and have no binding effect on the classification of the subject merchandise."
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNzAxNzg5L1BVQiAzMzFfMjAyNi5wZGZ8ODRiZDNlZjFhYTk4N2NiOThjZDRmY2MxM2Y3MTFiNTQ2YzNlY2U4MzhiYTEzZjljNTRiNGY5ZWRjMWYzN2VmMw%3D%3D\" target=\"_blank\" rel=\"noopener\">P.U.(B) 331/2026.</a>"
+   }
+  ]
+ },
+ "2026年马来西亚政府采购法-概览": {
+  "slug": "2026年马来西亚政府采购法-概览",
+  "title": "《2026年马来西亚政府采购法》概览",
+  "label": null,
+  "date": "2026-09-09",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>《2026年政府采购法》（<strong>Government Procurement Act 2026</strong>，以下简称&ldquo;<strong>该法</strong>&rdquo;）已于 <strong>2026年5月26日</strong> 刊宪。该法将于财政部长（&ldquo;<strong>部长</strong>&rdquo;）通过宪报公告指定的日期起生效。据第二财政部长拿督斯里 Amir Hamzah Azizan表示，该法预计将于 2027年开始实施。<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>本文旨在介绍该法案拟引入若干主要特点。除非另有说明，文中所提及的&ldquo;条&rdquo;、&ldquo;部&rdquo;及&ldquo;附表&rdquo;均分别指该法案中的相应条文、部分及附表。</p>",
+   "<h2>1. 该法案的目的</h2>",
+   "<p>该法案为政府采购机构开展政府采购活动，以及有意参与政府采购的供应商和承包商进行注册, 提供了一个框架。该法案旨在维护政府采购中的透明度、诚信与公平原则，并最大限度地发挥公共资源的效益。</p>",
+   "<h2>2. 该法的适用范围</h2>",
+   "<p>该法适用于任何管理、开展或实施政府采购的人员，以及任何参与政府采购的人员。</p>",
+   "<p>部长，或就州而言，州务大臣或首席部长（以下将州务大臣及首席部长统称为 <strong>&ldquo;Menteri Besar&rdquo;</strong>）可豁免本法的适用范围, 任何根据《供应法》(Supply Act) 或《供应条例》》（Supply Enactment）（（视情况而定）拨付的一次性款项，使其不受本法适用，而该一次性款项是用于任何法定机构、地方当局、联邦政府实体、州政府实体或任何其他实体就任何新计划进行的政府采购（第二条）。<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>该法不适用于以下事项：（一）财政代理或存管服务的采购或取得、受监管金融机构提供的清算及管理服务，或与公共债务的销售、赎回及分销有关的服务；（二）由联邦政府或任何州政府以合约形式委任人员提供公共服务；及（三）为提供国际援助而进行的采购、由国际组织或外国赠款资助的采购，或根据与驻军有关或由签署方共同实施的国际协议而进行的采购（第三条）。</p>",
+   "<h2>3. 何为&ldquo;政府采购&rdquo;？</h2>",
+   "<p>&ldquo;政府采购&rdquo;是指任何为供应货物或提供服务，或进行工程而作出的采购，而该采购由联邦政府或州政府全部或部分拨款资助，或通过使用联邦政府或州政府拥有的任何资产而进行（第五条第一款）。</p>",
+   "<h2>4. 采购实体（Procuring Entities）</h2>",
+   "<p>根据该法，&ldquo;采购实体&rdquo;指联邦政府或任何州政府，并包括：（一）任何联邦政府部门或联邦法定机构、吉隆坡、纳闽及布城联邦直辖区的地方当局，或任何联邦政府实体；（二）任何州政府部门或机构、州法定机构、州内任何地方当局，或任何州政府实体；（三）任何执行机构（implementing agency）<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>；及（四）根据该法管理、开展或实施政府采购的任何其他实体（第五条第一款）。</p>",
+   "<p>&ldquo;联邦政府实体&rdquo;（Federal Government entity）是指：（一）根据《2016年公司法》（Companies Act 2016，以下简称 <strong>&ldquo;CA 2016&rdquo;</strong>）注册成立的任何公司，其中：（i）若为股份有限公司，财长机构（Minister of Finance Incorporated，以下简称<strong>&ldquo;MOF Inc&rdquo;</strong>）或任何联邦法定机构持有超过50%的股份；或（ii）若为担保有限公司，MOF Inc，或任何部门或联邦法定机构的代表为其成员；或（二）由联邦政府根据《1952年受托人（法团化）法》（Trustees (Incorporation) Act 1952）注册成立的任何法人团体（第五条第一款）。</p>",
+   "<p>&ldquo;州政府实体&rdquo;（State Government entity）的定义与此类似，仅将&ldquo;联邦政府&rdquo;替换为&ldquo;州政府&rdquo; （第五条第一款）。</p>",
+   "<h2>5. 政府采购的管理</h2>",
+   "<p>涉及该法所有事项的行政、控制及监督责任，均由财政部秘书长负责（第六条第一款）。</p>",
+   "<p>此外，州财务当局可在不与本法抵触的前提下，发出其认为对在该州妥善管理该法而言属必要或适宜的任何指示（第九十二条第（a）款）。</p>",
+   "<h2>6. 政府采购的批准机构</h2>",
+   "<p>根据第十条第一款，可批准政府采购的机构共有四类:</p>",
+   "<ol><li>部长，或就州政府而言，州务大臣 (Menteri Besar)或州政府所指定的任何其他机关（&ldquo;指定州政府机关&rdquo;，<strong>&ldquo;Designated State Authority&rdquo;</strong>）；</li><li>由部长，或就州政府而言由州务大臣(Menteri Besar) 设立的采购委员会（Procurement Board），其成员由第二附表所列的公职人员组成（第十一条），而该委员会须按照第十二条所规定的议事及决策框架行事；</li><li>由主管官员（controlling officer）设立的采购小组（Procurement Committee）（第七条第一款第（f）项）；或</li><li>根据《1957年财务程序法》（Financial Procedure Act 1957）或根据该法第九条第一款委任的主管官员（controlling officer）。<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> <sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></li></ol>",
+   "<p>在批准政府采购之前，部长、或就州政府而言的州务大臣(Menteri Besar)或指定州政府机关（视情况而定），须要求负责的采购委员会根据该法案审议有关政府采购，并提交建议（第十三条第二款）。在考虑该建议后，部长、Menteri Besar或指定州政府机关可同意该建议，或自行作出其认为适当的其他决定（第十三条第三款）。该决定为最终决定，并应据此执行（第十三条第四款）。</p>",
+   "<p>此外，除联邦政府部门或州政府部门外，<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> 每个采购实体均必须委任一名主管官员（controlling officer）（第九条第一款）。</p>",
+   "<p>主管官员有权在采购官员（procurement officers）的协助下，审议及批准政府采购（第七条第一款第（e）项），并可委任采购官员及采购小组。根据第七条委任的采购官员及采购小组，可行使或履行本法所规定可由采购官员或采购小组行使或履行的权力及职责，但始终须受本法所施加的限制约束（第七条第一款第（g）项）。</p>",
+   "<h2>7. 批准金额门槛</h2>",
+   "<p>第一附表根据批准机构及规定的批准门槛建立了四级批准制度：</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>序号</td><td>批准机构</td><td>货物与服务采购</td><td>工程采购</td></tr><tr><td>1</td><td>部长 / Menteri Besar / 指定州机关</td><td>&gt; 5,000万令吉</td><td>&gt; 1亿令吉</td></tr><tr><td>2</td><td>采购委员会（Procurement Board）</td><td>&gt; 50万至5,000万令吉</td><td>&gt; 50万至1亿令吉</td></tr><tr><td>3</td><td>采购委员会（Procurement Committee）（由主管官员设立）</td><td>采购合约价值或年度总额 5万至50万令吉</td><td>5万至50万令吉</td></tr><tr><td>4</td><td>主管官员（Controlling Officer）</td><td>采购合约价值或年度总额 低于5万令吉</td><td>低于5万令吉</td></tr></tbody></table></div>",
+   "<p>关于上述内容，需要注意两个重要的例外情况:-</p>",
+   "<p>第一，尽管第一附表规定了上述门槛，州务大臣(Menteri Besar) 可以决定州政府采购的批准金额门槛，但该门槛<strong><em>不得高于</em></strong>第一附表针对各批准机构所规定的批准门槛（第十条第三款）。</p>",
+   "<p>第二，如果采购委员会在会议审议任何事项时无法达成一致决定，则该事项必须提交部长，或就州政府而言提交Menteri Besar或指定州政府机关（视情况而定）作出决定（第十二条第八款）。</p>",
+   "<h2>8. 参与政府采购的资格</h2>",
+   "<p>任何供应商或承包商如欲参与政府采购，必须根据该法<strong>案</strong>进行注册（第十七条）。</p>",
+   "<h2>9. 供应商及承包商的注册</h2>",
+   "<p>注册申请必须提交给政府采购注册官（Registrar of Government Procurement）（以下简称<strong>&ldquo;注册官&rdquo;</strong>）。<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup>如果注册官确认申请人符合以下条件，可以批准其申请：</p>",
+   "<ol><li>属于适当且适格人士（fit and proper person）；</li><li>已满足该法规定的所有要求，并遵守注册的任何先决条件；及</li><li>已根据第三十七条第二款作出披露，包括：（a）申请人本人、其家庭成员或其关联人士在任何其他已注册人士或注册申请人中所拥有的任何直接或间接利益；以及（b）申请人的实益拥有人（beneficial owner）（第十八条第四款），</li></ol>",
+   "<p>注册官可就任何注册附加其认为适当的条件，并可更改或撤销任何所施加的条件（第十八条第五款及第六款）。</p>",
+   "<p>根据该法作出的注册，在注册证书所指明的期间内有效（第十八条第七款），并可根据该法的规定续期（第十八条第八款至第十二款）。</p>",
+   "<p>已注册人士可向注册官申请由财政部所决定的相关认可（第十八条第十五款）。</p>",
+   "<p>任何人士或任何类别的人士可获豁免于该法规定的注册要求，但须遵守部长（在咨询注册官后）所指定的条件；注册官亦可根据其建议撤销该项豁免（第二十四条）。<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<p>任何人士或已注册人士如不满注册官根据第四部（供应商及承包商的注册，<em>Registration of Suppliers and Contractors</em>）所作出的决定，可在获告知该决定之日起14日内，要求财政部秘书长复核注册官的决定（第二十六条）。</p>",
+   "<p>应注意的是，除非事先获得登记官的批准，否则任何已注册人士（包括其雇员、实益拥有人、根据第三十七条第二款须予披露的有关人士（persons of interest），或与该已注册人士共同行事的任何人士）不得在相同的分类代码（classification code）下进行注册<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>（第二十七条第一款）。</p>",
+   "<h2>10. 采购的开展</h2>",
+   "<p>该法第五部规定了政府采购开展方面的总体目标。</p>",
+   "<p>第五部要求以&ldquo;公开及竞争性采购方式&rdquo;（open and competitive procurement method），即所有已注册人士均可参与的采购方式，作为开展政府采购的主要方式，但部长可在考虑该法目标的情况下，规定采用其他采购方式（第二十八条）。</p>",
+   "<p>尽管有本法的规定，部长，或就州政府而言的州务大臣(Menteri Besar)，如认为符合国家或州的利益，可以在任何政府采购中实施相关政策或措施，以鼓励、促进、推动或便利马来西亚或任何特定州的社会、经济及环境发展（视情况而定）（第二十九条）。</p>",
+   "<p>该法亦赋予部长权利，就任何政府采购订明有关方法或程序：（a）在因公共程序、公共卫生或公共安全的利益而需要采取行动的紧急情况下（第三十条）；或（b）为履行马来西亚作为缔约方的国际协定所产生的义务而需要或有必要采取有关措施的情况下（第三十一条）。</p>",
+   "<p>已注册人士不得在事先未取得负责有关政府采购的主管官员批准的情况下，全部或部分转让、让与或更替根据该法授予的任何拨款或合约，或该等拨款或合约中的任何权益（第三十五条第一款）。<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<p>该法并未规定有关政府采购开展的具体程序。这些程序预计将由部长通过制定条例予以规定。特别是，第八十九条第二款赋予部长就第五部项下采购的开展制定条例的权力，包括但不限于：</p>",
+   "<ol><li>公开及竞争性采购的程序；</li><li>申请采用公开及竞争性采购以外的采购方式所适用的标准、资格、条件、限制及程序；</li><li>采购实体与已注册人士之间订立合约的形式及方式；以及</li><li>批准转让、让与或更替合约或合约中的任何权益，以及转让或让与拨款及拨款中的任何权益所适用的标准及条件。</li></ol>",
+   "<h2>11. 政府采购合约</h2>",
+   "<p>采购实体与已注册人士之间的政府采购合约，必须按照部长所规定的形式及方式，并受部长所规定的条款及条件约束（第三十三条）。有关合约管理的争议解决方式亦应按照部长所规定的方式处理（第三十四条）。</p>",
+   "<h2>12. 申诉程序</h2>",
+   "<p>任何人士如对任何政府采购整体上不满，或对超过部长所确定的批准门槛的任何政府采购不满，可以向采购实体提出投诉（第六十一条）。</p>",
+   "<p>如该人士对采购实体所作出的决定感到不满，可将该决定提交采购实体的复核小组进行复核（第六十一条第三款）。复核小组应在合理期限内，以书面形式向提出异议的人士提交其决定（第六十一条第四款）。如提出异议的人士对复核小组的决定仍不满意，可在决定作出之日起14日内，向政府采购上诉审裁庭（Government Procurement Appeal Tribunal，以下简称<strong>&ldquo;上诉审裁庭&rdquo;</strong>）<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup> 提出上诉（第六十一条第五款）。</p>",
+   "<p>上诉审裁庭有权审理任何与复核小组的决定及作出该等决定的程序有关的上诉（第六十七条第一款），但第六十七条第二款所规定的事项除外。<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup></p>",
+   "<p>上诉人可在向上诉审裁庭提交上诉通知书之日起七日内，并在已向复核小组送达该上诉通知书等情况下，向上诉审裁庭申请作出命令，以暂停：（a） 导致授予作为上诉标的的政府采购合约的程序；或（b） 与上述程序有关的任何决定的实施（第六十九条第一款及第二款），并应将第六十九条第一款所述申请及支持该申请的宣誓书副本，在无不必要延误的情况下提交予采购实体（第六十九条第三款）。采购实体随后可向上诉审裁庭提交宣誓书，说明其不应作出暂停政府采购命令的理由（第六十九条第四款）。</p>",
+   "<p>上诉审裁庭在审议各方所提交的宣誓书后，可拒绝上诉人的申请，或命令暂停政府采购，无条件暂停或根据上诉审裁庭所决定的条款及条件予以暂停（第六十九条第五款），但以下情况除外：（a） 该暂停不符合公共利益；或 （b） 在审理暂停命令申请之日，该合约已经授予（第六十九条第六款）。如上诉审裁庭拒绝作出暂停政府采购的命令，则必须以书面形式说明其理由（第六十九条第七款）。</p>",
+   "<p>该法明确规定，如所提出的上诉属于上诉审裁庭的管辖范围，则有关争议事项不得由同一方当事人在任何法院提起诉讼，除非：（a） 有关法院程序在向上诉审裁庭提出上诉之前已经开始；或（b） 向上诉审裁庭提出的上诉已被撤回、放弃或被驳回（第七十条第一款）。</p>",
+   "<p>上诉审裁庭有权维持、更改或撤销复核小组的决定（第八十条第三款）。上诉审裁庭应在不延误的情况下作出决定，并在可行情况下，于上诉审裁庭开始审理之日起30日内作出决定（第八十条第一款），且应说明其作出决定的理由（第八十条第四款）。</p>",
+   "<p>上诉审裁庭的决定为最终决定，并对上诉各方具有约束力（第八十条第七款）；经高等法院许可后，该决定可按照执行高等法院判决或命令的相同方式予以执行（第八十一条）。</p>",
+   "<h2>13. 其他值得注意的规定</h2>",
+   "<p>以下列出该法的两项值得注意的规定。</p>",
+   "<h2>干预正在进行的采购程序</h2>",
+   "<p>第三十八条规定，任何人士如直接或间接介入正在进行的采购，或通过恐吓、不当影响或任何其他方式干预正在进行的采购，<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup> 以致或可能导致偏离采购程序，或偏离根据本法发布的任何指示、通告或指南，即属犯罪。该罪行可处以不超过500,000令吉的罚款，或不超过五年的监禁，或两者兼施。</p>",
+   "<h2>扩大&ldquo;已注册人士&rdquo;的定义</h2>",
+   "<p>第五条第一项将 第十八条下的&ldquo;已注册人士&rdquo;（registered person）定义扩大至包括：（a）登记中列明的每一名人士；（b）就公司而言，该公司的董事、股东及高级管理层；（c）就合伙而言，该合伙中的所有合伙人；以及（d）就合作社而言，在合作社管理中承担主要责任的任何人士。由此看来，作为已注册人士的公司，其董事、股东及高级管理层似乎不得以与该已注册人士相同的分类申请注册。</p>",
+   "<p>此外，即使已注册人士本身属于一个法人实体，上述扩大的定义仍可能使其中所包括的其他人士承担该法项下的义务。</p>",
+   "<h2>结论</h2>",
+   "<p>该法案为马来西亚政府采购的实施提供了总体框架，而其中强调采用&ldquo;公开及竞争性采购方式（open and competitive procurement method）&rdquo;值得肯定。该法案生效后，希望该法案能够确保政府采购以透明及公平的方式实施，从而缓解过去人们对于与入围供应商或承包商进行&ldquo;直接谈判&rdquo;的疑虑，并维护政府采购程序的公正廉洁性。</p>",
+   "<p>作者: <a href=\"profile.html?p=to-puan-janet-looi\">To&rsquo; Puan Janet Looi</a>（合伙人）及 <a href=\"people.html?q=Kyra%20Iman%20Yaacob\">Kyra Iman Yaakob</a>（律师），Skrine 企业业务部门。</p>",
+   "<p>本文/警示仅提供一般性信息，不构成法律意见或法律观点的表达，亦不应作为依据使用。如需进一步资讯，请联系 skrine@skrine.com。</p>",
+   "<p>原文章以英文撰写并与八月五日发布。如英文原文与本中文译文之间存在任何不一致，应以英文原文为准。</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Amir Hamzah表示，已在《宪报》颁布的《政府采购法令》预计将于2027年起实施；摘自《The Edge CEO Morning Brief》；2026年7月1日。"
+   },
+   {
+    "n": 2,
+    "html": "该权利可通过在《宪报》刊登的命令行使。"
+   },
+   {
+    "n": 3,
+    "html": "&ldquo;执行机构&rdquo;（implementing agency）指部长规定为代表主管官员实施政府采购的任何政府部门或机构。"
+   },
+   {
+    "n": 4,
+    "html": "&ldquo;主管官员&rdquo;（controlling officer）的定义见第五条第一款。"
+   },
+   {
+    "n": 5,
+    "html": "第九条第一款规定，除联邦政府部门或州政府的部门外，采购实体须在遵守有关该采购实体成立或管理的程序及法律的前提下，为该采购实体委任一名主管官员。"
+   },
+   {
+    "n": 6,
+    "html": "部长及州务大臣委任&ldquo;主管官员&rdquo;的权力，载于《1957年财务程序法令》第十五A条第一款。"
+   },
+   {
+    "n": 7,
+    "html": "政府采购登记官（Registrar of Government Procurement）由财政部秘书长根据第十四条第一款委任。"
+   },
+   {
+    "n": 8,
+    "html": "豁免及撤销豁免以及施加条件的权力，可通过在《宪报》刊登的命令行使。"
+   },
+   {
+    "n": 9,
+    "html": "&ldquo;分类代码&rdquo;（classification code）一词，是指由注册官所确定的货物及服务供应类别，或工程项目的任何专业类别（第二十七条第三款第（b）项）"
+   },
+   {
+    "n": 10,
+    "html": "任何已注册人士违反第三十五条第一款所规定的禁令，经定罪后，可被处以不少于根据本法所授予的拨款或合约价值三倍或100万令吉两者中较高者的罚款，或处以不超过五年的监禁，或两者并罚（第三十五条第二款）。"
+   },
+   {
+    "n": 11,
+    "html": "政府采购上诉审裁庭（Government Procurement Appeal Tribunal）根据第六十三条第一款设立。"
+   },
+   {
+    "n": 12,
+    "html": "第六十七条第二款规定，上诉仲裁庭对以下事项不具有管辖权：（a）与违反本法有关的事项；（b）与第八部分（调查与执法）（Investigation and Enforcement）项下的调查及执法有关的事项；（c）与根据本法就政府采购合约所进行的争议解决而作出的任何决定有关的事项；（d）在采购实体向已注册人士发出承诺书（letter of acceptance）后产生的事项，而该承诺书已由双方签署；（e）与任何商业秘密（trade secret）或知识产权（intellectual property rights）有关的事项；（f）根据任何成文法已设立仲裁庭以审理及裁定有关申索的事项；及（g）与任何尚未由复核委员会（review panel）作出决定的投诉或异议有关的事项（第六十七条）。"
+   },
+   {
+    "n": 13,
+    "html": "就第三十八条而言，&ldquo;进行中的采购&rdquo;（active procurement）是指自主管官员批准展开政府采购之日起，至有关承诺书由双方签署之日止的期间（第三十八条第三款第（a）项）。"
+   }
+  ]
+ },
+ "companies-commission-of-malaysia-revises-practice-directives-nos-2-2017-5-2018-and-7-2021": {
+  "slug": "companies-commission-of-malaysia-revises-practice-directives-nos-2-2017-5-2018-and-7-2021",
+  "title": "Companies Commission of Malaysia revises Practice Directives Nos. 2/2017, 5/2018 and 7/2021",
+  "label": null,
+  "date": "2026-09-09",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Chong Cai Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 5 August 2026, the Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued the following revised practice directives:</p>",
+   "<ol><li><a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Practice%20Directive%202_2017%20(Revised)%205%20August%202026.pdf\" target=\"_blank\" rel=\"noopener\">Practice Directive No. 2/2017</a> (&ldquo;<strong>PD 2/17</strong>&rdquo;);</li><li><a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/PD5_2018_Changes%20that%20can%20be%20made%20in%20Annual%20Return_r1.pdf\" target=\"_blank\" rel=\"noopener\">Practice Directive No. 5/2018</a> (&ldquo;<strong>PD 5/18</strong>&rdquo;); and</li><li><a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Practice%20Directive%207_2021%20(Revised)%205%20August%202026.pdf\" target=\"_blank\" rel=\"noopener\">Practice Directive No. 7/2021</a> (&ldquo;<strong>PD 7/21</strong>&rdquo;).</li></ol>",
+   "<h2>PD 2/17</h2>",
+   "<p>PD 2/17 was first issued on 18 April 2017 to introduce a mechanism for a company to notify the SSM of any change in its business address (including the addresses of its branches) and/or the nature of its business during a calendar year. Previously, a company could only update the foregoing information when it lodges its annual return with the SSM.</p>",
+   "<p>Paragraph 7 of PD 2/17 has been amended to replace the use of the notification forms specified in Schedule B of PD 2/17 with the requirement for the notification to be made through the SSM&rsquo;s Corporate Registry System (&ldquo;<strong>CRS</strong>&rdquo;).</p>",
+   "<h2>PD 5/18</h2>",
+   "<p>The objective of PD 5/18, which was first issued on 3 December 2018, is to clarify and streamline the lodgement of the annual return and changes or updates to the particulars of a company with the Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;).</p>",
+   "<p>The revised PD 5/18 maintains the original requirement that a company must lodge its annual return within 30 days from the anniversary of its incorporation date (for a local company) or registration date (for a foreign company) (&ldquo;<strong>anniversary date</strong>&rdquo;) and the information contained in the annual return must reflect all information of the company as at the anniversary date.</p>",
+   "<p>In respect of the lodgement of changes or updates to the particulars of a company, the original timelines have been maintained, namely that:</p>",
+   "<ol><li>any change or update to the particulars of the company which is required to be lodged with the Registrar before the anniversary date must be lodged before the annual return is lodged; and</li><li>any change or update to the particulars of the company made after the anniversary date must be lodged with the Registrar after the company has lodged its annual return.</li></ol>",
+   "<p>In relation to paragraph (a) above, the relevant changes or updates are to be lodged through the CRS instead of the forms referred to in the superseded practice directive.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>The annual return is to be lodged through the SSM&rsquo;s Malaysian Business Reporting System (&ldquo;<strong>MBRS</strong>&rdquo;).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<h2>PD 7/21</h2>",
+   "<p>This PD 7/21 was first issued on 8 March 2021 and its objectives are as follows:</p>",
+   "<ol><li>to clarify and streamline the lodgement of the annexure of beneficial ownership information (&ldquo;<strong>BO information</strong>&rdquo;) accompanying the annual return pursuant to section 68(3)(ia) and section 576(2)(ha) of the Companies Act 2016; and</li><li>to determine the general requirements for the lodgement of documents and related matters.</li></ol>",
+   "<p>The revised PD 7/21 is identical to the superseded practice directive except for two minor amendments that do not warrant comment. However, it should be noted that the following requirements are maintained:</p>",
+   "<ol><li>unless otherwise allowed by the Registrar, the annual return and the annexure of BO information must be lodged through the MBRS; and</li><li>any change or update to the particulars relating to the BO information which is required to be lodged with the Registrar before the anniversary date of the company shall be lodged via the Electronic Beneficial Ownership System (&ldquo;<strong>e-BOS</strong>&rdquo;)<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> before the annual return is lodged.</li></ol>",
+   "<h2>Comments</h2>",
+   "<p>From mid-July 2026, the CRS was launched to facilitate the electronic lodgement of forms that had previously been lodged physically over the counter or through the now discontinued MyCoID.</p>",
+   "<p>With the launch of the CRS, the SSM has moved the remaining over the counter filings of physical documents to electronic filings. While this is a commendable step towards embracing digitalisation, there appears to be a myriad of systems that are being used for the lodgement of different documents, for example, the CRS, MBRS and e-BOS. It is hoped that the SSM will move towards adopting a single unified system for all lodgements.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Chong%20Cai%20Yi\">Chong Cai Yi</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Although not expressly stated in PD 5/18, the changes or updates under paragraph (b) are also to be lodged through the CRS."
+   },
+   {
+    "n": 2,
+    "html": "See SSM Notice dated 4 November 2018 and paragraph 5 of PD 7/21."
+   },
+   {
+    "n": 3,
+    "html": "Refer to Practice Directive No. 9/2024 on lodgement requirements of BO information though e-BOS."
+   }
+  ]
+ },
+ "construction-adjudication-and-insolvency-when-exactly-does-an-adjudicated-debt-become-indisputable": {
+  "slug": "construction-adjudication-and-insolvency-when-exactly-does-an-adjudicated-debt-become-indisputable",
+  "title": "Construction Adjudication and Insolvency: When exactly does an Adjudicated Debt become Indisputable?",
+  "label": null,
+  "date": "2026-09-08",
+  "topic": "Dispute Resolution",
+  "practice": "Construction and Arbitration",
+  "authors": [
+   {
+    "name": "Loshini Ramarmuty",
+    "role": "partners"
+   },
+   {
+    "name": "Jason Lee",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>The intersection between statutory adjudication under the Construction Industry Payment and Adjudication Act 2012 (&ldquo;<strong>CIPAA 2012</strong>&rdquo;) and the insolvency regime has long presented difficulties for legal and insolvency practitioners, construction industry stakeholders and the Courts. In particular, the temporary finality of adjudication decisions under Section 13 of CIPAA 2012, coupled with the ability to present a winding-up petition without first registering the decision under Section 28, gave rise to the uncertainty as to when exactly an adjudicated debt becomes indisputable for the purposes of winding-up.</p>",
+   "<p>The Court of Appeal in <strong><em>Likas Bay Precinct Sdn Bhd v Bina Puri Sdn Bhd </em></strong>[2019] 3 CLJ 499 (&ldquo;<strong><em>Likas</em></strong>&rdquo;) established that registration under Section 28 of CIPAA 2012 is not a procedural precondition to a winding-up petition, whereas <strong><em>Bludream City Development Sdn Bhd v Pembinaan Bina Bumi Sdn Bhd </em></strong>[2024] 6 CLJ 149 (&ldquo;<strong><em>Bludream</em></strong>&rdquo;) was seemingly understood as treating an adjudicated debt as indisputable upon the making of the adjudication decision.</p>",
+   "<p>Against this backdrop, the Court of Appeal&rsquo;s decision in <strong><em>VKPT Sdn Bhd v LLC Infra Sdn Bhd </em></strong>[2026] CLJU 2298 (&ldquo;<strong><em>VKPT</em></strong>&rdquo;) brings much-needed clarity to this area by clarifying the role of Section 28 of CIPAA 2012 registration as the &ldquo;<em>legal watershed</em>&rdquo; for distinguishing between temporary finality and indisputability of an adjudicated debt.</p>",
+   "<h2>Background Facts</h2>",
+   "<p>The Appellant, VKPT Sdn Bhd, appointed the Respondent, LLC Infra Sdn Bhd, as the sub-subcontractor to carry out trackwork and power conductor rail installation works in connection with the LRT3 project (&ldquo;<strong>Sub-subcontract</strong>&rdquo;).</p>",
+   "<p>Due to disputes between the parties, the Respondent terminated the Sub-subcontract and the Appellant subsequently commenced adjudication proceedings under CIPAA 2012 against the Respondent. By an adjudication decision made on 11 January 2024 (&ldquo;<strong>Adjudication Decision</strong>&rdquo;), the Learned Adjudicator dismissed the Appellant&rsquo;s claims in its entirety and awarded costs of RM98,300.00 to the Respondent. There were no applications to set aside or register the Adjudication Decision as a judgment of the High Court under Sections 15 and 28 of CIPAA 2012 respectively.</p>",
+   "<p>Separately, the Appellant obtained a judicial management order on 11 May 2023 against the Respondent. The Respondent was granted leave to intervene and was awarded costs of RM2,000.00 plus allocatur of RM80.00 against the Appellant.</p>",
+   "<p>The Respondent then issued a statutory demand for the combined debt of RM100,380.00 pursuant to Section 466(1)(a) of the Companies Act 2016. Due to the Appellant&rsquo;s failure to satisfy the statutory demand within 21 days, the Respondent presented a winding-up petition against the Appellant.</p>",
+   "<p>Shortly before the petition hearing, the Appellant filed a suit in the Kuala Lumpur High Court seeking a final determination of the underlying construction disputes between the parties and an application to stay the Adjudication Decision pursuant to Section 16 of CIPAA 2012, which was subsequently withdrawn. The Appellant also applied for a stay of the winding-up proceedings pending the Section 16 CIPAA 2012 stay application.</p>",
+   "<p>The learned judicial commissioner dismissed the Appellant&rsquo;s application to stay the winding-up proceedings and granted a winding-up order against the Appellant, hence this appeal.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The Court of Appeal allowed the appeal and set aside the winding-up order. This case note will address two of the Court&rsquo;s key findings, namely:</p>",
+   "<ol><li>Whether registration under Section 28 of CIPAA 2012 is required before a winding-up petition may be presented; and</li><li>Whether an adjudication costs order is an &ldquo;<em>adjudication decision</em>&rdquo; within the meaning of Section 13 of CIPAA 2012.</li></ol>",
+   "<h2>Issue 1 &ndash; Registration under Section 28 CIPAA 2012 is the &ldquo;<em>legal watershed</em>&rdquo; determining whether an adjudicated debt is disputable for winding-up proceedings</h2>",
+   "<p>The Court of Appeal first considered whether an adjudication decision must be registered under Section 28 of CIPAA 2012 before it may form the basis of a winding-up petition and, separately, whether the absence of registration affects the disputability of the adjudicated debt. This required the Court to examine the intersection between CIPAA 2012 and the insolvency regime, particularly the concepts of temporary finality of an adjudication decision under Section 13 of CIPAA 2012, registration under Section 28 and the legal principles governing disputed debts in winding-up proceedings.</p>",
+   "<p>Addressing the issue head on, Ong Chee Kwan JCA, delivering the judgment of the Court of Appeal, affirmed <strong><em>Likas</em></strong> insofar as it held that registration of an adjudication decision under Section 28 of CIPAA 2012 is not required before a statutory demand or winding-up petition may be presented. In other words, the adjudication decision itself is evidence that the adjudicated sum is due and owing, and may therefore form the basis of a winding-up petition. However, His Lordship observed that <strong><em>Likas</em></strong> did not address the separate question of whether the absence of registration under Section 28 of CIPAA 2012 affects the disputability of the adjudicated debt.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>Ong Chee Kwan JCA held that registration under Section 28 of CIPAA 2012 has &ldquo;<em>critical substantive consequences</em>&rdquo; for the question of whether the adjudicated debt may be disputed in winding-up proceedings and drew the following distinction:</p>",
+   "<ol><li>Before registration, the adjudication decision remains temporarily final and is disputable for winding-up proceedings. The debtor may therefore resist a winding-up petition by demonstrating that the adjudicated debt is genuinely disputed on substantial grounds.</li><li>After registration, the adjudication decision acquires the status of a High Court judgment and becomes indisputable as to liability. The debtor may then only resist the winding-up petition by establishing a bona fide cross-claim on substantial grounds extinguishing or exceeding the amount due and owing.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></li></ol>",
+   "<p>As to the applicable test for genuine and substantial dispute, His Lordship adopted the test laid down by the Privy Council in <strong><em>Sian Participation Corp (In Liquidation) v Halimeda International Ltd</em></strong> [2024] UKPC 16 (&ldquo;<strong><em>Sian</em></strong>&rdquo;), which was affirmed by the Federal Court in <strong><em>V Medical Services (M) Sdn Bhd v Swissray Asia Healthcare Co Ltd </em></strong>[2025] 4 CLJ 282. Under the <strong><em>Sian </em></strong>test, a winding-up petition will not be automatically stayed or dismissed merely because the dispute is subject to arbitration. The debtor must demonstrate that the debt is genuinely disputed on substantial grounds. His Lordship further held that the <strong><em>Sian </em></strong>test applies &ldquo;<em>with equal force</em>&rdquo; in the context of CIPAA 2012: its requirement for genuine and substantial grounds aligns with CIPAA 2012&rsquo;s &ldquo;<em>pay now, argue later</em>&rdquo; policy by filtering out insubstantial challenges intended to delay enforcement. Nevertheless, His Lordship cautioned that that policy does not elevate an unregistered adjudication decision to an indisputable judgment debt without registration under Section 28 of CIPAA 2012.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>On this basis, His Lordship confined <strong><em>Bludream </em></strong>to its facts. In that case, the adjudication decision had already been registered and enforced as a High Court order under Section 28 of CIPAA 2012. The proposition that the adjudicated debt was indisputable was therefore a consequence of registration, which conferred the adjudicated debt with indisputability for the purposes of winding-up proceedings, and does not apply to an unregistered adjudication decision. Accordingly, <strong><em>Bludream </em></strong>did not establish that every adjudication decision becomes indisputable upon delivery.<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup></p>",
+   "<p>More importantly, His Lordship concluded that registration under Section 28 of CIPAA 2012 is the &ldquo;<em>legal watershed</em>&rdquo; that converts a disputable adjudicated debt into an indisputable judgment debt. Temporary finality and indisputability therefore operate on separate statutory basis: temporary finality arises under Section 13 of CIPAA 2012, whereas indisputability is conferred by registration under Section 28.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
+   "<p>In this case, the Respondent had not registered the adjudication decision, including the adjudicated costs order, under Section 28 of CIPAA 2012. Applying the principles outlined above, the winding-up petition was therefore founded on a disputable adjudicated debt, as opposed to an indisputable judgment debt. Accordingly, the Appellant was entitled to resist the winding-up petition by demonstrating that the adjudicated debt was genuinely disputed on substantial grounds.</p>",
+   "<p>The Court of Appeal found that the Appellant had proven a prima facie genuine and substantial dispute. In addition to the absence of registration, the Appellant had commenced court proceedings for the final determination of the underlying dispute that the Adjudicator had dismissed with costs. Taken together, these circumstances constituted a genuine and substantial dispute.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup></p>",
+   "<p>Nevertheless, Ong Chee Kwan JCA clarified that the commencement of a court or arbitral proceeding to finally determine the underlying dispute will not invariably establish a genuine and substantial dispute. The winding-up court nevertheless retains jurisdiction to determine whether those proceedings were commenced genuinely or merely as a belated tactic or collateral purpose to defeat the petition. In this case, although the Appellant commenced the court proceedings shortly before the petition hearing, it had previously indicated in its affidavit in opposition that it intended to challenge the adjudication decision. Therefore, the Respondent failed to establish that the said proceedings were commenced with bad faith to stifle the petition, and the winding-up order was set aside.<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup></p>",
+   "<h2>Issue 2 &ndash; An adjudication costs order is an &ldquo;<em>adjudication decision</em>&rdquo; within Section 13 CIPAA 2012</h2>",
+   "<p>The Court of Appeal next considered whether the adjudication costs order was properly characterised as an &ldquo;<em>adjudication decision</em>&rdquo; within the meaning of Section 13 of CIPAA 2012. This question was critical as it would determine whether the Adjudication Decision constituted a bare procedural order incapable of grounding a winding-up petition and was not subject to the CIPAA 2012 regime governing temporary finality, setting aside, stay, enforcement and registration.</p>",
+   "<p>Ong Chee Kwan JCA distinguished the High Court&rsquo;s decision in <strong><em>Multazam Development Sdn Bhd v Felda Global Ventures Plantations (M) Sdn Bhd </em></strong>[2020] CLJU 667 (&ldquo;<strong><em>Multazam</em></strong>&rdquo;). In <strong><em>Multazam</em></strong>, the claimant in the adjudication withdrew its claims after the adjudication response was filed. The Learned Adjudicator made no determination on the merits of the underlying payment dispute. Therefore, the Learned Adjudicator merely ordered the claimant in the adjudication to bear the costs of the withdrawn proceedings pursuant to Section 17(2) of CIPAA 2012. On this premise, the High Court in <strong><em>Multazam</em></strong> held that the order was not an &ldquo;<em>adjudication decision</em>&rdquo; within the meaning of Section 13 of CIPAA 2012, but rather an adjudication order of a &ldquo;<em>procedural and ancillary nature, unreviewable by the court and enforceable as a free-standing debt obligation capable of grounding a winding up petition</em>&rdquo;.</p>",
+   "<p>His Lordship confined <strong><em>Multazam</em></strong> to cases where an adjudication costs order was granted when the adjudicator did not decide on the merits of the underlying dispute referred to him and the parties&rsquo; rights under the construction contract. In such circumstances, an adjudication costs order is merely procedural and does not constitute an &ldquo;<em>adjudication decision&rdquo;</em> within the meaning of Section 13 of CIPAA 2012.<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<p>By contrast, where the adjudicator determines the disputes on its merits and awards costs as a consequence of that determination, the adjudication costs order forms an integral part of the adjudication decision. Accordingly, His Lordship held that the costs awarded in <strong><em>VKPT</em></strong>, which followed the dismissal of the Appellant&rsquo;s substantive payment claims, was an &ldquo;<em>adjudication decision</em>&rdquo; and therefore carries the temporary finality that attaches to all adjudication decisions under Section 13 of CIPAA 2012.<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup></p>",
+   "<p>Further, the Court of Appeal rejected the Respondent&rsquo;s argument that the adjudicated costs order remained indisputable notwithstanding the ongoing court proceedings because the court (or arbitral tribunal, as the case may be) finally determining the underlying dispute would not ordinarily reconsider the adjudication costs. His Lordship clarified that Section 13(c) of CIPAA 2012 applies to the adjudication decision as a whole: once the underlying dispute is finally determined, the entire adjudication decision, including costs, automatically extinguishes and ceases to be binding. This effect is self-executing upon the final determination of the underlying dispute and does not depend on the Court or arbitral tribunal expressly addressing or reversing the adjudication costs.<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<h2>Guidance from the Court of Appeal</h2>",
+   "<p>The Court of Appeal provided the following guidance for future cases involving adjudicated debts in winding-up proceedings:</p>",
+   "<ol><li>A costs order made following the withdrawal of an adjudication, without any substantive determination on the merits of the underlying dispute, is a procedural order falling outside the purview of CIPAA 2012. On the other hand, where the adjudicator makes a substantive determination on the merits, any consequential costs order forms an integral part of the &ldquo;<em>adjudication decision</em>&rdquo; and is subject to the CIPAA 2012 regime.</li><li>An unregistered adjudication decision is temporarily binding under Section 13 of CIPAA 2012 but remains a disputable debt for the purposes of winding-up.</li><li>A winding-up petition founded on an unregistered adjudication decision may be resisted by demonstrating that the adjudicated debt is genuinely disputed on substantial grounds.</li><li>Registration under Section 28 of CIPAA 2012 converts the disputable adjudicated debt into an indisputable judgment debt. Therefore, a winding-up petition founded on an adjudication decision registered under Section 28 of CIPAA 2012 may only be resisted through a <em>bona fide</em> cross-claim or set-off that equals or exceeds the registered judgment sum.</li><li>Final determination of the underlying dispute by the Court or arbitral tribunal extinguishes the entire adjudication decision, including the determination of costs. However, any winding-up order founded on that decision does not automatically fall but remains in force until it is stayed, terminated or annulled by the Court under Sections 492 and 493 of the Companies Act 2016 and its inherent jurisdiction.<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></li></ol>",
+   "<h2>Commentary</h2>",
+   "<p>The Court of Appeal&rsquo;s decision in <strong><em>VKPT </em></strong>is significant in two respects:</p>",
+   "<ol><li>First, it draws a clear distinction between a costs order made following a substantive determination on the merits of the despite and one made merely upon withdrawal of adjudication proceedings: only the former forms part of the &ldquo;<em>adjudication decision</em>&rdquo; within the meaning of Section 13 of CIPAA 2012.</li><li>Second, and more importantly for the purposes of winding-up proceedings, the Court identified registration under Section 28 of CIPAA 2012 as the decisive threshold between a temporarily final and disputable adjudicated debt and an indisputable judgment debt. This distinction preserves the provisional nature of CIPAA 2012 adjudication while preventing an unregistered adjudication decision from automatically acquiring indisputability &ndash; otherwise, Section 28 of CIPAA 2012 which converts a disputable adjudicated debt into an indisputable judgment debt upon the registration of the former by the High Court would be rendered nugatory.</li></ol>",
+   "<p><em>Case Note by <a href=\"profile.html?p=loshini-ramarmuty\">Loshini Ramarmuty</a> (Partner) and <a href=\"people.html?q=Jason%20Lee%20Poh%20Hong\">Jason Lee</a> (Associate) of the Construction and Arbitration Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Paragraphs 28 and 29 of the Judgment."
+   },
+   {
+    "n": 2,
+    "html": "Paragraph 49 of the Judgment."
+   },
+   {
+    "n": 3,
+    "html": "Paragraphs 37 to 41 of the Judgment."
+   },
+   {
+    "n": 4,
+    "html": "Paragraph 59 of the Judgment."
+   },
+   {
+    "n": 5,
+    "html": "Paragraphs 60 and 61 of the Judgment."
+   },
+   {
+    "n": 6,
+    "html": "Paragraphs 63 to 66 of the Judgment."
+   },
+   {
+    "n": 7,
+    "html": "Paragraphs 72 and 73 of the Judgment."
+   },
+   {
+    "n": 8,
+    "html": "Paragraphs 53 and 54 of the Judgment."
+   },
+   {
+    "n": 9,
+    "html": "Paragraph 55 of the Judgment."
+   },
+   {
+    "n": 10,
+    "html": "Paragraphs 67 to 69 and 71 of the Judgment."
+   },
+   {
+    "n": 11,
+    "html": "Paragraphs 75 to 83 of the Judgment."
+   }
+  ]
+ },
+ "government-to-impose-licence-fees-for-service-undertakings-and-port-undertakings-from-1-january-2027": {
+  "slug": "government-to-impose-licence-fees-for-service-undertakings-and-port-undertakings-from-1-january-2027",
+  "title": "Government to impose Licence Fees for Service Undertakings and Port Undertakings from 1 January 2027",
+  "label": null,
+  "date": "2026-09-07",
+  "topic": "Maritime & Shipping",
+  "practice": "Maritime and Shipping",
+  "authors": [
+   {
+    "name": "Louise Jacqueline Azmi",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The Merchant Shipping (Amendment) Act 2017 (&ldquo;<strong>MSAA 2017</strong>&rdquo;) came into operation in Peninsular Malaysia and the Federal Territory of Labuan on 1 September 2026.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> Among the changes introduced to the Merchant Shipping Ordinance 1952 (&ldquo;<strong>MSO 1952</strong>&rdquo;) under the MSAA 2017 is a provision that empowers the Director of Marine (&ldquo;<strong>Director</strong>&rdquo;) to issue licences to persons providing service undertakings or port undertakings.</p>",
+   "<p>The MSAA 2017, among others, introduced the following new definitions into the MS0 1952:</p>",
+   "<ul><li>&ldquo;service undertakings&rdquo; - any services rendered by the Director to implement Malaysia&rsquo;s flag state obligations or other services rendered by him to facilitate the shipping industry; and</li><li>&ldquo;port undertakings&rdquo; - the operation and maintenance of a port, including port-related activities at a port which is under the authority of the Director.</li></ul>",
+   "<p>The <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNjg0NjkzL1BVQTMwOF8yMDI2LkRPQy5wZGZ8OGU1M2MyMjg4ODJhNGJmZDI4YzAzOTBmNzk0OWQzZmMxZTBiYzQ0Y2EwOTNmZGUxMjYyNWNjZTMyMDg1MmI3NA%3D%3D\" target=\"_blank\" rel=\"noopener\">Merchant Shipping (Annual Fee for Licence of Service Undertakings and Port Undertakings) Regulations 2026</a><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>Regulations</strong>&rdquo;) were gazetted on 28 August 2026 and will come into operation on 1 January 2027.</p>",
+   "<p>The Regulations set out the annual fees payable by any licensee who provided any service undertaking or port undertaking specified in the Schedule to the Regulations.</p>",
+   "<p>The Schedule is divided into two parts, Part 1 and Part 2. In turn, Part 1 contains six tables listing out the different types of service undertakings and the annual licence fee payable for providing such services whilst Part 2 contains five tables listing out the different types of port undertakings and the annual licence fee payable for providing such services. Briefly, the services listed in the Tables enumerated in Part 1 and Part 2 are as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\">PART 1</td></tr><tr><td colspan=\"2\">ANNUAL FEE FOR SERVICE UNDERTAKINGS</td></tr><tr><td>Table A</td><td>Marine and Ship services</td></tr><tr><td>Table B</td><td>Cargo and Terminal Support Services</td></tr><tr><td>Table C</td><td>Transport and Logistical Services</td></tr><tr><td>Table D</td><td>Port Environmental and Safety Services</td></tr><tr><td>Table E</td><td>Specialised Technical Services</td></tr><tr><td>Table F</td><td>Digital and Administrative Service</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\">PART 2</td></tr><tr><td colspan=\"2\">ANNUAL FEE FOR PORT UNDERTAKINGS</td></tr><tr><td>Table A</td><td>Terminal and Infrastructure</td></tr><tr><td>Table B</td><td>Port and Marine</td></tr><tr><td>Table C</td><td>Support Facilities</td></tr><tr><td>Table D</td><td>Digital and Regulatory Platforms</td></tr><tr><td>Table E</td><td>Commercial Activities within Ports</td></tr></tbody></table></div>",
+   "<p>To complete the new regime for the licensing of service undertakings and port undertakings, we await the publication of the regulations that set out the procedures for the application for, and the grant of, licences to provide such services.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=louise-jacqueline-azmi\">Louise Jacqueline Azmi</a> (Partner) of the Maritime and Shipping Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our article on the key changes introduced under the MSAA 2017 can be accessed <u><a href=\"alert.html?a=merchant-shipping-amendment-act-2017-finally-comes-into-force-key-changes-to-malaysias-shipping-laws\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "P.U.(A) 308/2026."
+   }
+  ]
+ },
+ "new-domestic-shipping-licence-regulations-take-effect-on-1-september-2026": {
+  "slug": "new-domestic-shipping-licence-regulations-take-effect-on-1-september-2026",
+  "title": "New Domestic Shipping Licence Regulations Take Effect on 1 September 2026",
+  "label": null,
+  "date": "2026-09-07",
+  "topic": "Maritime & Shipping",
+  "practice": "Maritime and Shipping",
+  "authors": [
+   {
+    "name": "Louise Jacqueline Azmi",
+    "role": "partners"
+   },
+   {
+    "name": "Latifa Haiqa Yusoff",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>Following the coming into operation of the <em>Merchant Shipping (Amendment) Act 2017</em> in Peninsular Malaysia and the Federal Territory of Labuan on 1 September 2026 (see our earlier overview of the key amendments <a href=\"alert.html?a=merchant-shipping-amendment-act-2017-finally-comes-into-force-key-changes-to-malaysias-shipping-laws\">here</a>), the <a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNjg0MDYwL1BVQSAzMDZfMjAyNi5wZGZ8OTRiYWY3YjRjMGExOGIwNzExNWFlN2FlNmVmNzE0ZWM2OTEzMzJmMTk3YTZjNjQ4NzAxNzZiMGIxMjVkOGQ0Nw%3D%3D\" target=\"_blank\" rel=\"noopener\"><em>Merchant Shipping (Domestic Shipping Licence) Regulations 2026</em></a> (&ldquo;<strong>Regulations</strong>&rdquo;) also came into operation on the same date.</p>",
+   "<p>The Regulations revoke and replace the <em>Domestic Shipping Licensing Board Regulations 1981</em> and prescribe the application procedures, forms and fees applicable to domestic shipping licences under the <em>Merchant Shipping Ordinance 1952</em>.</p>",
+   "<h2>Who Must Apply?</h2>",
+   "<p>Under the Regulations, an owner or master of a Malaysian ship, or an agent of a permitted non-Malaysian ship, must apply to the domestic shipping officer for a domestic shipping licence using the applicable form prescribed in the First Schedule.</p>",
+   "<p>The Regulations set out the licensing framework and requirements applicable to the issuance of a domestic shipping licence. In particular, the Regulations prescribe the relevant application forms for different categories of ships, the form of the domestic shipping licence to be issued by the domestic shipping officer and the applicable fees payable to obtain a domestic shipping licence.</p>",
+   "<p>The Regulations also provide that the renewal of a domestic shipping licence is not as of right, and an application for renewal must be made not later than 14 days before the date of expiry of the licence. Every application for renewal of the licence shall be deemed as an application for a new domestic shipping licence.</p>",
+   "<p>The First Schedule of the Regulations comprises the application forms for Malaysian ships and permitted non-Malaysian ships. A &ldquo;permitted non-Malaysian ship&rdquo; is defined as a non-Malaysian ship permitted by the Minister to engage in domestic shipping in accordance with section 68V of the Merchant Shipping Ordinance 1952. The application forms for permitted non-Malaysian ships are further divided into the following categories:</p>",
+   "<ul><li>Bunkering Ship</li><li>Product Tanker Ship</li><li>Cargo Ship</li><li>Offshore Ship</li><li>Tug and Barge Ship</li><li>Other Ships</li></ul>",
+   "<p>The categorisation of the application forms provides a specific application framework for permitted non-Malaysian ships based on the nature and type of ships concerned.</p>",
+   "<p>The Second Schedule of the Regulations sets out the prescribed form of the domestic licence to be issued by the domestic shipping officer upon approval of the relevant application. The Third Schedule of the Regulations sets out the applicable fees payable for issuance of a domestic shipping licence.</p>",
+   "<h2>Licence Fees</h2>",
+   "<p>The Regulations also prescribe the fees payable for the issuance of a domestic shipping licence.</p>",
+   "<p>For Malaysian ships, the fee is RM153 for vessels of up to 50 net tons, with an additional RM0.30 payable for every additional net ton after 50 net tons.</p>",
+   "<p>For permitted non-Malaysian ships, the corresponding fee is RM460 for vessels of up to 50 net tons, with RM0.90 payable for every additional net ton after 50 net tons.</p>",
+   "<h2>What Does This Mean for Industry Participants?</h2>",
+   "<p>The Regulations complete an important part of the revised domestic shipping licensing framework introduced alongside the amendments to the Merchant Shipping Ordinance 1952.</p>",
+   "<p>Shipowners, operators and ship agents intending to undertake domestic shipping activities should familiarise themselves with the new prescribed forms and information requirements. In particular, agents of permitted non-Malaysian ships should identify the appropriate vessel category at an early stage and ensure that the operational, chartering and vessel information required by the relevant form is available before making an application.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=louise-jacqueline-azmi\">Louise Jacqueline Azmi</a> (Partner) and <a href=\"people.html?q=Latifa%20Haiqa%20Yusoff\">Latifa Haiqa Yusoff</a> (Senior Associate) of the Maritime and Shipping Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "high-court-orders-issuer-to-pay-redemption-sum-and-unpaid-preferential-dividend-on-redeemable-preference-shares-as-damages": {
+  "slug": "high-court-orders-issuer-to-pay-redemption-sum-and-unpaid-preferential-dividend-on-redeemable-preference-shares-as-damages",
+  "title": "High Court orders issuer to pay redemption sum and unpaid preferential dividend on redeemable preference shares as damages",
+  "label": null,
+  "date": "2026-09-03",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Kok Chee Kheong",
+    "role": "consultants"
+   },
+   {
+    "name": "Belinda Lim",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>Earlier this year, we published a case note on <strong><em>Lextrend Sdn Bhd &amp; 3 Ors v Sotella Fund Pte Ltd</em></strong> [2026] 1 AMR 853 (&ldquo;<strong>Lextrend</strong>&rdquo;) where the Court of Appeal held, <em>inter alia</em>, as follows:</p>",
+   "<ol><li>the obligation to redeem preference shares does not crystallise if the statutory conditions under section 72(4) (&ldquo;<strong>section 72(4)</strong>&rdquo;) of the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;) are not satisfied; and</li><li>as the share subscription agreement relating to the subscription for the redeemable preference shares in this case had elements suggesting that it was a vehicle for unlicensed moneylending rather than a genuine equity subscription, and Sotella did not rebut the presumption of moneylending under section 10OA of the Moneylenders Act 1951 (&ldquo;<strong>MLA</strong>&rdquo;), the agreement and related security documents were void and unenforceable for contravention of the MLA.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></li></ol>",
+   "<p>In June 2026, the High Court in <strong><em>Chen Peh Sun &amp; Ors v Kaito Gin Holdings Berhad</em></strong> [2026] MLJU 2537 (&ldquo;<strong>Chen Peh Sun</strong>&rdquo;) arrived at a different conclusion from the Court of Appeal in <strong><em>Lextrend</em></strong> in relation to the application of section 72(4).</p>",
+   "<p>This case note discusses some of the salient issues decided by the High Court in <strong><em>Chen Peh Sun</em></strong>.</p>",
+   "<h2>Relevant facts</h2>",
+   "<p>The plaintiffs, comprising 39 investors, entered into separate share subscription agreements and supplemental share subscription agreements (collectively &ldquo;<strong>SSAs</strong>&rdquo;) with the defendant to subscribe for redeemable preference shares (&ldquo;<strong>RPS</strong>&rdquo;) for an aggregate subscription price of RM10,570,000. The SSAs were materially identical in terms save for the number of RPS subscribed by each plaintiff.</p>",
+   "<p>Apart from the plaintiffs, two other groups of investors subscribed for the defendant&rsquo;s RPS. The first group comprised individuals who paid a subscription price of RM7,760,000 to the defendant for the RPS and a second group which comprised 207 individuals (segregated into 19 groups) who paid a subscription price of RM17,020,000 to the defendant to subscribe for the RPS through investment trusts established and administered by a trust company. These two groups were not involved as claimants in this case.</p>",
+   "<p>Various securities were provided by third parties as security for the RPS held by all the RPS holders, including the two groups of investors who were not involved in this case. These securities were held by Pacific Trustees Berhad (&ldquo;<strong>Security Trustee</strong>&rdquo;) as trustee for the RPS holders.</p>",
+   "<p>The defendant failed to pay the redemption price of RM10,570,000 and unpaid accrued cumulative dividends of RM2,219,700 to the plaintiffs on the extended maturity date of the RPS on 31 January 2023. The plaintiffs&rsquo; solicitors issued a notice of default to the defendant demanding payment of the redemption price and accrued cumulative dividends.</p>",
+   "<p>The plaintiffs commenced legal proceedings against the defendant.</p>",
+   "<h2>Decision of the High Court</h2>",
+   "<p>After a full trial, the learned judge made various orders including the following:</p>",
+   "<ol><li>that the defendant had breached the SSA;</li><li>that the defendant shall pay the plaintiffs in the form of damages the sum of RM10,570,000; and</li><li>that the defendant shall pay the plaintiffs in the form of damages the sum of RM2,219,700.</li></ol>",
+   "<p>It is to be noted that the damages of RM10,570,000 and RM2,219,700 awarded by the High Court were equal to the redemption price and the accrued cumulative dividend respectively that were unpaid on the RPS held by the plaintiffs.</p>",
+   "<p>The relevant parts of the High Court&rsquo;s decision are discussed below in the order in which they were addressed by the learned judge in his grounds of judgment.</p>",
+   "<h2>Whether an event of default under the SSAs have been duly declared by the Security Trustee based on the terms of the SSAs and section 72 of the CA 2016?</h2>",
+   "<p>The defendant contended that by reason of clauses 12(1)(a) and 12(2) of the SSAs, only the Security Trustee had the power to declare an event of default. Accordingly, it contended that the plaintiffs had neither the locus standi nor contractual right to issue the notice of demand through their solicitors or to commence the present action in their personal capacities.</p>",
+   "<p>The defendant however admitted that this defence was not pleaded in its amended defence and counterclaim.</p>",
+   "<p>The Court dismissed the defendant&rsquo;s contentions on the following grounds:</p>",
+   "<ol><li>the defendant&rsquo;s failure to plead the issue in its amended defence and counterclaim was fatal (<strong><em>Boustead Trading (1985) Sdn Bhd v Arab-Malaysian Merchant Bank Berhad</em></strong> [1995] 4 CLJ 283 CA). The judge was also of the view that the omission to plead would prejudice the plaintiffs; and</li><li>in any event, the Court did not agree with the defendant&rsquo;s interpretation of clause 12(1) of the SSA. The Court held that the Security Trustee&rsquo;s power to declare an event of default relates only to the enforcement of the security documents and did not affect the plaintiffs&rsquo; personal right to sue the defendant without the need to rely on a declaration of an event of default by the Security Trustee.</li></ol>",
+   "<p><strong>Whether section 72 of the CA 2016 is applicable and whether the defendant can rely on this section to avoid its contractual obligations under the SSAs, particularly under clause 3.7 of the SSAs in making payment of the Redemption Price?</strong></p>",
+   "<p>The defendant contended that the redemption of the RPS will contravene section 72(4) which reads:</p>",
+   "<p>&ldquo;<em>Subject to subsections (5) and (6), the shares shall be redeemable only if the shares are fully paid up and the redemption shall be out of-</em></p>",
+   "<ol><li><em>profits;</em></li><li><em>a fresh issue of shares; or</em></li><li><em>capital of the company</em>.&rdquo;</li></ol>",
+   "<p>According to the learned judge, although section 72 of the CA 2016 will prohibit the defendant from redeeming the RPS if it has no profits, no fresh issue of shares, or no capital, the court can hold the company to its obligation and grant remedy to the subscribers in the form of damages. The court referred to <strong><em>UOB Venture Investments Ltd v Tong Garden Holdings Pte Ltd &amp; Ors</em></strong> [2000] SGHC 228 (&ldquo;<strong>UOB Venture Investments</strong>&rdquo;) where GP Selvam J held:</p>",
+   "<p><em>&ldquo;&hellip;The plaintiffs&rsquo; claim is in contract. The contract provides that if the company defendants fail to secure a listing within the stipulated time, the plaintiffs may call for a redemption. Under the contract the obligation to redeem on notice is absolute. When the first defendants contracted for that obligation they were fully aware of s70(3) of the Companies Act. They must therefore be presumed to have contracted on the basis of s70(3) of the Companies Act. In the context of s70(3) of the Companies Act, the company defendants&rsquo; contractual obligation to redeem implies that they must bustle about to bring in the funds. They must expend all their energy in their veins to find the funds in the manner permitted by s 70(3) of the Companies Act. <strong>The defendants are not allowed to call in aid their own indolence and inaction. Nor can they seek shelter under s70(3)</strong> of the Companies Act. Their contractual obligation implies that they will see to it that their subsidiary and related entities and persons will put them in sufficient profits or take up new shares to produce sufficient funds. Finding the funds by those two options, I repeat, is an absolute obligation. If they fail there are three remedies to the preference shareholder: equity can compel them to do so by an order for specific performance; <strong>common law can award damages</strong>; and company law can order them to be wound up. If damages are awarded they must come from profits or fresh share issue. In the event of liquidation, the shareholders&rsquo; claim would rank after the claims of creditors.&rdquo;</em><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> [<em>Emphasis added by the Court</em>]</p>",
+   "<p>The Court opined that <strong><em>Lextrend</em></strong> did not assist defendant as the Court of Appeal in that case held the redemption obligation had not crystallised, whereas in the instant case, it had crystallised as the extended maturity date for redemption fell on 31 January 2023.</p>",
+   "<p>His Lordship explained that <strong><em>Lextrend</em></strong> is based on the particular facts of that case and is not an authority for the proposition that in all cases of redemption obligations under a share subscription agreement, the redemption obligations do not crystallise unless the statutory conditions prescribed under section 72(4) are first fulfilled. The Court further noted that the decision in <strong><em>UOB Venture Investments Ltd</em></strong> was not brought to the attention of the Court of Appeal in <strong><em>Lextrend</em></strong>.</p>",
+   "<p>In essence, the High Court in this case held that the defendant could not rely on their own indolence and inaction and on section 72(4) as a ground for not redeeming the RPS. The judge further held that he was empowered under common law to award damages.</p>",
+   "<p><strong>Whether the SSAs are binding between the plaintiffs and the defendant and if so, whether the defendant has breached the SSAs when the defendant failed, refused, neglected and/or omitted to pay the Redemption Price of RM10,570,000.00 on the extended maturity date and the Accrued Dividends of RM2,219,700.00 which was accumulated from 1 February 2020 until 31 January 2023, as agreed under Clauses 3.7 and 3.2 of the SSAs respectively, in accordance with section 131 of the CA 2016?</strong></p>",
+   "<p>While section 131 of the CA 2016 only allows a company to distribute dividends to its shareholders out of profits of the company, the defendant&rsquo;s contention that it was insolvent and barred by section 131 from paying dividend on the RPS was not allowed by the Court as the defendant had not raised this plea in its Amended Defence and Counterclaim.</p>",
+   "<p>In any event, His Lordship held that the court, relying on <strong><em>UOB Venture Investments Ltd</em></strong>, can grant the remedy in the form of damages.</p>",
+   "<p><strong>Whether the plaintiffs are entitled to claim against the defendant for the payment of the Redemption Price of RM10,570,000.00 and the Accrued Dividends of RM2,219,700.00 which was accumulated from 1 February 2020 until 31 January 2023 under the MLA?</strong></p>",
+   "<p>According to Court, the mere fact that the RPS carries redemption features and cumulative dividend rights does not convert a share subscription into a loan. Further, in Malaysia, redeemable preference shares are expressly recognised under the CA 2016 as a legitimate corporate financing instrument and are commonly issued by companies seeking to raise capital.</p>",
+   "<p>In light of the documentary evidence, the judge was satisfied from the parties&rsquo; conduct and the commercial reality of the arrangement that the transaction was at all material times a redeemable preference share subscription exercise governed by the CA 2016 and not a moneylending transaction within the meaning of the MLA.</p>",
+   "<p>The Court added that <strong><em>Lextrend</em></strong>, which held that the share subscription agreement was a moneylending agreement is not an authority for the proposition that all share subscription agreements are moneylending agreements. His Lordship added that the Court of Appeal noted in <strong><em>Lextrend</em></strong> that the total redemption sum was twice the subscription amount. This worked out to be interest of approximately 14.7% p.a., which exceeded the maximum interest of 12% p.a. permitted under the MLA for secured loans. By contrast, the RPS in the instant case bore a fixed cumulative dividend of 7% of the value of the RPS at all material times.</p>",
+   "<p>The High Court further noted that the MLA does not prohibit moneylending <em>per se</em>. Rather, it prohibits the business of moneylending without a licence.</p>",
+   "<h2>Comments</h2>",
+   "<p>By adopting the approach taken by the Singapore High Court in <strong><em>UOB Venture Investments Ltd</em></strong>, the High Court in <strong><em>Chen Peh Sun</em></strong> arrived at a different conclusion from the Court of Appeal in <strong><em>Lextrend</em></strong> as to the application of section 72(4). The High Court held that an issuer of redeemable preference shares cannot use the restrictions under the aforesaid statutory provision to avoid its contractual commitment to the holders of the redeemable preference shares. Where actual redemption is legally restricted, the issuer must still find the means to redeem the redeemable preference shares in a manner that complies with the requirements of section 72(4), failing which it will be contractually liable to the holders of the redeemable preference shares for damages. Citing <strong><em>UOB Venture Investments Ltd</em></strong>, the learned judge also opined that if an issuer is prohibited by section 131 of the CA 2016 from paying contractually agreed preferential dividend, the court can grant the remedy of damages.</p>",
+   "<p>In closing, it will be apt for issuers and prospective issuers of redeemable preference shares to reflect on the words of Selvam J in <strong><em>UOB Venture Investments Ltd</em></strong>:</p>",
+   "<p>&ldquo;&hellip; <em>the company defendants&rsquo; contractual obligation to redeem implies that they must bustle about to bring in the funds. They must expend all their energy in their veins to find the funds in the manner permitted by [section 70(4)] of the Companies Act. The defendants are not allowed to call in aid their own indolence and inaction. Nor can they seek shelter under [section 70(4)] of the Companies Act &hellip; Finding the funds &hellip; is an absolute obligation</em>.&rdquo;</p>",
+   "<p><em>Case note by <a href=\"profile.html?p=kok-chee-kheong\">Kok Chee Kheong</a> (Consultant) and <a href=\"people.html?q=Lim%20Ke%20Xin%20Belinda\">Belinda Lim</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our case note on <strong><em>Lextrend</em></strong> can be accessed <u><a href=\"https://www.skrine.com/insights/alerts/february-2026/court-of-appeal-redemption-obligations-for-prefere\" target=\"_blank\" rel=\"noopener\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "Although section 70 of the Singapore Companies Act 1967 is not in <em>pari materia</em> with section 72 of the Companies Act 2016, the differences do not affect the applicability of the principles laid down in <strong><em>UOB Venture Investments Ltd</em></strong> to section 72 of the Companies Act 2016."
+   }
+  ]
+ },
+ "companies-commission-of-malaysias-revised-guidelines-on-companies-limited-by-guarantee": {
+  "slug": "companies-commission-of-malaysias-revised-guidelines-on-companies-limited-by-guarantee",
+  "title": "Companies Commission of Malaysia’s Revised Guidelines on Companies Limited by Guarantee",
+  "label": null,
+  "date": "2026-09-02",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Faith Chan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>On 14 July 2026, the Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued a set of <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Guidelines%20on%20CLBG_140726.pdf\" target=\"_blank\" rel=\"noopener\">revised Guidelines on Companies Limited by Guarantee</a> (&ldquo;<strong>Revised Guidelines</strong>&rdquo;). The Revised Guidelines supersede the revised Guidelines on Company Limited by Guarantee issued on 15 July 2025 (&ldquo;<strong>Superseded Guidelines</strong>&rdquo;).</p>",
+   "<p>Apart from drafting refinements, the Revised Guidelines are substantially similar to the Superseded Guidelines.</p>",
+   "<p>This article highlights the main amendments introduced under the Revised Guidelines.</p>",
+   "<ol><li>Paragraph 12(c), which permits the Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;) to &ldquo;<em>assess the result of security vetting on the promoter or proposed director, conducted by the Royal Malaysian Police and/or other agencies</em>&rdquo; in determining whether such person is &ldquo;fit and proper&rdquo; to be a promoter or director of a company limited by guarantee (&ldquo;<strong>CLBG</strong>&rdquo;) to be incorporated under the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;), has been amended to permit the Registrar to &ldquo;<em>assess the result of security vetting on the promoter or proposed director, conducted by the relevant authorities</em>.&rdquo; In our opinion the substance of paragraph 12(c) remains unchanged.</li></ol>",
+   "<ol><li>Paragraph 15 of the Superseded Guidelines provided, among others, that &ldquo;<em>The CLBG shall adopt the model constitution provided by the Registrar. For the purposes of incorporation, the CLBG must adopt Part A of the model constitution. Notwithstanding, the CLGC may insert additional clauses which does not supersede the CA 2016.</em>&rdquo; This paragraph has been amended in the Revised Guidelines to read, &ldquo;<em>The CLBG is advised to refer to the model constitution provided by the Registrar on SSM website at www.ssm.com.my. For the purposes of incorporation, the CLBG must adopt Part A of the model constitution. Notwithstanding, the CLBG may insert additional clauses which does not supersede the CA 2016.</em>&rdquo; The amendment makes it clear that only the adoption of Part A (but not Part B) of the model constitution set out in Annexure 1 is mandatory at the point of incorporation.</li></ol>",
+   "<ol><li>Paragraph 19 which empowers the Registrar to require a CLBG to submit a segmental reporting (&ldquo;<strong>SR</strong>&rdquo;) has been amended to provide more granularity to the contents to be included in the SR. The Superseded Guidelines provided that &ldquo;<em>The SR may include but not limited to CLBG&rsquo;s financial information</em>&rdquo; whereas paragraph 19 of the Revised Guidelines provides that &ldquo;<em>The SR may include, amongst others, the CLBG&rsquo;s financial information, source of funds and list of activities</em>&rdquo;. The additional details, while informative, do not add to the Registrar&rsquo;s existing powers to determine the information to be included in the SR.</li></ol>",
+   "<ol><li>Paragraph 30 of the Superseded Guidelines, which substantially adopts section 45(4) of the CA 2016, prohibits a CLBG from holding land unless a licence has been obtained from the Minister. Paragraph 30 of the Revised Guidelines now prohibits a CLBG from acquiring and/or holding land without a licence from the Minister. While &ldquo;acquiring&rdquo; of land is not mentioned in section 45(4), it would be imprudent for a CLBG to unconditionally acquire land without obtaining a licence from the Minister to hold land.</li></ol>",
+   "<ol><li>The following new paragraphs have been introduced into the Revised Guidelines:</li></ol>",
+   "<ol><li>Paragraph 34 which requires an applicant to submit an application through the electronic services of the SSM in the form and manner as may be determined by the SSM from time to time; and</li><li>Paragraph 35 which provides that notwithstanding that an application is submitted through the electronic services, a company must keep and maintain at its registered office all original supporting documents required for the application and shall produce such documents to the SSM upon request.</li></ol>",
+   "<ol><li>Paragraph 39 of the Revised Guidelines (previously paragraph 35 of the Superseded Guidelines) states that in the event of a winding up and dissolution of a CLBG, any remaining assets after settling its liabilities shall be given or transferred to a CLBG in accordance with section 45(2) of the CA 2016. In this regard, section 45(2)(c) of the CA 2016 requires the surplus assets to be transferred to either:</li></ol>",
+   "<ol><li>another body with objects similar to those of the transferor; or</li><li>another body whose objects are the promotion of charity and anything incidental or conducive to such objects.</li></ol>",
+   "<p>Paragraph 35 of the Superseded Guidelines which reflects section 45(2) of the CA 2016 permitted the transfer of surplus assets to another body without expressly requiring the transferee to be a CLBG.</p>",
+   "<p>In light of the wordings in paragraph 39 of the Revised Guidelines, it appears that upon the winding up of a CLBG, its surplus assets may only be transferred to an entity that is a CLBG.</p>",
+   "<p>It is to be noted that the Checklists for CLBG have also been revised on 14 July 2026. The revised Checklists can be accessed <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Checklist%201-8%20Guidelines%20on%20CLBG_140726.pdf\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Faith%20Chan\">Faith Chan</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "approved-or-authorised-unit-trust-scheme-formed-outside-malaysia-need-not-appoint-aob-registered-or-recognised-auditor-to-audit-accounts": {
+  "slug": "approved-or-authorised-unit-trust-scheme-formed-outside-malaysia-need-not-appoint-aob-registered-or-recognised-auditor-to-audit-accounts",
+  "title": "Approved or authorised unit trust scheme formed outside Malaysia need not appoint AOB registered or recognised auditor to audit accounts",
+  "label": null,
+  "date": "2026-09-01",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>Section 31N of the Securities Commission Malaysia Act 1993 (&ldquo;<strong>SCMA</strong>&rdquo;), among others, prohibits a person from acting as an auditor of:</p>",
+   "<ol><li>a public interest entity listed in Part 1 of Schedule 1 of the SCMA (e.g. a company listed on Bursa Malaysia, a licensed bank or Islamic bank, a licensed insurer or takaful operator, and a capital market intermediary); or</li><li>a schedule fund listed in Part 2 of Schedule 1 of the SCMA (e.g. a private retirement scheme approved by the Securities Commission Malaysia (&ldquo;<strong>Commission</strong>&rdquo;) and a unit trust scheme approved, authorised or recognised by the Commission under the Capital Markets and Services Act 2007),</li></ol>",
+   "<p>unless he is registered as a registered auditor with, or recognised as a recognised auditor by the Commission&rsquo;s Audit Oversight Board (&ldquo;<strong>AOB</strong>&rdquo;) under section 31O of the SCMA.</p>",
+   "<p>With effect from 1 September 2026, the Securities Commission Malaysia (Amendment of Schedule 1) Order 2026<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> has replaced the words &ldquo;<em>a unit trust scheme approved, authorised or recognised by the Commission under the Capital Markets and Services Act 2007</em>&rdquo; in paragraph (b) of Part 2 of Schedule 1 of the SCMA with &ldquo;<em>a unit trust scheme formed within Malaysia which is approved or authorised by the Commission under the Capital Markets and Services Act 2007</em>&rdquo;.</p>",
+   "<p>The practical effect of the amendment is that a unit trust scheme that is <strong>not</strong> formed in Malaysia is not required to appoint an auditor who is registered with or recognised by the AOB under section 31O of the SCMA to act as its auditor.</p>",
+   "<p>This amendment has removed an obstacle for collective investment schemes (such as exchange-traded funds and real estate investment trusts) that seek mutual recognition and cross-listing under the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=b922da08-1fa7-44ae-beb2-e439c530edd5\" target=\"_blank\" rel=\"noopener\">Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework</a> signed between the Commission and the Securities and Futures Commission of Hong Kong (SFC) on 23 July 2026.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p><em>Alert by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 297/2026."
+   },
+   {
+    "n": 2,
+    "html": "Our Alert on the Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework can be accessed <a href=\"alert.html?a=malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings\">here</a>."
+   }
+  ]
+ },
+ "anti-dumping-duties-investigation-on-imports-of-prestressing-concrete-wire-originating-or-exported-from-china-and-thailand": {
+  "slug": "anti-dumping-duties-investigation-on-imports-of-prestressing-concrete-wire-originating-or-exported-from-china-and-thailand",
+  "title": "Anti-dumping Duties Investigation on Imports of Prestressing Concrete Wire, originating or exported from China and Thailand",
+  "label": null,
+  "date": "2026-09-01",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 28 August 2026, the Government of Malaysia initiated an anti-dumping duties investigation on imports of Prestressing Concrete Wire classified under the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature 7217.10.3300<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>subject merchandise</strong>&rdquo;) originating or exported from the People&rsquo;s Republic of China and the Kingdom of Thailand (&ldquo;<strong>relevant countries</strong>&rdquo;).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The Petition was filed by Southern PC Steel Sdn. Bhd. (&ldquo;<strong>Petitioner</strong>&rdquo;), a domestic producer of the subject merchandise, on behalf of the Malaysian industry.</p>",
+   "<p>The Petitioner has stated and provided evidence that the imports of the subject merchandise from the relevant countries have increased in terms of absolute quantity. The Petitioner alleges that the increase in absolute quantity of imports from the relevant countries has caused the domestic industry to suffer injury, namely, increase in import volume, reduction in market share, price undercutting, price depression, increase in inventory, low production and capacity utilisation, low productivity and the inability to raise capital.</p>",
+   "<p>All interested parties who wish to participate in the anti-dumping duties investigation may contact the Ministry of Investment, Trade and Industry (MITI) in writing to request for a copy of the questionnaire by 12 September 2026 and return the same by 27 September 2026 (being 15 and 30 days respectively from 28 August 2026, the date of publication of the gazette notification of the initiation of the anti-dumping investigation).</p>",
+   "<p><em>Please contact </em><a href=\"profile.html?p=lim-koon-huan\"><strong><em>Ms. Lim Koon Huan</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=manshan-singh\"><strong><em>Mr. Manshan Singh</em></strong></a><em> (Partner), </em><a href=\"people.html?q=Ho%20Pui%20Yan\"><strong><em>Ms. Ho Pui Yan</em></strong></a> <em>(Associate) or </em><a href=\"people.html?q=Lim%20Shu%20Yi\"><strong><em>Ms. Lim Shu Yi</em></strong></a><em> (Associate) of our Anti-Dumping and Trade Remedies Group for further information.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "It is to be noted that the Notice of Initiation states that the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature stated therein are provided only for information and have no binding effect on the classification of the subject merchandise."
+   },
+   {
+    "n": 2,
+    "html": "<u><a href=\"https://lom.agc.gov.my/processFile.php?token=aHR0cHM6Ly9sb20uYWdjLmdvdi5teS9pbGltcy91cGxvYWQvcG9ydGFsL2FrdGEvb3V0cHV0cC8zNjg0NTgxL1BVQjMxN18yMDI2LnBkZnw2MTBkNTVhOGUzYjMzZmU0Yjg3OTI2MWFhYzAwNzkwOGQxYjU4NjgyNTUzZTg5MGY0NjRlNjQzZDhkNDA4MDI2\" target=\"_blank\" rel=\"noopener\">P.U.(B) 317/2026</a></u>."
+   }
+  ]
+ },
+ "merchant-shipping-amendment-act-2017-finally-comes-into-force-key-changes-to-malaysias-shipping-laws": {
+  "slug": "merchant-shipping-amendment-act-2017-finally-comes-into-force-key-changes-to-malaysias-shipping-laws",
+  "title": "Merchant Shipping (Amendment) Act 2017 Finally Comes into Force: Key Changes to Malaysia's Shipping Laws",
+  "label": null,
+  "date": "2026-08-28",
+  "topic": "Maritime & Shipping",
+  "practice": "Maritime and Shipping",
+  "authors": [
+   {
+    "name": "Louise Jacqueline Azmi",
+    "role": "partners"
+   },
+   {
+    "name": "Latifa Haiqa Yusoff",
+    "role": "seniorAssociates"
+   },
+   {
+    "name": "Syafinas Ibrahim",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>Although enacted in 2017, the Merchant Shipping (Amendment) Act 2017 (&ldquo;MSAA 2017&rdquo;) which amends the Merchant Shipping Ordinance 1952<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;MSO 1952&rdquo;) will come into force in Peninsular Malaysia and the Federal Territory of Labuan on 1 September 2026<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>. Its commencement represents the most significant overhaul of Malaysia's ship registration and licensing regime in many years and introduces reforms intended to modernise the Malaysian registry and strengthen the country's maritime sector.</p>",
+   "<p>The MSAA 2017 will come into operation in the States of Sabah and Sarawak on such date as the Minister of Transport (&ldquo;Minister&rdquo;) may, after consultation with the State Authorities of Sabah and Sarawak, appoint by notification in the Gazette.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<h2>Modernising Malaysia's Ship Registration Regime</h2>",
+   "<p>Perhaps the most significant reforms introduced by the MSAA 2017 relate to the registration of Malaysian ships. The amendments substantially modernise the existing registration framework by expanding the categories of vessels that may be registered, introducing greater flexibility for foreign ownership structures and recognising bareboat charter registration.</p>",
+   "<p>The amendments maintain the distinction between the Malaysia Ship Register (\"MSR\") and the Malaysia International Ship Register (\"MISR\"), but significantly broaden access to the latter.</p>",
+   "<p>The MSR remains the principal register for Malaysian-owned vessels and is available to Malaysian citizens and companies incorporated in Malaysia. By contrast, the MISR has been expanded to permit not only Malaysian owners but also foreign individuals and foreign-incorporated companies to register vessels under the Malaysian flag.</p>",
+   "<p>To facilitate foreign ownership, the amendments require a foreign owner registering a vessel under the MISR to appoint a representative person in Malaysia (&ldquo;Representative Person&rdquo;). The Representative Person must either be a Malaysian citizen permanently resident in Malaysia or a Malaysian-incorporated company with its principal place of business in Malaysia. The Representative Person acts as the owner's local representative for regulatory purposes, including filing documents required under the MSO 1952 and accepting service of documents relating to proceedings under the legislation.</p>",
+   "<p>The amendments also introduce a statutory framework for bareboat charter registration, bringing Malaysia into line with many established international shipping registries. A vessel may now be registered in Malaysia as a bareboat chartered-in ship, provided the Minister approves the registration and the vessel's primary registry has either suspended its registration or consented to the suspension. Conversely, Malaysian-owned vessels may be registered as bareboat chartered-out ships in another jurisdiction, with the Malaysian registration being suspended during the charter period.</p>",
+   "<p>These reforms provide shipowners and financiers with considerably greater flexibility when structuring ownership and charter arrangements. In particular, the expanded access to the MISR and the recognition of bareboat charter registration are likely to enhance the attractiveness of the Malaysian flag for international shipping operations while accommodating modern vessel financing and chartering structures.</p>",
+   "<h2>Greater Protection for Ship Financiers</h2>",
+   "<p>The MSAA 2017 also introduces important reforms for banks and other financiers involved in vessel financing by clarifying the legal framework governing the transmission of interests and mortgage of Malaysian ships.</p>",
+   "<p>The amendments preserve the long-established requirement that transfers of registered Malaysian ships or shares in a registered ship must be effected by a bill of sale. However, they also provide a clearer statutory framework for the transmission of ownership by operation of law, subject to the approval of the Registrar and the continuing qualification of the registered owner to own a Malaysian ship. The rights of registered mortgagees are likewise preserved under the MSAA 2017, which empowers a registered mortgagee to sell the vessel and give a valid receipt for the purchase price once the mortgage monies have become due. Where there are multiple registered mortgages in respect of the same vessel, a subsequent mortgagee cannot sell the vessel without the concurrence of every prior mortgagee, except under an order of the Court.</p>",
+   "<p>The amendments also clarify that a bareboat chartered-in ship may not itself be mortgaged in Malaysia. Instead, any mortgage over such a vessel will continue to be governed by the laws of its primary registry. This reflects the temporary nature of bareboat charter registration and avoids the creation of competing security interests across different jurisdictions.</p>",
+   "<p>Taken together, these amendments strengthen the legal framework governing ship ownership and financing in Malaysia. By providing greater certainty in relation to transmission of interests alongside the existing mortgage provisions in the MSO 1952, the reforms are likely to be welcomed by shipowners, banks and other financial institutions involved in vessel acquisitions and financing transactions.</p>",
+   "<h2>A New Licensing Framework</h2>",
+   "<p>The MSAA 2017 also introduces a comprehensive licensing framework aimed at strengthening regulatory oversight of Malaysia's maritime industry. In addition to modernising the licensing regime for certain vessels, the amendments establish, for the first time, a statutory framework governing service undertakings<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> and port undertakings<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>.</p>",
+   "<p>Under the new provisions, the Director of Marine is empowered to issue licences to persons providing service undertakings or port undertakings. Such licences may specify, among other things, the functions to be performed by the licensee, the applicable performance standards, the duration of the licence and any conditions considered appropriate by the Director of Marine. The Minister is also empowered to prescribe regulations governing matters such as licensing fees, qualifications of personnel, record-keeping and reporting obligations.</p>",
+   "<p>The amendments also introduce a licensing requirement for all vessels of less than 15 net tonnes operating in Malaysian waters for purposes of trade or business, transportation of any person other than for trade or business, or sports, leisure or recreational activity. The trade or business purposes include vessels engaged in activities such as the carriage of goods or passengers, fishing, salvage, dredging, offshore exploration and oceanographic activities. Certain categories of vessels are exempted, including vessels already registered under the MSO 1952 or other written laws, foreign non-fishing vessels registered overseas, fishing vessels regulated under the Fisheries Act 1985, and vessels licensed under the merchant shipping legislation of Sabah or Sarawak.</p>",
+   "<p>Failure to obtain the requisite licence, or operating a vessel in breach of the conditions of a licence, constitutes an offence punishable by a fine of up to RM100,000, imprisonment for a term of up to two years or both.</p>",
+   "<p>The amendments also repeal the previous licensing regime applicable to native sailing ships and boats, bringing those vessels within the broader licensing framework established under the revised legislation. This reflects a move towards a more consistent and streamlined regulatory regime for vessels operating in Malaysian waters.</p>",
+   "<p>Taken together, these reforms expand the Director of Marine's regulatory oversight while establishing a more modern and unified licensing framework for vessels and maritime service providers. Owners and operators should review their operations to ensure compliance with the new licensing requirements.</p>",
+   "<h2>Domestic Shipping Reforms</h2>",
+   "<p>The MSAA 2017 also introduces a revised framework governing domestic shipping in Malaysian waters, reinforcing the longstanding policy that domestic maritime trade should principally be undertaken by Malaysian vessels.</p>",
+   "<p>The definition of \"domestic shipping\" under the MSO 1952 has been retained and encompasses both the provision of shipping services within Malaysian waters or the exclusive economic zone, as well as the carriage of goods or passengers between Malaysian ports and between Malaysian ports and places within the exclusive economic zone. Foreign vessels are generally prohibited from engaging in domestic shipping activities unless specifically authorised under the legislation. A contravention may result in a fine of up to RM250,000, imprisonment for a term of up to three years or both.</p>",
+   "<p>The amendments also formalise the licensing framework administered by the Domestic Shipping Licensing Board. Subject to limited exceptions (one of which is the exemption of Malaysian ships of less than 15 net tonnage from the requirement from obtaining a domestic shipping licence), domestic shipping activities require the appropriate licence, with the Minister retaining the discretion to grant exemptions permitting foreign vessels to undertake domestic shipping in specified circumstances. The amendments further provide that appeals against decisions of the Board lie to the Minister, whose decision is final.</p>",
+   "<p>These reforms reaffirm Malaysia's cabotage framework while providing a clearer statutory basis for the licensing and regulation of domestic shipping activities. Shipowners, charterers and operators involved in the domestic carriage of goods or passengers should review their operations to ensure compliance with the revised licensing regime and any applicable exemption requirements.</p>",
+   "<h2>Practical Implications</h2>",
+   "<p>The commencement of the MSAA 2017 marks the most significant reform of Malaysia's merchant shipping legislation in many years. The amendments modernise the ship registration regime, introduce greater flexibility for foreign ownership and bareboat charter registration, clarify the legal framework governing the transmission of interests, and establish a more comprehensive licensing framework for vessels and maritime service providers. They also reaffirm Malaysia's domestic shipping regime through a revised licensing framework for domestic shipping activities.</p>",
+   "<p>The amendments are likely to be of particular interest to:</p>",
+   "<ul><li>Shipowners, particularly those considering registering vessels under the Malaysia International Ship Register or utilising bareboat charter arrangements;</li><li>Banks and ship financiers, who may benefit from the greater certainty surrounding the registration, transmissions and enforcement of ship mortgages;</li><li>Ship managers and operators, who should review whether their operations or vessels are now subject to the revised licensing requirements;</li><li>Domestic shipping operators, who should ensure compliance with the updated licensing regime and restrictions governing domestic shipping activities; and</li><li>Foreign investors, who may find the expanded access to the Malaysia International Ship Register an attractive option when structuring vessel ownership and operations.</li></ul>",
+   "<p>As a number of the amendments introduce new registration and licensing requirements, shipowners, operators and financiers should review their existing ownership structures, financing arrangements and operational practices to ensure compliance with the revised legislative framework.</p>",
+   "<h2>Comments</h2>",
+   "<p>Although enacted in 2017, the commencement of the MSAA 2017 in Peninsular Malaysia and the Federal Territory of Labuan marks a significant milestone in the modernisation of Malaysia's maritime regulatory framework. Many of the reforms reflect developments that have become standard features of leading international ship registries, particularly in relation to foreign ownership, bareboat charter registration and vessel financing. While the practical application of some of the new provisions will become clearer over time, the amendments are likely to enhance the attractiveness of the Malaysian registry and provide greater certainty for shipowners, financiers and operators alike.</p>",
+   "<p>It is hoped that the provisions of the MSAA 2017 will be extended to the States of Sabah and Sarawak in the near future so that the shipping laws introduced under the MSAA 2017 will be aligned throughout Malaysia.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=louise-jacqueline-azmi\">Louise Jacqueline Azmi</a> (Partner), <a href=\"people.html?q=Latifa%20Haiqa%20Yusoff\">Latifa Haiqa Yusoff</a> (Senior Associate) and <a href=\"people.html?q=Syafinas%20Ibrahim\">Syafinas Ibrahim</a> (Senior Associate) of the Maritime and Shipping Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Although the MSO 1952 generally applies only to Peninsular Malaysia and the Federal Territory of Labuan, certain provisions of the MSO 1952 (e.g. Parts IIA, IIB, V and VA) have been extended to the States of Sabah and Sarawak, each of which also have their own merchant shipping legislation."
+   },
+   {
+    "n": 2,
+    "html": "Gazette Notification P.U.(B) 281/2026."
+   },
+   {
+    "n": 3,
+    "html": "Section 1(3), MSAA 2017."
+   },
+   {
+    "n": 4,
+    "html": "The expression &ldquo;service undertakings&rdquo; has been defined as any services rendered by the Director of Marine to implement Malaysia&rsquo;s flag state obligations or other services rendered by him to facilitate the shipping industry."
+   },
+   {
+    "n": 5,
+    "html": "The expression &ldquo;port undertakings&rdquo; has been defined as the operation and maintenance of port and includes port-related activities at a port which is under the authority of the Director of Marine."
+   }
+  ]
+ },
+ "director-general-of-customs-provides-guidance-on-non-taxable-secondment-services": {
+  "slug": "director-general-of-customs-provides-guidance-on-non-taxable-secondment-services",
+  "title": "Director-General of Customs provides guidance on non-taxable secondment services",
+  "label": null,
+  "date": "2026-08-26",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Joey Tiw",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The Director-General of Customs has issued <a href=\"https://www.skrine.com/Skrine/media/Assets/secondment-employees-BM.pdf\" target=\"_blank\" rel=\"noopener\">Public Ruling No. 5/2026 &ndash; Determination of the Meaning of Secondment of Employees for Employment Services</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>P.R. 5/2026</strong>&rdquo;) which took effect on 12 August 2026.</p>",
+   "<h2>Objective</h2>",
+   "<p>The objective of P.R. 5/2026 is to explain the meaning of secondment of employees in the context of employment services under the service tax regime.</p>",
+   "<h2>Background</h2>",
+   "<p>Effective from 1 September 2018, employment services are taxable services under item (j), column (2), Group G, First Schedule of the Service Tax Regulations 2018 except for the following employment services:</p>",
+   "<ol><li>the provision of employment services in the form of secondment of employees; and</li><li>the provision of employment services for employment outside Malaysia.</li></ol>",
+   "<h2>Determination of the meaning of secondment of employees for employment services under service tax</h2>",
+   "<p>To qualify as a secondment of employees as referred to in paragraph (i) above, all of the following conditions must be complied with:</p>",
+   "<ol><li>there is an employee secondment agreement between the original employer and the company to which the employee is seconded (&ldquo;<strong>seconded company</strong>&rdquo;);</li><li>the business activity of the original employer is other than the provision of employment services (including employment agencies and professional employer organisations);</li><li>an employee is temporarily transferred by the original employer to perform duties at another place for a specified period and upon completion of those duties, the employee will return to the original employer to continue his employment;</li><li>the employee continues to be employed by the original employer and the continuity of such employment remains uninterrupted;</li><li>during the secondment period, the employee shall work only for the seconded company;</li><li>the seconded company has full control over the employee;</li><li>the salary and any other allowances (at cost value) shall be paid by the seconded company either directly or indirectly, and no other additional charges shall be imposed; and</li><li>the secondment period is to be less than six months in a year of such secondment and does not continue into the following year.</li></ol>",
+   "<p>The provision of employees on a temporary basis (secondment of employees) that does not satisfy all the above conditions constitutes a taxable service and is subject to service tax.</p>",
+   "<h2>Comments</h2>",
+   "<p>P.R. 5/2026 is to be welcomed as it clearly sets out the conditions that have to be fulfilled in order for the secondment of employees to be exempted from service tax.</p>",
+   "<p>It is to be noted that paragraph (g) of P.R. 5/2026 suggests that secondment must be on a cost reimbursement basis. Hence, if a mark-up is charged on the salary and other allowances payable to the employee, the secondment arrangement could be subject to service tax.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> (Senior Associate) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Public Ruling No. 5/2026 is only available in Bahasa Malaysia."
+   }
+  ]
+ },
+ "companies-commission-of-malaysia-issues-revised-practice-directive-no-1-2017-and-revised-practice-note-no-5-2019": {
+  "slug": "companies-commission-of-malaysia-issues-revised-practice-directive-no-1-2017-and-revised-practice-note-no-5-2019",
+  "title": "Companies Commission of Malaysia issues Revised Practice Directive No. 1/2017 and Revised Practice Note No. 5/2019",
+  "label": null,
+  "date": "2026-08-26",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Siti Ayenaa Binti Mohd Anis",
+    "role": "associates"
+   },
+   {
+    "name": "Sarah Aida binti Mohammad Ali",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued a <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/PD%201_2017%20(Revised)_140726.pdf\" target=\"_blank\" rel=\"noopener\">revised Practice Directive No. 1/2017</a> (&ldquo;<strong>Revised PD No. 1/2017</strong>&rdquo;) and a <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/PN%205_2019_140726.pdf\" target=\"_blank\" rel=\"noopener\">revised Practice Note No. 5/2019</a> (&ldquo;<strong>Revised PN No. 5/2019</strong>&rdquo;) on 14 July 2026.</p>",
+   "<p>The Revised PD No. 1/2017 supersedes the revised Practice Directive No. 1/2017 dated 1 October 2024 (&ldquo;<strong>Superseded PD</strong>&rdquo;) whilst the Revised PN No. 5/2019 supersedes Practice Note No. 5/2019 dated 17 July 2019 (&ldquo;<strong>Superseded PN</strong>&rdquo;).</p>",
+   "<p>This article provides a summary of the main requirements under Revised PD No 1/2017 and Revised PN No. 5/2019.</p>",
+   "<h2>REVISED PD NO. 1/2017</h2>",
+   "<h2>Objectives</h2>",
+   "<p>The Revised PD No. 1/2017 specifies the documents referred to in the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;) for purposes of lodgement with the Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;) and to determine the general requirements for the lodgement of the documents and related matters.</p>",
+   "<h2>General requirements relating to the lodgement of documents</h2>",
+   "<p>As a general rule, regulation 3 of the Companies Regulations 2017 (&ldquo;<strong>Companies Regulations</strong>&rdquo;) requires all documents that are to be lodged with the Registrar under the CA 2016 and all applications for matters specified in the Schedule to the Companies Regulations to be lodged or made, as the case may be, through the electronic filing system unless otherwise directed by the Registrar.</p>",
+   "<h2>Lodgement of documents through the SSM electronic services</h2>",
+   "<p>The SSM electronic services consist of the following:</p>",
+   "<ol><li>Corporate Registry System (&ldquo;<strong>CRS</strong>&rdquo;);</li><li>Electronic Beneficial Ownership System (e-BOS);</li><li>Malaysian Business Reporting System (MBRS); or</li><li>Any other electronic services determined by the Registrar.</li></ol>",
+   "<p>With effect from 14 July 2026, all corporate filings, statutory lodgements, incorporation application, notifications and other submissions to the Registrar shall be made through the CRS.</p>",
+   "<p>All persons responsible for corporate compliance shall ensure that documents are submitted in accordance with the requirements, procedures and timelines prescribed by the Registrar under the CA 2016 and any subsidiary legislation, practice notes, practice directives, guidelines or circulars issued under the CA 2016.</p>",
+   "<p>Existing Practice Notes, Practice Directives, Guidelines, Notifications, Circulars and related Forms shall remain applicable save that over the counter (&ldquo;<strong>OTC</strong>&rdquo;) lodgements or submissions shall be made online through the SSM&rsquo;s electronic services.</p>",
+   "<p>Notwithstanding the foregoing, OTC lodgements and submissions shall only be permitted in the following circumstances:</p>",
+   "<ol><li>where the electronic services is wholly or partially unavailable or inaccessible;</li><li>where the relevant statutory forms under the Companies Act 1965 (the predecessor to the CA 2016) are not supported by and cannot be lodged electronically through the electronic services; or</li><li>upon notification by the Registrar.</li></ol>",
+   "<h2>Payment of fees</h2>",
+   "<p>The fees payable on the lodgement of a document as specified in the Companies Regulations must be paid at the time of lodgement, unless otherwise directed by the Registrar. Where a fee is payable in respect of any matter involving the doing of any act or thing by the Minister or the Registrar, the Minister or Registrar is precluded from doing that act or thing until the fee has been paid.</p>",
+   "<h2>Late lodgement penalty</h2>",
+   "<p>Unless an application for an extension of time has been approved, documents to be lodged with the Registrar shall comply with the timeframe stipulated in the CA 2016. If a timeframe is not stipulated, a document must be lodged within 30 days from the time the requirement to lodge the document arises.</p>",
+   "<p>If a document is lodged later than the prescribed timeframe, late lodgement fees shall be payable as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\">Where the lodger is a public company or foreign company</td></tr><tr><td>Period of delay</td><td>Penalty</td></tr><tr><td>More than 7 days but not more than 90 days</td><td>RM150</td></tr><tr><td>More than 90 days but not more than 180 days</td><td>RM250</td></tr><tr><td>More than 180 days but not more than 365 days</td><td>RM300</td></tr><tr><td>More than 365 days</td><td>RM500</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\">Where the lodger is a private company</td></tr><tr><td>Period of delay</td><td>Penalty</td></tr><tr><td>More than 7 days but not more than 90 days</td><td>RM50</td></tr><tr><td>More than 90 days but not more than 180 days</td><td>RM100</td></tr><tr><td>More than 180 days but not more than 365 days</td><td>RM150</td></tr><tr><td>More than 365 days</td><td>RM200</td></tr></tbody></table></div>",
+   "<p>The Registrar may remit in whole or part the late lodgement fee if he is satisfied that the omission to lodge the document within the time limit was accidental or due to inadvertence, or that it is just and equitable to do so.</p>",
+   "<h2>Documents to be kept at the registered office</h2>",
+   "<p>Unless otherwise directed, the completed or executed copies of the documents listed in <strong>Schedule C</strong> on the SSM website (<a href=\"http://www.ssm.com.my\" target=\"_blank\" rel=\"noopener\">www.ssm.com.my</a>) are not required to be lodged with the Registrar but must be kept at the company&rsquo;s registered office.</p>",
+   "<h2>Amendments to documents under the Revised PD No 1/2017</h2>",
+   "<p>The Registrar may, from time to time, amend or replace any documents or introduce new documents under the Revised PD No. 1/2017.</p>",
+   "<h2>REVISED PN NO. 5/2019</h2>",
+   "<h2>Objectives</h2>",
+   "<p>The Revised PN No. 5/2019 addresses matters relating to queries issued on documents and applications lodged or registered with the Registrar under the CA 2016 and sets out the procedures to be complied with where a company fails to respond to the Registrar&rsquo;s queries.</p>",
+   "<h2>Procedure on queries issued by the Registrar</h2>",
+   "<p>The Registrar will issue a query on a document or application lodged by a company which is not in compliance with the requirements of the CA 2016.</p>",
+   "<p>Notification of the query will be sent via email to the lodger through the CRS. As such, it is critical for lodgers to ensure that their email addresses as notified to SSM are accurate and updated.</p>",
+   "<p>The procedures for query on all lodged documents and applications are as follows:</p>",
+   "<ol><li>a document or application which does not comply with the requirements set out under regulation 9 of the Companies Regulations and Revised Practice Directive No. 1/2017 will not be accepted for registration;</li><li>a document or application which does not comply with section 610 of the CA 2016 will be queried;</li><li>if the query is not answered within 30 days or the time frame specified in the notice, the document or application will be rejected. The lodger should contact the respective SSM&rsquo;s officer if they require any further information and/ or clarification in respect of the query issued by the Registrar;</li><li>a fresh document or application with a new submission date will have to be lodged together with the relevant fee, where applicable;</li><li>where the initial date of submission of document is beyond the timeframe provided under the relevant provision of the CA 2016, late lodgement fee shall be payable.</li></ol>",
+   "<p>The procedures for query set out above shall not apply to:</p>",
+   "<ol><li>applications or lodgements of documents relating to winding-up and management of assets of dissolved companies under Part IV of the CA 2016; and</li><li>corporate rescue mechanism under Division 8 Part III of the CA 2016.</li></ol>",
+   "<h2>Comments</h2>",
+   "<p>The most significant change under the Revised PD No. 1/2017 is to set out the procedures for electronic lodgements and submissions under the CRS which has replaced OTC submissions since 14 July 2026. Transitional provisions and requirements relating to the format and contents of hardcopy documents to be lodged OTC under the Superseded PD that are no longer applicable have been removed from the Revised PD No. 1/2017.</p>",
+   "<p>The Revised PN No. 5/2019 has been updated to remove transitional provisions in the Superseded PN that are no longer applicable. The list of exceptions to the procedures for queries has been reduced and the procedures have been extended to applications or documents relating to charges under Division 7 Subdivision 1 Part III and receivership under Division 7 Subdivision 3 Part III of the CA 2016 (see paragraph 11 of the Superseded PN).</p>",
+   "<p><em>Article by <a href=\"people.html?q=Siti%20Ayenaa%20Binti%20Mohd%20Anis\">Siti Ayenaa Binti Mohd Anis</a> (Associate) and <a href=\"people.html?q=Sarah%20Aida%20binti%20Mohammad%20Ali\">Sarah Aida binti Mohammad Ali</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "companies-commission-of-malaysia-issues-revised-guidelines-on-company-names": {
+  "slug": "companies-commission-of-malaysia-issues-revised-guidelines-on-company-names",
+  "title": "Companies Commission of Malaysia issues Revised Guidelines on Company Names",
+  "label": null,
+  "date": "2026-08-24",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Francine Ariel Paul",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>On 14 July 2026, the Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued a set of revised <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/GARIS%20PANDUAN%20NAMA%20SYARIKAT%20(BI)_140726.pdf\" target=\"_blank\" rel=\"noopener\">Guidelines on Company Names</a> (&ldquo;<strong>Revised Guidelines</strong>&rdquo;). The Revised Guidelines supersede the guidelines of the same name issued on 25 June 2024 (&ldquo;<strong>Superseded Guidelines</strong>&rdquo;).</p>",
+   "<p>As in the case of the Superseded Guidelines, the Revised Guidelines seek to assist applicants wishing to reserve a name for the purpose of incorporating a company or to change the name of an existing company. The Revised Guidelines apply to all applications for the registration of a name for the incorporation of a company or the registration of a foreign company and applications for the change of name of a local or foreign company.</p>",
+   "<p>This article highlights the main amendments introduced under the Revised Guidelines.</p>",
+   "<h2>GENERAL REQUIREMENTS OF A COMPANY NAME</h2>",
+   "<h2>1. Paragraph 4(b)</h2>",
+   "<p>Paragraph 4(b) of the Superseded Guidelines provided that a name is available if it was not identical to an existing business entity&rsquo;s name under the registers kept pursuant to laws administered by the SSM. This paragraph has been simplified under the Revised Guidelines and provides that a name is available if it is &ldquo;<em>not identical to an existing company, corporation or business entity</em>.&rdquo;</p>",
+   "<h2>2. Paragraph 8(g)</h2>",
+   "<p>This paragraph previously addressed the use of names of individuals as well as group of companies as part of a company&rsquo;s name. Under the Revised Guidelines, paragraph 8(g) only deals with names of individuals as part of a company&rsquo;s name. It provides:</p>",
+   "<p>&ldquo;<em>Only the names of directors stated in the incorporation application form may be used as part of the company name. The use of other individual names is limited to family members of the directors only. Proof of relationship must be provided (identity card, passport, utility bill, credit card)</em>&rdquo;.</p>",
+   "<h2>3. Paragraph 8(h)</h2>",
+   "<p>This paragraph, which permits the use of the names of local or foreign historical figures, has been modified with the introduction of an additional requirement that the name must be the full name of the historical figure.</p>",
+   "<h2>4. Paragraph 8(j)</h2>",
+   "<p>In relation to the use of an invented word with &ldquo;no commonly known meaning&rdquo;, paragraph 8(j) states that as a general rule, a letter of consent is not required from an existing company using the same word. Notwithstanding the foregoing, the SSM has cited instances in which a letter of consent is required from the existing company. The examples provided by the SSM in paragraph 8(j) are as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>No.</td><td>New Name</td><td>Existing Company</td><td>Consent Letter</td></tr><tr><td>1.</td><td>Jellex Assets <strong>Holding</strong> Sdn. Bhd.</td><td>Jellex Assets Sdn. Bhd.</td><td>Yes</td></tr><tr><td>2.</td><td>Jellex Trading Sdn. Bhd.</td><td>Jellex Assets Sdn. Bhd.</td><td>No</td></tr><tr><td>3.</td><td>Jellex International Sdn. Bhd.</td><td>Jellex Assets Sdn. Bhd.</td><td>No</td></tr><tr><td>4.</td><td>Jellex Assets <strong>(Penang)</strong> Sdn. Bhd.</td><td>Jellex Assets Sdn. Bhd.</td><td>Yes</td></tr></tbody></table></div>",
+   "<p>The explanations provided in paragraph 8(j) are as follows:</p>",
+   "<ul><li>The application for Jellex Assets Holding Sdn. Bhd. must include a letter of consent from the existing company, Jellex Assets Malaysia Sdn. Bhd. as it relates to a registered holding company, subsidiary or associated company.</li><li>The new application for Jellex Trading Sdn. Bhd. does not require a letter of consent from Jellex Assets Sdn. Bhd. as it is a different existing company.</li></ul>",
+   "<h2>5. Paragraph 8(k)</h2>",
+   "<p>Paragraph 8(k) of the Superseded Guidelines stated that only five types of symbols may be used in a company&rsquo;s name. A new condition is introduced under paragraph 8(k) of the Revised Guidelines requiring the symbols to be used according to common usage. Some examples provided by the SSM are as follows:</p>",
+   "<ul><li>&ldquo;.&rdquo; (full stop symbol for titles) <strong>Examples</strong> Mr. John Trade Sdn. Bhd. (Yes) Dr. John Trade Sdn. Bhd. (Yes) Hello.Chiro Sdn. Bhd. (No)</li></ul>",
+   "<ul><li>&ldquo;-&ldquo; (hyphen symbol allowed only for standard hyphenated words) <strong>Examples</strong> Kupu-Kupu Design Sdn. Bhd. (Yes) Focus Re-Engineering Sdn. Bhd. (Yes) ABC-DEF Management Sdn. Bhd. (No) Wash-My Services Sdn. Bhd. (No)</li></ul>",
+   "<ul><li>&ldquo;( )&rdquo; (parentheses symbols allowed only at the end of the name) <strong>Examples</strong> ZY Advertising (2017) Sdn. Bhd. (Yes) ZY (2017) Advertising Sdn. Bhd. (No)</li></ul>",
+   "<ul><li>&ldquo; &rsquo; &rdquo; (apostrophe symbol to indicate possession)  <strong>Examples</strong> Mum&rsquo;s Recipe Sdn. Bhd. (Yes) Dato&rsquo; Yusoff Trading Sdn. Bhd. (Yes) Blue&rsquo;s Cuisine Sdn. Bhd. (No)</li></ul>",
+   "<h2>6. Paragraph 8(n)</h2>",
+   "<p>The prohibition against the use of &ldquo;Corporation&rdquo;, &ldquo;Corp&rdquo;, &ldquo;Perbadanan&rdquo;, &ldquo;Incorporated&rdquo;, &ldquo;Diperbadankan&rdquo; and other forms of these phrases in paragraph 8(n) of the Superseded Guidelines has been expanded to include &ldquo;Corp.&rdquo;, &ldquo;Incorp.&rdquo; and &ldquo;Inc.&rdquo;. The requirements under paragraph 8(n) of the Superseded Guidelines that the government must have an interest in the company and that approval must be obtained from the relevant ministry have been maintained in paragraph 8(n) of the Revised Guidelines.</p>",
+   "<p>The exception under paragraph 8(n) of the Superseded Guidelines permitting the use of the terms stated in that paragraph for the registration of a foreign company or for a change of name of an existing company where such term is already part of the company&rsquo;s name have been maintained. A new example of the latter is where an existing company known as &ldquo;Bulan Jitu Corporation Sdn. Bhd.&rdquo; will be permitted to change its name to &ldquo;Bulan Jitu Corporation Machinery Sdn. Bhd.&rdquo;</p>",
+   "<h2>7. New paragraph 10</h2>",
+   "<p>A new paragraph 10 of the Revised Guidelines requires a company name to contain a minimum of three characters (excluding symbols, numbers and spaces) and not exceed 100 characters. The number of characters does not include the words &ldquo;Sendirian Berhad&rdquo; or &ldquo;Berhad&rdquo; or the abbreviations &ldquo;Sdn. Bhd.&rdquo; or &ldquo;Bhd&rdquo;.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>Examples</strong></td><td>A7 Berhad (No)<br> 200 Sdn. Bhd. (No)<br> BYK30 Sdn. Bhd. (Yes)<br> ABC Berhad (Yes)<br> A7 Berhad (No)<br> 200 Sdn. Bhd. (No)<br> BYK30 Sdn. Bhd. (Yes)<br> ABC Berhad (Yes)</td></tr></tbody></table></div>",
+   "<h2>UNACCEPTABLE NAMES</h2>",
+   "<h2>8. Paragraph 11</h2>",
+   "<p>Paragraph 10 of the Superseded Guidelines conferred discretion on the Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;) to determine whether a name is &ldquo;undesirable or unacceptable.&rdquo; This has been amended in paragraph 11 of the Revised Guidelines to refer to a name that is &ldquo;improper or unacceptable.&rdquo; A new paragraph 11(e) confers discretion on the Registrar to deem a name to be improper or unacceptable if it contains any &ldquo;controlled government slogan.&rdquo;</p>",
+   "<h2>IDENTICAL NAMES</h2>",
+   "<h2>9. Paragraph 12</h2>",
+   "<p>Paragraph 12 of the Revised Guidelines sets out factors that are to be disregarded in determining whether a company name is identical to another.</p>",
+   "<ul><li>The words &ldquo;Sendirian&rdquo;, &ldquo;Sdn&rdquo;, &ldquo;Berhad&rdquo;, &ldquo;Bhd&rdquo;, &ldquo;PLT&rdquo; and &ldquo;Perkongsian Liability Terhad&rdquo;. Paragraph 12(b) of the Revised Guidelines has added the following phrases to this list - &ldquo;Pte Ltd&rdquo;, &ldquo;LLC&rdquo;, &ldquo;Pvt Ltd&rdquo; or any suffix of a foreign company.</li><li>Symbols in the company name. <strong>Examples</strong> A&amp;J Atelia Sdn. Bhd. = AJ Atelia Sdn. Bhd. = A J Atelier Sdn. Bhd. E-Tech Sdn. Bhd. = ETech Sdn. Bhd. = E Tech Sdn. Bhd. MYS Co. Sdn. Bhd. = MYS Co Sdn. Bhd.</li></ul>",
+   "<ul><li>Paragraph 11(c) of the Superseded Guidelines stated that the following expressions at the end of a name are considered the same: &ldquo;Company&rdquo;, &ldquo;Co&rdquo;, &ldquo;Syarikat&rdquo;, &ldquo;Corporation&rdquo;, &ldquo;Corp&rdquo;, &ldquo;Perbadanan&rdquo;, &ldquo;Incorporated&rdquo;, &ldquo;Diperbadankan&rdquo;, &ldquo;Incorporation&rdquo;, &ldquo;Incorp&rdquo;, &ldquo;Inc&rdquo;, &ldquo;Pemerbadanan&rdquo;, &ldquo;Holding&rdquo;, &ldquo;Group&rdquo;, &ldquo;Kumpulan&rdquo;, &ldquo;Malaysia&rdquo;, &ldquo;(M)&rdquo;, &ldquo;Msia&rdquo;, &ldquo;Consortium&rdquo;, &ldquo;Konsortium&rdquo; and &ldquo;Consolidated&rdquo;. Paragraph 12(d) of the Revised Guidelines adds the following phrases: &ldquo;Co.&rdquo;, &ldquo;Corp.&rdquo;, &ldquo;Inc.&rdquo; and &ldquo;names of place&rdquo; to the list and states that these words are allowed for related companies that attach a letter of consent from the holding company. Paragraph 12(d) of the Revised Guidelines also sets out three scenarios to determine whether the above-mentioned phrases are to be taken into consideration: <strong>Example 1</strong>: The use of &ldquo;Malaysia&rdquo;, &ldquo;(M)&rdquo;, &ldquo;MY&rdquo;, or &ldquo;Msia&rdquo; (at the end of the name) does not distinguish a new name from an existing company. Therefore, a new application for the name &ldquo;Zip Legacy Malaysia Sdn. Bhd.&rdquo; will not be considered even with a letter of consent from an existing company, &ldquo;Zip Legacy Sdn. Bhd.&rdquo; <strong>Example 2:</strong> A new application may be considered if a letter of consent from the existing company is provided. Words such as &ldquo;Holding&rdquo;, &ldquo;Group&rdquo;, &ldquo;Kumpulan&rdquo;, &ldquo;Consortium&rdquo;, &ldquo;Konsortium&rdquo; and &ldquo;Consolidated&rdquo; may distinguish the new name as a related company. Applications for a new name will not be considered if a consent letter from the existing company is not attached. An application for the name &ldquo;Zip Legacy Consolidated Sdn. Bhd.&rdquo; can be considered with a letter of consent from an existing entity, &ldquo;Zip Legacy (M) PLT&rdquo;. <strong>Example 3:</strong> New applications can be considered if a letter of consent from the federal government/ state government/ relevant government agency is provided. Words such as &ldquo;Company&rdquo;, &ldquo;Co&rdquo;, &ldquo;Co.&rdquo;, &ldquo;Syarikat&rdquo;, &ldquo;Corporation&rdquo;, &ldquo;Corp&rdquo;, &ldquo;Corp.&rdquo;, &ldquo;Inc&rdquo;, &ldquo;Inc.&rdquo;, &ldquo;Incorp&rdquo;, &ldquo;Incorporated&rdquo;, &ldquo;Incorporation&rdquo;, &ldquo;Perbadanan&rdquo;, &ldquo;Diperbadankan&rdquo; and &ldquo;Pemerbadanan&rdquo; are prohibited unless the government has an interest in the company and a letter of consent from the federal government/ state government/ relevant government agency is attached. An application for the name &ldquo;Zip Legacy Inc Sdn. Bhd.&rdquo; will be rejected even if a letter of consent is obtained from an existing company, &ldquo;Zip Legacy (Sabah) Sdn. Bhd.&rdquo; as the word &ldquo;Inc&rdquo; is not permitted. It is to be noted that the three examples provided by the SSM are slightly modified versions of the examples provided in paragraph 11(c) of the Superseded Guidelines.</li></ul>",
+   "<ul><li>Paragraph 12(f) of the Revised Guidelines (previously paragraph 11(e) of the Superseded Guidelines) has been amended to provide four examples of situations where a company name is the plural version of another company name. Top Food F&amp;B Service Sdn. Bhd. = Top Food F&amp;B Services Sdn. Bhd. BRB Creative Videos Sdn. Bhd. = BRB Creative Video Sdn. Bhd. Happy Printing Family Sdn. Bhd. = Happy Printing Families Sdn. Bhd. YLL Mega Properties Sdn. Bhd. = YLL Mega Property Sdn. Bhd.</li></ul>",
+   "<ul><li>A new paragraph 12(g) of the Revised Guidelines provides that the translation of the word representing the activity in a company name is to be disregarded. Examples provided are as follows: Pembinaan Jaya Sdn. Bhd. = Jaya Construction Sdn. Bhd. Restoran Mahmud Sdn. Bhd. = Mahmud Restaurant Sdn. Bhd.</li></ul>",
+   "<ul><li>Paragraph 11(f) of the Superseded Guidelines which stated that &ldquo;root words that carry the same meaning&rdquo; has been amended in paragraph 12(h) of the Revised Guidelines to state that &ldquo;root words or abbreviations&rdquo; with the same meanings are to be disregarded. One of the new examples cited in the Revised Guidelines is &ldquo;Lubricant, Lube, Lubes&rdquo;.</li><li>Paragraph 12(n) of the Revised Guidelines (previously paragraph 11(j) of the Superseded Guidelines) which permits the use of the previous name of a company or a limited liability partnership (&ldquo;<strong>LLP</strong>&rdquo;) has been amended in two respects. First, the use of a name previously used by a company or an LLP now applies only when the company or LLP has changed its status to an LLP (by conversion) and has changed its name to a new name. It is respectfully submitted that the foregoing requires clarification. Second, it has been clarified that where the period of non-use of the previous name is within 12 months, the letter of consent to be included under paragraph 12(n)(ii) is to be obtained from the company which has used the said name.</li></ul>",
+   "<h2>CONTROL OF NAMES / WORDS</h2>",
+   "<p>Paragraphs 15 and 16 are newly introduced into the Revised Guidelines.</p>",
+   "<p>Paragraph 15(i) states that federal/ state/ department/ local government agency (collectively &ldquo;<strong>Authority</strong>&rdquo;) may apply to control the use of certain names/ words based on (a) legal authority with &ldquo;the act that is regulated&rdquo;; or (b) an application and justification provided by the Authority to preserve the interests and public order or moral principles or to avoid confusion.</p>",
+   "<p>The list of entities comprised in the Authority and the checklist for the information and documents to be submitted by the Authority for an application to control the use of a name/ word are set out in <strong>Lampiran 1</strong> and <strong>Lampiran 2</strong> respectively of the Revised Guidelines.</p>",
+   "<p>The statements in <strong>Lampiran 1</strong> appear to conflict with paragraph 15(i) of the Revised Guidelines. The former states that words listed in <strong>Lampiran 1</strong> are controlled by the respective authorities named in <strong>Lampiran 1</strong> and that supporting documents from the relevant Authority are to be attached before an applicant submits a name search application, whereas paragraph 15(i) suggests otherwise. Perhaps paragraph 15(i) ought to be clarified to state that: (i) the authorities named in <strong>Lampiran 1</strong> already control the names/ words listed under their respective names; and (ii) in addition to <strong>Lampiran 1</strong>, an Authority may apply under paragraph 15(i) to the SSM for the control of other names/ words.</p>",
+   "<p>Paragraph 15(ii) permits a business entity or any party (including a foreign company) that has registered a word under the Trademarks Act 2019 with the Intellectual Property Corporation of Malaysia (MyIPO) to apply to the SSM to control the use of a name/ word. <strong>Lampiran 3</strong> of the Revised Guidelines provides a checklist for an application to be submitted by a business entity or the proprietor of a registered trademark to the SSM for the control of a particular name/ word in respect of which the applicant is the registered trademark proprietor.</p>",
+   "<p>Paragraph 16 provides that an applicant for a new name or a change to a company&rsquo;s name that contains controlled words must submit a letter of consent from the agency or business entity that controls the relevant word, for consideration by the Registrar.</p>",
+   "<h2>LAMPIRAN 1</h2>",
+   "<p>In addition to other slight variations in the listed phrases, a new paragraph 24 has been included in <strong>Lampiran 1</strong> stating that the Prime Minister&rsquo;s Office &ndash; Performance and Acceleration Coordination Unit (PACU) as the Authority for the phrase &ldquo;MADANI&rdquo;.</p>",
+   "<h2>LAMPIRAN 3</h2>",
+   "<p>Among others, the name/ word for which control is sought by a registered trademark owner must be an invented word or a combination of words, and must not be a common word or place name. In addition, the applicant must provide justification for seeking control of the name/ word.</p>",
+   "<h2>OTHER AMENDMENTS</h2>",
+   "<p>In addition to the above amendments, the drafting of certain parts of the Revised Guidelines has been refined and certain phrases have been changed.</p>",
+   "<h2>COMMENTS</h2>",
+   "<p>The most interesting revision under the Revised Guidelines is the introduction of paragraph 15(ii) which allows business entities and owners of registered trademarks to apply to the SSM for the right to control the use of words in respect of which they have a registered trademark.</p>",
+   "<p>It is hoped that the SSM will clarify the operation of Lampiran 1 <em>inter se</em> paragraph 15(i) of the Revised Guidelines.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Francine%20Ariel%20Paul\">Francine Ariel Paul</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "the-national-housing-policy-2026-2035-a-decade-of-change": {
+  "slug": "the-national-housing-policy-2026-2035-a-decade-of-change",
+  "title": "The National Housing Policy 2026-2035 : A Decade of Change",
+  "label": null,
+  "date": "2026-08-21",
+  "topic": "Real Estate",
+  "practice": "Real Estate",
+  "authors": [
+   {
+    "name": "Lee Ai Hsian",
+    "role": "partners"
+   },
+   {
+    "name": "Javene Fan",
+    "role": "seniorAssociates"
+   },
+   {
+    "name": "Chong Zhi Shin",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Ministry of Housing and Local Government of Malaysia (&ldquo;<strong>Ministry</strong>&rdquo;) launched the <a href=\"https://www.skrine.com/Skrine/media/Assets/National-Housing-Policy-2026-2035.pdf\" target=\"_blank\" rel=\"noopener\">National Housing Policy 2026-2035</a> (&ldquo;<strong>DRN 2026-2035</strong>&rdquo;)<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> on 10 August 2026.</p>",
+   "<p>The DRN 2026-2035 focuses on six areas, namely:</p>",
+   "<ul><li>FOCUS 1 - Anchoring Housing Development in Creating Liveable Neighbourhoods and Cities</li><li>FOCUS 2 &ndash; Aligning Housing Provision to Population Demography, Needs and Demand</li><li>FOCUS 3 &ndash; Ensuring Good Quality Housing for All</li><li>FOCUS 4 &ndash; Ensuring Secure Tenancy for All</li><li>FOCUS 5 &ndash; Improving Accessibility and Affordability of Housing</li><li>FOCUS 6 - Strengthening Institutional Capabilities to Deliver DRN 2026-2035</li></ul>",
+   "<p>The six focus areas are supported by 17 strategic directions and 59 action plans. Details of these directions and plans can be found in the DRN 2026-2035.</p>",
+   "<p>Among the key regulatory instruments that are proposed to be introduced or amended to help achieve the goals of the DRN 2026-2035 and the estimated timeframes for their respective implementation are as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>No.</strong></td><td><strong>Item</strong></td><td><strong>Estimated timeframe</strong></td></tr><tr><td>1.</td><td>Prepare Affordable Housing Guidelines</td><td>2026 - 2027</td></tr><tr><td>2.</td><td>Implement Amendments to Uniform Building By-Laws</td><td>2026 - 2027</td></tr><tr><td>3.</td><td>Compliance by New Housing Developments with Universal Design Guidelines</td><td>2027-2035</td></tr><tr><td>4.</td><td>Provide Guidelines for Maintenance and Management of Housing Facilities</td><td>2027-2028</td></tr><tr><td>5.</td><td>Gazettement of Residential Tenancy Act</td><td>2027</td></tr><tr><td>6.</td><td>Provide Rent-to-Own Guidelines</td><td>2027</td></tr><tr><td>7.</td><td>Enact and Gazette the Real Property Development (Control and Licensing) Act</td><td>2027</td></tr><tr><td>8.</td><td>Enhance Urban Renewal Guidelines</td><td>2028</td></tr><tr><td>9.</td><td>Enhance Housing Planning Guidelines (GPP 001-A (2016))</td><td>2028-2029</td></tr><tr><td>10.</td><td>Amend statutory form of Sale and Purchase Agreement to require developer to include estimated maintenance charges and replacement costs throughout the life cycle for strata housing</td><td>2028-2035</td></tr><tr><td>11.</td><td>Introduce Private Rent-to-Own Schemes</td><td>2030-2035</td></tr><tr><td>12.</td><td>Prepare and implement Housing Shared Ownership Schemes Guidelines</td><td>2030-2035</td></tr><tr><td>13.</td><td>Amend and Gazette the Strata Management Act 2013</td><td>2030</td></tr></tbody></table></div>",
+   "<p>The points of interest on some of the regulatory instruments referred to in the above Table are set out below.</p>",
+   "<p><em>Uniform Building By-Laws</em>: The proposed amendments seek to ensure that building control regulations remain relevant and responsive to advancements in construction technology, safety standards and contemporary housing needs. The amendments will also support the delivery of housing that is safer, higher in quality, more sustainable and more affordable.</p>",
+   "<p><em>Guidelines for Maintenance and Management of Housing Facilities</em>: The guidelines seek to ensure that housing maintenance works are carried out systematically, in a quality manner and in line with asset management standards.</p>",
+   "<p><em>Residential Tenancy Act</em>: The new Act will address regulatory gaps in the sector, provide stronger protection against discrimination, specify minimum standards for housing quality and habitability and regulate contractual disputes. A residential tenancy registration and e-tenancy agreement system is expected to be developed by 2028.</p>",
+   "<p><em>Rent-to-Own Guidelines</em>: These guidelines will facilitate the implementation of a rent-to-own scheme to assist tenants to gradually transition towards homeownership through a more flexible and revolving rental mechanism.</p>",
+   "<p><em>Real Property Development (Control and Licensing) Act</em>: The new Act will strengthen the legal framework of the housing sector, enhance protection for homebuyers and ensure that housing development governance is more transparent.</p>",
+   "<p><em>Enhancements to Urban Renewal Guidelines</em>: The proposals being considered in relation to the urban renewal include prioritising a rehabilitation-led approach over redevelopment, with emphasis on maintenance, repair and lifecycle management before demolition is to be considered, as well as the retention of the original residents of the redeveloped housing areas. Public-private partnership (PPP) models with equitable value distribution, including profit-sharing mechanisms, are also under consideration.</p>",
+   "<p><em>Housing Planning Guidelines</em>: The enhancements being contemplated include incorporating compliance requirements aligned with the latest National Housing Standards on housing size and design, and promoting disaster-resilient, green, and energy-efficient housing. The enhancements seek to ensure that the guidelines remain relevant and continue to uphold high standards of quality, safety and liveability. It is also proposed that minimum green performance criteria covering energy efficiency, water conservation and indoor environmental quality be introduced.</p>",
+   "<p><em>Private Rent-to-Own Schemes</em>: The introduction of a formalised structure for private rent-to-own schemes is viewed as one of the means of providing affordable housing. Incentives may be granted to encourage housing developers and homeowners to participate in rent-to-own schemes. It is contemplated that four pilot projects in major urban areas may be introduced from 2030 to 2035.</p>",
+   "<p><em>Housing Shared Ownership Schemes</em>: The schemes would provide a more flexible and gradual alternative pathway to assist middle-income groups in owning a home. A study will be conducted on the policy framework and instruments for the Housing Shared Ownership Schemes.</p>",
+   "<p><em>Strata Management Act 2013</em>: This Act is to be amended to strengthen the legal framework, governance and management of strata developments in line with current needs. The amendments aim to clarify the roles, responsibilities and accountability of stakeholders, enhance enforcement and dispute resolution mechanisms, and improve the efficiency of the management and maintenance of common property. This initiative will also safeguard the interests of parcel owners and residents, strengthen regulatory compliance and ensure that strata management is carried out in a more transparent, effective and sustainable manner.</p>",
+   "<h2>Other noteworthy points</h2>",
+   "<p>Other noteworthy points in the DRN 2026-2035 include the following:</p>",
+   "<p><em>Strengthen planning permission</em>: Planning permission approvals will be strengthened to comply with local plans and take into account the findings of housing ownership and rental affordability report. The approval process should also consider key affordability indicators, including homeownership and rental affordability, housing prices, household income levels and the suitability of housing locations, to ensure that new housing developments are aligned with local needs and market conditions.</p>",
+   "<p><em>Introduction of big data analytics</em>: To coordinate and integrate housing data from various agencies to enable more accurate market analysis and support data-driven housing planning and policies, the Ministry proposes to strengthen the National Housing Data Bank System (TEDUH) by introducing an integrated housing information repository in 2027.</p>",
+   "<p><em>Transitioning from Sell-then-Build to Build-then-Sell</em>: To safeguard homebuyers and minimise the risk of abandoned housing projects and to promote a transparent, accountable and high-quality housing development system, it is proposed that the housing development sector transitions from a Sell-then-Build (STB) to Build-then-Sell (BTS) model. This will be introduced gradually between 2027 to 2035 with the percentage of housing projects using the Build-then-Sell system increasing from 30% in 2030 to 50% in 2035.</p>",
+   "<p><em>Increasing the number of professional building managers/ property managers</em>: As Malaysia has nearly 3 million strata property units across more than 27,000 schemes, the Minister of Housing and Local Government acknowledged the need to enact bespoke legislation (described by certain media outlets as the Building Managers Act) to regulate professional building managers/ property managers.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> Although the DRN 2026-2035 does not provide for the introduction of new legislation for this purpose, it nevertheless recognises the need to enhance institutional capacity and professionalism of the profession. To this end, the DRN 2026-2035 seeks to increase the number of professional building managers/ property managers and to improve technical competencies to ensure more efficient, integrated and effective implementation of strata/ building policies and management. It is also proposed that a study be conducted to determine whether there is a need to establish a professional or regulatory board under an existing body.</p>",
+   "<p><em>Senior citizens and persons with disabilities</em>: The DRN 2026-2035 proposes several initiatives to cater for senior citizens and persons with disabilities. Housing financing schemes tailored for senior citizens will be introduced between 2030 to 2035, whilst grants for retrofitting of housing for senior citizens and persons with disabilities and incentives for providing housing and care facilities for senior citizens that meet liveability standards will be made available between 2028 to 2035.</p>",
+   "<p><em>Financing schemes</em>: To improve access to housing, financial products with stepped up financing, government financial assistance programmes and long term fixed rate housing financing will be introduced between 2028 to 2035.</p>",
+   "<h2>Comments</h2>",
+   "<p>As illustrated in our summary, the DRN 2026-2035 will introduce a raft of changes to the housing development industry in the coming decade that will strengthen the industry, improve the quality of housing and its related amenities, and enhance the level of professionalism and transparency in the industry. As some of the proposed changes are dealt with in the DRN 2026-2035 in broad statements, further comments will only be possible after details of the proposals have been unveiled.</p>",
+   "<p>The proposal to introduce the Residential Tenancy Act, Private Rent-to-Own Schemes, Housing Shared Ownership Schemes are interesting concepts in Malaysia.</p>",
+   "<p>The most interesting legal initiative is the proposed introduction of a comprehensive Real Property Development (Control and Licensing) Act in 2027 to replace the Housing Development (Control and Licensing) Act 1966. The new Act will cover not only housing development but also the development of commercial real estate. According to the Minister, this new Act is already in the final stage of review.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>As the DRN 2026-2035 provides a fair amount of details on enhancements to be made to the Urban Renewal Guidelines but does not mention any law to be introduced in relation to urban renewal, one wonders whether the Ministry has switched tack in its approach towards the subject by enhancing the mechanisms within the guidelines rather than to push through the Urban Renewal Bill 2025 which has been deferred since it was tabled for its First Reading in the Dewan Rakyat (<em>House of Representatives</em>) on 21 August 2025.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=lee-ai-hsian\">Lee Ai Hsian</a> (Partner), <a href=\"people.html?q=Javene%20Fan%20Pooi%20Ling\">Javene Fan</a> (Senior Associate) and <a href=\"people.html?q=Chong%20Zhi%20Shin\">Chong Zhi Shin</a> (Associate) of the Real Estate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The acronym &ldquo;DRN&rdquo; refers to Dasar Perumahan Nasional, which means National Housing Policy in Bahasa Malaysia."
+   },
+   {
+    "n": 2,
+    "html": "<em>Government seeks to amend Strata Management Act, roll out three new laws</em>; The Edge CEO Morning Brief; 11 August 2026."
+   },
+   {
+    "n": 3,
+    "html": "ibid."
+   }
+  ]
+ },
+ "securities-commission-malaysia-encourages-companies-to-seek-dual-listing-in-hong-kong": {
+  "slug": "securities-commission-malaysia-encourages-companies-to-seek-dual-listing-in-hong-kong",
+  "title": "Securities Commission Malaysia encourages companies to seek dual listing in Hong Kong",
+  "label": null,
+  "date": "2026-08-21",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>On 23 July 2026, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) and the Securities and Futures Commission of Hong Kong (SFC) signed a Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework (&ldquo;<strong>MOU</strong>&rdquo;).<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>The MOU provides a framework for the mutual recognition and cross-listing of collective investment schemes, such as exchange-traded funds and real estate investment trusts, and seeks to introduce a simplified dual initial public offering (&ldquo;<strong>IPO</strong>&rdquo;) listing framework between Malaysia and Hong Kong.</p>",
+   "<h2>Simplified dual IPO listing framework</h2>",
+   "<p>To facilitate the cross-listing of equity securities, the Stock Exchange of Hong Kong Limited has added Bursa Malaysia Securities Berhad (&ldquo;<strong>Bursa Securities</strong>&rdquo;) to its list of Recognised Stock Exchanges (RSE). This enables public limited companies listed on Bursa Securities to apply for a secondary listing in Hong Kong.</p>",
+   "<p>The simplified dual IPO listing framework will allow issuers seeking simultaneous primary and secondary listings to use a single set of submission documents, including the prospectus. According to the SC, the simplified dual IPO listing framework will come into effect in September 2026.</p>",
+   "<h2>Follow-up action</h2>",
+   "<p>Following-up on the signing of the MOU, the SC Chairman, Dato&rsquo; Mohammad Faiz Azmi said that the SC is looking at large non-listed companies seeking a listing on Bursa Securities and trying to encourage them to undertake an IPO in Hong Kong at the same time.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>As explained by Dato&rsquo; Mohammad Faiz, the use of a single set of submission documents, including the prospectus, under the simplified dual IPO listing framework could reduce the complexity and costs for companies, as compared with preparing separate prospectuses for the two markets.</p>",
+   "<p>The SC Chairman also added that leveraging on a dual listing in Malaysia and Hong Kong will widen the access of dual-listed companies to international investors.</p>",
+   "<p><em>Update by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our Alert on the salient features of the MOU can be accessed <u><a href=\"alert.html?a=malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings\">here</a></u>."
+   },
+   {
+    "n": 2,
+    "html": "<u><a href=\"https://www.thestar.com.my/business/business-news/2026/08/20/sc-wants-large-firms-to-pursue-dual-listings\" target=\"_blank\" rel=\"noopener\"><em>SC wants large firms to pursue dual listings</em></a></u>; <em>StarBiz</em>; 20 August 2026."
+   }
+  ]
+ },
+ "drawing-the-line-on-incoming-partner-liability-court-of-appeal-clarifies-the-scope-of-section-19-1-of-the-partnership-act-1961": {
+  "slug": "drawing-the-line-on-incoming-partner-liability-court-of-appeal-clarifies-the-scope-of-section-19-1-of-the-partnership-act-1961",
+  "title": "Drawing the Line on Incoming Partner Liability: Court of Appeal Clarifies the Scope of Section 19(1) of the Partnership Act 1961",
+  "label": null,
+  "date": "2026-08-19",
+  "topic": "Dispute Resolution",
+  "practice": "Banking and Finance Litigation",
+  "authors": [
+   {
+    "name": "Karen Tan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p>In <strong><em>Norazlina Mat Saad &amp; Anor v Felcra Berhad</em></strong> [Civil Appeal No.: W-02(NCvC)(W)-946-06/2024]<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>, the Court of Appeal, by a unanimous decision, set aside in part the High Court's finding that the 1st Appellant, an incoming partner, was jointly and severally liable for missing client funds that had largely been received and dissipated before she joined the firm. As a result of the Court of Appeal&rsquo;s decision, the Appellants&rsquo; liability to the Respondent was substantially reduced from over RM8.3 million to RM278,271.40.</p>",
+   "<p>In coming to its decision, the Court of Appeal reaffirmed the statutory protection afforded by <strong>section 19(1) of the Partnership Act 1961</strong>, which provides: &ldquo;<em>A person who is admitted as a partner into an existing firm does not thereby become liable to the creditors of the firm for anything done before he became a partner</em>.&rdquo; This decision provides important guidance for the legal profession by clarifying that a firm's \"continuing obligation\" to account for client funds does not, by itself, make an incoming partner liable for wrongdoing predating her admission to the firm. Such liability may nevertheless arise where there is a separate and independent cause of action against the incoming partner, including where he or she was personally involved in or benefited from the wrongdoing.</p>",
+   "<h2><em>Salient Facts</em></h2>",
+   "<p>The dispute originated from a housing development known as <em>Projek Perumahan Kampung Tersusun Generasi Kedua FELCRA Berhad Seberang Perak</em> (\"<strong>Project</strong>\"). In November 2011, Felcra Berhad (the Respondent) (&ldquo;<strong>Felcra</strong>&rdquo;) appointed Messrs Sharidan &amp; Co to handle the conveyancing and collection of purchase monies from the Project. In June 2013, the management of the Project files was transferred to Messrs Adzliana &amp; Partners (the 2<sup>nd</sup> Appellant) (&ldquo;<strong>Firm</strong>&rdquo;).</p>",
+   "<p>Between 2012 and 2016, substantial purchase monies were collected but not fully remitted to Felcra, notwithstanding that the Project has been completed and vacant possession of the properties had been delivered to the respective purchasers. By October 2016, approximately RM8.56 million had been collected from purchasers by the Firm. However, at the material time, the Firm's principal bank account recorded a balance of only RM110,000.</p>",
+   "<p>The 1<sup>st</sup> Appellant, Norazlina Mat Saad (&ldquo;<strong>Norazlina</strong>&rdquo;) was a young lawyer who joined the Firm as a salaried partner on 19 January 2017. She was paid RM2,500 per month (which the High Court noted was equivalent to the market salary of a first-year legal assistant), had no access to or control over the Firm&rsquo;s bank accounts, was not a bank signatory, and had no share in the Firm&rsquo;s equity or profits. She was also not involved in the Project files, which related to work undertaken before she joined the Firm. Evidence was also led during trial that Felcra&rsquo;s officers had never dealt with or heard of Norazlina before the litigation commenced. Her name also did not appear on the Firm&rsquo;s letterhead.</p>",
+   "<p>On 26 October 2017, while Norazlina was a partner, the 2nd Defendant (one of the partners involved in the Project), issued a letter under the Firm's letterhead to Felcra&rsquo;s solicitors stating that the Firm was still checking the amount of client monies held in its account and undertaking to forward full details of those monies, and how they would be transferred, to Felcra's new solicitors. This undertaking was never fulfilled.</p>",
+   "<p>Felcra subsequently commenced proceedings against the Firm, Norazlina and several other defendants, including Messrs Sharidan &amp; Co and the partners of both firms, seeking more than RM8.3 million in unaccounted purchase monies and loan disbursements, together with damages and costs.</p>",
+   "<h2><em>Decision of the High Court</em></h2>",
+   "<p>The High Court found that all the defendants, including Norazlina, were jointly and severally liable to Felcra, holding that once a firm's obligation to account remains undischarged, that continuing obligation binds every partner of the firm regardless of when he or she was admitted.</p>",
+   "<p>The High Court considered itself bound by the Court of Appeal's decisions in <strong><em>Oriental Bank Bhd v Nordin Hamid &amp; Ors [2011] 5 CLJ 237</em></strong> (&ldquo;<strong>Oriental Bank Bhd</strong>&rdquo;) and <strong><em>Tetuan Khana &amp; Co v Saling Lau Bee Chiang &amp; Ors [2019] 3 MLJ 189 </em></strong>(&ldquo;<strong>Tetuan Khana &amp; Co</strong>&rdquo;). On that basis, it rejected Norazlina&rsquo;s reliance on <strong>section 19(1) of the Partnership Act 1961</strong>, which provides that a person admitted as a partner into an existing firm does not thereby become liable to the firm&rsquo;s creditors for anything done <strong><em>before</em></strong> becoming a partner. The High Court held that Norazlina&rsquo;s liability was co-extensive with that of the Firm and its other partners, notwithstanding that she had joined the Firm later (after a substantial portion of the client funds had already been dissipated) and had not been involved in the Project files.</p>",
+   "<p>The result was that Norazlina, together with the Firm, faced joint and several liability of RM8,383,551.54, interest and costs on a full indemnity basis, notwithstanding the High Court's own finding that she had no personal involvement in, or knowledge of, the underlying wrongdoing. The High Court did, however, decline to hold Norazlina liable for exemplary damages, and separately allowed her claim to be fully indemnified by two of the other partners who had held her out as a partner of the Firm.</p>",
+   "<p>Norazlina and the Firm appealed against the High Court's decision.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<h2><em>Decision of the Court of Appeal</em></h2>",
+   "<p>The Court of Appeal unanimously allowed the appeal in part and held that Norazlina's liability was <strong>confined</strong> to monies received by the Firm <strong>after</strong> she became a partner on 19 January 2017.</p>",
+   "<p>The Court explained that a law firm remains responsible for accounting for its client&rsquo;s money, regardless of which partner originally misappropriated or dissipated it. So long as the firm holds monies belonging to the client, the firm and its partners remain liable to return them, subject to any lien the firm may have for unpaid fees. In this regard, the Court agreed that <strong><em>Oriental Bank Bhd</em></strong> correctly recognised a continuing obligation on the part of a firm to account to its client.</p>",
+   "<p>The Court, however, held that the true question was the extent of the incoming partner's liability. Where a wrongful act is committed by an existing partner before a new partner joins, and the new partner had no connivance or involvement in that wrongful act, section 19(1) of the Partnership Act 1961 operates to absolve the new partner of liability arising from that wrongful act, unless the client can establish a separate and independent cause of action against the new partner personally.</p>",
+   "<p>Applying that principle, the Court distinguished <strong><em>Tetuan Khana &amp; Co</em></strong>, the authority which the High Court had treated as binding it to find Norazlina liable. The Court agreed with the Appellants&rsquo; submissions that in <strong><em>Tetuan Khana &amp; Co,</em></strong> there was a specific finding of fact, affirmed on appeal, that the incoming partner had personally misused, mismanaged and misappropriated the trust funds in question for his own benefit. The plaintiffs therefore had a direct and independent cause of action against him, quite apart from his status as an incoming partner, and section 19(1) did not absolve him from liability arising from that cause of action.</p>",
+   "<p>By contrast, the Court found that Norazlina had no involvement whatsoever in the wrongful acts of the Firm&rsquo;s other partners. There being no separate and independent cause of action against her personally arising from conduct that occurred before she joined the firm, section 19(1) applied to shield her from liability for anything done, or monies received and dissipated, before 19 January 2017.</p>",
+   "<p>The Court nonetheless held that section 19(1) does not apply to matters occurring after a partner's admission. Since there were loan disbursements which continued to be received by the Firm after Norazlina became a partner, and a balance of RM278,271.40 remained unaccounted for out of monies indisputably received by the Firm after that date, the Court held both Norazlina and the Firm liable to Felcra for that sum, as the Firm remained a trustee of those monies for Felcra's benefit.</p>",
+   "<p>The Court also considered the Firm's letter of undertaking dated 26 October 2017, which Felcra had relied on, amongst others, as an independent source of liability against Norazlina. The Court held that the wordings of the letter did not create an undertaking to transfer the funds standing to the credit of the client account. In any event, since the monies referred to had already been dissipated without Norazlina's involvement or connivance, the letter did not impose on her a personal obligation to indemnify Felcra for monies that had already gone missing before she joined the Firm.</p>",
+   "<p>Accordingly, the Court of Appeal allowed the appeal in part and substituted the High Court&rsquo;s judgment sum against the Firm and Norazlina with RM278,271.40. The Court also set aside the High Court&rsquo;s costs order against them and ordered Felcra to pay the Appellants costs of RM50,000. All other orders made by the High Court against the other defendants remained undisturbed &mdash; including its dismissal of Felcra's claim for exemplary damages against Norazlina and its order that two of the other partners of the Firm fully indemnify Norazlina against the judgment entered against her.</p>",
+   "<h2>Key Takeaways</h2>",
+   "<p>This decision confirms that a firm's continuing obligation to account to its client does not, without more, translate into personal liability for every partner who happens to be a partner of the firm at any given time. The Court of Appeal gave effect to the plain words of section 19(1) of the Partnership Act 1961: the word \"<em>thereby</em>\" means liability for past wrongdoing is not imputed to an incoming partner simply by reason of admission to the partnership. An incoming partner is protected for wrongdoing occurring, and monies dissipated, before her admission.</p>",
+   "<p>At the same time, Section 19(1) does not afford blanket protection to incoming partners. The protection is displaced where the client can establish a separate and independent cause of action against the incoming partner personally, for example, where it can be shown on evidence that he or she personally benefited from, or was personally involved in, the wrongdoing.</p>",
+   "<p>Finally, this decision is a timely reminder to young lawyers that, before joining a firm, an incoming partner should conduct due diligence on the firm, negotiate and obtain appropriate indemnities from the existing partners, and ensure that proper accounting procedures are in place. While such indemnities do not prevent liability to third parties, they may provide recourse against the existing partners. The importance of due diligence was underscored by the High Court, which observed that although the title of partner carries prestige and professional recognition, \"<em>it behoves any party to carry out due diligence on the firm he or she is going to form or join as a partner or be held out as a partner and weigh the risks he or she is willing to undertake as against the prospective rewards</em>\".</p>",
+   "<p><a href=\"profile.html?p=claudia-cheah-pek-yee\"><strong><em>Claudia Cheah</em></strong></a> (Partner) and <a href=\"people.html?q=Karen%20Tan%20Wee%20Sean\"><strong><em>Karen Tan</em></strong></a> (Senior Associate) of the Dispute Resolution Practice of Skrine represented the First Appellant and the Second Appellant in the proceedings in the Court of Appeal.</p>",
+   "<p><em>Case Note by <a href=\"people.html?q=Karen%20Tan%20Wee%20Sean\">Karen Tan</a> (Senior Associate) of the Banking and Finance Litigation Practice of Skrine.</em></p>",
+   "<p><strong>Note:</strong> As the Respondent did not seek leave to appeal to the Federal Court against the Court of Appeal&rsquo;s decision within the prescribed time frame, the Court of Appeal&rsquo;s decision is <strong>final.</strong></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Court of Appeal's decision as reported in this Case Note is based on the broad grounds of judgment delivered orally by the Court of Appeal on 24 February 2026."
+   },
+   {
+    "n": 2,
+    "html": "The High Court&rsquo;s decision is reported as <strong><em>Felcra Berhad v Adli Sharidan Sahar &amp; Ors</em></strong> [2025] 11 CLJ 558."
+   }
+  ]
+ },
+ "from-grant-to-challenge-navigating-malaysias-new-patent-opposition-regime": {
+  "slug": "from-grant-to-challenge-navigating-malaysias-new-patent-opposition-regime",
+  "title": "From Grant to Challenge: Navigating Malaysia's New Patent Opposition Regime",
+  "label": null,
+  "date": "2026-08-18",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property",
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>For decades, following the grant of a patent, a competitor or other third party seeking to challenge the validity of the patent had only one recourse: commencing invalidation proceedings before the High Court. This meant navigating the time, expense and procedural burdens associated with full-scale civil litigation.</p>",
+   "<p>That has now changed. On 31 December 2025, Malaysia brought into operation its post-grant patent opposition regime under the Patents Act 1983<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>PA 1983</strong>&rdquo;), introduced by the Patents (Amendment) Act 2022<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>PAA 2022</strong>&rdquo;) and implemented through the Patents (Amendment) Regulations 2025 (&ldquo;<strong>2025 Regulations</strong>&rdquo;) and MYIPO's Practice Notice No. 1/2025. For the first time, Malaysia has an administrative mechanism before the Registrar of Patents (&ldquo;<strong>Registrar</strong>&rdquo;), providing an alternative pathway for challenging a granted patent through a structured opposition process.</p>",
+   "<h2>Why Opposition and Why Now?</h2>",
+   "<p>The rationale is straightforward: patent examination, however rigorous, is not infallible. Relevant prior art may emerge, claim scope may give rise to concerns, or issues relating to patentability and disclosure may only become apparent after grant. Post-grant opposition provides a structured, time-limited mechanism for third parties to raise these concerns before the Registrar, offering an early administrative review before a patent becomes entrenched in commercial practice. The introduction of this regime also aligns Malaysia more closely with established patent systems, including the European Patent Office, which has long maintained an administrative opposition procedure.</p>",
+   "<h2>Who Is Entitled to Oppose</h2>",
+   "<p>Unlike the patent opposition system under the European Patent Convention, which permits &ldquo;any person&rdquo; to oppose a granted patent, Malaysia requires an opponent to qualify as an &ldquo;interested person&rdquo;.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>The term &ldquo;interested person&rdquo; is not defined in the PA 1983 or the 2025 Regulations except for an explanation that it includes the Federal Government and a State Government<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>. Its scope will likely develop through MYIPO practice and ultimately judicial interpretation.</p>",
+   "<p>An interested person who is not resident in Malaysia is required to furnish security for costs as determined by the Registrar at the time of filing the notice of opposition.<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> This requirement ensures that any costs awarded against a non-resident person in the opposition proceedings will be secured.</p>",
+   "<h2>Grounds of Opposition</h2>",
+   "<p>Opposition under this new regime is not an open-ended challenge to a granted patent. The grounds of opposition are confined to the statutory grounds set out in the PA 1983.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> The principal grounds include:</p>",
+   "<h2>i. Non-patentability</h2>",
+   "<p>The claimed subject matter fails to satisfy the patentability requirements under the PA 1983, in that it does not satisfy the meanings of an &ldquo;invention&rdquo;<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup> and &ldquo;patentable inventions&rdquo;<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup>, the requirements of novelty<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>, inventive step<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup> and industrial applicability<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup>.</p>",
+   "<h2>ii. Excluded subject matters</h2>",
+   "<p>The inventions which are non-patentable<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup> include:</p>",
+   "<ol><li>discoveries, scientific theories and mathematical methods;</li><li>plant or animal varieties or essentially biological processes for the production of plants or animals, other than manmade living micro-organisms, micro-biological processes and the products of such micro-biological processes;</li><li>schemes, rules or methods for doing business, performing purely mental acts or playing games; and</li><li>methods for the treatment of human or animal body by surgery or therapy, and diagnostic methods practised on the human or animal body.</li></ol>",
+   "<p>Performance of any act in respect of the claimed invention that is contrary to public order or morality<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup> will also be excluded.</p>",
+   "<h2>iii. Non-compliant Specifications</h2>",
+   "<p>The patent specification does not comply with the requirements of the PA 1983<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup>, for example where the description is insufficient<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup>, the claims lack clarity or support<sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup> or required drawings<sup><a href=\"#note-17\" id=\"ref-17\">17</a></sup> or other necessary requirements/ information have not been provided or complied with<sup><a href=\"#note-18\" id=\"ref-18\">18</a></sup>.</p>",
+   "<p>These grounds reflect the principle that post-grant opposition is intended to provide a focused review of patent validity issues, rather than a general reconsideration of every possible dispute concerning a granted patent.</p>",
+   "<p>Unlike invalidation proceedings before the High Court, the post-grant opposition regime does not appear to provide a mechanism for resolving entitlement or ownership disputes. Such disputes would need to be addressed through other available proceedings.</p>",
+   "<h2>Deadline and Procedures</h2>",
+   "<h2>i. Filing the Opposition</h2>",
+   "<p>To oppose the grant of a patent, an interested person must file a Notice of Opposition (&ldquo;<strong>NOO</strong>&rdquo;) within six months from the date of publication of the grant in the Intellectual Property Official Journal (Patent).<sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup> No extension of time is permitted for this deadline. The NOO must set out the grounds of opposition, including the facts relied upon by the interested person and the relief sought, and supported by evidence in the form of a statutory declaration.<sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup> Additional grounds of opposition may also be filed subsequently, provided they are submitted within the same six-month opposition period.<sup><a href=\"#note-21\" id=\"ref-21\">21</a></sup></p>",
+   "<h2>ii. Notification to the Patent Owner</h2>",
+   "<p>Once the NOO satisfies the prescribed formality requirements, the Registrar will issue a copy of the NOO, and the additional ground of opposition, if any, to the patent owner.<sup><a href=\"#note-22\" id=\"ref-22\">22</a></sup></p>",
+   "<h2>iii. Filing the Counterstatement</h2>",
+   "<p>The patent owner then has three months from the issuance of a copy of the NOO by the Registrar to file a Counterstatement.<sup><a href=\"#note-23\" id=\"ref-23\">23</a></sup> The Counterstatement shall be accompanied by a statement to support the grant of the patent and to object to the ground of opposition. Evidence in support of the statement by way of a statutory declaration should also be filed together.<sup><a href=\"#note-24\" id=\"ref-24\">24</a></sup></p>",
+   "<p>At the same time, or subsequently, the patent owner may seek to amend the granted specification in response to the opposition.<sup><a href=\"#note-25\" id=\"ref-25\">25</a></sup> However, if no Counterstatement is filed within the prescribed period, the patent owner will be precluded from proceeding further in the opposition proceedings.<sup><a href=\"#note-26\" id=\"ref-26\">26</a></sup></p>",
+   "<h2>iv. Evidence in Reply and Written Submissions</h2>",
+   "<p>The opponent is next given three months to file Evidence in Reply, including any response to the proposed amendment.<sup><a href=\"#note-27\" id=\"ref-27\">27</a></sup> The Registrar may notify the parties to file Written Submissions within three months from the date of issuance of the notification.<sup><a href=\"#note-28\" id=\"ref-28\">28</a></sup></p>",
+   "<p>The timelines governing the opposition process are generally strict. A maximum extension of one month may be granted, but only once and only in respect of the filing of the Counterstatement, a request to amend the patent, Evidence in Reply, or Written Submissions.<sup><a href=\"#note-29\" id=\"ref-29\">29</a></sup> As mentioned earlier, no extension is permitted for the filing of the NOO.</p>",
+   "<h2>v. Ad Hoc Opposition Committee</h2>",
+   "<p>A distinctive feature of Malaysia&rsquo;s new opposition regime is the establishment of an Opposition Committee. The Registrar may convene an ad hoc Opposition Committee to provide its recommendation.<sup><a href=\"#note-30\" id=\"ref-30\">30</a></sup> The Committee&rsquo;s role is substantive rather than merely procedural, as its assessment assists the Registrar to make a decision on the opposition.</p>",
+   "<h2>vi. Decisions</h2>",
+   "<p>At the conclusion of the opposition proceedings, the Registrar may maintain the patent as granted, maintain the patent with amendments, or invalidate the patent.<sup><a href=\"#note-31\" id=\"ref-31\">31</a></sup></p>",
+   "<p>If the Opposition Committee recommends the patent to be invalidated<sup><a href=\"#note-32\" id=\"ref-32\">32</a></sup>, the process does not necessarily end there. The Registrar may give the patent owner an opportunity to make a request to amend his patent.<sup><a href=\"#note-33\" id=\"ref-33\">33</a></sup> This additional stage reflects a deliberate policy choice to provide patent owners with an opportunity to preserve valid claim scope through amendment, rather than resulting in outright revocation where narrower protection may remain justified.</p>",
+   "<p>Where the Registrar decides to invalidate, any amendment proposed by the patent owner cannot disclose matter going beyond what was originally disclosed, it cannot extend the scope of protection conferred at grant and must be made within the scope specified in the Registrar&rsquo;s notification.<sup><a href=\"#note-34\" id=\"ref-34\">34</a></sup></p>",
+   "<h2>vii. Appeal</h2>",
+   "<p>A party dissatisfied with the Registrar&rsquo;s final decision may appeal to the High Court within one month from the date of the Registrar&rsquo;s decision.<sup><a href=\"#note-35\" id=\"ref-35\">35</a></sup> The availability of an appeal provides judicial oversight of the administrative process while maintaining the efficiency intended by the opposition framework.</p>",
+   "<p>Where a patent is maintained following opposition, the same opponent is precluded from subsequently commencing invalidation proceedings on the same grounds, except where the challenge is raised by way of a counterclaim in infringement proceedings or on appeal.<sup><a href=\"#note-36\" id=\"ref-36\">36</a></sup> This provision gives the opposition process a degree of finality between the parties and prevents an unsuccessful opponent from repeatedly challenging the same patent on identical grounds.</p>",
+   "<p>However, parties involved in subsequent infringement proceedings may still challenge the validity of the patent on the grounds available under the PA 1983.<sup><a href=\"#note-37\" id=\"ref-37\">37</a></sup> regardless of the outcome of the opposition proceeding.<sup><a href=\"#note-38\" id=\"ref-38\">38</a></sup>Accordingly, post-grant opposition should be viewed as an early administrative review mechanism rather than a final determination of patent validity.</p>",
+   "<h2>A Practical View</h2>",
+   "<p>The introduction of Malaysia&rsquo;s post-grant opposition regime creates a new strategic checkpoint following the grant of a patent. Previously, a challenger seeking to question the validity of a granted patent would generally have had to consider the cost, time and complexity of commencing High Court invalidation proceedings. Parties now have an intermediate administrative route before MYIPO to assess the validity of a granted patent at an earlier stage.</p>",
+   "<h2>i. Patent Owners: Managing Post-Grant Validity Risk</h2>",
+   "<p>Under the previous framework, once a patent was granted, a patentee could generally expect that any validity challenge would require a challenger to undertake the significant time, cost and procedural commitments associated with court proceedings. The introduction of the post-grant opposition regime changes this dynamic by providing a more accessible administrative route for early validity challenges.</p>",
+   "<p>The first six months following publication of the grant should therefore be regarded as a critical monitoring period for patent owners. During this period, patent owners should actively monitor the Intellectual Property Official Journal for newly granted patents, assess the likelihood of challenges from competitors, and prepare technical and legal positions promptly. It is also important to preserve relevant prosecution records, experimental data, inventor declarations and other supporting materials that may become necessary to defend the validity of the patent.</p>",
+   "<p>As no extension of time is available for filing a notice of opposition, patent owners should consider undertaking post-grant preparation rather than wait until an opposition is filed. For commercially significant patents, a post-grant vulnerability review may be valuable, particularly focusing on potential novelty-destroying prior art, inventive step weaknesses, claim clarity and support issues, disclosure sufficiency, and any claim amendments made during prosecution that may attract scrutiny.</p>",
+   "<p>A patent that has successfully navigated examination may nevertheless face a focused challenge from a competitor with access to industry-specific prior art or technical information that was not previously available to the examiner.</p>",
+   "<h2>ii. Potential Opponents: Opposition as a Pre-Litigation Strategy</h2>",
+   "<p>For challengers, the new regime provides an additional strategic option before committing to a full scale invalidation proceedings. A potential opponent may consider filing an opposition where a competitor&rsquo;s newly granted patent raises freedom-to-operate concerns, the patent creates commercial uncertainty, or court proceedings would be premature or disproportionate at that stage.</p>",
+   "<p>However, opposition should not be viewed merely as a lower-cost substitute for invalidation proceedings. The challenger must act within the strict six-month opposition period and develop its case promptly, including identifying relevant prior art, assessing claim scope, and obtaining the necessary technical evidence to support the grounds of opposition.</p>",
+   "<p>The most effective oppositions are likely to be those supported by focused prior art searches, detailed claim charts mapping the cited prior art against the patent claims, appropriate technical evidence, and a clear explanation of why the patent fails to satisfy the statutory requirements. Conversely, a poorly prepared opposition may provide the patent owner with an opportunity to refine its position and potentially strengthen the patent through amendments.</p>",
+   "<p>From a commercial perspective, potential challengers should therefore treat opposition as a strategic decision rather than simply a procedural step. The objective should be to determine whether early administrative intervention can achieve a meaningful commercial outcome, whether by removing problematic patent rights, narrowing claim scope, or improving the challenger&rsquo;s freedom to operate.</p>",
+   "<h2>iii. Opposition May Become a Tool in Commercial Negotiations</h2>",
+   "<p>The availability of post-grant opposition may influence the dynamics between patent owners and competitors in commercial negotiations. Previously, a patent owner facing a potential validity challenge could generally expect a challenger to incur the significant costs and commitments associated with court proceedings before testing the strength of the patent. The new opposition regime allows such challenges to be raised earlier, and potentially affect the balance of leverage between the parties.</p>",
+   "<p>In practice, the availability of opposition may encourage earlier engagement on licensing discussions, influence settlement strategies, and increase the willingness of parties to consider claim amendments or other commercial arrangements. It may also prompt more frequent pre-enforcement patent reviews, particularly before a patent owner takes steps to assert newly granted rights against competitors.</p>",
+   "<p>Patent owners should therefore consider the potential opposition risk when developing enforcement strategies after grant. An aggressive enforcement approach, particularly in commercially competitive fields, may prompt competitors to use the opposition window as an early mechanism to challenge the patent&rsquo;s scope or validity.</p>",
+   "<h2>iv. Timing as a Strategic Consideration</h2>",
+   "<p>This compressed timeframe makes early detection of competitor patent grants particularly important. A competitor who discovers a problematic patent after the expiry of the six-month period will lose access to this administrative route and may need to rely on later invalidation proceedings or raise invalidity arguments during infringement litigation.</p>",
+   "<p>Accordingly, companies operating in patent-sensitive industries should consider implementing patent watch services, competitor patent monitoring and internal escalation procedures after patent grant publications. This is particularly relevant for industries with dense patent portfolios, such as pharmaceuticals, biotechnology, electronics, telecommunications, and manufacturing.</p>",
+   "<h2>v. The Development of Malaysia Opposition Practice</h2>",
+   "<p>As Malaysia&rsquo;s first administrative post-grant opposition system, the practical operation of the regime will inevitably develop over time. Several issues remain to be clarified, including the scope of the term &ldquo;interested person&rdquo;, the evidential standards applied by the Opposition Committee and the Registrar, the approach to claim amendments during opposition, and whether Malaysian practice will draw guidance from established opposition systems, such as that of the European Patent Office.</p>",
+   "<h2>Conclusion</h2>",
+   "<p>Malaysia&rsquo;s post-grant opposition regime represents a significant shift in patent strategy. Patent grant is no longer the final milestone before enforcement; it now marks the beginning of a potential administrative review period during which the validity and scope of protection may be tested. Patent owners will need to adopt a more proactive post-grant monitoring and risk management approach, while competitors must evaluate newly granted patents promptly and strategically within the limited opposition window. As the first decisions emerge, they will provide valuable guidance on whether post-grant opposition becomes a regular strategic tool in Malaysian patent practice or remains an exceptional mechanism reserved for significant patent disputes.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=teh-hong-koon\">Teh Hong Koon </a>(Partner) of the Intellectual Property Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Section 55A of the Patents Act 1983. The relevant provisions of the Patents (Amendment) Act 2022 relating to opposition proceedings came into force on 31 December 2025 under Gazette Notification P.U.(B) 362/2025."
+   },
+   {
+    "n": 2,
+    "html": "Section 45 of the Patents (Amendment) Act 2022."
+   },
+   {
+    "n": 3,
+    "html": "Section 55A(1) of the Patents Act 1983."
+   },
+   {
+    "n": 4,
+    "html": "Section 55A(9) of the Patents Act 1983."
+   },
+   {
+    "n": 5,
+    "html": "Section 55A(2) of the Patents Act 1983."
+   },
+   {
+    "n": 6,
+    "html": "Section 56(2)(a), (b) or (c) of the Patents Act 1983."
+   },
+   {
+    "n": 7,
+    "html": "Section 12 of the Patents Act 1983."
+   },
+   {
+    "n": 8,
+    "html": "Section 11 of the Patents Act 1983."
+   },
+   {
+    "n": 9,
+    "html": "Section 14 of the Patents Act 1983."
+   },
+   {
+    "n": 10,
+    "html": "Section 15 of the Patents Act 1983."
+   },
+   {
+    "n": 11,
+    "html": "Section 16 of the Patents Act 1983."
+   },
+   {
+    "n": 12,
+    "html": "Section 13 of the Patents Act 1983."
+   },
+   {
+    "n": 13,
+    "html": "Section 31(1) of the Patents Act 1983."
+   },
+   {
+    "n": 14,
+    "html": "Section 23 of the Patents Act 1983."
+   },
+   {
+    "n": 15,
+    "html": "Regulation 12(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 16,
+    "html": "Regulations 13(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 17,
+    "html": "Regulation 15(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 18,
+    "html": "Regulations 16,17 and 18 of the Patents Regulations 1986."
+   },
+   {
+    "n": 19,
+    "html": "Regulation 43A(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 20,
+    "html": "Regulation 43A(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 21,
+    "html": "Regulation 43B of the Patents Regulations 1986."
+   },
+   {
+    "n": 22,
+    "html": "Regulation 43D(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 23,
+    "html": "Regulation 43E(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 24,
+    "html": "Regulation 43E(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 25,
+    "html": "Regulation 43E(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 26,
+    "html": "Regulation 43E(7) of the Patents Regulations 1986."
+   },
+   {
+    "n": 27,
+    "html": "Regulation 43H(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 28,
+    "html": "Regulation 43J(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 29,
+    "html": "Regulation 43R(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 30,
+    "html": "Section 55A(4) of the Patents Act 1983."
+   },
+   {
+    "n": 31,
+    "html": "Section 55A(5) of the Patents Act 1983."
+   },
+   {
+    "n": 32,
+    "html": "Regulation 43K(1)(c) of the Patents Regulations 1986."
+   },
+   {
+    "n": 33,
+    "html": "Regulation 43K(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 34,
+    "html": "Regulation 43K(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 35,
+    "html": "Order 55A rule 3 of the Rules of Court 2012."
+   },
+   {
+    "n": 36,
+    "html": "Section 55A(6) of the Patents Act 1983."
+   },
+   {
+    "n": 37,
+    "html": "Section 56 of the Patents Act 1983."
+   },
+   {
+    "n": 38,
+    "html": "Section 55A(8) of the Patents Act 1983."
+   }
+  ]
+ },
+ "从授权到挑战-应对马来西亚新的专利异议制度": {
+  "slug": "从授权到挑战-应对马来西亚新的专利异议制度",
+  "title": "从授权到挑战：应对马来西亚新的专利异议制度",
+  "label": null,
+  "date": "2026-08-18",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>数十年来，在专利获授权后，竞争对手或其他希望挑战该专利有效性的第三方，唯一的途径是向高等法院提起无效程序。这意味着必须承担全面民事诉讼所涉及的时间、费用及程序负担。</p>",
+   "<p>然而，时移势易，这一法律格局如今已发生重大转变。2025年12月31日，马来西亚正式实施《1983年专利法》<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>（&ldquo;PA 1983&rdquo;）项下的专利授权后异议制度。该制度由《2022年专利（修订）法》<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>（&ldquo;PAA 2022&rdquo;）引入，并通过《2025年专利（修订）条例》（&ldquo;2025 Regulations&rdquo;）以及MYIPO的《2025年第1号业务通知》予以落实。这是马来西亚首次在专利注册官（&ldquo;注册官&rdquo;）面前建立行政机制，为挑战已授权专利提供一种替代途径，即通过结构化的异议程序提出挑战。</p>",
+   "<h2>为何提出异议？为何时至今日？</h2>",
+   "<p>其必要性并不难理解：无论专利审查多么严格，都不可能做到绝对无误。相关现有技术可能在专利授权后才出现，权利要求的保护范围可能引起疑虑，或者有关专利性及披露的问题可能只有在授权后才显现。授权后异议为第三方提供了一种有结构且有明确时限的机制，可在专利权深入商业实践之前，将这些问题提交注册官进行审查，从而提供一种早期的行政审查途径。这一制度的引入，也使马来西亚的专利制度更加接近已经成熟的专利制度，包括长期以来设有行政异议程序的欧洲专利局。</p>",
+   "<h2>谁有权提出异议</h2>",
+   "<p>与《欧洲专利公约》项下的专利异议制度不同，该公约允许&ldquo;任何人&rdquo;对已授权专利提出异议，马来西亚则要求异议提出者必须属于&ldquo;有利害关系的人&rdquo;（&ldquo;interested person&rdquo;）。<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>《PA 1983》或《2025 Regulations》并未对&ldquo;有利害关系的人&rdquo;作出定义，唯一的说明是该概念包括联邦政府及州政府<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>。其范围很可能会随着MYIPO的实践逐步发展，并最终通过司法解释加以确定。</p>",
+   "<p>不在马来西亚居住的有利害关系人士，在提交异议通知时，必须按照注册官所确定的金额提供诉讼费用保。<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> 这一要求旨在确保在异议程序中判令非居民人士承担的任何费用均有保障。</p>",
+   "<h2>异议理由</h2>",
+   "<p>新制度下的异议并非对已授权专利进行无限制的挑战。异议理由仅限于《PA 1983》所规定的法定理由。<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> 主要理由包括：</p>",
+   "<h2>i. 不具备专利性</h2>",
+   "<p>所主张的主题事项不符合《PA 1983》项下的专利性要求，即不符合&ldquo;发明&rdquo;<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup>及&ldquo;可授予专利的发明&rdquo;<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup>的定义，或不符合新颖性<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>、创造性步骤<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup>及工业实用性<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup>的要求。</p>",
+   "<h2>ii. 被排除的主题事项</h2>",
+   "<p>不可授予专利的发明<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup>包括：</p>",
+   "<p>(a) 发现、科学理论及数学方法；</p>",
+   "<p>(b) 植物或动物品种，或生产植物或动物的基本生物学方法，但人工制造的活微生物、微生物学方法及通过该等微生物学方法产生的产品除外；</p>",
+   "<p>(c) 开展商业活动、实施纯粹心理活动或进行游戏的计划、规则或方法；以及</p>",
+   "<p>(d) 通过手术或治疗方法对人体或动物身体进行治疗的方法，以及在人体或动物身体上实施的诊断方法。</p>",
+   "<p>任何与所主张发明有关的行为，如违反公共秩序或道德，也将被排除在可专利范围之外。<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup></p>",
+   "<h2>iii. 不符合规定的专利说明书</h2>",
+   "<p>专利说明书不符合《PA 1983》的要求<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup>，例如说明书披露不足<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup>、权利要求缺乏清晰性或支持<sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup>，或者所要求的附图<sup><a href=\"#note-17\" id=\"ref-17\">17</a></sup>或其他必要要求／资料未提供或未予遵守<sup><a href=\"#note-18\" id=\"ref-18\">18</a></sup>。</p>",
+   "<p>这些异议理由体现了一个原则，即授权后异议旨在对专利有效性问题进行有针对性的审查，而不是对已授权专利所涉及的每一种可能争议进行全面重新审查。</p>",
+   "<p>与高等法院的无效程序不同，授权后异议制度似乎并未提供解决专利权属或所有权争议的机制。此类争议需要通过其他可用的法律程序解决。</p>",
+   "<h2>期限及程序</h2>",
+   "<h2>i. 提交异议</h2>",
+   "<p>如欲对专利授权提出异议，有利害关系的人必须在专利授权刊登于《知识产权官方公报（专利）》之日起六个月内提交异议通知（&ldquo;NOO&rdquo;）。<sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup> 该期限不得延期。NOO必须列明异议理由，包括有利害关系人士所依据的事实以及所寻求的救济，并须以法定声明形式的证据作为支持。<sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup> 其他异议理由亦可在其后提出，但必须在同一六个月异议期限内提交。<sup><a href=\"#note-21\" id=\"ref-21\">21</a></sup></p>",
+   "<h2>ii. 向专利权人发出通知</h2>",
+   "<p>一旦NOO符合规定的形式要求，注册官将向专利权人发出NOO副本，以及任何额外的异议理由（如有）。<sup><a href=\"#note-22\" id=\"ref-22\">22</a></sup></p>",
+   "<h2>iii. 提交答辩书</h2>",
+   "<p>专利权人随后有三个月时间，自注册官发出NOO副本之日起提交答辩书。<sup><a href=\"#note-23\" id=\"ref-23\">23</a></sup> 答辩书必须附有支持专利授权及反对异议理由的陈述，并应同时提交以法定声明形式作出的支持该陈述的证据。<sup><a href=\"#note-24\" id=\"ref-24\">24</a></sup></p>",
+   "<p>与此同时，或在其后，专利权人可以针对异议申请修改已授权的专利说明书。<sup><a href=\"#note-25\" id=\"ref-25\">25</a></sup> 然而，如未在规定期限内提交答辩书，专利权人将不得继续参与异议程序。<sup><a href=\"#note-26\" id=\"ref-26\">26</a></sup></p>",
+   "<h2>iv. 答复证据及书面陈述</h2>",
+   "<p>随后，异议提出人有三个月时间提交答复证据，包括针对拟议修改的任何回应。<sup><a href=\"#note-27\" id=\"ref-27\">27</a></sup> 注册官可通知双方在通知发出之日起三个月内提交书面陈述。<sup><a href=\"#note-28\" id=\"ref-28\">28</a></sup></p>",
+   "<p>异议程序所规定的时间期限总体上较为严格。最多可获准延长一个月，但只能延长一次，并且仅适用于提交答辩书、申请修改专利、答复证据或书面陈述。<sup><a href=\"#note-29\" id=\"ref-29\">29</a></sup> 如前所述，NOO的提交期限不得延长。</p>",
+   "<h2>v. 临时异议委员会</h2>",
+   "<p>马来西亚新异议制度的一个显著特点，是设立异议委员会（Opposition Committee）。注册官可召集临时异议委员会，就有关异议提出建议。<sup><a href=\"#note-30\" id=\"ref-30\">30</a></sup> 该委员会的作用并非仅限于程序层面，其评估意见将协助注册官就异议作出决定。</p>",
+   "<h2>vi. 裁定</h2>",
+   "<p>异议程序结束时，注册官可以维持专利原有的授权状态、在修改后维持专利，或宣告专利无效。<sup><a href=\"#note-31\" id=\"ref-31\">31</a></sup></p>",
+   "<p>如果异议委员会建议宣告专利无效<sup><a href=\"#note-32\" id=\"ref-32\">32</a></sup>，程序并不一定就此结束。注册官可以给予专利权人机会申请修改其专利。<sup><a href=\"#note-33\" id=\"ref-33\">33</a></sup> 这一额外阶段反映了一项明确的政策选择，即给予专利权人通过修改来保留有效权利要求保护范围的机会，而不是在较窄的保护范围仍可能具有正当性的情况下直接撤销专利。</p>",
+   "<p>如注册官决定宣告专利无效，专利权人提出的任何修改不得披露超出原始披露范围的事项，不得扩大授权时所赋予的保护范围，并且必须在注册官通知中规定的范围内进行。<sup><a href=\"#note-34\" id=\"ref-34\">34</a></sup></p>",
+   "<h2>vii. 上诉</h2>",
+   "<p>对注册官最终决定不服的一方，可在注册官作出决定之日起一个月内向高等法院提出上诉。<sup><a href=\"#note-35\" id=\"ref-35\">35</a></sup> 上诉机制为行政程序提供司法监督，同时维持异议制度所追求的效率。</p>",
+   "<p>如果专利在异议程序后获维持，同一异议提出人不得随后基于相同理由提起无效程序，但如果有关挑战是在侵权诉讼中的反诉或上诉中提出，则属例外。<sup><a href=\"#note-36\" id=\"ref-36\">36</a></sup> 这一规定使异议程序在双方之间具有一定程度的终局性，并防止未成功的异议提出人基于完全相同的理由反复挑战同一专利。</p>",
+   "<p>然而，在其后的侵权诉讼中，诉讼各方仍可根据《PA 1983》所允许的理由挑战专利的有效性。<sup><a href=\"#note-37\" id=\"ref-37\">37</a></sup>无论异议程序的结果如何，均不影响这一权利。<sup><a href=\"#note-38\" id=\"ref-38\">38</a></sup> 因此，授权后异议应被视为一种早期行政审查机制，而非对专利有效性的最终裁决。</p>",
+   "<h2>实际观点</h2>",
+   "<p>马来西亚引入授权后异议制度，为专利授权后增加了一个新的战略环节。过去，挑战者如欲质疑已授权专利的有效性，通常需要考虑提起高等法院无效诉讼所涉及的成本、时间及复杂程序。如今，各方拥有一条在马来西亚知识产权局（MYIPOMYIPO）进行的中间行政途径，可以在较早阶段对已授权专利的有效性提出质疑。</p>",
+   "<h2>i. 专利权人：管理授权后的有效性风险</h2>",
+   "<p>在此前的制度下，专利一经授权，专利权人通常可以预期，任何有效性挑战都需要挑战者承担法院诉讼所涉及的重大时间、成本及程序负担。授权后异议制度的引入改变了这一局面，为第三方在较早阶段提出有效性挑战提供了一条行政途径。</p>",
+   "<p>因此，专利授权公布后的首六个月，应被专利权人视为一个关键的风险监控窗口。在此期间，专利权人应积极监测《知识产权官方公报》中公布的新授权专利，评估竞争对手提出挑战的可能性，并及时准备相应的技术及法律论据。同时，妥善保存专利审查记录、实验数据、发明人声明及其他可能用于维护专利有效性的支持材料，也至关重要。</p>",
+   "<p>由于提交异议通知的期限不得延长，专利权人更应未雨绸缪，在异议提出之前即着手开展授权后的风险评估，而不应等到异议正式提出后才开始应对。对于具有重要商业价值的专利，评估重点尤其应包括可能影响新颖性的现有技术、创造性方面的潜在薄弱环节、权利要求的清楚性及支持问题、说明书披露是否充分，以及审查过程中作出的任何可能受到质疑的权利要求修改。</p>",
+   "<p>专利成功通过审查并获得授权，并不意味着其有效性已无可争议。竞争对手可能掌握审查员在原有审查过程中未能取得的行业特定现有技术或技术资料，从而提出针对性的挑战。换言之，专利获授权并非风险管理的终点，而可能是新一轮风险审视的起点。</p>",
+   "<h2>ii. 潜在异议提出人：将异议作为诉讼前策略</h2>",
+   "<p>对于挑战者而言，新制度提供了一项额外的战略选择，使其在考虑全面提起无效诉讼之前，可以先行采取行政途径。当竞争对手新近获得授权的专利引起自由实施方面的担忧、造成商业不确定性，或在现阶段启动法院诉讼显得过早或成本效益不相称时，潜在异议提出人可以考虑提出异议。</p>",
+   "<p>然而，异议不应被视为一种低成本的无效诉讼替代方案。挑战者必须在严格的六个月异议期限内采取行动，并迅速建立完整的案件基础，包括确定相关现有技术、评估权利要求的保护范围，以及取得支持异议理由所需的技术证据。</p>",
+   "<p>有效的异议需要有针对性的现有技术检索、详细的权利要求对照表、将所引用的现有技术与专利权利要求逐项对应的分析、适当的技术证据，以及清楚说明该专利为何不符合相关法定要求的论证。相反，准备不足的异议可能适得其反，反而给专利权人留下进一步完善其立场的空间，并通过修改权利要求强化专利的防御能力。</p>",
+   "<p>因此，从商业角度而言，潜在挑战者应将异议视为一项战略决策，而不仅仅是一项程序性措施。关键在于判断，及早采取行政干预能否带来实质性的商业效果，例如消除存在问题的专利权、缩小权利要求的保护范围，或改善挑战者的自由实施空间。</p>",
+   "<h2>iii. 异议可能成为商业谈判中的工具</h2>",
+   "<p>授权后异议机制的存在，也可能改变专利权人与竞争对手之间商业谈判的力量平衡。过去，面对潜在的有效性挑战，专利权人通常可以预期，挑战者必须先承担法院诉讼所涉及的重大成本及程序负担，才有机会检验专利的稳定性。新的异议制度则允许此类挑战在更早阶段提出，从而可能改变双方在商业谈判中的筹码。</p>",
+   "<p>在实践中，异议机制可能促使双方更早就专利许可展开讨论，影响和解策略，并提高双方考虑修改权利要求或作出其他商业安排的意愿。它也可能促使企业在专利权人采取执行行动之前，更频繁地开展专利风险审查，尤其是在专利权人准备针对竞争对手行使新获授权的专利权时。</p>",
+   "<p>因此，专利权人在制定授权后的执行策略时，应将潜在的异议风险纳入考量。尤其是在竞争激烈的商业领域，较为强势的执行策略可能促使竞争对手先发制人，利用六个月的异议窗口，及早挑战专利的保护范围或有效性。</p>",
+   "<h2>iv. 时机作为战略考量</h2>",
+   "<p>这一相对紧凑的时间框架，使及早发现竞争对手的专利授权变得尤为重要。如果竞争对手在六个月期限届满后才发现一项存在问题的专利，其将失去利用这一行政途径的机会，并可能只能依赖其后的无效程序，或在侵权诉讼中提出专利无效抗辩。</p>",
+   "<p>因此，在专利密集型行业经营的企业，应考虑在专利授权公布后建立完善的专利监测机制，包括专利监测服务、竞争对手专利监控以及内部汇报和应对程序。这对于拥有庞大及密集专利组合的行业尤其重要，例如制药、生物科技、电子、电信及制造业。</p>",
+   "<p>在这一背景下，&ldquo;机不可失，时不再来&rdquo;并非只是一般意义上的提醒，而具有实际的法律策略意义：一旦六个月的异议期限届满，挑战者可利用的这一行政途径也随之关闭。</p>",
+   "<h2>v. 马来西亚专利异议实践的发展</h2>",
+   "<p>作为马来西亚首个授予专利后异议制度，其实际运作必然会随着时间的推移而逐步发展。目前仍有若干问题有待进一步明确，包括&ldquo;利害关系人&rdquo;这一术语的适用范围、异议委员会及注册官所采用的证据标准、异议程序期间对权利要求进行修改的处理方式，以及马来西亚的实践是否会参考已经建立的专利异议制度，例如欧洲专利局的相关实践。</p>",
+   "<h2>结论</h2>",
+   "<p>马来西亚的授予专利后异议制度代表着专利策略上的一项重大转变。专利获授权不再意味着进入执行阶段就此尘埃落定；相反，它现在标志着一个潜在的行政审查期间的开始，在此期间，专利的有效性及保护范围可能受到检验。</p>",
+   "<p>对于专利权人而言，授权后的六个月已成为一个不容忽视的风险监控窗口，需要采取更加积极主动的专利监测及风险管理措施；对于竞争对手而言，则必须在有限的异议期限内及时评估新获授权的专利，并审慎判断是否采取行动。正所谓未雨绸缪，防患于未然，专利授权不应被视为风险管理的终点，而应成为新一轮专利策略审视的起点。</p>",
+   "<p>随着未来异议案件逐渐出现，注册官的裁定及法院在相关案件中的判决将逐步厘清这一制度的实践边界，并塑造马来西亚授权后异议制度未来的发展方向。届时，实践将进一步揭示授权后异议究竟会成为马来西亚专利实践中的常规战略工具，还是主要作为针对重大专利争议的特殊机制而存在。</p>",
+   "<p><em>本文由 Skrine 思纪龄知识产权业务组合伙人<a href=\"profile.html?p=teh-hong-koon\">郑芳君</a>撰写。</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Section 55A of the Patents Act 1983<a href=\"https://www.myipo.gov.my/wp-content/uploads/2025/02/LAMPIRAN-D37-Patents-Act-1983-Act-291-As-at-30-June-2023-Online-version-of-updated.pdf\" target=\"_blank\" rel=\"noopener\">.</a> The relevant provisions of the Patents (Amendment) Act 2022 relating to opposition proceedings came into force on 31 December 2025 under Gazette Notification P.U.(B) 362/2025."
+   },
+   {
+    "n": 2,
+    "html": "Section 45 of the Patents (Amendment) Act 2022."
+   },
+   {
+    "n": 3,
+    "html": "Section 55A(1) of the Patents Act 1983."
+   },
+   {
+    "n": 4,
+    "html": "Section 55A(9) of the Patents Act 1983."
+   },
+   {
+    "n": 5,
+    "html": "Section 55A(2) of the Patents Act 1983."
+   },
+   {
+    "n": 6,
+    "html": "Section 56(2)(a), (b) or (c) of the Patents Act 1983."
+   },
+   {
+    "n": 7,
+    "html": "Section 12 of the Patents Act 1983."
+   },
+   {
+    "n": 8,
+    "html": "Section 11 of the Patents Act 1983."
+   },
+   {
+    "n": 9,
+    "html": "Section 14 of the Patents Act 1983."
+   },
+   {
+    "n": 10,
+    "html": "Section 15 of the Patents Act 1983."
+   },
+   {
+    "n": 11,
+    "html": "Section 16 of the Patents Act 1983."
+   },
+   {
+    "n": 12,
+    "html": "Section 13 of the Patents Act 1983."
+   },
+   {
+    "n": 13,
+    "html": "Section 31(1) of the Patents Act 1983."
+   },
+   {
+    "n": 14,
+    "html": "Section 23 of the Patents Act 1983."
+   },
+   {
+    "n": 15,
+    "html": "Regulation 12(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 16,
+    "html": "Regulations 13(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 17,
+    "html": "Regulation 15(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 18,
+    "html": "Regulations 16,17 and 18 of the Patents Regulations 1986."
+   },
+   {
+    "n": 19,
+    "html": "Regulation 43A(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 20,
+    "html": "Regulation 43A(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 21,
+    "html": "Regulation 43B of the Patents Regulations 1986."
+   },
+   {
+    "n": 22,
+    "html": "Regulation 43D(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 23,
+    "html": "Regulation 43E(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 24,
+    "html": "Regulation 43E(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 25,
+    "html": "Regulation 43E(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 26,
+    "html": "Regulation 43E(7) of the Patents Regulations 1986."
+   },
+   {
+    "n": 27,
+    "html": "Regulation 43H(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 28,
+    "html": "Regulation 43J(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 29,
+    "html": "Regulation 43R(1) of the Patents Regulations 1986."
+   },
+   {
+    "n": 30,
+    "html": "Section 55A(4) of the Patents Act 1983."
+   },
+   {
+    "n": 31,
+    "html": "Section 55A(5) of the Patents Act 1983."
+   },
+   {
+    "n": 32,
+    "html": "Regulation 43K(1)(c) of the Patents Regulations 1986."
+   },
+   {
+    "n": 33,
+    "html": "Regulation 43K(2) of the Patents Regulations 1986."
+   },
+   {
+    "n": 34,
+    "html": "Regulation 43K(4) of the Patents Regulations 1986."
+   },
+   {
+    "n": 35,
+    "html": "Order 55A rule 3 of the Rules of Court 2012."
+   },
+   {
+    "n": 36,
+    "html": "Section 55A(6) of the Patents Act 1983."
+   },
+   {
+    "n": 37,
+    "html": "Section 56 of the Patents Act 1983."
+   },
+   {
+    "n": 38,
+    "html": "Section 55A(8) of the Patents Act 1983."
+   }
+  ]
+ },
+ "thermo-fisher-sells-microbiology-business-for-us-108-billion": {
+  "slug": "thermo-fisher-sells-microbiology-business-for-us-108-billion",
+  "title": "Thermo Fisher Sells Microbiology Business for US$1.08 billion",
+  "label": "Transaction News",
+  "date": "2026-08-17",
+  "topic": "Transaction News",
+  "practice": "Transaction News",
+  "authors": [],
+  "body": [
+   "<p>Skrine recently acted as Malaysian counsel for Thermo Fisher Scientific, Inc. in connection with its approximately US$ 1.075 billion sale of its microbiology business to European private equity firm Astorg. The microbiology business provides antimicrobial susceptibility testing and culture media solutions for clinical, pharmaceutical and food safety testing.</p>",
+   "<p>Skrine was privileged to support Hogan Lovells Cadwalader on the closing of the sale, which included Thermo Fisher&rsquo;s shareholding in its Malaysian subsidiary, Thermo Scientific Microbiology Sdn Bhd.</p>",
+   "<p>The Skrine team included Corporate M&amp;A Partner, <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a>, and Senior Associates, <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> and <a href=\"people.html?q=Faith%20Chan\">Faith Chan</a>.</p>",
+   "<p>Media releases / coverage of the transaction can be accessed through the following links:</p>",
+   "<h2><a href=\"https://www.medtechdive.com/news/thermo-fisher-closes-11b-sale-of-microbiology-unit-to-pe-firm/827811/\" target=\"_blank\" rel=\"noopener\">Thermo Fisher Scientific Completes Sale of its Microbiology Business to Astorg</a></h2>",
+   "<h2><a href=\"https://www.medtechdive.com/news/thermo-fisher-closes-11b-sale-of-microbiology-unit-to-pe-firm/827811/\" target=\"_blank\" rel=\"noopener\">Thermo Fisher closes $1.1B sale of microbiology unit to PE firm</a></h2>"
+  ],
+  "notes": []
+ },
+ "english-court-of-appeal-clarifies-the-scope-of-rule-14-colregs-a-practical-approach-to-head-on-situations": {
+  "slug": "english-court-of-appeal-clarifies-the-scope-of-rule-14-colregs-a-practical-approach-to-head-on-situations",
+  "title": "English Court of Appeal Clarifies the Scope of Rule 14 COLREGs: A Practical Approach to Head-On Situations",
+  "label": null,
+  "date": "2026-08-17",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>In <strong><em>Monford Management Ltd (Owners of the Kiveli) v Afina Navigation Ltd (Owners of the Afina I)</em></strong> [2026] EWCA Civ 251, the English Court of Appeal has delivered an important judgment on the interpretation of Rule 14 of the International Regulations for Preventing Collisions at Sea 1972 (\"COLREGs\"), providing welcome guidance on when a \"head-on\" situation arises. The decision will be of considerable interest to shipowners, P&amp;I Clubs, insurers and maritime practitioners involved in collision disputes.</p>",
+   "<h2>Background</h2>",
+   "<p>The case arose from a collision between the bulk carriers <em>Kiveli</em> and <em>Afina I</em> off the south coast of Greece in March 2021. From an early stage before the collision, the two vessels had been on a near reciprocal course. <em>Afina I</em> had made gradual turns to starboard and<em> Kiveli </em>had made slight turns to port. As the vessels were approaching <em>Kiveli</em> made a hard turn to port. At first instance, the Admiralty Court held that the collision occurred in a head-on situation governed by Rule 14 of the COLREGs and apportioned liability 80% to <em>Kiveli</em> and 20% to <em>Afina I</em>.</p>",
+   "<p>Rules 14(a) and 14(b) read as follows:</p>",
+   "<p><em>&ldquo;(a) When two power-driven vessels are meeting on reciprocal or nearly reciprocal courses so as to involve risk of collision each shall alter her course to starboard so that each shall pass on the port side of the other.</em></p>",
+   "<p><em>(b) Such a situation shall be deemed to exist when a vessel sees the other ahead or nearly ahead and by night she could see the masthead lights of the other in a line or nearly in a line and/or both sidelights and by day she observes the corresponding aspect of the other vessel.&rdquo;</em></p>",
+   "<p>On appeal, the owners of <em>Kiveli</em> argued that the encounter should instead have been characterised as a crossing situation under Rules 15 to 17, or alternatively that any initial head-on situation had subsequently evolved into a crossing situation as the vessels' relative bearings changed.</p>",
+   "<p>The appeal therefore raised fundamental questions about the interpretation of Rule 14.</p>",
+   "<h2>Rule 14 is not governed by fixed geometry</h2>",
+   "<p>One of the principal issues concerned the meaning of the phrase \"reciprocal or nearly reciprocal courses\". The appellants argued that Rule 14 should be interpreted by reference to the prescribed arcs of visibility of navigation sidelights in Annex I to the COLREGs which sets out certain technical requirements for navigation lights. They contended that a head-on situation could only exist where the approaching vessel lay within a strict six-degree arc centred on the observing vessel's heading. The Court of Appeal firmly rejected that argument.</p>",
+   "<p>Foxton LJ held that Rule 14 deliberately employs ordinary language such as \"nearly ahead\" and \"nearly in a line\", rather than precise mathematical measurements. Nothing in Rule 14 incorporates Annex I or imposes a fixed angular test. Had the drafters intended to define Rule 14 by reference to specific degrees, they could easily have done so.</p>",
+   "<p>The Court therefore confirmed that whether vessels are meeting on \"nearly reciprocal\" courses remains a question of practical seamanship and factual evaluation, rather than geometry.</p>",
+   "<h2>The meaning of \"and/or\" test in Rule 14</h2>",
+   "<p>The Appellants argued that the masthead-light test applies only while the vessels are too far apart for their sidelights to be seen. Once the sidelights are within visual range, they contended that Rule 14 could only apply if both sidelights were actually visible.</p>",
+   "<p>The Court rejected that construction. Foxton LJ held that it did violence to the ordinary wording of Rule 14(b), which provides that a head-on situation may be identified by the masthead lights being in line or nearly in line, or by both sidelights being visible, or by both. Nothing in the Rule provides that the masthead-light test ceases to apply once the sidelights come into range.</p>",
+   "<p>The Court also considered the appellants&rsquo; interpretation impractical. The angle or yawing of a vessel may obscure one sidelight even though the vessels remain in a genuine head-on situation. Requiring both sidelights to be visible once they are within range would therefore create an artificial and potentially uncertain change in the applicable test as the vessels closed. The Court preferred the simpler interpretation that gives the words &ldquo;and/or&rdquo; their ordinary meaning and promotes early and consistent collision avoidance.</p>",
+   "<h2>A head-on situation does not become a crossing situation</h2>",
+   "<p>Perhaps the most significant aspect of the judgment concerns the duration of the application of Rule 14.</p>",
+   "<p>The appellants argued that, even if Rule 14 initially applied, it ceased to apply when the vessels were no longer &ldquo;meeting on reciprocal or nearly reciprocal courses so as to involve risk of collision&rdquo;, even if the risk of collision which first brought Rule 14 into effect remains. The appellants argued that later alterations of course meant that the encounter became a crossing situation governed by Rules 15 to 17. The Court rejected that submission.</p>",
+   "<p>According to Foxton LJ, once Rule 14 has been engaged, it continues to govern the encounter until the risk of collision has passed. It would undermine the certainty and predictability of the COLREGs if the applicable Rule changed during the course of the very manoeuvres required to avoid collision.</p>",
+   "<p>Accordingly, the Court confirmed that a head-on situation does not cease to be governed by Rule 14 merely because the vessels' relative bearings alter during the collision avoidance manoeuvre.</p>",
+   "<h2>Practical implications</h2>",
+   "<p>The decision provides important clarification on several aspects of Rule 14:</p>",
+   "<ul><li>Rule 14 is not subject to rigid mathematical limits based on the geometry of navigation lights.</li><li>Expressions such as \"nearly ahead\" and \"nearly reciprocal\" are questions of fact and not inflexible mathematical calculation.</li><li>The words \"and/or\" in Rule 14(b) bear their ordinary meaning.</li><li>Once Rule 14 is engaged, it continues to apply until the relevant risk of collision has been safely eliminated.</li></ul>",
+   "<p>The judgment also reinforces the broader principle that the COLREGs should be interpreted as practical international \"rules of the road\", capable of uniform application by mariners worldwide, rather than as highly technical legal provisions.</p>",
+   "<h2>Comments</h2>",
+   "<p>This decision is significant because it favours a practical and navigational approach. By rejecting attempts to impose rigid angular limits on Rule 14 and by confirming that a head-on situation, once established, remains governed by Rule 14 until the collision risk has passed, the Court has reinforced the certainty and predictability that the COLREGs are intended to achieve. The judgment will be particularly relevant in collision cases where parties seek to recharacterise an encounter as it develops, and is likely to feature prominently in future Admiralty litigation involving the interpretation of the COLREGs.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=louise-jacqueline-azmi\">Louise Jacqueline Azmi </a>(Partner) of the Maritime an</em></p>"
+  ],
+  "notes": []
+ },
+ "federal-court-anti-dumping-duties-cannot-be-imposed-without-prior-investigation": {
+  "slug": "federal-court-anti-dumping-duties-cannot-be-imposed-without-prior-investigation",
+  "title": "Federal Court: Anti-Dumping Duties Cannot Be Imposed Without Prior Investigation",
+  "label": null,
+  "date": "2026-08-14",
+  "topic": "Competition & Trade",
+  "practice": "Trade Remedies",
+  "authors": [
+   {
+    "name": "Manshan Singh",
+    "role": "partners"
+   },
+   {
+    "name": "Ho Pui Yan",
+    "role": "associates"
+   },
+   {
+    "name": "Chong Zheng Yang",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>In the landmark decision of <strong><em>Suriwong International Sdn Bhd v Menteri Kewangan, Malaysia &amp; Ors </em></strong>(Civil Appeal No.: 01(f)-31-10/2024), the Federal Court held that anti-dumping duties (&ldquo;<strong>ADD</strong>&rdquo;) cannot be imposed on a blanket basis through the residual &ldquo;Others&rdquo; category under the Customs (Anti-Dumping Duties) Order 2014 (&ldquo;<strong>2014 Order</strong>&rdquo;) without first complying with the inquiry and investigative processes prescribed under the Countervailing and Anti-Dumping Duties Act 1993 (&ldquo;<strong>CADD Act</strong>&rdquo;).</p>",
+   "<h2>Brief Facts</h2>",
+   "<p>The Appellant, Suriwong International Sdn Bhd, imported cellulose cement fibre products from two Thai exporters, namely, Mahaphant Fibre-Cement Public Company Limited (later known as Shera Public Company Limited (&ldquo;<strong>Shera</strong>&rdquo;)) and TPI Polene Public Limited (&ldquo;<strong>TPI Polene</strong>&rdquo;).</p>",
+   "<p>While Shera was expressly subject to ADD at the rate of 31.14% under the 2014 Order (a subsidiary legislation made pursuant to the CADD Act), TPI Polene was not specifically named as an exporter subject to ADD. Prior to importing the products, the Appellant&rsquo;s tax agent obtained confirmation from Thailand&rsquo;s Department of Foreign Trade that TPI Polene&rsquo;s products fell within HS Code 68.11.89.9000, which was not subject to ADD. Accordingly, no ADD was imposed on the imports between June 2016 and July 2019.</p>",
+   "<p>Following an audit, however, the 3<sup>rd</sup> Respondent, the Royal Malaysian Customs Department in Kedah, issued a Bill of Demand dated 27 October 2020 (&ldquo;<strong>Bill of Demand</strong>&rdquo;), alleging that the Appellant had declared the wrong tariff code and demanding RM2,195,184.28 in ADD. In doing so, the 3<sup>rd</sup> Respondent applied the maximum ADD rate of 31.14% to TPI Polene&rsquo;s imports under the residual \"Others\" category in the 2014 Order.</p>",
+   "<p>The Appellant&rsquo;s application for remission of the ADD and its subsequent appeal to the 1<sup>st</sup> Respondent, the Minister of Finance, were dismissed without reasons. It then commenced judicial review proceedings to challenge both the Bill of Demand and the Minister&rsquo;s refusal to grant remission.</p>",
+   "<h2>Decision of the High Court</h2>",
+   "<p>In dismissing the Appellant&rsquo;s judicial review application, the High Court held that the Appellant had a legal duty to declare the correct tariff code for its imports and that any underpaid duties could be recovered retrospectively where an incorrect classification had been used, whether by mistake or otherwise.</p>",
+   "<p>Although TPI Polene was not expressly listed in the 2014 Order, the Court found that it fell within the residual &ldquo;Others&rdquo; category and was therefore subject to the maximum ADD at 31.14%. The Court also held that the Minister was not obliged to provide reasons for refusing remission of ADD.</p>",
+   "<h2>Decision of the Court of Appeal</h2>",
+   "<p>The High Court&rsquo;s decision was upheld by the Court of Appeal.</p>",
+   "<p>At the outset, the Court acknowledged that the residual &ldquo;Others&rdquo; category served an important anti-circumvention function by preventing foreign exporters from avoiding ADD through newly incorporated entities. Its inclusion was therefore consistent with the object and purpose of the CADD Act.</p>",
+   "<p>The Court further held that the certification obtained from the Government of Thailand, confirming the accuracy of TPI Polene&rsquo;s tariff classification, was not binding on Malaysia. As for the refusal of remission, the Court found that no reasons were required, given that the Appellant had already been afforded an opportunity to be heard and that the audit findings had been explained to the Appellant during a roundtable discussion.</p>",
+   "<p>The Court also considered the Appellant&rsquo;s use of the incorrect tariff code to have been wilful and held that the refusal to grant remission was proportionate in the circumstances, particularly in light of the Appellant&rsquo;s reliance on its tax agent&rsquo;s advice.</p>",
+   "<h2>Decision of the Federal Court</h2>",
+   "<p>The Federal Court granted leave on two questions:</p>",
+   "<ol><li>First, whether ADD can be imposed on the import of a product from a foreign company under the generic term &ldquo;Others&rdquo;, based on a previous or one-off preliminary determination of dumping and injury in relation to three different foreign companies, where it has not been established and/or it is contested that the product caused genuine injury to domestic industry or comes within the HS Code where ADD was previously declared to be payable; and</li><li>Second, whether the Minister is required to provide reasons for refusing remission of ADD.</li></ol>",
+   "<p>With regard to the first question, the Federal Court stated at the outset that the existence of both dumping activity and injury to the domestic industry is the fundamental prerequisite for the imposition of ADD. The Court emphasised that the CADD Act, which gives effect to Malaysia&rsquo;s obligations under Article VI of the General Agreement on Tariffs and Trade 1994, mandates a rigorous process of inquiry, injury determination and individual assessment before ADD can be imposed.</p>",
+   "<p>Importantly, the Court highlighted that Section 28B of the CADD Act requires an expedited review to establish an individual ADD rate for an exporter that was not examined during the original investigation, and that no ADD may be imposed pending such review. As neither the Appellant nor TPI Polene had participated in the inquiry and investigation that led to the 2014 Order, the Respondents ought to have conducted an expedited review before imposing any ADD.</p>",
+   "<p>The imposition of the maximum 31.14% ADD on the Appellant&rsquo;s imports from TPI Polene under the residual &ldquo;Others&rdquo; category was therefore wrong in law. The Respondents could not impose ADD on a blanket basis under the generic term &ldquo;Others&rdquo; based on a previous or one-off preliminary determination of dumping and injury made some three years earlier in relation to three other foreign companies, where it had not been established and was contested that the product in the instant case had caused genuine injury or came within the HS Code where ADD was previously declared payable.</p>",
+   "<p>Having answered Question 1 in the negative, the Court found it unnecessary to answer Question 2 on the Minister&rsquo;s duty to provide reasons. Accordingly, the Federal Court allowed the appeal, set aside the decisions of the High Court and the Court of Appeal and declared the Bill of Demand null and void.</p>",
+   "<h2>Key Takeaways</h2>",
+   "<p>The Federal Court&rsquo;s decision authoritatively determines that ADD cannot be imposed on a blanket basis through the residual &ldquo;Others&rdquo; category under the 2014 Order without compliance with the investigative framework under the CADD Act. It affirms the right of foreign exporters who were not part of the original investigation to an expedited review and an individualised assessment before any ADD may be imposed, thereby safeguarding them from arbitrary imposition of ADD.</p>",
+   "<p>Beyond its significance in the anti-dumping context, the decision serves as an important reaffirmation of the rule of law. It underscores that subsidiary legislation, such as the 2014 Order, must be construed in a manner consistent with the purpose and object of its parent statute, and that the exercise of executive powers remains subject to statutory limits.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=manshan-singh\"><strong>Manshan Singh</strong></a> (Partner), <a href=\"people.html?q=Ho%20Pui%20Yan\"><strong>Ho Pui Yan</strong></a> (Associate) and <a href=\"people.html?q=Chong%20Zheng%20Yang\"><strong>Chong Zheng Yang</strong></a> (Associate) of the Trade Remedies Practice of Skrine. </em></p>"
+  ],
+  "notes": []
+ },
+ "联邦法院-未经事先调查-不得征收反倾销税": {
+  "slug": "联邦法院-未经事先调查-不得征收反倾销税",
+  "title": "联邦法院：未经事先调查，不得征收反倾销税",
+  "label": null,
+  "date": "2026-08-14",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>在一项具有里程碑意义的判决中，<strong><em>Suriwong International Sdn Bhd v Menteri Kewangan, Malaysia &amp; Ors</em>（民事上诉案编号：01(f)-31-10/2024</strong>，联邦法院裁定，在未先遵守《1993年反补贴及反倾销税法》（Countervailing and Anti-Dumping Duties Act 1993，下称&ldquo;<strong>CADD法令</strong>&rdquo;）所规定的审查及调查程序的情况下，不得仅通过《2014年海关（反倾销税）法令》（<em>Customs (Anti-Dumping Duties</em>) Order 2014，下称&ldquo;<strong>2014年法令</strong>&rdquo;）中的概括性&ldquo;其他&rdquo;类别，以一概而论的方式征收反倾销税（下称&ldquo;<strong>反倾销税</strong>&rdquo;）。</p>",
+   "<h2>简要事实</h2>",
+   "<p>上诉人 Suriwong International Sdn Bhd 从两家泰国出口商进口纤维水泥制品，即 Mahaphant Fibre-Cement Public Company Limited（其后更名为 Shera Public Company Limited，下称&ldquo;<strong>Shera</strong>&rdquo;）及 TPI Polene Public Limited（下称&ldquo;<strong>TPI Polene</strong>&rdquo;）。</p>",
+   "<p>根据2014年法令（该法令为依据CADD法令制定的附属立法），Shera 被明确列为须缴纳31.14%反倾销税的出口商，而 TPI Polene 则未被明确列为须缴纳反倾销税的出口商。在进口有关产品之前，上诉人的税务代理已取得泰国对外贸易部（<em>Department of Foreign Trade</em>）的确认，确认 TPI Polene 所出口的产品归入 HS编码68.11.89.9000，而该编码并不属于反倾销税的征税范围。因此，在2016年6月至2019年7月期间，有关进口产品并未被征收反倾销税。</p>",
+   "<p>然而，在进行审计后，第三答辩人，即马来西亚皇家关税局吉打州分局，于2020年10月27日发出一份追税通知书（<em>Bill of Demand</em>，下称&ldquo;<strong>追税通知书</strong>&rdquo;），指称上诉人申报了错误的关税编码，并要求其缴付 RM2,195,184.28 的反倾销税。第三答辩人据此将2014年法令中&ldquo;其他&rdquo;类别下最高的 31.14%反倾销税税率适用于从 TPI Polene 进口的产品。</p>",
+   "<p>上诉人随后提出反倾销税减免申请，并进一步向第一答辩人财政部长提出上诉，但两者均在未提供任何理由的情况下遭到驳回。因此，上诉人遂提起司法审查程序，以挑战该追税通知书以及财政部长拒绝给予减免的决定。</p>",
+   "<h2>高等法院的裁决</h2>",
+   "<p>高等法院驳回了上诉人的司法审查申请，并裁定上诉人在法律上有法律义务就其进口产品申报正确的关税编码。如因使用错误的产品分类而导致少缴税款，无论该错误是出于疏忽或其他原因，有关当局均可追溯追讨少缴的税款。</p>",
+   "<p>尽管 TPI Polene 并未被明确列入2014年法令，高等法院认为其属于概括性的&ldquo;其他&rdquo;类别，因此须缴纳最高税率 31.14% 的反倾销税。高等法院亦裁定，财政部长在拒绝给予反倾销税减免时，并无义务提供理由。</p>",
+   "<h2>上诉法院的裁决</h2>",
+   "<p>上诉法院维持高等法院的裁决。</p>",
+   "<p>首先，上诉法院确认，概括性的&ldquo;其他&rdquo;类别具有重要的防止规避（<em>anti-circumvention</em>）效用，可防止外国出口商通过新成立的公司规避反倾销税。因此，纳入该类别符合CADD法令的立法目标及宗旨。</p>",
+   "<p>上诉法院进一步裁定，上诉人从泰国政府取得、用于确认 TPI Polene 关税分类准确性的证明，对马来西亚并不具有约束力。</p>",
+   "<p>至于拒绝给予减免的问题，上诉法院认为，由于上诉人已经获得陈述意见的机会，并且有关当局亦已在圆桌会议中向上诉人解释审计结果，因此无需就拒绝减免提供理由。</p>",
+   "<p>上诉法院亦认为，上诉人使用错误关税编码的行为属于故意行为，并裁定在有关情况下，拒绝给予减免属于相称的的决定，尤其考虑到上诉人是依据其税务代理的意见行事。</p>",
+   "<h2>联邦法院的裁决</h2>",
+   "<p>联邦法院就以下两个问题准予上诉许可：</p>",
+   "<ol><li>第一， 在先前仅针对三家不同外国公司作出一次或初步的倾销及损害认定的情况下，若尚未确定及/或存在争议，即有关产品是否确实对国内产业造成实际损害，或有关产品是否属于此前已被宣布须缴纳反倾销税的HS编码，是否可以依据概括性的&ldquo;其他&rdquo;一词，对来自另一家外国公司的进口产品征收反倾销税；以及</li></ol>",
+   "<ol><li>第二。 财政部长在拒绝给予反倾销税减免时，是否有义务提供理由。</li></ol>",
+   "<p>关于第一个问题，联邦法院首先指出，倾销行为的存在以及对国内产业造成损害，是征收反倾销税的基本前提条件。联邦法院强调，CADD法令旨在履行马来西亚根据《1994年关税与贸易总协定》（<em>General Agreement on Tariffs and Trade 1994</em>）第六条所承担的义务，并规定在征收反倾销税之前，必须经过严格的审查、损害认定及个别评估程序。</p>",
+   "<p>尤其重要的是，联邦法院指出，CADD法令第28B条规定，对于在原始调查中未被审查的出口商，必须进行快速复审（<em>expedited review</em>），以确定该出口商适用的个别反倾销税税率；而在该快速复审完成之前，不得对其征收反倾销税。由于上诉人及 TPI Polene 均未参与导致2014年法令出台的审查及调查程序，答辩人在征收任何反倾销税之前，本应先进行快速复审。</p>",
+   "<p>因此，就上诉人从 TPI Polene 进口的产品而言，根据概括性的&ldquo;其他&rdquo;类别向其征收最高 31.14% 的反倾销税，在法律上是错误的。答辩人不能仅依据约三年前针对另外三家外国公司所作出的一次或初步倾销及损害认定，即通过概括性的&ldquo;其他&rdquo;类别，以一概而论的方式征收反倾销税，尤其是在本案产品是否确实对国内产业造成实际损害，或是否属于此前已被宣布须缴纳反倾销税的HS编码， 均尚未确定且存在争议的情况下。</p>",
+   "<p>在对第一个问题作出否定回答后，联邦法院认为没有必要回答第二个问题，即财政部长是否有义务就拒绝给予减免提供理由。因此，联邦法院准许上诉，撤销高等法院及上诉法院的裁决，并宣告该追税通知书无效。</p>",
+   "<h2>主要要点</h2>",
+   "<p>联邦法院的裁决权威性地确立了以下原则：在未遵守CADD法令所规定的调查框架的情况下，不得通过2014年法令中概括性的&ldquo;其他&rdquo;类别，以一概而论的方式征收反倾销税。该裁决确认，未参与原始调查的外国出口商，有权在被征收任何反倾销税之前获得快速复审及个别评估，从而保障有关出口商免受任意征收反倾销税。</p>",
+   "<p>除了在反倾销领域具有重要意义外，该裁决亦再次确认了法治原则的重要性。该裁决强调，2014年法令等附属立法必须以符合其母法的目的及宗旨的方式予以解释，而行政权力的行使亦始终受到法律所规定的权限及限制约束。</p>",
+   "<p>案列评析作者：思纪龄贸易救济业务组<a href=\"profile.html?p=manshan-singh\"><strong><em>Manshan Singh</em></strong></a> （合伙人），<a href=\"people.html?q=Ho%20Pui%20Yan\"><strong><em>Ho Pui Yan </em></strong></a>（律师）和</p>",
+   "<p><a href=\"people.html?q=Chong%20Zheng%20Yang\"><strong><em>Chong Zheng Yang</em></strong></a>（律师）。</p>"
+  ],
+  "notes": []
+ },
+ "companies-commission-of-malaysia-issues-revised-guidelines-on-striking-off-of-companies": {
+  "slug": "companies-commission-of-malaysia-issues-revised-guidelines-on-striking-off-of-companies",
+  "title": "Companies Commission of Malaysia issues revised Guidelines on Striking Off of Companies",
+  "label": null,
+  "date": "2026-08-13",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Chong Cai Yi",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 14 July 2026, the Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued the following:</p>",
+   "<ol><li>the revised <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Guidelines%20Section%20549(a)_140726.pdf\" target=\"_blank\" rel=\"noopener\">Guidelines on Application by Directors or Members to Strike Off the Name of a Company under Section 550 of the Companies Act 2016</a> (&ldquo;<strong>Revised Directors/Members Striking Off Guidelines</strong>&rdquo;); and</li><li>the revised <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/Guidelines%20Section%20549(d)_140726.pdf\" target=\"_blank\" rel=\"noopener\">Guidelines on Application by Liquidator or Members to Strike Off the Name of a Company under Section 550 of the Companies Act 2016 which is being Wound Up</a> (&ldquo;<strong>Revised Winding Up Striking Off Guidelines</strong>&rdquo;).</li></ol>",
+   "<p>The Revised Directors/Members Striking Off Guidelines supersede the revised guidelines of the same name issued by the SSM on 19 April 2019 (&ldquo;<strong>Superseded Directors/Members Striking Off Guidelines</strong>&rdquo;) whereas the Revised Winding Up Striking Off Guidelines supersede the revised guidelines of the same name issued by the SSM on 19 April 2019 (&ldquo;<strong>Superseded Winding Up Striking Off Guidelines</strong>&rdquo;). Both guidelines came into effect on 14 July 2026.</p>",
+   "<p>This article provides a summary of the main amendments introduced under the Revised Directors/Members Striking Off Guidelines and the Revised Winding Up Striking Off Guidelines.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>A.</strong></td><td><strong>Revised Directors/Members Striking Off Guidelines</strong></td></tr></tbody></table></div>",
+   "<p>The Revised Directors/Members Striking Off Guidelines provide guidance to directors and members of a company seeking to apply to the Registrar of Companies (&ldquo;<strong>Registrar</strong>&rdquo;) to strike the name of a company off the register on the ground set out in section 549(a) of the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;), namely, when the company is not carrying on business or is not in operation.</p>",
+   "<p>The key amendments introduced under the Revised Directors/Members Striking Off Guidelines are summarised below:</p>",
+   "<ol><li>The Revised Directors/Members Striking Off Guidelines require all applications and documents to be submitted through the SSM&rsquo;s Corporate Registry System (&ldquo;<strong>CRS</strong>&rdquo;).</li><li>A new paragraph 6(k) of the Revised Directors/Members Striking Off Guidelines prohibits a company which had declared or paid dividends, as reflected in its last preceding audited financial statements lodged with the Registrar, from applying for striking off. <em>Comment:</em> as a side-note, it is respectfully suggested that paragraph 6(k) should refer to financial statements and not audited financial statements as companies that satisfy the criteria set out in the SSM&rsquo;s Practice Directive 10/2024 &ndash; Qualifying Criteria For Audit Exemption For Certain Private Companies In Malaysia &ndash; are exempted from filing audited financial statements with the Registrar.</li><li>The time frame within which a striking off application may be withdrawn under paragraph 11 of the Revised Directors/Members Striking Off Guidelines has been extended from 30 days to 60 days.</li><li>Paragraph 12 of the Revised Directors/Members Striking Off Guidelines, which sets out the grounds on which a person may object to the striking off of a company, has been amended as follows:</li></ol>",
+   "<ol><li>paragraph 11(a) of the Superseded Directors/Members Striking Off Guidelines which provided that a person may object to a striking off on the ground that &ldquo;<em>the company is still carrying on business or there is other reason for it to continue in existence</em>&rdquo; has been replaced by paragraph 12(a) of the Revised Directors/Members Striking Off Guidelines which states that a person may object to a striking off on the ground that &ldquo;<em>The company is still carrying on business or has a valid reason to continue in existence</em>.&rdquo; While the substitution of &ldquo;<em>other reason</em>&rdquo; with &ldquo;<em>valid reason</em>&rdquo; has made the requirement in paragraph 12(a) more stringent, it is to be noted that section 552(1)(a) of the CA 2016 uses the phrase &ldquo;<em>other reason</em>&rdquo;;</li><li>paragraph 11(e) of the Superseded Directors/Members Striking Off Guidelines (<em>renumbered as paragraph 12(e) of the Revised Directors/Members Striking Off Guidelines</em>), which conferred the right on a person to object to a striking off application if &ldquo;<em>that person believes that there exists, and intends to pursue, a right of action on behalf of the company under Division 6 of Part III of the CA 2016</em>&rdquo; (i.e. oppression and statutory derivative actions), has been amended to provide two illustrations as to the circumstances in which this paragraph applies; and</li><li>paragraph 11(f) of the Superseded Directors/Members Striking Off Guidelines (<em>renumbered as paragraph 12(f) of the Revised Directors/Members Striking Off Guidelines</em>), which permitted a person to object to a striking off application if &ldquo;<em>It would not be just and equitable to strike the company off the register for any other reason</em>&rdquo;, has been amended to provide two illustrations as to the circumstances in which this paragraph applies.</li></ol>",
+   "<ol><li>New paragraphs 13 to 19 have been introduced under the Revised Directors/Members Striking Off Guidelines to address the following:</li></ol>",
+   "<ol><li>paragraphs 13 to 15 - procedures relating to the filing of an objection;</li><li>paragraphs 16 and 17 &ndash; suspension of the striking off process; and</li><li>paragraphs 18 and 19 - discontinuation of the striking off process.</li></ol>",
+   "<p><em>Procedures relating to the filing of an objection</em></p>",
+   "<ol><li>The new paragraph 13 requires a person seeking to object to the striking off (&ldquo;<strong>objector</strong>&rdquo;) to lodge with the Registrar, through the CRS, a notice of intention to object to the striking off application together with the prescribed fee of RM300 within 60 days from the date specified in the notice under section 551(1) of the CA 2016. Further, an objection made on any of the grounds set out below must be accompanied by the following supporting documents or information:</li></ol>",
+   "<ol><li>if the company is still carrying on business or has a valid reason to continue in existence, a statutory declaration by the objector confirming this fact;</li><li>if the company is a party to legal proceedings, a copy of the relevant court or tribunal documents, or the case number or reference indicating that proceedings have commenced;</li><li>if the company is in receivership or liquidation, or both, a certified true copy of the company profile from SSM&rsquo;s Corporate Information Supply Portal showing its winding-up status, or a document evidencing the appointment of a receiver or liquidator;</li><li>if the objector has an undischarged claim against the company, a letter of demand, proof of debt, or a copy of the cause papers duly filed and endorsed by the court; or</li><li>for cases that fall under section 552(1)(e) (<em>i.e. oppression or statutory derivative actions</em>) or 552(1)(f) (<em>i.e. not just and equitable</em>) of the CA 2016, any relevant documents or information justifying the objection.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></li></ol>",
+   "<ol><li>The new paragraph 14 provides that where the relevant supporting document cannot be provided on justifiable grounds, the objector may submit a statutory declaration stating the grounds in support of his objection.</li><li>The new paragraph 15 provides that the Registrar may, upon receipt of a duly filed objection and upon being satisfied with the grounds of the objection, suspend, continue or discontinue the striking off process.</li></ol>",
+   "<p><em>Suspension of the striking off process</em></p>",
+   "<ol><li>The new paragraph 16 empowers the Registrar to suspend the striking off process for one year (&ldquo;<strong>suspension period</strong>&rdquo;) if he is of the view that the grounds for the objection warrant a temporary suspension. The Registrar is required to issue a written notice of suspension to the company and the objector, and the suspension period shall commence from the date of such notification.</li><li>The new paragraph 17 provides that where the grounds for the objection are resolved during the suspension period, the objector shall notify the Registrar. Upon receipt of such notification or if no such notification is received upon the expiration of the suspension period, the Registrar may resume the striking off process and issue a notice of continuation to the company and the objector.</li></ol>",
+   "<p><em>Discontinuation of the striking off process</em></p>",
+   "<ol><li>The new paragraph 18 provides that upon the lapse of the suspension period, if the cause of the objection has not been fully resolved, the Registrar may discontinue the striking off process. The Registrar shall issue a written notice of such discontinuation to the company and the objector. In such event, the status of the company in the register will be updated from &ldquo;Existing &ndash; Striking Off in Process&rdquo; to &ldquo;Existing&rdquo;.</li><li>The new paragraph 19 provides that the Registrar may re-initiate the striking off under section 549 of the CA 2016, either on his own motion or upon a fresh application by a director, member or liquidator of the company.</li><li>The new paragraph 22 provides that any person aggrieved by the decision of the Registrar to strike the name of a company off the register may, within seven years from the date of dissolution pursuant to section 551(3) of the CA 2016, apply to the Court to reinstate the name of the company into the register in accordance with section 555(1) of the CA 2016.</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>B.</strong></td><td><strong>Revised Winding Up Striking Off Guidelines</strong></td></tr></tbody></table></div>",
+   "<p>The Revised Winding Up Striking Off Guidelines provide guidance to liquidators and members of a company seeking to apply to strike the name of a company off the register in the circumstances set out in section 549(d) of the CA 2016. Section 549(d) confers discretion on the Registrar to strike off the name of a company which is being wound up if he has reasonable cause to believe that:</p>",
+   "<ol><li>no liquidator is acting;</li><li>the affairs of the company are fully wound up and the liquidator has, for a period of six months, defaulted in lodging any return required to be made by him; or</li><li>the affairs of the company have been fully wound up pursuant to a compulsory winding-up by the Court and there are no assets or the assets available are insufficient to pay the costs of obtaining a Court order to dissolve the company.</li></ol>",
+   "<p>The key amendments introduced under the Revised Winding Up Striking Off Guidelines are summarised below:</p>",
+   "<ol><li>The Revised Winding Up Striking Off Guidelines require all applications, notifications and documents to be submitted through the CRS.</li><li>Paragraph 17 of the Superseded Winding Up Striking Off Guidelines stated that an application to withdraw a striking off application is to be made by writing to the Registrar. Paragraph 21 of the Revised Winding Up Striking Off Guidelines makes it clear that a striking off application may be withdrawn by lodging a notice of withdrawal.</li><li>Paragraph 19 of the Superseded Winding Up Striking Off Guidelines stated that any person may file an objection to the striking off process against a company by writing to the Registrar and providing supporting documents substantiating the claim. Paragraph 19 has been replaced by paragraph 22 of the Revised Winding Up Striking Off Guidelines which stipulates six specific grounds in subparagraphs (a) to (f) upon which a person may object to a striking off, namely:</li></ol>",
+   "<ol><li>the company is still carrying on business or has a valid reason to continue in existence;</li><li>the company is a party to legal proceedings;</li><li>the company is in receivership or liquidation, or both;</li><li>the person is a creditor, member, or party with an undischarged claim against the company;</li><li>the person believes that there exists, and intends to pursue, a right of action on behalf of the company under Division 6 of Part III of the CA 2016 (<em>i.e. oppression and statutory derivative actions</em>); or</li><li>it would not be just and equitable to strike the company off the register for any other reason.</li></ol>",
+   "<p>These grounds are identical to the grounds set out in paragraph 12 of the Revised Directors/Members Striking Off Guidelines.</p>",
+   "<ol><li>New paragraphs 23 to 30 have been introduced under the Revised Winding Up Striking Off Guidelines to address the following:</li></ol>",
+   "<ol><li>paragraphs 23 to 25 - procedures relating to the filing of an objection;</li><li>paragraphs 26 and 27 &ndash; suspension of the striking off process; and</li><li>paragraphs 28 to 30 - discontinuation of the striking off process.</li></ol>",
+   "<p>Paragraphs 23 to 29 of the Revised Winding Up Striking Off Guidelines are identical to paragraphs 13 to 19 respectively of the Revised Directors/Members Striking Off Guidelines, which have been summarised in paragraphs 6 to 12 of Part A above.</p>",
+   "<ol><li>The new paragraph 30 of the Revised Winding Up Striking Off Guidelines is identical to paragraph 20 of the Revised Directors/Members Striking Off Guidelines and provides that notwithstanding any objection received, the Registrar will not proceed with the application to strike off a company unless he is satisfied that:</li></ol>",
+   "<ol><li>the objection has been withdrawn;</li><li>any facts on which the objection is based are not, or are no longer correct; or</li><li>the objection is frivolous and vexatious.</li></ol>",
+   "<ol><li>Paragraph 20 of the Superseded Winding Up Striking Off Guidelines provided that upon the publication in the Gazette pursuant to section 551(3) of the CA 2016, the name of the company shall be struck off. This has been amended under paragraph 31 of the Revised Winding Up Striking Off Guidelines which reads: &ldquo;<em>The striking off exercise is effected through the issuance of </em>[a]<em> notice to the relevant parties and the publication of notification and gazette. On publication of the gazette pursuant to subsection 551(3) of the CA 2016, the company shall henceforth be dissolved.</em>&rdquo;</li><li>The new paragraph 32 of the Revised Winding Up Striking Off Guidelines (which is identical to the new paragraph 22 of the Revised Directors/Members Striking Off Guidelines) provides that any person aggrieved by the decision of the Registrar to strike the name of a company off the register may, within seven years from the date of dissolution pursuant to section 551(3) of the CA 2016, apply to the Court to reinstate the name of the company into the register in accordance with section 555(1) of the CA 2016.</li></ol>",
+   "<h2>Comments</h2>",
+   "<p>The amendments to the Revised Directors/Members Striking Off Guidelines and the Revised Winding Up Striking Off Guidelines facilitate the transition to an online process for striking off applications through the CRS. The new provisions in both guidelines setting out the requirements relating to the procedures for the filing of objections and the suspension and discontinuation of the striking off process provide helpful guidance to parties seeking to file objections.</p>",
+   "<p>An interesting amendment under the Revised Directors/Members Striking Off Guidelines is the introduction of a condition that precludes the directors/ members from applying to strike off a company if the company&rsquo;s last audited financial statements disclose that the company had declared or paid dividends.</p>",
+   "<p>In addition to the above amendments, there have been drafting refinements and changes in some of the terminology used in the Revised Directors/Members Striking Off Guidelines and the Revised Winding Up Striking Off Guidelines, but these changes do not affect the substantive requirements under the said guidelines.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"people.html?q=Chong%20Cai%20Yi\">Chong Cai Yi</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Such documents could include a solicitor&rsquo;s letter confirming the intention to apply for leave of the court to initiate a derivative action, a resolution relating to an ongoing merger or acquisition, or a copy of complaints lodged with the relevant authority."
+   }
+  ]
+ },
+ "allianz-to-acquire-uob-asset-managements-operations-in-eight-jurisdictions": {
+  "slug": "allianz-to-acquire-uob-asset-managements-operations-in-eight-jurisdictions",
+  "title": "Allianz to acquire UOB Asset Management’s operations in Eight Jurisdictions",
+  "label": "Transaction News",
+  "date": "2026-08-11",
+  "topic": "Transaction News",
+  "practice": "Transaction News",
+  "authors": [],
+  "body": [
+   "<p>Skrine, as part of the global team led by Freshfields, recently acted for Allianz Global Investors (&ldquo;<strong>AllianzGI</strong>&rdquo;) in connection with its acquisition of UOB Asset Management Limited (&ldquo;<strong>UOBAM</strong>&rdquo;), together with its operations in Singapore, Thailand, Malaysia, Indonesia, Vietnam, Brunei, Taiwan and Japan.</p>",
+   "<p>Skrine were privileged to support Allianz SE and Freshfields on the Malaysian law and regulatory aspects of the acquisition, which includes UOBAM&rsquo;s shareholdings in two Malaysian subsidiaries.</p>",
+   "<p>The transaction is subject to regulatory approvals and is expected to be completed in 2027.</p>",
+   "<p>Skrine&rsquo;s role included conducting Malaysian legal due diligence on the Malaysian entities, advising on Malaysian regulatory approval requirements, advising on the transaction documents and post-closing arrangements</p>",
+   "<p>The Skrine team was led by Corporate M&amp;A Partners, <a href=\"profile.html?p=to-puan-janet-looi\">To' Puan Janet Looi</a>, and <a href=\"profile.html?p=tan-wei-xian\">Tan Wei Xian</a>, supported by Partners, <a href=\"profile.html?p=manshan-singh\">Manshan Singh</a>, <a href=\"profile.html?p=natalie-lim-yen-kuan\">Natalie Lim</a> and <a href=\"profile.html?p=sara-lau\">Sara Lau</a>, Associates, <a href=\"people.html?q=Siew%20Ka%20Yan\">Siew Ka Yan</a>, <a href=\"people.html\">Siti Sarah Binti Iskandar</a>, <a href=\"people.html?q=Lim%20Ke%20Xin%20Belinda\">Belinda Lim Ke Xin</a>, <a href=\"people.html?q=Kyra%20Iman%20Yaacob\">Kyra Iman Yaacob</a>, <a href=\"people.html?q=Sarah%20Aida%20binti%20Mohammad%20Ali\">Sarah Aida Binti Mohammad Ali</a>, <a href=\"people.html?q=Jarod%20Jimmy%20Lee%20Pillay\">Jarod Jimmy Lee Pillay</a> and <a href=\"people.html?q=Lim%20Wen%20Keat\">Lim Wen Keat</a>, and Paralegals Cheah Ke Hui and Peng Hsin.</p>",
+   "<p>Media releases/ coverage of the transaction can be accessed through the following links:</p>",
+   "<h2><a href=\"https://www.allianzgi.com/en/press-centre/media/press-releases/20260805-agi-accelerates-growth-path-in-ap-with-agreement-to-acquire-uobam\" target=\"_blank\" rel=\"noopener\">AllianzGI accelerates growth path in AP with agreement to acquire UOB Asset Management | Allianz Global Investors</a></h2>",
+   "<h2><a href=\"https://uobgroup.com/uobgroup/newsroom/news-releases/2026/uob-advances-wealth-ambitions-with-partnership.page\" target=\"_blank\" rel=\"noopener\">UOB advances wealth ambitions with strategic distribution partnership with Allianz Global Investors</a></h2>",
+   "<h2><a href=\"https://www.bloomberg.com/news/articles/2026-08-05/allianzgi-to-buy-uob-asset-management-to-grow-in-southeast-asia\" target=\"_blank\" rel=\"noopener\">Allianz to Buy UOB Asset Management Unit as CEO Targets Asia - Bloomberg</a></h2>"
+  ],
+  "notes": []
+ },
+ "same-judgments-different-outcomes-high-courts-diverge-on-foreign-gaming-judgments": {
+  "slug": "same-judgments-different-outcomes-high-courts-diverge-on-foreign-gaming-judgments",
+  "title": "Same Judgments, Different Outcomes: High Courts Diverge on Foreign Gaming Judgments",
+  "label": null,
+  "date": "2026-08-11",
+  "topic": "Dispute Resolution",
+  "practice": "Dispute Resolution",
+  "authors": [
+   {
+    "name": "Aufa Radzi",
+    "role": "partners"
+   },
+   {
+    "name": "Jasmine Kuan",
+    "role": null
+   }
+  ],
+  "body": [
+   "<h2>INTRODUCTION</h2>",
+   "<p>The same Singapore judgments and the question of their enforceability in Malaysia were considered by two different High Court proceedings, resulting in two different conclusions.</p>",
+   "<p>In <strong><em>Resorts World At Sentosa Pte Ltd v Lee Fook Kheun and another case</em></strong> [2026] MLJU 2456 (&ldquo;<strong>Registration Court Decision</strong>&rdquo;), the High Court dismissed the Judgment Debtor&rsquo;s second attempt to set aside the registration of the Singapore judgments under the Reciprocal Enforcement of Judgments Act 1958 (&ldquo;<strong>REJA</strong>&rdquo;).</p>",
+   "<p>The registration Court held that the Federal Court&rsquo;s decision in <strong><em>Dato&rsquo; Ting Ching Lee v Ting Siu Hua</em></strong> [2025] 4 CLJ 1 (&ldquo;<strong>Dato&rsquo; Ting</strong>&rdquo;) did not change the law governing the enforcement of foreign judgments under REJA and did not permit issues already determined by the courts to be reopened.</p>",
+   "<p>However, in <strong><em>Lee Fook Kheun v Resorts World At Sentosa Pte Ltd</em></strong> [2026] MLJU 2770 (&ldquo;<strong>Bankruptcy Court Decision</strong>&rdquo;), the High Court subsequently held that the same registered judgments could not support bankruptcy proceedings. It applied <strong><em>Dato&rsquo; Ting</em></strong> and held that the bankruptcy court could examine the underlying gaming transaction.</p>",
+   "<p>Both decisions are pending appeal before the Court of Appeal.</p>",
+   "<h2>BACKGROUND</h2>",
+   "<p>Resorts World At Sentosa Pte Ltd (&ldquo;<strong>RWS</strong>&rdquo;), a licensed casino operator in Singapore, granted Lee Fook Kheun (&ldquo;<strong>Judgment Debtor</strong>&rdquo;) a gaming credit facility of S$10 million in 2010.</p>",
+   "<p>After partial repayments, RWS commenced proceedings in Singapore for the outstanding amount. Following a full trial, the Singapore High Court entered judgment in favour of RWS in July 2018 for S$5,930,595.00, together with contractual interest. A further judgment for costs and disbursements was entered in August 2018.</p>",
+   "<p>The Judgment Debtor did not appeal against either judgment in Singapore.</p>",
+   "<p>The Singapore judgments were registered in Malaysia under REJA in November and December 2018.</p>",
+   "<h2>EARLIER CHALLENGES BY THE JUDGMENT DEBTOR</h2>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(i)</strong></td><td><strong>First attempt to set aside registration</strong></td></tr></tbody></table></div>",
+   "<p>In 2019, the Judgment Debtor applied to set aside the registration of the Singapore judgments in the Malaysian registration Court. He argued that their enforcement was contrary to Malaysian public policy because the underlying claim arose from a gaming debt.</p>",
+   "<p>The High Court dismissed the applications. His appeals to the Court of Appeal were dismissed in March 2021 and the Federal Court refused leave to appeal in August 2021.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(ii)</strong></td><td><strong>Challenge to the bankruptcy notice</strong></td></tr></tbody></table></div>",
+   "<p>RWS subsequently commenced bankruptcy proceedings based on the registered judgments.</p>",
+   "<p>The Judgment Debtor applied to set aside the bankruptcy notice. He again relied on Malaysian public policy against gaming debts and argued that the bankruptcy court could go behind the registered judgment to examine the underlying transaction.</p>",
+   "<p>The application was dismissed by the Senior Assistant Registrar. His appeal to the High Court was dismissed in <strong><em>Lee Fook Kheun v Resorts World At Sentosa Pte Ltd</em></strong> [2023] MLJU 2933 (&ldquo;<strong>BN Decision</strong>&rdquo;).</p>",
+   "<p>The High Court held that the Judgment Debtor was attempting to relitigate issues already determined in the REJA proceedings. He was barred by res judicata and issue estoppel from taking a &ldquo;second bite at the cherry&rdquo;.</p>",
+   "<p>The Court also found no basis to go behind the judgment. The Singapore judgment had been obtained after a full trial, and there was no evidence of fraud, collusion or miscarriage of justice.</p>",
+   "<p>The Court of Appeal dismissed the Judgment Debtor&rsquo;s appeal on 17 October 2024.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(iii)</strong></td><td><strong><em>Dato&rsquo; Ting</em> raised before the Federal Court</strong></td></tr></tbody></table></div>",
+   "<p>The Judgment Debtor then sought leave to appeal to the Federal Court.</p>",
+   "<p>By that time, the Federal Court had decided <strong><em>Dato&rsquo; Ting</em></strong>, which held that a gaming credit facility used exclusively for gambling formed part of a composite gambling transaction and was void under Malaysian law.</p>",
+   "<p>The Judgment Debtor relied on <strong><em>Dato&rsquo; Ting</em></strong> in support of his application.</p>",
+   "<p>On 10 April 2025, the Federal Court refused leave. In its broad grounds, the Federal Court distinguished <strong><em>Dato&rsquo; Ting</em></strong> and observed that:</p>",
+   "<ol><li>a bankruptcy court ought not to go behind a judgment which remained registered under REJA;</li><li><strong><em>Dato&rsquo; Ting</em></strong> did not concern the enforcement of a foreign judgment under REJA;</li><li>it would be anomalous for a judgment to remain registered but be incapable of enforcement through bankruptcy proceedings; and</li><li><strong><em>Resorts World at Sentosa Pte Ltd v Lim Soo Kok</em></strong> [2017] 1 CLJ 363 remained good law in relation to foreign licensed gaming debts.</li></ol>",
+   "<h2>THE REGISTRATION COURT DECISION</h2>",
+   "<p>Despite the earlier decisions, the Judgment Debtor commenced a second application in March 2025 to set aside the registration of the same Singapore judgments under REJA.</p>",
+   "<p>He contended that <strong><em>Dato&rsquo; Ting</em></strong> had changed the law and rendered the earlier decisions in his case that upheld the registration incorrect or <em>per incuriam</em>.</p>",
+   "<p>The Registration Court rejected that argument.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(i)</strong></td><td><strong><em>Dato&rsquo; Ting</em> did not apply to REJA proceedings</strong></td></tr></tbody></table></div>",
+   "<p>The Court held that <strong><em>Dato&rsquo; Ting</em></strong> concerned a substantive claim arising from a foreign gaming transaction. It did not concern the recognition or enforcement of a foreign judgment under REJA.</p>",
+   "<p>The Malaysian proceedings under REJA did not involve a fresh claim under the gaming credit agreements. They concerned the enforcement of final Singapore judgments obtained under Singapore law following a full trial.</p>",
+   "<p>The Court also relied on the Federal Court&rsquo;s broad grounds in the earlier bankruptcy proceedings, where <strong><em>Dato&rsquo; Ting</em></strong> had already been considered and distinguished.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>(ii)</strong></td><td><strong>The issues could not be reopened</strong></td></tr></tbody></table></div>",
+   "<p>The Court emphasised that this was the Judgment Debtor&rsquo;s second attempt to set aside the registration of the same judgments.</p>",
+   "<p>The public policy objection had already been raised and determined in the first setting-aside proceedings. It had also been raised unsuccessfully in the bankruptcy notice proceedings.</p>",
+   "<p>The Court held that the second applications were barred by res judicata and issue estoppel and constituted an abuse of process. The Judgment Debtor had also failed to establish that the earlier decisions were made <em>per incuriam</em>.</p>",
+   "<p>The applications were dismissed.</p>",
+   "<h2>THE BANKRUPTCY COURT DECISION</h2>",
+   "<p>After the Judgment Debtor&rsquo;s failed attempt to challenge the bankruptcy notice, he again attempted to have the bankruptcy proceedings dismissed by applying to set aside RWS&rsquo;s creditor&rsquo;s petition.</p>",
+   "<p>The application was initially dismissed by the Senior Assistant Registrar. Therefore, he appealed to the High Court.</p>",
+   "<p>Unlike the earlier BN Decision, the Bankruptcy Court held that the bankruptcy court could go behind the registered judgments and examine the underlying transaction.</p>",
+   "<p>Applying <strong><em>Dato&rsquo; Ting</em></strong>, the Court held that the gaming credit facility formed part of a composite gaming contract which was void from the outset under section 26 of the Civil Law Act 1956 and section 31(1) of the Contracts Act 1950.</p>",
+   "<p>The Court also held that issue estoppel did not prevent it from examining the legality of the debt. In its view, finality could not require the bankruptcy court to enforce a transaction which Malaysian law regarded as void and contrary to public policy.</p>",
+   "<p>The Court allowed the Judgment Debtor&rsquo;s appeal and dismissed the creditor&rsquo;s petition.</p>",
+   "<h2>COMMENTS</h2>",
+   "<p>The two decisions highlight a direct tension between:</p>",
+   "<ul><li>the finality and reciprocity principles underlying REJA; and</li><li>the bankruptcy court&rsquo;s power to examine the consideration underlying a judgment debt.</li></ul>",
+   "<p>The Registration Court Decision treated the registered judgments as separate from the underlying gaming transaction. It held that <strong><em>Dato&rsquo; Ting</em></strong> did not apply to foreign judgments under REJA and could not be used to reopen issues already determined.</p>",
+   "<p>On the other hand, the Bankruptcy Court Decision took a different approach. It held that the bankruptcy court could examine the underlying transaction and refuse to allow a registered judgment to support bankruptcy proceedings where the underlying debt was void under Malaysian law.</p>",
+   "<p>The result is the anomaly previously identified by the Federal Court: the Singapore judgments remain registered and enforceable as Malaysian judgments under REJA but were held by the Bankruptcy Court to be incapable of supporting bankruptcy proceedings.</p>",
+   "<p>As both decisions are pending appeal, the Court of Appeal will have the opportunity to clarify:</p>",
+   "<ul><li>the application of <strong><em>Dato&rsquo; Ting</em></strong> to foreign judgments registered under REJA;</li><li>the scope of the bankruptcy court&rsquo;s jurisdiction to go behind a judgment;</li><li>the effect of res judicata and issue estoppel; and</li></ul>",
+   "<p>the relationship between international reciprocity and Malaysian public policy against gaming debts.</p>",
+   "<p>Skrine represents RWS, the judgment creditor, in both appeals.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=aufa-radzi\">Aufa Radzi</a> (Partner) and <a href=\"people.html\">Jasmine Kuan</a> (Associate) of the Dispute Resolution Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "local-companies-with-more-than-one-type-of-shares-and-foreign-companies-must-lodge-prescribed-information-with-registrar-of-companies": {
+  "slug": "local-companies-with-more-than-one-type-of-shares-and-foreign-companies-must-lodge-prescribed-information-with-registrar-of-companies",
+  "title": "Local Companies with More Than One Type of Shares and Foreign Companies must Lodge Prescribed Information with Registrar of Companies",
+  "label": null,
+  "date": "2026-08-10",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Faith Chan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>On 14 July 2026, the Companies Commission of Malaysia (&ldquo;<strong>SSM</strong>&rdquo;) issued Practice Directive No. 11/2026, which was revised on 5 August 2026 (&ldquo;<strong>PD11/2026</strong>&rdquo;). The revised Practice Directive can be accessed <a href=\"https://www.ssm.com.my/Pages/Legal_Framework/Document/New%20PD%2011%202026%2031072026%20-%20updated%2005.08.2026.pdf\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p>The objective of PD11/2026 is to provide procedures for lodgement of shareholders&rsquo; and share capital</p>",
+   "<p>information of local and foreign companies (&ldquo;<strong>the information</strong>&rdquo;) required under the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;) to ensure that the information in the Company&rsquo;s Registry is updated with current information maintained at the registered office to the company.</p>",
+   "<p>PD 11/2026 applies to the following types of companies:</p>",
+   "<ol><li>local companies with members holding more than one type of shares; and</li><li>all foreign companies,</li></ol>",
+   "<p>(&ldquo;<strong>subject company</strong>&rdquo;).</p>",
+   "<p>Annexure A of PD 11/2026 sets out the services under the SSM&rsquo;s Corporate Registry System (CRS) that can only be accessed if a subject company has lodged the information with the SSM &ldquo;<em>over the counter</em>&rdquo; at the SSM&rsquo;s Head Office or any of the SSM&rsquo;s State Offices using the following forms:</p>",
+   "<ol><li>local company &ndash; Annexure B;</li><li>foreign company &ndash; Annexure C.</li></ol>",
+   "<p>The services listed in Annexure A are as follows:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>No.</strong></td><td><strong>Services</strong></td><td><strong>CA 2016</strong></td></tr><tr><td>1.</td><td>Notification of Changes to Particulars in the Register of Members</td><td>s.51(1) or s.567(4)</td></tr><tr><td>2.</td><td>Notification of Redemption of Preference Shares</td><td>s.72(7)</td></tr><tr><td>3.</td><td>Lodgement of Approval for allotment of shares or grant of right</td><td>s.76</td></tr><tr><td>4.</td><td>Lodgement of Return of Allotment of Shares</td><td>s.78(1)</td></tr><tr><td>5.</td><td>Lodgement of Notice of Alteration of Share Capital</td><td>s.84(2)</td></tr><tr><td>6.</td><td>Lodgement of Court Order or Resolution and Notice for Variation of Class Rights</td><td>s.94(1) or s.95(1)</td></tr><tr><td>7.</td><td>Lodgement of Court Order or Notice and Solvency Statement for Reduction of Share Capital</td><td>s.116(6) or s.117(1)(a) and<br> s.117(3)(c) or s. 117(4))</td></tr><tr><td>8.</td><td>Lodgement of Documents Where No Objection Is Made or Objection Is Dismissed, Withdrawn or Otherwise Concluded for Reduction of Share Capital</td><td>s.119(1) or s.119(2)</td></tr><tr><td>9.</td><td>Lodgement of Notice of Increase in the Share Capital of a Foreign Company</td><td>s.567(3)</td></tr></tbody></table></div>",
+   "<p>The information must be lodged with the Registrar of Companies by 14 January 2027. The Registrar may extend this time frame for lodgement if he deems necessary.</p>",
+   "<h2>Comments</h2>",
+   "<p>It important to note that a local company is required to comply with PD 11/2026 only where it has members holding more than one type of shares, whereas all foreign companies registered under the CA 2016 are required to comply with PD 11/2026 even if the foreign company has issued only one type of shares.</p>",
+   "<p>In addition to requiring information to be disclosed on the different classes of shares that a subject company has issued, e.g. ordinary and preference shares, Annexures B And C of PD 11/2026 also require information to be separately disclosed for shares issued for cash consideration and for consideration other than cash.</p>",
+   "<p>While PD 11/2026 appears at first blush to be straightforward, various issues require clarification, including the following:</p>",
+   "<ol><li>PD 11/2026 applies to all local companies which have members holding more than one type of shares, regardless of whether the company is a listed or unlisted company. The requirement in Appendix B of PD 11/2026 to provide information on shareholders may be impracticable for a listed company which has tens of thousands of shareholders holding more than one type of shares. The SSM should consider exempting listed companies from providing information on shareholders, or accept a Record of Depositors issued by Bursa Malaysia Depository Sdn Bhd as the source for this information. Alternatively, the SSM could accept that a listed company in Malaysia will have only one member on its register of members, namely Bursa Malaysia Depository Nominees Sdn Bhd.</li><li>The SSM has for several years declined to register foreign companies limited by guarantee (&ldquo;<strong>foreign CLBG</strong>&rdquo;) as &ldquo;foreign companies&rdquo; under the CA 2016. However, there are foreign CLBGs that have been registered as foreign companies before the SSM stopped accepting the registration of foreign CLBGs. As the information in Appendix C of PD 11/2026 caters to companies with share capital, it is suggested that existing registered foreign CLBGs be exempted from complying with PD 11/2026. Alternatively, the SSM should introduce a new Annexure that specifically applies to companies limited by guarantee.</li></ol>",
+   "<p>It is hoped that the SSM will provide clarification on the above issues as soon as possible.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Faith%20Chan\">Faith Chan</a> (Senior Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "securities-commission-malaysia-issues-revised-guidelines-for-the-offering-marketing-and-distribution-of-foreign-funds": {
+  "slug": "securities-commission-malaysia-issues-revised-guidelines-for-the-offering-marketing-and-distribution-of-foreign-funds",
+  "title": "Securities Commission Malaysia issues Revised Guidelines for the Offering, Marketing and Distribution of Foreign Funds",
+  "label": null,
+  "date": "2026-08-07",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Phua Pao Yii",
+    "role": "partners"
+   },
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>On 23 July 2026, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) issued the 5<sup>th</sup> revision of the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=80af51dd-03f3-4606-8d9e-deafe320be8e\" target=\"_blank\" rel=\"noopener\">Guidelines for the Offering, Marketing and Distribution of Foreign Funds</a> (&ldquo;<strong>Revised Guidelines</strong>) which came into effect immediately.</p>",
+   "<p>The Revised Guidelines replaced the 4<sup>th</sup> revision of the Guidelines of the same name (&ldquo;<strong>Superseded Guidelines</strong>) which, <em>inter alia</em>, set out the types of foreign funds that may be offered, marketed or distributed in Malaysia and the requirements that have to be complied with for such funds to be offered, marketed or distributed in Malaysia.</p>",
+   "<p>The thrust of the amendments under the Revised Guidelines is two-fold. First, there are general amendments that seek to enhance the requirements under the Superseded Guidelines. Second, the amendments implement the mutual recognition of funds framework (&ldquo;<strong>MRF Framework</strong>&rdquo;) which expands the range of Hong Kong collective investment schemes eligible to be offered in Malaysia pursuant to one of the initiatives<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> under the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=b922da08-1fa7-44ae-beb2-e439c530edd5\" target=\"_blank\" rel=\"noopener\">Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework</a> (&ldquo;<strong>MOU</strong>&rdquo;) entered into between the SC and the Securities and Futures Commission of Hong Kong (&ldquo;<strong>SFC</strong>&rdquo;) on 23 July 2026.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>This article provides a summary of the main amendments introduced under the Revised Guidelines.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>A.</strong></td><td><strong>General Amendments</strong></td></tr></tbody></table></div>",
+   "<ol><li>A new paragraph 1.08 encourages an applicant to consult with the SC before submitting an application under the Revised Guidelines.</li><li>A new paragraph 4.10 requires any advertisement in relation to a foreign fund offered in Malaysia to comply with the relevant advertising requirements under the securities laws and the SC&rsquo;s Guidelines on Advertising for Capital Market Products and Related Services.</li><li>A new paragraph 4.11 requires the operator<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> to immediately notify the SC in the event a foreign fund ceases to meet the requirements set out in the Revised Guidelines. The new paragraph also requires the foreign fund to discontinue offering its units to the public in Malaysia or accept subscriptions from Malaysian investors without the prior approval of the SC.</li><li>A new paragraph 5.02A requires an operator to issue a supplementary offering document to Malaysian investors where any of the circumstances specified in section 238(1)<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> of the Capital Markets and Services Act 2007 (&ldquo;<strong>CMSA</strong>&rdquo;) arises.</li><li>A new paragraph 5.02B requires a product highlight sheet to be prepared in accordance with the SC&rsquo;s Guidelines on Product Highlights Sheet where an unlisted foreign fund is offered to retail or sophisticated investors under paragraphs 5.01 and 5.02 of the Revised Guidelines.</li><li>Paragraph 6.06(e) of the Superseded Guidelines required an appointed representative<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup> to provide unit holders with information on the foreign fund &ldquo;<em>in a timely and efficient manner</em>.&rdquo; This provision has been enhanced to require such information to be provided &ldquo;<em>at the same time the information is provided to investors in the home jurisdiction so far as is reasonably practicable having regard to differences in public holidays between the jurisdictions</em>.&rdquo;</li><li>A new paragraph 6.06(h)(vii) requires the appointed representative to immediately notify the SC of any breach of the laws of the home jurisdiction that is required to be notified to the home regulator, or any breach of the requirements under the Revised Guidelines, and upon the rectification of such breach.</li><li>Paragraph 9.01 of the Superseded Guidelines required an application to the SC for the approval or recognition for the offering of a foreign fund to retail investors to be submitted by an adviser appointed by the operator of that foreign fund. This has been amended to provide that where the application relates to listed real estate investment trusts, the application must be submitted by a recognised principal adviser<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup>.</li><li>Paragraph 13.01 of the Superseded Guidelines, which required a representative of a foreign fund to submit statistical returns of the fund on a monthly basis, has been amended so that unlisted foreign funds are required to submit such returns on a monthly basis whilst listed foreign funds are required to do so on a quarterly basis.</li><li>Consequent upon the amendment to paragraph 13.01 of the Superseded Guidelines mentioned in the preceding paragraph:</li></ol>",
+   "<ol><li>paragraph 13.02 of the Superseded Guidelines has been amended to provide that the statistical report is to cover a period starting from the first day of a month until the last day of that month for monthly reporting, or a period starting from the first day of a quarter until the last day of that quarter for quarterly reporting. Information required as at a certain cut-off must be as at the last day of the month or the last day of the quarter, respectively; and</li><li>paragraph 13.07 of the Superseded Guidelines has been amended to require the representative to submit the statistical returns within seven business days of the month following the month of reporting or the quarter following the end of the period of reporting, respectively.</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>B.</strong></td><td><strong>Amendments to implement the MRF Framework</strong></td></tr></tbody></table></div>",
+   "<p><em>Appendix 1</em></p>",
+   "<ol><li>The section relating to funds from Hong Kong (&ldquo;<strong>HK Section</strong>&rdquo;) set out in Part 1 of Appendix 1 has been expanded beyond Islamic funds under the Superseded Guidelines to now include the following (&ldquo;<strong>Permitted HK Fund</strong>&rdquo;):</li></ol>",
+   "<ol><li>the types of unlisted Islamic funds listed in sub-paragraph (a)(i) of the HK Section;</li><li>the types of exchange-traded funds (&ldquo;<strong>ETF</strong>&rdquo;) listed in sub-paragraph (a)(ii) of the HK Section; and</li><li>listed real estate investment trusts (&ldquo;<strong>REIT</strong>&rdquo;) that satisfy the criteria in items (A) to (C) of sub-paragraph (a)(iii) of the HK Section.</li></ol>",
+   "<ol><li>The conditions to be satisfied by a Permitted HK Fund, as applicable, are as follows:</li></ol>",
+   "<ol><li>the fund is authorised and primarily regulated by the SFC;</li><li>the fund is managed by SFC-licensed managers;</li><li>the operator has not been the subject of any major regulatory or enforcement action taken by the SFC in the past three years or, if it has been established for less than three years, since the date of its establishment;</li><li>in the case of an unlisted fund, the operator has shareholders&rsquo; funds of at least RM10 million or its equivalent in Hong Kong dollars;</li><li>the fund is domiciled in Hong Kong; and</li><li>the fund complies with the requirements set out in Appendix 5 of the Revised Guidelines.</li></ol>",
+   "<p><em>Appendix 5</em></p>",
+   "<ol><li>A new Appendix 5 has been introduced into the Revised Guidelines setting out the requirements applicable to Permitted HK Funds under the MRF Framework. Appendix 5 comprises four parts which are summarised below.</li><li>Part 1 sets out the general requirements, including:</li></ol>",
+   "<ol><li>the SC&rsquo;s right to review, vary, impose or withdraw conditions on, or withdraw, the recognition or approval of a Permitted HK Fund;</li><li>the requirement for the operator and representative of a Permitted HK Fund to treat investors in Malaysia and Hong Kong honestly and fairly, including in relation to investor protection, exercise of rights, entitlement to compensation and disclosure of information;</li><li>the requirement for the operator and representative to comply, and ensure that the Permitted HK Fund complies, with any additional requirements issued by the SC governing the recognition, approval and ongoing compliance requirements applicable to the offering, marketing and distribution of the fund in Malaysia;</li><li>that any changes to the Permitted HK Fund or its offering documents must comply with applicable Malaysian and Hong Kong laws and its constitutive documents;</li><li>that Malaysian and Hong Kong investors must, so far as reasonably practicable, be notified at the same time and in the same form of any changes to the Permitted HK Fund;</li><li>that applicants must request the SFC to provide the SC with a certificate confirming compliance with the eligibility requirements in Part 1 of Appendix 1, excluding paragraph (g);</li><li>that the SFC-authorised offering documents may be used for an offering in Malaysia, and may be supplemented by a Malaysian covering document to comply with the requirements set out in Parts 2, 3 and 4 of Appendix 5 of the Revised Guidelines, where applicable, and that the Malaysian covering document must also disclose any other information which may have a material impact on investors in Malaysia;</li><li>the requirement for the operator and the representative to take reasonable steps to ensure that ongoing disclosures of information of the Permitted HK Fund and other material information are made available to investors in Malaysia and Hong Kong at the same time, so far as reasonably practicable, and to immediately notify the SC of any suspension of dealings; and</li><li>a summary of the key provisions in the Revised Guidelines applicable to a Permitted HK Fund.</li></ol>",
+   "<ol><li>Part 2 provides a list of the additional requirements under the SC&rsquo;s Prospectus Guidelines for Collective Investment Schemes (&ldquo;<strong>PCIS Guidelines</strong>&rdquo;) that a Permitted HK Fund which is an unlisted Islamic fund must comply with, where applicable.</li><li>Part 3 provides a list of the additional requirements under the Main Market Listing Requirements (&ldquo;<strong>Main LR</strong>&rdquo;), the SC&rsquo;s Guidelines on Exchange-traded Funds and the PCIS Guidelines that a Permitted HK Fund which is an ETF must comply with, including the additional disclosures in the Malaysian covering document, where applicable.</li><li>Part 4 provides a list of the additional requirements under the CMSA, the Main LR, the PCIS Guidelines, the Malaysian Code on Take-Overs and Mergers 2016 and the Rules on Take-Overs, Mergers and Compulsory Acquisitions that a Permitted HK Fund which is a listed REIT must comply with, where applicable.</li></ol>",
+   "<h2>Comments</h2>",
+   "<p>The general amendments introduced under the Revised Guidelines have enhanced the requirements under the Superseded Guidelines to provide greater protection to investors who invest in foreign funds offered or distributed in Malaysia, in particular by ensuring fair and equal treatment and parity of information.</p>",
+   "<p>The amendments to implement the MRF Framework, in particular the listing of the applicable requirements under other regulatory instruments set out in the new Appendix 5 of the Revised Guidelines, will assist operators to comply with the local regulatory requirements when they offer, market or distribute Permitted HK Funds in Malaysia.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=phua-pao-yii\">Phua Pao Yii </a>(Partner) and <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The other initiative under the MOU is the introduction of a simplified dual listing framework for initial public offerings of equity securities under a dual listing on Bursa Malaysia Securities Berhad and the Stock Exchange of Hong Kong Limited. This initiative falls outside the scope of this article and is expected to come into effect in September 2026."
+   },
+   {
+    "n": 2,
+    "html": "Our Alert on the salient points of the MOU can be accessed <u><a href=\"alert.html?a=malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings\">here</a></u>."
+   },
+   {
+    "n": 3,
+    "html": "An &ldquo;operator&rdquo; refers to a person who operates or manages and is responsible for the foreign fund."
+   },
+   {
+    "n": 4,
+    "html": "Section 238(1) of the CMSA read together with paragraph 5.02A of the Revised Guidelines requires an operator to issue a supplementary offering document where certain events arise, e.g. a significant change in circumstances, or a false or misleading material statement or material omission in the offering document."
+   },
+   {
+    "n": 5,
+    "html": "An &ldquo;appointed representative&rdquo; refers to a representative in Malaysia appointed by an operator in relation to a foreign fund that is offered, marketed and distributed in Malaysia."
+   },
+   {
+    "n": 6,
+    "html": "A &ldquo;recognised principal adviser&rdquo; is an entity which has been granted recognition by the SC as a recognised principal adviser under paragraph 7A.04(7) of the SC&rsquo;s Licensing Handbook."
+   }
+  ]
+ },
+ "rooted-in-responsibility-federal-court-dismisses-leave-to-appeal-update": {
+  "slug": "rooted-in-responsibility-federal-court-dismisses-leave-to-appeal-update",
+  "title": "Rooted in Responsibility: Federal Court Dismisses Leave to Appeal (Update)",
+  "label": null,
+  "date": "2026-08-06",
+  "topic": "Dispute Resolution",
+  "practice": "Dispute Resolution",
+  "authors": [
+   {
+    "name": "Loo Peh Fern",
+    "role": "partners"
+   },
+   {
+    "name": "Tan Yng Yiin",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 6 January 2026, we issued a case note on <strong><em>Yong Shui Tian v Majlis Perbandaran Langkawi Bandaraya Pelancongan </em></strong>[2026] 2 MLRA 308 where the Court of Appeal held, among others, that Majlis Perbandaran Langkawi Bandaraya Pelancongan (\"<strong>MPLBP</strong>\") has a statutory duty under paragraphs (b), (c), and (cc)(i) of section 101 of the Local Government Act 1976 to oversee the management and supervision of open spaces and holiday sites within Langkawi and to remove any tree that poses a potential threat to public safety. The Court of Appeal also held MPLBP liable to the plaintiff who suffered serious injuries when a coconut tree fell on him while he was at a beach in Langkawi. Our case note on the Court of Appeal&rsquo;s decision can be accessed <a href=\"https://www.skrine.com/insights/alerts/january-2026-1/rooted-in-responsibilities-falling-trees-and-the-d\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p>On 30 July 2026, the Federal Court dismissed MPLBP&rsquo;s application for leave to appeal against the Court of Appeal's decision. The Federal Court held that the five questions proposed by the MPLBP for determination by the Federal Court did not meet the threshold for an appeal to be heard by the Federal Court.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>As a result of the dismissal of MPLBP&rsquo;s leave application, the Court of Appeal's decision remains undisturbed and continues to represent the prevailing legal position on the duties owed by local authorities in relation to the maintenance and management of trees and public spaces within their jurisdiction.</p>",
+   "<h2>Comment</h2>",
+   "<p>As mentioned in our case note, the Court of Appeal&rsquo;s decision in <strong><em>Yong Shui Tian </em></strong>does not break new legal ground and follows the principles laid down by the Federal Court in <strong><em>Ahmad Jaafar Abdul Latiff v Dato' Bandar Kuala Lumpur</em></strong> [2014] 9 CLJ 861. Nevertheless, it is an important reminder to local authorities of their duties to properly maintain and manage trees in public areas especially in light of the increasing number of cases reported in the media of deaths and injuries caused to members of the public by falling trees and branches during heavy downpours.</p>",
+   "<p><em>Up-date by <a href=\"profile.html?p=loo-peh-fern\">Loo Peh Fern</a> (Partner) and <a href=\"people.html?q=Tan%20Yng%20Yiin\">Tan Yng Yiin</a> (Associate) of the Dispute Resolution Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://www.freemalaysiatoday.com/category/nation/2026/07/30/apex-court-dismisses-langkawi-council-s-bid-to-challenge-landmark-ruling\" target=\"_blank\" rel=\"noopener\"><em>Apex court dismisses Langkawi council&rsquo;s bid to challenge landmark ruling</em></a></u>; feemalaysiatoday.com; 30 July 2026."
+   }
+  ]
+ },
+ "the-malaysian-communications-and-multimedia-commission-amendment-bill-2026-and-the-communications-and-multimedia-amendment-bill-2026-update": {
+  "slug": "the-malaysian-communications-and-multimedia-commission-amendment-bill-2026-and-the-communications-and-multimedia-amendment-bill-2026-update",
+  "title": "The Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 and the Communications and Multimedia (Amendment) Bill 2026 – Update",
+  "label": null,
+  "date": "2026-08-05",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [
+   {
+    "name": "Cheam Tat Sean",
+    "role": "seniorAssociates"
+   },
+   {
+    "name": "Lim Wen Keat",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 and the Communications and Multimedia (Amendment) Bill 2026 were passed by the Dewan Negara (<em>Senate</em>) of the Malaysian Parliament on 03 August 2026. The Bills will become law upon receipt of Royal Assent and will come into operation on a date to be appointed by the Minister of Communications by notification in the <em>Gazette</em>.</p>",
+   "<p>Our write-up on the Bills can be read <a href=\"alert.html?a=amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-passed-by-dewan-rak\">here</a>.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Cheam%20Tat%20Sean\">Cheam Tat Sean</a> (Senior Associate) and <a href=\"people.html?q=Lim%20Wen%20Keat\">Lim Wen Keat </a>(Associate) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "an-overview-of-the-malaysian-government-procurement-act-2026": {
+  "slug": "an-overview-of-the-malaysian-government-procurement-act-2026",
+  "title": "An Overview of the Malaysian Government Procurement Act 2026",
+  "label": null,
+  "date": "2026-08-05",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "To’ Puan Janet Looi",
+    "role": "partners"
+   },
+   {
+    "name": "Kyra Iman Yaakob",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Government Procurement Act 2026 (&ldquo;<strong>Act</strong>&rdquo;) was gazetted on 26 May 2026. The Act will come into operation on a date to be appointed by the Minister of Finance (&ldquo;<strong>Minister</strong>&rdquo;) by notification in the Gazette. According to the Minister of Finance II Datuk Seri Amir Hamzah Azizan, the Act is expected to be enforced in 2027.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>In this article, we highlight some of the main features to be introduced under the Act. Unless otherwise stated, references herein to a &ldquo;<em>section</em>&rdquo;, &ldquo;<em>Part</em>&rdquo; and &ldquo;<em>Schedule</em>&rdquo; are references to a section, Part and Schedule respectively of the Act.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1.</strong></td><td><strong>Objectives of the Act</strong></td></tr></tbody></table></div>",
+   "<p>The Act provides a framework for the conduct of Government procurement by procuring entities and the registration of suppliers and contractors seeking to participate in Government procurement. The Act seeks to uphold transparency, integrity and fairness in Government procurement and to maximise the benefits from the use of public resources.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2.</strong></td><td><strong>Scope of the Act</strong></td></tr></tbody></table></div>",
+   "<p>The Act applies to any person who administers, conducts or implements, and to any person who participates in, Government procurement.</p>",
+   "<p>The Minister or, in relation to a State, the Menteri Besar or Chief Minister (the Menteri Besar and Chief Minister are hereafter referred to as &ldquo;<strong>Menteri Besar</strong>&rdquo;) may exempt from the application of the Act, any one-off allocation of funds appropriated by the Supply Act or Supply Enactment, as the case may be, for any Government procurement by any statutory body, local authority, Federal Government entity, State Government entity or any other entity in relation to any new programme (section 2).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The Act does not apply to: (a) procurement or acquisition of fiscal agency or depository services, liquidation and management services for regulated financial institutions or services related to the sale, redemption and distribution of public debt; (b) appointment by the Federation or any State for the delivery of public service on contract basis; and (c) procurement for providing international assistance, funded by international organisation or foreign grants or conducted under an international agreement relating to the stationing of troops or relating to the joint implementation by the signatory (section 3).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>3.</strong></td><td><strong>What is Government procurement?</strong></td></tr></tbody></table></div>",
+   "<p>&ldquo;Government procurement&rdquo; refers to any procurement for the supply of goods or services or for works funded by the allocation of funds by the Federal or a State Government, whether fully or partially, or through the use of any assets owned by the Federal or a State Government (section 5(1)).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>4.</strong></td><td><strong>Procuring entities</strong></td></tr></tbody></table></div>",
+   "<p>For the purposes of the Act, a &ldquo;procuring entity&rdquo; means the Federal Government or any State Government and includes: (a) any Ministry or Federal statutory body, the local authorities of the Federal Territories of Kuala Lumpur, Labuan and Putrajaya or any Federal Government entity; (b) any ministry or department or statutory body of a State, any local authority in a State or any State Government entity; (c) any implementing agency<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>; and (d) any other entity, that administers, conducts or implements a Government procurement under the Act (section 5(1)).</p>",
+   "<p>A &ldquo;Federal Government entity&rdquo; means: (a) any company incorporated under the Companies Act 2016 (&ldquo;<strong>CA 2016</strong>&rdquo;) where&mdash; (i) in the case of a company limited by shares, the Minister of Finance Incorporated (&ldquo;<strong>MOF Inc</strong>&rdquo;) or any Federal statutory body holds more than 50% of the shares; or (ii) in the case of a company limited by guarantee, the MOF Inc, or a representative of any Ministry or Federal statutory body is a member; or (b) any body corporate incorporated under the Trustees (Incorporation) Act 1952 by the Federal Government (section 5(1)).</p>",
+   "<p>A &ldquo;State Government entity&rdquo; is similarly defined except the reference to &ldquo;Federal Government&rdquo; is substituted with &ldquo;State Government&rdquo; (section 5(1)).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>5.</strong></td><td><strong>Administration of Government procurement</strong></td></tr></tbody></table></div>",
+   "<p>Administration, control and supervisions of all matters relating to the Act is the responsibility of the Secretary General to the Treasury (section 6(1)).</p>",
+   "<p>There is a provision for the State financial authority to additionally issue any instructions as may be necessary or expedient for proper administration of the Act at that State, provided that such instructions are not inconsistent with the Act (section 92(a)).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>6.</strong></td><td><strong>Approving authorities for Government procurement</strong></td></tr></tbody></table></div>",
+   "<p>Section 10(1) provides four authorities that may approve a Government procurement under the Act:</p>",
+   "<ol><li>the Minister or, in relation to a State, the Menteri Besar or any other designated authority determined by the State Government (&ldquo;<strong>Designated State Authority</strong>&rdquo;);</li><li>a procurement board which may be established by the Minister, or in relation to a State, the Menteri Besar, comprising public officers listed in the Second Schedule (section 11), which board shall apply the framework of proceedings and decision making set out in section 12;</li><li>a committee to be established by a controlling officer (section 7(1)(f)); or</li><li>a controlling officer<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup> appointed under the Financial Procedure Act 1957 or pursuant to section 9(1)<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>.</li></ol>",
+   "<p>Before approving a Government procurement, the Minister or, in relation to a State, the Menteri Besar or Designated State Authority, as the case may be, shall require the procurement board responsible to consider the Government procurement in accordance with the Act and submit a recommendation (section 13(2)). After considering the recommendation, the Minister or Menteri Besar or Designated State Authority may concur with the recommendation or may make a different decision as he thinks fit (section 13(3)). Such decision shall be final and be implemented accordingly (section 13(4)).</p>",
+   "<p>Every procuring entity, other than a Ministry or ministry or department of a State<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> shall appoint a person as its controlling officer (section 9(1)).</p>",
+   "<p>The controlling officer is empowered to, inter alia, consider and approve a Government procurement (section 7(1)(e)) with the assistance of procurement officers, and procurement committees appointed by the controlling officer in accordance with section 7 and with such powers and duties as may be exercised or performed by a procurement officer or a procurement committee, subject always to the restrictions imposed by the Act (section 7(1)(g)).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>7.</strong></td><td><strong>Approval thresholds</strong></td></tr></tbody></table></div>",
+   "<p>The First Schedule sets out a four-tier approval structure based on the approving authorities and prescribed approval thresholds:</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>No.</td><td>Approving authority</td><td>Procurement for goods and services</td><td>Procurement for works</td></tr><tr><td>1.</td><td>Minister / Menteri Besar or Designated State Authority</td><td>&gt; RM50 million</td><td>&gt; RM100 million</td></tr><tr><td>2.</td><td>Procurement board</td><td>&gt; RM500,000 to RM50 million</td><td>&gt; RM500,000 to RM100 million</td></tr><tr><td>3.</td><td>Procurement Committee</td><td>From RM50,000 to RM500,000 value of a procurement contract or total value for a year</td><td>From RM50,000 to RM500,000</td></tr><tr><td>4.</td><td>Controlling officer</td><td>Below RM50,000 value of a procurement contract or total value for a year</td><td>Below RM50,000</td></tr></tbody></table></div>",
+   "<p>Two important caveats should be noted in respect of the above.</p>",
+   "<p>First, notwithstanding the provisions in the First Schedule, a Menteri Besar may determine the approval threshold for State Government procurement, but the approval threshold so determined shall <strong><em>not exceed</em></strong> the approval thresholds specified in the First Schedule for each approving authority (section 10(3)).</p>",
+   "<p>Second, if a procurement board fails to reach a unanimous decision on any matter being deliberated in a meeting, the matter shall be referred to the Minister or, in the case of a State, the Menteri Besar or the Designated State Authority, as the case may be, for a decision (section 12(8)).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>8.</strong></td><td><strong>Eligibility to participate in Government procurement</strong></td></tr></tbody></table></div>",
+   "<p>To be eligible to participate in Government procurement, a supplier or contractor must be registered under the Act (section 17).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>9.</strong></td><td><strong>Registration of suppliers and contractors</strong></td></tr></tbody></table></div>",
+   "<p>Applications for registration are to be submitted to the Registrar of Government Procurement<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup> (&ldquo;<strong>Registrar</strong>&rdquo;) who may approve an application if he is satisfied that the applicant:</p>",
+   "<ol><li>is a fit and proper person;</li><li>has satisfied all the requirements under the Act and complied with any preconditions of the registration; and</li><li>has made a disclosure under section 37(2) of: (a) any direct or indirect interest by himself, a member of his family or his associates in relation to any other registered person or person applying for registration; and (b) the beneficial owner of the applicant (section 18(4)).</li></ol>",
+   "<p>The Registrar may impose such conditions as he thinks fit on any registration and may vary or revoke any condition imposed (sections 18(5) and 18(6)).</p>",
+   "<p>A registration under the Act is valid for the period specified in the certificate of registration (section 18(7)) and may be renewed in accordance with the provisions of the Act (sections 18(8) to 18(12)).</p>",
+   "<p>A registered person may apply to the Registrar for the relevant recognition as may be determined by the Treasury (section 18(15)).</p>",
+   "<p>Any person or class of persons may be exempted from the requirement to be registered under the Act subject to such conditions as the Minister (after consulting the Registrar) may specify, and may, upon recommendation of the Registrar, revoke such exemption (section 24).<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<p>A person or registered person who is aggrieved by the decision of the Registrar under Part IV (<em>Registration of Suppliers and Contractors</em>) may, within 14 days of being informed of the decision, request the Secretary General to the Treasury to review the Registrar&rsquo;s decision (section 26).</p>",
+   "<p>It should be noted that, unless with the prior approval of the Registrar, no registered person (including its employees, beneficial owners, persons of interest required to be disclosed under section 37(2) or any persons acting in concert with the registered person) shall be registered in the same classification code<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup> (section 27(1))).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>10.</strong></td><td><strong>Conduct of procurement</strong></td></tr></tbody></table></div>",
+   "<p>Part V sets out the broad objective of the Act on the conduct of Government procurement. Part V requires the &ldquo;open and competitive procurement method&rdquo;, i.e. where all registered persons may participate, to be the primary method in conducting Government procurement, save where other procurement methods have been prescribed by the Minister, taking into consideration the objectives of the Act (section 28).</p>",
+   "<p>Notwithstanding the provisions of the Act, the Minister or, in relation to a State, the Menteri Besar, may, if he considers it in the national or state interest to do so, implement any policy or measures in any Government procurement to encourage, promote, stimulate or facilitate social, economic and environmental development in Malaysia or any particular State, as the case may be (section 29).</p>",
+   "<p>The Minister is also empowered by the Act to prescribe the method/ procedure for any Government procurement: (a) during a period of urgency requiring immediate action in the interest of public order, health or safety (section 30); or (b) as may be required or necessary for implementing obligations arising from international agreements to which Malaysia is a party (section 31).</p>",
+   "<p>A registered person is prohibited from transferring, assigning or novating, in whole or in part, a grant or contract or any interest in a grant or contract awarded under the Act without the prior approval of the controlling officer responsible for the Government procurement (section 35(1)).<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
+   "<p>The Act does not set out detailed procedures as to the conduct of the Government procurement. These are likely to be laid out in regulations to be issued by the Minister. In particular, section 89(2) empowers the Minister to make regulations on the conduct of procurement under Part V, including but not limited to:</p>",
+   "<ol><li>the procedures for open and competitive procurement;</li><li>the criteria, qualifications, conditions, limitations and procedures for the application of methods other than open and competitive procurement;</li><li>the form and manner of contract between a procuring entity and a registered person; and</li><li>the criteria and conditions for the approval of a transfer, assignment or novation of a contract or any interest in a contract and the transfer or assignment of a grant and any interest in a grant.</li></ol>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>11.</strong></td><td><strong>Government procurement contract</strong></td></tr></tbody></table></div>",
+   "<p>A Government procurement contract between a procuring entity and a registered person shall be made in the form and manner and subject to such terms and conditions as may be prescribed by the Minister (section 33). Dispute resolution in relation to the administration of the contract shall also be as prescribed by the Minister (section 34).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>12.</strong></td><td><strong>Grievance procedures</strong></td></tr></tbody></table></div>",
+   "<p>Any person who is dissatisfied with any Government procurement in general or with any Government procurement exceeding an approval threshold as determined by the Minister may submit a complaint to the procuring entity (section 61).</p>",
+   "<p>If such person is dissatisfied with the decision by the procuring entity, he may submit the decision for review by the review panel of the procuring entity (section 61(3)), which shall submit its decision in writing to the person making the objection within a reasonable period (section 61(4)). If the person making the objection is not satisfied with the review panel&rsquo;s decision, he may within 14 days after the decision date, appeal to the Government Procurement Appeal Tribunal<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup> (&ldquo;<strong>Appeal Tribunal</strong>&rdquo;) (section 61(5)).</p>",
+   "<p>The Appeal Tribunal has jurisdiction to determine any appeal on matters relating to the decisions and process of the decisions of a review panel (section 67(1)), save as set out in section 67(2)<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup>.</p>",
+   "<p>An appellant may, within seven days from the filing of a notice of appeal with the Appeal Tribunal, and having, <em>inter alia</em>, served on the review panel the notice of appeal, submit an application to the Appeal Tribunal for an order to suspend: (a) the procedures leading to the award of the Government procurement contract which is the subject matter of the appeal; or (b) the implementation of any decision made in relation to the aforementioned procedures (sections 69(1) and 69(2)) and provide a copy of the application under section 69(1) together with supporting affidavit to the procuring entity without unnecessary delay (section 69(3)). The procuring entity may in turn file an affidavit to the Appeal Tribunal stating its reasons for not making an order to suspend the Government procurement (section 69(4)).</p>",
+   "<p>The Appeal Tribunal, upon considering the affidavits of the parties, may either decline the request by the appellant, or, order the Government procurement to be suspended, either unconditionally or upon such terms and conditions as the Appeal Tribunal may determine (section 69(5)), save where: (a) such suspension is against the public interest; or (b) the contract has already been awarded at the date of hearing of the application for the order (section 69(6)). An Appeal Tribunal which refuses to order the suspension of the Government procurement, must give its reasons in writing (section 69(7)).</p>",
+   "<p>The Act expressly provides that where an appeal lodged is within the Appeal Tribunal&rsquo;s jurisdiction, the issues in dispute must not be the subject of proceedings between the same parties in any court unless: (a) the court proceedings were commenced before the appeal was lodged with the Appeal Tribunal; or (b) the appeal before the Appeal Tribunal is withdrawn, abandoned or struck out (section 70(1)).</p>",
+   "<p>The Appeal Tribunal has powers to affirm, vary or set aside the decision of the review panel (section 80(3)). It shall make its decision without delay and where practicable, within 30 days from the first day of the hearing before the Appeal Tribunal (section 80(1)) and shall give reasons for its decision (section 80(4)).</p>",
+   "<p>The Appeal Tribunal's decision shall be final and binding on the parties to the appeal (section 80(7)) and may, by leave of the High Court, be enforced in the same manner as a judgment or an order of the High Court (section 81).</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>13.</strong></td><td><strong>Other noteworthy provisions</strong></td></tr></tbody></table></div>",
+   "<p>Two noteworthy provisions of the Act are set out below.</p>",
+   "<p><em>Interference with active procurement</em></p>",
+   "<p>Section 38 renders it an offence for any person to, directly or indirectly, intervene or, by intimidation, undue influence or in any other manner interfere, in an active procurement<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup> so as to cause or which is likely to cause a departure from the procurement process or any instructions, circulars or guidelines issued under the Act. The offence is punishable with a fine not exceeding RM500,000 or imprisonment for a term not exceeding five years or with both.</p>",
+   "<p><em>Expanded definition of &ldquo;registered person&rdquo;</em></p>",
+   "<p>Section 5(1) defines a &ldquo;registered person&rdquo; under section 18 as including: (a) every person named in a registration; (b) in the case of a company, the directors, shareholders and senior management of the company; (c) in the case of a partnership, all the partners in the partnership; and (d) in the case of a co-operative society, any person holding key responsibility in the management of the co-operative society. It would appear that the directors, shareholders and senior management of a company which is a registered person are not permitted to apply for registration under the same classification as the registered person.</p>",
+   "<p>Further, notwithstanding that a registered person may be a legal entity, this expanded definition could impose obligations under the Act on such other persons as included in the aforementioned definition.</p>",
+   "<h2>Comments</h2>",
+   "<p>The Act provides for an overarching framework for the way in which Government procurement in Malaysia is conducted and the emphasis on an &ldquo;open and competitive procurement method&rdquo; is welcome. When the Act comes into force, it is hoped that it will ensure that Government procurement will be implemented in a transparent and fair manner, that alleviates any past concerns relating to &ldquo;direct negotiations&rdquo; with shortlisted suppliers or contractors, and will protect the integrity of the Government procurement process.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=to-puan-janet-looi\">To&rsquo; Puan Janet Looi </a>(Partner) and <a href=\"people.html?q=Kyra%20Iman%20Yaacob\">Kyra Iman Yaakob</a> (Associate) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<em>Gazetted Government Procurement Act to be enforced in 2027, says Amir Hamzah</em>; The Edge CEO Morning Brief; 1 July 2026."
+   },
+   {
+    "n": 2,
+    "html": "This power is exercisable by order to be published in the Gazette."
+   },
+   {
+    "n": 3,
+    "html": "An &ldquo;implementing agency&rdquo; means any Government department or agency prescribed by the Minister as an agency that implements Government procurement on behalf of a controlling officer."
+   },
+   {
+    "n": 4,
+    "html": "A &ldquo;controlling officer&rdquo; is defined in section 5(1)."
+   },
+   {
+    "n": 5,
+    "html": "Section 9(1) provides that a procuring entity, other than a Ministry or ministry or department of a State shall, subject to the procedures and laws relating to the incorporation or administration of the procuring entity, appoint a person as a controlling officer for the procuring entity."
+   },
+   {
+    "n": 6,
+    "html": "The appointment of &ldquo;controlling officers&rdquo; by the Minister and a Menteri Besar is provided for under section 15A(1) of the Financial Procedure Act 1957."
+   },
+   {
+    "n": 7,
+    "html": "The Registrar of Government Procurement is appointed by the Secretary General to the Treasury under section 14(1)."
+   },
+   {
+    "n": 8,
+    "html": "The powers of exemption and revocation and to impose conditions are exercisable by order published in the Gazette."
+   },
+   {
+    "n": 9,
+    "html": "The expression &ldquo;classification code&rdquo; means the category of the supply of goods and services or any specialisation for works as determined by the Registrar (section 27(3)(b))."
+   },
+   {
+    "n": 10,
+    "html": "Any registered person who contravenes the prohibition in section 35(1) shall, on conviction, be liable to a fine of not less than three times the value of the grant or contract awarded under the Act or RM1.0 million, whichever is higher, or to imprisonment for a term not exceeding five years or to both (section 35(2))."
+   },
+   {
+    "n": 11,
+    "html": "The Appeal Tribunal is established pursuant to section 63(1)."
+   },
+   {
+    "n": 12,
+    "html": "Section 67(2) provides that the Appeal Tribunal has no jurisdiction on matters: (a) relating to the contravention of the Act; (b) relating to the investigation and enforcement under Part VIII (<em>Investigation and Enforcement</em>); (c) relating to any decision made in relation to a dispute resolution for a Government procurement contract under the Act; (d) arising after the issuance of a letter of acceptance by a procuring entity to a registered person and such letter has been signed by parties; (e) relating to any trade secret or intellectual property rights; (f) where a tribunal has been established by any written law to hear and determine a claim; and (g) relating to any complaint or objection that has not been decided by a review panel (section 67)."
+   },
+   {
+    "n": 13,
+    "html": "For the purposes of section 38, &ldquo;active procurement&rdquo; means the period from the date an approval to commence a Government procurement is given by a controlling officer until the date the letter of acceptance is signed by parties (section 38(3)(a))."
+   }
+  ]
+ },
+ "amendments-to-malaysias-electricity-supply-legislation-regulation-of-cross-border-electricity-trade-and-green-attributes": {
+  "slug": "amendments-to-malaysias-electricity-supply-legislation-regulation-of-cross-border-electricity-trade-and-green-attributes",
+  "title": "Amendments to Malaysia’s Electricity Supply Legislation: Regulation of Cross-Border Electricity Trade and Green Attributes",
+  "label": null,
+  "date": "2026-08-04",
+  "topic": "Corporate & M&A",
+  "practice": "Energy",
+  "authors": [
+   {
+    "name": "Rachel Chiah",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>As Malaysia advances along its energy transition journey, developments in the relevant legislative and regulatory framework become necessary to implement and support the initiatives under the National Energy Transition Roadmap, bridge statutory gaps, and ultimately establish a clear foundation for today&rsquo;s evolving energy market. To that end, amendments to the Electricity Supply Act 1990 (&lsquo;<strong>ESA 1990</strong>&rsquo;) and the Energy Commission Act 2001 (&lsquo;<strong>ECA 2001</strong>&rsquo;) were implemented by virtue of the Electricity Supply (Amendment) Act 2025 and the Energy Commission (Amendment) Act 2025. These amendments recently came into force on 1 July 2026 (&lsquo;<strong>Effective Date&rsquo;</strong>).</p>",
+   "<h2>AMENDMENTS TO ESA 1990</h2>",
+   "<p>The amendments to the ESA 1990 are focused on extending the scope of the said Act to regulate cross-border electricity trade. Such amendments have been long-anticipated - prior to this, cross-border electricity trade was primarily governed by the rules set out in the Guide for Cross-Border Electricity Sales (&lsquo;<strong>CBES Guide</strong>&rsquo;) issued by the Energy Commission (&lsquo;<strong>EC</strong>&rsquo;).</p>",
+   "<p>The key amendments to the ESA 1990 are outlined below:</p>",
+   "<h2><em>Permitting Export and Import of Electricity</em></h2>",
+   "<p>Previously, regulation was focused on the export of electricity from Malaysia to the neighbouring countries of Singapore and Thailand. The CBES Guide set out the requirements for such exports, but was silent on the import of electricity into Malaysia. It therefore raised the question as to whether, and under what conditions, the import of electricity was permitted.</p>",
+   "<p>Under the amended ESA 1990, there are express references to the regulation of both export and import of electricity. Of particular note is the definition of &ldquo;<em>importation of electricity</em>&rdquo; as the supply and buying of electricity into any installation<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> in Malaysia from any person or place outside of Malaysia. The effect of this definition is twofold:</p>",
+   "<ol><li><strong>Facilitating the ASEAN Power Grid. </strong>The ESA 1990 provides a statutory mechanism to enable Malaysia&rsquo;s participation in trading of electricity.</li><li><strong>Allowing Private Imports.</strong> Imports are not restricted to being conducted through government-to-government or utility-to-utility channels. Private offtakers and consumers in Malaysia are able to procure electricity directly from foreign power generators under the new framework.</li></ol>",
+   "<p>In connection with the above, section 50C of the ESA 1990 has been amended to authorise EC to issue guidelines in relation to the export and import of electricity.</p>",
+   "<p>These amendments reflect the shift of cross-border electricity trade and regional grid interconnection from being energy policy aspirations to market reality.</p>",
+   "<h2><em>Requirement for Licence for Import or Export of Electricity</em></h2>",
+   "<p>Generally, the use or operation of an installation or the supply of electricity from an installation for use by another person are subject to the requirement for a licence under section 9 of the ESA 1990 (&lsquo;<strong>Section 9 Licence</strong>&rsquo;). The Section 9 Licence applies to both generation and distribution activities.</p>",
+   "<p>A dedicated licence has now been introduced through the inclusion of a new section 22D to the ESA 1990, whereby any person importing electricity from or exporting electricity to a place outside of Malaysia is required to obtain a licence for the same (&lsquo;<strong>Section 22D Licence</strong>&rsquo;). A Section 22D Licence is:</p>",
+   "<ol><li>subject to terms and conditions prescribed by EC;</li><li>not capable of being transferred unless the written consent of the Minister of Energy Transition and Water Transformation (&lsquo;<strong>Minister</strong>&rsquo;) has been obtained; and</li><li>valid for a period to be specified, but in any event not exceeding 21 years.</li></ol>",
+   "<p>It is to be noted that the provisions of the ESA 1990 which apply with respect to a Section 9 Licence are also applicable with respect to a Section 22D Licence.</p>",
+   "<p>The demarcation between a Section 9 Licence and a Section 22D Licence suggests that the former is intended for activities carried out in Malaysia, and the latter for cross-border activities. The terms and conditions imposed would also likely differ between the two due to separate policy, regulation and technical requirements.</p>",
+   "<p>It is pertinent to note that under the CBES Guide, the licence to be obtained previously by power plant developers involved in cross-border electricity sales was a Section 9 Licence. However, pursuant to the latest amendments, any person involved in the export or import of electricity will now need to obtain a Section 22D Licence instead. The Electricity Supply (Amendment) Act 2025 allows for a 6-month transitional period from the Effective Date for existing market participants to apply for a Section 22D Licence. Accordingly, all such applications must be submitted by 31 December 2026.</p>",
+   "<h2><em>Establishment of Market Operator</em></h2>",
+   "<p>Pursuant to the new section 22C of the ESA 1990, the Minister may authorise or revoke the authorisation of any person, unit, department or division to be a Market Operator. &ldquo;<em>Market Operator</em>&rdquo; is defined to mean any person, unit, department or division who is authorised under section 22C to be responsible for the management of the provision and transaction of electricity and related services, including planning, scheduling, providing and settlement and any other function as may be prescribed.</p>",
+   "<p>Based on the above definition, a Market Operator could refer to a ring-fenced unit within the electricity utility company (such as is the case for Single Buyer being one such unit within Tenaga Nasional Berhad), or to an independent party that will be empowered to administer the energy market or energy exchange. From a cross-border perspective, this provision formalises the role of Single Buyer as the designated Market Operator for Energy Exchange Malaysia (ENEGEM)<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</p>",
+   "<h2><em>Regulation of Green Attributes</em></h2>",
+   "<p>In addition to the regulation of cross-border electricity trade, a significant amendment to the ESA 1990 is the regulation of green attributes. The definition of &ldquo;<em>green attributes</em>&rdquo; is wide, encompassing the full set of environmental, power sources and emissions characteristics, whether in the form of credits, benefits, emissions reductions, offsets, allowances or by any other designation, attributable to the renewable energy from any installation.</p>",
+   "<p>The recognition of &ldquo;<em>green attributes</em>&rdquo; has the effect of unbundling of green attributes from the power, whereby these are now considered and treated as a separate asset in itself. A renewable energy power producer could therefore sell the electricity generated by its facility to the grid, and separately sell the associated green attributes to another party - such as a corporation seeking to offset its carbon emissions or achieve its decarbonisation targets.</p>",
+   "<p>Further, under the new section 32A of the ESA 1990, the Minister may determine the standards, specifications, practices and measures to be adopted and any other matters in relation to green attributes. This is supplemented by the amended section 50C, which provides that EC may issue guidelines on any matter relating to green attributes including determination of ownership, verification of amounts and the certification of green attributes. It is envisaged that there will be binding instruments issued in the near future to set out the regulatory framework for green attributes.</p>",
+   "<h2>AMENDMENTS TO ECA 2001</h2>",
+   "<p>Complementing the amendments to ESA 1990, the amendment to ECA 2001 expands the scope of EC&rsquo;s regulatory functions to expressly include the export and import of electricity.</p>",
+   "<h2>WHAT&rsquo;S NEXT?</h2>",
+   "<p>The amendments to the electricity supply legislation establish the legal basis for cross-border electricity trade and green attributes, both of which are critical for Malaysia&rsquo;s energy transition. That being said, it is also just the beginning of operationalisation.</p>",
+   "<p>We expect the EC to be issuing specific guidelines in the near future to address crucial details such as:</p>",
+   "<ul><li>Permitting process, grid interconnection rules, technical compliance requirements and wheeling charges for cross-border electricity trade.</li><li>Eligibility criteria and compliance requirements in relation to a Section 22D Licence, as well as application procedures.</li><li>Certification processes, registry recognition, standards, and verification framework for green attributes.</li></ul>",
+   "<p><em>Alert by </em><a href=\"profile.html?p=rachel-chiah\"><strong><em>Rachel Chiah</em></strong></a><em>, Partner of the Energy Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Under section 2 of the ESA 1990, &ldquo;installation&rdquo; refers to any plant or equipment designed for the supply and/ or use of electricity, including prime movers, if any, with all necessary plant, buildings and land in connection therewith, pipeline, supply line, electricity supply infrastructure, domestic and non-domestic electrical installation and consuming apparatus."
+   },
+   {
+    "n": 2,
+    "html": "Our earlier Alert on Energy Exchange Malaysia (ENEGEM) is available <u><a href=\"https://www.skrine.com/insights/alerts/april-2024/malaysia-establishment-of-energy-exchange-platform\" target=\"_blank\" rel=\"noopener\"><strong>here</strong></a></u>."
+   }
+  ]
+ },
+ "malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings": {
+  "slug": "malaysian-and-hong-kong-securities-regulators-to-facilitate-cross-listing-of-certain-funds-and-dual-initial-public-offerings",
+  "title": "Malaysian and Hong Kong Securities Regulators to facilitate cross-listing of certain funds and dual initial public offerings",
+  "label": null,
+  "date": "2026-08-03",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Phua Pao Yii",
+    "role": "partners"
+   },
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) and the Securities and Futures Commission of Hong Kong (&ldquo;<strong>SFC</strong>&rdquo;) signed a <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=b922da08-1fa7-44ae-beb2-e439c530edd5\" target=\"_blank\" rel=\"noopener\">Memorandum of Understanding Concerning Mutual Recognition of Covered Funds, and Simplified Dual IPO Listing Framework</a> on 23 July 2026 (&ldquo;<strong>MOU</strong>&rdquo;).</p>",
+   "<p>The MOU provides a framework for the mutual recognition and cross-listing of collective investment schemes (&ldquo;<strong>CIS</strong>&rdquo;), particularly exchange-traded funds (&ldquo;<strong>ETFs</strong>&rdquo;) and real estate investment trusts (&ldquo;<strong>REITs</strong>&rdquo;) (&ldquo;<strong>MRF Framework</strong>&rdquo;) and seeks to introduce a simplified dual initial public offering (&ldquo;<strong>IPO</strong>&rdquo;) listing framework between the two jurisdictions.</p>",
+   "<p>The MOU is expected to broaden investment opportunities for issuers and investors and deepen cross-border participation in both markets. The MOU also leverages on Hong Kong&rsquo;s role as an international financial centre and gateway to China.</p>",
+   "<h2>Simplified IPO listing framework</h2>",
+   "<p>To facilitate the cross-listing of equity securities, the Stock Exchange of Hong Kong Limited has added Bursa Malaysia Securities Berhad (&ldquo;<strong>Bursa Securities</strong>&rdquo;) to the list of Recognised Stock Exchanges (RSE). This enables public limited companies listed on Bursa Securities to apply for a secondary listing in Hong Kong.</p>",
+   "<p>The simplified dual IPO listing framework will also allow issuers seeking simultaneous primary and secondary listings to use a single set of submission documents, including the prospectus.</p>",
+   "<p>The simplified dual IPO listing framework will come into effect in September 2026.</p>",
+   "<h2>Mutual Recognition of Funds Framework</h2>",
+   "<p>The MRF Framework expands the range of products eligible under the mutual recognition of funds to include ETFs, including futures-based ETFs, leveraged and inverse ETFs and commodity ETFs. The MRF Framework also facilitates the cross-listing of REITs in each jurisdiction.</p>",
+   "<p>Under the MRF Framework, ETFs and listed REITs approved in Malaysia or Hong Kong may be offered to investors in the other jurisdiction through a secondary listing on the securities exchange of that other jurisdiction.</p>",
+   "<p>To implement the mutual recognition of funds, the SC has revised the <a href=\"https://www.sc.com.my/api/documentms/download.ashx?id=80af51dd-03f3-4606-8d9e-deafe320be8e\" target=\"_blank\" rel=\"noopener\">Guidelines for the Offering, Marketing and Distribution of Foreign Funds</a> (&ldquo;<strong>MDFF Guidelines</strong>&rdquo;) with effect from 23 July 2026.</p>",
+   "<p>A summary of the amendments to the MDFF Guidelines and the provisions of the SC&rsquo;s Prospectus Guidelines for Collective Investment Schemes and Guidelines on Exchange-traded Funds applicable to a Hong Kong CIS seeking a listing or has obtained recognition for offering to the public in Malaysia is set out in Appendix D of the MOU.</p>",
+   "<p>In summary, a Hong Kong CIS must comply with paragraph 3.01(a) and Appendix 5, and fulfil the eligibility requirements applicable to a Hong Kong CIS to be offered under the MRF Framework as set out in Part 1 of Appendix 1 of the MDFF Guidelines. A more detailed write-up on the amendments to the MDFF Guidelines will be published in due course.</p>",
+   "<h2>Memorandum of Understanding on Regulatory Cooperation</h2>",
+   "<p>Acknowledging the need for regulatory cooperation to support the implementation of the MOU, the SC and Hong Kong&rsquo;s Accounting and Financial Reporting Council (&ldquo;<strong>AFRC</strong>&rdquo;) entered into a separate memorandum of understanding to facilitate information sharing, supervisory assistance and coordination on financial reporting compliance and audit oversight matters. This memorandum will enable the SC and the AFRC to address cross-border issues and strengthen investor protection and confidence in both markets.</p>",
+   "<h2>Comments</h2>",
+   "<p>This initiative is a welcomed step to expand the range of instruments available in the Malaysian capital market. It also builds on the mutual cooperation between the SC and the SFC that traces back to a 2009 Declaration on Mutual Co-operation on Development of Islamic Capital Market and Islamic Collective Investment Schemes, which established a framework for the mutual recognition of Islamic CIS offered to the public in Malaysia and Hong Kong.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=phua-pao-yii\">Phua Pao Yii </a>(Partner) and <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) of the Corporate Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "national-ai-office-institutionalised-as-ai-malaysia-berhad-and-national-ai-action-plan-2026-2030-launched": {
+  "slug": "national-ai-office-institutionalised-as-ai-malaysia-berhad-and-national-ai-action-plan-2026-2030-launched",
+  "title": "National AI Office Institutionalised as AI Malaysia Berhad and National AI Action Plan 2026-2030 Launched",
+  "label": null,
+  "date": "2026-08-03",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [],
+  "body": [
+   "<p>On 28 July 2026, AI Malaysia Berhad (&ldquo;<strong>AIMB</strong>&rdquo;) was launched as Malaysia&rsquo;s national artificial intelligence (&ldquo;<strong>AI</strong>&rdquo;) lead agency under the Ministry of Digital, formally institutionalising the National AI Office (&ldquo;<strong>NAIO</strong>&rdquo;).</p>",
+   "<p>NAIO, established on 12 December 2024, had operated as the Government&rsquo;s coordinating office for AI, incubated under MyDigital Corporation. Its transition into AIMB confers a permanent institutional structure, broader responsibilities and a mandate to implement the national AI agenda across ministries, agencies and other stakeholders. Where NAIO&rsquo;s work was directed principally at policy formulation, AIMB&rsquo;s remit extends to coordinating implementation across the public sector and industry.</p>",
+   "<p>The following are AIMB&rsquo;s Six Strategic Functions<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>:</p>",
+   "<ul><li><strong>Strategy, Policy &amp; Foresight</strong>: Shaping Malaysia&rsquo;s long term AI direction through an evidence-led approach.</li><li><strong>National AI Implementation: </strong>Driving and coordinating the National AI Action Plan 2026&ndash;2030 across ministries, industries and strategic sectors.</li><li><strong>Trusted AI Governance</strong>: Strengthening governance, safety, trust and assurance to ensure responsible AI adoption.</li><li><strong>Partnerships &amp; International Cooperation</strong>: Collaborating strategically with government, industry, academia, ASEAN and international counterparts.</li><li><strong>AI Capability Development</strong>: Developing talent, AI literacy, ecosystem capabilities and national readiness.</li><li><strong>Malaysia AI Safety Institute (MY-AISafe)</strong>: Advancing AI safety, evaluation, standards and technical assurance.</li></ul>",
+   "<p>On the same day, the National AI Action Plan 2026-2030 was unveiled and sets out national priorities towards the development of a sustainable AI ecosystem in Malaysia and achieving the nation&rsquo;s aspiration to become a regional digital technology hub and a producer of globally competitive Made by Malaysia AI products and services by 2030. The National AI Action Plan 2026-2030 can be accessed <a href=\"https://strapi.naio.okie.my/uploads/AI_Nation_2030_National_AI_Action_Plan_2026_2030_Eng_V_290726_49cb382621.pdf\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner) and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a> <em>(Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "See <u><a href=\"https://ai.gov.my/ai-malaysia\" target=\"_blank\" rel=\"noopener\">https://ai.gov.my/ai-malaysia</a></u>"
+   }
+  ]
+ },
+ "airtrunk-secures-us-2325-billion-financing-for-its-jhb2-hyperscale-data-centre": {
+  "slug": "airtrunk-secures-us-2325-billion-financing-for-its-jhb2-hyperscale-data-centre",
+  "title": "AirTrunk secures US$2.325 billion financing for its JHB2 Hyperscale Data Centre",
+  "label": "Transaction News",
+  "date": "2026-07-31",
+  "topic": "Transaction News",
+  "practice": "Transaction News",
+  "authors": [],
+  "body": [
+   "<p>AirTrunk Malaysia Two Sdn. Bhd. has secured a US$2.325 billion financing (approximately RM9.5 billion) from a syndicate of 30 local and international financial institutions under its Green Financing Framework. The financing will support the sustainable development of AirTrunk&rsquo;s JHB2 hyperscale data centre campus in Johor Bahru.</p>",
+   "<p>The transaction also marks AirTrunk&rsquo;s first financing from International Finance Corporation (IFC), a member of the World Bank Group, and was led by 10 Global Coordinators &ndash; BNP Paribas, Crédit Agricole Corporate and Investment Bank, DBS Bank Ltd., ING Bank N.V., Mizuho Bank, Ltd., MUFG Bank, Ltd., Société Générale, Sumitomo Mitsui Banking Corporation, The Hongkong and Shanghai Banking Corporation Limited, and United Overseas Bank Limited.</p>",
+   "<p>The financing represents the largest green project finance transaction for a single data centre in Malaysia and is AirTrunk&rsquo;s largest single-asset financing to date.</p>",
+   "<p>Skrine acted as Malaysian counsel for AirTrunk on the transaction, working alongside Simpson Thacher &amp; Bartlett LLP, lead and English law counsel to AirTrunk. The Skrine team was led by<a href=\"profile.html?p=lee-ai-hsian\"><strong> Lee Ai Hsian</strong></a> (Partner), supported by <a href=\"people.html?q=Javene%20Fan%20Pooi%20Ling\"><strong>Javene Fan</strong></a> (Senior Associate) and <a href=\"people.html?q=Chong%20Zhi%20Shin\"><strong>Chong Zhi Shin</strong></a> (Associate).</p>",
+   "<p>Media coverage of the transaction can be accessed at:</p>",
+   "<h2><a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fairtrunk.com%2Fairtrunk-secures-us2-325b-green-financing-to-support-sustainable-digital-infrastructure-growth-in-malaysia%2F&amp;data=05%7C02%7CKCK%40Skrine.com%7C40a1cf05361e486d1bc008deee0c8123%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639209934630058238%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=3vzXlS47C2wab3a8f6qt7yi3jxbSktLj6IO1FBXuuMo%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">https://airtrunk.com/airtrunk-secures-us2-325b-green-financing-to-support-sustainable-digital-infrastructure-growth-in-malaysia/</a></h2>",
+   "<h2><a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Ftheedgemalaysia.com%2Fnode%2F812417&amp;data=05%7C02%7CKCK%40Skrine.com%7C40a1cf05361e486d1bc008deee0c8123%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639209934630087602%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=QQsITG4oIjXUeTbHUs8Xo95rLxyJ6WdylWVB5xWV8c4%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">https://theedgemalaysia.com/node/812417</a></h2>",
+   "<h2><a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.straitstimes.com%2Fbusiness%2Fairtrunk-gets-2-9b-green-loan-for-malaysia-data-centre&amp;data=05%7C02%7CKCK%40Skrine.com%7C40a1cf05361e486d1bc008deee0c8123%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639209934630109660%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=2Pr%2Bgo%2F3XZDi66l53t6xHc4NK7NuFPjoR0inkaf11xs%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">https://www.straitstimes.com/business/airtrunk-gets-2-9b-green-loan-for-malaysia-data-centre</a></h2>",
+   "<h2><a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2026-07-29%2Fairtrunk-gets-2-3-billion-green-loan-for-malaysia-data-center&amp;data=05%7C02%7CKCK%40Skrine.com%7C40a1cf05361e486d1bc008deee0c8123%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639209934630130833%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=aEBxE4DCkV874iwzQhhdNQ2gIFZDiy0Hh09cX4OdfKg%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">https://www.bloomberg.com/news/articles/2026-07-29/airtrunk-gets-2-3-billion-green-loan-for-malaysia-data-center</a></h2>"
+  ],
+  "notes": []
+ },
+ "forty-per-cent-remission-of-stamp-duty-for-the-transfer-and-financing-of-completed-commercial-units-in-flagships-a-and-b-of-js-sez-for-quali": {
+  "slug": "forty-per-cent-remission-of-stamp-duty-for-the-transfer-and-financing-of-completed-commercial-units-in-flagships-a-and-b-of-js-sez-for-quali",
+  "title": "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Qualifying Companies",
+  "label": null,
+  "date": "2026-07-31",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Joey Tiw",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The following orders were gazetted on 28 July 2026:</p>",
+   "<ol><li><a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3630490/PUA%20273_2026.pdf\" target=\"_blank\" rel=\"noopener\">Stamp Duty (Instrument of Transfer in relation to Qualifying Person) (Johor-Singapore Special Economic Zone) (Remission) Order 2026</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>Transfer Remission Order</strong>&rdquo;); and</li><li><a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3630492/PUA274_2026.DOC.pdf\" target=\"_blank\" rel=\"noopener\">Stamp Duty (Instrument of Loan or Financing Agreement in relation to Qualifying Person) (Johor-Singapore Special Economic Zone) (Remission) Order 2026</a><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>Financing Remission Order</strong>&rdquo;).</li></ol>",
+   "<p>Both the remission orders referred to above have effect from 1 January 2025 until 31 December 2034.</p>",
+   "<h2>The Remission under the Transfer Remission Order</h2>",
+   "<p>Under the Transfer Remission Order, a 40% remission will be granted on the stamp duty chargeable on any instrument of transfer relating to the purchase of a commercial unit in Flagship A (<em>Johor Bahru Waterfront</em>) (&ldquo;<strong>Flagship A</strong>&rdquo;) or Flagship B (<em>Iskandar Puteri</em>) (&ldquo;<strong>Flagship B</strong>&rdquo;) in the Johor-Singapore Special Economic Zone<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> executed between a developer and a company named in the sale and purchase agreement which is incorporated under the Companies Act 2016 and resident in Malaysia (&ldquo;<strong>qualifying person</strong>&rdquo;).</p>",
+   "<h2>The Remission under the Financing Remission Order</h2>",
+   "<p>Under the Financing Remission Order, a 40% remission will be granted on the stamp duty chargeable on any instrument of loan or financing agreement relating to the purchase of a commercial unit in Flagship A or Flagship B executed between a qualifying person and any of the following:</p>",
+   "<ol><li>a licensed bank under the Financial Services Act 2013;</li><li>a licensed Islamic bank under the Islamic Financial Services Act 2013;</li><li>a development financial institution prescribed under the Development Financial Institutions Act 2002;</li><li>a co-operative society registered under the Co-operative Societies Act 1993;</li><li>Borneo Housing Mortgage Finance Bhd. (Co. No.: 25457-V); or</li><li>Mutiara Mortgage &amp; Credit Sdn. Bhd. (Co. No.: 257663-T),</li></ol>",
+   "<h2>Common Conditions of the Remission Orders</h2>",
+   "<p>The common conditions applicable to the Transfer Remission Order and the Financing Remission Order are that the sale and purchase agreement of the commercial unit:</p>",
+   "<ol><li>is executed between a developer and a qualifying person;</li><li>is executed from 1 January 2025 to 31 December 2034;</li><li>shall be in relation to a commercial unit the construction of which is completed before 1 January 2025; and</li><li>shall not be in relation to the same commercial unit where a sale and purchase agreement for such commercial unit had been executed before 1 January 2025 and was subsequently cancelled by the same qualifying person.</li></ol>",
+   "<p>Compliance with the conditions mentioned in the preceding paragraph is to be verified by the Iskandar Regional Development Authority<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> (Senior Associate) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 273/2026."
+   },
+   {
+    "n": 2,
+    "html": "P.U.(A) 274/2026."
+   },
+   {
+    "n": 3,
+    "html": "The &ldquo;Johor-Singapore Special Economic Zone&rdquo; means the area as specified in the Johor-Singapore Special Economic Zone Agreement between the Government of Malaysia and the Government of the Republic of Singapore signed on 6 January 2025."
+   },
+   {
+    "n": 4,
+    "html": "The &ldquo;Iskandar Regional Development Authority&rdquo; means the authority established under the Iskandar Regional Development Authority Act 2007."
+   }
+  ]
+ },
+ "forty-per-cent-remission-of-stamp-duty-for-the-transfer-and-financing-of-completed-commercial-units-in-flagships-a-and-b-of-js-sez-for-indiv": {
+  "slug": "forty-per-cent-remission-of-stamp-duty-for-the-transfer-and-financing-of-completed-commercial-units-in-flagships-a-and-b-of-js-sez-for-indiv",
+  "title": "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Individuals",
+  "label": null,
+  "date": "2026-07-30",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Joey Tiw",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The following orders were gazetted on 28 July 2026:</p>",
+   "<ol><li><a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3629860/PUA%20271_2026.pdf\" target=\"_blank\" rel=\"noopener\">Stamp Duty (Instrument of Transfer in relation to Individual) (Johor-Singapore Special Economic Zone) (Remission) Order 2026</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>Transfer Remission Order</strong>&rdquo;); and</li><li><a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3629858/PUA%20272.pdf\" target=\"_blank\" rel=\"noopener\">Stamp Duty (Instrument of Loan or Financing Agreement in relation to Individual) (Johor-Singapore Special Economic Zone) (Remission) Order 2026</a><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> (&ldquo;<strong>Financing Remission Order</strong>&rdquo;).</li></ol>",
+   "<p>Both the remission orders referred to above have effect from 1 January 2025 until 31 December 2034.</p>",
+   "<h2>The Remission under the Transfer Remission Order</h2>",
+   "<p>Under the Transfer Remission Order, a 40% remission will be granted on the stamp duty chargeable on any instrument of transfer relating to the purchase of a commercial unit in Flagship A (<em>Johor Bahru Waterfront</em>) (&ldquo;<strong>Flagship A</strong>&rdquo;) or Flagship B (<em>Iskandar Puteri</em>) (&ldquo;<strong>Flagship B</strong>&rdquo;) in the Johor-Singapore Special Economic Zone<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> executed between a developer and one or more individuals.</p>",
+   "<h2>The Remission under the Financing Remission Order</h2>",
+   "<p>Under the Financing Remission Order, a 40% remission will be granted on the stamp duty chargeable on any instrument of loan or financing agreement relating to the purchase of a commercial unit in Flagship A or Flagship B executed between one or more individuals and any of the following:</p>",
+   "<ol><li>a licensed bank under the Financial Services Act 2013;</li><li>a licensed Islamic bank under the Islamic Financial Services Act 2013;</li><li>a development financial institution prescribed under the Development Financial Institutions Act 2002;</li><li>a co-operative society registered under the Co-operative Societies Act 1993;</li><li>Borneo Housing Mortgage Finance Bhd. (Co. No.: 25457-V); or</li><li>Mutiara Mortgage &amp; Credit Sdn. Bhd. (Co. No.: 257663-T),</li></ol>",
+   "<h2>Common Conditions of the Remission Orders</h2>",
+   "<p>The common conditions applicable to the Transfer Remission Order and the Financing Remission Order are that the sale and purchase agreement of the commercial unit:</p>",
+   "<ol><li>is executed between a developer and one or more individuals;</li><li>is executed from 1 January 2025 to 31 December 2034;</li><li>shall be in relation to a commercial unit the construction of which is completed before 1 January 2025; and</li><li>shall not be in relation to the same commercial unit where a sale and purchase agreement for such commercial unit had been executed before 1 January 2025 and was subsequently cancelled by the same individual.</li></ol>",
+   "<p>Compliance with the conditions mentioned in the preceding paragraph is to be verified by the Iskandar Regional Development Authority<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> (Senior Associate) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 271/2026."
+   },
+   {
+    "n": 2,
+    "html": "P.U.(A) 272/2026."
+   },
+   {
+    "n": 3,
+    "html": "The &ldquo;Johor-Singapore Special Economic Zone&rdquo; means the area as specified in the Johor-Singapore Special Economic Zone Agreement between the Government of Malaysia and the Government of the Republic of Singapore signed on 6 January 2025."
+   },
+   {
+    "n": 4,
+    "html": "The &ldquo;Iskandar Regional Development Authority&rdquo; means the authority established under the Iskandar Regional Development Authority Act 2007."
+   }
+  ]
+ },
+ "the-competition-amendment-bill-2026-and-the-competition-commission-amendment-bill-2026-update": {
+  "slug": "the-competition-amendment-bill-2026-and-the-competition-commission-amendment-bill-2026-update",
+  "title": "The Competition (Amendment) Bill 2026 and the Competition Commission (Amendment) Bill 2026 - Update",
+  "label": null,
+  "date": "2026-07-29",
+  "topic": "Competition & Trade",
+  "practice": "Competition Law",
+  "authors": [
+   {
+    "name": "Lee Li Zhu",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>The Competition (Amendment) Bill 2026 and the Competition Commission (Amendment) Bill 2026 were passed by the Dewan Negara (<em>Senate</em>) of the Malaysian Parliament on 27 July 2026. The Bills will become law upon receipt of Royal Assent and will come into operation on a date to be appointed by the Minister of Domestic Trade and Cost of Living by notification in the <em>Gazette</em>.</p>",
+   "<p>Our write-up on the Bills can be read <a href=\"alert.html?a=malaysia-introduces-significant-reforms-to-its-competition-law-framework\">here</a>.</p>",
+   "<p><em>Alert by L<a href=\"people.html\">ee Li Zhu</a> (Associate) of the Competition Law Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "tax-exemption-for-foreign-sourced-income-of-qualifying-unit-trusts-extended-to-31-december-2030": {
+  "slug": "tax-exemption-for-foreign-sourced-income-of-qualifying-unit-trusts-extended-to-31-december-2030",
+  "title": "Tax Exemption for Foreign Sourced Income of Qualifying Unit Trusts Extended to 31 December 2030",
+  "label": null,
+  "date": "2026-07-29",
+  "topic": "Tax",
+  "practice": "Tax",
+  "authors": [
+   {
+    "name": "Joey Tiw",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The <a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/2365559/PUA%20250_2024.pdf\" target=\"_blank\" rel=\"noopener\">Income Tax (Unit Trust in Relation to Income Received in Malaysia from Outside Malaysia) (Exemption) Order 2024</a><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>FSI-EO</strong>&rdquo;) which exempts qualifying unit trusts from paying income tax on gross income from all sources of income received in Malaysia from outside Malaysia, which is due to expire on 31 December 2026 has been extended for a further four years until 31 December 2030 pursuant to the <a href=\"https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3625323/PUA%20270_2026.pdf\" target=\"_blank\" rel=\"noopener\">Income Tax (Unit Trust in Relation to Income Received in Malaysia from Outside Malaysia) (Exemption) 2024 (Amendment) Order 2026</a><sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>.</p>",
+   "<p>It is to be noted that the tax exemption under the FSI-EO is subject to the conditions in the FSI-EO being satisfied. Our write-up on the FSI-EO can be read <a href=\"https://www.skrine.com/insights/alerts/october-2024/malaysian-government-issues-new-income-tax-exempti\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Joey%20Tiw\">Joey Tiw</a> (Senior Associate) of the Tax Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "P.U.(A) 250/2024."
+   },
+   {
+    "n": 2,
+    "html": "P.U.(A) 270/2026."
+   }
+  ]
+ },
+ "recent-developments-in-malaysian-franchise-law-malaysian-courts-continue-to-look-beyond-the-label": {
+  "slug": "recent-developments-in-malaysian-franchise-law-malaysian-courts-continue-to-look-beyond-the-label",
+  "title": "Recent Developments in Malaysian Franchise Law: Malaysian Courts Continue to Look Beyond the Label",
+  "label": null,
+  "date": "2026-07-28",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property",
+  "authors": [
+   {
+    "name": "Leela Baskaran",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>For many years, businesses have attempted to structure commercial relationships as licences, distributorships, collaborations or business opportunities in the belief that doing so would avoid the regulatory requirements of the <strong>Franchise Act 1998</strong>. Recent Malaysian decisions demonstrate that this approach carries considerable legal risk. Increasingly, the courts have shown a willingness to examine the commercial substance of an arrangement rather than the label adopted by the parties.</p>",
+   "<p>The emerging body of case law reflects several important developments. First, the courts have consistently emphasised that the legal character of an agreement depends on its substantive rights and obligations rather than its title. Secondly, they have adopted a broader and more practical understanding of what constitutes a \"franchise system\". Thirdly, recent decisions have reinforced the mandatory nature of the registration regime under the Franchise Act, finding unregistered agreements to be null and void and ordering restitution to the franchisee, save where exceptional circumstances may justify withholding such relief. Finally, the courts have been prepared to pierce the corporate veil and find the director or shareholder of a franchisor personally liable for making restitution in certain situations.</p>",
+   "<p>These developments provide valuable guidance not only for franchisors and franchisees but also for lawyers involved in structuring commercial arrangements that may inadvertently fall within the scope of the Franchise Act.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>1.</strong></td><td><strong>Substance Continues to Prevail Over Form</strong></td></tr></tbody></table></div>",
+   "<p>The dominant theme emerging from the recent authorities is that the courts will not permit parties to avoid the Franchise Act merely by adopting different contractual labels. Whether an agreement is described as a licence, distributorship, collaboration agreement or business opportunity is not determinative. Instead, the court examines whether the arrangement satisfies the requirements of section 4 of the Franchise Act. These include the grant of a right to operate a business according to a business system determined by another party, the right to use intellectual property, continuing operational control, and payment of consideration.</p>",
+   "<p>The inquiry is therefore directed at commercial reality rather than contractual terminology. This approach is evident in <strong><em>WJ Legacy Sdn Bhd v Rins Holding Sdn Bhd</em></strong> [2026] MLJU 2220, <strong><em>Khor Yiap Seng (berniaga sebagai SD Pan Gourmet Resources) v Soo Geok Ki (berniaga sebagai Pan Ya Resources) &amp; Ors</em></strong> [2023] MLJU 752 and <strong><em>Janet Ooi Hui Ming v STC Management Sdn Bhd &amp; Anor</em></strong> [2020] MLJU 2603, and, where agreements described as licences were nevertheless held to be franchise agreements because they possessed all the statutory characteristics of a franchise.</p>",
+   "<p>The High Court in <strong><em>Dr HK Fong BrainBuilder Pte Ltd v SG-Maths Sdn Bhd &amp; Ors </em></strong>[2018] 11 MLJ 701 held that in determining whether an agreement cloaked as a license agreement was in fact an illegal unregistered franchise, the same approach taken in <strong><em>Barisan Tenaga Perancang (M) Sdn Bhd v Dr. Mansur bin Hussain &amp; Ors</em></strong> [2016]1 MLJU 1251 to determine whether an agreement was unenforceable under the MoneyLenders Act 1951, as set out below, could be adopted:</p>",
+   "<ol><li>Illegality need not be pleaded.</li><li>A party may raise an issue of illegality at any stage of the proceedings, even at appellate level.</li><li>External oral and documentary evidence can be admitted to contradict a contract on the ground of illegality.</li><li>There is no privilege attached to communication between a client and his solicitors where: (a) the legal communication was made in furtherance of any illegal purpose; or (b) the solicitor observed any fact which showed a crime or fraud had been committed since the commencement of the solicitor&rsquo;s employment.</li><li>The court has the discretion to lift and/or pierce the corporate veil.</li><li>The court is not bound by the label or description of the agreement in question and should go behind the agreement or transaction to determine the true nature of: (a) the agreement or transaction; and (b) the relationship between the parties.</li></ol>",
+   "<p>This illustrates the strict approach taken by the courts in uncovering a disguised franchise agreement.</p>",
+   "<p>Conversely, the High Court in <strong><em>Ha Chee Leng v Chin Yuen See</em></strong> [2025] MLJU 1354 demonstrated that the converse is equally true. Although the parties used terminology such as \"franchise\", \"franchisor\" and \"franchise fee\", the Court held that the arrangement remained a sale of distribution rights because there were no franchise system and no continuing operational control. This case illustrates that franchise terminology alone does not attract the operation of the Franchise Act; the statutory requirements must still be satisfied.</p>",
+   "<p>Collectively, these decisions reinforce the principle that substance prevails over form.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>2.</strong></td><td><strong>A Broader Understanding of \"Continuous Control\"</strong></td></tr></tbody></table></div>",
+   "<p>Another notable development is the courts' increasingly practical approach towards identifying a franchise system.</p>",
+   "<p>The Franchise Act requires the franchisor to possess the right to administer continuous control over the franchisee's business operations. Earlier discussions often focused on formal operations manuals or detailed standard operating procedures. The recent authorities demonstrate that the courts are prepared to adopt a far broader approach.</p>",
+   "<p>In <strong><em>WJ Legacy</em></strong>, the High Court held that a franchise system need not be embodied in a formal manual. Instead, the Court examined the practical controls exercised by the brand owner, including outlet design, mandatory sourcing of ingredients and equipment, approval of promotions, staff training, point-of-sale systems, inspections and operational policies. The question is whether viewed cumulatively, these controls reveal that the putative franchisee was operating inside a controlled system or business format rather than a genuinely independent licence, notwithstanding the absence of a comprehensive operations manual.</p>",
+   "<p>Similarly, in <strong><em>Janet Ooi</em></strong>, the Court concluded that the defendants exercised continuous operational control through school management manuals, teaching systems, branding requirements, inspections, reporting obligations, approval rights and ongoing supervision. The arrangement therefore extended well beyond a mere licence to use intellectual property.</p>",
+   "<p><strong><em>WJ Legacy</em></strong> and <strong><em>Janet Ooi</em></strong> suggest that the courts will evaluate the entire commercial relationship rather than searching for any single defining feature.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>3.</strong></td><td><strong>Registration Requirements Remain Strictly Enforced</strong></td></tr></tbody></table></div>",
+   "<p>The recent authorities also reaffirm that compliance with the registration regime under the Franchise Act is mandatory.</p>",
+   "<p>As far back as 2002, in <strong><em>SP Multitech Intelligent Homes Sdn Bhd v Home Sdn Bhd</em></strong> [2010] MLJU 1845, the High Court held that offering a franchise before registration and without complying with the statutory disclosure requirements rendered the agreement illegal and void, notwithstanding the parties had agreed to hold the agreement in escrow until registration was obtained.</p>",
+   "<p>Likewise, in <strong><em>Hasjay Group Sdn Bhd &amp; Anor v Eco Passions Sdn Bhd &amp; Ors</em></strong> [2022] MLJU 433, the Court rejected attempts to distinguish between franchisors and master franchisees for the purpose of avoiding registration obligations. Whether acting as a franchisor or master franchisee, the statutory registration requirements remained applicable before the franchise could be offered or operated in Malaysia.</p>",
+   "<p>In <strong><em>WJ Legacy </em></strong>the court upon finding that the arrangement was an unregistered franchise which was void and unenforceable, ordered restitution of not only the franchise fees and royalties paid under the agreement but also cost of uniforms and renovations. The court declined to order restitution of ingredient costs as the ingredients were consumed in the course of operating the business and the putative franchisee had derived benefit or value from their use.</p>",
+   "<p>In the case of <strong><em>Janet Ooi</em>, </strong>the court was prepared to pierce the corporate veil and find that the sole director and shareholder of the franchisor was personally liable to make restitution to the franchisee of the initial franchise fees, goods and services tax, sums paid for teaching materials, renovation of the premises (including fittings and installation costs), the purchase of story books, staff salary payments, and the total sum for various operational and capital expenses, including tenancy deposit, rental, utility bills, cleaning services, copier charges, and marketing/ advertising expenses.</p>",
+   "<p>These decisions reinforce that registration is a substantive statutory requirement rather than a procedural formality.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>4.</strong></td><td><strong>Restitution Turns on the Facts</strong></td></tr></tbody></table></div>",
+   "<p>One of the recurring consequences of an unregistered franchise agreement has been the grant of restitutionary relief. Malaysian courts have consistently ordered franchisors to refund franchise fees and other monies received under agreements held to be void for non-compliance with the Franchise Act, since as far back as 2002 in the <strong><em>SP Multitech case. </em></strong><em>M</em>ore recently <strong><em>WJ Legacy</em></strong>, <strong><em>Janet Ooi</em></strong> and <strong><em>Hasjay </em></strong>reflect the courts' willingness to restore franchisees to their pre-contract position where the franchisor has failed to comply with the statutory requirements.</p>",
+   "<p>Based on the facts of the case, the High Court in <strong><em>BrainBuilder </em></strong>declined to order restitution on, among others, the grounds of unjust enrichment as there was no evidence that the defendants had been unjustly enriched at the expense of the plaintiff.<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>The recent Court of Appeal decision in <strong><em>Cheah Yee Chen &amp; Ors v Safeway Solutions Sdn Bhd &amp; Ors</em></strong> (Appeal No: W-01(IPCv)(W)-278-06/2023) introduces an important qualification to the above line of authorities. Although the High Court ordered restitution after finding the franchise agreements void for non-registration<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>, the Court of Appeal set aside the restitutionary orders after concluding that the plaintiffs had proceeded with the transaction despite having had the opportunity to conduct due diligence and obtain legal advice regarding the deficiencies in the proposed venture. In those circumstances, the parties were held to be in pari delicto, and restitution was refused.</p>",
+   "<p>The significance of <strong><em>Safeway</em></strong> is not that it departs from the established principle that restitution will ordinarily follow where an unregistered franchise agreement is void. Rather, it demonstrates that restitution is not an inflexible consequence. The conduct and knowledge of the parties remain relevant, and a court may decline to grant restitution where the claimant knowingly participated in the illegality.</p>",
+   "<p>Read together with the <strong>Franchise (Amendment) Act 2020</strong> which came into force on 28 April 2022 and makes a franchisee&rsquo;s failure to register a franchise an offence (where previously only failure to register by franchisor was an offence), <strong><em>Safeway</em></strong> may signal a greater willingness to refuse restitution where both parties bear responsibility for non-registration. Future decisions may therefore be more likely to deny restitution where parties are <em>in pari delicto</em>, or equally at fault.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>5.</strong></td><td><strong>The Franchise Act Continues to Regulate the Ongoing Relationship</strong></td></tr></tbody></table></div>",
+   "<p>The recent authorities also confirm that the Franchise Act does not merely regulate the formation of franchise agreements but continues to govern the relationship throughout its duration.</p>",
+   "<p>In <strong><em>Top Leader Sdn Bhd v Revenue Expert Sdn Bhd</em></strong> [2026] MLJU 846, the High Court confirmed that a franchisor may rely directly upon statutory grounds of termination under section 31 of the Franchise Act even where those grounds are not expressly incorporated into the franchise agreement. The Court further held that contractual provisions inconsistent with the Act are unenforceable to that extent. The court referred to the previous Court of Appeal decision in <strong><em>Gerbang Alaf Restaurants Sdn Bhd v Chai Su Lin &amp; Anor</em> </strong>[2023] 8 CLJ 337 on the same point.</p>",
+   "<p><strong><em>TY Permanas Enterprise Sdn Bhd v Hot &amp; Roll Holdings Sdn Bhd</em></strong> [2026] MLJU 2241 similarly demonstrates the courts&rsquo; strict approach to renewal and termination provisions in franchise agreements. The decision is significant in two respects. First, the franchisor could not rely on the franchisee&rsquo;s non-compliance with renewal conditions as a ground for termination, as the Court found that grounds for termination must be clearly specified in the agreement. Secondly, the franchisor could not contend that the agreement had expired by effluxion of time merely because the franchisee had failed to comply with the renewal conditions. The franchisor had previously allowed renewals despite similar non-compliance and was therefore treated as having waived strict compliance with those requirements. The case underscores the importance for franchisors of enforcing renewal conditions consistently and strictly if they intend to rely on them.</p>",
+   "<p>These decisions reinforce the legislative policy that franchise relationships are subject to statutory safeguards extending beyond contract formation.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>6.</strong></td><td><strong>Practical Implications</strong></td></tr></tbody></table></div>",
+   "<p>Taken together, these decisions carry important practical implications. Businesses proposing licensing, distributorship or business-format arrangements should carefully assess whether the proposed structure satisfies the statutory definition of a franchise. Reliance on contractual labels alone provides no protection where the commercial substance of the arrangement falls within the Franchise Act. Equally, franchisors should ensure that registration and disclosure obligations are satisfied before offering or operating a franchise. Failure to do so may expose the arrangement to challenges on validity, restitutionary claims and regulatory sanctions.</p>",
+   "<p>For franchisees and investors, proper due diligence remains equally important. While the courts have frequently granted restitution where unregistered franchise agreements are held void, the decision in <strong><em>Safeway</em></strong> demonstrates that relief may not be available where a party knowingly proceeds despite being aware of the legal deficiencies. The introduction of the obligation under the Franchise (Amendment) Act 2020 which makes it an offence for a franchisee to not register the franchise may make it more difficult for franchisees to seek restitution in consequence of an unregistered franchise agreement.</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>7.</strong></td><td><strong>Conclusion</strong></td></tr></tbody></table></div>",
+   "<p>The recent Malaysian authorities reveal an increasingly coherent body of franchise jurisprudence founded upon substance rather than form. The courts have consistently rejected attempts to avoid the Franchise Act through contractual drafting, adopted a practical approach in identifying franchise systems, reaffirmed the mandatory nature of the statutory registration regime and clarified the principles governing restitution and termination.</p>",
+   "<p>The central lesson is straightforward: Whether an agreement is called a licence, distributorship, collaboration or franchise is ultimately of little consequence. What matters is the legal and commercial substance of the relationship. Where the statutory elements of a franchise are present, the Franchise Act 1998 will apply with all its attendant rights, obligations and consequences.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=alyshea-low-khye-lyn\">Leela Baskaran</a> (Partner) of the Intellectual Property Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The High Court also held that: (i) the franchise agreement and related agreements were void; (ii) the relief of unjust enrichment was not pleaded; and (iii) three of the requirements for recovery under the doctrine of unjust enrichment expounded by the Federal Court in <strong><em>Dream Property Sdn Bhd v Atlas Housing Sdn Bhd</em></strong> [2015] 2 MLJ 441 were not proven."
+   },
+   {
+    "n": 2,
+    "html": "The High Court decision is reported in [2023] CLJU 2551."
+   }
+  ]
+ },
+ "马来西亚特许经营法的最新发展-马来西亚法院继续审视协议实质-而非仅看表面标签": {
+  "slug": "马来西亚特许经营法的最新发展-马来西亚法院继续审视协议实质-而非仅看表面标签",
+  "title": "马来西亚特许经营法的最新发展：马来西亚法院继续审视协议实质，而非仅看表面标签",
+  "label": null,
+  "date": "2026-07-28",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>多年来，企业一直尝试将商业关系构建为许可、经销、合作或商业机会安排，并认为通过采用这些形式，可以避免受到《1998年特许经营法》（<strong>Franchise Act 1998</strong>）监管要求的约束。然而，近期马来西亚法院的判决显示，这种做法存在相当大的法律风险。法院越来越倾向于审查商业安排的实际商业性质，而非仅依据当事人所采用的合同名称或标签。</p>",
+   "<p>近年来逐渐形成的判例体系反映出数项重要发展。首先，法院持续强调，一项协议的法律性质取决于其实际赋予的权利及承担的义务，而非协议标题。其次，法院对于何谓&ldquo;特许经营体系&rdquo;采取了更广泛及更具实际性的理解。第三，近期判决进一步确认《特许经营法》下的登记制度具有强制性质，并认定未经登记的协议无效，同时命令向特许经营商返还相关款项，除非存在特殊情况足以拒绝该等救济。最后，在某些情况下，法院亦愿意揭开公司面纱并认定特许经营人的董事或股东须个人承担返还责任。</p>",
+   "<p>这些发展不仅为特许经营人及特许经营商提供重要指引，也为参与设计商业架构的律师提供参考，尤其是在商业安排可能无意间落入《特许经营法》适用范围的情况下。</p>",
+   "<h2>1. 实质重于形式</h2>",
+   "<p>近期判例所体现的主要原则是：法院不会允许当事人仅通过采用不同的合同名称或形式来规避《特许经营法》的适用。无论协议被称为许可协议、经销协议、合作协议或商业机会协议，其名称本身并非决定性因素。法院将审查有关安排是否符合《特许经营法》第4条所规定的要求。这包括授予经营一项业务的权利，而该业务须按照另一方所确定的商业体系经营, 授予使用知识产权的权利, 持续性的经营控制权以及支付相关费用或对价。</p>",
+   "<p>因此，法院关注的是商业现实，而非合同中的文字表述。这一审查方式可见于以下案件：<strong><em>WJ Legacy Sdn Bhd v Rins Holding Sdn Bhd</em></strong> [2026] MLJU 2220, <strong><em>Khor Yiap Seng (berniaga sebagai SD Pan Gourmet Resources) v Soo Geok Ki (berniaga sebagai Pan Ya Resources) &amp; Ors</em></strong> [2023] MLJU 752<em>, <strong>Janet Ooi Hui Ming v STC Management Sdn Bhd &amp; Anor</strong> </em>[2020] MLJU 2603， 在上述案件中，虽然相关协议被描述为许可协议，但由于其具备《特许经营法》规定的所有特征，法院仍认定该等协议实际上属于特许经营协议。</p>",
+   "<p>马来亚高等法院（High Court）在 <strong><em>Dr HK Fong BrainBuilder Pte Ltd v SG-Maths Sdn Bhd &amp; Ors</em></strong> [2018] 11 MLJ 701 一案中指出，在判断一份表面上属于许可协议的协议是否实际上构成非法的未登记特许经营协议时，可以采用 <strong><em>Barisan Tenaga Perancang (M) Sdn Bhd v Dr. Mansur bin Hussain &amp; Ors</em> </strong>[2016] 1 MLJU 1251 案中用于判断协议是否因违反《1951年放贷人法》（Moneylenders Act 1951）而无法执行的方法：</p>",
+   "<p>法院确认以下原则：</p>",
+   "<ul><li>非法性无需由当事人在诉状中提出。</li><li>任何一方可在诉讼程序的任何阶段提出非法性问题，包括上诉阶段。</li><li>法院可接受外部口头及书面证据，以基于非法理由推翻合同表面内容。</li><li>当律师与客户之间的沟通涉及以下情况时，不享有法律专业特权： <ul><li>该法律沟通是为了促进非法目的；或</li><li>律师在受聘期间发现显示犯罪或欺诈行为已经发生的事实。</li></ul></li><li>法院拥有揭开及／或刺破公司面纱的裁量权。</li><li>法院不受协议名称或描述的约束，而应进一步审查协议或交易背后的真实性质，包括： <ul><li>协议或交易本身的真实性质；以及</li><li>双方之间的关系。</li></ul></li></ul>",
+   "<p>这体现了法院在揭示被伪装的特许经营协议时所采取的严格审查态度。</p>",
+   "<p>相反，马来亚高等法院在 <strong><em>Ha Chee Leng v Chin Yuen See</em></strong> [2025] MLJU 1354 一案中则体现了同样原则的另一面。尽管双方在协议中使用了&ldquo;特许经营&rdquo;、&ldquo;特许人&rdquo;及&ldquo;特许经营费&rdquo; 等术语，法院仍裁定该安排实质上仍属于分销权销售，因为双方之间并不存在特许经营体系，也不存在持续性的运营控制。该案件说明，仅使用特许经营相关术语，并不会自动导致《特许经营法》的适用；相关法定要求仍必须得到满足。</p>",
+   "<p>综合来看，这些判决进一步确认了一个核心原则，即在法律审查中，应以交易实质为准，而非仅依据其形式或名称。</p>",
+   "<h2>2. 对&ldquo;持续控制&rdquo; 的更广泛理解</h2>",
+   "<p>另一个值得注意的发展是，法院在认定是否存在特许经营体系方面，逐渐采取更具实际性的审查方式。《特许经营法》要求特许经营人拥有对特许经营商业务经营实施持续管理及控制的权利。过去，相关讨论通常集中于正式的经营手册或详细的标准操作程序。然而，近期判例显示，法院对于&ldquo;持续控制&rdquo;的理解已采取更广泛的方法。</p>",
+   "<p>在 <strong><em>WJ Legacy</em></strong> 一案中，高等法院认为，特许经营体系并不一定必须以正式经营手册形式体现。</p>",
+   "<p>法院转而审查品牌所有人实际实施的经营控制，包括：门店设计, 强制采购指定原材料及设, 营销活动批准, 员工培训, 销售点系统, 检查制度以及营运政策。 法院认为，关键问题在于综合考虑所有控制措施后，是否显示所谓的特许经营商实际上是在一个受控制的经营体系或商业模式内经营，而非作为真正独立的许可使用者经营。即使不存在完整的经营手册，只要实际存在上述控制因素，相关安排仍可能被认定为特许经营关系。</p>",
+   "<p>同样，在 <strong><em>Janet Ooi</em></strong> 一案中，法院认为，被告通过以下方式实施持续经营控制: 学校管理手册, 教学体系, 品牌使用要求, 检查制度, 报告义务, 批准权以及持续监督。 因此，该安排明显超越单纯授予知识产权使用权的许可关系。</p>",
+   "<p><strong><em>WJ Legacy</em></strong> 及 <strong><em>Janet Ooi</em></strong> 两案显示，法院将审查整个商业关系，而不是寻找某一个单独决定性的因素。</p>",
+   "<h2>3. 登记要求继续受到严格执行</h2>",
+   "<p>近期判例进一步确认，《特许经营法》下的登记制度属于强制性要求。</p>",
+   "<p>早在2002年相关原则已在 <strong><em>SP Multitech Intelligent Homes Sdn Bhd v Home Sdn Bhd</em> </strong>[2010] MLJU 1845 案中确立。高等法院认为，在未完成登记并未遵守法定披露要求之前提供特许经营，将导致相关协议属于非法及无效协议。即使双方已经约定，在取得登记之前将协议置于托管状态也不会改变该安排违反法定要求的性质。</p>",
+   "<p>同样，在 <strong><em>Hasjay Group Sdn Bhd &amp; Anor v Eco Passions Sdn Bhd &amp; Ors</em></strong> [2022] MLJU 433 案中，法院拒绝接受通过区分&ldquo;特许经营人&rdquo;与&ldquo;主特许经营商&rdquo;来规避登记义务的做法。法院认为，无论当事方是以特许人的身份，还是以主特许经营人的身份行事，在马来西亚提供或经营特许经营业务之前，均必须遵守相关法定注册要求。</p>",
+   "<p>在 <strong><em>WJ Legacy</em></strong> 一案中，法院认定双方之间的安排属于未经注册的特许经营，而该安排无效且不可执行。因此，法院下令返还根据该协议支付的特许经营费及特许权使用费，同时也包括制服费用及装修费用。然而，对于原料成本的返还请求，法院不予支持，因为相关原料已在经营业务过程中被消耗，而所谓的特许经营方已通过使用这些原料获得相应的利益或价值。</p>",
+   "<p>在 <strong><em>Janet Ooi</em></strong> 一案中，法院愿意刺破了公司面纱，并裁定特许人的唯一董事及股东须个人承担向特许经营商返还相关款项的责任。可返还的项目包括初始特许经营费、商品及服务税、支付予教学材料的费用、场所装修费用（包括装修配件及安装费用）、购买故事书的费用、员工薪资，以及各种营运及资本开支的总额，包括租赁押金、租金、水电费、清洁服务费、复印费用及市场推广/广告费用。</p>",
+   "<h2>4. 返还救济取决于案件事实</h2>",
+   "<p>未经登记的特许经营协议所产生的其中一个常见后果，是法院给予返还性救济。自2002年的 <strong><em>SP Multitech</em></strong> 案以来，马来西亚法院一直倾向于要求特许经营人返还因违反《特许经营法》而被认定无效的协议项下所收取的特许经营费用及其他款项。近期的 <strong><em>WJ Legacy</em></strong><em>、<strong>Janet Ooi</strong></em> 及 <strong>Ha<em>sjay</em></strong> 案进一步反映，若特许经营人未遵守法定要求，法院愿意使特许经营商恢复至订立协议之前的状态。</p>",
+   "<p>根据该案件的事实，马来西亚高等法院在 <strong><em>BrainBuilder</em></strong> 案中拒绝基于不当得利等理由下令返还救济，其中一个原因是没有证据证明被告因原告的损失而获得了不当利益<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>。</p>",
+   "<p>最近上诉法院在 <strong><em>Cheah Yee Chen &amp; Ors v Safeway Solutions Sdn Bhd &amp; Ors</em></strong>（<em>上</em>诉编号：W-01(IPCv)(W)-278-06/2023） 一案中的判决，为上述一系列判例确立的原则引入了一个重要的限制。虽然高等法院在认定相关特许经营协议因未登记而无效后<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>，下令返还救济，但上诉法院认为，原告在有机会进行尽职调查并就拟议商业项目中的缺陷寻求法律意见的情况下，仍选择继续进行交易。因此，法院认定双方属于 <em>in pari delicto</em>（双方均有过错／处于同等过错地位） 的情况，并拒绝给予返还救济。</p>",
+   "<p><strong><em>Safeway</em></strong> 案的重要意义并不在于其偏离了既定原则 - 即当未登记的特许经营协议无效时，返还救济通常应随之产生。相反，该案表明，返还救济并非一种绝对或自动适用的法律后果。双方当事人的行为及知情程度仍然具有相关性, 当索赔方明知并参与违法行为时，法院可以拒绝给予返还救济。</p>",
+   "<p>结合于 2022 年 4 月 28 日生效的《2020年特许经营（修订）法》（<strong>Franchise (Amendment) Act 2020</strong>）来看，该法规定特许经营商未进行登记亦构成犯罪（此前仅规定特许人未登记属违法行为），<strong><em>Safeway</em></strong> 案可能显示法院在双方均需对未登记行为承担责任的情况下，更倾向于拒绝给予返还救济。因此，未来的判决可能更倾向于在双方属于 <em>in pari delicto</em>（双方同等过错） 或均负有责任的情况下，拒绝返还请求。</p>",
+   "<h2>5. 《特许经营法》持续规范特许经营关系</h2>",
+   "<p>近期判例亦确认，《特许经营法》不仅规范特许经营协议的成立阶段，同时持续规范整个特许经营关系期间的行为。</p>",
+   "<p>在 <strong><em>Top Leader Sdn Bhd v Revenue Expert Sdn Bhd</em></strong> [2026] MLJU 846 案中，高等法院确认，即使特许经营协议没有明确列入相关条款，特许经营人仍可直接依据《特许经营法》第31条规定的法定终止理由解除协议。 法院进一步认为，与《特许经营法》不一致的合同条款，在相关范围内不可执行。 法院亦引用了上诉法院此前在 <strong><em>Gerbang Alaf Restaurants Sdn Bhd v Chai Su Lin &amp; Anor </em></strong>[2023] 8 CLJ 337 案件中的相同原则。</p>",
+   "<p>同样，在<strong><em>TY Permanas Enterprise Sdn Bhd v Hot &amp; Roll Holdings Sdn Bhd</em></strong> [2026] MLJU 2241案中，法院展现了其对于特许经营协议续约及终止条款的严格态度。该判决具有两个重要意义。第一, 特许经营人不能仅依赖特许经营商未遵守续约条件作为终止理由。 法院认为，终止理由必须在协议中明确列明。 第二, 特许经营人不能仅因为特许经营商未符合续约条件，便主张协议已因期限届满而终止。原因在于, 特许经营人过去曾在类似情况下允许续约，因此法院认为特许经营人已经放弃严格要求遵守相关条件。该案件提醒特许经营人, 若希望未来依赖续约条件，必须持续且严格执行相关要求。</p>",
+   "<p>这些判决进一步确认立法政策，特许经营关系受到超越合同成立阶段的法定保障机制监管。</p>",
+   "<h2>6. 实际影响</h2>",
+   "<p>综合来看，这些判决具有重要的实际影响。拟进行许可、分销或商业模式安排的企业，应谨慎评估拟议的商业结构是否符合《特许经营法》对&ldquo;特许经营&rdquo;的法定定义。如果该商业安排的实质内容属于《特许经营法》所规管的范围， 仅依靠合同中的名称或标签并不能提供保护。同样，特许经营人应确保在提供或经营特许经营业务之前，已履行注册及信息披露等法律义务。未能遵守这些要求，可能导致相关安排的有效性受到质疑，并可能面临返还救济请求的挑战以及监管处罚。</p>",
+   "<p>对于特许经营受许商和投资者而言，进行适当的尽职调查同样至关重要。虽然法院在认定未注册的特许经营协议无效时，通常会准许返还救济，但 <strong><em>Safeway</em> 案</strong> 显示，如果一方明知存在法律缺陷，仍选择继续进行相关安排，则可能无法获得救济。2020年《特许经营（修订）法》新增规定，规定特许经营受许商未注册特许经营属于犯罪行为，这可能进一步增加受许商在未注册特许经营协议下寻求返还救济的难度。</p>",
+   "<h2>7. 结论</h2>",
+   "<p>近期马来西亚的相关判例显示，特许经营法律领域正在逐渐形成一个更加一致的司法体系，其核心原则在于重视商业实质，而非表面形式。法院一贯拒绝当事人通过合同设计来规避《特许经营法》的适用，同时采取更实际的方式来判断是否存在特许经营体系，并再次确认法定注册制度的强制性质，以及进一步明确有关返还救济及终止权的法律原则。</p>",
+   "<p>其中最重要的原则十分明确：无论一份协议被称为许可协议、分销协议、合作协议或特许经营协议，其名称最终并不具有决定性意义。真正重要的是双方关系的法律性质及商业实质。</p>",
+   "<p>如果一项商业安排具备法律规定的特许经营要素，《1998年特许经营法》将适用于该安排，并产生相应的权利、义务及法律后果。</p>",
+   "<p>作者：<a href=\"profile.html?p=leela-devi-baskaran\">Leela Baskaran</a>（合伙人）Skrine 知识产权业务部门</p>",
+   "<p>由郑芳君律师<a href=\"mailto:thk@skrine.com\">thk@skrine.com</a>翻译</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "高等法院还裁定：（i）特许经营协议及相关协议无效；（ii）原告并未提出基于不当得利的救济请求；以及（iii）联邦法院在 <strong><em>Dream Property Sdn Bhd v Atlas Housing Sdn Bhd</em></strong> [2015] 2 MLJ 441 一案中所阐述的不当得利原则下，追回款项所需的三个条件均未获证明。"
+   },
+   {
+    "n": 2,
+    "html": "高等法院的判决收录于[2023] CLJU 2551。 <em>本文/警示仅提供一般性信息，不构成法律意见或法律观点的表达，亦不应作为依据使用。如需进一步资讯，请联系 skrine@skrine.com。</em>"
+   }
+  ]
+ },
+ "the-floral-fray-louis-vuitton-v-molly-tea": {
+  "slug": "the-floral-fray-louis-vuitton-v-molly-tea",
+  "title": "The Floral Fray: Louis Vuitton v. Molly Tea",
+  "label": null,
+  "date": "2026-07-27",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property",
+  "authors": [
+   {
+    "name": "Alyshea Low",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<h2>A Century-Old Monogram Meets Modern Tea</h2>",
+   "<p>The dispute centres on a small but commercially formidable visual asset: the four-petal flower motif from Louis Vuitton Malletier (Louis Vuitton)&rsquo;s iconic Monogram pattern. Introduced in 1896, the Monogram is a global shorthand for luxury, combining the interlocking \"LV\" initials with specific floral devices. In China, Louis Vuitton holds multiple registered trademarks for these motifs, including seven configurations of the four-petal flower.</p>",
+   "<p>Shenzhen Molly Tea Catering Management Co., Ltd. (Molly Tea) is a Shenzhen beverage chain built around jasmine tea. Its English name plays on &ldquo;mòlì&rdquo; (茉莉), the Chinese word for jasmine. As the brand scaled rapidly, it adopted a four-petal floral sign as the centrepiece of its visual identity, splashing it across storefronts, cups, and digital campaigns.</p>",
+   "<p>The conflict was foreshadowed at the Registry: Molly Tea&rsquo;s the floral device was refused by the China National Intellectual Property Administration (CNIPA), with prior registered marks, including two registered by Louis Vuitton, cited as obstacles<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>. Despite this, Molly Tea continued its use, leading Louis Vuitton to file a trademark infringement suit in the Suzhou Intermediate People&rsquo;s Court.</p>",
+   "<h2>Clash of the Quatrefoils: Signature vs. Decoration</h2>",
+   "<p>Louis Vuitton&rsquo;s position was that Molly Tea had adopted the distinctive visual features of its protected flower marks and used them as branding, not background decoration. It also relied on Molly Tea&rsquo;s failed trademark applications to argue that the tea chain knew of the earlier rights and nevertheless continued using the sign.</p>",
+   "<p>Molly Tea&rsquo;s answer was that its floral sign was tied to its jasmine-tea concept, that floral motifs are common design elements, and that consumers would not confuse a tea chain with a luxury fashion house. In substance, it sought to frame the sign as descriptive or decorative rather than as an indicator of Louis Vuitton.</p>",
+   "<h2>The Multi-Million Yuan Lesson</h2>",
+   "<p>On 2 July 2026, the Suzhou Intermediate People&rsquo;s Court found for Louis Vuitton. It held that Molly Tea had infringed seven registered four-petal flower marks and ordered Molly Tea to stop the infringing acts, pay RMB 10.3 million (approximately RM6.2 million) to Louis Vuitton, and publish statements on their principal social media channels to eliminate the reputational effects of the infringement.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> The court also ordered a co-defendant, Dongxia Beverage Shop, to be jointly and severally liable with Molly Tea, subject to a limit of RMB100,000.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>The court accepted that four-petal floral motifs are not new and have appeared in both traditional culture and modern design. That did not end the matter. The court treated Louis Vuitton&rsquo;s marks as specific stylised signs, not as a claim to all four-petal flowers. Through longstanding use and market recognition, the registered devices had acquired distinctiveness as Louis Vuitton brand identifiers.</p>",
+   "<p>The court also focused on how the sign functioned in the market. A sign may still be trademark use even if it has decorative appeal, provided consumers recognise it as indicating commercial origin. The court considered that modern brand collaborations can blur sector boundaries, making it plausible that consumers might perceive a licensing, collaboration or other commercial connection between the parties.</p>",
+   "<p>According to reports<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>, Molly Tea has publicly indicated its intention to appeal the decision.</p>",
+   "<h2>The Malaysian Perspective</h2>",
+   "<p>Malaysia is registration-centric, but the analysis does not begin and end with filing dates. Prior use, passing off, opposition, invalidation and well-known mark arguments may all affect the outcome. While registration remains the primary shield, the Trademarks Act 2019 and Malaysian common law recognize first use, history and reputation, not just its filing date.</p>",
+   "<p>Here, the analysis moves beyond a simple race to the registry. Courts weigh the protectable distinctiveness of an earlier motif against the overall impression of the later sign, viewed through the lens of a consumer's \"imperfect recollection.\" Malaysian courts would likely focus on the overall impression of the signs, the distinctiveness of the earlier mark, and the likelihood of confusion or connection. If a Malaysian shopper sees a four-petal flower on a cup of tea and is left wondering whether a luxury fashion house has licensed, sponsored or collaborated with the beverage brand, that may support an argument on likelihood of confusion or perceived commercial connection.</p>",
+   "<p>This protection expands under the Trademarks Act 2019, which broadly defines a \"sign\" to include devices, shapes of goods, and packaging features. Furthermore, section 76(2) which provides for protection of well-known trademarks is an important tool which allows well-known brands to pursue infringement even on dissimilar goods if the unauthorized use would indicate a connection between those goods or services and the proprietor, and is likely to damage the proprietor&rsquo;s interests.</p>",
+   "<h2>Strategic Roadmap for Brand Owners</h2>",
+   "<p>Navigating the balance between the Trademarks Act 2019 and common law requires a proactive asset-management strategy. The following serves as a non-exhaustive operational guide to enhance overall brand protection and strengthen market enforcement:</p>",
+   "<ol><li><strong>Audit Your \"Visual DNA\".</strong> Identify not only names, but also logos, motifs, patterns, packaging, store features and recurring visual elements that customers may recognise.</li><li><strong>File beyond the composite logo.</strong> If a device, pattern or motif has independent commercial value, consider filing it separately rather than only as part of a full brand lock-up.</li><li><strong>Clear the look, not just the name.</strong> Look beyond phonetic similarities in trademark text. Ensure your clearance protocols rigorously evaluate visual and conceptual similarities, particularly on packaging, digital storefronts, apps, uniforms, and marketing collateral.</li><li><strong>Exercise caution with &ldquo;inspired by&rdquo; branding.</strong> Recognize that cultural, traditional, or artistic inspiration does not insulate a brand from infringement. If the \"overall impression\" mimics a competitor&rsquo;s distinctive sign, there may be a risk of infringement.</li><li><strong>Document reputation evidence.</strong> Maintain a centralized repository of localized evidence&mdash;such as sales revenue, advertising expenditure, local press coverage, social media metrics, and market surveys. This may become useful to satisfy the strict evidential thresholds required for well-known mark status.</li><li><strong>Monitor adjacent markets.</strong> Expand brand watch services beyond identical goods or services. Actively monitor complementary industries where local consumers may easily assume a licensing, sponsorship, joint venture, or brand extension arrangement.</li><li><strong>Escalate proportionately.</strong> Deploy a tiered enforcement strategy matching the commercial risk. Utilize platform takedowns, Trademark Registry oppositions, and Letters of Demand, or leverage enforcement actions alongside civil litigation. Acting promptly may neutralize defence claims of delay, laches, or acquiescence.</li></ol>",
+   "<p><em>* At the time of writing, the full written judgment of the Suzhou Intermediate People&rsquo;s Court has not been made publicly available. The account above is therefore based primarily on reputable media reports, commentary and publicly circulated extracts of the decision.</em></p>",
+   "<p><em>Article by <a href=\"profile.html?p=alyshea-low-khye-lyn\">Alyshea Low</a> (Partner) of the Intellectual Property Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<u><a href=\"https://www.chinaiplawupdate.com/2026/07/louis-vuitton-scores-10-million-rmb-in-trademark-infringement-dispute-against-molly-tea/\" target=\"_blank\" rel=\"noopener\">https://www.chinaiplawupdate.com/2026/07/louis-vuitton-scores-10-million-rmb-in-trademark-infringement-dispute-against-molly-tea/</a></u>"
+   },
+   {
+    "n": 2,
+    "html": "<u><a href=\"https://www.ciplawyer.com/articles/159256.html\" target=\"_blank\" rel=\"noopener\">https://www.ciplawyer.com/articles/159256.html</a></u>"
+   },
+   {
+    "n": 3,
+    "html": "<u><a href=\"https://www.ciplawyer.com/articles/159256.html\" target=\"_blank\" rel=\"noopener\">https://www.ciplawyer.com/articles/159256.html</a></u>"
+   },
+   {
+    "n": 4,
+    "html": "<u><a href=\"https://www.straitstimes.com/asia/east-asia/chinese-court-orders-molly-tea-to-pay-louis-vuitton-2m-for-trademark-infringement-over-logo\" target=\"_blank\" rel=\"noopener\">https://www.straitstimes.com/asia/east-asia/chinese-court-orders-molly-tea-to-pay-louis-vuitton-2m-for-trademark-infringement-over-logo</a><a href=\"https://www.straitstimes.com/asia/east-asia/chinese-court-orders-molly-tea-to-pay-louis-vuitton-2m-for-trademark-infringement-over-logo\" target=\"_blank\" rel=\"noopener\">; </a><a href=\"https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/04/chinese-court-orders-molly-tea-to-pay-louis-vuitton-us15mil-for-trademark-infringement-over-logo\" target=\"_blank\" rel=\"noopener\">https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/04/chinese-court-orders-molly-tea-to-pay-louis-vuitton-us15mil-for-trademark-infringement-over-logo</a></u>"
+   }
+  ]
+ },
+ "花卉图案之争-路易威登诉茉莉奶茶": {
+  "slug": "花卉图案之争-路易威登诉茉莉奶茶",
+  "title": "花卉图案之争：路易威登诉茉莉奶茶",
+  "label": null,
+  "date": "2026-07-27",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>百年经典Monogram遇上现代茶饮品牌</h2>",
+   "<p>本案争议围绕一个规模虽小但商业价值极高的视觉资产：路易威登马利蒂耶公司（Louis Vuitton Malletier，下称&ldquo;路易威登&rdquo;）标志性Monogram图案中的四瓣花图案。Monogram图案于1896年推出，现已成为全球奢侈品的象征，其设计结合交织的&ldquo;LV&rdquo;字母标识及特定花卉图案元素。在中国，路易威登针对这些图案持有多项注册商标，其中包括七种不同构成的四瓣花图案。</p>",
+   "<p>深圳茉莉茶餐饮管理有限公司（Shenzhen Molly Tea Catering Management Co., Ltd.，下称&ldquo;茉莉茶&rdquo;）是一家以茉莉花茶为核心产品的深圳茶饮连锁品牌。其英文名称源自&ldquo;mòlì&rdquo;（茉莉）一词，即中文中的&ldquo;jasmine&rdquo;（茉莉）。随着品牌迅速扩张，茉莉茶采用四瓣花图案作为其视觉识别系统的核心元素，并广泛应用于门店招牌、饮品杯具及数字营销活动中。</p>",
+   "<p>双方冲突早在商标注册阶段已有迹象：茉莉茶提交的花卉图形商标申请被中国国家知识产权局驳回，其中包括路易威登在内的在先注册商标被列为阻碍因素¹。尽管如此，茉莉茶仍继续使用该图案，最终促使路易威登向苏州市中级人民法院提起商标侵权诉讼。</p>",
+   "<h2>四瓣花图案之争：品牌标识还是装饰元素</h2>",
+   "<p>路易威登主张，茉莉茶采用了其受保护花卉商标所具有的显著视觉特征，并将该图案用于品牌识别，而非单纯作为背景装饰使用。路易威登亦援引茉莉茶此前商标申请失败的事实，主张茉莉茶已知悉相关在先权利，却仍继续使用该标识。</p>",
+   "<p>茉莉茶则回应称，其花卉图案与茉莉花茶理念紧密相关，花卉元素属于常见设计元素，消费者不会将一家茶饮品牌与奢侈时装品牌混淆。从本质上看，茉莉茶试图将该图案界定为描述性或装饰性元素，而非用于识别路易威登来源的商业标识。</p>",
+   "<h2>数千万元人民币的教训</h2>",
+   "<p>2026年7月2日，苏州市中级人民法院支持路易威登的诉讼请求。法院认定，茉莉茶侵犯了路易威登七项注册四瓣花图案商标权，并责令茉莉茶停止侵权行为，向路易威登赔偿人民币1,030万元（约合620万马币），同时要求其在主要社交媒体平台发布声明，以消除侵权行为造成的商誉影响²。法院亦判令共同被告东霞饮品店与茉莉茶承担连带责任，但责任金额以人民币10万元为限³。</p>",
+   "<p>法院认可四瓣花图案本身并非新颖元素，其既存在于传统文化中，也广泛出现于现代设计领域。然而，这并不意味着案件可以就此结束。法院认为，路易威登所保护的是经过特定设计处理的具体标识，而非对所有四瓣花图案主张权利。通过长期使用及市场认可，这些注册图案已获得显著性，并成为消费者识别路易威登品牌来源的重要标志。</p>",
+   "<p>法院亦重点分析了该标识在市场中的实际功能。即使某一标识具有装饰性，只要消费者仍会将其理解为指示商业来源的标志，该使用仍可能构成商标性使用。法院认为，现代品牌合作模式可能模糊不同产业之间的界限，因此消费者认为双方之间存在授权、联名合作或其他商业联系，并非不合理。</p>",
+   "<p>据报道⁴，茉莉茶已公开表示有意对该判决提出上诉。</p>",
+   "<h2>马来西亚视角</h2>",
+   "<p>马来西亚的商标制度以注册为核心，但相关分析并非始于申请日，也不止于申请日。此前使用、假冒诉讼异议、无效宣告以及驰名商标保护等因素，均可能影响最终结果。虽然注册仍是最主要的保护手段，《2019年商标法》（Trademarks Act 2019）及马来西亚普通法亦认可首次使用、发展历史及商业声誉的重要性，而不仅仅取决于申请日期。</p>",
+   "<p>本案分析已超越简单的&ldquo;谁先申请谁获胜&rdquo;的逻辑。法院需要衡量在先图案是否具有可保护的显著性，以及后续标识在消费者&ldquo;非完美记忆&rdquo; 视角下所产生的整体印象。马来西亚法院可能会重点关注标识整体印象、在先商标的显著性，以及消费者混淆或产生商业联系的可能性。</p>",
+   "<p>如果一名马来西亚消费者看到茶饮杯上的四瓣花图案，并因此产生疑问，认为该茶饮品牌是否获得某奢侈时装品牌授权、赞助或合作，这可能支持关于混淆可能性或消费者认为存在商业联系的论点。</p>",
+   "<p>根据《2019年商标法》，这一保护范围进一步扩大。该法对&ldquo;标识&rdquo;的定义较为广泛，包括图形、商品形状以及包装特征。此外，第76(2)条关于驰名商标保护的规定，是一项重要工具，使知名品牌即使面对不同类别商品，也可以在未经授权的使用会导致消费者认为相关商品或服务与权利人存在联系，并可能损害权利人利益时，寻求侵权救济。</p>",
+   "<h2>品牌所有人的战略路线图</h2>",
+   "<p>在《2019年商标法》与普通法保护之间取得平衡，需要采取积极主动的品牌资产管理策略。以下建议并非穷尽，但可作为提升整体品牌保护及加强市场执法的操作指南：</p>",
+   "<ol><li><strong>盘点您的&ldquo;视觉DNA&rdquo;。</strong>找出不仅是品牌名称，还包括标志、设计元素、图案、包装、店铺特色以及其他消费者可能辨识并与您品牌联系起来的重复出现的视觉元素。</li><li><strong>不要只注册组合标志。</strong>如果某一图形、纹样或图案本身具有独立商业价值，应考虑单独申请注册，而不仅作为完整品牌组合的一部分进行保护。</li><li><strong>审查整体视觉设计，而不仅是名称。</strong>商标审查不应仅关注文字读音相似性。企业应确保清权流程严格评估视觉及概念上的相似性，尤其是在包装、数字商店、应用程序、制服及营销材料方面。</li><li><strong>谨慎处理&ldquo;受启发于&rdquo;式品牌设计。</strong>文化、传统或艺术灵感并不会使品牌自动免于侵权风险。如果整体印象模仿竞争者具有显著性的标识，仍可能构成侵权风险。</li><li><strong>保存品牌声誉证据。</strong>建立集中管理的本地化证据库，例如销售收入、广告投入、本地媒体报道、社交媒体数据及市场调查结果。这些资料可能有助于满足驰名商标认定所要求的严格证据标准。</li><li><strong>监控相邻市场。</strong>品牌监测服务不应局限于相同商品或服务类别。企业应主动关注消费者容易认为存在授权、赞助、合资合作或品牌延伸关系的相关行业。</li><li><strong>采取分级执法策略。</strong>根据商业风险制定分层次的维权方案，包括平台下架请求、向商标注册机构提出异议、发出律师函，或结合民事诉讼采取执法行动。及时行动有助于避免对方提出延迟、怠于行使权利或默示同意等抗辩。</li></ol>",
+   "<p>* <em>撰写本文时，苏州市中级人民法院的完整书面判决尚未公开。因此，以上内容主要依据可信媒体报道、评论文章及公开流传的判决摘要整理。</em></p>",
+   "<p><em>本文作者：Skrine知识产权业务部门合伙人<a href=\"profile.html?p=alyshea-low-khye-lyn\">Alyshea Low</a>。</em></p>",
+   "<p><em>由<a href=\"profile.html?p=teh-hong-koon\">郑芳君</a>律师<a href=\"mailto:thk@skrine.com\">thk@skrine.com</a>翻译</em></p>",
+   "<ol><li><a href=\"https://www.chinaiplawupdate.com/2026/07/louis-vuitton-scores-10-million-rmb-in-trademark-infringement-dispute-against-molly-tea/\" target=\"_blank\" rel=\"noopener\">https://www.chinaiplawupdate.com/2026/07/louis-vuitton-scores-10-million-rmb-in-trademark-infringement-dispute-against-molly-tea/</a></li><li><a href=\"https://www.ciplawyer.com/articles/159256.html\" target=\"_blank\" rel=\"noopener\">https://www.ciplawyer.com/articles/159256.html</a></li><li><a href=\"https://www.ciplawyer.com/articles/159256.html\" target=\"_blank\" rel=\"noopener\">https://www.ciplawyer.com/articles/159256.html</a></li><li><a href=\"https://www.straitstimes.com/asia/east-asia/chinese-court-orders-molly-tea-to-pay-louis-vuitton-2m-for-trademark-infringement-over-logo；\" target=\"_blank\" rel=\"noopener\">https://www.straitstimes.com/asia/east-asia/chinese-court-orders-molly-tea-to-pay-louis-vuitton-2m-for-trademark-infringement-over-logo；</a> <a href=\"https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/04/chinese-court-orders-molly-tea-to-pay-louis-vuitton-us15mil-for-trademark-infringement-over-logo\" target=\"_blank\" rel=\"noopener\">https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/04/chinese-court-orders-molly-tea-to-pay-louis-vuitton-us15mil-for-trademark-infringement-over-logo</a></li></ol>",
+   "<p>本文/法律提示仅包含一般性信息，并不构成法律意见或法律观点表达，亦不应作为法律依据。如需进一步信息，请联系 <a href=\"mailto:skrine@skrine.com\">skrine@skrine.com</a>。</p>"
+  ],
+  "notes": []
+ },
+ "cross-class-cram-downs-in-schemes-of-arrangement-a-fine-line-between-fairness-and-abuse": {
+  "slug": "cross-class-cram-downs-in-schemes-of-arrangement-a-fine-line-between-fairness-and-abuse",
+  "title": "Cross-class cram downs in schemes of arrangement – a fine line between fairness and abuse",
+  "label": null,
+  "date": "2026-07-23",
+  "topic": "Restructuring & Insolvency",
+  "practice": "Restructuring and Insolvency",
+  "authors": [
+   {
+    "name": "Brenda Chan",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>The decision in <strong>KL Petrogas Sdn Bhd v SA Puncak Management Sdn Bhd </strong>[2026] MLJU 1663 marks a significant milestone in Malaysian insolvency jurisprudence regarding the cross-class cram down mechanism introduced under section 368D of the Companies Act 2016<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (\"<strong>CA 2016</strong>\"). The dispute in this case centred on a perennial problem in corporate restructuring by schemes of arrangement: the statutory veto held by a single large creditor who, by holding more than 25% of the debt in a class, can effectively block a scheme of arrangement under section 366 of CA 2016.</p>",
+   "<p>This case note explores the bold strategy taken by an applicant to isolate a hostile creditor into a separate class to \"cram down\" their dissent, the court&rsquo;s reasoning in balancing corporate rescue objectives against the protection of creditor rights, and its adoption of the fairness test for cross-class cram downs.</p>",
+   "<h2>BACKGROUND FACTS</h2>",
+   "<p>The Applicant, KL Petrogas Sdn Bhd (\"<strong>KL Petrogas</strong>\"), is an oil and gas service provider holding a Petronas SWEC Licence. One of its ongoing projects was a subcontract awarded by Technip MMHE JV (&ldquo;<strong>TMJV</strong>&rdquo;) to KL Petrogas for baseline survey works under the Kasawari Gas Development Project (&ldquo;<strong>Kasawari Sub-Contract</strong>&rdquo;). In order to finance the Kasawari Sub-Contract, KL Petrogas had obtained various Islamic-based facilities from the Respondent, SA Puncak Management Sdn Bhd (\"<strong>SA Puncak</strong>\") which exceeded RM22 million (&ldquo;<strong>SA Puncak Facilities</strong>&rdquo;).</p>",
+   "<p>KL Petrogas became insolvent. On 25 January 2025, SA Puncak terminated the SA Facilities and appointed Receivers and Managers (\"<strong>R&amp;Ms</strong>\") over KL Petrogas on 28 March 2025 pursuant to a Debenture executed by KL Petrogas in favour of SA Puncak as security for the SA Puncak Facilities. This led to TMJV terminating the Kasawari Sub-Contract relying on<em> inter alia</em> cross-default by the appointment of the R&amp;Ms over KL Petrogas. KL Petrogas alleged that the appointment of the R&amp;Ms had prevented it from continuing work on the Kasawari Sub-Contract and crippled its business.</p>",
+   "<h2>The Illegality Suit (Suit 787)</h2>",
+   "<p>KL Petrogas challenged the SA Facilities in Suit No. WA-22M-787-05/2025 (&ldquo;<strong>Suit 787</strong>&rdquo;) for being illegal moneylending transactions disguised as Islamic factoring. SA Puncak filed a counterclaim in the same suit for outstanding sums under the SA Puncak Facilities together with &lsquo;interest&rsquo; charges.</p>",
+   "<p>The High Court, inter alia, determined Suit 787 in favour of KL Petrogas and declared the agreements underlying the SA Puncak Facilities to be unenforceable under section 15 of the Moneylenders Act 1951. However, the High Court also ordered restitution of the principal sum of approximately RM9.4 million to SA Puncak (&ldquo;<strong>Suit 787 Judgment</strong>&rdquo;). Crucially, the High Court found the Debenture securing the debt to be void, thus rendering SA Puncak an unsecured creditor.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<h2>The Restructuring Conflict: Scheme 1</h2>",
+   "<p>Meanwhile in July 2025, KL Petrogas filed an application under section 366 of CA 2016 for liberty to convene a meeting of its creditors for the purposes of considering and approving a scheme of arrangement between KL Petrogas and its scheme creditors.</p>",
+   "<p>Under the proposed scheme of arrangement, KL Petrogas proposed to repay all unsecured creditors in full over two years using future project cashflows (&ldquo;<strong>Scheme 1</strong>&rdquo;). Under Scheme 1, all unsecured creditors were placed in a single class. However, SA Puncak intervened in the application to oppose the granting of any convening order. Based on the Suit 787 Judgment, SA Puncak held approximately 29% of the total unsecured debt. It took the stance that it would vote against Scheme 1. As a section 366 scheme requires 75% approval, SA Puncak&rsquo;s 29% share constituted a statutory veto or roadblock.</p>",
+   "<h2>The Strategic Shift: Scheme 2</h2>",
+   "<p>To bypass this roadblock, KL Petrogas reconfigured its proposal (\"<strong>Scheme 2</strong>\"). The repayment scheme under Scheme 2 remained the same as in Scheme 1 &ndash; to repay all unsecured creditors in full over two years using future project cashflows. However, it placed all anticipated &lsquo;friendly&rsquo; unsecured creditors into Class A and isolated SA Puncak into Class B. The strategy was to obtain 75% approval in Class A and then move the court to cram down the dissenting Class B by invoking section 368D (&ldquo;<strong>cross-class cram down</strong>&rdquo;).</p>",
+   "<p>Section 368D of CA 2016 allows the Court to order that a dissenting class of scheme creditors be bound by the compromise or arrangement in a scheme that has been approved by a majority of 75% of scheme creditors in a different class of scheme creditors, provided that the Court is satisfied that the compromise or arrangement does not discriminate unfairly between two or more classes of creditors and is fair and equitable to each dissenting class.</p>",
+   "<p>Pursuant to section 368D(4), a compromise or arrangement is fair and equitable to a dissenting class if the following conditions are fulfilled (insofar as they apply to the current case):</p>",
+   "<ol><li>no creditor in the dissenting class receives an amount lower than the amount to be received in the most likely scenario if the scheme does not go through; and</li><li>where the creditors in the dissenting class are unsecured creditors, the terms of the compromise or arrangement shall provide for each creditor in that class to receive property of a value equal to the amount of the creditors&rsquo; claim, or shall not provide for any creditor with a claim that is subordinate to the claim of a creditor in the dissenting class or any member, to receive or retain any property on account of the subordinate claim or the member&rsquo;s interest.</li></ol>",
+   "<p>Counsel for KL Petrogas was candid that the sole objective for isolating SA Puncak into a different class of creditors was to invoke the cross-class cram down if they succeeded to obtain the requisite votes for Class A. In doing so, he highlighted the commercial absurdity of SA Puncak&rsquo;s position regarding the proposed scheme. KL Petrogas has little or no physical or tangible assets, and its only assets were receivables from ongoing contracts being carried out by sub-contractors of KL Petrogas. If the scheme failed, KL Petrogas would be wound up and the recovery for unsecured creditors would be nil.</p>",
+   "<p>SA Puncak argued that Scheme 2 was an abuse of section 368D and it was made in bad faith to deprive SA Puncak of its right to veto the scheme.</p>",
+   "<h2>THE DECISION</h2>",
+   "<p>The High Court ultimately granted the convening order for Scheme 2. As a starting point, there was no difference in the test for convening order in respect of a conventional scheme from that of a cross-class scheme.<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup> A convening order would not be made if there is a roadblock or blot, being a reason why a court will refuse to sanction the scheme, or if the scheme was an abuse of process.</p>",
+   "<h2>Rejection of the \"Limited Rationality Test\"</h2>",
+   "<p>The next step was to identify the test at sanction. For conventional schemes, the sanction court will apply the <em>Buckley </em>test<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>, where the third stage involves a \"limited rationality test\", asking if an intelligent and honest man of the class might reasonably approve the scheme.</p>",
+   "<p>The High Court followed the UK Court of Appeal decision in <strong>Re Adler </strong>[2024] EWCA Civ 24<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>, holding that the &ldquo;limited rationality test&rdquo; is inappropriate for cross-class cram downs. The reasoning was that unlike conventional schemes, there is no affirmative 75% vote in the dissenting class to cross-check the scheme, so fairness cannot be assumed for cross-class cram downs. The court must instead take a more active role in determining fairness.</p>",
+   "<h2>The Test for Cross-Class Schemes: Fair Distribution of Restructuring Benefits</h2>",
+   "<p>The Court adopted a more general test for fairness in the context of section 368D: the fair distribution of benefits generated in the restructuring, as applied in <strong>Thames River Kington SÀRL and others v Thames Water Utilities Holdings Ltd and another</strong> [2026] 1 BCLC 377 and <strong>Saipem S.P.A. and other companies v Petrofac Ltd and another company</strong> [2025] EWCA Civ 821. This involves ensuring that the benefits of the restructuring are allocated equitably across the classes (compared to a liquidation).</p>",
+   "<p>Addressing the facts, the High Court held that the comparator in this case was an insolvent winding up. In this scenario, unsecured creditors would receive nil recovery because KL Petrogas had no tangible assets. As Scheme 2 contemplates that all creditors in Class A and Class B would receive full repayment of the amounts owed to them (albeit on a deferred basis) and would receive such payments on a <em>pari passu</em> basis, the Court was of the view that there was no unfairness as Puncak SA (Class B) was being treated exactly like Class A (i.e. receive full repayment and be subject to same moratorium).</p>",
+   "<h2>Abuse of Process in Classification</h2>",
+   "<p>The High Court was most troubled by the question of whether Scheme 2 was in bad faith amounting to an abuse of the cross-class process, given the obvious motive was to isolate SA Puncak into a class of one. Ultimately, after considering all the facts and circumstances of the case, the High Court found that there was no unfairness or obvious roadblocks for the purpose of making a convening order.</p>",
+   "<p>In arriving at this decision, the High Court took into consideration that the very objective of section 368D was to prevent recalcitrant creditors from vetoing beneficial schemes.<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup> As such, having the motive of preventing SA Puncak&rsquo;s right to veto does not on its own conclusively amount to abuse of process. The High Court noted that there are US cases that have decided both for and against such positions in similar situations,<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup> and was content to allow the issues of KL Petrogas&rsquo;s <em>bona fide </em>and SA Puncak&rsquo;s own motives in holding out to be taken at sanction instead.</p>",
+   "<h2>COMMENTARY</h2>",
+   "<p>The <em>KL Petrogas</em> decision is the first reported case in Malaysia to interpret the cross-class cram down provisions under section 368D of CA 2016, and in doing so introduces a bold application of it. By affirming the possibility of fairness even in a company&rsquo;s deliberate isolation of a hostile creditor to engage the cram down mechanism, the court has weakened the leverage of creditors&rsquo; hold-out power.</p>",
+   "<p>While the High Court left the final determination of the <em>bona fides</em> to the sanction stage, the granting of the convening order suggests that gerrymandering classes is permissible if the underlying commercial objective is a genuine corporate rescue. However, this remains a fact-sensitive area. In <em>KL Petrogas</em>, the logic was simple: KL Petrogas had no tangible assets and in a liquidation scenario all creditors get 0%, whereas the proposed scheme promises 100% recovery to all creditors to be funded by future receivables from KL Petrogas&rsquo; existing contracts and ongoing projects. Scheme 2 did not discriminate between the benefits offered to SA Puncak and to the other creditors, and there was no question of a change in priority among creditors. SA Puncak did not put forward any compelling reason to suggest Scheme 2 was unfair to them other than depriving it of the right to veto.</p>",
+   "<p>The case demonstrates that section 368D is a powerful tool that, when supported by a fair distribution of benefits and a clear liquidation comparator, can overcome even the most determined roadblocks. Creditors must be prepared to do more to justify their opposition to a scheme in showing how it is unfair to them. For insolvency practitioners however, it is clear that the roadblock is no longer the end of the road.</p>",
+   "<p><em>Case Note by <a href=\"profile.html?p=brenda-chan\">Brenda Chan</a> (Partner) of the Restructuring and Insolvency Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Section 368D was introduced into CA 2016 under the Companies (Amendment) Act 2024 and came into force on 1 April 2024."
+   },
+   {
+    "n": 2,
+    "html": "SA Puncak has appealed against the Suit 787 Judgment, seeking recovery of the full outstanding amount in its counterclaim to be awarded. KL Petrogas has cross-appealed against the part of the Suit 787 Judgment awarding the principal sum of RM9.4 million to SA Puncak."
+   },
+   {
+    "n": 3,
+    "html": "The test laid out in <em>KNM Group Bhd &amp; Anor v Hitachi Zosen Corporation &amp; Ors </em>[2025] MLJU 1234 at para 39."
+   },
+   {
+    "n": 4,
+    "html": "The <em>Buckley test</em> is a four-staged test laid down in <em>Buckley on the Companies Act</em>s (13th Edn., 1957) at page 409."
+   },
+   {
+    "n": 5,
+    "html": "<em>Re BondCo plc Strategic Value Capital Solutions Master Fund LP and others v AGPS BondCo plc</em> [2024] EWCA Civ 24 (&ldquo;Re Adler&rdquo;) at paras 121-126; also <em>Kington SÀRL and others v Thames Water Utilities Holdings Ltd and another </em>[2026] 1 BCLC 377; <em>Saipem S.P.A. and other companies v Petrofac Ltd and another company</em> [2025] EWCA Civ 821; <em>Argo Blockchain PLC, Re</em> [2025] EWHC 3395 (Ch)."
+   },
+   {
+    "n": 6,
+    "html": "<em>Hansard debate on the Companies (Amendment) Bill 2023</em> on 28 November 2023; <em>Saipem S.P.A. and other companies v Petrofac Ltd and another company</em> [2025] EWCA Civ 821 at para 131; <em>Re DeepOcean 1 UK Limited</em> [2021] EWHC 138 (Ch) at para 63."
+   },
+   {
+    "n": 7,
+    "html": "In <em>Re Greystone III Joint Venture</em> 995 F.2d 1274 (5th Cir. 1992), the US Court of Appeals for the Fifth Circuit imposed a fetter on the debtor company&rsquo;s power to classify creditors of substantially the same rights except for reasons independent of the need to secure the vote of an assenting class. For cases that exclude a creditor&rsquo;s right to vote when that creditor is holding out for a better deal, see the US Supreme Court in <em>Young v. Higbee Co</em>, 324 U.S. 204 (1945)."
+   }
+  ]
+ },
+ "the-cybercrimes-bill-2026-update": {
+  "slug": "the-cybercrimes-bill-2026-update",
+  "title": "The Cybercrimes Bill 2026 - Update",
+  "label": null,
+  "date": "2026-07-23",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [
+   {
+    "name": "Cheam Tat Sean",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>The Cybercrimes Bill 2026 (&ldquo;<strong>the Bill</strong>&rdquo;) which was passed by the Dewan Rakyat (<em>House of Representatives</em>) of the Malaysian Parliament on 1 July 2026 has been passed by the Dewan Negara (<em>Senate</em>) of the Malaysian Parliament on 20 July 2026. The Bill will become law upon receipt of Royal Assent and will come into operation on a date to be determined by the Minister<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> by notification in the <em>Gazette</em>.</p>",
+   "<p>Our write-up on the Bill can be read <a href=\"https://www.skrine.com/insights/alerts/july-2026/highlights-of-the-cybercrimes-bill-2026\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p><em>Alert by <a href=\"people.html?q=Cheam%20Tat%20Sean\">Cheam Tat Sean</a> (Senior Associate) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Bill defines the &ldquo;Minister&rdquo; as the Minister charged with responsibility for matters relating to cybercrimes."
+   }
+  ]
+ },
+ "carlsberg-and-sapporo-to-form-strategic-partnership": {
+  "slug": "carlsberg-and-sapporo-to-form-strategic-partnership",
+  "title": "Carlsberg and Sapporo to form Strategic Partnership",
+  "label": "Transaction News",
+  "date": "2026-07-22",
+  "topic": "Transaction News",
+  "practice": "Transaction News",
+  "authors": [],
+  "body": [
+   "<p>Skrine, in collaboration with Norton Rose Fulbright as Lead International Counsel, acted as Malaysian counsel for Carlsberg in respect of its agreement with Sapporo Breweries to establish joint venture in Southeast Asia and Hong Kong and internal cross-border restructuring for the joint venture.</p>",
+   "<p>The restructuring forms part of the Carlsberg Group&rsquo;s broader strategic partnership with Sapporo Breweries and the establishment of a regional joint venture encompassing Carlsberg&rsquo;s existing businesses in Malaysia, Hong Kong, Singapore, Laos, Vietnam and Cambodia. Carlsberg will hold a 75% interest and retain operational control of the joint venture, while Sapporo will acquire a 25% interest.</p>",
+   "<p>Skrine advised on procedures required under Malaysian law to implement the restructuring, including the relevant transaction documents, corporate procedures, applicable regulatory approvals and requirements, and other local legal considerations.</p>",
+   "<p>Sapporo Breweries will pay a gross cash consideration of USD643 million, subject to certain adjustments, for a 25% interest in the joint venture comprising Carlsberg&rsquo;s existing businesses in Hong Kong, Singapore, Malaysia, Laos, Vietnam and Cambodia. The value attributable specifically to the Malaysian component has not been publicly disclosed.</p>",
+   "<p>Completion of the transaction is subject to required regulatory approvals and customary closing conditions.</p>",
+   "<p>The Skrine team representing Carlsberg comprised M&amp;A Partners, To&rsquo; Puan Janet Looi and Tan Wei Xian, and Associate, Kyra Iman Yaacob.</p>",
+   "<p>Further details of the transaction can be accessed here:</p>",
+   "<h2><a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fir.carlsbergmalaysia.com.my%2Fen%2Finvestor-relations%2Fcompany-announcements%2Fcompany-announcements%2F&amp;data=05%7C02%7Cwei.xian%40skrine.com%7C4b3e8fd6e1124eb88fa408dee6f3ac13%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C639202131430545370%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C4000%7C%7C%7C&amp;sdata=SHMCC5lNTTXX9%2FM5oH2SSwgq2%2FERDBsOi8%2BU9et8YsI%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">Company Announcements | Carlsberg Malaysia</a></h2>",
+   "<h2><a href=\"https://www.thestar.com.my/aseanplus/aseanplus-news/2026/07/07/sapporo-to-invest-us643mil-in-carlsberg-southeast-asia-venture-for-25-stake\" target=\"_blank\" rel=\"noopener\">Sapporo to invest US$643mil in Carlsberg Southeast Asia venture for 25% stake | The Star</a></h2>",
+   "<h2><a href=\"https://www.reuters.com/world/china/sapporo-invest-643-million-carlsberg-southeast-asia-venture-25-stake-2026-07-06/\" target=\"_blank\" rel=\"noopener\">Sapporo to invest $643 million in Carlsberg Southeast Asia venture for 25% stake | Reuters</a></h2>"
+  ],
+  "notes": []
+ },
+ "malaysia-introduces-significant-reforms-to-its-competition-law-framework": {
+  "slug": "malaysia-introduces-significant-reforms-to-its-competition-law-framework",
+  "title": "Malaysia introduces Significant Reforms to its Competition Law Framework",
+  "label": null,
+  "date": "2026-07-22",
+  "topic": "Competition & Trade",
+  "practice": "Competition Law",
+  "authors": [
+   {
+    "name": "Tan Shi Wen",
+    "role": "partners"
+   },
+   {
+    "name": "Lee Li Zhu",
+    "role": "associates"
+   }
+  ],
+  "body": [
+   "<p>On 6 July 2026, the Competition (Amendment) Bill 2026 (\"<strong>Competition Bill</strong>\") and the Competition Commission (Amendment) Bill 2026 (\"<strong>Commission Bill</strong>\") were passed by the Dewan Rakyat (<em>House of Representatives</em>) of the Malaysian Parliament<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>.</p>",
+   "<p>The Competition Bill proposes amendments to the Competition Act 2010 (\"<strong>CA 2010</strong>\"), which establishes Malaysia's substantive competition law regime by prohibiting anti-competitive agreements and abuses of dominant position. Broadly, the Competition Bill seeks to strengthen the enforcement of the CA 2010 through enhanced investigative and enforcement powers, new procedural mechanisms and expanded appeal rights.</p>",
+   "<p>The Commission Bill proposes amendments to the Competition Commission Act 2010 (\"<strong>CCA 2010</strong>\"), which establishes the Competition Commission and sets out its functions and powers. Among others, the amendments seek to rename the Competition Commission as the \"Malaysia Competition Commission\", while introducing a number of institutional and governance-related amendments to strengthen the Commission's functions and powers.</p>",
+   "<p>This article highlights the key amendments that will be introduced under the Competition Bill and the Commission Bill on the premise that both Bills are passed by the Dewan Negara (<em>Senate</em>) without further amendment.</p>",
+   "<h2>Competition Bill</h2>",
+   "<div class=\"ar-table\"><table><tbody><tr><td></td><td><strong>Competition Bill</strong></td><td><strong>CA 2010</strong></td></tr><tr><td><strong>Expanded Scope of Application</strong></td><td>Section 3 of the CA 2010 is substituted to expand the scope of the Act from \"commercial activity\" to \"commercial or economic activity&rdquo;.<br></td><td>Section 3 of the CA 2010 currently applies only to \"commercial activity\".</td></tr><tr><td><strong>Removal of Distinction between Horizontal and Vertical Agreements</strong></td><td>Section 4(1) of the CA 2010 is amended by replacing references to a &ldquo;horizontal or vertical agreement&rdquo; with simply &ldquo;any agreement&rdquo;, so that the prohibition applies to all forms of anti-competitive agreements.<br> <br> Section 4(2) of the CA 2010 is amended by replacing references to \"horizontal agreement\" with \"agreement\", thereby extending the statutory deeming provision beyond horizontal agreements.<br></td><td>Section 4 of the CA 2010 distinguishes between &ldquo;a horizontal or vertical agreement&rdquo; that has the object of significantly preventing, restricting or distorting competition.<br> <br> Section 4(2) of the CA 2010 currently deems certain horizontal agreements to have the object of significantly preventing, restricting or distorting competition.<br></td></tr><tr><td><strong>Clarifying and Enhancing Criteria for Relief of Liability</strong><br></td><td>Section 5 of the CA 2010 is amended to expressly provide that an enterprise seeking relief from liability for an anti-competitive agreement bears the burden of proving that the statutory criteria for relief are satisfied. The provision is also amended to clarify that the anti-competitive agreement must allow consumers a fair share of the resulting benefits and that it must not eliminate the possibility of competition.<br></td><td>Section 5 of the CA 2010 currently sets out the criteria for relief from liability for an anti-competitive agreement but does not expressly state that the enterprise bears the burden of proving that those criteria are satisfied.</td></tr><tr><td><strong>Enhanced Information-Gathering Powers for Market Reviews</strong></td><td>Section 11A of the CA 2010 (new provision) &ndash; Provides the Commission with the power to compel any person or Government Entity to produce information, particulars or documents relevant to a market review in the form and manner specified by the Commission. Failure by a person to comply with the Commission's direction may constitute an offence.<br></td><td>Section 11 of the CA 2010 currently empowers the Commission to conduct market reviews but does not empower the Commission to compel persons or Government Entities to provide information, particulars or documents for that purpose.<br> <br></td></tr><tr><td><strong>Expanded Powers to Close and Recommence Investigations</strong></td><td>Section 16 of the CA 2010 (new provision) - Substituted to empower the Commission to conduct preliminary inquiries before deciding whether to commence an investigation.<br> <br> Section 16(3) of the CA 2010 (new provision) - Provides that the Commission may issue warning letters where it decides not to investigate.<br> <br> Section 16(6) of the CA 2010 (new provision) &ndash; Provides that the Commission may recommence an investigation against an enterprise that fails to comply with an undertaking accepted under section 43.<br></td><td>Section 16 of the CA 2010 currently only empowers the Commission to make inquiries into complaints under section 15 before deciding whether to investigate. It does not contain any express power to issue warning letters or recommence an investigation where an enterprise fails to comply with an undertaking accepted under section 43.<br></td></tr><tr><td><strong>Expanded Information-Gathering Powers</strong></td><td>Section 18 of the CA 2010 is substituted to broaden the Commission's powers to require any person to provide information, particulars, documents or oral evidence relevant to the performance of the Commission's functions and powers. The Commission may also request Government Entities to provide relevant information, particulars or documents.<br></td><td>Presently, section 18 of the CA 2010 does not empower the Commission to require the production of particulars or oral evidence or request Government Entities to provide such information, particulars or documents.<br></td></tr><tr><td><strong>New Settlement Mechanism</strong></td><td>Section 38A of the CA 2010 (new provision) &ndash; Empowers the Commission to offer a settlement to an enterprise after issuing a proposed decision under section 36, subject to the enterprise admitting liability for an infringement under section 4 or section 10. Upon the enterprise&rsquo;s acceptance of the settlement, the Commission shall make a decision on the infringement and impose a financial penalty with a reduction of up to 40%, in addition to any reduction available under the leniency regime under section 41.<br></td><td>The CA 2010 currently does not provide any formal settlement mechanism or financial penalty reduction, save for the leniency regime under section 41.</td></tr><tr><td><strong>Late Payment Charges and Monetary Conditions for Undertakings</strong></td><td>Section 40(6) of the CA 2010 (new provision) &ndash; Provides that an enterprise which fails to pay a financial penalty within the period determined by the Commission shall also be liable to pay late payment charges at a rate determined by the Commission.<br></td><td>Section 40 of the CA 2010 currently empowers the Commission to impose a financial penalty but does not provide for late payment charges in the event of late payment.<br> <br></td></tr><tr><td><strong>Leniency Regime &ndash; Coercion as a Relevant Factor</strong></td><td>Section 41 of the CA 2010 is amended to clarify that the leniency regime applies where an enterprise admits its involvement in an agreement under section 4(2) and provides information or cooperation that significantly assists in the identification, inquiry or investigation of an infringement.<br> <br> Section 41(2)(ba) of the CA 2010 (new provision) - Provides that the Commission may take into account whether an enterprise has coerced another enterprise to be involved in an agreement under section 4(2) when determining the percentage reduction of penalty available under the leniency regime.<br></td><td>Section 41 of the CA 2010 currently provides for a leniency regime but does not expressly permit the Commission to take into account whether an enterprise has coerced another enterprise when determining the percentage reduction of penalty available.</td></tr><tr><td><strong>Strengthened Undertaking Regime</strong></td><td>Section 43(1) of the CA 2010 is amended to provide that the Commission may only accept an undertaking before issuing a proposed decision under section 36. The Commission may also make acceptance of the undertaking subject to conditions, including the payment of a fine at a rate determined by the Commission.<br> <br> Section 43(2A) of the CA 2010 (new provision) - Provides that the Commission may not close an investigation where the enterprise has failed to comply with an undertaking accepted by the Commission or where the undertaking was accepted based on materially false or misleading information.<br></td><td>Section 43 of the CA 2010 currently permits the Commission to accept undertakings subject to conditions and requires the Commission to close the investigation without making a finding of infringement where an undertaking is accepted. It does not require undertakings to be accepted before a proposed decision is issued, or provide for the payment of a fine as a condition, or preclude the Commission from closing an investigation where an undertaking has been breached or was accepted based on materially false or misleading information.</td></tr><tr><td><strong>Continuity of Competition Appeal Tribunal Proceedings</strong><br></td><td>Sections 54(2) and 54(3) of the CA 2010 (new provisions) &ndash; Provide that proceedings before the Competition Appeal Tribunal may continue where a member is unable to continue hearing the proceedings due to illness, resignation, vacation of office or any other cause. Where fewer than three members remain, the President may appoint another member to continue the proceedings.<br></td><td>Section 54 of the CA 2010 currently only provides that proceedings of the Competition Appeal Tribunal shall be heard by three members or such greater uneven number of members as the President may determine, but does not provide for the continuation of proceedings where a member is unable to continue hearing the proceedings.</td></tr><tr><td><strong>Right of Appeal to the High Court</strong></td><td>Section 58A of the CA 2010 (new provision) - Grants any person, including the Commission, a right of appeal from a decision of the Competition Appeal Tribunal to the High Court on questions of law or the amount of the financial penalty.<br></td><td>Section 58(3) of the CA 2010 currently provides that a decision of the Competition Appeal Tribunal is final and binding on the parties to the appeal and does not provide a statutory right of further appeal.</td></tr><tr><td><strong>Informer Protection and Rewards</strong></td><td>Section 64A of the CA 2010 (new provision) - Introduces statutory protection against the disclosure of an informer's identity in proceedings before the Commission, the Competition Appeal Tribunal or the court. <br> <br> Section 64B of the CA 2010 (new provision) - Empowers the Commission to give rewards in such form as it may determine to an informer whose information, statement or assistance leads to the discovery of an infringement or a conviction for an offence under the CA 2010.<br></td><td>The CA 2010 presently does not contain any informer protection provisions or reward scheme.</td></tr><tr><td><strong>Updated List of Excluded Sectors</strong></td><td>The First Schedule to the CA 2010 is substituted to replace the Malaysian Aviation Commission Act 2015 with the Civil Aviation Authority of Malaysia Act 2017, and to include the Gas Supply Act 1993 and the Postal Services Act 2012 as additional sector-specific legislation excluded from the CA 2010.<br></td><td>The First Schedule to the CA 2010 currently excludes commercial activities regulated under the Communications and Multimedia Act 1998, Energy Commission Act 2001, Petroleum Development Act 1974 (in relation to upstream petroleum activities), and the Malaysian Aviation Commission Act 2015.<br></td></tr></tbody></table></div>",
+   "<h2>Commission Bill</h2>",
+   "<div class=\"ar-table\"><table><tbody><tr><td></td><td><strong>Commission Bill</strong></td><td><strong>CCA 2010</strong></td></tr><tr><td><strong>Definition of &ldquo;Commission&rdquo; and &ldquo;Commission Officer&rdquo;</strong></td><td>Section 2 of the CCA 2010 is amended to redefine &ldquo;Commission&rdquo; as the Malaysia Competition Commission and \"Commission officer\" as any person appointed by the Commission under section 38.</td><td>Section 2 of the CCA 2010 currently defines the &ldquo;Commission&rdquo; as the &ldquo;Competition Commission&rdquo; established under section 3 of the CCA 2010, and a \"Commission officer\" as a person appointed or authorised in writing by the Chief Executive Officer under the competition laws for the purpose of carrying out investigations of offences or infringements under the competition laws.<br></td></tr><tr><td><strong>Advisory Function</strong></td><td>Section 16(a) of the CCA 2010 is amended to expand the Commission's advisory function by providing that its advice on matters concerning competition includes policies, procedures and programmes relating to competition.<br></td><td>Section 16(a) of the CCA 2010 currently empowers the Commission to advise the Minister or any public or regulatory authority on all matters concerning competition, without expressly referring to policies, procedures or programmes relating to competition.<br></td></tr><tr><td><strong>Financial Penalties and Charges</strong></td><td>Section 17(2)(ba) of the CCA 2010 (new provision) &ndash; Empowers the Commission to impose financial penalties and late payment charges, at a rate determined by the Commission, for infringements under the competition laws.<br> <br> Section 17(2)(c) of the CCA 2010 is amended to empower the Commission to impose fees, administrative charges or any other charges for services rendered by the Commission or for the performance of its functions or exercise of its powers under the competition laws.<br></td><td>Section 17(2)(b) of the CCA 2010 currently empowers the Commission to impose penalties for infringements under the competition laws, but does not expressly refer to financial penalties or late payment charges.<br> <br> Section 17(2)(c) of the CCA 2010 currently empowers the Commission to impose fees or charges for services rendered by the Commission, without expressly referring to administrative charges or other charges for the performance of its functions or exercise of its powers.<br></td></tr><tr><td><strong>Delegation of Functions and Powers</strong></td><td>Section 17A of the CCA 2010 (new provision) &ndash; Empowers the Commission to delegate, in writing, any of its functions or powers under the competition laws to the Chairman, any committee, any Commission officer or any employee of the Commission.<br></td><td>The CCA 2010 does not currently contain any mechanism allowing the Commission to delegate its functions or powers.</td></tr><tr><td><strong>Appointment of Commission Officers</strong></td><td>Section 38 of the CCA 2010 is amended to require the Commission to appoint Commission officers in writing and upon the recommendation of the Chief Executive Officer.</td><td>Section 38 of the CCA 2010 currently empowers the Commission to appoint Commission officers, but does not require such appointments to be made in writing or upon the recommendation of the Chief Executive Officer.<br></td></tr></tbody></table></div>",
+   "<h2>Commentary</h2>",
+   "<p>The Competition Bill and the Commission Bill introduce significant reforms to Malaysia's competition law framework by strengthening the Malaysia Competition Commission's investigative, enforcement and institutional powers, while introducing new procedural mechanisms such as a settlement regime and a statutory right of appeal to the High Court.</p>",
+   "<p>The most interesting amendments to be made to the CA 2010 include introducing a new settlement mechanism, strengthening the undertaking regime, requiring an enterprise seeking relief conferring an express right to an aggrieved person (including the Commission) to appeal a decision of the Competition Appeal Tribunal to the High Court, albeit only on questions of law or the amount of the financial penalty, and empowering the Commission to reward to an informer whose information or assistance has led to the discovery of an infringement or to the conviction for an offence under the CA 2010.</p>",
+   "<p>While the anticipated merger control regime has not been introduced, the amendments nonetheless signal a more robust competition law enforcement landscape in Malaysia. Enterprises should therefore familiarise themselves with the amendments and consider reviewing their existing commercial arrangements, particularly distribution agreements and other vertical arrangements, as well as their internal competition law compliance policies and procedures, in light of the amendments to section 4 and the Commission's enhanced investigative and enforcement powers.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-shi-wen\">Tan Shi Wen</a> (Partner) and <a href=\"people.html?q=Lee%20Li%20Zhu\">Lee Li Zhu</a> (Associate) of the Competition Law Practice of Skrine.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Bills were passed without amendment except for the correction of a cross-reference error in clause 22 of the Competition Bill."
+   }
+  ]
+ },
+ "admiralty-jurisdiction-bill-2026-malaysia-moves-towards-a-standalone-admiralty-jurisdiction-regime": {
+  "slug": "admiralty-jurisdiction-bill-2026-malaysia-moves-towards-a-standalone-admiralty-jurisdiction-regime",
+  "title": "Admiralty Jurisdiction Bill 2026: Malaysia Moves Towards a Standalone Admiralty Jurisdiction Regime",
+  "label": null,
+  "date": "2026-07-21",
+  "topic": "Maritime & Shipping",
+  "practice": "Maritime and Shipping",
+  "authors": [
+   {
+    "name": "Louise Jacqueline Azmi",
+    "role": "partners"
+   },
+   {
+    "name": "Latifa Haiqa Yusoff",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>On 13 July 2026, the Admiralty Jurisdiction Bill 2026 (&ldquo;<strong>Bill</strong>&rdquo;) was tabled for its first reading in Dewan Rakyat (<em>House of Representatives</em>). The Bill has since been referred to the Dewan Rakyat Special Select Committee for further review and scrutiny.</p>",
+   "<p>If enacted, the Bill will replace Malaysia's longstanding reliance on provisions of the UK Senior Courts Act 1981 with a comprehensive domestic statutory framework governing admiralty jurisdiction and maritime claims.</p>",
+   "<p>At present, the Malaysian admiralty jurisdiction is derived from Section 24(b) of the Courts of Judicature Act 1964, read together with sections 20 to 24 of the UK Senior Courts Act 1981.</p>",
+   "<p>Once enacted, the Bill will establish a dedicated statutory framework governing admiralty jurisdiction and maritime claims in Malaysia. The new law will provide for the admiralty jurisdiction of the High Court and is intended to be read together with the Courts of Judicature Act 1964 and the Rules of Court 2012.</p>",
+   "<p>In summary, the Bill provides for the following:</p>",
+   "<p>Exercise of admiralty jurisdiction</p>",
+   "<ol><li>The categories of claims and disputes that may be commenced in the High Court as actions <em>in personam</em>.</li><li>The categories of claims and disputes that may be commenced in the High Court as actions <em>in rem, </em>which includes claims capable of supporting a vessel arrest.</li><li>The jurisdiction of the High Court relating to wage claims by seafarers or their heirs involving foreign vessels.</li></ol>",
+   "<p>As the Bill is now under review and scrutiny by the Dewan Rakyat Special Select Committee, it was not tabled for its second reading when the recent meeting of the Dewan Rakyat adjourned on 16 July 2026. It is possible that the provisions of the Bill may be subject to further amendments before enactment.</p>",
+   "<p>The Bill represents the first comprehensive attempt to codify Malaysia's admiralty jurisdiction in standalone legislation. While the substantive scope of the jurisdiction appears broadly consistent with the existing regime, the enactment of a dedicated Malaysian statute is a significant development for the maritime industry and legal practitioners alike.</p>",
+   "<p>We will continue to monitor the Bill as it progresses through Parliament and provide further updates on any material amendments.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=louise-jacqueline-azmi\">Louise Jacqueline Azmi</a> (Partner) and <a href=\"people.html?q=Latifa%20Haiqa%20Yusoff\">Latifa Haiqa Yusoff</a> (Senior Associate) of the Maritime and Shipping Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "anti-dumping-duties-investigation-on-imports-of-flat-rolled-product-of-other-alloy-steel-and-non-alloy-steel-plated-or-coated-with-aluminium": {
+  "slug": "anti-dumping-duties-investigation-on-imports-of-flat-rolled-product-of-other-alloy-steel-and-non-alloy-steel-plated-or-coated-with-aluminium",
+  "title": "Anti-dumping Duties Investigation on Imports of Flat Rolled Product of Other Alloy Steel and Non-Alloy Steel, Plated or Coated with Aluminium and Zinc, originating or exported from China, Chinese Taip",
+  "label": null,
+  "date": "2026-07-20",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>On 17 July 2026, the Government of Malaysia (&ldquo;<strong>Government</strong>&rdquo;) initiated an anti-dumping duties investigation on imports of Flat-Rolled Products of other alloy steel and non-alloy steel, plated or coated with aluminium and zinc classified under the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature 7210.61.11 00, 7210.61.12 00, 7210.61.91 00, 7210.61.9200, 7210.61.9900, 7212.50.23 00, 7212.50.24 00, 7212.50.29 00, 7225.92.90 00, 7225.99.90 00, 7226.99.19 00 and 7226.99.99 00<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> (&ldquo;<strong>subject merchandise</strong>&rdquo;) originating or exported from the People&rsquo;s Republic of China, Chinese Taipei, and the Socialist Republic of Viet Nam (&ldquo;<strong>targeted countries</strong>&rdquo;).<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The Petition was filed by NS Bluescope Malaysia Sdn Bhd (&ldquo;<strong>Petitioner</strong>&rdquo;), a domestic producer of the subject merchandise, on behalf of the Malaysian industry.</p>",
+   "<p>The Petitioner has stated and provided evidence that the imports of the subject merchandise from the targeted countries have increased in terms of absolute quantity. The Petitioner alleges that the increase in absolute quantity of imports from the targeted countries has caused the domestic industry to suffer injury, namely, increase in import volume, reduction in market share, price undercutting, price depression, price suppression, reduction in sales and turnover, increase in inventory, persistent decline in profitability, low production and capacity utilisation, and reduction in return on investment and total assets.</p>",
+   "<p>All interested parties who wish to participate in the anti-dumping duties investigation may contact the Ministry of Investment, Trade and Industry (MITI) in writing to request for a copy of the questionnaire no later than 31 July 2026.</p>",
+   "<p><em>Please contact </em><a href=\"profile.html?p=lim-koon-huan\"><strong><em>Ms. Lim Koon Huan</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=manshan-singh\"><strong><em>Mr. Manshan Singh</em></strong></a><em> (Partner), </em><a href=\"people.html?q=Ho%20Pui%20Yan\"><strong><em>Ms. Ho Pui Yan</em></strong></a> <em>(Associate) or </em><a href=\"people.html?q=Lim%20Shu%20Yi\"><strong><em>Ms. Lim Shu Yi</em></strong></a><em> (Associate) of our Anti-Dumping and Trade Remedies Group for further information.</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "It is to be noted that the Notice of Initiation states that the Harmonised System Code and ASEAN Harmonised Tariff Nomenclature stated in the notice are provided only for information and have no binding effect on the classification of the subject merchandise."
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://lom.agc.gov.my/act-view.php?language=BI&amp;type=pub&amp;no=P.U.%20(B)%20245/2026\" target=\"_blank\" rel=\"noopener\">P.U.(B) 245/2026.</a>"
+   }
+  ]
+ },
+ "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-passed-by-dewan-rak": {
+  "slug": "amendments-to-the-communications-and-multimedia-act-1998-and-malaysian-communications-and-multimedia-commission-act-1998-passed-by-dewan-rak",
+  "title": "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 passed by Dewan Rakyat",
+  "label": null,
+  "date": "2026-07-20",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Technology, Media and Telecommunications",
+  "authors": [],
+  "body": [
+   "<p>On 15 July 2026, the Communications and Multimedia (Amendment) Bill 2026 (&ldquo;<strong>CMA Amendment Bill</strong>&rdquo;) and Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 (&ldquo;<strong>MCMCA Amendment Bill</strong>&rdquo;) were passed by the Dewan Rakyat (<em>House of Representatives</em>), proposing amendments to the Communications and Multimedia Act 1998 (&ldquo;<strong>CMA</strong>&rdquo;) and Malaysian Communications and Multimedia Commission Act 1998 (&ldquo;<strong>MCMCA</strong>&rdquo;) respectively.</p>",
+   "<p>The amendment bills will now be tabled before the Dewan Negara (<em>Senate</em>), and if passed, for Royal Assent before becoming law.</p>",
+   "<h2>CMA Amendment Bill</h2>",
+   "<p>The CMA Amendment Bill seeks to amend section 202 of the CMA, which sets out the provisions relating to the system of universal service provision (&ldquo;<strong>USP</strong>&rdquo;) to add a sub-section allowing the Minister of Communications (&ldquo;<strong>Minister</strong>&rdquo;) to direct the Malaysian Communications and Multimedia Commission (&ldquo;<strong>MCMC</strong>&rdquo;) to support a national universal service provision (&ldquo;<strong>USP</strong>&rdquo;) initiative for the preservation of national security, where the determination of national security is to be made by the National Security Council.</p>",
+   "<p>The explanatory note to the CMA Amendment Bill states that this amendment is to create a more comprehensive USP framework considering the evolution of the communications and multimedia industry, advancement of technology, and the needs of Malaysia from a security aspect.</p>",
+   "<h2>MCMCA Amendment Bill</h2>",
+   "<p><em>Expansion of MCMC&rsquo;s Functions and Powers</em></p>",
+   "<p>The MCMCA Amendment Bill seeks to amend section 16 of the MCMCA, which sets out the MCMC&rsquo;s functions, to add the following functions:</p>",
+   "<ol><li>to develop and regulate standards on infrastructure and platforms that will promote interoperability, trust and spur growth of the communications and multimedia industry and the broader Malaysian economy;</li><li>to develop and regulate standards concerning safety, security protection, integrity, and reliability of information assets, communications network and services provider over the communications networks;</li><li>to review or audit any of the information which a licensee or any other person providing services related to communications system is required to furnish to the MCMC; and</li><li>to audit or cause to be audited activities of any licensee or any other person providing services related to communications system determined by the MCMC.</li></ol>",
+   "<p>The MCMCA Amendment Bill also seeks to introduce a new section 53A of the MCMCA, which empowers the MCMC to publish any information in relation to:</p>",
+   "<ol><li>the grant of, lapsing, revocation or suspension of an approval, licence or exemption granted under any communications and multimedia law;</li><li>the issuance of any directions, guidelines, determinations, decisions or any other legal instruments under any communications and multimedia law;</li><li>any civil action taken under any communications and multimedia law;</li><li>the compounding of offences under any communications and multimedia law; and</li><li>any civil or criminal proceedings brought, whether under any communications and multimedia law or any other law, including the laws of other countries.</li></ol>",
+   "<p><em>Amendments relating to Office Bearers of MCMC</em></p>",
+   "<p>The MCMCA Amendment Bill will also introduce amendments relating to:</p>",
+   "<ol><li>membership of the MCMC, including specifying that the MCMC&rsquo;s Chairman cannot be a member of a House of Parliament or any Legislative Assembly;</li><li>the tenure of office for the MCMC Chairman and MCMC members, including limiting each term for MCMC&rsquo;s Chairman and each MCMC member to a two-year period, and limiting reappointment to a maximum of five terms; and</li><li>cessation of appointment of MCMC&rsquo;s Chairman in the event he is absent from duty or from Malaysia or is unable to perform the duties of his office for six consecutive months without leave of the Minister. In such cases, the Minister shall appoint a new Chairman.</li></ol>",
+   "<p><em>Maintain a Register of Directions</em></p>",
+   "<p>New provisions will be introduced requiring the MCMC to maintain a register of directions issued by the Minister pursuant to the MCMCA. Subject to payment of a fee, if any, imposed by the MCMC, such register will be available for inspection and copies or extracts thereof made.</p>",
+   "<p><em>Increase in Threshold of Contract Value </em></p>",
+   "<p>Section 45 of the MCMCA which prohibits the MCMC from entering into any contract under which the MCMC is to pay or receive an amount exceeding RM5.0 million without the Minister&rsquo;s approval and the Minister of Finance&rsquo;s concurrence will be amended by increasing the approval threshold to RM50.0 million.</p>",
+   "<p><em>For further information, please contact </em><a href=\"profile.html?p=charmayne-ong-poh-yin\"><strong><em>Charmayne Ong</em></strong></a><em> (Partner), </em><a href=\"profile.html?p=natalie-lim-yen-kuan\"><strong><em>Natalie Lim</em></strong></a><em> (Partner) and </em><a href=\"profile.html?p=jillian-chia-yan-ping\"><strong><em>Jillian Chia</em></strong></a><em> (Partner) of the Technology, Media and Telecommunications Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "cancellation-of-banking-facilities-is-not-the-end-court-of-appeal-upholds-banks-rights-of-set-off": {
+  "slug": "cancellation-of-banking-facilities-is-not-the-end-court-of-appeal-upholds-banks-rights-of-set-off",
+  "title": "Cancellation of Banking Facilities is not the End: Court of Appeal upholds Banks' Rights of Set-Off",
+  "label": null,
+  "date": "2026-07-17",
+  "topic": "Dispute Resolution",
+  "practice": "Banking and Finance Litigation",
+  "authors": [
+   {
+    "name": "Karen Tan",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<h2>Introduction</h2>",
+   "<p><em>Claudia Cheah</em> and <em>Karen Tan</em> successfully acted for Hong Leong Bank Berhad in its appeal before the Court of Appeal, which unanimously overturned the High Court's decision and affirmed the Bank's contractual rights to retain security and exercise its rights of consolidation, combination, merger and set off following an event of default and the subsequent cancellation of the banking facilities.</p>",
+   "<p>In <strong><em>Hong Leong Bank Berhad v Trenergy Infrastructure Sdn Bhd</em></strong> [Civil Appeal No.: W-02(NCC)(A)-785-05/2025]<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>, the Court of Appeal adopted a commercially sensible interpretation of the Facilities Agreement and held that the Bank's contractual rights survived both the event of default and the cancellation of the banking facilities. The decision provides important guidance on the continuing enforceability of contractual security and set-off rights in banking transactions, affirming that such rights survive the termination or cancellation of banking facilities.</p>",
+   "<h2>Relevant Facts</h2>",
+   "<p>The appellant, Hong Leong Bank Berhad (&ldquo;<strong>Bank</strong>\"), and the respondent, Trenergy Infrastructure Sdn Bhd (\"<strong>Borrower</strong>\"), entered into a facilities agreement (\"<strong>Facilities Agreement</strong>\") pursuant to which the Bank granted the Borrower various banking facilities.</p>",
+   "<p>At the time the Facilities Agreement was executed, Sarawak Cable Berhad (\"<strong>SCB</strong>\") was the Borrower's sole shareholder and a Security Party under the Facilities Agreement by virtue of, amongst others, its corporate guarantee in favour of the Bank. Pursuant to the Facilities Agreement and the Supplementary Letter of Offer, the Borrower also authorised the Bank to open and maintain a fixed deposit account and an escrow account as security for the banking facilities.</p>",
+   "<p>Section 16.04(a) of the Facilities Agreement (Consolidation and Right of Set Off Clause) provided that, unless the Bank otherwise agreed, the security created under the Facilities Agreement would not be discharged or released until payment not only of all monies secured under the Facilities Agreement, but also all monies whatsoever owing or payable by the Borrower and/or the Security Parties to the Bank &ldquo;<strong><em>under any account or accounts of whatsoever nature (whether current, deposit or loan account), agreement, contract or otherwise</em></strong>&rdquo; with the Bank. Section 16.04(b) further provided that, without prejudice to any other remedies available to the Bank, the Bank may, upon giving seven days' notice, merge, combine or consolidate any accounts or assets of the Borrower <strong>and/or the Security Parties</strong> with any liabilities owed to the Bank under the Facilities Agreement or <strong>&ldquo;<em>under any account or accounts of whatsoever nature, agreement, contract or otherwise</em>&rdquo;</strong> with the Bank, and set off or transfer any sums standing to the credit of those accounts towards satisfaction of those liabilities.</p>",
+   "<p>An event of default arose in September 2022 when SCB and six of its subsidiaries, including the Borrower, applied to the High Court for leave to convene a meeting of creditors to consider and approve a proposed scheme of arrangement (\"<strong>Proposed Scheme</strong>\"), together with a restraining order pursuant to sections 366 and 368 of the Companies Act 2016. The Bank notified the Borrower that this constituted an event of default under the Facilities Agreement and informed the Borrower that the banking facilities would be suspended pending the Bank's review.</p>",
+   "<p>The parties subsequently agreed that the Borrower would not be included in the Proposed Scheme. Thereafter, following a change in its shareholding from SCB to Bilun Borneo Sdn Bhd without the Bank's knowledge or consent, the Borrower demanded the release of the monies held in the fixed deposit and escrow accounts on the basis that it was no longer part of the SCB group of companies.</p>",
+   "<p>The Bank subsequently informed the Borrower that the banking facilities had been cancelled. By a separate letter, the Bank rejected the Borrower's request for the release of the monies on the basis that SCB remained a Security Party under the Facilities Agreement and continued to be indebted to the Bank under separate banking facilities granted to other borrowers within the SCB group of companies, for which SCB had acted as the common corporate guarantor. The Bank further gave the Borrower seven days' notice of its intention to exercise its rights under Section 16.04(b) of the Facilities Agreement to merge, combine, consolidate and set off the monies standing to the credit of the fixed deposit and escrow accounts against SCB's outstanding liabilities.</p>",
+   "<p>The Borrower thereafter commenced legal proceedings against the Bank seeking, amongst others, an order that the monies held in the fixed deposit and escrow accounts be released to it.</p>",
+   "<h2>High Court Ruled in Favour of the Borrower</h2>",
+   "<p>The High Court allowed the Borrower's application and ordered the Bank to release and refund the monies held in the fixed deposit and escrow accounts to the Borrower. The High Court held that the Bank's cancellation of the banking facilities effectively terminated the Facilities Agreement and discharged all future obligations of the parties. It further held that the Bank's rights under Section 16.04 of the Facilities Agreement, including its rights to retain the security monies and to exercise consolidation and set off, did not survive the cancellation of the banking facilities as those rights were intrinsically linked to the continuing provision of the banking facilities. The High Court also considered it significant that the Bank sought to invoke Section 16.04 only after cancelling the banking facilities, which reinforced its conclusion that those contractual rights had not survived the cancellation.<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
+   "<p>The Bank appealed against the whole of the High Court's decision.</p>",
+   "<h2>Court of Appeal Overturned the High Court&rsquo;s Decision</h2>",
+   "<p>The Court of Appeal <strong>unanimously </strong>allowed the Bank's appeal and held that the Bank's contractual rights under Section 16.04 of the Facilities Agreement survived both the event of default and the subsequent cancellation of the banking facilities.</p>",
+   "<p>In arriving at its decision, the Court adopted a commercially sensible construction of the Facilities Agreement, observing that the agreement must be interpreted as a whole rather than by reading individual provisions in isolation.</p>",
+   "<p>The Court first considered Section 12.01 of the Facilities Agreement (Events of Default clause), which expressly provided that the occurrence of an event of default would not prejudice the Bank's rights notwithstanding that the Bank may not have exercised any remedy immediately upon the Borrower's default. Accordingly, the Court held that the Bank's rights were not prejudiced by its election not to exercise its remedies immediately upon the occurrence of the event of default, nor could the Bank be regarded as having condoned or acquiesced in the default. The Bank therefore remained entitled to exercise its rights under Section 16.04 of the Facilities Agreement.</p>",
+   "<p>The Court also relied on Section 16.06 (Waiver clause) and Section 16.24 of the Facilities Agreement (No Inference of Condonation or Acquiescence clause) in holding that the Bank had neither condoned nor acquiesced in the Borrower&rsquo;s default (for the change in shareholding without the Bank&rsquo;s knowledge) merely because it did not immediately exercise its remedies following the occurrence of the event of default.</p>",
+   "<p>In relation to Section 16.04 of the Facilities Agreement, the Court emphasised that Section 16.04(a) expressly provided that the security would remain in force until all monies owing by the security party (i.e. SCB) had been fully repaid. Reading Sections 16.04(b) and 16.38 (Cumulative Remedies clause) together, the Court held that the Bank's right to merge, combine, consolidate and set off accounts constituted an additional and cumulative remedy, rather than an exclusive remedy. The Court further held that the only condition precedent to the exercise of that contractual right was the giving of seven days' notice to the borrower which was done by the Bank.</p>",
+   "<p>The Court further observed that, even in the absence of an express contractual provision, a bank possesses a common law right to set off monies held as security against outstanding indebtedness.</p>",
+   "<p>Significantly, the Court concluded that any interpretation which deprived a bank of its contractual security rights of set-off following an event of default or the cancellation of the facilities would undermine the very purpose of taking security and \"<em>turn the banking industry upside down</em>.\"</p>",
+   "<p>Accordingly, the Court of Appeal set aside the High Court's decision and ordered, <em>inter alia,</em> that the monies previously remitted to the Borrower pursuant to the High Court's order be repaid to the Bank together with interest at the rate of 5% per annum from the date the monies were paid to the Borrower by the Bank until full repayment.</p>",
+   "<h2>Key Takeaways</h2>",
+   "<p>This decision confirms that the cancellation of banking facilities does not extinguish a lender's accrued contractual rights including rights of consolidation and set off. It further confirms that a set off clause extending to the liabilities of \"Security Parties\" will be enforced according to its terms, notwithstanding that the borrower has subsequently ceased to be associated with the Security Party following a change in shareholding and has fully repaid its own borrowings.</p>",
+   "<p>The Court of Appeal's decision also serves as an important reminder of the significance of careful drafting in banking and security documentation. The protection afforded to the Bank in this case flowed from the breadth of the consolidation and set off clause, which expressly extended to liabilities of the Borrower <strong>and/or any Security Party under any account, agreement, contract or otherwise</strong>. Lenders should therefore ensure that facility agreements and security documents are drafted in sufficiently broad terms to preserve their contractual remedies following an event of default or the cancellation of banking facilities.</p>",
+   "<p><em>Case Note by <a href=\"people.html?q=Karen%20Tan%20Wee%20Sean\">Karen Tan</a> (Senior Associate) of the Banking and Finance Litigation Practice of Skrine.</em></p>",
+   "<p><strong>Note</strong>: As the Respondent did not seek leave to appeal to the Federal Court against the Court of Appeal&rsquo;s decision within the prescribed time frame, the Court of Appeal&rsquo;s decision is final.</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The Court of Appeal&rsquo;s decision as reported in this Case Note is based on the broad grounds of judgment delivered orally by the Court of Appeal on 21 April 2026."
+   },
+   {
+    "n": 2,
+    "html": "The High Court&rsquo;s Decision is reported as <strong><em>Trenergy Infrastructure Sdn Bhd v Hong Leong Bank Bhd</em></strong> [2025] 9 CLJ 172."
+   }
+  ]
+ },
+ "myipo-seeks-stakeholder-feedback-on-proposed-amendments-to-copyright-law": {
+  "slug": "myipo-seeks-stakeholder-feedback-on-proposed-amendments-to-copyright-law",
+  "title": "MyIPO seeks stakeholder feedback on Proposed Amendments to Copyright Law",
+  "label": null,
+  "date": "2026-07-16",
+  "topic": "TMT & Intellectual Property",
+  "practice": "Intellectual Property",
+  "authors": [
+   {
+    "name": "Gooi Yang Shuh",
+    "role": "partners"
+   }
+  ],
+  "body": [
+   "<p>On 3 July 2026, the Intellectual Property Corporation of Malaysia (&ldquo;<strong>MyIPO</strong>&rdquo;) published a public consultation paper on proposed amendments to the Copyright Act 1987, for the purpose of updating the legal framework for copyright in the digital age.</p>",
+   "<p>According to MyIPO, the proposed amendments will cover five strategic reform areas that are designed to strengthen Malaysia's copyright ecosystem, namely:</p>",
+   "<ul><li>international alignment</li><li>technology and digital economy</li><li>economic value creation</li><li>governance</li><li>legal certainty</li></ul>",
+   "<p>Among the initiatives that MyIPO is considering are the following:</p>",
+   "<ul><li>Ratification of the Beijing Treaty on Audiovisual Performances 2012</li><li>Accession to the Brussels Convention Relating to the Distribution of Programme-Carrying Signals Transmitted by Satellite (1974)</li><li>Stakeholder feedback on artificial intelligence (AI) and copyright, including studying approaches in Japan and Singapore on using copyrighted work for AI training</li><li>Whether and in what circumstances could AI generated output qualify for copyright protection</li><li>Copyright protection for journalism and sustainability of media</li><li>Strengthening copyright enforcement in a digital environment</li><li>Introducing dynamic judicial injunctions</li><li>Third party liability and safe harbour provisions for internet service providers</li><li>Introducing artist&rsquo;s resale rights</li><li>Unlocking value of orphan works without compromising copyright protection</li><li>Strengthening Collective Management Organisations</li><li>Enhancing the Copyright Tribunal framework</li><li>Enhancing the Copyright Voluntary Notification system</li><li>Clarifying the boundaries between copyright and industrial design</li></ul>",
+   "<p>The consultation period is from 3 July to 14 August 2026.</p>",
+   "<p>Stakeholders are encouraged to share their views and recommendations. Interested parties may submit their feedback at the following portal: <a href=\"https://upc.mpc.gov.my/view-consultation/252\" target=\"_blank\" rel=\"noopener\">https://upc.mpc.gov.my/view-consultation/252</a></p>",
+   "<h2>Comments</h2>",
+   "<p>The initiatives in the consultation paper are wide-ranging. MyIPO has not provided any indicative timeframe for the amendments to be finalised and tabled to Parliament. Without doubt, Malaysian copyright law will certainly be significantly enhanced if a majority of the proposals are included in the amendment bill.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=gooi-yang-shuh\">Gooi Yang Shuh</a> (Partner) of the Intellectual Property Practice of Skrine.</em></p>"
+  ],
+  "notes": []
+ },
+ "bursa-malaysia-amends-main-lr-bms-directives-and-trading-manual-to-supplement-framework-for-listing-of-digital-currency-etfs": {
+  "slug": "bursa-malaysia-amends-main-lr-bms-directives-and-trading-manual-to-supplement-framework-for-listing-of-digital-currency-etfs",
+  "title": "Bursa Malaysia amends MAIN LR, BMS Directives and Trading Manual to supplement Framework for Listing of Digital Currency ETFs",
+  "label": null,
+  "date": "2026-07-15",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Tan Wei Liang",
+    "role": "partners"
+   },
+   {
+    "name": "Kok Chee Kheong",
+    "role": "consultants"
+   }
+  ],
+  "body": [
+   "<p>On 9 July 2026, Bursa Malaysia Securities Berhad (&ldquo;<strong>the Exchange</strong>&rdquo;) amended the following documents to facilitate the listing and trading of digital currency Exchange-Traded Funds (&ldquo;<strong>ETFs</strong>&rdquo;):</p>",
+   "<ul><li>MAIN Market Listing Requirements (&ldquo;<strong>MAIN LR</strong>&rdquo;);</li><li>Directives of Bursa Malaysia Securities Berhad (&ldquo;<strong>BMS Directives</strong>&rdquo;); and</li><li>Participating Organisations' Trading Manual of Bursa Malaysia Securities Berhad (&ldquo;<strong>Trading Manual</strong>&rdquo;).</li></ul>",
+   "<p>The amendments took effect on 9 July 2026.</p>",
+   "<h2>Securities Commission Malaysia&rsquo;s Revised Guidelines on Exchange-traded Funds</h2>",
+   "<p>To enable digital currency ETFs to be offered and listed in Malaysia, the Securities Commission Malaysia (&ldquo;<strong>SC</strong>&rdquo;) issued the revised Guidelines on Exchange-traded Funds (&ldquo;<strong>Revised Guidelines</strong>&rdquo;) which took effect upon its issuance on 2 March 2026. Our article on the Revised Guidelines can be accessed <a href=\"https://www.skrine.com/insights/alerts/april-2026/securities-commission-malaysia-revises-guidelines\" target=\"_blank\" rel=\"noopener\">here</a>.</p>",
+   "<p>This article highlights the main amendments made to the MAIN LR, BMS Directives and Trading Manual.</p>",
+   "<h2>Amendments to the MAIN LR</h2>",
+   "<p>The amendments to the MAIN LR are to complement the framework for the offering and listing of digital currency ETFs under the Revised Guidelines. The amendments introduce new disclosures of material information relating to digital currency ETFs to strengthen transparency and investor protection by ensuring that investors receive relevant and timely information pertaining to such ETFs.</p>",
+   "<p>The key amendments to the MAIN LR are as follows:</p>",
+   "<ol><li>Certain new definitions have been introduced and an existing definition in Chapter 9 of the MAIN LR has been amended as follows:</li></ol>",
+   "<ol><li>a new definition has been introduced which defines &ldquo;<strong>digital currency</strong>&rdquo; as a digital currency that is prescribed as securities under the Capital Markets and Services (Prescription of Securities) (Digital Currency and Digital Token) Order 2019 (paragraph 9.01(A)(2)(a) of the MAIN LR);</li><li>a new definition has been introduced which defines &ldquo;<strong>digital currency ETF</strong>&rdquo; as an ETF approved by the SC under the Revised Guidelines that invests in one or more digital currencies with the aim of providing investors with returns and tracks a benchmark which relates to one or more digital currencies (paragraph 9.01(A)(2)(b) of the MAIN LR); and</li><li>a new definition has been introduced to define TER or total expense ratio (paragraph 9.01(A)(1)(d) of the MAIN LR) which applies to ETFs and Closed-end Funds (CEFs); the existing definition of management expense ratio (MER) has been amended to apply only to real estate investment trusts (REIT) (amended paragraph 9.01(A)(1)(b) of the MAIN LR).</li></ol>",
+   "<ol><li>New requirements have been introduced requiring immediate announcements to be made in relation to digital currency ETFs in the following circumstances:</li></ol>",
+   "<ol><li>any change or proposed change of the custodian or its name (paragraph 9.47(1)(o)(i) of the MAIN LR);</li><li>any change or proposed change in the rate of the custodian fee to be borne by the digital currency ETF together with its effective date (paragraph 9.47(1)(o)(ii) of the MAIN LR); and</li><li>any event or development affecting or involving the digital currency that may have a material impact on the digital currency ETF or its investment in digital currency, including the following:</li></ol>",
+   "<ul><li>new regulatory requirements or a change in regulation affecting the viability of the digital currency, the digital asset exchange or the trading platform;</li><li>security breach in the custody or safekeeping of the digital currency; and</li><li>circumstance or incident resulting in irreversible loss, damage or inaccessibility of the digital currency,</li></ul>",
+   "<p>together with the operational and financial impact of such event or development on the digital currency ETF, and the steps taken or proposed to be taken (if any) (paragraph 9.47(1)(o)(iii) of the MAIN LR).</p>",
+   "<ol><li>The annual report of a digital currency ETF is required to disclose the name, address, telephone number, email address and where available, facsimile number of the registered office of the custodian (paragraph (6A), Part F of Appendix 9C read together with paragraph 9.49 of the MAIN LR).</li></ol>",
+   "<p>A new paragraph 9.69 has been added to Chapter 9 of the Questions and Answers in relation to the MAIN LR to assist stakeholders in having a better understanding of the new paragraph 9.47(1)(o)(iii) of the MAIN LR.</p>",
+   "<h2>BMS Directives</h2>",
+   "<p>A new BMS Directive No. 5-003 has been introduced to require a Participating Organisation to provide each client with a risk disclosure statement in the form set out in Appendix 1 of the new directive, which must be acknowledged by the client, before allowing the client to trade in digital currency ETFs.</p>",
+   "<h2>Trading Manual</h2>",
+   "<p>Several provisions in Chapter 4 of the Trading Manual have been amended to extend the application of the price limits framework for Structured Warrants and Leverage and Inverse ETFs (L&amp;I ETFs) to digital currency ETFs. The principal amendments are to Section 4.2.2 (Reference Price), Section 4.4(d) (Static Price Limits) and Section 4.5.5 (Dynamic Price Limits).</p>",
+   "<h2>Comment</h2>",
+   "<p>In tandem with the introduction of the SC&rsquo;s Revised Guidelines, the Exchange&rsquo;s amendments to the MAIN LR, BMS Directives and Trading Manual have now established the framework for the listing and trading of digital currency ETFs in Malaysia.</p>",
+   "<p><em>Article by <a href=\"profile.html?p=tan-wei-liang\">Tan Wei Liang</a> (Partner) and <a href=\"profile.html?p=kok-chee-kheong\">Kok Chee Kheong</a> (Consultant) of the Corporate Practice of Skrine.</em></p>"
   ],
   "notes": []
  }

@@ -57,9 +57,11 @@
       .replace(/\s&\s/g, " and ").replace(/[^a-z0-9&]+/g, " ").trim() + " ";
   }
   function slugify(s) {
-    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // (Chinese titles gave an empty address) return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "");
   }
-  function itemSlug(s) { return slugify(s).slice(0, 80).replace(/-$/, ""); } // same rule as js/article-common.js
+  // (cut at 80 before: long alert titles clashed) function itemSlug(s) { return slugify(s).slice(0, 80).replace(/-$/, ""); } // same rule as js/article-common.js
+  function itemSlug(s) { return slugify(s).slice(0, 140).replace(/-$/, ""); } // same rule as js/article-common.js
   function words(list) { return list.filter(Boolean).join(" "); }
   function first(a) { return Array.isArray(a) ? a[0] || "" : a || ""; }
 

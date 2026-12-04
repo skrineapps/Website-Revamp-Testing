@@ -78,6 +78,20 @@ function skrine_seeded_post( $type, $key ) {
 	return $found ? (int) $found[0] : 0;
 }
 
+/* an item imported earlier without its full text (e.g. an alert that only had its title and summary) gets the
+   text now. Only empty parts are filled: wording edited in WordPress is never replaced. */
+function skrine_import_fill_blanks( $id, $r ) {
+	if ( empty( $r['body'] ) || '' !== trim( (string) get_post_field( 'post_content', $id ) ) ) {
+		return;
+	}
+	wp_update_post( array( 'ID' => $id, 'post_content' => wp_slash( skrine_media_links( $r['body'] ) ) ) );
+	foreach ( (array) ( isset( $r['meta'] ) ? $r['meta'] : array() ) as $k => $v ) {
+		if ( '' !== (string) $v && '' === (string) get_post_meta( $id, '_sk_' . $k, true ) ) {
+			update_post_meta( $id, '_sk_' . $k, wp_slash( $v ) );
+		}
+	}
+}
+
 function skrine_set_term( $post_id, $name, $tax ) {
 	if ( ! $name ) {
 		return;
@@ -93,7 +107,12 @@ function skrine_set_term( $post_id, $name, $tax ) {
 
 function skrine_import_item( $type, $r ) {
 	$key = $type . ':' . $r['key'];
-	if ( skrine_seeded_post( $type, $key ) ) {
+	// if ( skrine_seeded_post( $type, $key ) ) {
+	// 	return;
+	// }
+	$old = skrine_seeded_post( $type, $key );
+	if ( $old ) {
+		skrine_import_fill_blanks( $old, $r );
 		return;
 	}
 	$id = wp_insert_post( array(

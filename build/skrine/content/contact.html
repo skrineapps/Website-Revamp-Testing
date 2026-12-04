@@ -1,0 +1,92 @@
+<!-- wp:html -->
+<div class="ct-top">
+  <header class="page-head reveal">
+    <p class="eyebrow">[skrine_contact_text k="eyebrow"]</p>
+    <h1 class="page-title">[skrine_contact_text k="title"]</h1>
+    <p class="page-intro">[skrine_contact_text k="intro"]</p>
+  </header>
+  <ul class="ct-quick reveal" aria-label="Quick contact">
+[skrine_contact_quick]
+  </ul>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ct-wrap ct-main">
+
+  
+  <div class="ct-form-wrap reveal">
+    <p class="kit-eyebrow">[skrine_contact_text k="form_eyebrow"]</p>
+    <h2 class="kit-title">[skrine_contact_text k="form_title"]</h2>
+    <p class="ct-note">[skrine_contact_text k="form_note"]</p>
+
+    <form class="ct-form" id="enquiryForm" action="#" novalidate data-done="[skrine_contact_done]">
+      <div class="ct-row">
+        <div class="ct-field">
+          <input type="text" id="f-name" name="name" placeholder=" " autocomplete="name" required>
+          <label for="f-name">Full name <b aria-hidden="true">*</b></label>
+        </div>
+        <div class="ct-field">
+          <input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" required>
+          <label for="f-email">Email address <b aria-hidden="true">*</b></label>
+        </div>
+      </div>
+      <div class="ct-row">
+        <div class="ct-field">
+          <input type="tel" id="f-phone" name="phone" placeholder=" " autocomplete="tel" required>
+          <label for="f-phone">Phone number <b aria-hidden="true">*</b></label>
+        </div>
+        <div class="ct-field">
+          <input type="text" id="f-subject" name="subject" placeholder=" " required>
+          <label for="f-subject">Subject <b aria-hidden="true">*</b></label>
+        </div>
+      </div>
+      <div class="ct-field ct-field--area">
+        <textarea id="f-message" name="message" rows="5" placeholder=" "></textarea>
+        <label for="f-message">Message</label>
+      </div>
+
+      <label class="ct-consent">
+        <input type="checkbox" name="pdpa" value="1" required>
+        <span class="ct-check" aria-hidden="true"></span>
+        <span>[skrine_contact_consent]</span>
+      </label>
+
+      <div class="ct-submit-row">
+        <button type="submit" class="btn btn--solid">[skrine_contact_text k="submit"] <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <p class="ct-preview" id="formPreview" role="status" hidden></p>
+      </div>
+    </form>
+  </div>
+
+  
+  <aside class="ct-dir reveal" aria-label="Contact directory">
+    <p class="kit-eyebrow">[skrine_contact_text k="dir_eyebrow"]</p>
+[skrine_contact_directory]
+
+    
+    <p class="ct-pay">[skrine_contact_pay]</p>
+  </aside>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ct-visit ct-wrap" id="visit">
+  <header class="reveal">
+    <p class="kit-eyebrow">[skrine_contact_text k="visit_eyebrow"]</p>
+    <h2 class="kit-title">[skrine_contact_text k="visit_title"]</h2>
+  </header>
+
+  <div class="ct-map reveal">
+    <div class="ct-map-frame">
+      <iframe title="Map showing Skrine's office at Wisma UOA Damansara, Kuala Lumpur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Skrine%2C%20Wisma%20UOA%20Damansara%2C%2050%20Jalan%20Dungun%2C%20Damansara%20Heights%2C%2050490%20Kuala%20Lumpur&amp;t=m&amp;z=16&amp;output=embed"></iframe>
+    </div>
+    <address class="ct-address">
+      <p class="kit-eyebrow">[skrine_contact_text k="address_name"]</p>
+      [skrine_contact_address]
+      [skrine_contact_directions]
+    </address>
+  </div>
+</section>
+<!-- /wp:html -->

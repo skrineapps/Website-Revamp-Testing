@@ -1,0 +1,89 @@
+{
+ "texts": {
+  "title": "Skrine Dragons",
+  "intro": "Partners, associates, staff and pupils in one boat, paddling together since 2005.",
+  "pin_caption": "Double silver, 2026",
+  "programme_eyebrow": "Our crew",
+  "programme_title": "One boat. *Every* level of the firm.",
+  "programme_quote": "“The only dragon boat team backed by a legal firm in Malaysia.”",
+  "programme_text": "The Skrine Dragons bring the whole firm together: **partners, associates, staff and pupils** train, travel and race side by side. Rank stays on the shore. In the boat, everyone pulls together.\n\nSince forming in 2005 the crew has raced across Malaysia and the region, and was the **only Malaysian team** at the IDBF 8th Club Crew World Championships.",
+  "talks_eyebrow": "Race diary",
+  "talks_title": "Skrine Dragons *stories*",
+  "more_eyebrow": "Explore more",
+  "more_title": "More of life at *Skrine*",
+  "join_eyebrow": "Careers",
+  "join_title": "Join us and *live it*",
+  "join_text": "Lawyer, pupil, attachment student or office support: there is a place for you in the crew.",
+  "join_btn1": {
+   "label": "Find your role",
+   "url": "careers.html#join"
+  },
+  "join_btn2": {
+   "label": "Life at Skrine",
+   "url": "careers.html"
+  }
+ },
+ "images": {
+  "banner": {
+   "src": "images/careers/cover-dragons-boats.jpg",
+   "alt": "",
+   "focus": "50% 25%"
+  },
+  "pin": {
+   "src": "images/careers/dragons-podium-2026.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "photo": {
+   "src": "images/careers/dragons-melaka-2026.jpg",
+   "alt": "The Skrine Dragons, champions at Melaka 2026",
+   "focus": ""
+  }
+ },
+ "stack": [
+  {
+   "image": "images/careers/dragons-podium-2026.jpg",
+   "caption": "Double silver, 2026",
+   "focus": ""
+  },
+  {
+   "image": "images/careers/dragons-training-2026.jpg",
+   "caption": "First paddle of 2026",
+   "focus": ""
+  },
+  {
+   "image": "images/careers/dragons-sabah-2025.jpg",
+   "caption": "Sabah, 2025",
+   "focus": ""
+  }
+ ],
+ "band": "fixed",
+ "more": [
+  {
+   "name": "Sports & Social",
+   "caption": "Life outside the office",
+   "link": "sports-social.html",
+   "image": "images/careers/cover-socials.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Social Responsibility",
+   "caption": "Skrine for the Greater Good",
+   "link": "social-responsibility.html",
+   "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Skrine Awards",
+   "caption": "Loyalty, recognised",
+   "link": "skrine-awards.html",
+   "image": "images/careers/cover-awards.jpg",
+   "focus": ""
+  }
+ ],
+ "tilts": [
+  "-3deg",
+  "2deg",
+  "-2deg"
+ ]
+}

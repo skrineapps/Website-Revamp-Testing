@@ -1,0 +1,793 @@
+/* =========================================================
+   SKRINE — Site designs
+   Switched on by js/design.js: html always gets "themed" plus
+     Design 1  .skin-2.skin-2-5  Arches    images/d25/arches.jpg   cool greys, one crimson ribbon
+                                 (built on the satin-ribbon rules first written for .skin-2)
+     Design 2  .skin-9           Heritage  images/d9/heritage.jpg  grey KL painting, crimson strokes, gold threads
+   Both use the immersive home hero (html.imm, js/hero-immersive.js).
+
+   How this file is laid out
+   1. Each design sets its own palette and artwork as variables.
+   2. Shared rules (.themed) use only those variables, so every page
+      picks up whichever design is chosen without per-page work.
+   3. A few rules belong to one design only: where the home hero text
+      sits, and the satin-ribbon highlights of Design 1.
+
+   Branding stays in every design: the brand red #c32030 is the main
+   accent (buttons, headings, active states, the logo), Merriweather and
+   Karla stay, and each artwork only adds its own neutrals and accents.
+   ========================================================= */
+
+/* =========================================================
+   1. Palettes and artwork
+   ========================================================= */
+.skin-2 {
+  /* base for Design 1 (.skin-2-5 below overrides the palette and artwork) */
+  --red: #c32030;
+  --red-dark: #8e1626;
+  --red-soft: rgba(142, 22, 38, 0.08);
+  --wine: #8e1626;
+  --wine-deep: #5e0d18;
+  --accent: #e0606c;
+
+  --grey-100: #f1e6dd;
+  --grey-300: #dfcab9;
+  --grey-500: #9c857a;
+  --grey-700: #6e5850;
+  --ink: #2f2220;
+  --ink-soft: #5b4741;
+  --white: #fffaf6;
+  --muted-word: #8a6f64;
+
+  --canvas: #f6ede5;
+  --canvas-rgb: 246, 237, 229;
+  --pale-rgb: 239, 226, 215;
+  --tint-rgb: 214, 184, 164;
+  --dark: #2c1f1c;
+  --dark-rgb: 44, 31, 28;
+  --shade-rgb: 74, 40, 30;
+
+  --ribbon: linear-gradient(100deg, #5e0d18 0%, #8e1626 30%, #c32030 62%, #a3182a 100%);
+  --rule: linear-gradient(90deg, #5e0d18, #c32030 70%, #e0606c);
+
+  --t-hero-pos: 68% 50%;
+  --t-field-pos: 80% 50%;
+  --t-head-pos: 100% 45%;   /* the ribbons are on the right of the artwork */
+  --t-head-flip: none;
+  --t-head-mask: radial-gradient(75% 105% at 100% 0%, #000 30%, rgba(0, 0, 0, 0.5) 55%, transparent 80%);
+  --t-head-opacity: 0.62;
+  --t-foot-dir: 90deg;      /* dark on the left, the art shows on the right */
+  --t-foot-pos: 100% 55%;
+}
+
+.themed {
+  --shadow-sm: 0 4px 14px rgba(var(--shade-rgb), 0.09);
+  --shadow-md: 0 14px 34px rgba(var(--shade-rgb), 0.16);
+  --shadow-lg: 0 28px 60px rgba(var(--shade-rgb), 0.24);
+  --espresso: var(--dark);
+}
+
+/* =========================================================
+   2. Shared rules
+   ========================================================= */
+
+/* ---------- Base canvas ---------- */
+.themed body { background: var(--canvas); color: var(--ink); }
+.themed ::selection { background: rgba(195, 32, 48, 0.85); color: #fff; }
+
+.themed main {
+  background:
+    radial-gradient(ellipse 55% 9% at 0% 14%,  rgba(195, 32, 48, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 10% at 100% 30%, rgba(var(--tint-rgb), 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 9% at 0% 50%,  rgba(var(--pale-rgb), 0.95), transparent 70%),
+    radial-gradient(ellipse 50% 9% at 100% 64%, rgba(195, 32, 48, 0.05), transparent 70%),
+    radial-gradient(ellipse 55% 10% at 0% 82%, rgba(var(--tint-rgb), 0.5), transparent 70%),
+    var(--canvas);
+}
+.themed .careers,
+.themed .contact,
+.themed .life {
+  background:
+    radial-gradient(ellipse 55% 9% at 0% 8%, rgba(195, 32, 48, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 10% at 100% 34%, rgba(var(--tint-rgb), 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 9% at 0% 62%, rgba(var(--pale-rgb), 0.95), transparent 70%),
+    var(--canvas);
+}
+
+/* ---------- Header ---------- */
+.themed .site-header { background: rgba(var(--canvas-rgb), 0.6); }
+.themed .site-header.is-scrolled { background: rgba(var(--canvas-rgb), 0.95); box-shadow: 0 6px 22px rgba(var(--shade-rgb), 0.1); }
+/* a thin brand line along the bottom edge once the page scrolls */
+.themed .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--rule);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.themed .site-header.is-scrolled::after { opacity: 0.85; }
+.themed .nav-link::after { background: var(--ribbon); }
+.themed .nav-menu { background: var(--white); border-color: var(--grey-300); }
+
+/* ---------- Headings ---------- */
+.themed .eyebrow { color: var(--grey-700); }
+.themed .page-title,
+.themed .section-title {
+  background: var(--ribbon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em; /* keeps descenders inside the clipped gradient */
+}
+/* a short brand bar close under the heading */
+.themed .section-title::after {
+  width: 72px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+.themed .section--art::after { -webkit-text-stroke-color: rgba(var(--shade-rgb), 0.12); }
+
+/* ---------- Buttons ---------- */
+.themed .btn--solid {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--wine) 0%, var(--red) 55%, #b01c2c 100%);
+  box-shadow: 0 10px 22px -12px rgba(94, 13, 24, 0.75);
+}
+.themed .btn--solid:hover { background: linear-gradient(120deg, var(--wine-deep) 0%, var(--wine) 50%, var(--red) 100%); border-color: transparent; }
+.themed .btn--outline { border-color: var(--wine); color: var(--wine); background: rgba(var(--canvas-rgb), 0.45); }
+.themed .btn--outline:hover { border-color: transparent; background: linear-gradient(120deg, var(--wine) 0%, var(--red) 100%); color: #fff; }
+
+/* ---------- Home ---------- */
+.themed .hero-bg {
+  background: var(--t-art) var(--t-hero-pos) / cover no-repeat;
+  /* the layer is 12% taller than the hero (it drifts), and the hero clips it at ~95%:
+     the fade has to finish before that, or the bottom shows as a hard edge.
+     Nothing is painted over the seam: the page canvas shows through, so the hero runs straight into Legal Updates */
+  -webkit-mask-image: linear-gradient(180deg, #000 48%, rgba(0, 0, 0, 0.6) 64%, rgba(0, 0, 0, 0.22) 76%, rgba(0, 0, 0, 0.06) 84%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 48%, rgba(0, 0, 0, 0.6) 64%, rgba(0, 0, 0, 0.22) 76%, rgba(0, 0, 0, 0.06) 84%, transparent 88%);
+  animation-duration: 46s;
+}
+.themed .hero-shade { background: linear-gradient(180deg, rgba(var(--canvas-rgb), 0.55) 0%, rgba(var(--canvas-rgb), 0) 22%); }
+/* the veils fade out with the artwork, so nothing stops at the hero's bottom edge */
+.themed .hero-shade {
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 88%);
+}
+/* no card: the words sit straight on the artwork, in the open space it leaves for them.
+   A soft pool of light from the artwork's own canvas colour (set per design in .hero-shade)
+   keeps them readable, without any edge or box. */
+.themed .hero-panel::before,
+.themed .hero-panel::after { display: none; }
+.themed .hero-panel { padding-left: 0; padding-right: 0; }
+.themed .hero-foot { border-top-color: rgba(var(--dark-rgb), 0.18); }
+.themed .ht-word,
+.themed .hero-sub { text-shadow: 0 1px 18px rgba(var(--canvas-rgb), 0.65); }
+.themed .ht-word--swatch { text-shadow: none; } /* white on the red band: no glow */
+.themed .hero-eyebrow { color: var(--grey-700); }
+.themed .hero-eyebrow span { background: var(--rule); }
+.themed .ht-word:nth-child(2) { color: var(--muted-word); }
+.themed .hero-sub { color: var(--ink-soft); }
+.themed .awards {
+  --foil-1: var(--grey-300);
+  --foil-2: var(--grey-100);
+  --foil-3: var(--white);
+  background: radial-gradient(1400px 900px at 50% -10%, var(--red) 0%, var(--wine) 45%, var(--wine-deep) 100%);
+}
+.themed .awards::before { background: linear-gradient(var(--canvas) 0%, rgba(var(--canvas-rgb), 0.55) 30%, rgba(var(--canvas-rgb), 0.12) 65%, rgba(var(--canvas-rgb), 0) 100%); }
+
+/* section materials: soft light from the blurred artwork, and the artwork itself faint in the "field" bands */
+.themed .section--updates::before,
+.themed .section--spotlight::before,
+.themed .section--network::before { background-image: var(--t-wash); opacity: 0.55; }
+.themed .section--deals::before,
+.themed .section--events::before {
+  background: var(--t-art) var(--t-field-pos) / cover no-repeat;
+  opacity: 0.16;
+}
+
+.themed .deal-feature,
+.themed .latest-card--lead { background: linear-gradient(150deg, var(--dark) 0%, var(--wine-deep) 45%, var(--wine) 100%); }
+.themed .deal-feature::after { background: linear-gradient(to top, rgba(var(--dark-rgb), 0.93) 0%, rgba(var(--dark-rgb), 0.62) 50%, rgba(94, 13, 24, 0.3) 100%); }
+.themed .ne-feature { background: var(--dark); }
+.themed .art-1 { background: linear-gradient(135deg, var(--red), var(--wine-deep)); }
+.themed .spot-cover--alert,
+.themed .spot-cover--photo { background: var(--dark); }
+.themed .cover-navy { background: linear-gradient(140deg, var(--grey-700), var(--dark) 70%); }
+
+/* ---------- Inner pages: the artwork behind every page heading ---------- */
+.themed .page-main::before,
+.themed main.contact::before,
+.themed main.life::before {
+  height: clamp(440px, 54vw, 680px);
+  background: var(--t-art) var(--t-head-pos) / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: var(--t-head-opacity);
+  transform: var(--t-head-flip);
+  -webkit-mask-image: var(--t-head-mask);
+  mask-image: var(--t-head-mask);
+}
+.themed .page-main::after,
+.themed main.contact::after,
+.themed main.life::after {
+  background-image: var(--t-wash);
+  opacity: 0.4;
+}
+@media (max-width: 760px) {
+  .themed .page-main::before,
+  .themed main.contact::before,
+  .themed main.life::before { opacity: 0.4; background-size: auto 100%; }
+}
+
+/* glassy panels and toolbars pick up the canvas */
+.themed .kit-panel::before {
+  background: linear-gradient(150deg, rgba(var(--canvas-rgb), 0.82), rgba(var(--pale-rgb), 0.68));
+  border-left-color: var(--wine);
+  border-radius: 0;
+  box-shadow: 0 24px 50px -20px rgba(var(--dark-rgb), 0.35);
+}
+.themed .kit-painted::before { background-image: var(--t-art); }
+.themed .kit-dots::before { background-image: var(--t-wash); opacity: 0.4; }
+.themed .cr-chapters,
+.themed .life-lead::before,
+.themed .cr-lead::before,
+.themed .ct-address::before { background: rgba(var(--canvas-rgb), 0.9); }
+.themed .alerts-toolbar { --tb-bg: var(--canvas); }
+.themed .pf-nav { background: var(--canvas); box-shadow: 0 0 0 100vmax var(--canvas); }
+.themed .jb-field textarea,
+.themed .jb-drop,
+.themed .pc-main { background: var(--canvas); }
+.themed .life-banner::before { color: var(--canvas); }
+
+/* China / India desks: the photo fades into the canvas */
+.themed .dk-hero::before {
+  background:
+    linear-gradient(90deg, rgba(var(--canvas-rgb), 0.97) 0%, rgba(var(--canvas-rgb), 0.9) 28%, rgba(var(--canvas-rgb), 0.45) 52%, rgba(var(--canvas-rgb), 0) 72%),
+    linear-gradient(to bottom, rgba(var(--canvas-rgb), 0) 60%, var(--canvas) 100%);
+}
+@media (max-width: 760px) {
+  .themed .dk-hero::before { background: linear-gradient(to bottom, rgba(var(--canvas-rgb), 0.2) 0%, rgba(var(--canvas-rgb), 0.72) 30%, rgba(var(--canvas-rgb), 0.9) 60%, var(--canvas) 100%); }
+}
+
+/* Our Story */
+.themed .st-rail-dot,
+.themed .st-step::before { background: var(--canvas); }
+.themed .st-step::before { box-shadow: 0 0 0 6px var(--canvas); }
+.themed .st-quote { background: linear-gradient(140deg, var(--dark) 0%, var(--dark) 55%, var(--wine-deep) 100%); }
+/* Our Story quote keeps the Skrine Dragons photo in every design (css/story.css) */
+.themed .st-deed-paper { background-color: var(--white); }
+.themed .st-vc { background: rgba(var(--canvas-rgb), 0.82); border-color: rgba(var(--tint-rgb), 0.6); }
+
+/* profile portrait: the photo melts into the design's own tone instead of near-white */
+.themed .pf-portrait-frame { background: linear-gradient(180deg, rgb(var(--pale-rgb)) 0%, rgb(var(--tint-rgb)) 100%); }
+
+/* ---------- Components: softer and warmer; brand red stays for the active state ---------- */
+.themed .pa-tile {
+  border: 1px solid var(--grey-300);
+  border-radius: 16px;
+  background: rgba(var(--canvas-rgb), 0.72);
+}
+.themed .pa-tile:hover { border-color: var(--wine); background: var(--white); }
+.themed .pa-tile.is-active {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--wine) 0%, var(--red) 60%, #b01c2c 100%);
+  box-shadow: 0 14px 28px -14px rgba(94, 13, 24, 0.7);
+}
+.themed .pa-panel-card { border-radius: 26px; }
+
+.themed .role-tabs button {
+  border: 1px solid var(--grey-300);
+  border-radius: 999px;
+  background: rgba(var(--canvas-rgb), 0.8);
+}
+.themed .role-tabs button:hover { border-color: var(--wine); color: var(--wine); }
+.themed .role-tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--wine) 0%, var(--red) 60%, #b01c2c 100%);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(94, 13, 24, 0.7);
+}
+
+/* cards and quotes with a red edge: the edge stays straight (no curved red corners) */
+.themed .cr-quote,
+.themed .cr-lead::before,
+.themed .ct-form-wrap::before,
+.themed .ct-address::before,
+.themed .life-quote,
+.themed .life-lead::before,
+.themed .ne-up {
+  border-left-color: var(--wine);
+  border-radius: 0;
+}
+
+/* rule under Life page titles: the same bar as the section headings */
+.themed .life-head .page-title::after {
+  width: 72px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--rule);
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* ---------- Footer: dark, with a thin brand line along the top ---------- */
+/* plain dark footer in the design's own tone (the artwork is no longer shown here) */
+.themed .site-footer {
+  position: relative;
+  background: linear-gradient(180deg, var(--dark) 0%, rgb(var(--dark-rgb)) 100%);
+  color: #f6f0e8;
+}
+.themed .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--rule);
+}
+.themed .footer-connect a:hover { background: #f6f0e8; color: var(--wine); }
+
+/* ---------- Review pills ---------- */
+.themed .design-switch,
+.themed .layout-switch { background: rgba(var(--dark-rgb), 0.92); box-shadow: 0 10px 30px -10px rgba(var(--dark-rgb), 0.6); }
+.themed .design-switch a,
+.themed .layout-switch a { color: rgba(var(--canvas-rgb), 0.8); }
+.themed .design-switch a[aria-current],
+.themed .layout-switch a[aria-current] { background: linear-gradient(120deg, var(--wine), var(--red)); color: #fff; }
+
+/* phones: the artwork runs behind the words, so the light reaches across the lower half */
+@media (max-width: 760px) {
+  .themed .hero-shade::after {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(180deg, rgba(var(--canvas-rgb), 0) 0%, rgba(var(--canvas-rgb), 0.72) 30%, rgba(var(--canvas-rgb), 0.8) 100%);
+  }
+}
+
+/* =========================================================
+   3. Per design
+   ========================================================= */
+
+/* ---------- Design 1 base (.skin-2: layout and satin ribbons) ----------
+   The ribbons sweep through the right of the artwork, so the hero text
+   moves into the open space on the left. Paint strokes become satin
+   crimson ribbons: smooth, slightly slanted, with a sheen and a bright edge. */
+.skin-2 .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(var(--canvas-rgb), 0.55) 0%, rgba(var(--canvas-rgb), 0) 22%),
+    radial-gradient(48% 62% at 24% 58%, rgba(var(--canvas-rgb), 0.82) 0%, rgba(var(--canvas-rgb), 0.55) 45%, rgba(var(--canvas-rgb), 0) 100%);
+}
+.skin-2 .hero-panel {
+  left: clamp(16px, 6vw, 104px);
+  right: auto;
+  width: min(620px, calc(100% - 32px));
+}
+.skin-2 .scroll-cue { left: auto; right: clamp(16px, 4vw, 64px); bottom: 150px; color: rgba(255, 250, 246, 0.85); }
+.skin-2 .scroll-cue span { background: rgba(255, 250, 246, 0.6); }
+
+html.skin-2 {
+  --brush-mask: none;
+  --ribbon-satin:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 68%, rgba(40, 0, 6, 0.22) 100%),
+    linear-gradient(100deg, #5e0d18 0%, #8e1626 20%, #c32030 52%, #b01c2c 78%, #6d0f1c 100%);
+}
+@keyframes d2RibbonIn {
+  from { transform: skewX(-12deg) scaleX(0); }
+  to   { transform: skewX(-12deg) scaleX(1); }
+}
+.skin-2 .ht-swatch {
+  -webkit-mask: none;
+  mask: none;
+  inset: 0.06em 0 0.02em;
+  border-radius: 0.14em 0.42em 0.14em 0.42em;
+  background: var(--ribbon-satin);
+  box-shadow: inset 0 2px 0 rgba(255, 140, 150, 0.55), 0 14px 26px -12px rgba(94, 13, 24, 0.7);
+  transform: skewX(-12deg) scaleX(0);
+  animation-name: d2RibbonIn;
+}
+.skin-2 .brush { padding: 0 0.26em 0.06em 0.22em; }
+.skin-2 .brush::before {
+  border-radius: 0.12em 0.38em 0.12em 0.38em;
+  background: var(--ribbon-satin);
+  box-shadow: inset 0 2px 0 rgba(255, 140, 150, 0.5), 0 14px 26px -12px rgba(94, 13, 24, 0.65);
+  animation-name: d2RibbonIn;
+}
+.skin-2 .brush--ink::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 24%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(100deg, var(--dark), #4a3a35 55%, var(--dark));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), 0 14px 26px -12px rgba(var(--dark-rgb), 0.6);
+}
+.skin-2 .brush-tag::before,
+.skin-2 .life-route li.is-world span::before {
+  border-radius: 3px 10px 3px 10px;
+  background: var(--ribbon-satin);
+  box-shadow: inset 0 1px 0 rgba(255, 140, 150, 0.5);
+  transform: skewX(-12deg);
+}
+.skin-2 .kit-polaroid::after {
+  height: 14px;
+  border-radius: 2px 7px 2px 7px;
+  background: var(--ribbon-satin);
+  box-shadow: inset 0 1px 0 rgba(255, 140, 150, 0.5), 0 4px 8px -3px rgba(94, 13, 24, 0.5);
+  opacity: 0.92;
+}
+.skin-2 .pa-tile.is-active,
+.skin-2 .role-tabs button[aria-pressed="true"] {
+  background: var(--ribbon-satin);
+  box-shadow: inset 0 1.5px 0 rgba(255, 140, 150, 0.5), 0 14px 28px -14px rgba(94, 13, 24, 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skin-2 .ht-swatch, .skin-2 .brush::before { animation: none; transform: skewX(-12deg); }
+}
+
+/* =========================================================
+   Design 2 (Heritage, .skin-9): the immersive hero on a KL painting
+   A palette-knife painting (scales of justice, the
+   KL skyline, a domed heritage building). Moving through the values
+   zooms slowly into the scales and skyline on the left, while the
+   words sit on the open cream canvas on the right.
+   The active word gets the red brush underline and its line from
+   skrine.com/profile/our-values. Behaviour: js/hero-immersive.js.
+   Palette from images/d9/heritage.jpg: cool grey plaster (close to the brand's
+   secondary greys), crimson brush strokes, gold from the scales and threads.
+   Brand red stays the main accent.
+   ========================================================= */
+.skin-9 {
+  --red: #c32030;
+  --red-dark: #8a1a2a;
+  --red-soft: rgba(138, 26, 42, 0.08);
+  --wine: #8a1a2a;
+  --wine-deep: #5a0f1a;
+  --accent: #b8955a;        /* gold, from the scales and the gold threads */
+
+  /* cool greys of the plaster (the brand's secondary greys) */
+  --grey-100: #ecedec;
+  --grey-300: #d4d3d3;
+  --grey-500: #959897;
+  --grey-700: #6f6f70;
+  --ink: #262628;
+  --ink-soft: #535356;
+  --white: #fcfcfc;
+  --muted-word: #8f8f92;
+
+  --canvas: #efefee;
+  --canvas-rgb: 239, 239, 238;
+  --pale-rgb: 230, 230, 229;
+  --tint-rgb: 206, 203, 204;
+  --dark: #2a2a2c;
+  --dark-rgb: 42, 42, 44;
+  --shade-rgb: 40, 30, 32;
+
+  /* crimson of the brush strokes */
+  --ribbon: linear-gradient(100deg, #6e1020 0%, #8f1626 35%, #c32030 72%, #a51a2b 100%);
+  --rule: linear-gradient(90deg, #8f1626, #c32030 65%, #b8955a);
+
+  --t-art: url("../images/d9/heritage.jpg");
+  --t-wash: url("../images/d9/heritage-wash.jpg");
+  --t-hero-pos: 0% 50%;
+  --t-field-pos: 0% 60%;
+  --t-head-pos: 0% 40%;
+  --t-head-flip: scaleX(-1);
+  --t-head-mask: radial-gradient(75% 105% at 0% 0%, #000 30%, rgba(0, 0, 0, 0.5) 55%, transparent 80%);
+  --t-head-opacity: 0.7;
+  --t-foot-dir: 270deg;
+  --t-foot-pos: 0% 60%;
+}
+
+/* ---- hero: the painting as one zooming layer, a soft light following the cursor ---- */
+.imm .hero { background: var(--canvas); }
+.imm .hero-bg { background: none; animation: none; }
+.imm .v9-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--img) var(--pos, 0% 50%) / cover no-repeat;
+  will-change: transform;
+}
+.imm .v9-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 30%) var(--my, 50%), rgba(255, 250, 238, 0.35), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+/* a pool of the canvas colour behind the words keeps them readable */
+.skin-9 .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(var(--canvas-rgb), 0.55) 0%, rgba(var(--canvas-rgb), 0) 22%),
+    radial-gradient(40% 52% at 72% 52%, rgba(var(--canvas-rgb), 0.55) 0%, rgba(var(--canvas-rgb), 0) 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.skin-9 .hero-shade::after { display: none; }
+.skin-9 .hero-panel {
+  left: auto;
+  right: clamp(24px, 6vw, 112px);
+  width: min(600px, 46vw);
+}
+.imm .hero-eyebrow { color: var(--grey-700); }
+.imm .hero-eyebrow span { background: var(--rule); }
+
+/* the three words: the active one is full ink and underlined in red brush */
+.imm .ht-word { color: rgba(var(--dark-rgb), 0.28); cursor: pointer; text-shadow: none; transition: color 0.5s; }
+.imm .ht-word:nth-child(2) { color: rgba(var(--dark-rgb), 0.28); }
+.imm .ht-word.is-on { color: var(--ink); }
+.imm .ht-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.imm .ht-swatch { display: none; }
+.imm .ht-text { color: inherit; animation: none; }
+.imm .ht-word--swatch { padding: 0; margin: 0; }
+/* the active value comes into focus, like the camera on the painting: the others soften
+   and blur back; no lines or markers */
+.imm .ht-word { filter: blur(1.6px); transition: color 0.5s, filter 0.6s var(--ease), transform 0.6s var(--ease), padding 0.4s, margin 0.4s; transform-origin: left center; }
+.imm .ht-word.is-on { filter: none; transform: translateX(0.1em) scale(1.03); }
+.imm .ht-word:hover:not(.is-on) { filter: blur(0.6px); color: rgba(var(--dark-rgb), 0.45); }
+.imm .ht-word::after { display: none; }
+.imm .v9-done .ht-word { filter: none; transform: none; }
+
+/* after the third value: the finished look, Ingenuity on the red band */
+.imm .v9-done .ht-word { color: var(--ink); }
+.imm .v9-done .ht-word:nth-child(2) { color: var(--muted-word); }
+.imm .v9-done .ht-word--swatch { margin-top: 0.08em; padding: 0.04em 0.28em 0.1em 0.2em; margin-left: -0.2em; }
+.imm .v9-done .ht-swatch { display: block; transform: scaleX(0); animation: swatchIn 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.15s forwards; }
+.imm .v9-done .ht-text { color: var(--white); transition: color 0.3s ease 0.55s; }
+.imm .ht-text { transition: color 0.4s; }
+
+
+/* the value line under the words */
+.imm .hero-sub {
+  min-height: 3.4em;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 10px rgba(var(--canvas-rgb), 0.6);
+  transition: opacity 0.4s;
+}
+.imm .hero-sub.is-swapping { opacity: 0; }
+.imm .v9-from { display: block; margin-top: 6px; font: 700 11px var(--font-body); font-style: normal; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); text-shadow: none; }
+
+.imm .hero .btn--outline { border-color: var(--red); color: var(--red); background: rgba(var(--canvas-rgb), 0.6); }
+.imm .hero .btn--outline:hover { background: var(--red); color: #fff; }
+/* after all three values, "Our Story" invites the click */
+.imm .hero .btn--solid.v9-ready { animation: v9Pulse 2.4s ease-out 2; }
+@keyframes v9Pulse { 0% { box-shadow: 0 0 0 0 rgba(195, 32, 48, 0.55); } 100% { box-shadow: 0 0 0 18px rgba(195, 32, 48, 0); } }
+@media (max-width: 900px) {
+  .skin-9 .hero-panel { right: clamp(16px, 4vw, 40px); width: min(560px, 62vw); }
+}
+@media (max-width: 760px) {
+  .skin-9 .hero-panel { left: 24px; right: 24px; width: auto; bottom: 56px; }
+  .skin-9 .hero-shade { background: linear-gradient(180deg, rgba(var(--canvas-rgb), 0.4) 0%, rgba(var(--canvas-rgb), 0.15) 30%, rgba(var(--canvas-rgb), 0.82) 55%, rgba(var(--canvas-rgb), 0.95) 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imm .v9-layer { transform: none !important; }
+  .imm .v9-light { display: none; }
+}
+
+/* ---- immersive hero: scroll-through (laptop) and swipe (phone) ---- */
+.imm .hero.v9-hero { height: auto; min-height: 0; overflow: visible; perspective: none; }
+.imm .v9-stage { position: relative; height: 100vh; min-height: 620px; overflow: hidden; perspective: 1200px; }
+/* scroll run is a fixed distance (not a multiple of the screen), so it feels the same on every
+   screen size: ~300px per value plus ~300px for the finish */
+.imm .hero.v9-scroll { height: calc(max(100vh, 620px) + 1200px); }
+.imm .hero.v9-scroll .v9-stage { position: sticky; top: 0; }
+.imm .v9-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(var(--canvas-rgb), 0), var(--canvas)); }
+/* one photo; the zoom follows the scroll (laptop) or steps per value (phone) */
+.imm .v9-layer,
+.imm .v9-layer.is-on {
+  opacity: 1;
+  transform: scale(calc(var(--zoom, 1.04) * var(--hz, 1)));
+  transform-origin: var(--origin, 50% 40%);
+}
+.imm .v9-scroll .v9-layer { transition: transform 0.6s ease-out; }
+.imm .v9-swipe .v9-layer { transition: transform 1.3s var(--ease); }
+
+/* progress: three short bars above the words */
+.imm .v9-steps { display: none; }   /* progress lines removed */
+.imm .v9-steps span { width: 34px; height: 3px; background: rgba(var(--dark-rgb), 0.16); transition: background 0.4s, width 0.4s var(--ease); }
+.imm .v9-steps span.is-done { background: var(--accent); }
+.imm .v9-steps span.is-on { width: 56px; background: var(--red); }
+
+/* hint: "Scroll / Swipe to explore our values" */
+.imm .v9-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 18px;
+  font: 700 11px var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grey-700);
+  transition: opacity 0.4s;
+}
+.imm .v9-hint::before { content: ""; width: 1px; height: 22px; background: linear-gradient(var(--accent), transparent); animation: v9Hint 1.8s ease-in-out infinite; }
+.imm .v9-swipe .v9-hint::before { width: 22px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); animation-name: v9HintX; }
+.imm .v9-hint.is-gone { opacity: 0; }
+@keyframes v9Hint { 0%, 100% { transform: translateY(-4px); opacity: 0.4; } 50% { transform: translateY(4px); opacity: 1; } }
+@keyframes v9HintX { 0%, 100% { transform: translateX(4px); opacity: 0.4; } 50% { transform: translateX(-4px); opacity: 1; } }
+/* on the laptop the scroll cue is replaced by the hint */
+.imm .v9-scroll .scroll-cue { display: none; }
+.imm .v9-swipe .v9-stage { touch-action: pan-y; }
+/* phone / tablet: the finished look from the start, nothing animating in */
+.imm .v9-static .v9-hint,
+.imm .v9-static .v9-steps { display: none; }
+.imm .v9-static .ht-swatch { animation: none !important; transform: none !important; }
+.imm .v9-static .ht-word,
+.imm .v9-static .ht-text,
+.imm .v9-static .v9-layer { transition: none !important; }
+.imm .v9-static .ht-word { cursor: default; }
+
+/* =========================================================
+   Design pill. On phones the pill would run off
+   the screen, so it drops its "Design" label and tightens up.
+   ========================================================= */
+@media (max-width: 520px) {
+  .design-switch { right: 8px; bottom: 8px; gap: 2px; }
+  .design-switch::before { display: none; }
+  .design-switch a { min-width: 30px; padding: 6px 8px; }
+}
+
+/* the light that follows the cursor: neutral, not warm */
+.imm .v9-light { background: radial-gradient(520px circle at var(--mx, 30%) var(--my, 50%), rgba(255, 252, 244, 0.34), transparent 60%); }
+
+/* =========================================================
+   "Ingenuity." on the home hero — every design
+   A clean, straight-edged brand-red block (no brush texture) that
+   slides in from the left; the word turns white on it.
+   ========================================================= */
+html .ht-word--swatch,
+html.imm .v9-done .ht-word--swatch { margin: 0.08em 0 0 -0.16em; padding: 0.02em 0.22em 0.08em 0.16em; text-shadow: none; }
+html .ht-swatch,
+html.imm .v9-done .ht-swatch {
+  display: block !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  border-radius: 2px;
+  box-shadow: none;
+  background: var(--red) !important;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: swatchIn 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.15s forwards;
+}
+html .ht-text { color: var(--ink); font-style: normal; animation: swatchText 0.3s ease 1.4s forwards; }
+/* the immersive hero (every design) shows the block once the third value is reached */
+html.imm .ht-swatch { display: none !important; }
+html.imm .v9-done .ht-swatch { display: block !important; animation-delay: 0.15s; }
+html.imm .ht-word--swatch { margin: 0; padding: 0; }
+html.imm .ht-text { animation: none; color: inherit; }
+html.imm .v9-done .ht-text { color: #fff; transition: color 0.3s ease 0.5s; }
+@media (prefers-reduced-motion: reduce) {
+  html .ht-swatch { animation: none; transform: none; }
+  html:not(.imm) .ht-text { animation: none; color: #fff; }
+}
+
+/* Merdeka 118 rises right behind the hero words in this painting: a softer, stronger light keeps them clear */
+html.skin-9 .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(var(--canvas-rgb), 0.5) 0%, rgba(var(--canvas-rgb), 0) 22%),
+    radial-gradient(44% 58% at 70% 50%, rgba(var(--canvas-rgb), 0.82) 0%, rgba(var(--canvas-rgb), 0.55) 50%, rgba(var(--canvas-rgb), 0) 100%);
+}
+/* phones: the words run the full width, from a quarter of the way down to the foot, over the
+   busiest part of the painting (the pool above sits on the right, for laptops). A wash behind
+   that whole band, lighter at the top so the clock tower still shows */
+@media (max-width: 760px) {
+  html.skin-9 .hero-shade {
+    background: linear-gradient(180deg,
+      rgba(var(--canvas-rgb), 0.35) 0%,
+      rgba(var(--canvas-rgb), 0.5) 16%,
+      rgba(var(--canvas-rgb), 0.84) 30%,
+      rgba(var(--canvas-rgb), 0.86) 75%,
+      rgba(var(--canvas-rgb), 0.94) 100%);
+  }
+}
+
+/* =========================================================
+   Design 1 (Arches, .skin-2.skin-2-5)
+   The satin-ribbon layout and treatments of the .skin-2 rules above,
+   with its own artwork and palette: white
+   architectural arches and a single crimson ribbon, so the neutrals turn
+   cool and clean instead of warm taupe. images/d25/arches.jpg
+   ========================================================= */
+html.skin-2.skin-2-5 {
+  --red: #c32030;
+  --red-dark: #9a1824;
+  --red-soft: rgba(195, 32, 48, 0.08);
+  --wine: #9a1824;
+  --wine-deep: #5f0e16;
+  --accent: #d24a57;
+
+  --grey-100: #e2e4e7;
+  --grey-300: #c9ccd0;
+  --grey-500: #8b8f95;
+  --grey-700: #5e6268;
+  --ink: #222326;
+  --ink-soft: #4c4e52;
+  --white: #f3f4f6;
+  --muted-word: #858a90;
+
+  --canvas: #e9ebee;
+  --canvas-rgb: 233, 235, 238;
+  --pale-rgb: 222, 225, 229;
+  --tint-rgb: 200, 204, 210;
+  --dark: #1f2023;
+  --dark-rgb: 31, 32, 35;
+  --shade-rgb: 40, 40, 44;
+
+  --ribbon: linear-gradient(100deg, #6d0f1c 0%, #9a1824 30%, #c32030 62%, #b01c2c 100%);
+  --rule: linear-gradient(90deg, #6d0f1c, #c32030 70%, #d24a57);
+  --ribbon-satin:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 68%, rgba(40, 0, 6, 0.22) 100%),
+    linear-gradient(100deg, #6d0f1c 0%, #9a1824 20%, #c32030 52%, #b01c2c 78%, #7a1220 100%);
+
+  --t-art: url("../images/d25/arches.jpg");
+  --t-wash: url("../images/d25/arches-wash.jpg");
+  --t-hero-pos: 70% 50%;
+  --t-field-pos: 82% 50%;
+  --t-head-pos: 100% 50%;   /* the ribbon and arches are on the right of the artwork */
+  --t-head-flip: none;
+  --t-head-mask: radial-gradient(75% 105% at 100% 0%, #000 30%, rgba(0, 0, 0, 0.5) 55%, transparent 80%);
+  --t-head-opacity: 0.7;
+  --t-foot-dir: 90deg;
+  --t-foot-pos: 100% 60%;
+}
+/* the artwork is light: the scroll cue goes dark instead of white */
+.skin-2-5 .scroll-cue { color: var(--grey-700); }
+.skin-2-5 .scroll-cue span { background: rgba(var(--dark-rgb), 0.35); }
+/* the award rosettes: their own row under the buttons, on the grey left of the artwork
+   (at the end of the button row they sat on the red ribbon and got lost) */
+.skin-2-5 .hero-foot { justify-content: flex-start; }
+.skin-2-5 .hero-rosettes { flex-basis: 100%; }
+
+/* Hero award badges on phones / tablets, Design 1: they land on the deep red ribbon, where
+   the navy Chambers rosette disappears. The badges keep their own colours (licensed marks:
+   not recoloured), with no tile: instead the foot of the artwork fades softly into the page
+   grey, so the ribbon sweeps through the hero and dissolves before the badge row.
+   (Tried and dropped: the Chambers rosette turned white, which recolours a licensed mark.)
+@media (max-width: 1024px) {
+  .skin-2-5 .hero-rosettes li:nth-child(1) img { filter: brightness(0) invert(1) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25)); }
+  .skin-2-5 .hero-rosettes li:nth-child(2) img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 18px -10px rgba(0, 0, 0, 0.5); }
+}
+*/
+@media (max-width: 1024px) {
+  html.skin-2-5.imm .v9-stage::after {
+    top: 0;
+    height: auto;
+    background: linear-gradient(180deg,
+      rgba(var(--canvas-rgb), 0) 0%,
+      rgba(var(--canvas-rgb), 0) 58%,
+      rgba(var(--canvas-rgb), 0.72) 68%,
+      rgba(var(--canvas-rgb), 0.93) 75%,
+      var(--canvas) 100%);
+  }
+}
+
+/* =========================================================
+   Home hero buttons: greys instead of red, in every design.
+   Built on each design's own ink, so they sit warm or cool with it;
+   the brand red is kept for one detail only, the arrow on hover.
+   ========================================================= */
+.imm .hero .hero-actions .btn--solid {
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 64%, #fff) 0%, color-mix(in srgb, var(--ink) 72%, #fff) 70%);
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.45);
+}
+.imm .hero .hero-actions .btn--solid:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 76%, #fff) 0%, color-mix(in srgb, var(--ink) 86%, #fff) 70%);
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.5);
+}
+.imm .hero .hero-actions .btn--outline {
+  border: 2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: color-mix(in srgb, var(--ink) 80%, #fff);
+}
+.imm .hero .hero-actions .btn--outline:hover { border-color: transparent; background: color-mix(in srgb, var(--ink) 82%, #fff); color: #fff; }
+/* the arrow keeps the wording's colour, and turns Skrine red on hover */
+.imm .hero .hero-actions .btn i { color: inherit; transition: transform 0.3s var(--ease), color 0.3s; }
+.imm .hero .hero-actions .btn:hover i,
+.imm .hero .hero-actions .btn:focus-visible i { color: #c32030; }
+.imm .hero .hero-actions .btn--solid.v9-ready { animation-name: v9PulseInk; }
+@keyframes v9PulseInk { 0% { box-shadow: 0 0 0 0 rgba(40, 40, 44, 0.4); } 100% { box-shadow: 0 0 0 18px rgba(40, 40, 44, 0); } }

@@ -292,6 +292,11 @@ estimated from the text (about 220 words a minute); the share buttons and "More 
 - **Authors who leave:** an author who is no longer in People stops being shown, on the alert, in the Alerts list
   and everywhere else alerts appear; with none left, the Author box goes. The note at the end of every alert
   ("This alert contains general information only … kindly contact skrine@skrine.com") is always there.
+- **Full text (2.9.0):** all 111 alerts in the design (Jul–Dec 2026) carry their full text, fetched from
+  skrine.com (`new design/js/alerts-full-data.js`). An alert opens as a page only when it has text. Running
+  **Import** again fills the text of alerts imported earlier with none; text already in WordPress is never replaced.
+- **Addresses:** an alert's address is its title (letters, numbers and Chinese characters), cut at 140 characters,
+  e.g. `/insights/alerts/2026年马来西亚政府采购法-概览`. Two alerts must not share the same title.
 
 ## The Archive (wp-admin → Archive)
 

@@ -1,0 +1,164 @@
+/* =========================================================
+   SKRINE — Practice areas, Design 1 (capabilities.html)
+   Loaded after css/capabilities.css. The panel keeps the Design 2
+   layout (banner, related capabilities, team list); the write-up is
+   cut to three lines with "Show more", and under it a carousel of
+   the area's three largest deals, one at a time:  ‹ [ deal ] ›
+   ========================================================= */
+
+[data-design="1"] .pa-panel-overview,
+[data-design="1"] .pa-panel-side { min-width: 0; }
+
+/* ---------- write-up + Explore ---------- */
+.pv-text {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pv-text p + p { margin-top: 12px; }
+.pv-text.is-open { display: block; -webkit-line-clamp: unset; }
+.pv-intro-actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.pv-intro-actions .pa-panel-cta { margin-top: 0; }
+.pv-more {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pv-more[hidden] { display: none; }
+
+/* ---------- deals & transactions ---------- */
+.pv-deals { margin-top: 28px; min-width: 0; }
+.pv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
+.pv-head .pv-label { margin: 0; }
+.pv-sub { font-size: 13.5px; color: var(--ink-soft); }
+.pv-sub b { color: var(--red); font-weight: 700; }
+
+.pv-stage { display: flex; align-items: center; gap: 10px; }
+.pv-view { flex: 1; min-width: 0; overflow: hidden; border-radius: 16px; }
+.pv-slides { display: flex; transition: transform 0.6s var(--ease); }
+.pv-slide { flex: 0 0 100%; min-width: 0; }
+
+.pv-arrow {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--grey-300);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--ink);
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.pv-arrow:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+.pv-arrow:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.pv-arrow[hidden] { display: none; }
+
+/* one deal: red figure block on the left, headline on the right */
+.pv-deal {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+  min-height: 150px;
+  border-radius: 16px;
+  border: 1px solid var(--grey-100);
+  background: var(--white);
+  color: var(--ink);
+  overflow: hidden;
+  transition: box-shadow 0.35s var(--ease);
+}
+.pv-deal:hover { box-shadow: 0 14px 28px rgba(195, 32, 48, 0.14); }
+.pv-deal:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+
+.pv-deal-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 20px;
+  color: var(--white);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    linear-gradient(150deg, var(--red) 0%, var(--red-dark) 100%);
+}
+.pv-deal-rank {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  font-family: var(--font-alt);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.7);
+}
+.pv-deal-fig { margin-top: 8px; font-family: var(--font-display); font-weight: 900; line-height: 1; white-space: nowrap; }
+.pv-num { font-size: clamp(28px, 2.6vw, 38px); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.pv-unit { margin-left: 2px; font-size: 18px; color: rgba(255, 255, 255, 0.8); }
+.pv-deal-fig--none {
+  font-family: var(--font-alt);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pv-deal-what {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pv-deal-main { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px 20px; min-width: 0; }
+.pv-deal-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.25s;
+}
+.pv-deal:hover .pv-deal-title { color: var(--red); }
+.pv-deal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-alt);
+  font-size: 12px;
+  color: var(--grey-500);
+  white-space: pre;
+}
+.pv-deal-foot span { overflow: hidden; text-overflow: ellipsis; }
+.pv-deal-foot i { font-size: 10px; flex-shrink: 0; transition: transform 0.3s var(--ease), color 0.3s; }
+.pv-deal:hover .pv-deal-foot i { color: var(--red); transform: translate(2px, -2px); }
+
+.pv-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.pv-dots[hidden] { display: none; }
+.pv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grey-300);
+  transition: width 0.35s var(--ease), background 0.35s;
+}
+.pv-dot[aria-current="true"] { width: 24px; background: var(--red); }
+.pv-dot:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-slides { transition: none; }
+}
+@media (max-width: 560px) {
+  .pv-deal { grid-template-columns: minmax(0, 1fr); }
+  .pv-deal-side { padding-top: 32px; }
+  .pv-arrow { width: 32px; height: 32px; }
+  .pv-stage { gap: 6px; }
+}

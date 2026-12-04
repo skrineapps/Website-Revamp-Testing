@@ -13,9 +13,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 function skrine_slugify( $s ) {
 	$s = strtolower( remove_accents( html_entity_decode( (string) $s, ENT_QUOTES, 'UTF-8' ) ) );
 	$s = str_replace( array( "\u{2019}", "'", '.' ), '', $s );
-	$s = preg_replace( '/[^a-z0-9]+/', '-', $s );
+	// $s = preg_replace( '/[^a-z0-9]+/', '-', $s );
+	// $s = trim( $s, '-' );
+	// return rtrim( substr( $s, 0, 80 ), '-' );
+	// Chinese characters are kept (Chinese-language alerts had an empty address), and the cut is at 140 characters,
+	// not 80 bytes (some long alert titles were identical in their first 80 characters): same as the JS
+	$s = preg_replace( '/[^a-z0-9\x{3400}-\x{9fff}]+/u', '-', $s );
 	$s = trim( $s, '-' );
-	return rtrim( substr( $s, 0, 80 ), '-' );
+	return rtrim( function_exists( 'mb_substr' ) ? mb_substr( $s, 0, 140, 'UTF-8' ) : substr( $s, 0, 140 ), '-' );
+}
+
+/* an item key from the address (?a=…, ?n=…): like sanitize_title, but a Chinese-language item's key keeps its
+   characters (sanitize_title would turn them into %xx and the item would not be found) */
+function skrine_item_key( $s ) {
+	$s = (string) $s;
+	if ( preg_match( '/[\x{3400}-\x{9fff}]/u', $s ) ) {
+		return preg_replace( '/[^a-z0-9\x{3400}-\x{9fff}-]+/u', '', strtolower( $s ) );
+	}
+	return sanitize_title( $s );
 }
 
 /* profile.html?p=<slug>: same rule as profileSlug() in js/article-common.js (no length limit) */

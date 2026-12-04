@@ -52,7 +52,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.8.2' ); // 2.8.2: CSS and scripts carry the version, so browsers fetch them again after an update
 // define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
 // define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
-define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
+// define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
+define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

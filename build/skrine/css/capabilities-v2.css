@@ -1,0 +1,898 @@
+/* =========================================================
+   SKRINE — Capabilities, new structure (Practice Areas layout 3,
+   Sectors layout 2). Builds on css/capabilities.css and uses only
+   the site's variables, so every design (1–9) restyles it.
+   ========================================================= */
+
+/* ---------- tiles: link tiles with a small "Advisory & disputes" tag ---------- */
+.cv2-tile { flex-direction: column; gap: 6px; padding: 18px 44px 18px 22px; text-align: left; align-items: flex-start; justify-content: center; color: var(--ink); text-decoration: none; }
+.cv2-tile-name { font-weight: 600; line-height: 1.3; }
+.cv2-tile-tag { font: 700 10.5px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.cv2-tile .pa-tile-chev { top: 50%; transform: translateY(-50%); transition: transform 0.3s var(--ease), color 0.3s; }
+.cv2-tile:hover .pa-tile-chev, .cv2-tile:focus-visible .pa-tile-chev { color: var(--red); transform: translateY(calc(-50% + 2px)); }
+/* open tile (its preview panel is showing) */
+.cv2-tile.is-active .cv2-tile-tag { color: rgba(255, 255, 255, 0.78); }
+.cv2-tile.is-active .pa-tile-chev { color: var(--white); transform: translateY(-50%) rotate(180deg); }
+/* the "Disputes" cross-reference inside the preview panel */
+.cv2-dlink--panel { margin: 28px 0 0; }
+
+/* ---------- the "Disputes" link on a practice area / sector page ----------
+   A cross-reference rather than a box: hairlines above and below, the
+   title on the left, a round arrow that fills red on hover. */
+.cv2-dlink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label go" "title go" "text go";
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 18px 0;
+  border-top: 1px solid var(--grey-300);
+  border-bottom: 1px solid var(--grey-300);
+  color: var(--ink);
+  text-decoration: none;
+}
+.cv2-dlink-label { grid-area: label; font: 700 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-500); }
+.cv2-dlink-title { grid-area: title; font: 700 clamp(18px, 1.5vw, 21px)/1.3 var(--font-display); transition: color 0.3s; }
+.cv2-dlink-title i { display: none; }
+.cv2-dlink-text { grid-area: text; font-size: 14px; color: var(--grey-700); }
+/* the disputes partners: overlapping faces + names */
+.cv2-dlink-team { grid-area: text; display: flex; align-items: center; gap: 12px; margin-top: 8px; min-width: 0; }
+.cv2-dlink-faces { display: flex; flex: none; }
+.cv2-dlink-face {
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none;
+  display: grid; place-items: center;
+  background: var(--grey-100); box-shadow: 0 0 0 2px var(--white);
+  font: 700 11px var(--font-body); color: var(--grey-700);
+}
+.cv2-dlink-face + .cv2-dlink-face { margin-left: -10px; }
+.cv2-dlink-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cv2-dlink-names { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--grey-700); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cv2-dlink::after {
+  content: "\f061";
+  grid-area: go;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  font: 900 14px "Font Awesome 6 Free";
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+.cv2-dlink:hover .cv2-dlink-title, .cv2-dlink:focus-visible .cv2-dlink-title { color: var(--red); }
+.cv2-dlink:hover::after, .cv2-dlink:focus-visible::after { background: var(--red); color: #fff; transform: translateX(3px); }
+
+/* "Also under Banking and Finance · Dispute Resolution" under a title */
+.cv2-ways { margin-top: 12px; font-family: var(--font-alt); font-size: 14px; letter-spacing: 0.04em; color: var(--grey-700); }
+.cv2-ways a { color: var(--red); font-weight: 700; border-bottom: 1px solid currentColor; }
+.cv2-ways a:hover { border-bottom-color: transparent; }
+
+.cv2-cols--single { grid-template-columns: minmax(0, 1fr); }
+.cv2-points { margin: 18px 0 0; columns: 2; column-gap: 40px; }
+.cv2-points li { break-inside: avoid; }
+
+/* ---------- Layout 5 (capabilities-tiles.html): the Dispute Resolution container above the tiles ----------
+   a light panel, square corners, a short red line on top, soft ripples in the corner;
+   the practice on the left, its areas of dispute as small tiles on the right */
+.cv2-drf {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 4vw, 64px);
+  margin-bottom: clamp(40px, 5vw, 64px);
+  padding: clamp(32px, 4vw, 56px);
+  border-radius: 24px;                 /* the same card as the tile preview panel (.pa-panel-card) */
+  background: var(--white);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.themed .cv2-drf { border-radius: 26px; background: rgba(var(--canvas-rgb), 0.9); }
+.cv2-drf::before {
+  content: "";
+  position: absolute;
+  left: clamp(32px, 4vw, 56px);
+  top: 0;
+  width: 56px;
+  height: 3px;
+  background: var(--red);
+}
+.cv2-drf-art {
+  position: absolute;
+  left: -110px;
+  bottom: -130px;
+  width: 300px;
+  height: 300px;
+  color: rgba(149, 152, 151, 0.26);
+  pointer-events: none;
+  animation: cv2DrfTurn 60s linear infinite;
+}
+.cv2-drf-art svg { width: 100%; height: 100%; display: block; }
+.cv2-drf .cv2-pv-dot { fill: var(--red); opacity: 0.55; }
+.cv2-drf .cv2-pv-dot--soft { fill: #cecbcc; opacity: 1; }
+@keyframes cv2DrfTurn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cv2-drf-art { animation: none; } }
+
+.cv2-drf-lead { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 40px; }
+.cv2-drf-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.cv2-drf-title { margin-top: 12px; font: 700 clamp(28px, 2.8vw, 40px)/1.15 var(--font-display); color: var(--ink); }
+.cv2-drf-text { margin-top: 16px; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.cv2-drf-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 12px 22px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: background 0.25s, gap 0.25s var(--ease);
+}
+.cv2-drf-go { border-radius: 6px; }
+.themed .cv2-drf-go { border-radius: 12px; background: linear-gradient(120deg, var(--wine) 0%, var(--red) 60%, #b01c2c 100%); box-shadow: 0 14px 28px -14px rgba(94, 13, 24, 0.7); }
+.cv2-drf-go:hover, .cv2-drf-go:focus-visible { background: #a51a28; gap: 14px; }
+.cv2-drf-go i { font-size: 12px; }
+
+/* the areas: small tiles, the same family as the practice tiles below (grey, thin red edge) */
+.cv2-drf-side { position: relative; z-index: 1; }
+.cv2-drf-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cv2-drf-list li.is-extra { display: none; }
+.cv2-drf.is-open .cv2-drf-list li.is-extra { display: block; animation: cv2PvIn 0.4s var(--ease) both; }
+.cv2-drf-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  /* the practice tiles' own look (css/capabilities.css .pa-tile), a size smaller */
+  background: var(--grey-100);
+  border: 1.5px solid var(--red);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+.cv2-drf-arrow { flex: none; font-size: 11px; color: var(--red); opacity: 0.6; transition: transform 0.25s var(--ease), opacity 0.25s, color 0.25s; }
+a.cv2-drf-tile:hover, a.cv2-drf-tile:focus-visible { background: var(--red); border-color: var(--red); color: var(--white); transform: translateY(-2px); }
+a.cv2-drf-tile:hover .cv2-drf-arrow, a.cv2-drf-tile:focus-visible .cv2-drf-arrow { color: var(--white); opacity: 1; transform: translateX(3px); }
+/* other designs: the softer themed tile (css/themes.css .themed .pa-tile) and its red gradient */
+.themed .cv2-drf-tile { border: 1px solid var(--grey-300); border-radius: 12px; background: rgba(var(--canvas-rgb), 0.72); }
+.themed a.cv2-drf-tile:hover, .themed a.cv2-drf-tile:focus-visible {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--wine) 0%, var(--red) 60%, #b01c2c 100%);
+  box-shadow: 0 14px 28px -14px rgba(94, 13, 24, 0.7);
+}
+.cv2-drf-tile.is-pending { color: var(--grey-500); border-color: rgba(206, 203, 204, 0.8); flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.cv2-drf-soon { font-size: 11px; font-weight: 400; font-style: italic; letter-spacing: 0.04em; }
+.cv2-drf-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--red);
+}
+.cv2-drf-more i { font-size: 11px; }
+.cv2-drf-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .cv2-drf { grid-template-columns: 1fr; }
+  .cv2-drf-lead { padding-bottom: 0; }
+  .cv2-drf-art { left: auto; right: -110px; bottom: auto; top: -130px; }
+}
+@media (max-width: 760px) {
+  .cv2-drf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .cv2-drf-list { grid-template-columns: 1fr; }
+  .cv2-drf-tile { min-height: 52px; }
+}
+
+/* ---------- Dispute Resolution: the areas of dispute ---------- */
+.cv2-dr { margin-top: clamp(48px, 6vw, 80px); }
+.cv2-dr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); border-top: 2px solid var(--ink); }
+.cv2-dr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--grey-300);
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding 0.25s var(--ease), color 0.25s;
+}
+a.cv2-dr-row:hover, a.cv2-dr-row:focus-visible { padding-left: 12px; color: var(--red); }
+.cv2-dr-name { font: 700 17px/1.35 var(--font-display); }
+.cv2-dr-where { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--grey-500); text-align: right; }
+.cv2-dr-arrow { font-size: 12px; color: var(--red); transition: transform 0.25s var(--ease); }
+a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
+.cv2-dr-row.is-pending { color: var(--grey-500); }
+.cv2-dr-row.is-pending .cv2-dr-where { font-style: italic; font-weight: 400; }
+
+@media (max-width: 1024px) {
+  .cv2-dr-list { grid-template-columns: 1fr; }
+}
+
+/* ---------- Dispute Resolution hub: a lighter, airier layout (.cv2-hub on the page) ---------- */
+/* overview: the first sentence as a large serif lead, the rest at a comfortable reading width */
+/* no Key Contacts on the hub, so the overview runs the full width of the page */
+.cv2-hub .pa-overview-text { max-width: none; font-size: 16px; line-height: 1.85; }
+.cv2-hub .cv2-lead {
+  display: block;
+  max-width: 34ch;
+  margin-bottom: 22px;
+  font: 400 clamp(22px, 2.3vw, 30px)/1.42 var(--font-display);
+  color: var(--ink);
+}
+.cv2-hub .pa-overview .pa-section-title { margin-bottom: 22px; }
+
+/* areas of dispute: an index of names beside a live preview (laptop); a plain list on smaller screens */
+.cv2-hub .cv2-dr { margin-top: clamp(64px, 8vw, 112px); }
+.cv2-hub .cv2-dr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.cv2-hub .cv2-dr-head .pa-section-title { margin: 0; }
+.cv2-hub .cv2-dr-hint { font-size: 13px; letter-spacing: 0.04em; color: var(--grey-500); }
+.cv2-hub .cv2-dr-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.cv2-hub .cv2-dr-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 40px);
+  border-top: 0;
+}
+.cv2-hub .cv2-dr-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 14px;
+  align-items: center;
+  min-height: 64px;           /* every row the same height, one line or two */
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(206, 203, 204, 0.6);
+}
+/* a short red line grows in front of the area being previewed */
+.cv2-hub .cv2-dr-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s var(--ease);
+}
+.cv2-hub .cv2-dr-name { font: 400 16px/1.38 var(--font-display); transition: padding 0.3s var(--ease), color 0.25s; }
+/* the name steps in (it re-wraps inside the row, so it never runs into the arrow) */
+.cv2-hub .cv2-dr-row.is-current .cv2-dr-name { padding-left: 28px; color: var(--red); }
+.cv2-hub .cv2-dr-row.is-current::before { width: 18px; }
+.cv2-hub a.cv2-dr-row:hover, .cv2-hub a.cv2-dr-row:focus-visible { padding-left: 2px; }
+.cv2-hub a .cv2-dr-where { display: none; }
+.cv2-hub .cv2-dr-row.is-pending { grid-template-columns: minmax(0, 1fr) auto; cursor: default; }
+.cv2-hub .is-pending .cv2-dr-where { font-size: 12px; letter-spacing: 0.04em; }
+.cv2-hub .is-pending .cv2-dr-name { opacity: 0.75; }
+.cv2-hub .cv2-dr-arrow { opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s var(--ease); }
+.cv2-hub .cv2-dr-row.is-current .cv2-dr-arrow { opacity: 1; transform: translateX(0); }
+
+/* the preview: a soft light panel, square corners, a short red line on top */
+.cv2-hub .cv2-dr-preview {
+  position: sticky;
+  top: calc(var(--sticky-top, 96px) + 24px);
+  min-height: 380px;
+  padding: clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px) clamp(48px, 4.5vw, 64px);
+  background: var(--white);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.cv2-hub .cv2-dr-preview::before {
+  content: "";
+  position: absolute;
+  left: clamp(28px, 3vw, 44px);
+  top: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--red);
+}
+/* soft ripples in the corner: grey rings, small red dots; they turn a little with each area */
+.cv2-hub .cv2-pv-art {
+  position: absolute;
+  right: -100px;
+  bottom: -120px;
+  width: 250px;
+  height: 250px;
+  color: rgba(149, 152, 151, 0.28);
+  pointer-events: none;
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 1.1s var(--ease);
+}
+.cv2-hub .cv2-pv-art svg { width: 100%; height: 100%; display: block; }
+.cv2-hub .cv2-pv-dot { fill: var(--red); opacity: 0.55; }
+.cv2-hub .cv2-pv-dot--soft { fill: #cecbcc; opacity: 1; }
+.cv2-hub .cv2-dr-preview::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(195, 32, 48, 0.07), rgba(195, 32, 48, 0) 70%);
+  pointer-events: none;
+}
+.cv2-hub .cv2-dr-pv { position: relative; z-index: 1; }
+.cv2-hub .cv2-dr-pv.is-in { animation: cv2PvIn 0.45s var(--ease) both; }
+@keyframes cv2PvIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cv2-hub .cv2-pv-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-500); }
+.cv2-hub .cv2-pv-title { margin-top: 12px; font: 700 clamp(22px, 2vw, 28px)/1.25 var(--font-display); color: var(--ink); }
+.cv2-hub .cv2-pv-text { margin-top: 14px; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.cv2-hub .cv2-pv-label { margin-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+.cv2-hub .cv2-pv-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cv2-hub .cv2-pv-tags li { padding: 6px 12px; border-radius: 999px; background: var(--grey-100); font-size: 13px; color: var(--ink-soft); }
+.cv2-hub .cv2-pv-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--red);
+}
+.cv2-hub .cv2-pv-go i { font-size: 12px; transition: transform 0.25s var(--ease); }
+.cv2-hub .cv2-pv-go:hover i { transform: translateX(4px); }
+
+/* other practice areas: soft pills that fill red on hover */
+.cv2-hub .pa-others { margin-top: clamp(64px, 8vw, 112px); }
+.cv2-hub .pa-other-chips { display: flex; flex-wrap: wrap; gap: 10px 10px; }
+.cv2-hub .pa-other-chip {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.cv2-hub .pa-other-chip:hover { background: var(--red); color: var(--white); transform: translateY(-2px); }
+
+@media (max-width: 1024px) {
+  .cv2-hub .cv2-dr-wrap { grid-template-columns: 1fr; }
+  .cv2-hub .cv2-dr-preview, .cv2-hub .cv2-dr-hint { display: none; }
+  .cv2-hub .cv2-dr-row.is-current .cv2-dr-name { padding-left: 0; color: inherit; }
+  .cv2-hub .cv2-dr-row { min-height: 0; padding: 14px 2px; }
+  .cv2-hub .cv2-dr-row.is-current::before { width: 0; }
+  .cv2-hub .cv2-dr-arrow, .cv2-hub .cv2-dr-row.is-current .cv2-dr-arrow { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .cv2-hub .cv2-dr-list { grid-template-columns: 1fr; }
+  .cv2-hub .cv2-dr-arrow { grid-row: auto; grid-column: 2; }
+  .cv2-hub .is-pending .cv2-dr-where { grid-row: 1; grid-column: 2; text-align: right; }
+  .cv2-hub .pa-other-chip { padding: 9px 15px; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  .cv2-points { columns: 1; }
+  .cv2-dr-row { grid-template-columns: minmax(0, 1fr) 16px; }
+  .cv2-dr-where { grid-column: 1; grid-row: 2; text-align: left; }
+  .cv2-dr-arrow { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+}
+
+/* =========================================================
+   Sector page "Our Work" (js/capabilities-v2.js sectorWork):
+   heading on the left, an editorial list on the right
+   ========================================================= */
+.sw {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.32fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  margin: clamp(44px, 5.5vw, 72px) 0;
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--grey-300);
+}
+.sw-side { position: sticky; top: calc(var(--sticky-top) + 28px); align-self: start; }
+.sw-count { margin-top: 12px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey-700); }
+.sw-count::before { content: ""; display: inline-block; width: 28px; height: 2px; margin-right: 10px; vertical-align: middle; background: var(--red); }
+.sw-list { border-top: 1px solid var(--grey-300); }
+.sw-label {
+  padding: 22px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.sw-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: clamp(18px, 2vw, 24px) 0;
+  border-bottom: 1px solid var(--grey-300);
+  transition: padding 0.4s var(--ease);
+}
+/* a red line draws along the row's bottom edge on hover */
+.sw-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.sw-row:hover { padding-left: 10px; }
+.sw-row:hover::after { transform: scaleX(1); }
+/* a small brand-red marker that stretches into a line on hover */
+.sw-mark { display: block; width: 10px; height: 10px; margin-top: 0.62em; border-radius: 2px; background: var(--red); transform: rotate(45deg); transition: width 0.45s var(--ease), height 0.45s var(--ease), border-radius 0.45s, transform 0.45s var(--ease), margin 0.45s var(--ease); }
+.sw-row:hover .sw-mark { width: 26px; height: 2px; border-radius: 2px; transform: none; margin-top: 0.86em; }
+.sw-text { font: 400 clamp(17px, 1.45vw, 21px)/1.5 var(--font-display); color: var(--ink); }
+.sw-title { font: 700 clamp(18px, 1.5vw, 22px)/1.4 var(--font-display); color: var(--ink); }
+.sw-points { display: grid; gap: 6px; margin-top: 10px; }
+.sw-points li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+.sw-points li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 10px; height: 1.5px; background: var(--red); }
+.sw.is-visible .sw-row { animation: swIn 0.7s var(--ease) both; animation-delay: calc(var(--i) * 0.06s); }
+@keyframes swIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .sw { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sw-side { position: static; }
+  .sw-row { grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .sw.is-visible .sw-row { animation: none; } .sw-row, .sw-row::after { transition: none; } }
+/* lighter "Our Work": no rules between or around the rows, dots instead of dashes */
+.sw { border-top: 0; padding-top: 0; }
+.sw-list { border-top: 0; display: grid; gap: clamp(18px, 2vw, 26px); }
+.sw-row { border-bottom: 0; padding: 0; }
+.sw-row::after { display: none; }
+.sw-row:hover { padding-left: 6px; }
+.sw-label { padding: 0 0 2px; }
+.sw-count::before { display: none; }
+.sw-points li::before { top: 0.66em; width: 5px; height: 5px; border-radius: 50%; background: rgba(195, 32, 48, 0.55); }
+/* minimalist "Our Work": no markers, no movement; type and spacing do the work */
+.sw-mark { display: none; }
+.sw-row { grid-template-columns: minmax(0, 1fr); gap: 0; transition: none; }
+.sw-row:hover { padding-left: 0; }
+.sw.is-visible .sw-row { animation: none; }
+.sw-list { gap: clamp(20px, 2.2vw, 28px); max-width: 760px; }
+.sw-text { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; }
+.sw-points { gap: 4px; margin-top: 8px; }
+.sw-points li { padding-left: 0; }
+.sw-points li::before { display: none; }
+@media (max-width: 860px) { .sw-row { grid-template-columns: minmax(0, 1fr); } }
+/* minimal but designed: a two-column grid, each item under a short brand-red line */
+.sw-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); row-gap: clamp(26px, 3vw, 38px); max-width: none; }
+.sw-label { grid-column: 1 / -1; }
+.sw-row { position: relative; padding-top: 18px; }
+.sw-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.5s var(--ease);
+}
+.sw-row:hover::before { width: 64px; }
+.sw-text { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: var(--ink); }
+.sw-title { font-size: clamp(17px, 1.3vw, 19px); }
+.sw-points li { font-size: 14.5px; color: var(--ink-soft); }
+@media (max-width: 760px) { .sw-list { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .sw-row::before { transition: none; } }
+
+/* Layout 3: tiles are plain links to the practice area page (no preview panel) */
+.cv2-tile--link .pa-tile-chev { font-size: 13px; }
+.cv2-tile--link:hover .pa-tile-chev, .cv2-tile--link:focus-visible .pa-tile-chev { color: var(--red); transform: translate(4px, -50%); }
+
+/* ---------- practice area / sector page: title in proportion with the page ---------- */
+#paDetailV2 .page-head, #sectorDetailV2 .page-head { margin-bottom: clamp(22px, 2.6vw, 32px); }
+#paDetailV2 .page-title, #sectorDetailV2 .page-title { font-size: clamp(34px, 3.8vw, 54px); line-height: 1.12; letter-spacing: -0.01em; }
+
+/* ---------- practice area / sector page: side column ----------
+   This page's Key Contacts, named after the page. The Disputes link sits
+   under the overview instead, as a red card, so it reads as a separate team. */
+.cv2-side {
+  position: sticky;
+  top: calc(var(--sticky-top) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cv2-side .pa-team-box { position: static; max-height: none; overflow: visible; }
+.cv2-team-for { margin-bottom: 6px; font: 700 11px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+.cv2-dlink--card {
+  margin: clamp(28px, 3vw, 36px) 0 0;
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark, #8f1420) 100%);
+  color: var(--white);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.cv2-dlink--card .cv2-dlink-label { color: rgba(255, 255, 255, 0.72); }
+.cv2-dlink--card .cv2-dlink-text { color: rgba(255, 255, 255, 0.85); }
+.cv2-dlink--card .cv2-dlink-team { margin-top: 12px; }
+/* white behind each (cut-out) portrait so the faces stand out on the red; a red ring keeps the overlap readable */
+.cv2-dlink--card .cv2-dlink-face { box-shadow: 0 0 0 2px var(--red); background: var(--white); color: var(--red); }
+.cv2-dlink--card .cv2-dlink-names { color: rgba(255, 255, 255, 0.9); }
+.cv2-dlink--card::after { border-color: rgba(255, 255, 255, 0.7); color: var(--white); }
+.cv2-dlink--card:hover, .cv2-dlink--card:focus-visible { transform: translateY(-2px); box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.55); }
+.cv2-dlink--card:hover .cv2-dlink-title, .cv2-dlink--card:focus-visible .cv2-dlink-title { color: var(--white); }
+.cv2-dlink--card:hover::after, .cv2-dlink--card:focus-visible::after { background: var(--white); border-color: var(--white); color: var(--red); }
+@media (max-width: 860px) {
+  .cv2-side { position: static; }
+  /* one column: overview, then this page's Key Contacts, then the Disputes card last,
+     so the card never sits right above the contacts */
+  .pa-detail-cols:has(.cv2-dlink--card) { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .pa-detail-cols:has(.cv2-dlink--card) > .pa-overview { display: contents; }
+  .pa-detail-cols:has(.cv2-dlink--card) > .cv2-side { order: 1; margin-top: 32px; }
+  .pa-detail-cols:has(.cv2-dlink--card) .cv2-dlink--card { order: 2; margin-top: 20px; }
+}
+
+/* ---------- practice area page: a slim quote strip (at most two quotes)
+   One row: small mark · quote · controls, so the overview shows at first glance. ---------- */
+.cv2-qband {
+  margin: clamp(4px, 1vw, 12px) calc(50% - 50vw) clamp(8px, 1.5vw, 16px);
+  padding-top: clamp(20px, 2.2vw, 28px);
+  padding-bottom: clamp(20px, 2.2vw, 28px);
+}
+.cv2-qband .pa-qband-inner {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(16px, 2.4vw, 32px);
+  max-width: none;
+}
+.cv2-qband .pa-qband-mark { grid-row: auto; font-size: clamp(64px, 6vw, 88px); line-height: 0.6; height: 0.45em; align-self: start; margin-top: 6px; }
+.cv2-qband .pa-qband-stage { min-height: 0; }
+.cv2-qband .pa-qband-quote p,
+.cv2-qband .pa-qband-quote.is-long p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; letter-spacing: 0; }
+.cv2-qband .pa-qband-quote cite { margin-top: 8px; font-size: 11px; letter-spacing: 0.18em; }
+.cv2-qband .pa-qband-quote cite::before { width: 22px; margin-right: 10px; }
+.cv2-qband .pa-qband-foot { margin-top: 0; gap: 10px; }
+.cv2-qband .pa-qband-bar { flex: 0 0 64px; }
+.cv2-qband .pa-qband-btn { width: 34px; height: 34px; font-size: 12px; }
+.cv2-qband::after { font-size: clamp(150px, 15vw, 220px); transform: translateY(-45%); }
+@media (max-width: 760px) {
+  .cv2-qband .pa-qband-inner { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .cv2-qband .pa-qband-mark { display: none; }
+  .cv2-qband::after { font-size: 150px; }
+}
+
+/* ---------- practice area / disputes page: body text set justified ---------- */
+#paDetailV2 .pa-overview-text,
+#paDetailV2 .pa-rel-points li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+/* narrow phone columns leave wide gaps between words when justified */
+@media (max-width: 600px) {
+  #paDetailV2 .pa-overview-text,
+  #paDetailV2 .pa-rel-points li { text-align: left; }
+}
+
+/* ---------- carousels on the practice area page (Selected Matters, Insights)
+   swipe / arrows / dots over a scroll-snapped track; js: carousel() in capabilities-v2.js ---------- */
+.cv2-car { margin-top: clamp(48px, 6vw, 80px); }
+.cv2-car-head { align-items: center; }
+.cv2-car-controls { display: flex; gap: 10px; }
+.cv2-car-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--red); background: rgba(255, 255, 255, 0.6); color: var(--red);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.25s, color 0.25s, opacity 0.25s;
+}
+.cv2-car-btn:hover:not(:disabled) { background: var(--red); color: var(--white); }
+.cv2-car-btn:disabled { opacity: 0.3; cursor: default; }
+.cv2-car.is-static .cv2-car-controls, .cv2-car.is-static .cv2-car-dots { display: none; }
+.cv2-car-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 24px) / 3);
+  column-gap: 24px;
+  margin-top: 8px;
+  padding: 6px 2px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.cv2-car-track::-webkit-scrollbar { display: none; }
+.cv2-car-track > * { scroll-snap-align: start; }
+.cv2-car-foot { position: relative; display: flex; align-items: center; justify-content: center; min-height: 20px; margin-top: 4px; }
+.cv2-car-dots { display: flex; justify-content: center; gap: 8px; }
+.cv2-car-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--grey-300); cursor: pointer; transition: width 0.3s var(--ease), background 0.3s; }
+.cv2-car-dot.is-current { width: 26px; background: var(--red); }
+/* the small "where this content is from" note */
+.cv2-src-note { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-style: italic; color: var(--grey-500); }
+.cv2-src-note::before { content: "\f05a"; margin-right: 6px; font: 900 10px "Font Awesome 6 Free"; font-style: normal; }
+@media (max-width: 960px) { .cv2-car-track { grid-auto-columns: calc((100% - 20px) / 2); column-gap: 20px; } }
+@media (max-width: 760px) {
+  .cv2-car-foot { flex-direction: column; gap: 10px; }
+  .cv2-src-note { position: static; transform: none; text-align: center; }
+}
+@media (max-width: 600px) {
+  .cv2-car-track { grid-auto-columns: 86%; column-gap: 14px; }
+  .cv2-car-controls { display: none; }
+}
+
+/* ---------- Selected Matters cards: number + area, the matter, the lawyer ---------- */
+.cv2-mt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 26px 26px 24px;
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 1px 0 var(--grey-300), 0 10px 26px -18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+}
+/* a soft grey shade in the top corner (no coloured rule); deepens on hover */
+.cv2-mt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 55% at 100% 0%, rgba(var(--dark-rgb, 40, 40, 44), 0.09) 0%, rgba(var(--dark-rgb, 40, 40, 44), 0) 70%);
+  opacity: 0.55;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+.cv2-mt:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--grey-300), 0 22px 40px -20px rgba(0, 0, 0, 0.4); }
+.cv2-mt:hover::before { opacity: 1; }
+.cv2-mt-top { display: flex; align-items: center; gap: 14px; }
+/* the matter number: a small charcoal-grey pill beside the title (red only on hover) */
+.cv2-mt-no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 72%, #fff);
+  color: #fff;
+  font: 700 12.5px/1 var(--font-body);
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 14px -9px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s var(--ease), background 0.35s;
+}
+.cv2-mt:hover .cv2-mt-no { transform: scale(1.06); background: var(--red); }
+/* the matter's own short title (matterTitle() in capabilities-v2.js) */
+.cv2-mt-title {
+  font: 700 clamp(17px, 1.3vw, 19px)/1.3 var(--font-display); color: var(--ink);
+  transition: color 0.25s;
+}
+.cv2-mt:hover .cv2-mt-title { color: var(--red); }
+.cv2-mt-text {
+  margin-top: 18px;
+  font-size: 15.5px; line-height: 1.7; color: var(--ink-soft);
+  display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* Selected Matters cards end with the text (no lawyer line) */
+.cv2-matters .cv2-mt-text { margin-bottom: 0; }
+.cv2-mt-by {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: auto; padding-top: 18px;
+  border-top: 1px solid var(--grey-100);
+  font-size: 13px; font-weight: 700; color: var(--ink);
+}
+.cv2-mt-text + .cv2-mt-by { margin-top: auto; }
+.cv2-mt-by img, .cv2-mt-initials { width: 32px; height: 32px; flex: none; border-radius: 50%; object-fit: cover; object-position: top; background: var(--grey-100); }
+.cv2-mt-initials { display: grid; place-items: center; font-size: 11px; color: var(--grey-700); }
+.cv2-mt-by i { margin-left: auto; font-size: 11px; color: var(--red); transition: transform 0.25s var(--ease); }
+.cv2-mt-by:hover { color: var(--red); }
+.cv2-mt-by:hover i { transform: translateX(4px); }
+.cv2-mt-by--plain { color: var(--red); }
+.cv2-mt-text { margin-bottom: 18px; }
+
+/* ---------- Insights cards ---------- */
+.cv2-ins-card {
+  display: flex; flex-direction: column;
+  border-radius: 16px; overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 1px 0 var(--grey-300), 0 10px 26px -18px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+}
+.cv2-ins-card:hover, .cv2-ins-card:focus-visible { transform: translateY(-4px); box-shadow: 0 1px 0 var(--grey-300), 0 22px 40px -20px rgba(0, 0, 0, 0.4); }
+.cv2-ins-img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--grey-100); }
+.cv2-ins-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.cv2-ins-img.is-cover img { object-fit: contain; padding: 14px; }
+.cv2-ins-card:hover .cv2-ins-img img { transform: scale(1.05); }
+/* body: as the Insights cards on the profile pages (pill + date, title, link under a rule) */
+.cv2-ins-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 20px 22px 22px; }
+.cv2-ins-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0; font: 700 10.5px/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-500); }
+.cv2-ins-type { flex: none; padding: 5px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 9.5px; letter-spacing: 0.12em; }
+.cv2-ins-type--publication { background: var(--grey-100); color: var(--ink); }
+.cv2-ins-date { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.cv2-ins-title {
+  font: 700 16px/1.45 var(--font-display);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  transition: color 0.25s;
+}
+.cv2-ins-card:hover .cv2-ins-title { color: var(--red); }
+.cv2-ins-by { font-size: 13px; color: var(--grey-700); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.cv2-ins-more { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grey-100); font: 700 13px var(--font-body); color: var(--red); }
+.cv2-ins-more i { font-size: 11px; margin-left: 4px; transition: transform 0.25s var(--ease); }
+.cv2-ins-card:hover .cv2-ins-more i { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .cv2-ins-card, .cv2-ins-img img, .cv2-mt, .cv2-mt::before { transition: none; } }
+
+/* ---------- practice area / disputes page: a small note where the intro write-up is still to come ---------- */
+.cv2-intro-note { font-size: 13px; font-style: italic; color: var(--grey-500); }
+.cv2-intro-note::before { content: "\f05a"; margin-right: 6px; font: 900 11px "Font Awesome 6 Free"; font-style: normal; }
+
+/* ---------- Key Contacts: more than 6 people go two per row (js: body() adds .cv2-team--two) ---------- */
+.cv2-team--two .pa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.cv2-team--two .pa-avatar { width: 38px; height: 38px; }
+.cv2-team--two .pa-team-name { font-size: 13px; }
+@media (max-width: 560px) { .cv2-team--two .pa-team { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Recognition (practice area / disputes pages, below Our Work) ----------
+   A section like the others on the page (same heading and width). Each ranking is an
+   award badge: a red laurel wreath round the band / tier, the directory and area below.
+   (The directory quotes stay in the quote band at the top of the page.) */
+.cv2-rec { margin-top: clamp(48px, 6vw, 80px); }
+.cv2-rec-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2.4vw, 32px); margin-top: clamp(12px, 1.6vw, 20px); }
+.cv2-rec-badge { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.cv2-rec-medal { position: relative; display: grid; place-items: center; width: clamp(140px, 13vw, 170px); aspect-ratio: 1; color: var(--red); transition: transform 0.45s var(--ease); }
+.cv2-rec-badge:hover .cv2-rec-medal { transform: scale(1.04); }
+.cv2-rec-laurel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cv2-rec-laurel g { opacity: 0.9; }
+/* a soft disc behind the wording, so the badge reads as one object */
+.cv2-rec-medal::before { content: ""; position: absolute; inset: 17%; border-radius: 50%; background: var(--white); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--grey-100); }
+.cv2-rec-mid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cv2-rec-year { font: 700 11px var(--font-body); letter-spacing: 0.16em; color: var(--grey-500); }
+.cv2-rec-tier { font: 900 clamp(20px, 1.8vw, 23px)/1.05 var(--font-display); color: var(--red); white-space: nowrap; }
+.cv2-rec-badge.is-plain .cv2-rec-tier { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+.cv2-rec-dir { margin-top: 8px; font: 700 16px/1.35 var(--font-display); color: var(--ink); }
+.cv2-rec-area { max-width: 22em; font-size: 13.5px; line-height: 1.45; color: var(--grey-700); }
+
+@media (max-width: 760px) {
+  .cv2-rec-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .cv2-rec-medal { transition: none; } .cv2-rec-badge:hover .cv2-rec-medal { transform: none; } }
+
+/* ---------- Our Work split 70 / 30 (js: addWork) ----------
+   wide: this page's own work, same expandable rows as before;
+   narrow: the other side of the practice (Disputes on an advisory page, Advisory on a
+   disputes page) with its Key Contacts and a link to its page. Stacks on tablet / phone. */
+/* the section: "Our Work" heading over the two boxes */
+.cv2-work { margin-top: clamp(48px, 6vw, 80px); scroll-margin-top: calc(var(--header-h) + 24px); }
+.cv2-work > .pa-section-title { margin-bottom: 22px; }
+.cv2-split {
+  display: grid;
+  /* 60 / 40, the same grid as the Overview / Key Contacts row above (css/capabilities.css
+     .pa-detail-cols), so the red container lines up with the Key Contacts box (was 7fr 3fr) */
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.cv2-split--solo { grid-template-columns: minmax(0, 1fr); }
+.cv2-split .pa-related { margin-top: 0; }
+.cv2-split-kind { margin-bottom: 6px; font: 700 11px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
+/* wide: the site's neutral grey container (literal greys, so Design 1's warm greys don't tint it) */
+.cv2-split-main {
+  padding: 28px 28px 32px;
+  border-radius: 20px;
+  border: 1px solid #cecbcc;
+  background: linear-gradient(160deg, #f5f6f5 0%, #e4e5e4 100%);
+}
+.cv2-split-main .pa-rel { background: #fff; }
+.cv2-split-main .pa-related-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* one row per line */
+.cv2-split-main .cv2-points { columns: 1; }
+/* narrow: the brand red container, white type; the rows stay light so they read the same */
+.cv2-split-side {
+  padding: 28px 24px 30px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #c32030 0%, #a51a28 100%);
+  color: #fff;
+}
+.cv2-split-side .cv2-split-kind,
+.cv2-split-side .cv2-team-for { color: rgba(255, 255, 255, 0.75); }
+.cv2-split-side .pa-section-title,
+.cv2-split-side .pa-expand-all { color: #fff; }
+.cv2-split-side .pa-rel { background: #fff; border-color: transparent; }
+/* untitled points (no rows) sit straight on the red */
+.cv2-split-side .cv2-points { columns: 1; }
+.cv2-split-side .cv2-points, .cv2-split-side .cv2-points li { color: rgba(255, 255, 255, 0.92); text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+.cv2-split-side .cv2-points li + li { margin-top: 10px; }
+.cv2-split-side .cv2-points li::before, .cv2-split-side .cv2-points li::marker { color: #fff; background-color: #fff; }
+/* box headings, "Advisory" / "Disputes": the same size in both boxes */
+.cv2-split .pa-related-head .pa-section-title,
+.cv2-split-head { font-size: clamp(24px, 2.1vw, 30px); margin-bottom: 18px; }
+.cv2-split-side .pa-related-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cv2-split-side .pa-rel-summary { padding: 14px 16px; gap: 10px; }
+.cv2-split-side .pa-rel-name { font-size: 14px; }
+.cv2-split-side .pa-rel-points { font-size: 14px; }
+/* Key Contacts inside a box, under its work. Grey box (Advisory): ink type, red rule, two per row */
+.cv2-split-team { margin-top: 28px; padding-top: 24px; border-top: 1px solid #cecbcc; }
+.cv2-split-head + .cv2-split-team { margin-top: 0; padding-top: 0; border-top: 0; }
+.cv2-split-team .pa-section-title { font-size: clamp(20px, 1.7vw, 24px); margin-bottom: 16px; color: var(--ink); }
+.cv2-split-team .pa-section-title::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 10px; background: var(--red); }
+.cv2-split-team .pa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.cv2-split-team .pa-avatar { box-shadow: 0 0 0 3px #fff; }
+/* red box (Disputes): white type, one per row */
+.cv2-split-side .cv2-split-team { border-top-color: rgba(255, 255, 255, 0.3); }
+.cv2-split-side .cv2-split-team .pa-section-title { color: #fff; }
+.cv2-split-side .cv2-split-team .pa-section-title::after { background: #fff; }
+.cv2-split-side .cv2-split-team .pa-team { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cv2-split-side .cv2-split-team .pa-avatar { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9); }
+.cv2-split-side .cv2-split-team .pa-team-name { color: #fff; }
+.cv2-split-side .cv2-split-team .pa-team-role { color: rgba(255, 255, 255, 0.72); }
+.cv2-split-side .cv2-split-team .pa-team-link:hover, .cv2-split-side .cv2-split-team .pa-team-link:focus-visible { background: rgba(255, 255, 255, 0.14); }
+.cv2-split-side .cv2-split-team .pa-team-link:hover .pa-team-name, .cv2-split-side .cv2-split-team .pa-team-link:focus-visible .pa-team-name { color: #fff; }
+.cv2-split-side .cv2-split-team .pa-team-link:focus-visible { outline-color: #fff; }
+.cv2-split-side .cv2-split-team .cv2-intro-note { color: rgba(255, 255, 255, 0.85); }
+/* the way to the other page: a white button across the panel, red type, arrow in a red circle */
+.cv2-split-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 14px 14px 14px 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--red);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.cv2-split-go i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  transition: transform 0.25s var(--ease);
+}
+.cv2-split-go:hover, .cv2-split-go:focus-visible { transform: translateY(-2px); box-shadow: 0 20px 36px -16px rgba(0, 0, 0, 0.55); }
+.cv2-split-go:hover i, .cv2-split-go:focus-visible i { transform: translateX(3px); }
+.cv2-split-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 1024px) {
+  .cv2-split { grid-template-columns: minmax(0, 1fr); }
+  .cv2-split-side .cv2-split-team .pa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .cv2-split-side, .cv2-split-main { padding: 24px 18px; }
+  .cv2-split-team .pa-team, .cv2-split-side .cv2-split-team .pa-team { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Selected Matters: a disputes matter is a red card (js: addMatters, .cv2-mt--disputes) ---------- */
+.cv2-mt--disputes { background: linear-gradient(160deg, #c32030 0%, #a51a28 100%); box-shadow: 0 10px 26px -16px rgba(165, 26, 40, 0.7); }
+.cv2-mt--disputes::before { background: radial-gradient(70% 55% at 100% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%); }
+.cv2-mt--disputes:hover { box-shadow: 0 22px 40px -18px rgba(165, 26, 40, 0.75); }
+.cv2-mt--disputes .cv2-mt-no { background: #fff; color: var(--red); }
+.cv2-mt--disputes:hover .cv2-mt-no { background: #fff; }
+.cv2-mt--disputes .cv2-mt-title, .cv2-mt--disputes:hover .cv2-mt-title { color: #fff; }
+.cv2-mt--disputes .cv2-mt-text { color: rgba(255, 255, 255, 0.9); }
+.cv2-mt-tag {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 16px;
+  font: 700 10.5px var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}

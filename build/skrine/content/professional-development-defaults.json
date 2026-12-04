@@ -1,0 +1,96 @@
+{
+ "texts": {
+  "title": "Professional Development",
+  "intro": "Learning never stops at Skrine, from your first day as a pupil to your years as a partner.",
+  "pin_caption": "Talk in session",
+  "lead_label": "Heads the committee",
+  "lead_name": "Claudia Cheah Pek Yee",
+  "lead_line": "Partner, with more than 25 years of dispute resolution experience",
+  "programme_eyebrow": "Our programme",
+  "programme_title": "Built by partners, for *every* lawyer and pupil",
+  "programme_quote": "",
+  "programme_text": "Our Professional Development programme is overseen by a **committee of partners** and supported by a legally qualified **Knowledge Management Officer**. It is open to all our lawyers and pupils.\n\nTalks cover the full range of our practice, from new legislation and recent cases to the practical skills new lawyers need to hit the ground running.",
+  "pillars_eyebrow": "Three pillars",
+  "pillars_title": "How we keep *growing*",
+  "talks_eyebrow": "Talk calendar",
+  "talks_title": "Recent *talks*",
+  "more_eyebrow": "Explore more",
+  "more_title": "More of life at *Skrine*",
+  "join_eyebrow": "Careers",
+  "join_title": "Join us and *live it*",
+  "join_text": "Lawyer, pupil, attachment student or office support: there is a place for you in the crew.",
+  "join_btn1": {
+   "label": "Find your role",
+   "url": "careers.html#join"
+  },
+  "join_btn2": {
+   "label": "Life at Skrine",
+   "url": "careers.html"
+  }
+ },
+ "images": {
+  "banner": {
+   "src": "images/careers/pd-ai.jpg",
+   "alt": "",
+   "focus": "50% 24%"
+  },
+  "pin": {
+   "src": "images/life/development/talk-in-session.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "photo": {
+   "src": "images/careers/pd-ai.jpg",
+   "alt": "An in-house Professional Development talk at Skrine",
+   "focus": ""
+  },
+  "lead": {
+   "src": "current design/images/people/Claudia.png",
+   "alt": "",
+   "focus": ""
+  }
+ },
+ "band": "pillars",
+ "pillars": [
+  {
+   "title": "In-house legal talks",
+   "text": "At least two talks every month, led by our own partners and lawyers."
+  },
+  {
+   "title": "Bar Council accreditation",
+   "text": "The programme is accredited by the Bar Council Malaysia for CPD points."
+  },
+  {
+   "title": "International conferences",
+   "text": "Partners and senior lawyers attend conferences worldwide each year and bring back what they learn to share with the firm."
+  }
+ ],
+ "more": [
+  {
+   "name": "Skrine Dragons",
+   "caption": "On the water since 2005",
+   "link": "skrine-dragons.html",
+   "image": "images/careers/cover-dragons.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Sports & Social",
+   "caption": "Life outside the office",
+   "link": "sports-social.html",
+   "image": "images/careers/cover-socials.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Social Responsibility",
+   "caption": "Skrine for the Greater Good",
+   "link": "social-responsibility.html",
+   "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+   "focus": ""
+  }
+ ],
+ "tilts": [
+  "-3deg",
+  "2deg",
+  "-2deg"
+ ]
+}

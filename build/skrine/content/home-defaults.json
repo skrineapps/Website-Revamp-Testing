@@ -1,0 +1,232 @@
+{
+ "texts": {
+  "hero_eyebrow": "Skrine · Since 1963",
+  "hero_sub": "Six decades on, our principles remain",
+  "hero_btn1": {
+   "label": "Our Story",
+   "url": "our-story.html"
+  },
+  "hero_btn2": {
+   "label": "Explore Services",
+   "url": "capabilities-v2.html"
+  },
+  "value_1": "Insight, judgment and experience for the right result",
+  "value_2": "Prepared for every challenge. Committed to every outcome.",
+  "value_3": "Solutions for a world that never stays still",
+  "hero_image": "",
+  "hero_focus": "right",
+  "network_eyebrow": "Global Network",
+  "network_title": "Local expertise, global reach",
+  "network_lead": "Skrine is the exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.",
+  "network_body": "Our membership positions us to seamlessly handle cross-border transactions and disputes, giving clients preferred access to in-depth experience worldwide — tapping into the best law practices and resources available internationally.",
+  "assoc_eyebrow": "Memberships & Affiliations",
+  "assoc_intro": "Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.",
+  "deals_eyebrow": "News",
+  "deals_title": "Cases & Transactions",
+  "deals_deck": "Landmark mandates shaping Malaysia's industries.",
+  "deals_cta": {
+   "label": "All Transaction News",
+   "url": "alerts.html?topic=Transaction%20News"
+  },
+  "spotlight_eyebrow": "Alerts & Publications",
+  "spotlight_title": "In the Spotlight",
+  "awards_eyebrow": "Recognition",
+  "awards_title": "Awards",
+  "awards_deck": "Ranked by the directories our clients trust — year after year.",
+  "roll_label": "Firm awards · 2025–2026",
+  "ranked_eyebrow": "Our lawyers",
+  "ranked_title": "Individually ranked, 2026"
+ },
+ "rosettes": [
+  {
+   "image": "images/chambers-2026.png",
+   "alt": "Chambers Asia-Pacific 2026 — Top Ranked",
+   "link": "",
+   "width": 320,
+   "height": 269
+  },
+  {
+   "image": "images/legal500-2026.png",
+   "alt": "Legal 500 Asia Pacific 2026 — Top Tier Firm",
+   "link": "",
+   "width": 290,
+   "height": 320
+  }
+ ],
+ "memberships": [
+  {
+   "abbr": "INTA",
+   "category": "Intellectual Property",
+   "name": "International Trademark Association",
+   "what": "A global association dedicated to supporting trademarks and intellectual property professionals worldwide.",
+   "why": "Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions."
+  },
+  {
+   "abbr": "IBA",
+   "category": "Legal Profession",
+   "name": "International Bar Association",
+   "what": "The world’s leading organisation of international legal practitioners, bar associations and law societies.",
+   "why": "Our membership strengthens our engagement with the international legal community, providing opportunities to exchange knowledge, collaborate with legal professionals worldwide and draw on global insights to support clients in cross-border transactions and disputes."
+  },
+  {
+   "abbr": "Lux Laboris",
+   "category": "Employment Law",
+   "name": "Lux Laboris",
+   "what": "An international network of independent law firms specialising in employment and labour law.",
+   "why": "Our membership connects us with a global network of employment law specialists, enabling us to provide clients with access to international employment law expertise and coordinated legal support on complex cross-border employment matters."
+  },
+  {
+   "abbr": "EuroCham",
+   "category": "Trade & Investment",
+   "name": "European Chamber of Commerce and Industry in Malaysia",
+   "what": "A leading platform fostering European-Malaysian business relations and trade.",
+   "why": "Our membership strengthens our connections with the European business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-Europe commercial and investment matters."
+  },
+  {
+   "abbr": "AmCham",
+   "category": "Trade & Investment",
+   "name": "American Malaysian Chamber of Commerce",
+   "what": "An organisation promoting trade, investment and business relations between Malaysia and the United States.",
+   "why": "Our membership provides opportunities to engage with the American business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-US commercial and investment matters."
+  },
+  {
+   "abbr": "AIEN",
+   "category": "Energy",
+   "name": "Association of International Energy Negotiators",
+   "what": "A global organisation bringing together professionals in the international energy industry.",
+   "why": "Our membership connects us with an international network of energy industry professionals and legal practitioners, providing access to specialised industry knowledge and global perspectives to support clients in navigating complex energy transactions and negotiations."
+  }
+ ],
+ "award_leads": [
+  {
+   "image": "images/chambers-2026.png",
+   "shape": "rosette",
+   "alt": "Chambers Asia-Pacific 2026 — Top Ranked",
+   "source": "Chambers Asia-Pacific · 2026 Guide",
+   "number": "11",
+   "label": "practice areas ranked",
+   "list": "Construction · Employment & Industrial Relations · Intellectual Property · Projects, Infrastructure & Energy · TMT · Competition & Antitrust · Corporate/M&A · Dispute Resolution · Shipping · Real Estate · Banking & Finance",
+   "note_number": "18",
+   "note_text": "partners individually ranked",
+   "names": "Ashok Kumar Mahadev Ranai | profile.html?p=ashok-kumar-mahadev-ranai\nCharmayne Ong | profile.html?p=charmayne-ong-poh-yin\nFariz Abdul Aziz | profile.html?p=fariz-abdul-aziz\nFoo Siew Li | profile.html?p=foo-siew-li\nJesy Ooi | profile.html?p=jesy-ooi\nJillian Chia | profile.html?p=jillian-chia-yan-ping\nLoshini Ramarmuty | profile.html?p=loshini-ramarmuty\nMelissa Long | profile.html?p=melissa-long\nSelvamalar Alagaratnam | profile.html?p=selvamalar-alagaratnam\nSharon Chong | profile.html?p=sharon-chong-tze-ying\nTan Shi Wen | profile.html?p=tan-shi-wen\nTo' Puan Janet Looi | profile.html?p=to-puan-janet-looi"
+  },
+  {
+   "image": "images/legal500-2026.png",
+   "shape": "badge",
+   "alt": "Legal 500 Asia Pacific 2026 — Top Tier Firm",
+   "source": "Legal 500 Asia-Pacific · 2026 Edition",
+   "number": "11",
+   "label": "practice areas in Tier 1 & Tier 2",
+   "list": "Hall of Fame: To' Puan Janet Looi (Corporate and M&A) · Charmayne Ong (Intellectual Property and TMT)",
+   "note_number": "",
+   "note_text": "",
+   "names": ""
+  }
+ ],
+ "awards_roll": [
+  {
+   "title": "Law Firms of the Year, in six categories",
+   "caption": "In-House Community Law Firms of the Year 2025",
+   "year": "2025",
+   "source": "In-House Community"
+  },
+  {
+   "title": "Among the world’s strongest employment practices",
+   "caption": "IEL Elite 2026",
+   "year": "2026",
+   "source": "International Employment Lawyer"
+  },
+  {
+   "title": "Labour and Employment Firm of the Year",
+   "caption": "Benchmark Litigation Asia-Pacific Awards 2025",
+   "year": "2025",
+   "source": "Benchmark Litigation"
+  },
+  {
+   "title": "One of the Best Overall Law Firms",
+   "caption": "Asia Business Law Journal · Malaysia Law Firm Awards 2025",
+   "year": "2025",
+   "source": "Asia Business Law Journal"
+  },
+  {
+   "title": "Tier 1 firm in four areas of litigation",
+   "caption": "Benchmark Litigation Asia-Pacific 2025 · Commercial and Transactions, Construction, Intellectual Property, Labour and Employment",
+   "year": "2025",
+   "source": "Benchmark Litigation"
+  }
+ ],
+ "ranked": [
+  {
+   "name": "To' Puan Janet Looi",
+   "tier": "Hall of Fame",
+   "directory": "Legal 500 2026",
+   "area": "Corporate and M&A",
+   "photo": "current%20design/images/people/To%20Puan%20Janet%20Looi.png",
+   "link": "profile.html?p=to-puan-janet-looi"
+  },
+  {
+   "name": "Fariz Abdul Aziz",
+   "tier": "Band 2",
+   "directory": "Chambers 2026",
+   "area": "Projects, Infrastructure & Energy",
+   "photo": "current%20design/images/people/Fariz.png",
+   "link": "profile.html?p=fariz-abdul-aziz"
+  },
+  {
+   "name": "Charmayne Ong",
+   "tier": "Hall of Fame",
+   "directory": "Legal 500 2026",
+   "area": "Intellectual Property & TMT",
+   "photo": "current%20design/images/people/Charmayne%20Ong.png",
+   "link": "profile.html?p=charmayne-ong-poh-yin"
+  },
+  {
+   "name": "Sharon Chong",
+   "tier": "Band 5",
+   "directory": "Chambers 2026",
+   "area": "Dispute Resolution",
+   "photo": "current%20design/images/people/Sharon%20Chong.png",
+   "link": "profile.html?p=sharon-chong-tze-ying"
+  },
+  {
+   "name": "Jesy Ooi",
+   "tier": "Ranked",
+   "directory": "Chambers 2026",
+   "area": "Real Estate",
+   "photo": "current%20design/images/people/Jesy.png",
+   "link": "profile.html?p=jesy-ooi"
+  },
+  {
+   "name": "Tan Wei Xian",
+   "tier": "Next Generation Partner",
+   "directory": "Legal 500 2026",
+   "area": "Corporate and M&A",
+   "photo": "current%20design/images/people/Wei%20Xian.png",
+   "link": "profile.html?p=tan-wei-xian"
+  },
+  {
+   "name": "Rachel Chiah",
+   "tier": "Next Generation Partner",
+   "directory": "Legal 500 2026",
+   "area": "Projects and Energy",
+   "photo": "current%20design/images/people/Rachel.png",
+   "link": "profile.html?p=rachel-chiah"
+  },
+  {
+   "name": "Nimalan Devaraja",
+   "tier": "Next Generation Partner",
+   "directory": "Legal 500 2026",
+   "area": "Dispute Resolution",
+   "photo": "current%20design/images/people/Nimalan.png",
+   "link": "profile.html?p=nimalan-devaraja"
+  },
+  {
+   "name": "Tatvaruban Subramaniam",
+   "tier": "Next Generation Partner",
+   "directory": "Legal 500 2026",
+   "area": "Real Estate and Construction",
+   "photo": "current%20design/images/people/Tatvaruban.png",
+   "link": "profile.html?p=tatvaruban-subramaniam"
+  }
+ ]
+}

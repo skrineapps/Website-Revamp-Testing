@@ -343,7 +343,8 @@
       // registering is done from there
       var href = function (e) {
         var s = e.slug || String(e.title).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "")
-          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+          // (cut at 80 before: long alert titles clashed) .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+          .replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 140).replace(/-$/, "");
         return s ? "new%20design/event.html?e=" + encodeURIComponent(s) : LIST_URL;
       };
 

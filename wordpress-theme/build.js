@@ -122,6 +122,11 @@ for (const f of ["alerts-data", "alerts-full-data", "publications-data", "news-d
 }
 // same rule as js/article-common.js
 const slugify = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  // (Chinese titles gave an empty address) .replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+  // (cut at 80 before: long alert titles clashed) .replace(/[’'.]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
+  .replace(/[’'.]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 140).replace(/-$/, "");
+// import keys keep the old rule (Latin only, 80 characters): a site that was already imported recognises its items
+const importSlug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
   .replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 
 /* ---------- pages ---------- */
@@ -439,7 +444,8 @@ const img = (rel) => { if (rel && fs.existsSync(path.join(OUT, rel))) { media.ad
 function keyMaker() {
   const used = new Set();
   return (date, title) => {
-    let k = (date || "undated") + "-" + (slugify(title) || "item");
+    // let k = (date || "undated") + "-" + (slugify(title) || "item");
+    let k = (date || "undated") + "-" + (importSlug(title) || "item");
     for (let n = 2; used.has(k); n++) k = k.replace(/(-dup\d+)?$/, "-dup" + n);
     used.add(k);
     return k;
@@ -496,7 +502,8 @@ const MON = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", 
 const deals = DEALS.map((d, i) => {
   const dm = String(d.date).match(/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
   return {
-    key: slugify(d.headline), title: d.headline, excerpt: d.summary, order: i,
+    // key: slugify(d.headline), title: d.headline,
+    key: importSlug(d.headline), title: d.headline, excerpt: d.summary, order: i,
     date: dm ? `${dm[3]}-${MON[dm[2]]}-${dm[1].padStart(2, "0")}` : undefined,
     image: img(d.img.replace(/^new%20design\//, "")),
     meta: {
@@ -646,7 +653,7 @@ Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.8.5
+Version: 2.9.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

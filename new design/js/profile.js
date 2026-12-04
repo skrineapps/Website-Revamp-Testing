@@ -562,7 +562,8 @@
   }
   var myNames = [P.name, entry && entry.person && entry.person.name].filter(Boolean);
   function isMe(n) { return myNames.some(function (m) { return samePerson(m, n); }); }
-  function linkSlug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, ""); }
+  // (cut at 80 before: long alert titles clashed) function linkSlug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, ""); }
+  function linkSlug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, "-").replace(/^-|-$/g, "").slice(0, 140).replace(/-$/, ""); }
   var ALERTS_FULL = window.SKRINE_ALERTS_FULL || {}, NEWS_FULL = window.SKRINE_NEWS_FULL || {};
 
   var feed = [];

@@ -1,0 +1,74 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Insights</p>
+  <h1 class="page-title">Alerts</h1>
+  <p class="page-intro">Timely updates from our practice teams on legal and regulatory developments in Malaysia — what changed, and what it means for your business.</p>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="alerts-latest" aria-labelledby="latestTitle">
+  <div class="alerts-subhead">
+    <h2 id="latestTitle">Latest</h2>
+    <a href="#archive" class="alerts-subhead-link">Browse by month <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+  </div>
+  <div class="latest-grid" id="alertLatest"></div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="alerts-toolbar" id="archive">
+  <label class="alerts-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="alertSearch" placeholder="Search alerts" aria-label="Search alerts by title, topic or author" autocomplete="off">
+  </label>
+
+  <div class="topic-filter" id="topicFilter">
+    <button type="button" class="topic-toggle" id="topicToggle" aria-expanded="false" aria-controls="topicPanel">
+      <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+      <span>Topic:</span> <strong id="topicCurrent">All topics</strong>
+      <i class="fa-solid fa-chevron-down topic-caret" aria-hidden="true"></i>
+    </button>
+    <div class="topic-panel" id="topicPanel" hidden>
+      <p class="topic-panel-title">Filter by topic</p>
+      <div class="topic-chips" id="alertTopics"></div>
+    </div>
+  </div>
+
+  <button type="button" class="topic-clear" id="topicClear" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i> Clear</button>
+  <p class="alerts-results" id="alertResults" aria-live="polite"></p>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="alerts-archive">
+  <nav class="month-rail" aria-label="Jump to month">
+    <p class="month-rail-title">Archive</p>
+    <ol id="monthRail"></ol>
+  </nav>
+
+  <div class="alerts-months">
+    <div id="alertList">[skrine_alert_index]</div>
+    <div class="alerts-empty" id="alertEmpty" hidden>
+      <i class="fa-regular fa-face-meh" aria-hidden="true"></i>
+      <p>No alerts match your search.</p>
+      <button type="button" class="btn btn--outline" id="alertReset">Show all alerts</button>
+    </div>
+    <noscript><p class="page-intro">Please enable JavaScript to view the alerts.</p></noscript>
+  </div>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<aside class="alert-subscribe reveal">
+  <div>
+    <h2>Get our alerts in your inbox</h2>
+    <p>Receive legal updates from our practice teams as soon as they are published.</p>
+  </div>
+  <a href="subscribe.html" class="btn btn--light-solid">Subscribe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</aside>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="archive-cta reveal">Looking for older updates? <a href="archive.html">Browse the archive <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+<!-- /wp:html -->

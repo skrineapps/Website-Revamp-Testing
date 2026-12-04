@@ -1,0 +1,97 @@
+<?php
+/**
+ * Skrine theme
+ *
+ * inc/setup.php          pages on activation, ".html" links, design files, page templates
+ * inc/content-types.php  People, Alerts, Publications, News, Upcoming Events, Deals, Jobs and Practice Areas in wp-admin
+ * inc/practices.php      Practice Areas: their fields and the data for the practice area pages
+ * inc/sectors.php        Sectors: their fields (the data joins the practice areas')
+ * inc/archive.php        the Archive: its items, sections, types, settings and data
+ * inc/data.php           hands that content to the design's JavaScript
+ * inc/home.php           home page sections built from that content (shortcodes)
+ * inc/home-settings.php  Appearance → Customize → Home page (live preview) and its shortcodes
+ * inc/story-settings.php Appearance → Customize → Our Story: the "Our values" section
+ * inc/china-desk-settings.php  Appearance → Customize → China Desk (English and Chinese)
+ * inc/india-desk-settings.php  Appearance → Customize → India Desk
+ * inc/contact-settings.php     Appearance → Customize → Contact Us (everything but the form's boxes and the map)
+ * inc/announcement.php         Appearance → Customize → Home page announcement (pop-up, pop-up with a photo, or bar)
+ * inc/life-pages.php    Appearance → Customize → Professional Development, Skrine Dragons, Sports & Social (every text and photo, with focal points)
+ * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
+ * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
+ * inc/page-content.php   editable page wording
+ * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
+ * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
+ * inc/forms.php          Contact enquiries and Subscribe (Forms menu), email sending / SMTP settings
+ * inc/seo.php            titles, descriptions, canonical links, sitemaps (with or without an SEO plugin)
+ * inc/seo-keywords.php   the keyword plan: fills the Rank Math boxes, Skrine → SEO keywords
+ * inc/alert-seo.php      alerts for search engines: text without JavaScript, Article structured data
+ * inc/news-seo.php       news stories for search engines: the same, with NewsArticle structured data
+ * inc/pretty-urls.php   clean addresses (/insights/alerts instead of alerts.html), 301s from the .html ones
+ * inc/redirects.php      redirects from the old site's addresses, Skrine → Settings
+ * inc/search.php         site search: where the search page and the latest content are
+ * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
+ * inc/news-tools.php     News: one Tag per story (or a new one), live preview
+ * inc/event-tools.php    Upcoming Events: live preview
+ * inc/job-tools.php      Jobs: role details part by part, Open / Closed and Shown / Hidden switches, live preview
+ * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
+ * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
+ * inc/importer.php       Skrine → Import: design content and media into WordPress
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// define( 'SKRINE_VERSION', '2.3.0' ); // 2.3.0: Professional Development (Customizer), Life at Skrine stories, photo focal points in the Customizer
+// define( 'SKRINE_VERSION', '2.4.0' ); // 2.4.0: Careers (Customizer), jobs can be hidden
+// define( 'SKRINE_VERSION', '2.5.0' ); // 2.5.0: Skrine Dragons (Customizer); the Life at Skrine pages share one set of code
+// // define( 'SKRINE_VERSION', '2.6.0' ); // 2.6.0: Sports & Social (Customizer); story videos from any YouTube link
+// define( 'SKRINE_VERSION', '2.7.0' ); // 2.7.0: SEO keyword plan pre-filled into Rank Math (inc/seo-keywords.php)
+// define( 'SKRINE_VERSION', '2.8.0' ); // 2.8.0: clean addresses (inc/pretty-urls.php); logo with Advocates & Solicitors; no Design pill
+// define( 'SKRINE_VERSION', '2.8.1' ); // 2.8.1: pages left from the old Elementor site show the design; blocked design pages are published again
+// define( 'SKRINE_VERSION', '2.8.2' ); // 2.8.2: CSS and scripts carry the version, so browsers fetch them again after an update
+// define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
+// define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
+// define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
+define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
+
+require get_template_directory() . '/inc/pages.php';
+require get_template_directory() . '/inc/page-meta.php';
+require get_template_directory() . '/inc/menu-default.php';
+require get_template_directory() . '/inc/redirect-data.php';
+require get_template_directory() . '/inc/topic-map.php';
+require get_template_directory() . '/inc/people-list.php';
+require get_template_directory() . '/inc/setup.php';
+require get_template_directory() . '/inc/content-types.php';
+require get_template_directory() . '/inc/data.php';
+require get_template_directory() . '/inc/practices.php';
+require get_template_directory() . '/inc/sectors.php';
+require get_template_directory() . '/inc/archive.php';
+require get_template_directory() . '/inc/life.php';
+require get_template_directory() . '/inc/home.php';
+require get_template_directory() . '/inc/home-settings.php';
+require get_template_directory() . '/inc/story-settings.php';
+require get_template_directory() . '/inc/china-desk-settings.php';
+require get_template_directory() . '/inc/india-desk-settings.php';   // after china-desk-settings.php (shared helpers)
+require get_template_directory() . '/inc/contact-settings.php';
+require get_template_directory() . '/inc/announcement.php';
+require get_template_directory() . '/inc/life-pages.php';
+require get_template_directory() . '/inc/careers-settings.php';   // after life-pages.php (shared helpers)
+require get_template_directory() . '/inc/page-content.php';
+require get_template_directory() . '/inc/layout.php';
+require get_template_directory() . '/inc/jobs.php';
+require get_template_directory() . '/inc/forms.php';
+require get_template_directory() . '/inc/seo.php';
+require get_template_directory() . '/inc/seo-keywords.php';   // after seo.php
+require get_template_directory() . '/inc/alert-seo.php';      // after seo-keywords.php
+require get_template_directory() . '/inc/news-seo.php';       // after seo-keywords.php
+require get_template_directory() . '/inc/pretty-urls.php';     // clean addresses (/insights/alerts)
+require get_template_directory() . '/inc/redirects.php';
+require get_template_directory() . '/inc/search.php';
+require get_template_directory() . '/inc/alert-tools.php';
+require get_template_directory() . '/inc/news-tools.php';
+require get_template_directory() . '/inc/event-tools.php';
+require get_template_directory() . '/inc/job-tools.php';
+require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
+require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
+require get_template_directory() . '/inc/importer.php';

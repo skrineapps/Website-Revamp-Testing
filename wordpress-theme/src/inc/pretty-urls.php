@@ -180,7 +180,8 @@ add_filter( 'request', function ( $qv ) {
 	$GLOBALS['skrine_pretty_hit'] = true;
 	foreach ( array( array( 'sk_k', 'sk_v' ), array( 'sk_k2', 'sk_v2' ) ) as $kv ) {
 		if ( ! empty( $qv[ $kv[0] ] ) && '_' !== $qv[ $kv[0] ] && isset( $qv[ $kv[1] ] ) ) {
-			$_GET[ $qv[ $kv[0] ] ] = $_REQUEST[ $qv[ $kv[0] ] ] = sanitize_title( rawurldecode( $qv[ $kv[1] ] ) );
+			// $_GET[ $qv[ $kv[0] ] ] = $_REQUEST[ $qv[ $kv[0] ] ] = sanitize_title( rawurldecode( $qv[ $kv[1] ] ) );
+			$_GET[ $qv[ $kv[0] ] ] = $_REQUEST[ $qv[ $kv[0] ] ] = skrine_item_key( rawurldecode( $qv[ $kv[1] ] ) );
 		}
 		unset( $qv[ $kv[0] ], $qv[ $kv[1] ] );
 	}

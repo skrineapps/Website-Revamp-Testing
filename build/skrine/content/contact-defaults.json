@@ -1,0 +1,58 @@
+{
+ "texts": {
+  "eyebrow": "Get in touch",
+  "title": "Contact Us",
+  "intro": "Whether you have a question about our services, need to reach one of our lawyers, or would like to visit our office, our team is here to help.",
+  "form_eyebrow": "Send us an enquiry",
+  "form_title": "How can we help?",
+  "form_note": "Submitting this form does not constitute legal advice. We will respond to genuine enquiries only.",
+  "done": "Thank you. Your enquiry has been sent and we will be in touch.",
+  "consent": "By ticking this box, I agree that I have read Skrine's Personal Data Protection Notice and consent to the processing of my personal data in accordance with the Notice.",
+  "submit": "Submit enquiry",
+  "dir_eyebrow": "Who to contact",
+  "pay_text": "For payment enquiries,",
+  "pay_link": "files/skrine-e-invoicing-letter-to-clients-and-vendors.pdf",
+  "pay_aria": "For payment enquiries, open the letter to clients and vendors on e-invoicing (PDF)",
+  "pay_label": "click here",
+  "visit_eyebrow": "Visit our office",
+  "visit_title": "Find us in Damansara Heights",
+  "address_name": "Skrine",
+  "address": "Level 8, Wisma UOA Damansara\n50 Jalan Dungun, Damansara Heights,\n50490 Kuala Lumpur, Malaysia.",
+  "directions_label": "Get directions",
+  "directions_link": "https://www.google.com/maps/search/?api=1&query=Wisma%20UOA%20Damansara%2C%2050%20Jalan%20Dungun%2C%20Kuala%20Lumpur"
+ },
+ "quick": [
+  {
+   "label": "General enquiries",
+   "text": "+603 2081 3999",
+   "link": "tel:+60320813999"
+  },
+  {
+   "label": "Email",
+   "text": "skrine@skrine.com",
+   "link": "mailto:skrine@skrine.com"
+  },
+  {
+   "label": "Office",
+   "text": "Wisma UOA Damansara, Kuala Lumpur",
+   "link": "#visit"
+  }
+ ],
+ "depts": [
+  {
+   "title": "General Enquiry",
+   "sub": "Primary contact for all general matters",
+   "details": "Email | skrine@skrine.com\nTel | +603 2081 3999\nFax | +603 2094 3211"
+  },
+  {
+   "title": "Legal Support",
+   "sub": "Reach a lawyer directly on our inward dialling line",
+   "details": "Tel | +603 2081 3 (extension)\nEmail | bdcsupportteam@skrine.com\nSkype | skrine.malaysia | Please email us in advance"
+  },
+  {
+   "title": "Patent Enquiries",
+   "sub": "For all enquiries relating to patents",
+   "details": "Email | ip-patent@skrine.com"
+  }
+ ]
+}
