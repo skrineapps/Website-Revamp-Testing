@@ -168,8 +168,17 @@ function skrine_build_set( $set ) {
 		case 'alerts':
 			$list = array();
 			$full = array();
+			$refs = skrine_area_refs();
 			foreach ( skrine_query( 'skrine_alert' ) as $p ) {
-				$authors = skrine_lines( skrine_meta( $p->ID, 'authors' ) );
+				// $authors = skrine_lines( skrine_meta( $p->ID, 'authors' ) );
+				// only people still at Skrine (in People): someone who has left is no longer named, anywhere
+				$authors = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'authors' ) ), function ( $n ) {
+					return '' !== skrine_person_known( $n );
+				} ) );
+				// the practice area(s) it belongs to: "area:<slug>" … (the practice pages list it in their Insights)
+				$areas = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'areas' ) ), function ( $k ) use ( $refs ) {
+					return isset( $refs[ $k ] );
+				} ) );
 				$item    = array(
 					'title'    => $p->post_title,
 					'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
@@ -178,6 +187,7 @@ function skrine_build_set( $set ) {
 					'practice' => skrine_meta( $p->ID, 'practice' ),
 					'authors'  => skrine_names_text( $authors ),
 					'excerpt'  => skrine_summary( $p ),
+					'areas'    => $areas,
 				);
 				$img = skrine_thumb( $p->ID );
 				if ( $img ) {
@@ -211,6 +221,10 @@ function skrine_build_set( $set ) {
 						'body'     => array( skrine_body( $p ) ),
 						'notes'    => $notes,
 						'archived' => $archived,
+						// under the title, each linking to its page
+						'areas'    => array_map( function ( $k ) use ( $refs ) {
+							return array( 'title' => $refs[ $k ][0], 'href' => $refs[ $k ][1] );
+						}, $areas ),
 					);
 				}
 			}

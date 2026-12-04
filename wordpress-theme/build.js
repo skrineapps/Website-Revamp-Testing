@@ -411,13 +411,21 @@ function keyMaker() {
 const splitNames =(s) => String(s || "").split(/\s*,\s*|\s+and\s+|\s*&\s*/).map((x) => x.trim()).filter(Boolean);
 
 const alertKey = keyMaker(), pubKey = keyMaker(), newsKey = keyMaker();
+// each alert's practice area, from its practice label (js/alert-practice-links.js): "area:" / "disputes:" / "sector:<slug>"
+const PL = {};
+vm.runInNewContext(read(path.join(ND, "js/alert-practice-links.js")), { window: PL });
+const areaKey = (label) => {
+  const m = label && PL.SKRINE_ALERT_PRACTICE[label];
+  if (!m) return "";
+  return (m.sector ? "sector:" : /disputes=/.test(m.href) ? "disputes:" : "area:") + m.slug;
+};
 const alerts = W.SKRINE_ALERTS.map((a) => {
   const F = W.SKRINE_ALERTS_FULL[slugify(a.title)];
   return {
     key: alertKey(a.date, a.title), title: a.title, date: a.date, excerpt: a.excerpt || "", topic: a.topic || "",
     body: F ? F.body.join("\n") : "",
     meta: {
-      label: a.label || "", practice: a.practice || "",
+      label: a.label || "", practice: a.practice || "", areas: areaKey(a.practice),
       authors: (F ? F.authors.map((x) => x.name) : splitNames(a.authors)).join("\n"),
       notes: F ? F.notes.map((n) => n.html).join("\n") : "",
     },

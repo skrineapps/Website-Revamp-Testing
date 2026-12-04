@@ -170,8 +170,11 @@ function skrine_fields( $type ) {
 		),
 		'skrine_alert'       => array(
 			'label'     => array( 'Label', 'select', '', array( '' => '(none)', 'Transaction News' => 'Transaction News', 'Employment Law Update' => 'Employment Law Update' ) ),
-			'practice'  => array( 'Short practice label', 'text', 'Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
-			'authors'   => array( 'Authors', 'people', '' ),
+			// 'practice'  => array( 'Short practice label', 'text', 'Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			// 'areas'     => array( 'Practice area(s)', 'choices', 'Tick the practice area(s) this alert belongs to. They show under the title, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices() ),
+			'areas'     => array( 'Practice area(s)', 'picks', 'Choose from the list; choose again to add more. They show under the title in this order, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices(), null, null, array( 'area' => 'Practice areas', 'disputes' => 'Disputes pages', 'sector' => 'Sectors' ) ),
+			'practice'  => array( 'Short practice label', 'text', 'Optional. Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			'authors'   => array( 'Authors', 'people', 'Someone who later leaves Skrine (is removed from People) stops being shown as an author by itself; the note at the end of every alert points readers to skrine@skrine.com.' ),
 			'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Alerts page (or elsewhere on the site), kept in the Archive\'s list; its page still opens' ),
@@ -526,6 +529,28 @@ function skrine_fields_box( $post ) {
 				}
 				echo '</div>';
 				break;
+			case 'picks':
+				// several of a fixed list, chosen from a dropdown (admin/fields.js); saved one per line.
+				// Choices "group:key" are grouped in the dropdown by $def[6] labels (e.g. area → Practice areas)
+				$groups = array();
+				$labels = isset( $def[6] ) && is_array( $def[6] ) ? $def[6] : array();
+				foreach ( $def[3] as $opt => $text ) {
+					$g              = strtok( (string) $opt, ':' );
+					$groups[ $g ][] = array( $opt, $text );
+				}
+				echo '<div class="skrine-picks" data-target="' . esc_attr( $id ) . '"><ul class="skrine-people-chips" aria-label="Chosen"></ul>';
+				echo '<select class="skrine-picks-select"><option value="">Choose…</option>';
+				foreach ( $groups as $g => $opts ) {
+					echo '<optgroup label="' . esc_attr( isset( $labels[ $g ] ) ? $labels[ $g ] : ucfirst( $g ) ) . '">';
+					foreach ( $opts as $o ) {
+						echo '<option value="' . esc_attr( $o[0] ) . '">' . esc_html( $o[1] ) . '</option>';
+					}
+					echo '</optgroup>';
+				}
+				echo '</select>';
+				echo '<textarea hidden id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
+				echo '<script type="application/json" class="skrine-picks-names">' . wp_json_encode( $def[3] ) . '</script></div>';
+				break;
 			case 'rows':
 				// a list of rows, each with the fields in $def[3]; saved as JSON (admin/rows.js draws it)
 				echo '<div class="skrine-rows" data-schema="' . esc_attr( wp_json_encode( $def[3] ) ) . '" data-title="' . esc_attr( key( $def[3] ) ) . '">';
@@ -816,6 +841,12 @@ add_action( 'save_post', function ( $post_id, $post ) {
 				$v = implode( "\n", array_values( array_filter( (array) $v, function ( $x ) use ( $def ) {
 					return isset( $def[3][ $x ] );
 				} ) ) );
+				break;
+			case 'picks':
+				// only choices from the list, in the order chosen
+				$v = implode( "\n", array_values( array_unique( array_filter( skrine_lines( sanitize_textarea_field( $v ) ), function ( $x ) use ( $def ) {
+					return isset( $def[3][ $x ] );
+				} ) ) ) );
 				break;
 			case 'rows':
 				// only the fields of the schema, each cleaned (selects: one of their choices)

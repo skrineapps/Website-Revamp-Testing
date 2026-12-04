@@ -1416,7 +1416,17 @@
     var add = [].concat(page.insightsAdd || [], (other && other.insightsAdd) || []).map(key);
     var hide = [].concat(page.insightsHide || [], (other && other.insightsHide) || []).map(key);
     // if (!keys) return;
-    if (!keys && !add.length) return;
+    // if (!keys && !add.length) return;
+    // an alert that belongs to this page: chosen on the alert (WordPress, a.areas: "area:<slug>" /
+    // "disputes:<slug>"), or its practice label points here (js/alert-practice-links.js)
+    var MAP = window.SKRINE_ALERT_PRACTICE || {};
+    var mine = [slug].concat(otherSlug ? [otherSlug] : []);
+    var linked = function (a) {
+      if (a.areas) return mine.some(function (s) { return a.areas.indexOf("area:" + s) > -1 || a.areas.indexOf("disputes:" + s) > -1; });
+      var m = a.practice && MAP[a.practice];
+      return !!m && !m.sector && mine.indexOf(m.slug) > -1;
+    };
+    if (!keys && !add.length && !ALERTS.some(linked)) return;
     var items = [];
     var alertItem = function (a) {
       var s = alertSlug(a.title);
@@ -1435,7 +1445,8 @@
       };
     };
     ALERTS.forEach(function (a) {
-      var picked = add.indexOf(key(a.title)) > -1;
+      // var picked = add.indexOf(key(a.title)) > -1;
+      var picked = add.indexOf(key(a.title)) > -1 || linked(a);
       if (!picked && (!keys || keys[0].indexOf(a.practice) < 0)) return;
       items.push(alertItem(a));
     });

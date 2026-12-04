@@ -465,3 +465,54 @@ add_action( 'pre_get_posts', function ( $q ) {
 		$q->set( 'order', 'ASC' );
 	}
 } );
+
+/* ---------- what an alert can belong to (Alerts → "Practice area(s)"): practice areas, disputes pages, sectors ----------
+ * key "area:<slug>" / "disputes:<slug>" / "sector:<slug>" → [ title, address ] */
+function skrine_area_refs() {
+	static $refs = null;
+	if ( null !== $refs ) {
+		return $refs;
+	}
+	$refs  = array();
+	$posts = get_posts( array( 'post_type' => 'skrine_practice', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'suppress_filters' => true ) );
+	foreach ( $posts as $p ) {
+		if ( ! $p->post_name ) {
+			continue;
+		}
+		$kind  = skrine_meta( $p->ID, 'kind' ) ?: 'practice';
+		$title = html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' );
+		if ( 'dispute-area' === $kind ) {
+			$refs[ 'disputes:' . $p->post_name ] = array( $title, 'practice-area-v2.html?disputes=' . $p->post_name );
+			continue;
+		}
+		$refs[ 'area:' . $p->post_name ] = array( $title, 'practice-area-v2.html?area=' . $p->post_name );
+		if ( 'practice' === $kind && skrine_meta( $p->ID, 'has_disputes' ) ) {
+			$d = sanitize_title( skrine_meta( $p->ID, 'd_slug' ) ?: $p->post_name . '-disputes' );
+			$refs[ 'disputes:' . $d ] = array( skrine_meta( $p->ID, 'd_title' ) ?: $title . ' Disputes', 'practice-area-v2.html?disputes=' . $d );
+		}
+	}
+	$sectors = get_posts( array( 'post_type' => 'skrine_sector', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'suppress_filters' => true ) );
+	if ( $sectors ) {
+		foreach ( $sectors as $p ) {
+			if ( $p->post_name ) {
+				$refs[ 'sector:' . $p->post_name ] = array( html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ), 'sector-v2.html?sector=' . $p->post_name );
+			}
+		}
+	} else {
+		// sectors not imported yet: the design's
+		foreach ( skrine_practice_base()['sectors'] as $s ) {
+			$refs[ 'sector:' . $s['slug'] ] = array( $s['title'], 'sector-v2.html?sector=' . $s['slug'] );
+		}
+	}
+	return $refs;
+}
+
+/* the choices on an alert, grouped by what they are */
+function skrine_area_choices() {
+	$out = array();
+	$tag = array( 'area' => '', 'disputes' => 'Disputes: ', 'sector' => 'Sector: ' );
+	foreach ( skrine_area_refs() as $k => $r ) {
+		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
+	}
+	return $out;
+}

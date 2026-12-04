@@ -40,7 +40,8 @@
 
   var words = D.body.join(" ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   var meta = document.getElementById("arMeta");
-  [["fa-regular fa-calendar", A.longDate(D.date)], ["fa-regular fa-clock", Math.max(1, Math.round(words / 220)) + " min read"], D.practice ? ["fa-solid fa-scale-balanced", D.practice + " Practice"] : null]
+  // [["fa-regular fa-calendar", A.longDate(D.date)], ["fa-regular fa-clock", Math.max(1, Math.round(words / 220)) + " min read"], D.practice ? ["fa-solid fa-scale-balanced", D.practice + " Practice"] : null]
+  [["fa-regular fa-calendar", A.longDate(D.date)], ["fa-regular fa-clock", Math.max(1, Math.round(words / 220)) + " min read"]]
     .filter(Boolean)
     .forEach(function (m) {
       var s = el("span", "ar-meta-item");
@@ -48,12 +49,35 @@
       s.appendChild(document.createTextNode(" " + m[1]));
       meta.appendChild(s);
     });
+  // the practice area(s) the alert belongs to, each linking to its page (WordPress: chosen on the alert,
+  // D.areas = [{ title, href }]; here: from its practice label, js/alert-practice-links.js)
+  var MAP = window.SKRINE_ALERT_PRACTICE || {};
+  // (the practice label: the full alert's, else the one in the Alerts list)
+  var listed = (window.SKRINE_ALERTS || []).filter(function (x) { return x.title === D.title; })[0] || {};
+  var label = D.practice || listed.practice;
+  var areas = D.areas || (label && MAP[label] ? [MAP[label]] : []);
+  if (areas.length) {
+    var pa = el("span", "ar-meta-item ar-meta-practice");
+    pa.appendChild(A.icon("fa-solid fa-scale-balanced"));
+    pa.appendChild(document.createTextNode(" "));
+    areas.forEach(function (x, k) {
+      if (k) pa.appendChild(document.createTextNode(" · "));
+      var a = el("a", null, x.title);
+      a.href = x.href;
+      pa.appendChild(a);
+    });
+    meta.appendChild(pa);
+  }
 
+  // authors: only people still at Skrine (in People); someone who has left is no longer shown.
+  // With none left, the Author box goes and the note at the end ("kindly contact skrine@skrine.com") stands.
+  var current = D.authors.filter(function (a) { return !window.SkrinePeople || window.SkrinePeople.find(a.name); });
   var authorsEl = document.getElementById("arAuthors");
-  if (D.authors.length) {
-    authorsEl.appendChild(el("p", "ar-rail-label", D.authors.length > 1 ? "Authors" : "Author"));
+  // if (D.authors.length) {
+  if (current.length) {
+    authorsEl.appendChild(el("p", "ar-rail-label", current.length > 1 ? "Authors" : "Author"));
     var row = el("div", "ar-people");
-    D.authors.forEach(function (a) { row.appendChild(A.personChip(a.name)); });
+    current.forEach(function (a) { row.appendChild(A.personChip(a.name)); });
     authorsEl.appendChild(row);
   } else {
     authorsEl.remove();

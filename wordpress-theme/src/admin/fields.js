@@ -125,6 +125,53 @@
   }
   $(function () { $(".skrine-people").each(function () { initPicker($(this)); }); });
 
+  /* ---------- several from a fixed list (e.g. an alert's practice areas) ----------
+     A dropdown adds each choice as a chip; × removes it; drag to reorder. The hidden textarea keeps
+     one key per line (what is saved). */
+  function initPicks(box) {
+    var area = document.getElementById(box.data("target"));
+    var chips = box.find(".skrine-people-chips");
+    var pick = box.find(".skrine-picks-select");
+    var names = {};
+    try { names = JSON.parse(box.find(".skrine-picks-names").text() || "{}"); } catch (e) { names = {}; }
+    var keys = area.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var dragFrom = null;
+    function save() {
+      area.value = keys.join("\n");
+      // an option already chosen can't be chosen again
+      pick.find("option").each(function () { this.disabled = !!this.value && keys.indexOf(this.value) > -1; });
+    }
+    function render() {
+      chips.empty();
+      keys.forEach(function (k, i) {
+        var li = $('<li class="skrine-chip" draggable="true"></li>').toggleClass("is-external", !names[k]);
+        li.append($('<span class="skrine-chip-name"></span>').text(names[k] || k));
+        if (!names[k]) li.append($('<span class="skrine-chip-note"></span>').text("No longer on the site: remove it"));
+        li.append($('<button type="button" class="skrine-chip-remove"></button>').attr("aria-label", "Remove " + (names[k] || k)).text("×"));
+        li.on("click", ".skrine-chip-remove", function () { keys.splice(i, 1); save(); render(); });
+        li.on("dragstart", function () { dragFrom = i; li.addClass("is-dragging"); });
+        li.on("dragend", function () { li.removeClass("is-dragging"); });
+        li.on("dragover", function (e) { e.preventDefault(); });
+        li.on("drop", function (e) {
+          e.preventDefault();
+          if (dragFrom === null || dragFrom === i) return;
+          keys.splice(i, 0, keys.splice(dragFrom, 1)[0]);
+          dragFrom = null;
+          save(); render();
+        });
+        chips.append(li);
+      });
+    }
+    pick.on("change", function () {
+      var v = pick.val();
+      if (v && keys.indexOf(v) === -1) { keys.push(v); save(); render(); }
+      pick.val("");
+    });
+    save();
+    render();
+  }
+  $(function () { $(".skrine-picks").each(function () { initPicks($(this)); }); });
+
   /* ---------- block editor (Alerts, News): open the field panel ----------
      Newer WordPress folds the boxes under the editor into a thin "Meta Boxes" bar,
      where the details (authors, footnotes, gallery…) are easy to miss. Open it once. */

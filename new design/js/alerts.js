@@ -57,9 +57,15 @@
   function fullHref(a) { var s = slugify(a.title); return FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "#"; }
 
   // "By A and B", each name opening their profile (js/people-links.js); the card itself is a link
+  // only people still at Skrine (in People): someone who has left is no longer named
+  function current(authors) {
+    if (!window.SkrinePeople) return authors ? [authors] : [];
+    return window.SkrinePeople.names(authors).filter(function (n) { return window.SkrinePeople.find(n); });
+  }
   function byLine(tag, authors) {
     var p = el(tag, "alert-authors", "By ");
-    if (window.SkrinePeople) p.appendChild(window.SkrinePeople.linkList(authors, true));
+    // if (window.SkrinePeople) p.appendChild(window.SkrinePeople.linkList(authors, true));
+    if (window.SkrinePeople) p.appendChild(window.SkrinePeople.linkList(current(authors), true));
     else p.appendChild(document.createTextNode(authors));
     return p;
   }
@@ -102,7 +108,8 @@
     body.appendChild(el("h3", "latest-title", a.title));
     if (lead && a.excerpt) body.appendChild(el("p", "latest-excerpt", a.excerpt));
     var foot = el("div", "latest-foot");
-    if (lead && a.authors) foot.appendChild(byLine("span", a.authors));
+    // if (lead && a.authors) foot.appendChild(byLine("span", a.authors));
+    if (lead && current(a.authors).length) foot.appendChild(byLine("span", a.authors));
     var cta = el("span", "alert-read");
     cta.innerHTML = 'Read alert <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
     foot.appendChild(cta);
@@ -189,7 +196,8 @@
     var body = el("div", "alert-body");
     body.appendChild(tags(a));
     body.appendChild(el("h4", "alert-title", a.title));
-    if (a.authors) body.appendChild(byLine("p", a.authors));
+    // if (a.authors) body.appendChild(byLine("p", a.authors));
+    if (current(a.authors).length) body.appendChild(byLine("p", a.authors));
     r.appendChild(body);
     var arrow = el("span", "alert-arrow");
     arrow.innerHTML = '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';

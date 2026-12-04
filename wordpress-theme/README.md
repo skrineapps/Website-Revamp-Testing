@@ -286,6 +286,12 @@ estimated from the text (about 220 words a minute); the share buttons and "More 
   is picked from the topic.
 - **Filter (Alerts → Topics):** each topic can be hidden from the Alerts filter or given a position (numbered
   topics first, in order; the rest by how many alerts they have). Renaming a topic renames it in the filter.
+- **Practice area(s):** choose from the dropdown (practice areas, disputes pages, sectors), as many as apply; each shows as a chip (× removes it, drag to reorder). They show
+  under the title, each linking to its page, and the alert is listed in that practice area's Insights. The import
+  ticks them from the alerts' practice labels (`new design/js/alert-practice-links.js`).
+- **Authors who leave:** an author who is no longer in People stops being shown, on the alert, in the Alerts list
+  and everywhere else alerts appear; with none left, the Author box goes. The note at the end of every alert
+  ("This alert contains general information only … kindly contact skrine@skrine.com") is always there.
 
 ## The Archive (wp-admin → Archive)
 
