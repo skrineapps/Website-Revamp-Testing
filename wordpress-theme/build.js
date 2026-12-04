@@ -88,6 +88,15 @@ patch("spotlight-options.js", [
   ['function pubCover(p) { return ROOT + "images/publications/"', 'function pubCover(p) { if (/^(https?:)?\\/\\//.test(p.cover)) return p.cover; return ROOT + "images/publications/"'],
 ]);
 
+// the live site has one look (Design 1) and no "Design" pill: the pill is a review aid for the mock-up only
+patch("design.js", [
+  ['var skin = asked || recall() || "1";', '// var skin = asked || recall() || "1";\n  var skin = "1";'],
+  ["    document.body.appendChild(nav);", "    // document.body.appendChild(nav);   (no Design pill on the live site)"],
+  // clean addresses (/insights/alerts): the page's design file comes from WordPress (inc/pretty-urls.php)
+  ['var hereFile = decodeURIComponent(location.pathname.split("/").pop() || "index.html") || "index.html";',
+   'var hereFile = window.SKRINE_FILE || decodeURIComponent(location.pathname.split("/").pop() || "index.html") || "index.html";'],
+]);
+
 // Life at Skrine section pages (Professional Development's "Recent talks" …): a story ticked "Featured" in wp-admin
 // is featured instead of the newest, and each card keeps its photo position (inc/life.php)
 patch("life.js", [
@@ -220,9 +229,13 @@ function shellFor(html, slug) {
     var t = document.getElementById(decodeURIComponent(id));
     if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); history.pushState(null, "", location.pathname + location.search + "#" + id); }
   });
-  </script>`);
+  </script>
+<?php skrine_pretty_head(); /* clean addresses: inc/pretty-urls.php */ ?>`);
   s = s.replace(/<\/head>/i, "  <?php wp_head(); ?>\n</head>");
   s = s.replace(/<\/body>/i, "  <?php wp_footer(); ?>\n</body>");
+  // the theme's CSS and scripts carry its version (?v=2.8.2), so after an update browsers fetch the new files
+  // instead of the copies they saved before (pages showed "Practice area not found" with an old script)
+  s = s.replace(/(get_template_directory_uri\(\) \); \?>\/(?:css|js)\/[^"?]+\.(?:css|js))"/g, '$1?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"');
   return "<?php\n/**\n * Skrine: generated from the design by wordpress-theme/build.js. The wording inside <main> is the page's content in WordPress.\n */\n?>" + s;
 }
 
@@ -610,6 +623,22 @@ write("content/practice-base.json", JSON.stringify(PR.base) + "\n");
 const mediaList = [...media].filter((r) => fs.existsSync(path.join(OUT, r)) && !/\.svg$/i.test(r)).sort();
 write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
+/* ---------- clean addresses (inc/pretty-urls.php) ----------
+   On /insights/alerts/<alert> the item is not in the address's ?query any more: the theme's copies of the
+   scripts read the page's query from window.SKRINE_QS (set by WordPress) instead of location.search. */
+{
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(OUT, "js")).filter((x) => x.endsWith(".js"))) {
+    const file = path.join(OUT, "js", f);
+    const src = fs.readFileSync(file, "utf8");
+    const out = src
+      .split("new URLSearchParams(location.search)").join("new URLSearchParams(window.SKRINE_QS || location.search)")
+      .split("location.search.match(").join("(window.SKRINE_QS || location.search).match(");
+    if (out !== src) { fs.writeFileSync(file, out); n++; }
+  }
+  if (n < 15) throw new Error("clean addresses: only " + n + " scripts read location.search (expected 19)");
+}
+
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
 write("style.css", `/*
@@ -617,7 +646,7 @@ Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.7.0
+Version: 2.8.3
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

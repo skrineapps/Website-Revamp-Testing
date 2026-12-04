@@ -41,23 +41,29 @@ function skrine_page_post( $slug ) {
 function skrine_page_content( $slug ) {
 	$post = skrine_page_post( $slug );
 
-	// a page rebuilt with Elementor shows Elementor's layout instead
-	if ( $post && class_exists( '\Elementor\Plugin' ) && get_post_meta( $post->ID, '_elementor_edit_mode', true ) === 'builder' ) {
-		if ( isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			while ( have_posts() ) {
-				the_post();
-				the_content();
-			}
-			return;
-		}
-		echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput
-		return;
-	}
+	// // a page rebuilt with Elementor shows Elementor's layout instead
+	// if ( $post && class_exists( '\Elementor\Plugin' ) && get_post_meta( $post->ID, '_elementor_edit_mode', true ) === 'builder' ) {
+	// 	if ( isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	// 		while ( have_posts() ) {
+	// 			the_post();
+	// 			the_content();
+	// 		}
+	// 		return;
+	// 	}
+	// 	echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput
+	// 	return;
+	// }
+	// (removed: on a copy of the old site every page was built with Elementor, so the design pages showed the old
+	// site's empty Elementor layouts. A page still marked as an Elementor page shows the design's wording instead;
+	// Skrine → Import clears the mark.)
+	$old_elementor = $post && get_post_meta( $post->ID, '_elementor_edit_mode', true ) === 'builder';
 
 	// the home page is built by the theme and filled from Appearance → Customize → Home page
 	// $html = ( $post && 'home' !== $slug ) ? $post->post_content : '';
 	// and Our Story likewise: only its values are edited, in Appearance → Customize → Our Story
-	$html = ( $post && ! in_array( $slug, skrine_customizer_pages(), true ) ) ? $post->post_content : '';
+	// $html = ( $post && ! in_array( $slug, skrine_customizer_pages(), true ) ) ? $post->post_content : '';
+	// (an old Elementor page's content is the old site's: not used)
+	$html = ( $post && ! $old_elementor && ! in_array( $slug, skrine_customizer_pages(), true ) ) ? $post->post_content : '';
 	if ( trim( $html ) === '' ) {
 		$file = get_template_directory() . '/content/' . $slug . '.html';
 		$html = file_exists( $file ) ? file_get_contents( $file ) : '';

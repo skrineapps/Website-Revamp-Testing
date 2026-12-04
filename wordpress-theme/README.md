@@ -412,6 +412,23 @@ adjustments the build makes to the theme's copies of the scripts are in `build.j
 home.js path fixes) and `tools/js-patches.json`; the build stops if a script has changed so a fix no longer fits.
 The home page's editable spots are found in `index.html` by `tools/home-editable.js`.
 
+## Clean addresses (`inc/pretty-urls.php`)
+
+The site uses addresses like `/insights/alerts`, `/practice-areas/banking-and-finance` and
+`/careers/life-at-skrine/skrine-awards`, not `alerts.html`. The design still links to `x.html?…`, and the theme turns
+those links into clean addresses:
+
+- in the page WordPress sends (what search engines read)
+- in the browser, for links the scripts draw
+
+An old `.html` address gets a permanent (301) redirect, and the old skrine.com addresses redirect straight to the
+clean ones. On an item page (`/insights/alerts/<alert>`) the design's scripts get the item from
+`window.SKRINE_QS` instead of the address's `?a=…`; `build.js` patches `location.search` in the theme's copies.
+The design's earlier page versions (`capabilities.html`, `practice-area.html` …) lead to the latest one.
+
+All addresses are in one list at the top of `inc/pretty-urls.php`. After changing it, save **Settings → Permalinks**
+once. Permalinks must not be set to "Plain".
+
 ## SEO keywords (Skrine → SEO keywords, with Rank Math)
 
 `inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the
@@ -420,16 +437,18 @@ box at the end of **Skrine → Import**, and again whenever a practice area, sec
 alert or job is published:
 
 - **Only empty boxes are filled.** Anything typed in Rank Math is kept.
-- New practice areas and sectors get "<title> lawyers Malaysia" and "<title> Lawyers in Malaysia | Skrine".
-- Partners and consultants get their name ("<name>", "<name> Skrine") and "<name> | Partner | Skrine".
+- New practice areas and sectors get the focus keyword "<title> lawyers Malaysia" and the title "<title> | Skrine".
+- Partners and consultants get their name ("<name>", "<name> Skrine") and the title "<name> | Skrine".
 - Alerts get their practice areas as topics, e.g. "employment law Malaysia". With no practice area chosen, the box is
   left for the writer.
 - Jobs get "<title> job Kuala Lumpur".
 - The disputes pages (`practice-area-v2.html?disputes=…`) have no Rank Math box: their title is the disputes title
-  ("Banking and Finance Disputes in Malaysia | Skrine") and their description is the first paragraph of the
+  ("Banking and Finance Disputes | Skrine") and their description is the first paragraph of the
   disputes Overview.
 - Descriptions that are left empty come from the item (the Overview's first paragraph, the alert's summary),
   cut to 160 characters at a word.
+
+SEO titles are kept short: the page name and "| Skrine" (e.g. "Employment | Skrine", "Careers | Skrine"); the keywords are in the focus keywords and the descriptions. Titles filled in by 2.7–2.8 ("Employment Lawyers in Malaysia | Skrine") are changed to the short ones once; titles typed by hand are kept.
 
 **Skrine → SEO keywords** lists the plan and what is in Rank Math now, and has a button to fill the empty boxes
 again or to put the plan back. To change the plan for everyone, edit `inc/seo-keywords.php` and rebuild.

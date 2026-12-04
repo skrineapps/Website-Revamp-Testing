@@ -213,8 +213,19 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 			if ( ! $post || ! file_exists( $file ) ) {
 				continue;
 			}
-			if ( trim( $post->post_content ) !== '' && ! $overwrite_pages ) {
+			// a page left from the old site (built with Elementor) always gets the design's wording
+			$old_elementor = get_post_meta( $post->ID, '_elementor_edit_mode', true ) === 'builder';
+			// if ( trim( $post->post_content ) !== '' && ! $overwrite_pages ) {
+			if ( trim( $post->post_content ) !== '' && ! $overwrite_pages && ! $old_elementor ) {
 				continue;
+			}
+			if ( $old_elementor ) {
+				// no longer an Elementor page (its old layout, _elementor_data, is kept, not deleted)
+				delete_post_meta( $post->ID, '_elementor_edit_mode' );
+				// the old site's Elementor page template (canvas, full width) would replace the design's
+				if ( 0 === strpos( (string) get_post_meta( $post->ID, '_wp_page_template', true ), 'elementor' ) ) {
+					delete_post_meta( $post->ID, '_wp_page_template' );
+				}
 			}
 			wp_update_post( array(
 				'ID'           => $post->ID,

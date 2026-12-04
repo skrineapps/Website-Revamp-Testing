@@ -26,6 +26,7 @@
  * inc/seo-keywords.php   the keyword plan: fills the Rank Math boxes, Skrine → SEO keywords
  * inc/alert-seo.php      alerts for search engines: text without JavaScript, Article structured data
  * inc/news-seo.php       news stories for search engines: the same, with NewsArticle structured data
+ * inc/pretty-urls.php   clean addresses (/insights/alerts instead of alerts.html), 301s from the .html ones
  * inc/redirects.php      redirects from the old site's addresses, Skrine → Settings
  * inc/search.php         site search: where the search page and the latest content are
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
@@ -45,7 +46,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.4.0' ); // 2.4.0: Careers (Customizer), jobs can be hidden
 // define( 'SKRINE_VERSION', '2.5.0' ); // 2.5.0: Skrine Dragons (Customizer); the Life at Skrine pages share one set of code
 // // define( 'SKRINE_VERSION', '2.6.0' ); // 2.6.0: Sports & Social (Customizer); story videos from any YouTube link
-define( 'SKRINE_VERSION', '2.7.0' ); // 2.7.0: SEO keyword plan pre-filled into Rank Math (inc/seo-keywords.php)
+// define( 'SKRINE_VERSION', '2.7.0' ); // 2.7.0: SEO keyword plan pre-filled into Rank Math (inc/seo-keywords.php)
+// define( 'SKRINE_VERSION', '2.8.0' ); // 2.8.0: clean addresses (inc/pretty-urls.php); logo with Advocates & Solicitors; no Design pill
+// define( 'SKRINE_VERSION', '2.8.1' ); // 2.8.1: pages left from the old Elementor site show the design; blocked design pages are published again
+// define( 'SKRINE_VERSION', '2.8.2' ); // 2.8.2: CSS and scripts carry the version, so browsers fetch them again after an update
+define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -77,6 +82,7 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/seo-keywords.php';   // after seo.php
 require get_template_directory() . '/inc/alert-seo.php';      // after seo-keywords.php
 require get_template_directory() . '/inc/news-seo.php';       // after seo-keywords.php
+require get_template_directory() . '/inc/pretty-urls.php';     // clean addresses (/insights/alerts)
 require get_template_directory() . '/inc/redirects.php';
 require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';

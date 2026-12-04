@@ -119,6 +119,10 @@ function skrine_smart_redirect( $path ) {
 }
 
 add_action( 'template_redirect', function () {
+	// a clean address of the new site (inc/pretty-urls.php), e.g. /insights/alerts: not an old one
+	if ( ! empty( $GLOBALS['skrine_pretty_hit'] ) ) {
+		return;
+	}
 	$path = rawurldecode( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$home = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
 	if ( $home && strpos( $path, $home ) === 0 ) {
@@ -139,6 +143,10 @@ add_action( 'template_redirect', function () {
 		}
 	}
 	if ( $to ) {
+		// straight to the clean address (not via "x.html" and a second redirect)
+		if ( function_exists( 'skrine_pretty_url' ) ) {
+			$to = skrine_pretty_url( $to );
+		}
 		wp_redirect( $to, 301, 'Skrine' ); // phpcs:ignore WordPress.Security.SafeRedirect -- targets are set by admins in Skrine → Settings
 		exit;
 	}

@@ -21,25 +21,25 @@ if ( ! defined( 'ABSPATH' ) ) {
    An empty title or description keeps the design's own. */
 function skrine_seo_pages() {
 	return array(
-		'home'                     => array( 'law firm Malaysia, Malaysian law firm, lawyers in Kuala Lumpur, full-service law firm, advocates and solicitors Malaysia', 'Skrine | Full-Service Law Firm in Kuala Lumpur, Malaysia', 'Skrine is a full-service Malaysian law firm in Kuala Lumpur, founded in 1963. Advocates and solicitors advising on corporate, disputes, IP and more.' ),
-		'our-story'                => array( 'Skrine history, Malaysian law firm since 1963, Skrine values', 'Our Story | Malaysian Law Firm Since 1963 | Skrine', 'Founded on 1 May 1963, Skrine is a Malaysian law firm guided by one belief: integrity is the cornerstone of the practice of law. Read our story and values.' ),
-		'capabilities-v2'          => array( 'legal services Malaysia, practice areas, corporate lawyers Malaysia, litigation lawyers Malaysia', 'Practice Areas | Legal Services in Malaysia | Skrine', 'Skrine\'s practice areas, from corporate and M&A to arbitration, intellectual property, tax and employment, each with its own advisory and disputes teams.' ),
-		'sectors-v2'               => array( 'industry sectors Malaysia, sector legal advice Malaysia, industry lawyers Malaysia', 'Sectors | Industry Legal Expertise in Malaysia | Skrine', 'The industries Skrine advises in Malaysia, from aviation, automotive and fintech to data centres, healthcare, the halal industry and maritime and shipping.' ),
-		'people'                   => array( 'Skrine lawyers, Malaysian lawyers, Skrine partners, lawyers Kuala Lumpur', 'Our People | Partners and Lawyers | Skrine Malaysia', 'Meet Skrine\'s partners, consultants and associates: Malaysian lawyers in Kuala Lumpur advising on corporate, disputes and regulatory matters.' ),
-		'china-desk'               => array( 'China Desk Malaysia, Chinese speaking lawyers Malaysia, Chinese investment in Malaysia, 马来西亚律师事务所, 中国企业投资马来西亚', 'China Desk 中国服务组 | Chinese Investment in Malaysia | Skrine', '' ),
-		'india-desk'               => array( 'India Desk Malaysia, Indian investment in Malaysia, Malaysia India cross-border legal advice', 'India Desk | Malaysia–India Trade and Investment | Skrine', 'Skrine\'s India Desk supports cross-border trade, investment and disputes between Malaysia and India, from our office in Kuala Lumpur.' ),
-		'alerts'                   => array( 'Malaysian legal updates, legal alerts Malaysia, Malaysia law changes', 'Legal Alerts | Malaysian Law Updates | Skrine', 'Legal alerts from Skrine\'s lawyers on new developments in Malaysian law and regulation, from employment and tax to data protection and competition.' ),
-		'publications'             => array( 'Malaysian law publications, Malaysia legal guides, Skrine publications', 'Publications | Malaysia Legal Guides | Skrine', 'Chapters and guides on Malaysian law by Skrine lawyers in international legal publications, by topic and year.' ),
-		'news-events'              => array( 'Skrine news, law firm news Malaysia, legal events Malaysia', 'News & Events | Skrine Malaysia', 'The latest news from Skrine, a Malaysian law firm in Kuala Lumpur, and the upcoming events and seminars our lawyers are speaking at.' ),
-		'careers'                  => array( 'law firm careers Malaysia, legal jobs Kuala Lumpur, chambering Malaysia, pupillage Kuala Lumpur, legal internship Malaysia', 'Careers | Legal Jobs and Chambering in Malaysia | Skrine', 'Join Skrine in Kuala Lumpur: open roles for lawyers, pupils in chambers, attachment students and our office team, and a look at life at the firm.' ),
-		'professional-development' => array( 'CPD Malaysia, legal training Malaysia, Bar Council CPD', 'Professional Development | CPD Legal Talks | Skrine', '' ),
-		'skrine-dragons'           => array( 'Skrine Dragons, dragon boat team Malaysia', 'Skrine Dragons | Dragon Boat Team | Skrine', '' ),
-		'sports-social'            => array( 'life at Skrine, law firm culture Malaysia', 'Sports & Social | Life at Skrine', '' ),
-		'social-responsibility'    => array( 'law firm CSR Malaysia, Skrine for the Greater Good, community initiatives Malaysia', 'Social Responsibility | Skrine for the Greater Good', '' ),
-		'skrine-awards'            => array( 'Skrine Awards, long service awards, staff recognition', 'Skrine Awards | Recognising Our People | Skrine', '' ),
-		'contact'                  => array( 'contact Skrine, law firm Kuala Lumpur, Wisma UOA Damansara', 'Contact Us | Skrine, Kuala Lumpur', '' ),
-		'archive'                  => array( 'Skrine archive, Legal Insights newsletter, COVID-19 legal updates Malaysia', 'Archive | Legal Insights and COVID-19 Updates | Skrine', '' ),
-		'subscribe'                => array( 'Malaysian legal updates by email, subscribe to legal alerts', 'Subscribe to Legal Updates | Skrine', '' ),
+		'home'                     => array( 'law firm Malaysia, Malaysian law firm, lawyers in Kuala Lumpur, full-service law firm, advocates and solicitors Malaysia', 'Skrine | Advocates & Solicitors', 'Skrine is a full-service Malaysian law firm in Kuala Lumpur, founded in 1963. Advocates and solicitors advising on corporate, disputes, IP and more.' ),
+		'our-story'                => array( 'Skrine history, Malaysian law firm since 1963, Skrine values', 'Our Story | Skrine', 'Founded on 1 May 1963, Skrine is a Malaysian law firm guided by one belief: integrity is the cornerstone of the practice of law. Read our story and values.' ),
+		'capabilities-v2'          => array( 'legal services Malaysia, practice areas, corporate lawyers Malaysia, litigation lawyers Malaysia', 'Practice Areas | Skrine', 'Skrine\'s practice areas, from corporate and M&A to arbitration, intellectual property, tax and employment, each with its own advisory and disputes teams.' ),
+		'sectors-v2'               => array( 'industry sectors Malaysia, sector legal advice Malaysia, industry lawyers Malaysia', 'Sectors | Skrine', 'The industries Skrine advises in Malaysia, from aviation, automotive and fintech to data centres, healthcare, the halal industry and maritime and shipping.' ),
+		'people'                   => array( 'Skrine lawyers, Malaysian lawyers, Skrine partners, lawyers Kuala Lumpur', 'People | Skrine', 'Meet Skrine\'s partners, consultants and associates: Malaysian lawyers in Kuala Lumpur advising on corporate, disputes and regulatory matters.' ),
+		'china-desk'               => array( 'China Desk Malaysia, Chinese speaking lawyers Malaysia, Chinese investment in Malaysia, 马来西亚律师事务所, 中国企业投资马来西亚', 'China Desk 中国服务组 | Skrine', '' ),
+		'india-desk'               => array( 'India Desk Malaysia, Indian investment in Malaysia, Malaysia India cross-border legal advice', 'India Desk | Skrine', 'Skrine\'s India Desk supports cross-border trade, investment and disputes between Malaysia and India, from our office in Kuala Lumpur.' ),
+		'alerts'                   => array( 'Malaysian legal updates, legal alerts Malaysia, Malaysia law changes', 'Alerts | Skrine', 'Legal alerts from Skrine\'s lawyers on new developments in Malaysian law and regulation, from employment and tax to data protection and competition.' ),
+		'publications'             => array( 'Malaysian law publications, Malaysia legal guides, Skrine publications', 'Publications | Skrine', 'Chapters and guides on Malaysian law by Skrine lawyers in international legal publications, by topic and year.' ),
+		'news-events'              => array( 'Skrine news, law firm news Malaysia, legal events Malaysia', 'News & Events | Skrine', 'The latest news from Skrine, a Malaysian law firm in Kuala Lumpur, and the upcoming events and seminars our lawyers are speaking at.' ),
+		'careers'                  => array( 'law firm careers Malaysia, legal jobs Kuala Lumpur, chambering Malaysia, pupillage Kuala Lumpur, legal internship Malaysia', 'Careers | Skrine', 'Join Skrine in Kuala Lumpur: open roles for lawyers, pupils in chambers, attachment students and our office team, and a look at life at the firm.' ),
+		'professional-development' => array( 'CPD Malaysia, legal training Malaysia, Bar Council CPD', 'Professional Development | Skrine', '' ),
+		'skrine-dragons'           => array( 'Skrine Dragons, dragon boat team Malaysia', 'Skrine Dragons | Skrine', '' ),
+		'sports-social'            => array( 'life at Skrine, law firm culture Malaysia', 'Sports & Social | Skrine', '' ),
+		'social-responsibility'    => array( 'law firm CSR Malaysia, Skrine for the Greater Good, community initiatives Malaysia', 'Social Responsibility | Skrine', '' ),
+		'skrine-awards'            => array( 'Skrine Awards, long service awards, staff recognition', 'Skrine Awards | Skrine', '' ),
+		'contact'                  => array( 'contact Skrine, law firm Kuala Lumpur, Wisma UOA Damansara', 'Contact | Skrine', '' ),
+		'archive'                  => array( 'Skrine archive, Legal Insights newsletter, COVID-19 legal updates Malaysia', 'Archive | Skrine', '' ),
+		'subscribe'                => array( 'Malaysian legal updates by email, subscribe to legal alerts', 'Subscribe | Skrine', '' ),
 	);
 }
 
@@ -94,6 +94,69 @@ function skrine_seo_sectors() {
 	);
 }
 
+/* the earlier, longer SEO titles (2.7 – 2.8): changed once to the short ones where they are still as filled in */
+function skrine_seo_legacy_titles() {
+	return array(
+		'Skrine | Full-Service Law Firm in Kuala Lumpur, Malaysia',
+		'Our Story | Malaysian Law Firm Since 1963 | Skrine',
+		'Practice Areas | Legal Services in Malaysia | Skrine',
+		'Sectors | Industry Legal Expertise in Malaysia | Skrine',
+		'Our People | Partners and Lawyers | Skrine Malaysia',
+		'China Desk 中国服务组 | Chinese Investment in Malaysia | Skrine',
+		'India Desk | Malaysia–India Trade and Investment | Skrine',
+		'Legal Alerts | Malaysian Law Updates | Skrine',
+		'Publications | Malaysia Legal Guides | Skrine',
+		'News & Events | Skrine Malaysia',
+		'Careers | Legal Jobs and Chambering in Malaysia | Skrine',
+		'Professional Development | CPD Legal Talks | Skrine',
+		'Skrine Dragons | Dragon Boat Team | Skrine',
+		'Sports & Social | Life at Skrine',
+		'Social Responsibility | Skrine for the Greater Good',
+		'Skrine Awards | Recognising Our People | Skrine',
+		'Contact Us | Skrine, Kuala Lumpur',
+		'Archive | Legal Insights and COVID-19 Updates | Skrine',
+		'Subscribe to Legal Updates | Skrine',
+		'Arbitration and ADR Lawyers in Malaysia | Skrine',
+		'Banking and Finance Lawyers in Malaysia | Skrine',
+		'Competition and Antitrust Lawyers in Malaysia | Skrine',
+		'Constitutional and Administrative Law, Malaysia | Skrine',
+		'Construction and Infrastructure Lawyers, Malaysia | Skrine',
+		'Corporate and Commercial Lawyers in Malaysia | Skrine',
+		'Employment Lawyers in Malaysia | Skrine',
+		'ESG Lawyers in Malaysia | Skrine',
+		'Family Lawyers in Malaysia | Skrine',
+		'Foreign Investment and Business Set-Up in Malaysia | Skrine',
+		'Fraud and Asset Recovery Lawyers, Malaysia | Skrine',
+		'Insurance and Reinsurance Lawyers, Malaysia | Skrine',
+		'International Trade Lawyers in Malaysia | Skrine',
+		'Intellectual Property Lawyers in Malaysia | Skrine',
+		'Investigations Lawyers in Malaysia | Skrine',
+		'Mergers and Acquisitions Lawyers in Malaysia | Skrine',
+		'Oil, Gas and Energy Lawyers in Malaysia | Skrine',
+		'Privacy and Data Protection Lawyers, Malaysia | Skrine',
+		'Professional Liability and Indemnity, Malaysia | Skrine',
+		'Real Estate Lawyers in Malaysia | Skrine',
+		'White-Collar Defence and Regulatory Compliance | Skrine',
+		'Restructuring and Insolvency Lawyers, Malaysia | Skrine',
+		'Tax Lawyers in Malaysia | Skrine',
+		'Technology, Media and Telecoms Lawyers, Malaysia | Skrine',
+		'Dispute Resolution and Litigation Lawyers, Malaysia | Skrine',
+		'Civil Litigation Lawyers in Malaysia | Skrine',
+		'Commercial Litigation Lawyers in Malaysia | Skrine',
+		'Automotive Sector Lawyers in Malaysia | Skrine',
+		'Aviation Lawyers in Malaysia | Skrine',
+		'Consumer Products Lawyers in Malaysia | Skrine',
+		'Data Centres and Digital Infrastructure, Malaysia | Skrine',
+		'Education Sector Lawyers in Malaysia | Skrine',
+		'Fintech Lawyers in Malaysia | Skrine',
+		'Halal Industry Lawyers in Malaysia | Skrine',
+		'Hospitality and Tourism Lawyers in Malaysia | Skrine',
+		'Industrials and Manufacturing Lawyers, Malaysia | Skrine',
+		'Life Sciences and Healthcare Lawyers, Malaysia | Skrine',
+		'Maritime and Shipping Lawyers in Malaysia | Skrine',
+	);
+}
+
 /* ---------- helpers ---------- */
 
 // a description of at most $max characters, cut at a word
@@ -108,10 +171,14 @@ function skrine_seo_trim( $s, $max = 160 ) {
 }
 
 // "<title> Lawyers in Malaysia | Skrine" when it fits in 60 characters, else "<title> | Skrine"
-function skrine_seo_auto_title( $title, $what = 'Lawyers in Malaysia' ) {
-	$t = html_entity_decode( $title, ENT_QUOTES, 'UTF-8' );
-	$long = $t . ' ' . $what . ' | Skrine';
-	return mb_strlen( $long ) <= 60 ? $long : $t . ' | Skrine';
+// function skrine_seo_auto_title( $title, $what = 'Lawyers in Malaysia' ) {
+// 	$t = html_entity_decode( $title, ENT_QUOTES, 'UTF-8' );
+// 	$long = $t . ' ' . $what . ' | Skrine';
+// 	return mb_strlen( $long ) <= 60 ? $long : $t . ' | Skrine';
+// }
+// (kept short: "<title> | Skrine"; the keywords stay in the description and the focus keywords)
+function skrine_seo_auto_title( $title, $what = '' ) {
+	return html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ) . ' | Skrine';
 }
 
 // the topic keyword for a practice area / disputes page / sector key ("area:employment" → "employment law Malaysia")
@@ -140,7 +207,8 @@ function skrine_seo_plan_for( $post ) {
 		case 'skrine_practice':
 			$map = skrine_seo_practices();
 			if ( isset( $map[ $slug ] ) ) {
-				return array( $map[ $slug ][0], $map[ $slug ][1], '' );
+				// return array( $map[ $slug ][0], $map[ $slug ][1], '' );
+				return array( $map[ $slug ][0], skrine_seo_auto_title( $post->post_title ), '' );
 			}
 			$t = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
 			return array( $t . ' lawyers Malaysia, ' . $t . ' Malaysia', skrine_seo_auto_title( $t ), '' );
@@ -148,7 +216,8 @@ function skrine_seo_plan_for( $post ) {
 		case 'skrine_sector':
 			$map = skrine_seo_sectors();
 			if ( isset( $map[ $slug ] ) ) {
-				return array( $map[ $slug ][0], $map[ $slug ][1], '' );
+				// return array( $map[ $slug ][0], $map[ $slug ][1], '' );
+				return array( $map[ $slug ][0], skrine_seo_auto_title( $post->post_title ), '' );
 			}
 			$t = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
 			return array( $t . ' lawyers Malaysia, ' . $t . ' legal advice Malaysia', skrine_seo_auto_title( $t ), '' );
@@ -161,7 +230,7 @@ function skrine_seo_plan_for( $post ) {
 				return null;
 			}
 			$n = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
-			return array( $n . ', ' . $n . ' Skrine, ' . $n . ' lawyer', $n . ' | ' . $roles[ $group ] . ' | Skrine', '' );
+			return array( $n . ', ' . $n . ' Skrine, ' . $n . ' lawyer', $n . ' | Skrine', '' );   // was: $n . ' | ' . $roles[ $group ] . ' | Skrine'
 
 		case 'skrine_alert':
 			// the alert's practice areas, as topics ("employment law Malaysia"); none chosen: leave it to the writer
@@ -219,6 +288,27 @@ function skrine_seo_fill_all( $replace = false ) {
 /* ---------- when it runs ---------- */
 
 // at the end of Skrine → Import: see skrine_import_run() in inc/importer.php
+
+// once: the long titles filled in earlier become the short ones (a title typed by hand is kept)
+add_action( 'admin_init', function () {
+	if ( get_option( 'skrine_seo_short_titles' ) ) {
+		return;
+	}
+	$old = array_flip( skrine_seo_legacy_titles() );
+	foreach ( skrine_seo_types() as $type ) {
+		foreach ( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true ) ) as $p ) {
+			$now = (string) get_post_meta( $p->ID, 'rank_math_title', true );
+			if ( '' === $now || ! ( isset( $old[ $now ] ) || preg_match( '/ (Lawyers in Malaysia|\| Partner|\| Consultant) \| Skrine$/u', $now ) ) ) {
+				continue;
+			}
+			$plan = skrine_seo_plan_for( $p );
+			if ( $plan && '' !== $plan[1] ) {
+				update_post_meta( $p->ID, 'rank_math_title', wp_slash( $plan[1] ) );
+			}
+		}
+	}
+	update_option( 'skrine_seo_short_titles', 1 );
+} );
 
 // a new or edited practice area, sector, profile, alert or job: fill its empty boxes
 // (after Rank Math has saved its own box, so anything typed there wins)

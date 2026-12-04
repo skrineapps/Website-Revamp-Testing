@@ -102,7 +102,8 @@ function skrine_news_schema() {
 		return null;
 	}
 	list( $post, $d ) = $a;
-	$url   = home_url( 'news.html?n=' . $d['slug'] );
+	// $url   = home_url( 'news.html?n=' . $d['slug'] );
+	$url   = skrine_pretty_url( home_url( 'news.html?n=' . $d['slug'] ) ); // the clean address (inc/pretty-urls.php)
 	$skrine = defined( 'RANK_MATH_VERSION' ) ? array( '@id' => home_url( '/#organization' ) ) : array(
 		'@type' => 'Organization',
 		'name'  => 'Skrine',

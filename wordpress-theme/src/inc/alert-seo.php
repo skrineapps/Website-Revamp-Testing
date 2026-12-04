@@ -97,7 +97,8 @@ function skrine_alert_schema() {
 		return null;
 	}
 	list( $post, $d ) = $a;
-	$url    = home_url( 'alert.html?a=' . $d['slug'] );
+	// $url    = home_url( 'alert.html?a=' . $d['slug'] );
+	$url    = skrine_pretty_url( home_url( 'alert.html?a=' . $d['slug'] ) ); // the clean address (inc/pretty-urls.php)
 	$schema = array(
 		'@type'            => 'Article',
 		'@id'              => $url . '#article',

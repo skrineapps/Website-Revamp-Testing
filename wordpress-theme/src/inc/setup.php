@@ -16,9 +16,26 @@ function skrine_activate() {
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $home_id );
 
+	// foreach ( skrine_pages() as $slug => $title ) {
+	// 	if ( ! get_page_by_path( $slug ) ) {
+	// 		wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_type' => 'page', 'post_status' => 'publish' ) );
+	// 	}
+	// }
+	// (a draft, private or binned page with the same address, e.g. left from the old site, used to block the
+	// design page: it is published again instead)
 	foreach ( skrine_pages() as $slug => $title ) {
-		if ( ! get_page_by_path( $slug ) ) {
+		$found = get_posts( array( 'post_type' => 'page', 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ), 'post_parent' => 0, 'numberposts' => 1, 'suppress_filters' => true ) );
+		if ( ! $found ) {
+			// a binned page's address gets "__trashed" added
+			$found = get_posts( array( 'post_type' => 'page', 'name' => $slug . '__trashed', 'post_status' => 'trash', 'post_parent' => 0, 'numberposts' => 1, 'suppress_filters' => true ) );
+		}
+		if ( ! $found ) {
 			wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_type' => 'page', 'post_status' => 'publish' ) );
+		} elseif ( 'publish' !== $found[0]->post_status ) {
+			if ( 'trash' === $found[0]->post_status ) {
+				wp_untrash_post( $found[0]->ID );
+			}
+			wp_update_post( array( 'ID' => $found[0]->ID, 'post_name' => $slug, 'post_status' => 'publish' ) );
 		}
 	}
 

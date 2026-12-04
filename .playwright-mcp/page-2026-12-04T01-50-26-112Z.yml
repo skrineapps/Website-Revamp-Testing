@@ -1,0 +1,1311 @@
+- generic [active] [ref=f11e1]:
+  - banner [ref=f11e2]:
+    - generic [ref=f11e3]:
+      - link "Skrine home" [ref=f11e4] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/
+        - img "Skrine Advocates & Solicitors" [ref=f11e5]
+      - navigation "Primary" [ref=f11e6]:
+        - list [ref=f11e7]:
+          - listitem [ref=f11e8]:
+            - link "People" [ref=f11e9] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people.html
+          - listitem [ref=f11e10]:
+            - button "Services" [ref=f11e11] [cursor=pointer]:
+              - text: Services
+              - generic [aria-hidden] [ref=f11e12]: 
+          - listitem [ref=f11e13]:
+            - button "Insights" [ref=f11e14] [cursor=pointer]:
+              - text: Insights
+              - generic [aria-hidden] [ref=f11e15]: 
+          - listitem [ref=f11e16]:
+            - link "Career" [ref=f11e17] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/careers.html
+          - listitem [ref=f11e18]:
+            - link "Contact" [ref=f11e19] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/contact.html
+      - button "Search" [ref=f11e20] [cursor=pointer]:
+        - generic [ref=f11e21]: 
+    - search:
+      - combobox "Search the site" [ref=f11e22]
+      - button "Submit search":
+        - generic [ref=f11e23] [cursor=pointer]: 
+  - main [ref=f11e24]:
+    - generic [ref=f11e25]:
+      - paragraph [ref=f11e26]: Insights
+      - heading "Alerts" [level=1] [ref=f11e27]
+      - paragraph [ref=f11e28]: Timely updates from our practice teams on legal and regulatory developments in Malaysia — what changed, and what it means for your business.
+    - region "Latest" [ref=f11e29]:
+      - generic [ref=f11e30]:
+        - heading "Latest" [level=2] [ref=f11e31]
+        - link "Browse by month" [ref=f11e32] [cursor=pointer]:
+          - /url: "#archive"
+          - text: Browse by month
+          - generic [aria-hidden] [ref=f11e33]: 
+      - generic [ref=f11e34]:
+        - link "Newest 3 December 2026 Restructuring & Insolvency Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees In Alliance Investment Bank Malaysia Berhad v Gula Perak Bhd (In Liquidation) & Other Appeals [2026] MLRAU 147, the Court of Appeal (comprising Ravinthran N Paramaguru, Faizah Jamaludin and Evrol Mariette Peters JJCA) set aside a… By Brenda Chan Read alert" [ref=f11e35] [cursor=pointer]:
+          - /url: alert.html?a=court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-g
+          - generic [ref=f11e37]:
+            - generic [ref=f11e38]:
+              - generic [ref=f11e39]: Newest
+              - time [ref=f11e40]: 3 December 2026
+            - paragraph [ref=f11e41]:
+              - generic [ref=f11e42]: Restructuring & Insolvency
+            - heading "Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees" [level=3] [ref=f11e43]
+            - paragraph [ref=f11e44]: In Alliance Investment Bank Malaysia Berhad v Gula Perak Bhd (In Liquidation) & Other Appeals [2026] MLRAU 147, the Court of Appeal (comprising Ravinthran N Paramaguru, Faizah Jamaludin and Evrol Mariette Peters JJCA) set aside a…
+            - generic [ref=f11e45]:
+              - generic [ref=f11e46]: By Brenda Chan
+              - generic [ref=f11e47]:
+                - text: Read alert
+                - generic [aria-hidden] [ref=f11e48]: 
+        - link "3 December 2026 Corporate & M&A Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund Read alert" [ref=f11e49] [cursor=pointer]:
+          - /url: alert.html?a=inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-go
+          - generic [ref=f11e51]:
+            - time [ref=f11e53]: 3 December 2026
+            - paragraph [ref=f11e54]:
+              - generic [ref=f11e55]: Corporate & M&A
+            - heading "Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund" [level=3] [ref=f11e56]
+            - generic [ref=f11e58]:
+              - text: Read alert
+              - generic [aria-hidden] [ref=f11e59]: 
+        - link "2 December 2026 TMT & Intellectual Property Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute Read alert" [ref=f11e60] [cursor=pointer]:
+          - /url: alert.html?a=buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dis
+          - generic [ref=f11e62]:
+            - time [ref=f11e64]: 2 December 2026
+            - paragraph [ref=f11e65]:
+              - generic [ref=f11e66]: TMT & Intellectual Property
+            - heading "Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute" [level=3] [ref=f11e67]
+            - generic [ref=f11e69]:
+              - text: Read alert
+              - generic [aria-hidden] [ref=f11e70]: 
+        - link "1 December 2026 Competition & Trade Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026 Read alert" [ref=f11e71] [cursor=pointer]:
+          - /url: alert.html?a=competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enf
+          - generic [ref=f11e73]:
+            - time [ref=f11e75]: 1 December 2026
+            - paragraph [ref=f11e76]:
+              - generic [ref=f11e77]: Competition & Trade
+            - heading "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026" [level=3] [ref=f11e78]
+            - generic [ref=f11e80]:
+              - text: Read alert
+              - generic [aria-hidden] [ref=f11e81]: 
+    - generic [ref=f11e82]:
+      - generic [ref=f11e83]:
+        - generic [aria-hidden] [ref=f11e84]: 
+        - searchbox "Search alerts by title, topic or author" [ref=f11e85]
+      - 'button "Topic: All topics" [ref=f11e87] [cursor=pointer]':
+        - generic [aria-hidden] [ref=f11e88]: 
+        - generic [ref=f11e89]: "Topic:"
+        - strong [ref=f11e90]: All topics
+        - generic [aria-hidden] [ref=f11e91]: 
+      - text: 
+      - paragraph [ref=f11e92]: 111 alerts
+    - generic [ref=f11e94]:
+      - generic [ref=f11e95]:
+        - generic [ref=f11e96]:
+          - generic [ref=f11e97]:
+            - heading "December 2026" [level=2] [ref=f11e98]:
+              - generic [ref=f11e99]: December
+              - generic [ref=f11e100]: "2026"
+            - generic [ref=f11e101]: 5 alerts
+          - generic [ref=f11e102]:
+            - link "03 Dec Restructuring & Insolvency Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees By Brenda Chan" [ref=f11e103] [cursor=pointer]:
+              - /url: alert.html?a=court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-g
+              - time [ref=f11e104]:
+                - generic [ref=f11e105]: "03"
+                - generic [ref=f11e106]: Dec
+              - generic [ref=f11e107]:
+                - paragraph [ref=f11e108]:
+                  - generic [ref=f11e109]: Restructuring & Insolvency
+                - heading "Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees" [level=4] [ref=f11e110]
+                - paragraph [ref=f11e111]: By Brenda Chan
+              - generic [aria-hidden] [ref=f11e113]: 
+            - link "03 Dec Corporate & M&A Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund By Faith Chan" [ref=f11e114] [cursor=pointer]:
+              - /url: alert.html?a=inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-go
+              - time [ref=f11e115]:
+                - generic [ref=f11e116]: "03"
+                - generic [ref=f11e117]: Dec
+              - generic [ref=f11e118]:
+                - paragraph [ref=f11e119]:
+                  - generic [ref=f11e120]: Corporate & M&A
+                - heading "Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund" [level=4] [ref=f11e121]
+                - paragraph [ref=f11e122]: By Faith Chan
+              - generic [aria-hidden] [ref=f11e124]: 
+            - link "02 Dec TMT & Intellectual Property Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute By Valerie Chung Shu En" [ref=f11e125] [cursor=pointer]:
+              - /url: alert.html?a=buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dis
+              - time [ref=f11e126]:
+                - generic [ref=f11e127]: "02"
+                - generic [ref=f11e128]: Dec
+              - generic [ref=f11e129]:
+                - paragraph [ref=f11e130]:
+                  - generic [ref=f11e131]: TMT & Intellectual Property
+                - heading "Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute" [level=4] [ref=f11e132]
+                - paragraph [ref=f11e133]: By Valerie Chung Shu En
+              - generic [aria-hidden] [ref=f11e135]: 
+            - link "01 Dec Competition & Trade Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026 By Tan Shi Wen and Lee Li Zhu" [ref=f11e136] [cursor=pointer]:
+              - /url: alert.html?a=competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enf
+              - time [ref=f11e137]:
+                - generic [ref=f11e138]: "01"
+                - generic [ref=f11e139]: Dec
+              - generic [ref=f11e140]:
+                - paragraph [ref=f11e141]:
+                  - generic [ref=f11e142]: Competition & Trade
+                - heading "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026" [level=4] [ref=f11e143]
+                - paragraph [ref=f11e144]: By Tan Shi Wen and Lee Li Zhu
+              - generic [aria-hidden] [ref=f11e146]: 
+            - 'link "01 Dec TMT & Intellectual Property Trouble Brewing: Geographical Indications in Malaysia By Anna Tan Ling Er" [ref=f11e147] [cursor=pointer]':
+              - /url: alert.html?a=trouble-brewing-geographical-indications-in-malaysia
+              - time [ref=f11e148]:
+                - generic [ref=f11e149]: "01"
+                - generic [ref=f11e150]: Dec
+              - generic [ref=f11e151]:
+                - paragraph [ref=f11e152]:
+                  - generic [ref=f11e153]: TMT & Intellectual Property
+                - 'heading "Trouble Brewing: Geographical Indications in Malaysia" [level=4] [ref=f11e154]'
+                - paragraph [ref=f11e155]: By Anna Tan Ling Er
+              - generic [aria-hidden] [ref=f11e157]: 
+        - generic [ref=f11e158]:
+          - generic [ref=f11e159]:
+            - heading "November 2026" [level=2] [ref=f11e160]:
+              - generic [ref=f11e161]: November
+              - generic [ref=f11e162]: "2026"
+            - generic [ref=f11e163]: 18 alerts
+          - generic [ref=f11e164]:
+            - 'link "30 Nov Corporate & M&A Malaysia CCUS Roadmap 2050: What the Roadmap Means for Industry By Fariz Abdul Aziz and Samson Kong" [ref=f11e165] [cursor=pointer]':
+              - /url: alert.html?a=malaysia-ccus-roadmap-2050-what-the-roadmap-means-for-industry
+              - time [ref=f11e166]:
+                - generic [ref=f11e167]: "30"
+                - generic [ref=f11e168]: Nov
+              - generic [ref=f11e169]:
+                - paragraph [ref=f11e170]:
+                  - generic [ref=f11e171]: Corporate & M&A
+                - 'heading "Malaysia CCUS Roadmap 2050: What the Roadmap Means for Industry" [level=4] [ref=f11e172]'
+                - paragraph [ref=f11e173]: By Fariz Abdul Aziz and Samson Kong
+              - generic [aria-hidden] [ref=f11e175]: 
+            - link "30 Nov Corporate & M&A High Court considers the right to hold hybrid meetings under section 327(1) of the Companies Act 2016 By To' Puan Janet Looi and Pravinan Lai" [ref=f11e176] [cursor=pointer]:
+              - /url: alert.html?a=high-court-considers-the-right-to-hold-hybrid-meetings-under-section-327-1-of-th
+              - time [ref=f11e177]:
+                - generic [ref=f11e178]: "30"
+                - generic [ref=f11e179]: Nov
+              - generic [ref=f11e180]:
+                - paragraph [ref=f11e181]:
+                  - generic [ref=f11e182]: Corporate & M&A
+                - heading "High Court considers the right to hold hybrid meetings under section 327(1) of the Companies Act 2016" [level=4] [ref=f11e183]
+                - paragraph [ref=f11e184]: By To' Puan Janet Looi and Pravinan Lai
+              - generic [aria-hidden] [ref=f11e186]: 
+            - 'link "25 Nov Corporate & M&A Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31 By Sarah Aida binti Mohammad Ali" [ref=f11e187] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e188]:
+                - generic [ref=f11e189]: "25"
+                - generic [ref=f11e190]: Nov
+              - generic [ref=f11e191]:
+                - paragraph [ref=f11e192]:
+                  - generic [ref=f11e193]: Corporate & M&A
+                - 'heading "Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31" [level=4] [ref=f11e194]'
+                - paragraph [ref=f11e195]: By Sarah Aida binti Mohammad Ali
+              - generic [aria-hidden] [ref=f11e197]: 
+            - link "25 Nov Banking & Finance Bank Negara issues Policy Document on Open Finance By Lee Ai Hsian and Chong Zhi Shin" [ref=f11e198] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e199]:
+                - generic [ref=f11e200]: "25"
+                - generic [ref=f11e201]: Nov
+              - generic [ref=f11e202]:
+                - paragraph [ref=f11e203]:
+                  - generic [ref=f11e204]: Banking & Finance
+                - heading "Bank Negara issues Policy Document on Open Finance" [level=4] [ref=f11e205]
+                - paragraph [ref=f11e206]: By Lee Ai Hsian and Chong Zhi Shin
+              - generic [aria-hidden] [ref=f11e208]: 
+            - 'link "24 Nov Dispute Resolution Valuation Differences Do Not Establish Negligence: Court of Appeal Dismisses Bank’s Claim Against Panel Valuers By Kelly Ho" [ref=f11e209] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e210]:
+                - generic [ref=f11e211]: "24"
+                - generic [ref=f11e212]: Nov
+              - generic [ref=f11e213]:
+                - paragraph [ref=f11e214]:
+                  - generic [ref=f11e215]: Dispute Resolution
+                - 'heading "Valuation Differences Do Not Establish Negligence: Court of Appeal Dismisses Bank’s Claim Against Panel Valuers" [level=4] [ref=f11e216]'
+                - paragraph [ref=f11e217]: By Kelly Ho
+              - generic [aria-hidden] [ref=f11e219]: 
+            - 'link "20 Nov United States Tightens Export Controls on Advanced Semiconductors: Implications for Malaysia’s Data Centre Industry" [ref=f11e220] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e221]:
+                - generic [ref=f11e222]: "20"
+                - generic [ref=f11e223]: Nov
+              - 'heading "United States Tightens Export Controls on Advanced Semiconductors: Implications for Malaysia’s Data Centre Industry" [level=4] [ref=f11e225]'
+              - generic [aria-hidden] [ref=f11e227]: 
+            - link "19 Nov Court of Appeal Upholds Competition Appeal Tribunal’s Decision to Set Aside RM173.65 Million in Penalties Imposed by MyCC" [ref=f11e228] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e229]:
+                - generic [ref=f11e230]: "19"
+                - generic [ref=f11e231]: Nov
+              - heading "Court of Appeal Upholds Competition Appeal Tribunal’s Decision to Set Aside RM173.65 Million in Penalties Imposed by MyCC" [level=4] [ref=f11e233]
+              - generic [aria-hidden] [ref=f11e235]: 
+            - 'link "18 Nov Banking & Finance Court of Appeal: Whole Turnover Agreement does not contravene the Moneylenders Act 1951 By Claudia Cheah and Lee Ai Hsian" [ref=f11e236] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e237]:
+                - generic [ref=f11e238]: "18"
+                - generic [ref=f11e239]: Nov
+              - generic [ref=f11e240]:
+                - paragraph [ref=f11e241]:
+                  - generic [ref=f11e242]: Banking & Finance
+                - 'heading "Court of Appeal: Whole Turnover Agreement does not contravene the Moneylenders Act 1951" [level=4] [ref=f11e243]'
+                - paragraph [ref=f11e244]: By Claudia Cheah and Lee Ai Hsian
+              - generic [aria-hidden] [ref=f11e246]: 
+            - link "17 Nov Dispute Resolution Court of Appeal Affirms the Burden to Dispel Suspicious Circumstances Surrounding a Will By Wong Shun Yong" [ref=f11e247] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e248]:
+                - generic [ref=f11e249]: "17"
+                - generic [ref=f11e250]: Nov
+              - generic [ref=f11e251]:
+                - paragraph [ref=f11e252]:
+                  - generic [ref=f11e253]: Dispute Resolution
+                - heading "Court of Appeal Affirms the Burden to Dispel Suspicious Circumstances Surrounding a Will" [level=4] [ref=f11e254]
+                - paragraph [ref=f11e255]: By Wong Shun Yong
+              - generic [aria-hidden] [ref=f11e257]: 
+            - 'link "16 Nov Court of Appeal: Federal Court’s Decision in Wiramuda is Retrospective By Kok Chee Kheong and Karen Tan" [ref=f11e258] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e259]:
+                - generic [ref=f11e260]: "16"
+                - generic [ref=f11e261]: Nov
+              - generic [ref=f11e262]:
+                - 'heading "Court of Appeal: Federal Court’s Decision in Wiramuda is Retrospective" [level=4] [ref=f11e263]'
+                - paragraph [ref=f11e264]: By Kok Chee Kheong and Karen Tan
+              - generic [aria-hidden] [ref=f11e266]: 
+            - link "11 Nov Corporate & M&A Principal Hub Tax Incentives Rules Amended to Remove Distinction between New Companies (Update) By Siti Ayenaa Binti Mohd Anis" [ref=f11e267] [cursor=pointer]:
+              - /url: alert.html?a=principal-hub-tax-incentives-rules-amended-to-remove-distinction-between-new-com
+              - time [ref=f11e268]:
+                - generic [ref=f11e269]: "11"
+                - generic [ref=f11e270]: Nov
+              - generic [ref=f11e271]:
+                - paragraph [ref=f11e272]:
+                  - generic [ref=f11e273]: Corporate & M&A
+                - heading "Principal Hub Tax Incentives Rules Amended to Remove Distinction between New Companies (Update)" [level=4] [ref=f11e274]
+                - paragraph [ref=f11e275]: By Siti Ayenaa Binti Mohd Anis
+              - generic [aria-hidden] [ref=f11e277]: 
+            - link "06 Nov Transaction News Skrine advises TotalEnergies on its acquisition of a 30% operated interest in the Lang Lebah and B14 gas fields offshore Sarawak" [ref=f11e278] [cursor=pointer]:
+              - /url: alert.html?a=skrine-advises-totalenergies-on-its-acquisition-of-a-30-operated-interest-in-the
+              - time [ref=f11e279]:
+                - generic [ref=f11e280]: "06"
+                - generic [ref=f11e281]: Nov
+              - generic [ref=f11e282]:
+                - paragraph [ref=f11e283]:
+                  - generic [ref=f11e284]: Transaction News
+                - heading "Skrine advises TotalEnergies on its acquisition of a 30% operated interest in the Lang Lebah and B14 gas fields offshore Sarawak" [level=4] [ref=f11e285]
+              - generic [aria-hidden] [ref=f11e287]: 
+            - link "06 Nov Employment Law Update Starting Basic Salary Guidelines to be Introduced from June 2027 By Foo Siew Li and Hannis Fakhrina" [ref=f11e288] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e289]:
+                - generic [ref=f11e290]: "06"
+                - generic [ref=f11e291]: Nov
+              - generic [ref=f11e292]:
+                - paragraph [ref=f11e293]:
+                  - generic [ref=f11e294]: Employment Law Update
+                - heading "Starting Basic Salary Guidelines to be Introduced from June 2027" [level=4] [ref=f11e295]
+                - paragraph [ref=f11e296]: By Foo Siew Li and Hannis Fakhrina
+              - generic [aria-hidden] [ref=f11e298]: 
+            - link "05 Nov Regulatory & Compliance 2026 Updates to Malaysia’s Food Laws and Regulations By Melissa Long" [ref=f11e299] [cursor=pointer]:
+              - /url: alert.html?a=2026-updates-to-malaysias-food-laws-and-regulations
+              - time [ref=f11e300]:
+                - generic [ref=f11e301]: "05"
+                - generic [ref=f11e302]: Nov
+              - generic [ref=f11e303]:
+                - paragraph [ref=f11e304]:
+                  - generic [ref=f11e305]: Regulatory & Compliance
+                - heading "2026 Updates to Malaysia’s Food Laws and Regulations" [level=4] [ref=f11e306]
+                - paragraph [ref=f11e307]: By Melissa Long
+              - generic [aria-hidden] [ref=f11e309]: 
+            - 'link "04 Nov Maritime & Shipping Misdelivery of Cargo: When does a Release Instruction become Conversion? By Nurul Syafinas binti Ibrahim" [ref=f11e310] [cursor=pointer]':
+              - /url: alert.html?a=misdelivery-of-cargo-when-does-a-release-instruction-become-conversion
+              - time [ref=f11e311]:
+                - generic [ref=f11e312]: "04"
+                - generic [ref=f11e313]: Nov
+              - generic [ref=f11e314]:
+                - paragraph [ref=f11e315]:
+                  - generic [ref=f11e316]: Maritime & Shipping
+                - 'heading "Misdelivery of Cargo: When does a Release Instruction become Conversion?" [level=4] [ref=f11e317]'
+                - paragraph [ref=f11e318]: By Nurul Syafinas binti Ibrahim
+              - generic [aria-hidden] [ref=f11e320]: 
+            - link "03 Nov Transaction News AME Elite enters into joint venture with UEM Sunrise for RM4 billion industrial development in Gerbang Nusajaya, Johor-Singapore Special Economic Zone" [ref=f11e321] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e322]:
+                - generic [ref=f11e323]: "03"
+                - generic [ref=f11e324]: Nov
+              - generic [ref=f11e325]:
+                - paragraph [ref=f11e326]:
+                  - generic [ref=f11e327]: Transaction News
+                - heading "AME Elite enters into joint venture with UEM Sunrise for RM4 billion industrial development in Gerbang Nusajaya, Johor-Singapore Special Economic Zone" [level=4] [ref=f11e328]
+              - generic [aria-hidden] [ref=f11e330]: 
+            - link "03 Nov Corporate & M&A New Directions and revised Guidelines on Company Names issued By Tan Wei Liang and Faith Chan" [ref=f11e331] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e332]:
+                - generic [ref=f11e333]: "03"
+                - generic [ref=f11e334]: Nov
+              - generic [ref=f11e335]:
+                - paragraph [ref=f11e336]:
+                  - generic [ref=f11e337]: Corporate & M&A
+                - heading "New Directions and revised Guidelines on Company Names issued" [level=4] [ref=f11e338]
+                - paragraph [ref=f11e339]: By Tan Wei Liang and Faith Chan
+              - generic [aria-hidden] [ref=f11e341]: 
+            - link "02 Nov Tax Rules for Tax Deduction of Expenses for Renovation of Office Premises to Residential House Gazetted By Sheba Gumis" [ref=f11e342] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e343]:
+                - generic [ref=f11e344]: "02"
+                - generic [ref=f11e345]: Nov
+              - generic [ref=f11e346]:
+                - paragraph [ref=f11e347]:
+                  - generic [ref=f11e348]: Tax
+                - heading "Rules for Tax Deduction of Expenses for Renovation of Office Premises to Residential House Gazetted" [level=4] [ref=f11e349]
+                - paragraph [ref=f11e350]: By Sheba Gumis
+              - generic [aria-hidden] [ref=f11e352]: 
+        - generic [ref=f11e353]:
+          - generic [ref=f11e354]:
+            - heading "October 2026" [level=2] [ref=f11e355]:
+              - generic [ref=f11e356]: October
+              - generic [ref=f11e357]: "2026"
+            - generic [ref=f11e358]: 22 alerts
+          - generic [ref=f11e359]:
+            - link "30 Oct Banking & Finance Bank Negara Malaysia issues Revised Policy Document on Framework on Electronic Trading Platforms By Lee Ai Hsian and Javene Fan" [ref=f11e360] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e361]:
+                - generic [ref=f11e362]: "30"
+                - generic [ref=f11e363]: Oct
+              - generic [ref=f11e364]:
+                - paragraph [ref=f11e365]:
+                  - generic [ref=f11e366]: Banking & Finance
+                - heading "Bank Negara Malaysia issues Revised Policy Document on Framework on Electronic Trading Platforms" [level=4] [ref=f11e367]
+                - paragraph [ref=f11e368]: By Lee Ai Hsian and Javene Fan
+              - generic [aria-hidden] [ref=f11e370]: 
+            - link "29 Oct Real Estate Court of Appeal Clarifies Distinction Between Late Delivery and Defective Delivery of Vacant Possession By Lee Ai Hsian, Javene Fan Pooi Ling and Chong Zhi Shin" [ref=f11e371] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e372]:
+                - generic [ref=f11e373]: "29"
+                - generic [ref=f11e374]: Oct
+              - generic [ref=f11e375]:
+                - paragraph [ref=f11e376]:
+                  - generic [ref=f11e377]: Real Estate
+                - heading "Court of Appeal Clarifies Distinction Between Late Delivery and Defective Delivery of Vacant Possession" [level=4] [ref=f11e378]
+                - paragraph [ref=f11e379]: By Lee Ai Hsian, Javene Fan Pooi Ling and Chong Zhi Shin
+              - generic [aria-hidden] [ref=f11e381]: 
+            - 'link "28 Oct Dispute Resolution First Move or Final Outcome: Does a Winding-Up Order Preserve an Overturned Adjudication Decision? By Nimalan Devaraja and Tatvaruban Subramaniam" [ref=f11e382] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e383]:
+                - generic [ref=f11e384]: "28"
+                - generic [ref=f11e385]: Oct
+              - generic [ref=f11e386]:
+                - paragraph [ref=f11e387]:
+                  - generic [ref=f11e388]: Dispute Resolution
+                - 'heading "First Move or Final Outcome: Does a Winding-Up Order Preserve an Overturned Adjudication Decision?" [level=4] [ref=f11e389]'
+                - paragraph [ref=f11e390]: By Nimalan Devaraja and Tatvaruban Subramaniam
+              - generic [aria-hidden] [ref=f11e392]: 
+            - 'link "27 Oct Common Property is Not for Sale: The Court of Appeal in Leadmont Properties and the Limits of a Financier’s Protection" [ref=f11e393] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e394]:
+                - generic [ref=f11e395]: "27"
+                - generic [ref=f11e396]: Oct
+              - 'heading "Common Property is Not for Sale: The Court of Appeal in Leadmont Properties and the Limits of a Financier’s Protection" [level=4] [ref=f11e398]'
+              - generic [aria-hidden] [ref=f11e400]: 
+            - link "26 Oct Tax Income Tax Exemption for Foreign Sourced Dividends Brought into Malaysia Extended By Sheba Gumis" [ref=f11e401] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e402]:
+                - generic [ref=f11e403]: "26"
+                - generic [ref=f11e404]: Oct
+              - generic [ref=f11e405]:
+                - paragraph [ref=f11e406]:
+                  - generic [ref=f11e407]: Tax
+                - heading "Income Tax Exemption for Foreign Sourced Dividends Brought into Malaysia Extended" [level=4] [ref=f11e408]
+                - paragraph [ref=f11e409]: By Sheba Gumis
+              - generic [aria-hidden] [ref=f11e411]: 
+            - 'link "26 Oct Corporate & M&A Court of Appeal: Absence of contemporaneous attestation of share transfer form invalidates share transfer By Kok Chee Kheong and Francine Ariel Paul" [ref=f11e412] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e413]:
+                - generic [ref=f11e414]: "26"
+                - generic [ref=f11e415]: Oct
+              - generic [ref=f11e416]:
+                - paragraph [ref=f11e417]:
+                  - generic [ref=f11e418]: Corporate & M&A
+                - 'heading "Court of Appeal: Absence of contemporaneous attestation of share transfer form invalidates share transfer" [level=4] [ref=f11e419]'
+                - paragraph [ref=f11e420]: By Kok Chee Kheong and Francine Ariel Paul
+              - generic [aria-hidden] [ref=f11e422]: 
+            - link "23 Oct Corporate & M&A Snapshots of the 2027 Malaysian Budget By Tan Wei Liang and Chong Cai Yi" [ref=f11e423] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e424]:
+                - generic [ref=f11e425]: "23"
+                - generic [ref=f11e426]: Oct
+              - generic [ref=f11e427]:
+                - paragraph [ref=f11e428]:
+                  - generic [ref=f11e429]: Corporate & M&A
+                - heading "Snapshots of the 2027 Malaysian Budget" [level=4] [ref=f11e430]
+                - paragraph [ref=f11e431]: By Tan Wei Liang and Chong Cai Yi
+              - generic [aria-hidden] [ref=f11e433]: 
+            - link "23 Oct Competition & Trade Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 Gazetted - Update By Lee Li Zhu" [ref=f11e434] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e435]:
+                - generic [ref=f11e436]: "23"
+                - generic [ref=f11e437]: Oct
+              - generic [ref=f11e438]:
+                - paragraph [ref=f11e439]:
+                  - generic [ref=f11e440]: Competition & Trade
+                - heading "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 Gazetted - Update" [level=4] [ref=f11e441]
+                - paragraph [ref=f11e442]: By Lee Li Zhu
+              - generic [aria-hidden] [ref=f11e444]: 
+            - link "22 Oct Banking & Finance Bank Negara Malaysia launches SSDS+ for the issue of tokenised bonds and sukuk By Lee Ai Hsian" [ref=f11e445] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e446]:
+                - generic [ref=f11e447]: "22"
+                - generic [ref=f11e448]: Oct
+              - generic [ref=f11e449]:
+                - paragraph [ref=f11e450]:
+                  - generic [ref=f11e451]: Banking & Finance
+                - heading "Bank Negara Malaysia launches SSDS+ for the issue of tokenised bonds and sukuk" [level=4] [ref=f11e452]
+                - paragraph [ref=f11e453]: By Lee Ai Hsian
+              - generic [aria-hidden] [ref=f11e455]: 
+            - link "20 Oct Employment Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company By Adryenne Lim Sue Yee" [ref=f11e456] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e457]:
+                - generic [ref=f11e458]: "20"
+                - generic [ref=f11e459]: Oct
+              - generic [ref=f11e460]:
+                - paragraph [ref=f11e461]:
+                  - generic [ref=f11e462]: Employment
+                - heading "Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company" [level=4] [ref=f11e463]
+                - paragraph [ref=f11e464]: By Adryenne Lim Sue Yee
+              - generic [aria-hidden] [ref=f11e466]: 
+            - 'link "19 Oct Same category, different use: When a management corporation may impose different rates in a non-mixed development" [ref=f11e467] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e468]:
+                - generic [ref=f11e469]: "19"
+                - generic [ref=f11e470]: Oct
+              - 'heading "Same category, different use: When a management corporation may impose different rates in a non-mixed development" [level=4] [ref=f11e472]'
+              - generic [aria-hidden] [ref=f11e474]: 
+            - link "16 Oct Tax Tax Measures under the 2027 Malaysian Budget By Sheba Gumis" [ref=f11e475] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e476]:
+                - generic [ref=f11e477]: "16"
+                - generic [ref=f11e478]: Oct
+              - generic [ref=f11e479]:
+                - paragraph [ref=f11e480]:
+                  - generic [ref=f11e481]: Tax
+                - heading "Tax Measures under the 2027 Malaysian Budget" [level=4] [ref=f11e482]
+                - paragraph [ref=f11e483]: By Sheba Gumis
+              - generic [aria-hidden] [ref=f11e485]: 
+            - link "14 Oct Competition & Trade MyCC imposes RM1.18 million penalty on six enterprises for bid-rigging in Sabah food supply tender By Tan Shi Wen and Lee Li Zhu" [ref=f11e486] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e487]:
+                - generic [ref=f11e488]: "14"
+                - generic [ref=f11e489]: Oct
+              - generic [ref=f11e490]:
+                - paragraph [ref=f11e491]:
+                  - generic [ref=f11e492]: Competition & Trade
+                - heading "MyCC imposes RM1.18 million penalty on six enterprises for bid-rigging in Sabah food supply tender" [level=4] [ref=f11e493]
+                - paragraph [ref=f11e494]: By Tan Shi Wen and Lee Li Zhu
+              - generic [aria-hidden] [ref=f11e496]: 
+            - link "13 Oct Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 to be enforced from 14 October 2026 (Update)" [ref=f11e497] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e498]:
+                - generic [ref=f11e499]: "13"
+                - generic [ref=f11e500]: Oct
+              - heading "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 to be enforced from 14 October 2026 (Update)" [level=4] [ref=f11e502]
+              - generic [aria-hidden] [ref=f11e504]: 
+            - link "13 Oct Maritime & Shipping New Ship Registration and Licensing Regulations to Take Effect on 1 January 2027 By Eric Gabriel Gomez" [ref=f11e505] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e506]:
+                - generic [ref=f11e507]: "13"
+                - generic [ref=f11e508]: Oct
+              - generic [ref=f11e509]:
+                - paragraph [ref=f11e510]:
+                  - generic [ref=f11e511]: Maritime & Shipping
+                - heading "New Ship Registration and Licensing Regulations to Take Effect on 1 January 2027" [level=4] [ref=f11e512]
+                - paragraph [ref=f11e513]: By Eric Gabriel Gomez
+              - generic [aria-hidden] [ref=f11e515]: 
+            - link "12 Oct Corporate & M&A Bank Negara Malaysia issues Exposure Draft of Policy Document for Proper Advice Practices for Insurance and Takaful Business By Kok Chee Kheong and Sarah Aida binti Mohammad Ali" [ref=f11e516] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e517]:
+                - generic [ref=f11e518]: "12"
+                - generic [ref=f11e519]: Oct
+              - generic [ref=f11e520]:
+                - paragraph [ref=f11e521]:
+                  - generic [ref=f11e522]: Corporate & M&A
+                - heading "Bank Negara Malaysia issues Exposure Draft of Policy Document for Proper Advice Practices for Insurance and Takaful Business" [level=4] [ref=f11e523]
+                - paragraph [ref=f11e524]: By Kok Chee Kheong and Sarah Aida binti Mohammad Ali
+              - generic [aria-hidden] [ref=f11e526]: 
+            - link "09 Oct Corporate & M&A Securities Commission Malaysia and Securities and Futures Commission of Hong Kong Announce Single Submission Arrangement for Dual Listing in Malaysia and Hong Kong By Phua Pao Yii, Tan Wei Liang and Chong Cai Yi" [ref=f11e527] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e528]:
+                - generic [ref=f11e529]: "09"
+                - generic [ref=f11e530]: Oct
+              - generic [ref=f11e531]:
+                - paragraph [ref=f11e532]:
+                  - generic [ref=f11e533]: Corporate & M&A
+                - heading "Securities Commission Malaysia and Securities and Futures Commission of Hong Kong Announce Single Submission Arrangement for Dual Listing in Malaysia and Hong Kong" [level=4] [ref=f11e534]
+                - paragraph [ref=f11e535]: By Phua Pao Yii, Tan Wei Liang and Chong Cai Yi
+              - generic [aria-hidden] [ref=f11e537]: 
+            - link "08 Oct Employment Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia By Teng Wei Hun" [ref=f11e538] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e539]:
+                - generic [ref=f11e540]: "08"
+                - generic [ref=f11e541]: Oct
+              - generic [ref=f11e542]:
+                - paragraph [ref=f11e543]:
+                  - generic [ref=f11e544]: Employment
+                - heading "Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia" [level=4] [ref=f11e545]
+                - paragraph [ref=f11e546]: By Teng Wei Hun
+              - generic [aria-hidden] [ref=f11e548]: 
+            - link "08 Oct Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 Gazetted (Update)" [ref=f11e549] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e550]:
+                - generic [ref=f11e551]: "08"
+                - generic [ref=f11e552]: Oct
+              - heading "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 Gazetted (Update)" [level=4] [ref=f11e554]
+              - generic [aria-hidden] [ref=f11e556]: 
+            - link "07 Oct Public Consultation Paper on Artificial Intelligence and Personal Data Protection Framework" [ref=f11e557] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e558]:
+                - generic [ref=f11e559]: "07"
+                - generic [ref=f11e560]: Oct
+              - heading "Public Consultation Paper on Artificial Intelligence and Personal Data Protection Framework" [level=4] [ref=f11e562]
+              - generic [aria-hidden] [ref=f11e564]: 
+            - link "05 Oct Regulatory & Compliance The Malaysian Anti-Corruption Commission Establishes Five Pillars to Combat Corruption By Lim Koon Huan and Manshan Singh" [ref=f11e565] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e566]:
+                - generic [ref=f11e567]: "05"
+                - generic [ref=f11e568]: Oct
+              - generic [ref=f11e569]:
+                - paragraph [ref=f11e570]:
+                  - generic [ref=f11e571]: Regulatory & Compliance
+                - heading "The Malaysian Anti-Corruption Commission Establishes Five Pillars to Combat Corruption" [level=4] [ref=f11e572]
+                - paragraph [ref=f11e573]: By Lim Koon Huan and Manshan Singh
+              - generic [aria-hidden] [ref=f11e575]: 
+            - link "01 Oct Employment Amendments to Employment Insurance System Legislation come into operation on 1 October 2026 By Teng Wei Hun" [ref=f11e576] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e577]:
+                - generic [ref=f11e578]: "01"
+                - generic [ref=f11e579]: Oct
+              - generic [ref=f11e580]:
+                - paragraph [ref=f11e581]:
+                  - generic [ref=f11e582]: Employment
+                - heading "Amendments to Employment Insurance System Legislation come into operation on 1 October 2026" [level=4] [ref=f11e583]
+                - paragraph [ref=f11e584]: By Teng Wei Hun
+              - generic [aria-hidden] [ref=f11e586]: 
+        - generic [ref=f11e587]:
+          - generic [ref=f11e588]:
+            - heading "September 2026" [level=2] [ref=f11e589]:
+              - generic [ref=f11e590]: September
+              - generic [ref=f11e591]: "2026"
+            - generic [ref=f11e592]: 23 alerts
+          - generic [ref=f11e593]:
+            - 'link "30 Sep Competition & Trade Function Over Form: High Court Rules on the Proper Approach to Tariff Classification By Lim Koon Huan, Manshan Singh, Ho Pui Yan and Lim Shu Yi" [ref=f11e594] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e595]:
+                - generic [ref=f11e596]: "30"
+                - generic [ref=f11e597]: Sep
+              - generic [ref=f11e598]:
+                - paragraph [ref=f11e599]:
+                  - generic [ref=f11e600]: Competition & Trade
+                - 'heading "Function Over Form: High Court Rules on the Proper Approach to Tariff Classification" [level=4] [ref=f11e601]'
+                - paragraph [ref=f11e602]: By Lim Koon Huan, Manshan Singh, Ho Pui Yan and Lim Shu Yi
+              - generic [aria-hidden] [ref=f11e604]: 
+            - 'link "29 Sep Dispute Resolution Court of Appeal: Absence of Statutory Framework Precludes the Recognition of Nuptial Agreements in Malaysia By Trevor Jason Mark Padasian and Isabelle Chip Oi-Yi" [ref=f11e605] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e606]:
+                - generic [ref=f11e607]: "29"
+                - generic [ref=f11e608]: Sep
+              - generic [ref=f11e609]:
+                - paragraph [ref=f11e610]:
+                  - generic [ref=f11e611]: Dispute Resolution
+                - 'heading "Court of Appeal: Absence of Statutory Framework Precludes the Recognition of Nuptial Agreements in Malaysia" [level=4] [ref=f11e612]'
+                - paragraph [ref=f11e613]: By Trevor Jason Mark Padasian and Isabelle Chip Oi-Yi
+              - generic [aria-hidden] [ref=f11e615]: 
+            - link "28 Sep Expiry Review of Anti-Dumping Duties on Imports of Cold Rolled Coils of Alloy and Non-Alloy Steel Originating or Exported from The People’s Republic of China" [ref=f11e616] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e617]:
+                - generic [ref=f11e618]: "28"
+                - generic [ref=f11e619]: Sep
+              - heading "Expiry Review of Anti-Dumping Duties on Imports of Cold Rolled Coils of Alloy and Non-Alloy Steel Originating or Exported from The People’s Republic of China" [level=4] [ref=f11e621]
+              - generic [aria-hidden] [ref=f11e623]: 
+            - link "25 Sep TMT & Intellectual Property Public Consultation on the Proposed Enhancements to the Communications and Multimedia (Licensing) Regulations 2000" [ref=f11e624] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e625]:
+                - generic [ref=f11e626]: "25"
+                - generic [ref=f11e627]: Sep
+              - generic [ref=f11e628]:
+                - paragraph [ref=f11e629]:
+                  - generic [ref=f11e630]: TMT & Intellectual Property
+                - heading "Public Consultation on the Proposed Enhancements to the Communications and Multimedia (Licensing) Regulations 2000" [level=4] [ref=f11e631]
+              - generic [aria-hidden] [ref=f11e633]: 
+            - 'link "23 Sep Contract Law Reform in Malaysia: Important Developments for the Commercial Sector – Part I" [ref=f11e634] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e635]:
+                - generic [ref=f11e636]: "23"
+                - generic [ref=f11e637]: Sep
+              - 'heading "Contract Law Reform in Malaysia: Important Developments for the Commercial Sector – Part I" [level=4] [ref=f11e639]'
+              - generic [aria-hidden] [ref=f11e641]: 
+            - link "22 Sep Enhancement of Malaysia’s CRESS Framework and Introduction of CRESS Acceleration Package" [ref=f11e642] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e643]:
+                - generic [ref=f11e644]: "22"
+                - generic [ref=f11e645]: Sep
+              - heading "Enhancement of Malaysia’s CRESS Framework and Introduction of CRESS Acceleration Package" [level=4] [ref=f11e647]
+              - generic [aria-hidden] [ref=f11e649]: 
+            - link "21 Sep Restructuring & Insolvency Malaysia’s Cross-Border Insolvency Act 2026 Comes into Operation By Sharon Chong Tze Ying" [ref=f11e650] [cursor=pointer]:
+              - /url: alert.html?a=malaysias-cross-border-insolvency-act-2026-comes-into-operation
+              - time [ref=f11e651]:
+                - generic [ref=f11e652]: "21"
+                - generic [ref=f11e653]: Sep
+              - generic [ref=f11e654]:
+                - paragraph [ref=f11e655]:
+                  - generic [ref=f11e656]: Restructuring & Insolvency
+                - heading "Malaysia’s Cross-Border Insolvency Act 2026 Comes into Operation" [level=4] [ref=f11e657]
+                - paragraph [ref=f11e658]: By Sharon Chong Tze Ying
+              - generic [aria-hidden] [ref=f11e660]: 
+            - 'link "17 Sep Restructuring & Insolvency Delegate at Your Own Risk : Court of Appeal Denies a Liquidator Ratification of Fees for Wholesale Delegation of Duties By Claudia Cheah and Calvin Tee" [ref=f11e661] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e662]:
+                - generic [ref=f11e663]: "17"
+                - generic [ref=f11e664]: Sep
+              - generic [ref=f11e665]:
+                - paragraph [ref=f11e666]:
+                  - generic [ref=f11e667]: Restructuring & Insolvency
+                - 'heading "Delegate at Your Own Risk : Court of Appeal Denies a Liquidator Ratification of Fees for Wholesale Delegation of Duties" [level=4] [ref=f11e668]'
+                - paragraph [ref=f11e669]: By Claudia Cheah and Calvin Tee
+              - generic [aria-hidden] [ref=f11e671]: 
+            - link "15 Sep TMT & Intellectual Property Public Consultation Paper on the Use and Provisioning of International Roaming-Based Connectivity Services in Malaysia, Including Through eSIM Solutions" [ref=f11e672] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e673]:
+                - generic [ref=f11e674]: "15"
+                - generic [ref=f11e675]: Sep
+              - generic [ref=f11e676]:
+                - paragraph [ref=f11e677]:
+                  - generic [ref=f11e678]: TMT & Intellectual Property
+                - heading "Public Consultation Paper on the Use and Provisioning of International Roaming-Based Connectivity Services in Malaysia, Including Through eSIM Solutions" [level=4] [ref=f11e679]
+              - generic [aria-hidden] [ref=f11e681]: 
+            - link "15 Sep Updates on the Artificial Intelligence (AI) Governance Bill" [ref=f11e682] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e683]:
+                - generic [ref=f11e684]: "15"
+                - generic [ref=f11e685]: Sep
+              - heading "Updates on the Artificial Intelligence (AI) Governance Bill" [level=4] [ref=f11e687]
+              - generic [aria-hidden] [ref=f11e689]: 
+            - link "14 Sep Regulatory & Compliance Malaysian Government revamps Schedule of Serious Offences in Anti-Money Laundering etc. Act 2001 By Lim Koon Huan" [ref=f11e690] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e691]:
+                - generic [ref=f11e692]: "14"
+                - generic [ref=f11e693]: Sep
+              - generic [ref=f11e694]:
+                - paragraph [ref=f11e695]:
+                  - generic [ref=f11e696]: Regulatory & Compliance
+                - heading "Malaysian Government revamps Schedule of Serious Offences in Anti-Money Laundering etc. Act 2001" [level=4] [ref=f11e697]
+                - paragraph [ref=f11e698]: By Lim Koon Huan
+              - generic [aria-hidden] [ref=f11e700]: 
+            - link "11 Sep Public Consultation Paper on Gaming Sub-Code" [ref=f11e701] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e702]:
+                - generic [ref=f11e703]: "11"
+                - generic [ref=f11e704]: Sep
+              - heading "Public Consultation Paper on Gaming Sub-Code" [level=4] [ref=f11e706]
+              - generic [aria-hidden] [ref=f11e708]: 
+            - link "10 Sep Corporate & M&A Bursa Malaysia Berhad issues Consultation Paper on Proposed Full Dematerialisation of Listed Securities By Sheba Gumis and Joey Tiw" [ref=f11e709] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e710]:
+                - generic [ref=f11e711]: "10"
+                - generic [ref=f11e712]: Sep
+              - generic [ref=f11e713]:
+                - paragraph [ref=f11e714]:
+                  - generic [ref=f11e715]: Corporate & M&A
+                - heading "Bursa Malaysia Berhad issues Consultation Paper on Proposed Full Dematerialisation of Listed Securities" [level=4] [ref=f11e716]
+                - paragraph [ref=f11e717]: By Sheba Gumis and Joey Tiw
+              - generic [aria-hidden] [ref=f11e719]: 
+            - link "10 Sep Anti-dumping Duties Investigation on Imports of Cold Rolled Stainless Steel Products in Coils, Sheets or any Other Form Originating or Exported from the Republic of Indonesia" [ref=f11e720] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e721]:
+                - generic [ref=f11e722]: "10"
+                - generic [ref=f11e723]: Sep
+              - heading "Anti-dumping Duties Investigation on Imports of Cold Rolled Stainless Steel Products in Coils, Sheets or any Other Form Originating or Exported from the Republic of Indonesia" [level=4] [ref=f11e725]
+              - generic [aria-hidden] [ref=f11e727]: 
+            - link "09 Sep 《2026年马来西亚政府采购法》概览" [ref=f11e728] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e729]:
+                - generic [ref=f11e730]: "09"
+                - generic [ref=f11e731]: Sep
+              - heading "《2026年马来西亚政府采购法》概览" [level=4] [ref=f11e733]
+              - generic [aria-hidden] [ref=f11e735]: 
+            - link "09 Sep Corporate & M&A Companies Commission of Malaysia revises Practice Directives Nos. 2/2017, 5/2018 and 7/2021 By Tan Wei Liang and Chong Cai Yi" [ref=f11e736] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e737]:
+                - generic [ref=f11e738]: "09"
+                - generic [ref=f11e739]: Sep
+              - generic [ref=f11e740]:
+                - paragraph [ref=f11e741]:
+                  - generic [ref=f11e742]: Corporate & M&A
+                - heading "Companies Commission of Malaysia revises Practice Directives Nos. 2/2017, 5/2018 and 7/2021" [level=4] [ref=f11e743]
+                - paragraph [ref=f11e744]: By Tan Wei Liang and Chong Cai Yi
+              - generic [aria-hidden] [ref=f11e746]: 
+            - 'link "08 Sep Dispute Resolution Construction Adjudication and Insolvency: When exactly does an Adjudicated Debt become Indisputable? By Loshini Ramarmuty and Jason Lee" [ref=f11e747] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e748]:
+                - generic [ref=f11e749]: "08"
+                - generic [ref=f11e750]: Sep
+              - generic [ref=f11e751]:
+                - paragraph [ref=f11e752]:
+                  - generic [ref=f11e753]: Dispute Resolution
+                - 'heading "Construction Adjudication and Insolvency: When exactly does an Adjudicated Debt become Indisputable?" [level=4] [ref=f11e754]'
+                - paragraph [ref=f11e755]: By Loshini Ramarmuty and Jason Lee
+              - generic [aria-hidden] [ref=f11e757]: 
+            - link "07 Sep Maritime & Shipping Government to impose Licence Fees for Service Undertakings and Port Undertakings from 1 January 2027 By Louise Jacqueline Azmi" [ref=f11e758] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e759]:
+                - generic [ref=f11e760]: "07"
+                - generic [ref=f11e761]: Sep
+              - generic [ref=f11e762]:
+                - paragraph [ref=f11e763]:
+                  - generic [ref=f11e764]: Maritime & Shipping
+                - heading "Government to impose Licence Fees for Service Undertakings and Port Undertakings from 1 January 2027" [level=4] [ref=f11e765]
+                - paragraph [ref=f11e766]: By Louise Jacqueline Azmi
+              - generic [aria-hidden] [ref=f11e768]: 
+            - link "07 Sep Maritime & Shipping New Domestic Shipping Licence Regulations Take Effect on 1 September 2026 By Louise Jacqueline Azmi and Latifa Haiqa Yusoff" [ref=f11e769] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e770]:
+                - generic [ref=f11e771]: "07"
+                - generic [ref=f11e772]: Sep
+              - generic [ref=f11e773]:
+                - paragraph [ref=f11e774]:
+                  - generic [ref=f11e775]: Maritime & Shipping
+                - heading "New Domestic Shipping Licence Regulations Take Effect on 1 September 2026" [level=4] [ref=f11e776]
+                - paragraph [ref=f11e777]: By Louise Jacqueline Azmi and Latifa Haiqa Yusoff
+              - generic [aria-hidden] [ref=f11e779]: 
+            - link "03 Sep Corporate & M&A High Court orders issuer to pay redemption sum and unpaid preferential dividend on redeemable preference shares as damages By Kok Chee Kheong and Belinda Lim" [ref=f11e780] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e781]:
+                - generic [ref=f11e782]: "03"
+                - generic [ref=f11e783]: Sep
+              - generic [ref=f11e784]:
+                - paragraph [ref=f11e785]:
+                  - generic [ref=f11e786]: Corporate & M&A
+                - heading "High Court orders issuer to pay redemption sum and unpaid preferential dividend on redeemable preference shares as damages" [level=4] [ref=f11e787]
+                - paragraph [ref=f11e788]: By Kok Chee Kheong and Belinda Lim
+              - generic [aria-hidden] [ref=f11e790]: 
+            - link "02 Sep Corporate & M&A Companies Commission of Malaysia’s Revised Guidelines on Companies Limited by Guarantee By Sheba Gumis and Faith Chan" [ref=f11e791] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e792]:
+                - generic [ref=f11e793]: "02"
+                - generic [ref=f11e794]: Sep
+              - generic [ref=f11e795]:
+                - paragraph [ref=f11e796]:
+                  - generic [ref=f11e797]: Corporate & M&A
+                - heading "Companies Commission of Malaysia’s Revised Guidelines on Companies Limited by Guarantee" [level=4] [ref=f11e798]
+                - paragraph [ref=f11e799]: By Sheba Gumis and Faith Chan
+              - generic [aria-hidden] [ref=f11e801]: 
+            - link "01 Sep Corporate & M&A Approved or authorised unit trust scheme formed outside Malaysia need not appoint AOB registered or recognised auditor to audit accounts By Tan Wei Liang" [ref=f11e802] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e803]:
+                - generic [ref=f11e804]: "01"
+                - generic [ref=f11e805]: Sep
+              - generic [ref=f11e806]:
+                - paragraph [ref=f11e807]:
+                  - generic [ref=f11e808]: Corporate & M&A
+                - heading "Approved or authorised unit trust scheme formed outside Malaysia need not appoint AOB registered or recognised auditor to audit accounts" [level=4] [ref=f11e809]
+                - paragraph [ref=f11e810]: By Tan Wei Liang
+              - generic [aria-hidden] [ref=f11e812]: 
+            - link "01 Sep Anti-dumping Duties Investigation on Imports of Prestressing Concrete Wire, originating or exported from China and Thailand" [ref=f11e813] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e814]:
+                - generic [ref=f11e815]: "01"
+                - generic [ref=f11e816]: Sep
+              - heading "Anti-dumping Duties Investigation on Imports of Prestressing Concrete Wire, originating or exported from China and Thailand" [level=4] [ref=f11e818]
+              - generic [aria-hidden] [ref=f11e820]: 
+        - generic [ref=f11e821]:
+          - generic [ref=f11e822]:
+            - heading "August 2026" [level=2] [ref=f11e823]:
+              - generic [ref=f11e824]: August
+              - generic [ref=f11e825]: "2026"
+            - generic [ref=f11e826]: 24 alerts
+          - generic [ref=f11e827]:
+            - 'link "28 Aug Maritime & Shipping Merchant Shipping (Amendment) Act 2017 Finally Comes into Force: Key Changes to Malaysia''s Shipping Laws By Louise Jacqueline Azmi, Latifa Haiqa Yusoff and Syafinas Ibrahim" [ref=f11e828] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e829]:
+                - generic [ref=f11e830]: "28"
+                - generic [ref=f11e831]: Aug
+              - generic [ref=f11e832]:
+                - paragraph [ref=f11e833]:
+                  - generic [ref=f11e834]: Maritime & Shipping
+                - 'heading "Merchant Shipping (Amendment) Act 2017 Finally Comes into Force: Key Changes to Malaysia''s Shipping Laws" [level=4] [ref=f11e835]'
+                - paragraph [ref=f11e836]: By Louise Jacqueline Azmi, Latifa Haiqa Yusoff and Syafinas Ibrahim
+              - generic [aria-hidden] [ref=f11e838]: 
+            - link "26 Aug Tax Director-General of Customs provides guidance on non-taxable secondment services By Joey Tiw" [ref=f11e839] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e840]:
+                - generic [ref=f11e841]: "26"
+                - generic [ref=f11e842]: Aug
+              - generic [ref=f11e843]:
+                - paragraph [ref=f11e844]:
+                  - generic [ref=f11e845]: Tax
+                - heading "Director-General of Customs provides guidance on non-taxable secondment services" [level=4] [ref=f11e846]
+                - paragraph [ref=f11e847]: By Joey Tiw
+              - generic [aria-hidden] [ref=f11e849]: 
+            - link "26 Aug Corporate & M&A Companies Commission of Malaysia issues Revised Practice Directive No. 1/2017 and Revised Practice Note No. 5/2019 By Siti Ayenaa Binti Mohd Anis and Sarah Aida binti Mohammad Ali" [ref=f11e850] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e851]:
+                - generic [ref=f11e852]: "26"
+                - generic [ref=f11e853]: Aug
+              - generic [ref=f11e854]:
+                - paragraph [ref=f11e855]:
+                  - generic [ref=f11e856]: Corporate & M&A
+                - heading "Companies Commission of Malaysia issues Revised Practice Directive No. 1/2017 and Revised Practice Note No. 5/2019" [level=4] [ref=f11e857]
+                - paragraph [ref=f11e858]: By Siti Ayenaa Binti Mohd Anis and Sarah Aida binti Mohammad Ali
+              - generic [aria-hidden] [ref=f11e860]: 
+            - link "24 Aug Corporate & M&A Companies Commission of Malaysia issues Revised Guidelines on Company Names By Tan Wei Liang and Francine Ariel Paul" [ref=f11e861] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e862]:
+                - generic [ref=f11e863]: "24"
+                - generic [ref=f11e864]: Aug
+              - generic [ref=f11e865]:
+                - paragraph [ref=f11e866]:
+                  - generic [ref=f11e867]: Corporate & M&A
+                - heading "Companies Commission of Malaysia issues Revised Guidelines on Company Names" [level=4] [ref=f11e868]
+                - paragraph [ref=f11e869]: By Tan Wei Liang and Francine Ariel Paul
+              - generic [aria-hidden] [ref=f11e871]: 
+            - 'link "21 Aug Real Estate The National Housing Policy 2026-2035 : A Decade of Change By Lee Ai Hsian, Javene Fan and Chong Zhi Shin" [ref=f11e872] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e873]:
+                - generic [ref=f11e874]: "21"
+                - generic [ref=f11e875]: Aug
+              - generic [ref=f11e876]:
+                - paragraph [ref=f11e877]:
+                  - generic [ref=f11e878]: Real Estate
+                - 'heading "The National Housing Policy 2026-2035 : A Decade of Change" [level=4] [ref=f11e879]'
+                - paragraph [ref=f11e880]: By Lee Ai Hsian, Javene Fan and Chong Zhi Shin
+              - generic [aria-hidden] [ref=f11e882]: 
+            - link "21 Aug Corporate & M&A Securities Commission Malaysia encourages companies to seek dual listing in Hong Kong By Tan Wei Liang" [ref=f11e883] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e884]:
+                - generic [ref=f11e885]: "21"
+                - generic [ref=f11e886]: Aug
+              - generic [ref=f11e887]:
+                - paragraph [ref=f11e888]:
+                  - generic [ref=f11e889]: Corporate & M&A
+                - heading "Securities Commission Malaysia encourages companies to seek dual listing in Hong Kong" [level=4] [ref=f11e890]
+                - paragraph [ref=f11e891]: By Tan Wei Liang
+              - generic [aria-hidden] [ref=f11e893]: 
+            - 'link "19 Aug Dispute Resolution Drawing the Line on Incoming Partner Liability: Court of Appeal Clarifies the Scope of Section 19(1) of the Partnership Act 1961 By Karen Tan" [ref=f11e894] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e895]:
+                - generic [ref=f11e896]: "19"
+                - generic [ref=f11e897]: Aug
+              - generic [ref=f11e898]:
+                - paragraph [ref=f11e899]:
+                  - generic [ref=f11e900]: Dispute Resolution
+                - 'heading "Drawing the Line on Incoming Partner Liability: Court of Appeal Clarifies the Scope of Section 19(1) of the Partnership Act 1961" [level=4] [ref=f11e901]'
+                - paragraph [ref=f11e902]: By Karen Tan
+              - generic [aria-hidden] [ref=f11e904]: 
+            - 'link "18 Aug TMT & Intellectual Property From Grant to Challenge: Navigating Malaysia''s New Patent Opposition Regime By Teh Hong Koon" [ref=f11e905] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e906]:
+                - generic [ref=f11e907]: "18"
+                - generic [ref=f11e908]: Aug
+              - generic [ref=f11e909]:
+                - paragraph [ref=f11e910]:
+                  - generic [ref=f11e911]: TMT & Intellectual Property
+                - 'heading "From Grant to Challenge: Navigating Malaysia''s New Patent Opposition Regime" [level=4] [ref=f11e912]'
+                - paragraph [ref=f11e913]: By Teh Hong Koon
+              - generic [aria-hidden] [ref=f11e915]: 
+            - link "18 Aug 从授权到挑战：应对马来西亚新的专利异议制度" [ref=f11e916] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e917]:
+                - generic [ref=f11e918]: "18"
+                - generic [ref=f11e919]: Aug
+              - heading "从授权到挑战：应对马来西亚新的专利异议制度" [level=4] [ref=f11e921]
+              - generic [aria-hidden] [ref=f11e923]: 
+            - link "17 Aug Transaction News Thermo Fisher Sells Microbiology Business for US$1.08 billion" [ref=f11e924] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e925]:
+                - generic [ref=f11e926]: "17"
+                - generic [ref=f11e927]: Aug
+              - generic [ref=f11e928]:
+                - paragraph [ref=f11e929]:
+                  - generic [ref=f11e930]: Transaction News
+                - heading "Thermo Fisher Sells Microbiology Business for US$1.08 billion" [level=4] [ref=f11e931]
+              - generic [aria-hidden] [ref=f11e933]: 
+            - 'link "17 Aug English Court of Appeal Clarifies the Scope of Rule 14 COLREGs: A Practical Approach to Head-On Situations" [ref=f11e934] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e935]:
+                - generic [ref=f11e936]: "17"
+                - generic [ref=f11e937]: Aug
+              - 'heading "English Court of Appeal Clarifies the Scope of Rule 14 COLREGs: A Practical Approach to Head-On Situations" [level=4] [ref=f11e939]'
+              - generic [aria-hidden] [ref=f11e941]: 
+            - 'link "14 Aug Competition & Trade Federal Court: Anti-Dumping Duties Cannot Be Imposed Without Prior Investigation By Manshan Singh, Ho Pui Yan and Chong Zheng Yang" [ref=f11e942] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e943]:
+                - generic [ref=f11e944]: "14"
+                - generic [ref=f11e945]: Aug
+              - generic [ref=f11e946]:
+                - paragraph [ref=f11e947]:
+                  - generic [ref=f11e948]: Competition & Trade
+                - 'heading "Federal Court: Anti-Dumping Duties Cannot Be Imposed Without Prior Investigation" [level=4] [ref=f11e949]'
+                - paragraph [ref=f11e950]: By Manshan Singh, Ho Pui Yan and Chong Zheng Yang
+              - generic [aria-hidden] [ref=f11e952]: 
+            - link "14 Aug 联邦法院：未经事先调查，不得征收反倾销税" [ref=f11e953] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e954]:
+                - generic [ref=f11e955]: "14"
+                - generic [ref=f11e956]: Aug
+              - heading "联邦法院：未经事先调查，不得征收反倾销税" [level=4] [ref=f11e958]
+              - generic [aria-hidden] [ref=f11e960]: 
+            - link "13 Aug Corporate & M&A Companies Commission of Malaysia issues revised Guidelines on Striking Off of Companies By Tan Wei Liang and Chong Cai Yi" [ref=f11e961] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e962]:
+                - generic [ref=f11e963]: "13"
+                - generic [ref=f11e964]: Aug
+              - generic [ref=f11e965]:
+                - paragraph [ref=f11e966]:
+                  - generic [ref=f11e967]: Corporate & M&A
+                - heading "Companies Commission of Malaysia issues revised Guidelines on Striking Off of Companies" [level=4] [ref=f11e968]
+                - paragraph [ref=f11e969]: By Tan Wei Liang and Chong Cai Yi
+              - generic [aria-hidden] [ref=f11e971]: 
+            - link "11 Aug Transaction News Allianz to acquire UOB Asset Management’s operations in Eight Jurisdictions" [ref=f11e972] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e973]:
+                - generic [ref=f11e974]: "11"
+                - generic [ref=f11e975]: Aug
+              - generic [ref=f11e976]:
+                - paragraph [ref=f11e977]:
+                  - generic [ref=f11e978]: Transaction News
+                - heading "Allianz to acquire UOB Asset Management’s operations in Eight Jurisdictions" [level=4] [ref=f11e979]
+              - generic [aria-hidden] [ref=f11e981]: 
+            - 'link "11 Aug Dispute Resolution Same Judgments, Different Outcomes: High Courts Diverge on Foreign Gaming Judgments By Aufa Radzi" [ref=f11e982] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e983]:
+                - generic [ref=f11e984]: "11"
+                - generic [ref=f11e985]: Aug
+              - generic [ref=f11e986]:
+                - paragraph [ref=f11e987]:
+                  - generic [ref=f11e988]: Dispute Resolution
+                - 'heading "Same Judgments, Different Outcomes: High Courts Diverge on Foreign Gaming Judgments" [level=4] [ref=f11e989]'
+                - paragraph [ref=f11e990]: By Aufa Radzi
+              - generic [aria-hidden] [ref=f11e992]: 
+            - link "10 Aug Corporate & M&A Local Companies with More Than One Type of Shares and Foreign Companies must Lodge Prescribed Information with Registrar of Companies By Sheba Gumis and Faith Chan" [ref=f11e993] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e994]:
+                - generic [ref=f11e995]: "10"
+                - generic [ref=f11e996]: Aug
+              - generic [ref=f11e997]:
+                - paragraph [ref=f11e998]:
+                  - generic [ref=f11e999]: Corporate & M&A
+                - heading "Local Companies with More Than One Type of Shares and Foreign Companies must Lodge Prescribed Information with Registrar of Companies" [level=4] [ref=f11e1000]
+                - paragraph [ref=f11e1001]: By Sheba Gumis and Faith Chan
+              - generic [aria-hidden] [ref=f11e1003]: 
+            - link "07 Aug Corporate & M&A Securities Commission Malaysia issues Revised Guidelines for the Offering, Marketing and Distribution of Foreign Funds By Phua Pao Yii and Tan Wei Liang" [ref=f11e1004] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1005]:
+                - generic [ref=f11e1006]: "07"
+                - generic [ref=f11e1007]: Aug
+              - generic [ref=f11e1008]:
+                - paragraph [ref=f11e1009]:
+                  - generic [ref=f11e1010]: Corporate & M&A
+                - heading "Securities Commission Malaysia issues Revised Guidelines for the Offering, Marketing and Distribution of Foreign Funds" [level=4] [ref=f11e1011]
+                - paragraph [ref=f11e1012]: By Phua Pao Yii and Tan Wei Liang
+              - generic [aria-hidden] [ref=f11e1014]: 
+            - 'link "06 Aug Dispute Resolution Rooted in Responsibility: Federal Court Dismisses Leave to Appeal (Update) By Loo Peh Fern and Tan Yng Yiin" [ref=f11e1015] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1016]:
+                - generic [ref=f11e1017]: "06"
+                - generic [ref=f11e1018]: Aug
+              - generic [ref=f11e1019]:
+                - paragraph [ref=f11e1020]:
+                  - generic [ref=f11e1021]: Dispute Resolution
+                - 'heading "Rooted in Responsibility: Federal Court Dismisses Leave to Appeal (Update)" [level=4] [ref=f11e1022]'
+                - paragraph [ref=f11e1023]: By Loo Peh Fern and Tan Yng Yiin
+              - generic [aria-hidden] [ref=f11e1025]: 
+            - link "05 Aug TMT & Intellectual Property The Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 and the Communications and Multimedia (Amendment) Bill 2026 – Update By Cheam Tat Sean and Lim Wen Keat" [ref=f11e1026] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1027]:
+                - generic [ref=f11e1028]: "05"
+                - generic [ref=f11e1029]: Aug
+              - generic [ref=f11e1030]:
+                - paragraph [ref=f11e1031]:
+                  - generic [ref=f11e1032]: TMT & Intellectual Property
+                - heading "The Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 and the Communications and Multimedia (Amendment) Bill 2026 – Update" [level=4] [ref=f11e1033]
+                - paragraph [ref=f11e1034]: By Cheam Tat Sean and Lim Wen Keat
+              - generic [aria-hidden] [ref=f11e1036]: 
+            - link "05 Aug Corporate & M&A An Overview of the Malaysian Government Procurement Act 2026 By To’ Puan Janet Looi and Kyra Iman Yaakob" [ref=f11e1037] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1038]:
+                - generic [ref=f11e1039]: "05"
+                - generic [ref=f11e1040]: Aug
+              - generic [ref=f11e1041]:
+                - paragraph [ref=f11e1042]:
+                  - generic [ref=f11e1043]: Corporate & M&A
+                - heading "An Overview of the Malaysian Government Procurement Act 2026" [level=4] [ref=f11e1044]
+                - paragraph [ref=f11e1045]: By To’ Puan Janet Looi and Kyra Iman Yaakob
+              - generic [aria-hidden] [ref=f11e1047]: 
+            - 'link "04 Aug Corporate & M&A Amendments to Malaysia’s Electricity Supply Legislation: Regulation of Cross-Border Electricity Trade and Green Attributes By Rachel Chiah" [ref=f11e1048] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1049]:
+                - generic [ref=f11e1050]: "04"
+                - generic [ref=f11e1051]: Aug
+              - generic [ref=f11e1052]:
+                - paragraph [ref=f11e1053]:
+                  - generic [ref=f11e1054]: Corporate & M&A
+                - 'heading "Amendments to Malaysia’s Electricity Supply Legislation: Regulation of Cross-Border Electricity Trade and Green Attributes" [level=4] [ref=f11e1055]'
+                - paragraph [ref=f11e1056]: By Rachel Chiah
+              - generic [aria-hidden] [ref=f11e1058]: 
+            - link "03 Aug Corporate & M&A Malaysian and Hong Kong Securities Regulators to facilitate cross-listing of certain funds and dual initial public offerings By Phua Pao Yii and Tan Wei Liang" [ref=f11e1059] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1060]:
+                - generic [ref=f11e1061]: "03"
+                - generic [ref=f11e1062]: Aug
+              - generic [ref=f11e1063]:
+                - paragraph [ref=f11e1064]:
+                  - generic [ref=f11e1065]: Corporate & M&A
+                - heading "Malaysian and Hong Kong Securities Regulators to facilitate cross-listing of certain funds and dual initial public offerings" [level=4] [ref=f11e1066]
+                - paragraph [ref=f11e1067]: By Phua Pao Yii and Tan Wei Liang
+              - generic [aria-hidden] [ref=f11e1069]: 
+            - link "03 Aug TMT & Intellectual Property National AI Office Institutionalised as AI Malaysia Berhad and National AI Action Plan 2026-2030 Launched" [ref=f11e1070] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1071]:
+                - generic [ref=f11e1072]: "03"
+                - generic [ref=f11e1073]: Aug
+              - generic [ref=f11e1074]:
+                - paragraph [ref=f11e1075]:
+                  - generic [ref=f11e1076]: TMT & Intellectual Property
+                - heading "National AI Office Institutionalised as AI Malaysia Berhad and National AI Action Plan 2026-2030 Launched" [level=4] [ref=f11e1077]
+              - generic [aria-hidden] [ref=f11e1079]: 
+        - generic [ref=f11e1080]:
+          - generic [ref=f11e1081]:
+            - heading "July 2026" [level=2] [ref=f11e1082]:
+              - generic [ref=f11e1083]: July
+              - generic [ref=f11e1084]: "2026"
+            - generic [ref=f11e1085]: 19 alerts
+          - generic [ref=f11e1086]:
+            - link "31 Jul Transaction News AirTrunk secures US$2.325 billion financing for its JHB2 Hyperscale Data Centre" [ref=f11e1087] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1088]:
+                - generic [ref=f11e1089]: "31"
+                - generic [ref=f11e1090]: Jul
+              - generic [ref=f11e1091]:
+                - paragraph [ref=f11e1092]:
+                  - generic [ref=f11e1093]: Transaction News
+                - heading "AirTrunk secures US$2.325 billion financing for its JHB2 Hyperscale Data Centre" [level=4] [ref=f11e1094]
+              - generic [aria-hidden] [ref=f11e1096]: 
+            - link "31 Jul Tax Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Qualifying Companies By Sheba Gumis and Joey Tiw" [ref=f11e1097] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1098]:
+                - generic [ref=f11e1099]: "31"
+                - generic [ref=f11e1100]: Jul
+              - generic [ref=f11e1101]:
+                - paragraph [ref=f11e1102]:
+                  - generic [ref=f11e1103]: Tax
+                - heading "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Qualifying Companies" [level=4] [ref=f11e1104]
+                - paragraph [ref=f11e1105]: By Sheba Gumis and Joey Tiw
+              - generic [aria-hidden] [ref=f11e1107]: 
+            - link "30 Jul Tax Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Individuals By Sheba Gumis and Joey Tiw" [ref=f11e1108] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1109]:
+                - generic [ref=f11e1110]: "30"
+                - generic [ref=f11e1111]: Jul
+              - generic [ref=f11e1112]:
+                - paragraph [ref=f11e1113]:
+                  - generic [ref=f11e1114]: Tax
+                - heading "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Individuals" [level=4] [ref=f11e1115]
+                - paragraph [ref=f11e1116]: By Sheba Gumis and Joey Tiw
+              - generic [aria-hidden] [ref=f11e1118]: 
+            - link "29 Jul Competition & Trade The Competition (Amendment) Bill 2026 and the Competition Commission (Amendment) Bill 2026 - Update By Lee Li Zhu" [ref=f11e1119] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1120]:
+                - generic [ref=f11e1121]: "29"
+                - generic [ref=f11e1122]: Jul
+              - generic [ref=f11e1123]:
+                - paragraph [ref=f11e1124]:
+                  - generic [ref=f11e1125]: Competition & Trade
+                - heading "The Competition (Amendment) Bill 2026 and the Competition Commission (Amendment) Bill 2026 - Update" [level=4] [ref=f11e1126]
+                - paragraph [ref=f11e1127]: By Lee Li Zhu
+              - generic [aria-hidden] [ref=f11e1129]: 
+            - link "29 Jul Tax Tax Exemption for Foreign Sourced Income of Qualifying Unit Trusts Extended to 31 December 2030 By Joey Tiw" [ref=f11e1130] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1131]:
+                - generic [ref=f11e1132]: "29"
+                - generic [ref=f11e1133]: Jul
+              - generic [ref=f11e1134]:
+                - paragraph [ref=f11e1135]:
+                  - generic [ref=f11e1136]: Tax
+                - heading "Tax Exemption for Foreign Sourced Income of Qualifying Unit Trusts Extended to 31 December 2030" [level=4] [ref=f11e1137]
+                - paragraph [ref=f11e1138]: By Joey Tiw
+              - generic [aria-hidden] [ref=f11e1140]: 
+            - 'link "28 Jul TMT & Intellectual Property Recent Developments in Malaysian Franchise Law: Malaysian Courts Continue to Look Beyond the Label By Leela Baskaran" [ref=f11e1141] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1142]:
+                - generic [ref=f11e1143]: "28"
+                - generic [ref=f11e1144]: Jul
+              - generic [ref=f11e1145]:
+                - paragraph [ref=f11e1146]:
+                  - generic [ref=f11e1147]: TMT & Intellectual Property
+                - 'heading "Recent Developments in Malaysian Franchise Law: Malaysian Courts Continue to Look Beyond the Label" [level=4] [ref=f11e1148]'
+                - paragraph [ref=f11e1149]: By Leela Baskaran
+              - generic [aria-hidden] [ref=f11e1151]: 
+            - link "28 Jul 马来西亚特许经营法的最新发展：马来西亚法院继续审视协议实质，而非仅看表面标签" [ref=f11e1152] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1153]:
+                - generic [ref=f11e1154]: "28"
+                - generic [ref=f11e1155]: Jul
+              - heading "马来西亚特许经营法的最新发展：马来西亚法院继续审视协议实质，而非仅看表面标签" [level=4] [ref=f11e1157]
+              - generic [aria-hidden] [ref=f11e1159]: 
+            - 'link "27 Jul TMT & Intellectual Property The Floral Fray: Louis Vuitton v. Molly Tea By Alyshea Low" [ref=f11e1160] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1161]:
+                - generic [ref=f11e1162]: "27"
+                - generic [ref=f11e1163]: Jul
+              - generic [ref=f11e1164]:
+                - paragraph [ref=f11e1165]:
+                  - generic [ref=f11e1166]: TMT & Intellectual Property
+                - 'heading "The Floral Fray: Louis Vuitton v. Molly Tea" [level=4] [ref=f11e1167]'
+                - paragraph [ref=f11e1168]: By Alyshea Low
+              - generic [aria-hidden] [ref=f11e1170]: 
+            - link "27 Jul 花卉图案之争：路易威登诉茉莉奶茶" [ref=f11e1171] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1172]:
+                - generic [ref=f11e1173]: "27"
+                - generic [ref=f11e1174]: Jul
+              - heading "花卉图案之争：路易威登诉茉莉奶茶" [level=4] [ref=f11e1176]
+              - generic [aria-hidden] [ref=f11e1178]: 
+            - link "23 Jul Restructuring & Insolvency Cross-class cram downs in schemes of arrangement – a fine line between fairness and abuse By Brenda Chan" [ref=f11e1179] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1180]:
+                - generic [ref=f11e1181]: "23"
+                - generic [ref=f11e1182]: Jul
+              - generic [ref=f11e1183]:
+                - paragraph [ref=f11e1184]:
+                  - generic [ref=f11e1185]: Restructuring & Insolvency
+                - heading "Cross-class cram downs in schemes of arrangement – a fine line between fairness and abuse" [level=4] [ref=f11e1186]
+                - paragraph [ref=f11e1187]: By Brenda Chan
+              - generic [aria-hidden] [ref=f11e1189]: 
+            - link "23 Jul TMT & Intellectual Property The Cybercrimes Bill 2026 - Update By Cheam Tat Sean" [ref=f11e1190] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1191]:
+                - generic [ref=f11e1192]: "23"
+                - generic [ref=f11e1193]: Jul
+              - generic [ref=f11e1194]:
+                - paragraph [ref=f11e1195]:
+                  - generic [ref=f11e1196]: TMT & Intellectual Property
+                - heading "The Cybercrimes Bill 2026 - Update" [level=4] [ref=f11e1197]
+                - paragraph [ref=f11e1198]: By Cheam Tat Sean
+              - generic [aria-hidden] [ref=f11e1200]: 
+            - link "22 Jul Transaction News Carlsberg and Sapporo to form Strategic Partnership" [ref=f11e1201] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1202]:
+                - generic [ref=f11e1203]: "22"
+                - generic [ref=f11e1204]: Jul
+              - generic [ref=f11e1205]:
+                - paragraph [ref=f11e1206]:
+                  - generic [ref=f11e1207]: Transaction News
+                - heading "Carlsberg and Sapporo to form Strategic Partnership" [level=4] [ref=f11e1208]
+              - generic [aria-hidden] [ref=f11e1210]: 
+            - link "22 Jul Competition & Trade Malaysia introduces Significant Reforms to its Competition Law Framework By Tan Shi Wen and Lee Li Zhu" [ref=f11e1211] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1212]:
+                - generic [ref=f11e1213]: "22"
+                - generic [ref=f11e1214]: Jul
+              - generic [ref=f11e1215]:
+                - paragraph [ref=f11e1216]:
+                  - generic [ref=f11e1217]: Competition & Trade
+                - heading "Malaysia introduces Significant Reforms to its Competition Law Framework" [level=4] [ref=f11e1218]
+                - paragraph [ref=f11e1219]: By Tan Shi Wen and Lee Li Zhu
+              - generic [aria-hidden] [ref=f11e1221]: 
+            - 'link "21 Jul Maritime & Shipping Admiralty Jurisdiction Bill 2026: Malaysia Moves Towards a Standalone Admiralty Jurisdiction Regime By Louise Jacqueline Azmi and Latifa Haiqa Yusoff" [ref=f11e1222] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1223]:
+                - generic [ref=f11e1224]: "21"
+                - generic [ref=f11e1225]: Jul
+              - generic [ref=f11e1226]:
+                - paragraph [ref=f11e1227]:
+                  - generic [ref=f11e1228]: Maritime & Shipping
+                - 'heading "Admiralty Jurisdiction Bill 2026: Malaysia Moves Towards a Standalone Admiralty Jurisdiction Regime" [level=4] [ref=f11e1229]'
+                - paragraph [ref=f11e1230]: By Louise Jacqueline Azmi and Latifa Haiqa Yusoff
+              - generic [aria-hidden] [ref=f11e1232]: 
+            - link "20 Jul Anti-dumping Duties Investigation on Imports of Flat Rolled Product of Other Alloy Steel and Non-Alloy Steel, Plated or Coated with Aluminium and Zinc, originating or exported from China, Chinese Taip" [ref=f11e1233] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1234]:
+                - generic [ref=f11e1235]: "20"
+                - generic [ref=f11e1236]: Jul
+              - heading "Anti-dumping Duties Investigation on Imports of Flat Rolled Product of Other Alloy Steel and Non-Alloy Steel, Plated or Coated with Aluminium and Zinc, originating or exported from China, Chinese Taip" [level=4] [ref=f11e1238]
+              - generic [aria-hidden] [ref=f11e1240]: 
+            - link "20 Jul TMT & Intellectual Property Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 passed by Dewan Rakyat" [ref=f11e1241] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1242]:
+                - generic [ref=f11e1243]: "20"
+                - generic [ref=f11e1244]: Jul
+              - generic [ref=f11e1245]:
+                - paragraph [ref=f11e1246]:
+                  - generic [ref=f11e1247]: TMT & Intellectual Property
+                - heading "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 passed by Dewan Rakyat" [level=4] [ref=f11e1248]
+              - generic [aria-hidden] [ref=f11e1250]: 
+            - 'link "17 Jul Dispute Resolution Cancellation of Banking Facilities is not the End: Court of Appeal upholds Banks'' Rights of Set-Off By Karen Tan" [ref=f11e1251] [cursor=pointer]':
+              - /url: "#"
+              - time [ref=f11e1252]:
+                - generic [ref=f11e1253]: "17"
+                - generic [ref=f11e1254]: Jul
+              - generic [ref=f11e1255]:
+                - paragraph [ref=f11e1256]:
+                  - generic [ref=f11e1257]: Dispute Resolution
+                - 'heading "Cancellation of Banking Facilities is not the End: Court of Appeal upholds Banks'' Rights of Set-Off" [level=4] [ref=f11e1258]'
+                - paragraph [ref=f11e1259]: By Karen Tan
+              - generic [aria-hidden] [ref=f11e1261]: 
+            - link "16 Jul TMT & Intellectual Property MyIPO seeks stakeholder feedback on Proposed Amendments to Copyright Law By Gooi Yang Shuh" [ref=f11e1262] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1263]:
+                - generic [ref=f11e1264]: "16"
+                - generic [ref=f11e1265]: Jul
+              - generic [ref=f11e1266]:
+                - paragraph [ref=f11e1267]:
+                  - generic [ref=f11e1268]: TMT & Intellectual Property
+                - heading "MyIPO seeks stakeholder feedback on Proposed Amendments to Copyright Law" [level=4] [ref=f11e1269]
+                - paragraph [ref=f11e1270]: By Gooi Yang Shuh
+              - generic [aria-hidden] [ref=f11e1272]: 
+            - link "15 Jul Corporate & M&A Bursa Malaysia amends MAIN LR, BMS Directives and Trading Manual to supplement Framework for Listing of Digital Currency ETFs By Tan Wei Liang and Kok Chee Kheong" [ref=f11e1273] [cursor=pointer]:
+              - /url: "#"
+              - time [ref=f11e1274]:
+                - generic [ref=f11e1275]: "15"
+                - generic [ref=f11e1276]: Jul
+              - generic [ref=f11e1277]:
+                - paragraph [ref=f11e1278]:
+                  - generic [ref=f11e1279]: Corporate & M&A
+                - heading "Bursa Malaysia amends MAIN LR, BMS Directives and Trading Manual to supplement Framework for Listing of Digital Currency ETFs" [level=4] [ref=f11e1280]
+                - paragraph [ref=f11e1281]: By Tan Wei Liang and Kok Chee Kheong
+              - generic [aria-hidden] [ref=f11e1283]: 
+      - text: 
+    - complementary [ref=f11e1284]:
+      - generic [ref=f11e1285]:
+        - heading "Get our alerts in your inbox" [level=2] [ref=f11e1286]
+        - paragraph [ref=f11e1287]: Receive legal updates from our practice teams as soon as they are published.
+      - link "Subscribe" [ref=f11e1288] [cursor=pointer]:
+        - /url: subscribe.html
+        - text: Subscribe
+        - generic [aria-hidden] [ref=f11e1289]: 
+    - paragraph [ref=f11e1290]:
+      - text: Looking for older updates?
+      - link "Browse the archive" [ref=f11e1291] [cursor=pointer]:
+        - /url: archive.html
+        - text: Browse the archive
+        - generic [aria-hidden] [ref=f11e1292]: 
+  - contentinfo [ref=f11e1293]:
+    - generic [ref=f11e1294]:
+      - generic [ref=f11e1295]:
+        - generic [ref=f11e1296]: Proud to be a member of
+        - img "Lex Mundi — Bringing the best together" [ref=f11e1297]
+      - generic [ref=f11e1298]:
+        - generic [ref=f11e1299]: Connect with us
+        - link "Email" [ref=f11e1300] [cursor=pointer]:
+          - /url: mailto:skrine@lemonchiffon-porcupine-429174.hostingersite.com
+          - generic [ref=f11e1301]: 
+        - link "LinkedIn" [ref=f11e1302] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/skrine/
+          - generic [ref=f11e1303]: 
+    - paragraph [ref=f11e1304]:
+      - text: © 1963 – 2026 Skrine. All rights reserved |
+      - link "Disclaimer" [ref=f11e1305] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/disclaimer.html
+      - text: "|"
+      - link "PDPA Notice" [ref=f11e1306] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/pdpa-notice.html
+      - text: "|"
+      - link "Subscribe" [ref=f11e1307] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/subscribe.html
+      - text: "|"
+      - link "Archive" [ref=f11e1308] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/archive.html
+  - generic [ref=f11e1309]: tablet

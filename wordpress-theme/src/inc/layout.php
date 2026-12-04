@@ -139,6 +139,10 @@ function skrine_url_slug( $url ) {
 		$path = substr( $path, strlen( $home ) );
 	}
 	$path = trim( $path, '/' );
+	// a clean address (inc/pretty-urls.php): /insights/alerts → alerts
+	if ( $path !== '' && function_exists( 'skrine_pretty_slug_for_path' ) && skrine_pretty_slug_for_path( $path ) ) {
+		return skrine_pretty_slug_for_path( $path );
+	}
 	return $path === '' ? 'home' : preg_replace( '/\.html$/', '', basename( $path ) );
 }
 
@@ -154,14 +158,17 @@ function skrine_link_attrs( $node ) {
 function skrine_layout_defaults() {
 	return array(
 		'skrine_logo'               => 0,
-		'skrine_logo_alt'           => 'Skrine',
+		// 'skrine_logo_alt'           => 'Skrine',
+		'skrine_logo_alt'           => 'Skrine Advocates & Solicitors',
 		'skrine_search_placeholder' => 'Search people, practices, insights…',
 		'skrine_member_label'       => "Proud to be a\nmember of",
 		'skrine_member_logo'        => 0,
 		'skrine_member_alt'         => 'Lex Mundi — Bringing the best together',
 		'skrine_connect_label'      => 'Connect with us',
-		'skrine_email'              => '#',
-		'skrine_linkedin'           => '#',
+		// 'skrine_email'              => '#',
+		// 'skrine_linkedin'           => '#',
+		'skrine_email'              => 'mailto:skrine@skrine.com',
+		'skrine_linkedin'           => 'https://www.linkedin.com/company/skrine/',
 		'skrine_wechat'             => '',   // hidden by default (footer keeps Email and LinkedIn only)
 		'skrine_copyright'          => '© 1963 – {year} Skrine. All rights reserved',
 	);
@@ -235,7 +242,9 @@ function skrine_image_mod( $key, $fallback ) {
 /* ---------- header ---------- */
 function skrine_header( $class = '' ) {
 	$current = skrine_menu_slug();
-	$logo    = skrine_image_mod( 'skrine_logo', array( 'images/skrine-logo.png', 475, 94 ) );
+	// $logo    = skrine_image_mod( 'skrine_logo', array( 'images/skrine-logo.png', 475, 94 ) );
+	// the design's logo: Skrine Advocates & Solicitors
+	$logo    = skrine_image_mod( 'skrine_logo', array( 'images/skrine-logo-2.png', 1250, 160 ) );
 	$used    = array();
 	?>
 <header class="site-header<?php echo $class ? ' ' . esc_attr( $class ) : ''; ?>" id="siteHeader">
