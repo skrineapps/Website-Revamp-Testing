@@ -71,6 +71,12 @@ function skrine_page_content( $slug ) {
 	if ( has_blocks( $html ) ) {
 		$html = do_blocks( $html );
 	}
+	// a theme shortcode inside a data-… attribute (the Contact form's data-done="[skrine_contact_done]", its thank-you
+	// message): filled in here, as WordPress leaves shortcodes in some attributes as they are (the page showed
+	// "[skrine_contact_done]" after sending). The shortcode returns the text already escaped for an attribute.
+	$html = preg_replace_callback( '/(\sdata-[a-z0-9-]+=")(\[skrine_[a-z0-9_]+\])(")/i', function ( $m ) {
+		return $m[1] . do_shortcode( $m[2] ) . $m[3];
+	}, $html );
 	echo do_shortcode( $html ); // phpcs:ignore WordPress.Security.EscapeOutput -- editor content
 }
 
