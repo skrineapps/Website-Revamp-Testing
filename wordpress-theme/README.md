@@ -476,7 +476,7 @@ Phrases beat single words, and vague words ("Malaysia", "Court", "Revised") are 
 
 On the 111 Jul–Dec 2026 alerts, 101 get a keyword. The other 10 keep their practice areas: the 6 Chinese alerts, 3 Companies Commission alerts whose shared phrase was already taken by another alert, and 1 more. News stories, which had no keywords, get them the same way.
 
-Only empty boxes, and alert keywords still as the theme filled them, are changed. The update runs once, 150 posts per wp-admin page load, because there are over a thousand alerts. Skrine → Import and the "Fill" button queue the same batched run for alerts and news.
+Only empty boxes, and alert keywords still as the theme filled them, are changed. The update runs once, 150 posts per wp-admin page load, because there are over a thousand alerts. Skrine → Import and the "Fill" button queue the same batched run for alerts and news. Skrine → SEO keywords shows how many alerts and news stories have a main keyword, and has a **Fill alerts and news now** button that does them all at once (2.12.3).
 
 **Not filled in by the theme**, because they need writing, not code:
 - *Content length*: 100% needs over 2,500 words.

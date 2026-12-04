@@ -62,7 +62,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.12.0' ); // 2.12.0: Rank Math: alerts and news get a main keyword from their own title, which passes the Basic SEO tests (inc/seo-keywords.php)
 // define( 'SKRINE_VERSION', '2.12.1' ); // 2.12.1: the Customizer opens again (a "%" in the lists' defaults made WordPress's sprintf() fail; inc/layout.php)
 // define( 'SKRINE_VERSION', '2.12.2' ); // 2.12.2: the same fix for text and HTML fields too (2.12.1 covered only the lists); the theme reads its settings with skrine_get_mod()
-define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
+// define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: Skrine → SEO keywords shows how many alerts and news have a main keyword, and fills them all with one button
+// (2.12.3 was also used for the Contact fix below in a parallel commit; merged as 2.12.4 so browsers fetch the fixed js/contact.js)
+define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
