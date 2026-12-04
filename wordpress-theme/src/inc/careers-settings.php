@@ -177,12 +177,12 @@ function skrine_cr_lists() {
 function skrine_cr( $key ) {
 	$d   = skrine_cr_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : '';
-	return get_theme_mod( 'skrine_cr_' . $key, $def );
+	return skrine_get_mod( 'skrine_cr_' . $key, $def );
 }
 
 function skrine_cr_list( $key ) {
 	$d   = skrine_cr_defaults();
-	$raw = get_theme_mod( 'skrine_cr_' . $key, null );
+	$raw = skrine_get_mod( 'skrine_cr_' . $key, null );
 	$v   = null === $raw ? ( isset( $d['lists'][ $key ] ) ? $d['lists'][ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array();
 }
@@ -194,7 +194,7 @@ function skrine_cr_lines( $key ) {
 function skrine_cr_link( $key ) {
 	$d   = skrine_cr_defaults();
 	$def = isset( $d['texts'][ $key ] ) && is_array( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : array();
-	$v   = get_theme_mod( 'skrine_cr_' . $key, array() );
+	$v   = skrine_get_mod( 'skrine_cr_' . $key, array() );
 	return ( is_array( $v ) ? $v : array() ) + $def + array( 'label' => '', 'url' => '' );
 }
 
@@ -207,15 +207,15 @@ function skrine_cr_design_image( $k ) {
 /* a photo: [ address, alt text, focal point ] (an empty choice keeps the design's photo) */
 function skrine_cr_image( $k ) {
 	$d     = skrine_cr_design_image( $k );
-	$src   = (string) get_theme_mod( 'skrine_cr_img_' . $k, '' );
-	$alt   = (string) get_theme_mod( 'skrine_cr_alt_' . $k, $d['alt'] );
-	$focus = (string) get_theme_mod( 'skrine_cr_focus_' . $k, $d['focus'] );
+	$src   = (string) skrine_get_mod( 'skrine_cr_img_' . $k, '' );
+	$alt   = (string) skrine_get_mod( 'skrine_cr_alt_' . $k, $d['alt'] );
+	$focus = (string) skrine_get_mod( 'skrine_cr_focus_' . $k, $d['focus'] );
 	return array( skrine_home_src( '' !== $src ? $src : $d['src'] ), $alt, $focus );
 }
 
 /* the person beside a chapter's photo: the photo chosen here, else theirs in People, else the design's */
 function skrine_cr_lead_photo( $k ) {
-	$chosen = (string) get_theme_mod( 'skrine_cr_img_' . $k . '_lead', '' );
+	$chosen = (string) skrine_get_mod( 'skrine_cr_img_' . $k . '_lead', '' );
 	if ( '' !== $chosen ) {
 		return skrine_home_src( $chosen );
 	}
@@ -365,7 +365,7 @@ function skrine_cr_chapter( $k, $c ) {
 		$photo = skrine_cr_lead_photo( $k );
 		if ( '' !== $name || '' !== trim( $t( 'lead_line' ) ) ) {
 			$media .= '<figure class="cr-lead">'
-				. ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_lp_pos( get_theme_mod( 'skrine_cr_focus_' . $k . '_lead', skrine_cr_design_image( $k . '_lead' )['focus'] ) ) . '>' : '' )
+				. ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_lp_pos( skrine_get_mod( 'skrine_cr_focus_' . $k . '_lead', skrine_cr_design_image( $k . '_lead' )['focus'] ) ) . '>' : '' )
 				. '<figcaption>' . ( '' !== $name ? '<strong>' . esc_html( $name ) . '</strong>' : '' ) . esc_html( $t( 'lead_line' ) ) . '</figcaption></figure>' . "\n";
 		}
 	} elseif ( 'stack' === $c['extra'] ) {

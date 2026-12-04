@@ -232,13 +232,13 @@ function skrine_lp( $p, $key ) {
 	$pg  = skrine_lp_page( $p );
 	$d   = skrine_lp_defaults( $p );
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : '';
-	return $pg ? get_theme_mod( $pg['mod'] . $key, $def ) : '';
+	return $pg ? skrine_get_mod( $pg['mod'] . $key, $def ) : '';
 }
 
 function skrine_lp_list( $p, $key ) {
 	$pg  = skrine_lp_page( $p );
 	$d   = skrine_lp_defaults( $p );
-	$raw = $pg ? get_theme_mod( $pg['mod'] . $key, null ) : null;
+	$raw = $pg ? skrine_get_mod( $pg['mod'] . $key, null ) : null;
 	$v   = null === $raw ? ( isset( $d[ $key ] ) ? $d[ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array();
 }
@@ -248,7 +248,7 @@ function skrine_lp_link( $p, $key ) {
 	$pg  = skrine_lp_page( $p );
 	$d   = skrine_lp_defaults( $p );
 	$def = isset( $d['texts'][ $key ] ) && is_array( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : array();
-	$v   = $pg ? get_theme_mod( $pg['mod'] . $key, array() ) : array();
+	$v   = $pg ? skrine_get_mod( $pg['mod'] . $key, array() ) : array();
 	return ( is_array( $v ) ? $v : array() ) + $def + array( 'label' => '', 'url' => '' );
 }
 
@@ -263,16 +263,16 @@ function skrine_lp_design_image( $p, $k ) {
 function skrine_lp_image( $p, $k ) {
 	$m     = skrine_lp_page( $p )['mod'];
 	$d     = skrine_lp_design_image( $p, $k );
-	$src   = (string) get_theme_mod( $m . 'img_' . $k, '' );
-	$alt   = (string) get_theme_mod( $m . 'alt_' . $k, $d['alt'] );
-	$focus = (string) get_theme_mod( $m . 'focus_' . $k, $d['focus'] );
+	$src   = (string) skrine_get_mod( $m . 'img_' . $k, '' );
+	$alt   = (string) skrine_get_mod( $m . 'alt_' . $k, $d['alt'] );
+	$focus = (string) skrine_get_mod( $m . 'focus_' . $k, $d['focus'] );
 	return array( skrine_home_src( '' !== $src ? $src : $d['src'] ), $alt, preg_match( '/^\d{1,3}% \d{1,3}%$/', $focus ) ? $focus : '' );
 }
 
 /* the person beside the photo: the photo chosen here, else theirs in People, else the design's */
 function skrine_lp_lead_photo( $p ) {
 	$m      = skrine_lp_page( $p )['mod'];
-	$chosen = (string) get_theme_mod( $m . 'img_lead', '' );
+	$chosen = (string) skrine_get_mod( $m . 'img_lead', '' );
 	if ( '' !== $chosen ) {
 		return skrine_home_src( $chosen );
 	}
@@ -377,7 +377,7 @@ add_shortcode( 'skrine_lp_lead', function ( $atts ) {
 	}
 	$name  = trim( (string) skrine_lp( $p, 'lead_name' ) );
 	$photo = skrine_lp_lead_photo( $p );
-	$focus = (string) get_theme_mod( skrine_lp_page( $p )['mod'] . 'focus_lead', '' );
+	$focus = (string) skrine_get_mod( skrine_lp_page( $p )['mod'] . 'focus_lead', '' );
 	return ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_lp_pos( $focus ) . '>' : '' )
 		. '<figcaption>'
 		. ( '' !== trim( (string) skrine_lp( $p, 'lead_label' ) ) ? '<small>' . esc_html( skrine_lp( $p, 'lead_label' ) ) . '</small>' : '' )

@@ -130,12 +130,12 @@ function skrine_home_lists() {
 function skrine_home( $key ) {
 	$d   = skrine_home_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : ( isset( $d[ $key ] ) ? $d[ $key ] : '' );
-	return get_theme_mod( 'skrine_home_' . $key, $def );
+	return skrine_get_mod( 'skrine_home_' . $key, $def );
 }
 
 function skrine_home_list( $key ) {
 	$d   = skrine_home_defaults();
-	$raw = get_theme_mod( 'skrine_home_' . $key, null );
+	$raw = skrine_get_mod( 'skrine_home_' . $key, null );
 	$v   = null === $raw ? ( isset( $d[ $key ] ) ? $d[ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( $v ) : array();
 }
@@ -144,7 +144,7 @@ function skrine_home_link_value( $key ) {
 	// the Customizer saves the label and the link separately: a part not yet changed keeps the design's value
 	$d   = skrine_home_defaults();
 	$def = isset( $d['texts'][ $key ] ) && is_array( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : array();
-	$v   = get_theme_mod( 'skrine_home_' . $key, array() );
+	$v   = skrine_get_mod( 'skrine_home_' . $key, array() );
 	return ( is_array( $v ) ? $v : array() ) + $def + array( 'label' => '', 'url' => '' );
 }
 

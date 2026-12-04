@@ -174,9 +174,16 @@ function skrine_layout_defaults() {
 	);
 }
 
+/* get_theme_mod() without its sprintf() step on the default (a default with a link copied from Outlook,
+   "…%2B…", made it fail): the default is used only when nothing is saved */
+function skrine_get_mod( $name, $def = false ) {
+	$v = get_theme_mod( $name, null );
+	return null === $v ? $def : $v;
+}
+
 function skrine_mod( $key ) {
 	$d = skrine_layout_defaults();
-	return get_theme_mod( $key, $d[ $key ] );
+	return skrine_get_mod( $key, $d[ $key ] ); // was get_theme_mod()
 }
 
 /* The Customizer stopped with an error (500) on every Skrine panel. WordPress's get_theme_mod() runs a default
@@ -184,15 +191,35 @@ function skrine_mod( $key ) {
    some stories have links copied from Outlook ("…%3A%2F%2F…%2B…"): sprintf() met "%2B" and failed
    ("Unknown format specifier B"). In JSON a "%" can be written "%" (the same character once read), so no
    default contains a "%" for sprintf() to see. Runs after every panel has added its settings. */
+// add_action( 'customize_register', function ( $wp ) {
+// 	foreach ( $wp->settings() as $s ) {
+// 		if ( 'theme_mod' !== $s->type || ! is_string( $s->default ) || false === strpos( $s->default, '%' ) ) {
+// 			continue;
+// 		}
+// 		$t = ltrim( $s->default );
+// 		if ( '' !== $t && ( '[' === $t[0] || '{' === $t[0] ) && null !== json_decode( $s->default ) ) {
+// 			$s->default = str_replace( '%', '%', $s->default );
+// 		}
+// 	}
+// }, 999 );
+// (2.12.2: that covered only the lists; text and HTML fields with such a link still failed.) Now any default with a
+// "%" is swapped for a stand-in without one, and the real default is given back by the "theme_mod_<name>" filter,
+// which WordPress applies after its sprintf() step.
 add_action( 'customize_register', function ( $wp ) {
 	foreach ( $wp->settings() as $s ) {
 		if ( 'theme_mod' !== $s->type || ! is_string( $s->default ) || false === strpos( $s->default, '%' ) ) {
 			continue;
 		}
-		$t = ltrim( $s->default );
-		if ( '' !== $t && ( '[' === $t[0] || '{' === $t[0] ) && null !== json_decode( $s->default ) ) {
-			$s->default = str_replace( '%', '%', $s->default );
+		$id = $s->id_data();
+		if ( ! empty( $id['keys'] ) ) {
+			continue; // a part of a setting ("x[label]"): its default is not passed to get_theme_mod()
 		}
+		$real       = $s->default;
+		$stand_in   = 'skrine-default-' . md5( $real );
+		$s->default = $stand_in;
+		add_filter( 'theme_mod_' . $id['base'], function ( $v ) use ( $stand_in, $real ) {
+			return $v === $stand_in ? $real : $v;
+		} );
 	}
 }, 999 );
 

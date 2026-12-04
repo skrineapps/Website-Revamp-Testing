@@ -57,7 +57,7 @@ function skrine_notice_defaults() {
 
 function skrine_notice( $k ) {
 	$d = skrine_notice_defaults();
-	return (string) get_theme_mod( 'skrine_notice_' . $k, isset( $d[ $k ] ) ? $d[ $k ] : '' );
+	return (string) skrine_get_mod( 'skrine_notice_' . $k, isset( $d[ $k ] ) ? $d[ $k ] : '' );
 }
 
 /* a date's start or end, as a time stamp in the site's time zone (0: no date) */
