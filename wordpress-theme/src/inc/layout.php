@@ -179,6 +179,23 @@ function skrine_mod( $key ) {
 	return get_theme_mod( $key, $d[ $key ] );
 }
 
+/* The Customizer stopped with an error (500) on every Skrine panel. WordPress's get_theme_mod() runs a default
+   through sprintf() when it holds something like "%s". The lists' defaults are the design's content as JSON, and
+   some stories have links copied from Outlook ("…%3A%2F%2F…%2B…"): sprintf() met "%2B" and failed
+   ("Unknown format specifier B"). In JSON a "%" can be written "%" (the same character once read), so no
+   default contains a "%" for sprintf() to see. Runs after every panel has added its settings. */
+add_action( 'customize_register', function ( $wp ) {
+	foreach ( $wp->settings() as $s ) {
+		if ( 'theme_mod' !== $s->type || ! is_string( $s->default ) || false === strpos( $s->default, '%' ) ) {
+			continue;
+		}
+		$t = ltrim( $s->default );
+		if ( '' !== $t && ( '[' === $t[0] || '{' === $t[0] ) && null !== json_decode( $s->default ) ) {
+			$s->default = str_replace( '%', '%', $s->default );
+		}
+	}
+}, 999 );
+
 add_action( 'customize_register', function ( $wp ) {
 	$d = skrine_layout_defaults();
 	$wp->add_section( 'skrine_header', array(

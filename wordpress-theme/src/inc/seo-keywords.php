@@ -252,14 +252,147 @@ function skrine_seo_desc_with( $keyword, $text ) {
 	if ( '' === $text ) {
 		return '';
 	}
-	if ( false === mb_stripos( $text, $keyword ) ) {
+	// if ( false === mb_stripos( $text, $keyword ) ) {
+	// (the keyword must be in what is kept: a keyword after the cut at 160 characters doesn't count)
+	$at = mb_stripos( skrine_seo_trim( $text, 400 ), $keyword );
+	if ( false === $at || $at + mb_strlen( $keyword ) > 150 ) {
 		$text = $keyword . ': ' . $text;
 	}
 	return skrine_seo_trim( $text, 160 );
 }
 
+/* ---------- alerts and news (2.9.1): a main keyword from the item's own words ----------
+   Rank Math scores the MAIN keyword: in the first half of the SEO title, in the description, in the address, in the
+   first 10% of the text, and often enough in the text (about 0.5 – 2.5 % of the words). A practice area as the main
+   keyword ("employment law Malaysia") is rarely in an alert's title or text, so these failed. The main keyword is
+   now the phrase of 1 – 4 words from the title that does best on those tests; the practice areas follow it. */
+
+// plain words of some HTML: lower case, straight apostrophes
+function skrine_seo_plain( $html ) {
+	$t = html_entity_decode( wp_strip_all_tags( strip_shortcodes( (string) $html ) ), ENT_QUOTES, 'UTF-8' );
+	return trim( preg_replace( '/\s+/u', ' ', str_replace( array( '’', '‘' ), "'", $t ) ) );
+}
+
+// how often a phrase is in a text, as whole words
+function skrine_seo_count( $phrase, $text ) {
+	return (int) preg_match_all( '/(?<![\p{L}\p{N}])' . preg_quote( mb_strtolower( $phrase ), '/' ) . '(?![\p{L}\p{N}])/u', mb_strtolower( $text ) );
+}
+
+// the main keywords already used by other posts (Rank Math's "Focus Keyword Uniqueness" test), lower case
+function skrine_seo_used( $add = null, $except = 0 ) {
+	static $used = null;
+	if ( null === $used ) {
+		global $wpdb;
+		$used = array();
+		foreach ( $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = 'rank_math_focus_keyword' AND meta_value <> ''" ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$used[ mb_strtolower( trim( strtok( $r->meta_value, ',' ) ) ) ] = (int) $r->post_id;
+		}
+	}
+	if ( null !== $add ) {
+		$used[ mb_strtolower( $add ) ] = (int) $except;
+	}
+	return array_keys( array_filter( $used, function ( $id ) use ( $except ) {
+		return $id !== (int) $except;
+	} ) );
+}
+
+// the phrase from the title to use as main keyword ('' = none found)
+function skrine_seo_pick_phrase( $title, $html, $post_id = 0 ) {
+	$title = skrine_seo_plain( $title );
+	$text  = skrine_seo_plain( $html );
+	$words = preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+	$total = count( $words );
+	if ( '' === $title || $total < 20 ) {
+		return '';
+	}
+	// "the beginning": the first 10% of the text (all of it when it is under 300 words)
+	$begin = $total < 300 ? $text : implode( ' ', array_slice( $words, 0, (int) ceil( $total / 10 ) ) );
+	$half  = (int) floor( ( mb_strlen( $title ) + 9 ) / 2 ); // the SEO title is "<title> | Skrine"
+	$stop  = array_flip( explode( ' ', 'a an the of and or for to in on at by with from as is are was be been its it this that these those new under into over vs v via between after before amid against than not no update updates alert part re what how why when who which our your their his her s' ) );
+	// words too general to be a keyword on their own
+	$vague = array_flip( explode( ' ', "malaysia malaysian malaysia's skrine court courts decision decisions starting different proposed revised revises issues issued amended amendment amendments public service function grant transfer expenses policy practice guidelines commission companies federal securities foreign significant reforms absence first final same local national key law laws rules act bill government" ) );
+	preg_match_all( '/[\p{L}\p{N}]+(?:[\'\-\.][\p{L}\p{N}]+)*/u', $title, $m );
+	$tok  = $m[0];
+	$used = array_flip( skrine_seo_used( null, $post_id ) );
+	$best = array( '', -1 );
+	for ( $i = 0; $i < count( $tok ); $i++ ) {
+		for ( $n = 1; $n <= 4 && $i + $n <= count( $tok ); $n++ ) {
+			$set   = array_slice( $tok, $i, $n );
+			$low   = array_map( 'mb_strtolower', $set );
+			$first = $low[0];
+			$last  = $low[ $n - 1 ];
+			if ( isset( $stop[ $first ] ) || isset( $stop[ $last ] ) || ( 1 === $n && ( mb_strlen( $set[0] ) < 5 || ctype_digit( $set[0] ) || isset( $vague[ $first ] ) ) ) ) {
+				continue;
+			}
+			// not two small words in a row ("2026 and the Competition"), nor a number and a small word
+			$glue = false;
+			for ( $j = 1; $j < $n; $j++ ) {
+				if ( isset( $stop[ $low[ $j ] ] ) && ( isset( $stop[ $low[ $j - 1 ] ] ) || ctype_digit( $low[ $j - 1 ] ) ) ) {
+					$glue = true;
+				}
+			}
+			if ( $glue ) {
+				continue;
+			}
+			$phrase = implode( ' ', $set );
+			$at     = mb_stripos( $title, $phrase );   // (words with a comma etc. between them are not one phrase)
+			if ( false === $at || $at >= $half || isset( $used[ mb_strtolower( $phrase ) ] ) ) {
+				continue;
+			}
+			$c = skrine_seo_count( $phrase, $text );
+			if ( ! $c ) {
+				continue;
+			}
+			// a phrase with a small word inside, used only once, is usually a name cut short ("Policy Document for Proper")
+			if ( 1 === $c && $n > 2 && count( array_intersect_key( array_flip( $low ), $stop ) ) ) {
+				continue;
+			}
+			$d     = $c / $total * 100;
+			// $score = ( skrine_seo_count( $phrase, $begin ) ? 100 : 0 )
+			// 	+ ( $d >= 0.5 && $d <= 2.5 ? 50 : ( $d > 2.5 ? -40 : 0 ) )
+			// 	+ min( $c, 10 ) * 2 + $n * 3 - $at / 10;
+			// (a phrase of 2 – 4 words, used more than once, beats a single word: single words picked were vague)
+			$score = ( skrine_seo_count( $phrase, $begin ) ? 100 : 0 )
+				+ ( $d >= 0.5 && $d <= 2.5 ? 50 : ( $d > 2.5 ? -40 : 0 ) )
+				+ min( $c, 10 ) * 2 - $at / 10
+				+ ( $n > 1 ? ( $c > 1 ? 60 : 20 ) + $n * 4 : 0 );
+			if ( $score > $best[1] ) {
+				$best = array( $phrase, $score );
+			}
+		}
+	}
+	return $best[0];
+}
+
+// the first paragraph of some HTML, as plain text
+function skrine_seo_first_para( $html ) {
+	if ( preg_match_all( '#<p[^>]*>(.*?)</p>#is', (string) $html, $m ) ) {
+		foreach ( $m[1] as $p ) {
+			$p = skrine_seo_plain( $p );
+			if ( mb_strlen( $p ) > 40 ) {
+				return $p;
+			}
+		}
+	}
+	return skrine_seo_plain( $html );
+}
+
+/* an alert's or story's boxes: [ keywords, '' (Rank Math's own "<title> | Skrine"), description ]; null = none */
+function skrine_seo_item_plan( $post, $v1 ) {
+	$primary = skrine_seo_pick_phrase( $post->post_title, $post->post_content, $post->ID );
+	if ( '' === $primary ) {
+		return $v1;
+	}
+	$desc = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : skrine_seo_first_para( $post->post_content );
+	return array( skrine_seo_kw( $primary, $v1 ? $v1[0] : '' ), '', skrine_seo_desc_with( $primary, $desc ) );
+}
+
 function skrine_seo_plan_for( $post ) {
 	$v1 = skrine_seo_plan_v1( $post );
+	// alerts and news: a main keyword from their own words (2.9.1)
+	if ( in_array( $post->post_type, array( 'skrine_alert', 'skrine_news' ), true ) ) {
+		return skrine_seo_item_plan( $post, $v1 );
+	}
 	if ( ! $v1 ) {
 		return null;
 	}
@@ -365,18 +498,26 @@ function skrine_seo_fill_post( $post, $replace = false ) {
 		if ( ( '' === $now || $replace ) && $now !== $value ) {
 			update_post_meta( $post->ID, $key, wp_slash( $value ) );
 			$n++;
+			if ( 'rank_math_focus_keyword' === $key ) {
+				skrine_seo_used( trim( strtok( $value, ',' ) ), $post->ID ); // (no other post picks it after this)
+			}
 		}
 	}
 	return $n;
 }
 
 function skrine_seo_types() {
-	return array( 'page', 'skrine_practice', 'skrine_sector', 'skrine_person', 'skrine_alert', 'skrine_job' );
+	// return array( 'page', 'skrine_practice', 'skrine_sector', 'skrine_person', 'skrine_alert', 'skrine_job' );
+	return array( 'page', 'skrine_practice', 'skrine_sector', 'skrine_person', 'skrine_alert', 'skrine_job', 'skrine_news' );
 }
 
 function skrine_seo_fill_all( $replace = false ) {
 	$n = 0;
-	foreach ( skrine_seo_types() as $type ) {
+	// foreach ( skrine_seo_types() as $type ) {
+	// (alerts and news, over a thousand: their empty boxes are filled 150 at a time on the next wp-admin pages)
+	update_option( 'skrine_seo_plan_ver', min( 2, (int) get_option( 'skrine_seo_plan_ver' ) ) );
+	delete_option( 'skrine_seo_v3_done' );
+	foreach ( array_diff( skrine_seo_types(), array( 'skrine_alert', 'skrine_news' ) ) as $type ) {
 		foreach ( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true ) ) as $p ) {
 			$n += skrine_seo_fill_post( $p, $replace );
 		}
@@ -394,7 +535,9 @@ add_action( 'admin_init', function () {
 	if ( (int) get_option( 'skrine_seo_plan_ver' ) >= 2 ) {
 		return;
 	}
-	foreach ( skrine_seo_types() as $type ) {
+	// foreach ( skrine_seo_types() as $type ) {
+	// (alerts and news: the 2.9.1 step below, in batches)
+	foreach ( array_diff( skrine_seo_types(), array( 'skrine_alert', 'skrine_news' ) ) as $type ) {
 		foreach ( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true ) ) as $p ) {
 			$new = skrine_seo_plan_for( $p );
 			$old = skrine_seo_plan_v1( $p );
@@ -432,6 +575,43 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'skrine_seo_short_titles', 1 );
 } );
+
+// once (2.9.1): alerts and news get a main keyword from their own words. An alert whose keywords are still its
+// practice areas (as filled in before) gets the new ones; keywords and descriptions typed by hand are kept.
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'skrine_seo_plan_ver' ) >= 3 ) {
+		return;
+	}
+	// 150 at a time (with the older alerts there are over a thousand): the rest on the next wp-admin page
+	$ids  = get_posts( array( 'post_type' => array( 'skrine_alert', 'skrine_news' ), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC', 'suppress_filters' => true ) );
+	$from = (int) get_option( 'skrine_seo_v3_done', 0 );
+	$next = array_slice( $ids, $from, 150 );
+	$posts = $next ? get_posts( array( 'post_type' => array( 'skrine_alert', 'skrine_news' ), 'post__in' => $next, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC', 'suppress_filters' => true ) ) : array();
+	foreach ( $posts as $p ) {
+		$old = skrine_seo_plan_v1( $p );
+		$now = (string) get_post_meta( $p->ID, 'rank_math_focus_keyword', true );
+		if ( '' !== $now && ! ( $old && $now === $old[0] ) ) {
+			continue; // typed by hand
+		}
+		$new = skrine_seo_plan_for( $p );
+		if ( ! $new ) {
+			continue;
+		}
+		if ( '' !== $new[0] && $now !== $new[0] ) {
+			update_post_meta( $p->ID, 'rank_math_focus_keyword', wp_slash( $new[0] ) );
+			skrine_seo_used( trim( strtok( $new[0], ',' ) ), $p->ID );
+		}
+		if ( '' !== $new[2] && '' === (string) get_post_meta( $p->ID, 'rank_math_description', true ) ) {
+			update_post_meta( $p->ID, 'rank_math_description', wp_slash( $new[2] ) );
+		}
+	}
+	if ( $from + 150 < count( $ids ) ) {
+		update_option( 'skrine_seo_v3_done', $from + 150, false );
+		return;
+	}
+	delete_option( 'skrine_seo_v3_done' );
+	update_option( 'skrine_seo_plan_ver', 3 );
+}, 21 );
 
 // a new or edited practice area, sector, profile, alert or job: fill its empty boxes
 // (after Rank Math has saved its own box, so anything typed there wins)
@@ -539,6 +719,7 @@ function skrine_seo_page() {
 			<div class="notice notice-warning inline"><p>Rank Math is not active. The keywords can still be filled in; Rank Math shows them once it is installed.</p></div>
 		<?php endif; ?>
 		<p>The keyword plan below goes into each page's <strong>Rank Math</strong> box (Focus Keyword, Title, Description). It is filled in automatically after the import, and whenever a practice area, sector, partner or consultant profile, alert or job is published. <strong>Boxes you have typed in are kept.</strong></p>
+		<p>Alerts and news stories are not listed here: each gets a main keyword taken from its own title, filled in 150 at a time as wp-admin pages are opened.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="skrine_seo_fill">
 			<?php wp_nonce_field( 'skrine_seo_fill' ); ?>
