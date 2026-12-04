@@ -300,7 +300,10 @@ function skrine_seo_used( $add = null, $except = 0 ) {
 function skrine_seo_pick_phrase( $title, $html, $post_id = 0 ) {
 	$title = skrine_seo_plain( $title );
 	$text  = skrine_seo_plain( $html );
-	$words = preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+	// $words = preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
+	// (text with a broken character makes preg_split() return false, and count( false ) is a fatal error)
+	$text  = (string) ( function_exists( 'mb_convert_encoding' ) ? mb_convert_encoding( $text, 'UTF-8', 'UTF-8' ) : $text );
+	$words = (array) preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
 	$total = count( $words );
 	if ( '' === $title || $total < 20 ) {
 		return '';
@@ -582,10 +585,15 @@ add_action( 'admin_init', function () {
 	if ( (int) get_option( 'skrine_seo_plan_ver' ) >= 3 ) {
 		return;
 	}
+	skrine_seo_items_batch( 150 );
+}, 21 );
+
+/* one batch of the alerts and news run: true when all are done (also used by Skrine → SEO keywords' button) */
+function skrine_seo_items_batch( $size = 150 ) {
 	// 150 at a time (with the older alerts there are over a thousand): the rest on the next wp-admin page
 	$ids  = get_posts( array( 'post_type' => array( 'skrine_alert', 'skrine_news' ), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC', 'suppress_filters' => true ) );
 	$from = (int) get_option( 'skrine_seo_v3_done', 0 );
-	$next = array_slice( $ids, $from, 150 );
+	$next = array_slice( $ids, $from, $size );
 	$posts = $next ? get_posts( array( 'post_type' => array( 'skrine_alert', 'skrine_news' ), 'post__in' => $next, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC', 'suppress_filters' => true ) ) : array();
 	foreach ( $posts as $p ) {
 		$old = skrine_seo_plan_v1( $p );
@@ -605,13 +613,43 @@ add_action( 'admin_init', function () {
 			update_post_meta( $p->ID, 'rank_math_description', wp_slash( $new[2] ) );
 		}
 	}
-	if ( $from + 150 < count( $ids ) ) {
-		update_option( 'skrine_seo_v3_done', $from + 150, false );
-		return;
+	if ( $from + $size < count( $ids ) ) {
+		update_option( 'skrine_seo_v3_done', $from + $size, false );
+		return false;
 	}
 	delete_option( 'skrine_seo_v3_done' );
 	update_option( 'skrine_seo_plan_ver', 3 );
-}, 21 );
+	return true;
+}
+
+/* alerts and news: [ published, with a main keyword ] */
+function skrine_seo_items_status() {
+	global $wpdb;
+	$total = 0;
+	foreach ( array( 'skrine_alert', 'skrine_news' ) as $t ) {
+		$total += (int) wp_count_posts( $t )->publish;
+	}
+	$with = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT p.ID) FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = 'rank_math_focus_keyword' AND m.meta_value <> '' WHERE p.post_status = 'publish' AND p.post_type IN ('skrine_alert','skrine_news')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	return array( $total, $with );
+}
+
+// Skrine → SEO keywords: "Fill alerts and news now" (all of them, 150 at a time, for up to about 20 seconds)
+add_action( 'admin_post_skrine_seo_items', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed' );
+	}
+	check_admin_referer( 'skrine_seo_items' );
+	if ( (int) get_option( 'skrine_seo_plan_ver' ) >= 3 ) {
+		update_option( 'skrine_seo_plan_ver', 2 ); // run again: fills the boxes still empty
+		delete_option( 'skrine_seo_v3_done' );
+	}
+	$start = microtime( true );
+	do {
+		$done = skrine_seo_items_batch( 150 );
+	} while ( ! $done && microtime( true ) - $start < 20 );
+	wp_safe_redirect( add_query_arg( array( 'page' => 'skrine-seo', 'items' => $done ? 'done' : 'more' ), admin_url( 'admin.php' ) ) );
+	exit;
+} );
 
 // a new or edited practice area, sector, profile, alert or job: fill its empty boxes
 // (after Rank Math has saved its own box, so anything typed there wins)
@@ -719,7 +757,22 @@ function skrine_seo_page() {
 			<div class="notice notice-warning inline"><p>Rank Math is not active. The keywords can still be filled in; Rank Math shows them once it is installed.</p></div>
 		<?php endif; ?>
 		<p>The keyword plan below goes into each page's <strong>Rank Math</strong> box (Focus Keyword, Title, Description). It is filled in automatically after the import, and whenever a practice area, sector, partner or consultant profile, alert or job is published. <strong>Boxes you have typed in are kept.</strong></p>
-		<p>Alerts and news stories are not listed here: each gets a main keyword taken from its own title, filled in 150 at a time as wp-admin pages are opened.</p>
+		<?php /* <p>Alerts and news stories are not listed here: each gets a main keyword taken from its own title, filled in 150 at a time as wp-admin pages are opened.</p> */ ?>
+		<?php list( $it_total, $it_with ) = skrine_seo_items_status(); $it_from = (int) get_option( 'skrine_seo_v3_done', 0 ); ?>
+		<h2>Alerts and news</h2>
+		<?php if ( isset( $_GET['items'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+			<div class="notice notice-<?php echo 'done' === $_GET['items'] ? 'success' : 'warning'; // phpcs:ignore WordPress.Security.NonceVerification ?> inline"><p><?php echo 'done' === $_GET['items'] ? 'All alerts and news stories done.' : 'Not finished in one go: press the button again to go on.'; // phpcs:ignore WordPress.Security.NonceVerification ?></p></div>
+		<?php endif; ?>
+		<p>Each alert and news story gets a main keyword taken from its own title (and its first paragraph as description), filled in 150 at a time as wp-admin pages are opened, or all at once with the button.
+			Keywords typed by hand are kept. A few have none: Chinese titles, and titles with no phrase that is also in the text; they keep their practice areas.</p>
+		<p><strong><?php echo (int) $it_with; ?> of <?php echo (int) $it_total; ?></strong> alerts and news stories have a main keyword.
+			<?php echo (int) get_option( 'skrine_seo_plan_ver' ) >= 3 ? 'The automatic run has finished.' : 'The automatic run is going (' . (int) $it_from . ' done so far).'; ?></p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="skrine_seo_items">
+			<?php wp_nonce_field( 'skrine_seo_items' ); ?>
+			<p><button class="button">Fill alerts and news now</button></p>
+		</form>
+		<h2>Pages, practice areas and sectors</h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="skrine_seo_fill">
 			<?php wp_nonce_field( 'skrine_seo_fill' ); ?>
