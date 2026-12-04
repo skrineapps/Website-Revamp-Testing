@@ -57,7 +57,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // (2.9.0 replaced by 2.10.0 for the older alerts)
 // define( 'SKRINE_VERSION', '2.10.0' ); // 2.10.0: the older alerts (Jan 2024 – Jun 2026) with their full text, listed in the Archive; Skrine → Import step "Older alerts (Archive)"
 // (2.10.0 replaced by 2.11.0 for the forms' spam protection)
-define( 'SKRINE_VERSION', '2.11.0' ); // 2.11.0: spam protection for the forms, Google reCAPTCHA v3 (inc/recaptcha.php; keys in Skrine → Email & forms)
+// define( 'SKRINE_VERSION', '2.11.0' ); // 2.11.0: spam protection for the forms, Google reCAPTCHA v3 (inc/recaptcha.php; keys in Skrine → Email & forms)
+// (2.11.0 replaced by 2.12.0 for the Rank Math keywords of alerts and news)
+// define( 'SKRINE_VERSION', '2.12.0' ); // 2.12.0: Rank Math: alerts and news get a main keyword from their own title, which passes the Basic SEO tests (inc/seo-keywords.php)
+define( 'SKRINE_VERSION', '2.12.1' ); // 2.12.1: the Customizer opens again (a "%" in the lists' defaults made WordPress's sprintf() fail; inc/layout.php)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

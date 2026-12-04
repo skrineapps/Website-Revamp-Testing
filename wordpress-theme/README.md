@@ -467,6 +467,25 @@ SEO titles are kept short: the page name and "| Skrine" (e.g. "Employment | Skri
 
 **Rank Math score (2.8.5).** The main (first) focus keyword is the page's own name ("Employment", "careers"), so it is at the start of the short title and in the address and the description; the search phrases follow it as extra keywords (5 at most; Rank Math splits keywords at commas, so names with commas use their first part). Pages, practice areas and sectors are drawn by the theme, so their editor holds little text: `admin/rankmath-content.js` gives Rank Math the published page's real text to score. Keywords and descriptions still as the first plan filled them are updated once; ones typed by hand are kept.
 
+**Alerts and news (2.12.0).** An alert's main keyword used to be its practice area ("employment law Malaysia"), which is rarely in the alert's title, address or text, so Rank Math failed most of its Basic SEO tests. The main keyword is now a phrase of 1–4 words from the alert's or story's own title ("Court of Appeal", "Stamp Duty", "Employment Insurance System"), chosen to pass Rank Math's tests:
+- it is in the first half of the title
+- it is in the first 10% of the text, and used about 0.5–2.5% of the time
+- no other post already has it as its main keyword
+
+Phrases beat single words, and vague words ("Malaysia", "Court", "Revised") are never picked alone. The practice areas follow as extra keywords. The description is the first paragraph, starting with the keyword when the paragraph's first 150 characters don't have it.
+
+On the 111 Jul–Dec 2026 alerts, 101 get a keyword. The other 10 keep their practice areas: the 6 Chinese alerts, 3 Companies Commission alerts whose shared phrase was already taken by another alert, and 1 more. News stories, which had no keywords, get them the same way.
+
+Only empty boxes, and alert keywords still as the theme filled them, are changed. The update runs once, 150 posts per wp-admin page load, because there are over a thousand alerts. Skrine → Import and the "Fill" button queue the same batched run for alerts and news.
+
+**Not filled in by the theme**, because they need writing, not code:
+- *Content length*: 100% needs over 2,500 words.
+- *Number, power word and sentiment in the title*: power words such as "best" or "ultimate" would breach the Legal Profession (Publicity) Rules' limits on self-praise.
+- *Keyword in a subheading and in an image's alt text*.
+- *Table of contents*: Rank Math only counts TOC plugins.
+- *4+ images or videos*.
+- *URL length of 75 characters or less*: alert addresses follow their titles, and shortening them would change addresses already in use.
+
 **Skrine → SEO keywords** lists the plan and what is in Rank Math now, and has a button to fill the empty boxes
 again or to put the plan back. To change the plan for everyone, edit `inc/seo-keywords.php` and rebuild.
 
