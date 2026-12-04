@@ -9,7 +9,7 @@
      image     a photo beside the text (pop-up only, optional); imageFocus: which part to keep, e.g. "80% center"
      every     true: show on every visit, even after it was closed
      from, until  optional start / end (milliseconds since 1970); delay: ms before it appears (default 900)
-   Closes with the ✕, the "Close" button, Esc, or a click outside the pop-up.
+   Closes with the ✕, Esc, or a click outside the pop-up; with a button, a "Close" button sits beside it.
    ========================================================= */
 (function () {
   "use strict";
@@ -133,14 +133,26 @@
     paragraphs(tx);
     body.appendChild(tx);
     if (N.date) body.appendChild(el("p", "notice-date", N.date));
-    var acts = el("div", "notice-actions");
+    // var acts = el("div", "notice-actions");
+    // var pb = button("btn--solid");
+    // if (pb) acts.appendChild(pb);
+    // var later = el("button", "btn btn--outline", "Close");
+    // later.type = "button";
+    // later.addEventListener("click", close);
+    // acts.appendChild(later);
+    // body.appendChild(acts);
+    // (a "Close" button only beside a link button: without one, the ✕ is enough; two close buttons looked doubled)
     var pb = button("btn--solid");
-    if (pb) acts.appendChild(pb);
-    var later = el("button", "btn btn--outline", "Close");
-    later.type = "button";
-    later.addEventListener("click", close);
-    acts.appendChild(later);
-    body.appendChild(acts);
+    var later = null;
+    if (pb) {
+      var acts = el("div", "notice-actions");
+      acts.appendChild(pb);
+      later = el("button", "btn btn--outline", "Close");
+      later.type = "button";
+      later.addEventListener("click", close);
+      acts.appendChild(later);
+      body.appendChild(acts);
+    }
     card.appendChild(body);
     var cx = el("button", "notice-close");
     cx.type = "button";
@@ -153,7 +165,8 @@
     document.body.appendChild(box);
     document.documentElement.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
-    setTimeout(function () { (pb || later).focus({ preventScroll: true }); }, 50);
+    // setTimeout(function () { (pb || later).focus({ preventScroll: true }); }, 50);
+    setTimeout(function () { (pb || cx).focus({ preventScroll: true }); }, 50);
   }
 
   // shown a moment after the page appears, so it doesn't cover the page as it loads

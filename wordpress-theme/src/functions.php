@@ -67,7 +67,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: Skrine → SEO keywords shows how many alerts and news have a main keyword, and fills them all with one button
 // (2.12.3 was also used for the Contact fix below in a parallel commit; merged as 2.12.4 so browsers fetch the fixed js/contact.js)
 // define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
-define( 'SKRINE_VERSION', '2.13.0' ); // 2.13.0: AEO for AI assistants: the firm and each practice area, sector and profile as structured data, /llms.txt, AI crawlers in robots.txt (inc/aeo.php; Skrine → Settings → AI crawlers)
+// define( 'SKRINE_VERSION', '2.13.0' ); // 2.13.0: AEO for AI assistants: the firm and each practice area, sector and profile as structured data, /llms.txt, AI crawlers in robots.txt (inc/aeo.php; Skrine → Settings → AI crawlers)
+define( 'SKRINE_VERSION', '2.13.1' ); // 2.13.1: the announcement pop-up shows its "Close" button only beside a link button (the ✕ alone otherwise)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

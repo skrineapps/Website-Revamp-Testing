@@ -193,7 +193,8 @@ add_action( 'customize_register', function ( $wp ) {
 	$add( 'title', array( 'label' => 'Heading', 'type' => 'text', 'description' => 'Required. Keep it short: one line on the bar.' ), 'sanitize_text_field' );
 	$add( 'text', array( 'label' => 'Text', 'type' => 'textarea', 'description' => 'Each line is a paragraph. The bar shows only the first line.' ), 'sanitize_textarea_field' );
 	$add( 'date', array( 'label' => 'Small line under the text', 'type' => 'text', 'description' => 'Optional, e.g. "Posted 3 December 2026". Not shown on the bar.' ), 'sanitize_text_field' );
-	$add( 'button_label', array( 'label' => 'Button: label', 'type' => 'text', 'description' => 'Leave empty for no button. The pop-up always has a "Close" button.' ), 'sanitize_text_field' );
+	// $add( 'button_label', array( 'label' => 'Button: label', 'type' => 'text', 'description' => 'Leave empty for no button. The pop-up always has a "Close" button.' ), 'sanitize_text_field' );
+	$add( 'button_label', array( 'label' => 'Button: label', 'type' => 'text', 'description' => 'Leave empty for no button: the pop-up then closes with its ✕ only. With a button, a "Close" button sits beside it.' ), 'sanitize_text_field' );
 	$add( 'button_url', array( 'label' => 'Button: link', 'type' => 'text', 'description' => 'A page of this site (e.g. contact.html) or a full address; another site opens in a new tab.' ), 'skrine_home_clean_url' );
 	$add( 'image', array( 'label' => 'Photo', 'description' => 'Only for "Pop-up with a photo". At least 900 × 1100 px, JPG under 300 KB.' ), 'esc_url_raw', function ( $id, $args ) use ( $wp ) {
 		return new WP_Customize_Image_Control( $wp, $id, $args );
