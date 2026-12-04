@@ -194,7 +194,102 @@ function skrine_seo_topic( $key ) {
 }
 
 /* what the Rank Math boxes should say for one post: [ keywords, title, description ] ('' = leave as it is) */
+/* ---------- Rank Math's tests (2.8.5) ----------
+   Rank Math checks the MAIN focus keyword (the first one) against the SEO title (at its start), the description,
+   the address and the start of the text. With short titles ("Employment | Skrine") the main keyword is the page's
+   own name; the search phrases ("employment lawyers Malaysia" …) follow it as extra keywords (5 at most). */
+
+/* page => its main focus keyword */
+function skrine_seo_primary_pages() {
+	return array(
+		'home' => 'Skrine', 'our-story' => 'our story', 'capabilities-v2' => 'practice areas', 'sectors-v2' => 'sectors',
+		'people' => 'people', 'china-desk' => 'China Desk', 'india-desk' => 'India Desk', 'alerts' => 'alerts',
+		'publications' => 'publications', 'news-events' => 'news & events', 'careers' => 'careers',
+		'professional-development' => 'professional development', 'skrine-dragons' => 'Skrine Dragons',
+		'sports-social' => 'sports & social', 'social-responsibility' => 'social responsibility',
+		'skrine-awards' => 'Skrine Awards', 'contact' => 'contact', 'archive' => 'archive', 'subscribe' => 'subscribe',
+	);
+}
+
+/* page => description with its main keyword in it (where the first plan's did not have it, or had none) */
+function skrine_seo_page_descriptions() {
+	return array(
+		'our-story'      => 'Our story: founded on 1 May 1963, Skrine is a Malaysian law firm guided by one belief, that integrity is the cornerstone of the practice of law.',
+		'sectors-v2'     => 'The sectors Skrine advises in Malaysia, from aviation, automotive and fintech to data centres, healthcare, the halal industry and maritime and shipping.',
+		'people'         => 'Skrine\'s people: meet our partners, consultants and associates, Malaysian lawyers in Kuala Lumpur advising on corporate, disputes and regulatory matters.',
+		'news-events'    => 'News & events from Skrine, a Malaysian law firm in Kuala Lumpur: the latest news, and the upcoming events and seminars our lawyers are speaking at.',
+		'careers'        => 'Careers at Skrine in Kuala Lumpur: open roles for lawyers, pupils in chambers, attachment students and our office team, and a look at life at the firm.',
+		'sports-social'  => 'Sports & social at Skrine: company trips, family days, lawyers\' socials, sport and the Annual Dinner, life outside the office.',
+		'skrine-awards'  => 'The Skrine Awards: long-service awards at every five-year milestone, academic and sporting awards for our staff\'s children, and the Staff Provident Fund.',
+	);
+}
+
+/* a practice area's or sector's main keyword: its name. Rank Math splits keywords at commas, so a name with commas
+   ("Oil, Gas and Energy") gives its first part, or the word chosen here (still near the start of the title). */
+function skrine_seo_primary_of( $post ) {
+	$pick = array( 'oil-gas-and-energy' => 'energy' );
+	if ( isset( $pick[ $post->post_name ] ) ) {
+		return $pick[ $post->post_name ];
+	}
+	$t = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
+	return trim( strtok( $t, ',' ) );
+}
+
+// "main, a, b, c" with the main keyword first, 5 at most (Rank Math's limit), no repeats
+function skrine_seo_kw( $primary, $rest ) {
+	$out = array();
+	foreach ( array_merge( array( $primary ), array_map( 'trim', explode( ',', (string) $rest ) ) ) as $k ) {
+		if ( '' !== $k && ! in_array( mb_strtolower( $k ), array_map( 'mb_strtolower', $out ), true ) ) {
+			$out[] = $k;
+		}
+	}
+	return implode( ', ', array_slice( $out, 0, 5 ) );
+}
+
+// a description that has the keyword in it: the text's first paragraph, else "<keyword>: <first paragraph>"
+function skrine_seo_desc_with( $keyword, $text ) {
+	$text = trim( (string) $text );
+	if ( '' === $text ) {
+		return '';
+	}
+	if ( false === mb_stripos( $text, $keyword ) ) {
+		$text = $keyword . ': ' . $text;
+	}
+	return skrine_seo_trim( $text, 160 );
+}
+
 function skrine_seo_plan_for( $post ) {
+	$v1 = skrine_seo_plan_v1( $post );
+	if ( ! $v1 ) {
+		return null;
+	}
+	$title = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
+	switch ( $post->post_type ) {
+		case 'page':
+			$slug    = (int) get_option( 'page_on_front' ) === (int) $post->ID ? 'home' : $post->post_name;
+			$primary = skrine_seo_primary_pages();
+			$descs   = skrine_seo_page_descriptions();
+			$meta    = skrine_page_meta();
+			$desc    = isset( $descs[ $slug ] ) ? $descs[ $slug ] : ( '' !== $v1[2] ? $v1[2] : ( isset( $meta[ $slug ] ) ? $meta[ $slug ][1] : '' ) );
+			return array( skrine_seo_kw( isset( $primary[ $slug ] ) ? $primary[ $slug ] : $title, $v1[0] ), $v1[1], $desc );
+
+		case 'skrine_practice':
+		case 'skrine_sector':
+			$intro   = skrine_lines( skrine_meta( $post->ID, 'intro' ) );
+			$primary = skrine_seo_primary_of( $post );
+			return array( skrine_seo_kw( $primary, $v1[0] ), $v1[1], skrine_seo_desc_with( $primary, $intro ? $intro[0] : '' ) );
+
+		case 'skrine_person':
+			return array( $v1[0], $v1[1], skrine_seo_desc_with( $title, skrine_summary( $post, 30 ) ) );
+
+		case 'skrine_job':
+			return array( skrine_seo_kw( $title, $v1[0] ), $v1[1], $v1[2] );
+	}
+	return $v1;
+}
+
+/* the first plan (2.7 – 2.8.4); kept to tell its keywords from ones typed by hand */
+function skrine_seo_plan_v1( $post ) {
 	$slug = $post->post_name;
 	switch ( $post->post_type ) {
 		case 'page':
@@ -211,7 +306,9 @@ function skrine_seo_plan_for( $post ) {
 				return array( $map[ $slug ][0], skrine_seo_auto_title( $post->post_title ), '' );
 			}
 			$t = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
-			return array( $t . ' lawyers Malaysia, ' . $t . ' Malaysia', skrine_seo_auto_title( $t ), '' );
+			// return array( $t . ' lawyers Malaysia, ' . $t . ' Malaysia', skrine_seo_auto_title( $t ), '' );
+			$k = trim( str_replace( ',', '', $t ) );   // (Rank Math splits keywords at commas)
+			return array( $k . ' lawyers Malaysia, ' . $k . ' Malaysia', skrine_seo_auto_title( $t ), '' );
 
 		case 'skrine_sector':
 			$map = skrine_seo_sectors();
@@ -220,7 +317,9 @@ function skrine_seo_plan_for( $post ) {
 				return array( $map[ $slug ][0], skrine_seo_auto_title( $post->post_title ), '' );
 			}
 			$t = html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' );
-			return array( $t . ' lawyers Malaysia, ' . $t . ' legal advice Malaysia', skrine_seo_auto_title( $t ), '' );
+			// return array( $t . ' lawyers Malaysia, ' . $t . ' legal advice Malaysia', skrine_seo_auto_title( $t ), '' );
+			$k = trim( str_replace( ',', '', $t ) );   // (Rank Math splits keywords at commas)
+			return array( $k . ' lawyers Malaysia, ' . $k . ' legal advice Malaysia', skrine_seo_auto_title( $t ), '' );
 
 		case 'skrine_person':
 			// only partners and consultants have a profile page
@@ -289,6 +388,30 @@ function skrine_seo_fill_all( $replace = false ) {
 
 // at the end of Skrine → Import: see skrine_import_run() in inc/importer.php
 
+// once (2.8.5): the main keyword first, and descriptions with it; boxes still as the first plan filled them are
+// updated, ones typed by hand are kept
+add_action( 'admin_init', function () {
+	if ( (int) get_option( 'skrine_seo_plan_ver' ) >= 2 ) {
+		return;
+	}
+	foreach ( skrine_seo_types() as $type ) {
+		foreach ( get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true ) ) as $p ) {
+			$new = skrine_seo_plan_for( $p );
+			$old = skrine_seo_plan_v1( $p );
+			if ( ! $new ) {
+				continue;
+			}
+			foreach ( array( 'rank_math_focus_keyword' => 0, 'rank_math_description' => 2 ) as $key => $i ) {
+				$now = (string) get_post_meta( $p->ID, $key, true );
+				if ( '' !== $new[ $i ] && ( '' === $now || ( $old && $now === $old[ $i ] ) ) && $now !== $new[ $i ] ) {
+					update_post_meta( $p->ID, $key, wp_slash( $new[ $i ] ) );
+				}
+			}
+		}
+	}
+	update_option( 'skrine_seo_plan_ver', 2 );
+}, 20 );
+
 // once: the long titles filled in earlier become the short ones (a title typed by hand is kept)
 add_action( 'admin_init', function () {
 	if ( get_option( 'skrine_seo_short_titles' ) ) {
@@ -318,6 +441,20 @@ add_action( 'wp_after_insert_post', function ( $id, $post ) {
 	}
 	skrine_seo_fill_post( $post, false );
 }, 20, 2 );
+
+/* ---------- Rank Math's score: the page's real text (admin/rankmath-content.js) ---------- */
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( ! defined( 'RANK_MATH_VERSION' ) || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+	$post = get_post();
+	// the pages drawn by the theme (not alerts, news or profiles: their text is in the editor)
+	if ( ! $post || 'publish' !== $post->post_status || ! in_array( $post->post_type, array( 'page', 'skrine_practice', 'skrine_sector' ), true ) ) {
+		return;
+	}
+	wp_enqueue_script( 'skrine-rankmath-content', get_template_directory_uri() . '/admin/rankmath-content.js', array( 'wp-hooks' ), SKRINE_VERSION, true );
+	wp_localize_script( 'skrine-rankmath-content', 'SKRINE_RM', array( 'url' => get_permalink( $post ) ) );
+} );
 
 /* ---------- the disputes pages (practice-area-v2.html?disputes=…) ---------- */
 function skrine_seo_disputes() {

@@ -51,7 +51,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.8.1' ); // 2.8.1: pages left from the old Elementor site show the design; blocked design pages are published again
 // define( 'SKRINE_VERSION', '2.8.2' ); // 2.8.2: CSS and scripts carry the version, so browsers fetch them again after an update
 // define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
-define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
+// define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
+define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

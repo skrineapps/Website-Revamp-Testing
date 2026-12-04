@@ -450,6 +450,8 @@ alert or job is published:
 
 SEO titles are kept short: the page name and "| Skrine" (e.g. "Employment | Skrine", "Careers | Skrine"); the keywords are in the focus keywords and the descriptions. Titles filled in by 2.7–2.8 ("Employment Lawyers in Malaysia | Skrine") are changed to the short ones once; titles typed by hand are kept.
 
+**Rank Math score (2.8.5).** The main (first) focus keyword is the page's own name ("Employment", "careers"), so it is at the start of the short title and in the address and the description; the search phrases follow it as extra keywords (5 at most; Rank Math splits keywords at commas, so names with commas use their first part). Pages, practice areas and sectors are drawn by the theme, so their editor holds little text: `admin/rankmath-content.js` gives Rank Math the published page's real text to score. Keywords and descriptions still as the first plan filled them are updated once; ones typed by hand are kept.
+
 **Skrine → SEO keywords** lists the plan and what is in Rank Math now, and has a button to fill the empty boxes
 again or to put the plan back. To change the plan for everyone, edit `inc/seo-keywords.php` and rebuild.
 
