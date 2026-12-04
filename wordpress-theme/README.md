@@ -444,6 +444,38 @@ The design's earlier page versions (`capabilities.html`, `practice-area.html` �
 All addresses are in one list at the top of `inc/pretty-urls.php`. After changing it, save **Settings → Permalinks**
 once. Permalinks must not be set to "Plain".
 
+## AEO: AI assistants (2.13.0, `inc/aeo.php`)
+
+Answer engine optimisation makes the site easy for AI assistants (ChatGPT, Perplexity, Google's AI Overviews,
+Claude) to read, quote and cite.
+
+- **Who Skrine is, on every page.** The structured data describes Skrine as a LegalService (a law firm):
+  - founded 1 May 1963
+  - address, phone and fax
+  - email and LinkedIn, from Appearance → Customize → Skrine footer
+  - member of Lex Mundi
+  - each practice area, with its page
+
+  With Rank Math this replaces Rank Math's own organisation or person (its "Local SEO" settings). The firm's facts are in `skrine_aeo_firm()`.
+- **Each page's own subject:**
+  - Practice area and sector pages are described as a Service provided by Skrine in Malaysia.
+  - Partner and consultant profiles are described as a Person: role, division, key practice areas, email, photo, and works for Skrine.
+  - Ordinary pages lose Rank Math's default Article, which named the WordPress user who posted the page as its author.
+  - Alerts and news keep their own Article (`inc/alert-seo.php`, `inc/news-seo.php`).
+- **`/llms.txt`.** A plain guide to the site for AI tools, made from WordPress and refreshed when content changes:
+  - a short description of the firm and its office
+  - key pages
+  - practice areas and sectors, each with its first paragraph
+  - partners and consultants, with their areas
+  - the 60 latest alerts
+
+  All entries link to their clean addresses.
+- **AI crawlers in robots.txt.**
+  - Answer bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot …) fetch a page to answer a question and cite it. They are always allowed.
+  - Training bots (GPTBot, ClaudeBot, Google-Extended, CCBot …) copy pages for training future models. They follow **Skrine → Settings → AI crawlers**: allowed for now, and can be switched to blocked. Google Search is not affected either way.
+  - While "Discourage search engines" is ticked (staging), robots.txt is left as WordPress has it.
+  - If the host serves a `robots.txt` file of its own, WordPress's version (and this section) is not used.
+
 ## SEO keywords (Skrine → SEO keywords, with Rank Math)
 
 `inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the

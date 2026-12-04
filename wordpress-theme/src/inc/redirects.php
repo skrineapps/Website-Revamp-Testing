@@ -179,6 +179,7 @@ function skrine_settings_page() {
 				Alerts, news stories, people, job openings, practice areas and sectors are matched automatically; everything else follows these rules.</p>
 			<textarea name="skrine_redirects" class="large-text code" rows="22"><?php echo esc_textarea( get_option( 'skrine_redirects', skrine_default_redirects() ) ); ?></textarea>
 			<p class="description">Example: <code>/more/contact → contact.html</code>. Old pages with no rule and no match show the "not found" page.</p>
+			<?php do_action( 'skrine_settings_fields' ); // more settings (e.g. AI crawlers, inc/aeo.php) ?>
 			<?php submit_button(); ?>
 		</form>
 	</div>
