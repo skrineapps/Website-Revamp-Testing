@@ -110,8 +110,28 @@ function skrine_term( $post_id, $tax ) {
 
 function skrine_thumb( $post_id, $size = 'large' ) {
 	$id = get_post_thumbnail_id( $post_id );
-	return $id ? (string) wp_get_attachment_image_url( $id, $size ) : '';
+	// return $id ? (string) wp_get_attachment_image_url( $id, $size ) : '';
+	return $id ? skrine_abs_url( (string) wp_get_attachment_image_url( $id, $size ) ) : '';
 }
+
+/* Media Library addresses in full ("https://…/wp-content/uploads/x.png").
+   Some hosts and plugins shorten them to "/wp-content/uploads/x.png"; the design's scripts take an address that is
+   not a full one for a file name of their own (People looked in "current design/images/people/" and showed no photo). */
+function skrine_abs_url( $url ) {
+	$url = (string) $url;
+	if ( '' !== $url && '/' === $url[0] && ( ! isset( $url[1] ) || '/' !== $url[1] ) ) {
+		$home = wp_parse_url( home_url( '/' ) );
+		$url  = $home['scheme'] . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' ) . $url;
+	}
+	return $url;
+}
+add_filter( 'wp_get_attachment_url', 'skrine_abs_url', PHP_INT_MAX );
+add_filter( 'wp_get_attachment_image_src', function ( $img ) {
+	if ( is_array( $img ) && ! empty( $img[0] ) ) {
+		$img[0] = skrine_abs_url( $img[0] );
+	}
+	return $img;
+}, PHP_INT_MAX );
 
 function skrine_body( $post ) {
 	$c = $post->post_content;

@@ -50,6 +50,10 @@ add_action( 'after_switch_theme', 'skrine_activate' );
 add_action( 'admin_init', function () {
 	if ( get_option( 'skrine_theme_version' ) !== SKRINE_VERSION ) {
 		skrine_activate();
+		// the site's content is put together again by the new version (the saved copies may be in the old shape)
+		if ( function_exists( 'skrine_bump_data' ) ) {
+			skrine_bump_data();
+		}
 		// 2.2: the old site's /search now opens the search page (saved redirect lists still had "/search → /")
 		$rules = get_option( 'skrine_redirects' );
 		$old = '#^/search\s*(→|->|=>)\s*/\s*$#mu';
