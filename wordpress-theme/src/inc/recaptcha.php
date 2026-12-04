@@ -1,6 +1,9 @@
 <?php
 /**
- * Spam protection for the website's forms: Google reCAPTCHA v3 (invisible; a small badge shows on form pages)
+ * Spam protection for the website's forms: Google reCAPTCHA v3 (invisible)
+ * (was: "… (invisible; a small badge shows on form pages)"
+ *  2.12.5: no floating badge; Google's notice "This site is protected by reCAPTCHA…" shows under each form's send
+ *  button instead, which Google allows in place of the badge: js/forms.js notice(), css/style.css)
  *
  * Forms covered: Contact Us (skrine_enquiry), Subscribe (skrine_subscribe), job applications (skrine_apply).
  * Keys: Skrine → Email & forms → Spam protection, or in wp-config.php (these take priority):
@@ -161,7 +164,10 @@ function skrine_recaptcha_fields() {
 	<p>Google reCAPTCHA v3 checks, invisibly, that the Contact Us, Subscribe and job application forms are sent by people.
 		Get the two keys at <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">google.com/recaptcha/admin</a>
 		(type: score based, v3; domains: the website's address). Leave both empty to switch it off.</p>
+	<?php /* (before 2.12.5)
 	<p><strong>Now:</strong> <?php echo $rc['on'] ? 'On' . ( $config ? ' (keys set in wp-config.php)' : '' ) . ' — a small reCAPTCHA badge shows on the form pages.' : 'Off — the forms use the usual checks only.'; ?></p>
+	*/ ?>
+	<p><strong>Now:</strong> <?php echo $rc['on'] ? 'On' . ( $config ? ' (keys set in wp-config.php)' : '' ) . ' — Google\'s notice ("This site is protected by reCAPTCHA…") shows under each form\'s send button, in place of its floating badge.' : 'Off — the forms use the usual checks only.'; ?></p>
 	<?php
 	// the last refused sending and why (refused sendings are not saved anywhere else)
 	$last = get_option( 'skrine_recaptcha_last_refused', '' );

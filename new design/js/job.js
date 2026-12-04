@@ -242,7 +242,12 @@
     var lastActions = form.querySelector('.jb-pane[data-pane="3"] .jb-actions');
     lastActions.parentNode.insertBefore(sendErr, lastActions);
     // spam protection (reCAPTCHA v3, js/forms.js): Google's script with the page, when the site has keys
-    if (window.SkrineForms) window.SkrineForms.recaptchaLoad(function () {});
+    // if (window.SkrineForms) window.SkrineForms.recaptchaLoad(function () {});
+    // (and Google's notice under "Submit application", instead of its floating badge)
+    if (window.SkrineForms) {
+      window.SkrineForms.recaptchaLoad(function () {});
+      if (window.SkrineForms.notice) window.SkrineForms.notice(form);
+    }
   }
 
   form.addEventListener("submit", function (e) {

@@ -15,6 +15,8 @@
    - Spam protection (reCAPTCHA v3): when Skrine → Email & forms has the keys, SKRINE_FORMS.recaptcha holds the
      site key. Google's script is then loaded on the pages with a form, and each sending carries a fresh token
      ("recaptcha") that WordPress checks with Google (inc/recaptcha.php). No keys: nothing is loaded.
+     Google's floating badge is hidden and its notice ("This site is protected by reCAPTCHA…") shows under
+     the form's send button instead (notice(); Google's rule for hiding the badge).
 
    Use:  SkrineForms.wire(form, { action: "skrine_subscribe", onDone: fn, errorEl: el })
          SkrineForms.token("skrine_apply", function (token) { … })   (job.js; "" when off or unavailable)
@@ -56,6 +58,26 @@
     });
   }
 
+  /* Google's notice under the form's send button, in place of its floating badge (bottom right).
+     Google allows hiding the badge only when this text shows in the form, so both happen here together,
+     and only when the site has keys (no keys: no reCAPTCHA, no badge, no notice).
+     The badge is hidden by css/style.css (html.sk-rc-quiet .grecaptcha-badge). */
+  function notice(form) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!form || !CFG.recaptcha || form.querySelector(".sk-rc-notice")) return;
+    var btns = form.querySelectorAll('button[type="submit"]');
+    var btn = btns[btns.length - 1];
+    var row = btn ? btn.parentNode : null;
+    var p = document.createElement("p");
+    p.className = "sk-rc-notice";
+    p.innerHTML = 'This site is protected by reCAPTCHA and the Google ' +
+      '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and ' +
+      '<a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.';
+    if (row && row !== form) row.parentNode.insertBefore(p, row.nextSibling);
+    else form.appendChild(p);
+    document.documentElement.classList.add("sk-rc-quiet");
+  }
+
   function trap(form) {
     if (form.querySelector('input[name="website"]')) return;
     var t = document.createElement("input");
@@ -74,6 +96,8 @@
     if (live) trap(form);
     // (Google's script loads with the page, so its badge shows and sending isn't held up)
     if (live) recaptchaLoad(function () {});
+    // (and Google's notice under the send button, instead of the badge)
+    if (live) notice(form);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -119,5 +143,6 @@
   }
 
   // window.SkrineForms = { wire: wire };
-  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
+  // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
+  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice };
 })();

@@ -64,7 +64,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.12.2' ); // 2.12.2: the same fix for text and HTML fields too (2.12.1 covered only the lists); the theme reads its settings with skrine_get_mod()
 // define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: Skrine → SEO keywords shows how many alerts and news have a main keyword, and fills them all with one button
 // (2.12.3 was also used for the Contact fix below in a parallel commit; merged as 2.12.4 so browsers fetch the fixed js/contact.js)
-define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
+// define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
+define( 'SKRINE_VERSION', '2.12.5' ); // 2.12.5: no floating reCAPTCHA badge; Google's notice shows under each form's send button instead (js/forms.js, css/style.css)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

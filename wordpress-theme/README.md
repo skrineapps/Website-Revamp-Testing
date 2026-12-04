@@ -614,6 +614,14 @@ shown again. If Google can't be reached, or refuses the secret key, forms still 
 says so). Empty keys = off. The keys can also be set in wp-config.php (`SKRINE_RECAPTCHA_SITE_KEY`,
 `SKRINE_RECAPTCHA_SECRET`). Code: `inc/recaptcha.php`, the design's `js/forms.js` (also loaded on `job.html`).
 
+**No floating badge (2.12.5):** Google's reCAPTCHA badge (bottom right) is hidden. Instead, Google's notice — *This site
+is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply*, with both links — shows in small
+text under the send button of each form (Contact Us, Subscribe, Unsubscribe, job application). Google allows hiding the
+badge only when this notice shows in the form, so `js/forms.js` (`notice()`) adds the notice and hides the badge
+together, and only when the keys are set. The badge is hidden with `visibility: hidden` (`css/style.css`,
+`html.sk-rc-quiet .grecaptcha-badge`), not `display: none`, which can stop reCAPTCHA working. Worth mentioning
+reCAPTCHA in the PDPA Notice too (it sends Google the visitor's IP address and how the page is used).
+
 **Alert emails to subscribers** (`inc/subscribers.php`):
 
 - A new subscriber gets a short welcome email.

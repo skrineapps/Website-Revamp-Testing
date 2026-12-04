@@ -1672,3 +1672,12 @@ html.lenis, html.lenis body { height: auto; }
     hyphens: auto;
   }
 }
+
+/* ---------- reCAPTCHA (js/forms.js): Google's notice under a form's send button, in place of its floating badge ----------
+   Google allows hiding the badge only when this notice shows in the form, so the badge is hidden only on
+   pages where js/forms.js has added the notice (it adds the class "sk-rc-quiet" to <html>).
+   visibility, not display:none: with display:none reCAPTCHA may stop working in some browsers. */
+html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
+.sk-rc-notice { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-soft, #6b6b6b); }
+.sk-rc-notice a { color: inherit; text-decoration: underline; }
+.sk-rc-notice a:hover { color: var(--red, #c8102e); }
