@@ -53,7 +53,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
 // define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
 // define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
-define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
+// define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
+// (2.9.0 replaced by 2.10.0 for the older alerts)
+// define( 'SKRINE_VERSION', '2.10.0' ); // 2.10.0: the older alerts (Jan 2024 – Jun 2026) with their full text, listed in the Archive; Skrine → Import step "Older alerts (Archive)"
+// (2.10.0 replaced by 2.11.0 for the forms' spam protection)
+define( 'SKRINE_VERSION', '2.11.0' ); // 2.11.0: spam protection for the forms, Google reCAPTCHA v3 (inc/recaptcha.php; keys in Skrine → Email & forms)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -93,5 +97,6 @@ require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
 require get_template_directory() . '/inc/job-tools.php';
 require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
+require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';

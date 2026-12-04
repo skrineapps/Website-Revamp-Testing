@@ -197,6 +197,64 @@ function skrine_type_ready( $type ) {
 	return $c && ( (int) $c->publish + (int) $c->draft + (int) $c->future + (int) $c->private ) > 0;
 }
 
+/* ---------- one alert: [ its row in the lists, its full entry (null without text), ticked "Archive" ] ----------
+   $with_body false: the full entry without its text (cheaper, for lists) */
+function skrine_alert_parts( $p, $refs, $with_body = true ) {
+	// only people still at Skrine (in People): someone who has left is no longer named, anywhere
+	$authors = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'authors' ) ), function ( $n ) {
+		return '' !== skrine_person_known( $n );
+	} ) );
+	// the practice area(s) it belongs to: "area:<slug>" … (the practice pages list it in their Insights)
+	$areas = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'areas' ) ), function ( $k ) use ( $refs ) {
+		return isset( $refs[ $k ] );
+	} ) );
+	$item = array(
+		'title'    => $p->post_title,
+		'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
+		'date'     => get_the_date( 'Y-m-d', $p ),
+		'topic'    => skrine_term( $p->ID, 'skrine_topic' ),
+		'practice' => skrine_meta( $p->ID, 'practice' ),
+		'authors'  => skrine_names_text( $authors ),
+		'excerpt'  => skrine_summary( $p ),
+		'areas'    => $areas,
+	);
+	$img = skrine_thumb( $p->ID );
+	if ( $img ) {
+		$item['image'] = $img;
+		// the part of the photo to keep in view ("Photo position")
+		$focus = (string) skrine_meta( $p->ID, 'image_focus' );
+		if ( preg_match( '/^\d{1,3}% \d{1,3}%$/', $focus ) ) {
+			$item['focus'] = $focus;
+		}
+	}
+	$archived = (bool) skrine_meta( $p->ID, 'archived' );
+	$entry    = null;
+	if ( trim( $p->post_content ) !== '' ) {
+		$slug  = skrine_slugify( $p->post_title );
+		$notes = array();
+		foreach ( skrine_lines( skrine_meta( $p->ID, 'notes' ) ) as $i => $n ) {
+			$notes[] = array( 'n' => $i + 1, 'html' => $n );
+		}
+		$entry = array(
+			'slug'     => $slug,
+			'title'    => $item['title'],
+			'label'    => $item['label'],
+			'date'     => $item['date'],
+			'topic'    => $item['topic'],
+			'practice' => $item['practice'],
+			'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
+			'body'     => $with_body ? array( skrine_body( $p ) ) : array(),
+			'notes'    => $notes,
+			'archived' => $archived,
+			// under the title, each linking to its page
+			'areas'    => array_map( function ( $k ) use ( $refs ) {
+				return array( 'title' => $refs[ $k ][0], 'href' => $refs[ $k ][1] );
+			}, $areas ),
+		);
+	}
+	return array( $item, $entry, $archived );
+}
+
 /* ---------- the data sets ---------- */
 function skrine_build_set( $set ) {
 	switch ( $set ) {
@@ -204,63 +262,76 @@ function skrine_build_set( $set ) {
 			$list = array();
 			$full = array();
 			$refs = skrine_area_refs();
+			// (the loop below, before each alert's parts moved to skrine_alert_parts(), shared with the archived alerts)
+			// foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+			// // $authors = skrine_lines( skrine_meta( $p->ID, 'authors' ) );
+			// // only people still at Skrine (in People): someone who has left is no longer named, anywhere
+			// $authors = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'authors' ) ), function ( $n ) {
+			// return '' !== skrine_person_known( $n );
+			// } ) );
+			// // the practice area(s) it belongs to: "area:<slug>" … (the practice pages list it in their Insights)
+			// $areas = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'areas' ) ), function ( $k ) use ( $refs ) {
+			// return isset( $refs[ $k ] );
+			// } ) );
+			// $item    = array(
+			// 'title'    => $p->post_title,
+			// 'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
+			// 'date'     => get_the_date( 'Y-m-d', $p ),
+			// 'topic'    => skrine_term( $p->ID, 'skrine_topic' ),
+			// 'practice' => skrine_meta( $p->ID, 'practice' ),
+			// 'authors'  => skrine_names_text( $authors ),
+			// 'excerpt'  => skrine_summary( $p ),
+			// 'areas'    => $areas,
+			// );
+			// $img = skrine_thumb( $p->ID );
+			// if ( $img ) {
+			// $item['image'] = $img;
+			// // the part of the photo to keep in view ("Photo position")
+			// $focus = (string) skrine_meta( $p->ID, 'image_focus' );
+			// if ( preg_match( '/^\d{1,3}% \d{1,3}%$/', $focus ) ) {
+			// $item['focus'] = $focus;
+			// }
+			// }
+			// // $list[] = $item;
+			// // ticked "Archive": kept in the Archive (inc/archive.php), not on the Alerts page or elsewhere; its page still opens
+			// $archived = (bool) skrine_meta( $p->ID, 'archived' );
+			// if ( ! $archived ) {
+			// $list[] = $item;
+			// }
+			// if ( trim( $p->post_content ) !== '' ) {
+			// $slug          = skrine_slugify( $p->post_title );
+			// $notes         = array();
+			// foreach ( skrine_lines( skrine_meta( $p->ID, 'notes' ) ) as $i => $n ) {
+			// $notes[] = array( 'n' => $i + 1, 'html' => $n );
+			// }
+			// $full[ $slug ] = array(
+			// 'slug'     => $slug,
+			// 'title'    => $item['title'],
+			// 'label'    => $item['label'],
+			// 'date'     => $item['date'],
+			// 'topic'    => $item['topic'],
+			// 'practice' => $item['practice'],
+			// 'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
+			// 'body'     => array( skrine_body( $p ) ),
+			// 'notes'    => $notes,
+			// 'archived' => $archived,
+			// // under the title, each linking to its page
+			// 'areas'    => array_map( function ( $k ) use ( $refs ) {
+			// return array( 'title' => $refs[ $k ][0], 'href' => $refs[ $k ][1] );
+			// }, $areas ),
+			// );
+			// }
+			// }
 			foreach ( skrine_query( 'skrine_alert' ) as $p ) {
-				// $authors = skrine_lines( skrine_meta( $p->ID, 'authors' ) );
-				// only people still at Skrine (in People): someone who has left is no longer named, anywhere
-				$authors = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'authors' ) ), function ( $n ) {
-					return '' !== skrine_person_known( $n );
-				} ) );
-				// the practice area(s) it belongs to: "area:<slug>" … (the practice pages list it in their Insights)
-				$areas = array_values( array_filter( skrine_lines( skrine_meta( $p->ID, 'areas' ) ), function ( $k ) use ( $refs ) {
-					return isset( $refs[ $k ] );
-				} ) );
-				$item    = array(
-					'title'    => $p->post_title,
-					'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
-					'date'     => get_the_date( 'Y-m-d', $p ),
-					'topic'    => skrine_term( $p->ID, 'skrine_topic' ),
-					'practice' => skrine_meta( $p->ID, 'practice' ),
-					'authors'  => skrine_names_text( $authors ),
-					'excerpt'  => skrine_summary( $p ),
-					'areas'    => $areas,
-				);
-				$img = skrine_thumb( $p->ID );
-				if ( $img ) {
-					$item['image'] = $img;
-					// the part of the photo to keep in view ("Photo position")
-					$focus = (string) skrine_meta( $p->ID, 'image_focus' );
-					if ( preg_match( '/^\d{1,3}% \d{1,3}%$/', $focus ) ) {
-						$item['focus'] = $focus;
-					}
+				list( $item, $entry, $archived ) = skrine_alert_parts( $p, $refs );
+				// ticked "Archive": kept in the Archive (inc/archive.php), not on the Alerts page or elsewhere; its page still
+				// opens, with its text served by year (/skrine-data/alert-archive-text.js), not with every page's alerts
+				if ( $archived ) {
+					continue;
 				}
-				// $list[] = $item;
-				// ticked "Archive": kept in the Archive (inc/archive.php), not on the Alerts page or elsewhere; its page still opens
-				$archived = (bool) skrine_meta( $p->ID, 'archived' );
-				if ( ! $archived ) {
-					$list[] = $item;
-				}
-				if ( trim( $p->post_content ) !== '' ) {
-					$slug          = skrine_slugify( $p->post_title );
-					$notes         = array();
-					foreach ( skrine_lines( skrine_meta( $p->ID, 'notes' ) ) as $i => $n ) {
-						$notes[] = array( 'n' => $i + 1, 'html' => $n );
-					}
-					$full[ $slug ] = array(
-						'slug'     => $slug,
-						'title'    => $item['title'],
-						'label'    => $item['label'],
-						'date'     => $item['date'],
-						'topic'    => $item['topic'],
-						'practice' => $item['practice'],
-						'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
-						'body'     => array( skrine_body( $p ) ),
-						'notes'    => $notes,
-						'archived' => $archived,
-						// under the title, each linking to its page
-						'areas'    => array_map( function ( $k ) use ( $refs ) {
-							return array( 'title' => $refs[ $k ][0], 'href' => $refs[ $k ][1] );
-						}, $areas ),
-					);
+				$list[] = $item;
+				if ( $entry ) {
+					$full[ $entry['slug'] ] = $entry;
 				}
 			}
 			// return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full );
@@ -277,6 +348,21 @@ function skrine_build_set( $set ) {
 				);
 			}
 			return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full, 'SKRINE_ALERT_TOPICS' => (object) $topics );
+
+		case 'alertarchive':
+			// the archived alerts that have a page (the older alerts from skrine.com, and any ticked "Archive"):
+			// their list details, for their pages, the Archive and the site search; the text is served by year
+			$list = array();
+			$refs = skrine_area_refs();
+			foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+				if ( ! skrine_meta( $p->ID, 'archived' ) || trim( $p->post_content ) === '' ) {
+					continue;
+				}
+				list( $item ) = skrine_alert_parts( $p, $refs, false );
+				unset( $item['image'], $item['focus'], $item['areas'] );
+				$list[] = array( 'slug' => skrine_slugify( $p->post_title ) ) + $item;
+			}
+			return array( 'SKRINE_ALERTS_ARCHIVE' => $list );
 
 		case 'publications':
 			$list = array();
@@ -590,6 +676,8 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 function skrine_set_types() {
 	return array(
 		'alerts'       => 'skrine_alert',
+		// the archived alerts' list details (their text: inc/archive.php, by year)
+		'alertarchive' => 'skrine_alert',
 		'publications' => 'skrine_publication',
 		'news'         => 'skrine_news',
 		'deals'        => 'skrine_deal',

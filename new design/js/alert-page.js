@@ -5,8 +5,13 @@
    - Body with numbered notes that link both ways
    - Disclaimer, previous / next full alerts, related alerts
    Data: js/alerts-full-data.js (+ alerts-data.js for related)
+   Archived alerts (the older ones, listed in the Archive): js/alerts-archive/index.js lists them,
+   and their text is in js/alerts-archive/<year>.js, loaded here only for the alert being read
+   (WordPress: window.SKRINE_ALERTS_ARCHIVE_TEXT_URL gives the address of that year's text).
    ========================================================= */
-(function () {
+// (function () {
+// (named, so it can run again once an archived alert's year has loaded)
+(function run() {
   "use strict";
 
   var A = window.SkrineArticle;
@@ -18,6 +23,25 @@
 
   var slug = new URLSearchParams(location.search).get("a") || "";
   var D = FULL[slug];
+  // an archived alert: its year's text is loaded the first time, then the page is drawn
+  var ARCHIVE = window.SKRINE_ALERTS_ARCHIVE || [];
+  var ARC = null;
+  if (!D) {
+    ARC = ARCHIVE.filter(function (x) { return x.slug === slug; })[0] || null;
+    if (ARC) {
+      var year = ARC.date.slice(0, 4);
+      var TEXT = window.SKRINE_ALERTS_ARCHIVE_TEXT || {};
+      if (!TEXT[year] && !run.loading) {
+        run.loading = true;
+        var src = document.createElement("script");
+        src.src = window.SKRINE_ALERTS_ARCHIVE_TEXT_URL ? window.SKRINE_ALERTS_ARCHIVE_TEXT_URL(year) : "js/alerts-archive/" + year + ".js";
+        src.onload = src.onerror = function () { run(); };
+        document.body.appendChild(src);
+        return;
+      }
+      D = (TEXT[year] || {})[slug];
+    }
+  }
   if (!D) {
     document.querySelectorAll(".ar-crumbs, .ar-head, .ar-layout").forEach(function (n) { n.hidden = true; });
     document.getElementById("arMissing").hidden = false;
@@ -148,7 +172,14 @@
   body.appendChild(disc);
 
   // previous / next among the full alerts (newest first)
-  var keys = Object.keys(FULL).sort(function (a, b) { return FULL[a].date < FULL[b].date ? 1 : -1; });
+  // var keys = Object.keys(FULL).sort(function (a, b) { return FULL[a].date < FULL[b].date ? 1 : -1; });
+  // (an archived alert: among the archived alerts)
+  var POOL = FULL;
+  if (ARC) {
+    POOL = {};
+    ARCHIVE.forEach(function (x) { POOL[x.slug] = x; });
+  }
+  var keys = Object.keys(POOL).sort(function (a, b) { return POOL[a].date < POOL[b].date ? 1 : -1; });
   var i = keys.indexOf(slug);
   var pager = el("nav", "ar-pager");
   pager.setAttribute("aria-label", "More alerts");
@@ -163,8 +194,10 @@
     var text = el("span", "ar-pager-text");
     var dir = el("span", "ar-pager-dir", x[1]);
     text.appendChild(dir);
-    text.appendChild(el("span", "ar-pager-title", FULL[x[0]].title));
-    if (FULL[x[0]].date) text.appendChild(el("span", "ar-pager-date", A.longDate(FULL[x[0]].date)));
+    // text.appendChild(el("span", "ar-pager-title", FULL[x[0]].title));
+    // if (FULL[x[0]].date) text.appendChild(el("span", "ar-pager-date", A.longDate(FULL[x[0]].date)));
+    text.appendChild(el("span", "ar-pager-title", POOL[x[0]].title));
+    if (POOL[x[0]].date) text.appendChild(el("span", "ar-pager-date", A.longDate(POOL[x[0]].date)));
     if (x[2] === "prev") { a.appendChild(arrow); a.appendChild(text); }
     else { a.appendChild(text); a.appendChild(arrow); }
     pager.appendChild(a);

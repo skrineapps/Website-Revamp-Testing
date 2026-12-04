@@ -176,6 +176,8 @@ function toBlocks(inner) {
 
 const DATA_SETS = {
   alerts: ["alerts-data.js", "alerts-full-data.js"], publications: ["publications-data.js"], news: ["news-data.js", "news-full-data.js"],
+  // the older alerts kept in the Archive: their list details (their text: inc/archive.php, by year)
+  alertarchive: ["alerts-archive/index.js"],
   people: ["people-data.js"], profiles: ["profiles-data.js"], jobs: ["jobs-data.js"],
   practices: ["practice-data-v2.js"],
   // the Archive's sections and their articles (inc/archive.php)
@@ -474,6 +476,37 @@ const alerts = W.SKRINE_ALERTS.map((a) => {
     },
   };
 });
+// the older alerts from skrine.com, kept in the Archive (js/alerts-archive/: index.js lists them, <year>.js holds
+// their text). Seeded ticked "Archive", after the current alerts with the same key maker, so no existing key changes.
+const AW = {};
+const arcDir = path.join(ND, "js/alerts-archive");
+if (fs.existsSync(arcDir)) {
+  vm.runInNewContext(read(path.join(arcDir, "index.js")), { window: AW });
+  for (const f of fs.readdirSync(arcDir).filter((x) => /^\d{4}\.js$/.test(x))) vm.runInNewContext(read(path.join(arcDir, f)), { window: AW });
+}
+const alertsArchive = (AW.SKRINE_ALERTS_ARCHIVE || []).map((a) => {
+  const F = ((AW.SKRINE_ALERTS_ARCHIVE_TEXT || {})[a.date.slice(0, 4)] || {})[a.slug];
+  if (!F) throw new Error("archived alert without its text: " + a.slug);
+  return {
+    key: alertKey(a.date, a.title), title: a.title, date: a.date, excerpt: a.excerpt || "", topic: a.topic || "",
+    body: F.body.join("\n"),
+    meta: {
+      label: a.label || "", practice: a.practice || "", areas: areaKey(a.practice),
+      authors: F.authors.map((x) => x.name).join("\n"),
+      notes: F.notes.map((n) => n.html).join("\n"),
+      archived: "1",
+    },
+  };
+});
+// every alert's page address must be its own
+{
+  const seen = new Map();
+  for (const a of [...W.SKRINE_ALERTS, ...(AW.SKRINE_ALERTS_ARCHIVE || [])]) {
+    const s = slugify(a.title);
+    if (seen.has(s) && seen.get(s) !== a.date) throw new Error("two alerts share the address " + s);
+    seen.set(s, a.date);
+  }
+}
 const publications = W.SKRINE_PUBLICATIONS.map((p) => ({
   key: pubKey(p.date, p.title), title: p.title, date: p.date, excerpt: p.summary || "", topic: p.topic || "",
   image: img("images/publications/" + p.cover),
@@ -588,6 +621,7 @@ for (const r of [...alerts, ...news, ...life]) for (const m of (r.body || "").ma
 
 write("seed/people.json", JSON.stringify(people));
 write("seed/alerts.json", JSON.stringify(alerts));
+write("seed/alerts_archive.json", JSON.stringify(alertsArchive));
 write("seed/publications.json", JSON.stringify(publications));
 write("seed/news.json", JSON.stringify(news));
 write("seed/deals.json", JSON.stringify(deals));
@@ -648,12 +682,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.9.0
+Version: 2.11.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine
@@ -662,5 +697,5 @@ Text Domain: skrine
 `);
 
 console.log(`life at skrine: ${life.length} stories (${life.filter((x) => x.meta.section === "development").length} talks) · ${life.reduce((a, x) => a + x.gallery.length, 0)} gallery photos`);
-console.log(`pages ${pages.length + 1} · alerts ${alerts.length} (${alerts.filter((a) => a.body).length} full) · publications ${publications.length} · news ${news.length} (${news.filter((n) => n.body).length} full) · deals ${deals.length} · jobs ${jobs.length}`);
+console.log(`pages ${pages.length + 1} · alerts ${alerts.length} (${alerts.filter((a) => a.body).length} full) · older alerts (Archive) ${alertsArchive.length} · publications ${publications.length} · news ${news.length} (${news.filter((n) => n.body).length} full) · deals ${deals.length} · jobs ${jobs.length}`);
 console.log(`media to import: ${mediaList.length} · missing images: ${[...media].length - mediaList.length}`);

@@ -53,7 +53,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.8.3' ); // 2.8.3: short SEO titles ("Employment | Skrine")
 // define( 'SKRINE_VERSION', '2.8.4' ); // 2.8.4: photos always with their full address (People photos were missing on hosts that shorten them)
 // define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
-define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
+// define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
+// (2.9.0 replaced by 2.10.0 for the older alerts)
+define( 'SKRINE_VERSION', '2.10.0' ); // 2.10.0: the older alerts (Jan 2024 – Jun 2026) with their full text, listed in the Archive; Skrine → Import step "Older alerts (Archive)"
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';

@@ -53,6 +53,8 @@
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/people-links.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php skrine_data( 'profiles', array( 'profiles-data.js' ) ); ?>
   <?php skrine_data( 'alerts', array( 'alerts-data.js', 'alerts-full-data.js' ) ); ?>
+  <?php skrine_data( 'alertarchive', array( 'alerts-archive/index.js' ) ); ?>
+   <!-- the older alerts (Archive); their text loads by year -->
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/article-common.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/alert-practice-links.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>   <!-- each alert's practice area (by its practice label) -->
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/alert-page.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>

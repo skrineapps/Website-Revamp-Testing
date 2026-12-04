@@ -51,6 +51,8 @@
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/sector-data.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php skrine_data( 'practices', array( 'practice-data-v2.js' ) ); ?>
   <?php skrine_data( 'alerts', array( 'alerts-data.js', 'alerts-full-data.js' ) ); ?>
+  <?php skrine_data( 'alertarchive', array( 'alerts-archive/index.js' ) ); ?>
+   <!-- the older alerts (Archive) -->
   <?php skrine_data( 'news', array( 'news-data.js', 'news-full-data.js' ) ); ?>
   <?php skrine_data( 'publications', array( 'publications-data.js' ) ); ?>
   <?php skrine_data( 'life', array( 'life-data.js' ) ); ?>

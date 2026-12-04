@@ -48,6 +48,8 @@
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/main.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php skrine_data( 'publications', array( 'publications-data.js' ) ); ?>
   <?php skrine_data( 'news', array( 'news-data.js', 'news-full-data.js' ) ); ?>
+  <?php skrine_data( 'alertarchive', array( 'alerts-archive/index.js' ) ); ?>
+   <!-- the older alerts, kept in the Archive -->
   <?php skrine_data( 'archive' ); ?>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/archive.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php wp_footer(); ?>

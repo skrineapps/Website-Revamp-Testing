@@ -164,6 +164,8 @@ function skrine_import_steps() {
 		'media'        => array( 'Images → Media Library', 4 ),
 		'people'       => array( 'People', 20 ),
 		'alerts'       => array( 'Alerts', 25 ),
+		// the older alerts from skrine.com, kept in the Archive (ticked "Archive"); a smaller batch, as each has its full text
+		'alerts_archive' => array( 'Older alerts (Archive)', 20 ),
 		'publications' => array( 'Publications', 10 ),
 		'news'         => array( 'News', 10 ),
 		'deals'        => array( 'Deals', 10 ),
@@ -200,7 +202,9 @@ function skrine_import_types() {
 	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector' );
 	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive' );
 	// (+ Life at Skrine stories: the Professional Development talks and the other sections' stories)
-	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life' );
+	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life' );
+	// (+ the older alerts kept in the Archive: alerts too)
+	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'alerts_archive' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life' );
 }
 
 function skrine_import_total( $step ) {

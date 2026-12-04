@@ -333,6 +333,12 @@ function skrine_email_page() {
 					<td><input type="text" class="regular-text" id="skrine_smtp_from_name" name="skrine_smtp[from_name]" value="<?php echo esc_attr( $o['from_name'] ); ?>" placeholder="Skrine"></td>
 				</tr>
 			</table>
+			<?php
+			// spam protection: reCAPTCHA keys (inc/recaptcha.php)
+			if ( function_exists( 'skrine_recaptcha_fields' ) ) {
+				skrine_recaptcha_fields();
+			}
+			?>
 			<?php submit_button( 'Save' ); ?>
 		</form>
 

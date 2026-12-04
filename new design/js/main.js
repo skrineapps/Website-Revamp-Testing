@@ -141,7 +141,9 @@
   // load the index and any data files this page doesn't already have
   var SEARCH_FILES = [
     ["SKRINE_PEOPLE", "people-data"], ["SKRINE_PRACTICES", "practice-data"], ["SKRINE_SECTORS", "sector-data"],
-    ["SKRINE_ALERTS", "alerts-data"], ["SKRINE_ALERTS_FULL", "alerts-full-data"], ["SKRINE_NEWS", "news-data"],
+    // ["SKRINE_ALERTS", "alerts-data"], ["SKRINE_ALERTS_FULL", "alerts-full-data"], ["SKRINE_NEWS", "news-data"],
+    // (+ the older alerts kept in the Archive)
+    ["SKRINE_ALERTS", "alerts-data"], ["SKRINE_ALERTS_FULL", "alerts-full-data"], ["SKRINE_ALERTS_ARCHIVE", "alerts-archive/index"], ["SKRINE_NEWS", "news-data"],
     ["SKRINE_NEWS_FULL", "news-full-data"], ["SKRINE_PUBLICATIONS", "publications-data"],
     ["SKRINE_LIFE", "life-data"], ["SKRINE_JOBS", "jobs-data"], ["SkrineSearch", "search-index"],
   ];

@@ -12,11 +12,49 @@
      The reply is WordPress's JSON: { success: true } or { success: false, data: { message } }.
    - On the static design (no SKRINE_FORMS) nothing is sent: the form shows its done state,
      so the pages can be reviewed as they will look.
+   - Spam protection (reCAPTCHA v3): when Skrine → Email & forms has the keys, SKRINE_FORMS.recaptcha holds the
+     site key. Google's script is then loaded on the pages with a form, and each sending carries a fresh token
+     ("recaptcha") that WordPress checks with Google (inc/recaptcha.php). No keys: nothing is loaded.
 
    Use:  SkrineForms.wire(form, { action: "skrine_subscribe", onDone: fn, errorEl: el })
+         SkrineForms.token("skrine_apply", function (token) { … })   (job.js; "" when off or unavailable)
    ========================================================= */
 (function () {
   "use strict";
+
+  /* ---------- reCAPTCHA v3: Google's script, loaded once, only when the site has keys ---------- */
+  var rcWaiting = null;
+  function recaptchaLoad(cb) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!CFG.recaptcha) { cb(false); return; }
+    if (window.grecaptcha && window.grecaptcha.execute) { cb(true); return; }
+    if (rcWaiting) { rcWaiting.push(cb); return; }
+    rcWaiting = [cb];
+    var s = document.createElement("script");
+    s.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(CFG.recaptcha);
+    s.async = true;
+    function done(ok) { var w = rcWaiting || []; rcWaiting = null; w.forEach(function (f) { f(ok); }); }
+    s.onload = function () { done(!!window.grecaptcha); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+  // a token for one sending (they last two minutes, so one is asked for at the moment of sending);
+  // "" when the site has no keys or Google can't be reached (WordPress then decides)
+  function token(action, cb) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!CFG.recaptcha) { cb(""); return; }
+    var called = false;
+    function once(t) { if (!called) { called = true; cb(t || ""); } }
+    setTimeout(function () { once(""); }, 10000);
+    recaptchaLoad(function (ok) {
+      if (!ok) { once(""); return; }
+      window.grecaptcha.ready(function () {
+        // (an action name may only use letters, "/" and "_")
+        window.grecaptcha.execute(CFG.recaptcha, { action: String(action).replace(/[^A-Za-z_\/]/g, "_") })
+          .then(once, function () { once(""); });
+      });
+    });
+  }
 
   function trap(form) {
     if (form.querySelector('input[name="website"]')) return;
@@ -34,6 +72,8 @@
     var opened = Date.now();
     var err = opts.errorEl || null;
     if (live) trap(form);
+    // (Google's script loads with the page, so its badge shows and sending isn't held up)
+    if (live) recaptchaLoad(function () {});
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -57,15 +97,27 @@
           err.hidden = false;
         }
       }
-      fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
-        .then(function (r) { return r.json().catch(function () { return null; }); })
-        .then(function (res) {
-          if (res && res.success) opts.onDone && opts.onDone(res.data || {});
-          else fail(res && res.data && res.data.message);
-        })
-        .catch(function () { fail(); });
+      // fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
+      //   .then(function (r) { return r.json().catch(function () { return null; }); })
+      //   .then(function (res) {
+      //     if (res && res.success) opts.onDone && opts.onDone(res.data || {});
+      //     else fail(res && res.data && res.data.message);
+      //   })
+      //   .catch(function () { fail(); });
+      // (with the reCAPTCHA token, when the site has keys)
+      token(opts.action, function (t) {
+        if (t) data.append("recaptcha", t);
+        fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (res) {
+            if (res && res.success) opts.onDone && opts.onDone(res.data || {});
+            else fail(res && res.data && res.data.message);
+          })
+          .catch(function () { fail(); });
+      });
     });
   }
 
-  window.SkrineForms = { wire: wire };
+  // window.SkrineForms = { wire: wire };
+  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
 })();

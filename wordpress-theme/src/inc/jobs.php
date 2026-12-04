@@ -129,6 +129,11 @@ function skrine_apply_handler() {
 	if ( $sent >= 5 ) {
 		skrine_apply_fail( 'We have received several applications from this connection. Please try again in an hour.', 429 );
 	}
+	// reCAPTCHA, when the site has keys (inc/recaptcha.php); its result is kept with the application
+	$spam = function_exists( 'skrine_recaptcha_verify' ) ? skrine_recaptcha_verify( 'skrine_apply' ) : array( 'ok' => true, 'note' => '' );
+	if ( ! $spam['ok'] ) {
+		skrine_apply_fail( $spam['message'], 403 );
+	}
 
 	$in  = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification
 	$get = function ( $k, $max = 200 ) use ( $in ) {
@@ -205,6 +210,9 @@ function skrine_apply_handler() {
 	update_post_meta( $id, '_sk_job', $job_id );
 	update_post_meta( $id, '_sk_cv_file', $stored );
 	update_post_meta( $id, '_sk_cv_name', $original );
+	if ( '' !== $spam['note'] ) {
+		update_post_meta( $id, '_sk_spam_check', 'reCAPTCHA ' . $spam['note'] );
+	}
 
 	// email, with the CV attached under its original name
 	$to    = skrine_apply_recipients( $job_id );
@@ -262,6 +270,11 @@ add_action( 'add_meta_boxes_skrine_application', function () {
 		echo '</td></tr>';
 		echo '<tr><th scope="row">Received</th><td>' . esc_html( get_the_date( 'j M Y, g:i a', $post ) ) . '</td></tr>';
 		echo '<tr><th scope="row">Email</th><td>' . esc_html( get_post_meta( $post->ID, '_sk_mail', true ) ?: '—' ) . '</td></tr>';
+		// the reCAPTCHA result, when the site has keys (inc/recaptcha.php)
+		$spam = (string) get_post_meta( $post->ID, '_sk_spam_check', true );
+		if ( '' !== $spam ) {
+			echo '<tr><th scope="row">Spam check</th><td>' . esc_html( $spam ) . '</td></tr>';
+		}
 		echo '</table>';
 		echo '<p class="description">Applications contain personal data. Delete them (Move to Trash, then empty the trash) once they are no longer needed; the CV is deleted with them.</p>';
 	}, 'skrine_application', 'normal', 'high' );

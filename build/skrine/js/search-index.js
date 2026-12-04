@@ -145,6 +145,18 @@
       });
     });
 
+    // the older alerts kept in the Archive (js/alerts-archive/index.js): each has its own page
+    (W.SKRINE_ALERTS_ARCHIVE || []).forEach(function (a) {
+      add(out, "alert", {
+        title: a.title,
+        date: a.date,
+        meta: a.label || a.topic || "",
+        href: "alert.html?a=" + encodeURIComponent(a.slug),
+        keys: words([a.label, a.topic, a.practice, a.authors]),
+        text: a.excerpt,
+      });
+    });
+
     var newsFull = W.SKRINE_NEWS_FULL || {};
     (W.SKRINE_NEWS || []).forEach(function (n) {
       var s = itemSlug(n.title);

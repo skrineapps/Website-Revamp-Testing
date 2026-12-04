@@ -151,6 +151,11 @@ function skrine_form_handler() {
 	if ( (int) get_transient( $rate ) >= 5 ) {
 		skrine_form_fail( 'We have received several submissions from this connection. Please try again in an hour.', 429 );
 	}
+	// reCAPTCHA, when the site has keys (inc/recaptcha.php); its result is kept with the entry
+	$spam = function_exists( 'skrine_recaptcha_verify' ) ? skrine_recaptcha_verify( $form ) : array( 'ok' => true, 'note' => '' );
+	if ( ! $spam['ok'] ) {
+		skrine_form_fail( $spam['message'], 403 );
+	}
 
 	// 2. the fields
 	$in   = wp_unslash( $_POST );
@@ -173,6 +178,9 @@ function skrine_form_handler() {
 	}
 	$data['pdpa_consent'] = 'Yes, ' . current_time( 'mysql' );
 	$data['page']         = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
+	if ( '' !== $spam['note'] ) {
+		$data['spam_check'] = 'reCAPTCHA ' . $spam['note'];
+	}
 
 	// a subscriber who is already on the list: thank them, keep one entry
 	if ( 'skrine_subscribe' === $form ) {

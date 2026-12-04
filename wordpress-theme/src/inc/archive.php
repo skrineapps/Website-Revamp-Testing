@@ -272,6 +272,51 @@ add_action( 'wp_head', function () {
 	echo '<script>window.SKRINE_ARCHIVE_TEXT_URL = function (c, y) { return ' . wp_json_encode( $base ) . ' + "?c=" + encodeURIComponent(c) + "&y=" + y + "&v=' . (int) get_option( 'skrine_data_ver', 1 ) . '"; };</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 }, 1 );
 
+/* ---------- an archived alert's text: /skrine-data/alert-archive-text.js?y=<year> ----------
+   The archived alerts (the older alerts from skrine.com, and any ticked "Archive") are many: their text is
+   served a year at a time, for the alert being read (js/alert-page.js), not with every page's alerts. */
+add_action( 'init', function () {
+	$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$home = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $path !== $home . '/skrine-data/alert-archive-text.js' ) {
+		return;
+	}
+	$year  = isset( $_GET['y'] ) ? absint( $_GET['y'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$cache = 'skrine_alert_arc_' . $year . '_' . (int) get_option( 'skrine_data_ver', 1 );
+	$text  = get_transient( $cache );
+	if ( ! is_array( $text ) ) {
+		$text = array();
+		$refs = skrine_area_refs();
+		$args = array( 'post_type' => 'skrine_alert', 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true,
+			'meta_key' => '_sk_archived', 'meta_value' => '1', 'date_query' => array( array( 'year' => $year ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		foreach ( get_posts( $args ) as $p ) {
+			list( , $entry ) = skrine_alert_parts( $p, $refs );
+			if ( $entry ) {
+				$text[ $entry['slug'] ] = $entry;
+			}
+		}
+		set_transient( $cache, $text, DAY_IN_SECONDS );
+	}
+	status_header( 200 );
+	header( 'Content-Type: application/javascript; charset=utf-8' );
+	header( isset( $_GET['v'] ) ? 'Cache-Control: public, max-age=31536000, immutable' : 'Cache-Control: no-cache' ); // phpcs:ignore WordPress.Security.NonceVerification
+	echo 'window.SKRINE_ALERTS_ARCHIVE_TEXT = window.SKRINE_ALERTS_ARCHIVE_TEXT || {};' . "\n"
+		. 'window.SKRINE_ALERTS_ARCHIVE_TEXT[' . wp_json_encode( (string) $year ) . '] = ' . wp_json_encode( (object) $text, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ) . ";\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	exit;
+}, 21 );
+
+/* where an archived alert's text comes from (js/alert-page.js): WordPress once the alerts are imported,
+   else the design's own files (js/alerts-archive/<year>.js, in the theme) */
+add_action( 'wp_head', function () {
+	if ( skrine_type_ready( 'skrine_alert' ) ) {
+		$base = home_url( 'skrine-data/alert-archive-text.js' );
+		echo '<script>window.SKRINE_ALERTS_ARCHIVE_TEXT_URL = function (y) { return ' . wp_json_encode( $base ) . ' + "?y=" + y + "&v=' . (int) get_option( 'skrine_data_ver', 1 ) . '"; };</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	} else {
+		$base = get_template_directory_uri() . '/js/alerts-archive/';
+		echo '<script>window.SKRINE_ALERTS_ARCHIVE_TEXT_URL = function (y) { return ' . wp_json_encode( $base ) . ' + y + ".js"; };</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+}, 1 );
+
 /* ---------- the list in wp-admin: newest first, with the section ---------- */
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() && $q->is_main_query() && 'skrine_archive' === $q->get( 'post_type' ) && ! $q->get( 'orderby' ) ) {

@@ -297,6 +297,16 @@ estimated from the text (about 220 words a minute); the share buttons and "More 
   **Import** again fills the text of alerts imported earlier with none; text already in WordPress is never replaced.
 - **Addresses:** an alert's address is its title (letters, numbers and Chinese characters), cut at 140 characters,
   e.g. `/insights/alerts/2026年马来西亚政府采购法-概览`. Two alerts must not share the same title.
+- **Older alerts (2.10.0):** the 661 alerts of Jan 2024 – Jun 2026, with their full text and footnotes, fetched from
+  skrine.com on 4 Dec 2026 (`new design/js/alerts-archive/`: `index.js` lists them, `<year>.js` holds the text;
+  `design-tools/alert-crawl/archive.js` made them). **Skrine → Import** creates them in the step "Older alerts
+  (Archive)", 20 at a time, ticked **Archive**: they are listed in the Archive (filter **Alerts**) and found by
+  the site search, not on the Alerts page; each opens as its own alert page. Their text is sent to the browser one
+  year at a time, only when one of them is opened (`/skrine-data/alert-archive-text.js?y=<year>`). Untick
+  **Archive** on one to move it back to the Alerts page. Topic, practice and authors come from each alert's credit
+  line ("Alert by … of the X Practice of Skrine"); about 100 have none (Transaction News aside) and have no topic.
+  Links between these alerts and to the current ones open their pages here; links to older alerts (before 2024),
+  to PDFs on skrine.com and some pictures in the text still point to www.skrine.com.
 
 ## The Archive (wp-admin → Archive)
 
@@ -574,6 +584,16 @@ CV attached.
 Every form has spam checks (security token, hidden trap field, minimum time on the form, 5 per hour per connection).
 Code: `inc/forms.php`, `inc/jobs.php`, `inc/mail-settings.php`, `inc/subscribers.php`; the design's `js/forms.js`
 sends them.
+
+**Spam protection (reCAPTCHA v3, 2.11.0):** Skrine → Email & forms → *Spam protection*: paste the **site key** and
+**secret key** from [google.com/recaptcha/admin](https://www.google.com/recaptcha/admin) (score based, v3; add the
+website's domain there) and Save. Contact Us, Subscribe and job applications then each carry an invisible Google
+check; a small reCAPTCHA badge shows on those pages only. A sending scoring below the **minimum score** (0.5
+recommended) is refused with a message to try again or email skrine@skrine.com; each enquiry, subscriber and
+application keeps its result ("Spam check: reCAPTCHA score 0.9 (passed)"). The secret key is kept encrypted and never
+shown again. If Google can't be reached, or refuses the secret key, forms still go through (unchecked, and the entry
+says so). Empty keys = off. The keys can also be set in wp-config.php (`SKRINE_RECAPTCHA_SITE_KEY`,
+`SKRINE_RECAPTCHA_SECRET`). Code: `inc/recaptcha.php`, the design's `js/forms.js` (also loaded on `job.html`).
 
 **Alert emails to subscribers** (`inc/subscribers.php`):
 

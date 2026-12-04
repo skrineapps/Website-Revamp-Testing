@@ -20,6 +20,8 @@ add_action( 'wp_head', function () {
 			'SKRINE_PEOPLE'       => skrine_data_url( 'people', 'people-data.js' ),
 			'SKRINE_ALERTS'       => skrine_data_url( 'alerts', 'alerts-data.js' ),
 			'SKRINE_ALERTS_FULL'  => skrine_data_url( 'alerts', 'alerts-full-data.js' ),
+			// the older alerts kept in the Archive (their list details; inc/data.php)
+			'SKRINE_ALERTS_ARCHIVE' => skrine_data_url( 'alertarchive', 'alerts-archive/index.js' ),
 			'SKRINE_NEWS'         => skrine_data_url( 'news', 'news-data.js' ),
 			'SKRINE_NEWS_FULL'    => skrine_data_url( 'news', 'news-full-data.js' ),
 			'SKRINE_PUBLICATIONS' => skrine_data_url( 'publications', 'publications-data.js' ),

@@ -241,6 +241,8 @@
     sendErr.setAttribute("role", "alert");
     var lastActions = form.querySelector('.jb-pane[data-pane="3"] .jb-actions');
     lastActions.parentNode.insertBefore(sendErr, lastActions);
+    // spam protection (reCAPTCHA v3, js/forms.js): Google's script with the page, when the site has keys
+    if (window.SkrineForms) window.SkrineForms.recaptchaLoad(function () {});
   }
 
   form.addEventListener("submit", function (e) {
@@ -263,13 +265,26 @@
       sendErr.textContent = msg || "Sorry, your application could not be sent. Please check your connection and try again.";
       sendErr.hidden = false;
     }
-    fetch(CFG.apply, { method: "POST", body: data, credentials: "same-origin" })
-      .then(function (r) { return r.json().catch(function () { return null; }); })
-      .then(function (res) {
-        if (res && res.success) showDone();
-        else fail(res && res.data && res.data.message);
-      })
-      .catch(function () { fail(); });
+    // fetch(CFG.apply, { method: "POST", body: data, credentials: "same-origin" })
+    //   .then(function (r) { return r.json().catch(function () { return null; }); })
+    //   .then(function (res) {
+    //     if (res && res.success) showDone();
+    //     else fail(res && res.data && res.data.message);
+    //   })
+    //   .catch(function () { fail(); });
+    // (with the reCAPTCHA token, when the site has keys: js/forms.js, inc/recaptcha.php)
+    function send(t) {
+      if (t) data.append("recaptcha", t);
+      fetch(CFG.apply, { method: "POST", body: data, credentials: "same-origin" })
+        .then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (res) {
+          if (res && res.success) showDone();
+          else fail(res && res.data && res.data.message);
+        })
+        .catch(function () { fail(); });
+    }
+    if (window.SkrineForms) window.SkrineForms.token("skrine_apply", send);
+    else send("");
   });
 
   /* ---------- other roles ---------- */
