@@ -682,13 +682,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
-// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.12.5 (reCAPTCHA notice instead of the badge); same as SKRINE_VERSION in src/functions.php
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.12.5
+Version: 2.13.2
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

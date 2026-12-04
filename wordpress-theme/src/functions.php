@@ -36,6 +36,8 @@
  * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
  * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
  * inc/importer.php       Skrine → Import: design content and media into WordPress
+ * inc/aeo.php            AI assistants (AEO): the firm and each practice area, sector and profile as structured data,
+ *                        /llms.txt, AI crawlers in robots.txt (Skrine → Settings → AI crawlers)
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,7 +67,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: Skrine → SEO keywords shows how many alerts and news have a main keyword, and fills them all with one button
 // (2.12.3 was also used for the Contact fix below in a parallel commit; merged as 2.12.4 so browsers fetch the fixed js/contact.js)
 // define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
-define( 'SKRINE_VERSION', '2.12.5' ); // 2.12.5: no floating reCAPTCHA badge; Google's notice shows under each form's send button instead (js/forms.js, css/style.css)
+// define( 'SKRINE_VERSION', '2.13.0' ); // 2.13.0: AEO for AI assistants: the firm and each practice area, sector and profile as structured data, /llms.txt, AI crawlers in robots.txt (inc/aeo.php; Skrine → Settings → AI crawlers)
+// define( 'SKRINE_VERSION', '2.13.1' ); // 2.13.1: the announcement pop-up shows its "Close" button only beside a link button (the ✕ alone otherwise)
+// (the reCAPTCHA notice was 2.12.5 in a parallel commit; merged as 2.13.2 after 2.13.1)
+define( 'SKRINE_VERSION', '2.13.2' ); // 2.13.2: no floating reCAPTCHA badge; Google's notice shows under each form's send button instead (js/forms.js, css/style.css)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -108,3 +113,4 @@ require get_template_directory() . '/inc/mail-settings.php';    // after forms.p
 require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';
+require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
