@@ -58,7 +58,8 @@ function skrine_recaptcha_verify( $action ) {
 	$token  = isset( $_POST['recaptcha'] ) ? sanitize_text_field( wp_unslash( $_POST['recaptcha'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	if ( '' === $token ) {
 		// no token: Google's script was blocked or didn't load in the browser
-		return array( 'ok' => false, 'note' => 'no token', 'message' => $refuse );
+		// return array( 'ok' => false, 'note' => 'no token', 'message' => $refuse );
+		return skrine_recaptcha_refused( 'no token (Google\'s script did not run in the browser)', $refuse );
 	}
 	$res = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array(
 		'timeout' => 10,
@@ -80,24 +81,46 @@ function skrine_recaptcha_verify( $action ) {
 			update_option( 'skrine_recaptcha_last_error', current_time( 'mysql' ) . ' — ' . $codes, false );
 			return array( 'ok' => true, 'note' => 'not checked (the secret key was refused: ' . $codes . ')', 'message' => '' );
 		}
-		return array( 'ok' => false, 'note' => 'refused (' . $codes . ')', 'message' => $refuse );
+		// return array( 'ok' => false, 'note' => 'refused (' . $codes . ')', 'message' => $refuse );
+		return skrine_recaptcha_refused( 'refused by Google (' . $codes . ')', $refuse );
 	}
 	$score = isset( $r['score'] ) ? (float) $r['score'] : 0.0;
 	$note  = 'score ' . number_format( $score, 1 );
 	$want  = preg_replace( '/[^A-Za-z_\/]/', '_', $action );
 	if ( isset( $r['action'] ) && $r['action'] !== $want ) {
-		return array( 'ok' => false, 'note' => $note . ', other form (' . $r['action'] . ')', 'message' => $refuse );
+		// return array( 'ok' => false, 'note' => $note . ', other form (' . $r['action'] . ')', 'message' => $refuse );
+		return skrine_recaptcha_refused( $note . ', other form (' . $r['action'] . ')', $refuse );
 	}
-	// from this site ("www." either way)
-	$host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
-	if ( ! empty( $r['hostname'] ) && preg_replace( '/^www\./', '', $r['hostname'] ) !== $host ) {
-		return array( 'ok' => false, 'note' => $note . ', other site (' . $r['hostname'] . ')', 'message' => $refuse );
+	// // from this site ("www." either way)
+	// $host = preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	// if ( ! empty( $r['hostname'] ) && preg_replace( '/^www\./', '', $r['hostname'] ) !== $host ) {
+	// 	return array( 'ok' => false, 'note' => $note . ', other site (' . $r['hostname'] . ')', 'message' => $refuse );
+	// }
+	// from this site ("www." either way): WordPress's address, or the address the visitor used (a host's temporary
+	// address, e.g. Hostinger's *.hostingersite.com, serves a site whose WordPress address is still the real domain;
+	// Google only gives tokens on the domains listed with the keys anyway)
+	$bare  = function ( $h ) {
+		return preg_replace( '/^www\./', '', strtolower( preg_replace( '/:\d+$/', '', (string) $h ) ) );
+	};
+	$hosts = array_filter( array(
+		$bare( wp_parse_url( home_url(), PHP_URL_HOST ) ),
+		isset( $_SERVER['HTTP_HOST'] ) ? $bare( sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) : '',
+	) );
+	if ( ! empty( $r['hostname'] ) && ! in_array( $bare( $r['hostname'] ), $hosts, true ) ) {
+		return skrine_recaptcha_refused( $note . ', other site (' . $r['hostname'] . ')', $refuse );
 	}
 	if ( $score < $rc['score'] ) {
-		return array( 'ok' => false, 'note' => $note . ', below ' . number_format( $rc['score'], 1 ), 'message' => $refuse );
+		// return array( 'ok' => false, 'note' => $note . ', below ' . number_format( $rc['score'], 1 ), 'message' => $refuse );
+		return skrine_recaptcha_refused( $note . ', below ' . number_format( $rc['score'], 1 ), $refuse );
 	}
 	delete_option( 'skrine_recaptcha_last_error' );
 	return array( 'ok' => true, 'note' => $note . ' (passed)', 'message' => '' );
+}
+
+/* a refused sending is not saved: the last refusal's reason is kept for the settings page */
+function skrine_recaptcha_refused( $note, $message ) {
+	update_option( 'skrine_recaptcha_last_refused', current_time( 'j M Y, g:i a' ) . ' — ' . $note, false );
+	return array( 'ok' => false, 'note' => $note, 'message' => $message );
 }
 
 /* ---------- Skrine → Email & forms → Spam protection ---------- */
@@ -139,6 +162,14 @@ function skrine_recaptcha_fields() {
 		Get the two keys at <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">google.com/recaptcha/admin</a>
 		(type: score based, v3; domains: the website's address). Leave both empty to switch it off.</p>
 	<p><strong>Now:</strong> <?php echo $rc['on'] ? 'On' . ( $config ? ' (keys set in wp-config.php)' : '' ) . ' — a small reCAPTCHA badge shows on the form pages.' : 'Off — the forms use the usual checks only.'; ?></p>
+	<?php
+	// the last refused sending and why (refused sendings are not saved anywhere else)
+	$last = get_option( 'skrine_recaptcha_last_refused', '' );
+	if ( $last && $rc['on'] ) :
+		?>
+		<p class="description">Last refused sending: <?php echo esc_html( $last ); ?>. A "score" below the minimum is Google judging it a bot;
+			if that was a real person, lower the minimum score.</p>
+	<?php endif; ?>
 	<?php if ( $err ) : ?>
 		<p class="description" style="color:#b32d2e">Google refused the secret key (<?php echo esc_html( $err ); ?>). Forms are let through unchecked until it is corrected.</p>
 	<?php endif; ?>
