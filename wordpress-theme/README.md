@@ -476,6 +476,25 @@ Claude) to read, quote and cite.
   - While "Discourage search engines" is ticked (staging), robots.txt is left as WordPress has it.
   - If the host serves a `robots.txt` file of its own, WordPress's version (and this section) is not used.
 
+## Google Analytics (2.13.3, `inc/analytics.php`)
+
+**Skrine → Settings → Google Analytics**: paste the GA4 **Measurement ID** (`G-…`, from analytics.google.com → Admin →
+Data streams → the web stream) and save. Empty = off. It can also be set in wp-config.php (`SKRINE_GA_ID`).
+
+- **Staging, then go-live.** On the temporary address use the separate staging property ("Skrine website – staging"),
+  so test visits stay out of the real statistics. At go-live, replace it with the main property's ID ("Skrine - GA4",
+  the one the old www.skrine.com uses) so the history continues. Changing the domain itself needs nothing here: the ID
+  counts visitors on whatever address the site has.
+- **Cookie consent (Google Consent Mode v2).** "Wait for Accept" (the default): no Analytics cookies until the visitor
+  accepts "Analytics" in the CookieYes banner; until then Google gets cookieless pings and estimates the visitors it
+  can't count. The choice is read from CookieYes (`getCkyConsent()` and its `cookieyes_banner_load` /
+  `cookieyes_consent_update` events), so CookieYes's own "Google Consent Mode" switch may be on or off. "Count every
+  visitor" is only for a site without a consent banner, or with an opt-out one.
+- **Your own visits** are not counted while logged in as an editor or administrator (can be unticked), nor are wp-admin
+  and the Customizer/editor previews.
+- **Checking it works:** a private window (not logged in) → accept cookies → Google Analytics → Reports → Realtime.
+- WordPress only: the static design (`new design/`) sends nothing to Google.
+
 ## SEO keywords (Skrine → SEO keywords, with Rank Math)
 
 `inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the
