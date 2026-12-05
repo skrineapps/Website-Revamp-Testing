@@ -495,6 +495,25 @@ Data streams → the web stream) and save. Empty = off. It can also be set in wp
 - **Checking it works:** a private window (not logged in) → accept cookies → Google Analytics → Reports → Realtime.
 - WordPress only: the static design (`new design/`) sends nothing to Google.
 
+## Security (2.13.4, `inc/security.php`)
+
+**In the theme (always on):**
+- **Security headers** on every page: `Strict-Transport-Security` (HTTPS only, one year, no `includeSubDomains`),
+  `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`.
+- **Content Security Policy**, in **Skrine → Settings → Security**: *Report only* (default), *Enforce* or *Off*. The
+  allowed outside addresses are in `skrine_csp()` (Google Fonts, Font Awesome, Google Analytics, reCAPTCHA, CookieYes,
+  YouTube/Vimeo/Spotify/Maps embeds); add one there, or with the `skrine_csp` filter. Not sent in the Customizer preview.
+- **XML-RPC off** (`xmlrpc.php` answers 403). `define( 'SKRINE_ALLOW_XMLRPC', true );` in wp-config.php turns it back on.
+- **Usernames private:** `?author=N` and `/author/…` redirect home, `/wp-json/wp/v2/users` is only for logged-in users,
+  oEmbed carries no author, and the login page gives one message for any wrong username or password.
+- **Versions hidden:** no generator tag, no `?ver=<WordPress version>`, no `X-Powered-By`. The theme's `?ver=` stays.
+- **File editors off:** `DISALLOW_FILE_EDIT` (unless wp-config.php already sets it).
+
+**Not in the theme** (they need the database, updates or the server): login attempt limits, two-factor login, the
+firewall and malware scans (one security plugin, e.g. Wordfence), HTTPS, backups and the PHP version (Hostinger hPanel),
+deleting `readme.html` (it comes back with WordPress updates), removing unused plugins and accounts.
+The static design (`new design/`) has no server, so nothing there changes.
+
 ## SEO keywords (Skrine → SEO keywords, with Rank Math)
 
 `inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the
