@@ -19,6 +19,7 @@
  * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
  * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
  * inc/page-content.php   editable page wording
+ * inc/page-wording.php   "Page wording" box: a page's words edited in plain boxes, no HTML (2.17.0), with a live preview (2.17.1)
  * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
  * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
  * inc/forms.php          Contact enquiries and Subscribe (Forms menu), email sending / SMTP settings
@@ -83,7 +84,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.14.1' ); // 2.14.1: Common Questions taken out of the theme (kept in the mock-up only); rankings, directory profiles and the China / India Desk data stay
 // define( 'SKRINE_VERSION', '2.14.2' ); // 2.14.2: News and Events: the Visual tab of the text editor works again (a quote in its heading style broke it); leftover "mce_SELRES" markers removed on save (inc/news-tools.php)
 // define( 'SKRINE_VERSION', '2.15.0' ); // 2.15.0: People: practice areas chosen from a list (typed when new, with a check for near-duplicates); Experience, Credentials, Publications and talks, Rankings and Client quotes filled in with boxes and "+ Add" buttons, each with an example; a live preview of the profile page (inc/person-tools.php, admin/person-fields.js)
-define( 'SKRINE_VERSION', '2.16.0' ); // 2.16.0: "Before you publish" on the edit screens (what would make an item not show or look wrong; Publish stops for what would certainly fail) and length guides under titles and summaries, measured on the cards (inc/publish-checks.php, admin/publish-checks.js)
+// define( 'SKRINE_VERSION', '2.16.0' ); // 2.16.0: "Before you publish" on the edit screens (what would make an item not show or look wrong; Publish stops for what would certainly fail) and length guides under titles and summaries, measured on the cards (inc/publish-checks.php, admin/publish-checks.js)
+// define( 'SKRINE_VERSION', '2.17.0' ); // 2.17.0: Pages: the wording of a design page (Alerts, Publications, Disclaimer, PDPA …) is edited in a "Page wording" box, one plain box per piece of text, instead of HTML blocks; administrators keep "Advanced: edit the HTML" (inc/page-wording.php)
+define( 'SKRINE_VERSION', '2.17.1' ); // 2.17.1: Pages: a live preview above the "Page wording" boxes (the real page with the unsaved words, desktop or phone; the text being edited is outlined), kept in view while the boxes scroll (inc/page-wording.php, admin/page-wording.js)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -108,6 +111,7 @@ require get_template_directory() . '/inc/announcement.php';
 require get_template_directory() . '/inc/life-pages.php';
 require get_template_directory() . '/inc/careers-settings.php';   // after life-pages.php (shared helpers)
 require get_template_directory() . '/inc/page-content.php';
+require get_template_directory() . '/inc/page-wording.php';     // after page-content.php: "Page wording" box instead of HTML blocks
 require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';
 require get_template_directory() . '/inc/forms.php';

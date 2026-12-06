@@ -68,6 +68,8 @@ function skrine_page_content( $slug ) {
 		$file = get_template_directory() . '/content/' . $slug . '.html';
 		$html = file_exists( $file ) ? file_get_contents( $file ) : '';
 	}
+	// (2.17.1: the "Page wording" preview puts the unsaved words in here, inc/page-wording.php)
+	$html = apply_filters( 'skrine_page_html', $html, $post, $slug );
 	if ( has_blocks( $html ) ) {
 		$html = do_blocks( $html );
 	}
@@ -93,6 +95,11 @@ add_action( 'admin_notices', function () {
 	$slug = (int) get_option( 'page_on_front' ) === $post->ID ? 'home' : $post->post_name;
 	// if ( 'home' === $slug || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
 	if ( in_array( $slug, skrine_customizer_pages(), true ) || ! file_exists( get_template_directory() . '/content/' . $slug . '.html' ) ) {
+		return;
+	}
+	// (2.17.0: the wording is edited in the "Page wording" box (inc/page-wording.php); this note is for the HTML blocks,
+	// which only administrators open now, with "Advanced: edit the HTML")
+	if ( function_exists( 'skrine_pw_html_mode' ) && ! skrine_pw_html_mode() ) {
 		return;
 	}
 	echo '<div class="notice notice-info"><p><strong>Skrine design page.</strong> Each block is one section of the page: edit the wording inside it (the menu is in Appearance → Menus, the footer in Appearance → Customize). '

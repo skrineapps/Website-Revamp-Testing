@@ -455,6 +455,29 @@ a publication title its cards up to 95. Under the summary (News, Publications) i
 (they trim the rest with "…" by design). If the card design changes, measure again and update
 `skrine_check_lengths()`.
 
+## Page wording in plain boxes (2.17.0, `inc/page-wording.php`)
+
+The design pages that are not edited in Appearance → Customize (Alerts, Publications, News & Events, People,
+Practice Areas, Jobs, Disclaimer, PDPA …) no longer open as HTML blocks. Pages → Edit shows a **Page wording** box
+instead: one plain box per piece of text (page title, headings, introductions, button and link text …), each with
+a "Part of: …" line showing the sentence it belongs to.
+
+- Only the words change: tags, classes, links and pictures stay exactly as the design has them, so the layout
+  can't be broken from here. A box left empty keeps its old words.
+- Buttons, filter labels and messages (rarely changed) are folded under **Buttons, filters and messages**.
+- The legal texts (Disclaimer, PDPA) get a small text editor (paragraphs, headings, bold, italic, lists, links);
+  anything else (scripts, styles) is removed on save.
+- If someone else saved the page while you had it open, your changes are not kept and a red notice says so
+  (nothing is overwritten by mistake).
+- **Preview (2.17.1, `admin/page-wording.js`):** above the boxes, the real page with the words on the screen (unsaved),
+  at desktop or phone width, updated about a second after you stop typing. Click into a box and the preview scrolls
+  to that text and outlines it in red; a message that only shows now and then ("No alerts match your search") is
+  named as such. The preview stays at the top of the screen while the boxes scroll under it. Only someone who can
+  edit the page sees it (the page is posted the words with the screen's nonce), marked "Preview · not published".
+- Administrators keep **Advanced: edit the HTML** at the bottom of the box (the old block editor).
+- An empty page starts from the design's wording (`content/<slug>.html`), as before.
+- Home, Our Story, China / India Desk, Careers, Life at Skrine pages and Contact are unchanged (Appearance → Customize).
+
 ## Other pages
 
 | Page / content | Edit in |

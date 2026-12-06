@@ -182,3 +182,23 @@
 .skc-len.is-ok { color: #646970; }
 .skc-len.is-warn { color: #996800; }
 .skc-len.is-over { color: #b32d2e; font-weight: 600; }
+
+/* Pages: the "Page wording" box (2.17.0, inc/page-wording.php) */
+#skrine_page_wording .skpw-intro { margin: 4px 0 14px; padding: 10px 12px; background: #f6f7f7; border-left: 4px solid #c32030; }
+#skrine_page_wording .skpw-section { margin: 0 0 18px; padding: 12px 14px 4px; border: 1px solid #dcdcde; border-radius: 4px; background: #fff; }
+#skrine_page_wording .skpw-section h3 { margin: 0 0 10px; font-size: 14px; }
+#skrine_page_wording .skpw-field { margin: 0 0 14px; }
+#skrine_page_wording .skpw-label { margin: 0 0 4px; font-weight: 600; }
+#skrine_page_wording .skpw-field .description { margin: 4px 0 0; color: #646970; font-size: 12px; }
+#skrine_page_wording .skpw-ui { margin: 0 0 14px; }
+#skrine_page_wording .skpw-ui > summary { cursor: pointer; padding: 8px 0; font-weight: 600; color: #2271b1; }
+#skrine_page_wording .skpw-ui[open] > summary { margin-bottom: 8px; }
+#skrine_page_wording .skpw-advanced { margin: 6px 0 0; color: #646970; font-size: 12px; }
+/* the page preview stays at the top while the wording boxes scroll under it (2.17.1) */
+#skrine_pw_preview { position: sticky; top: 32px; z-index: 20; box-shadow: 0 6px 16px rgba(0, 0, 0, .12); }
+#skrine_pw_preview .inside { margin-bottom: 0; padding-bottom: 8px; }
+#skrine_pw_preview .skrine-pv-bar { margin-bottom: 8px; }
+#skrine_pw_preview .skrine-pv-frame { height: 44vh; min-height: 300px; }
+#skrine_pw_preview .description { margin: 6px 0 0; }
+@media (max-width: 782px) { #skrine_pw_preview { position: static; } }
+#skrine_page_wording .skpw-field { scroll-margin-top: calc(44vh + 150px); } /* Tab to a box: not hidden under the preview */
