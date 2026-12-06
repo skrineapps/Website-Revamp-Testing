@@ -387,6 +387,12 @@ has, on one page with a **live preview** (desktop or phone):
 The filter chips are the tags: **News → Tags** to add, rename, hide a tag from the filter, or give it a position
 (numbered tags first, the rest by how many stories they have). A tag shows as a chip once a published story has it.
 
+**Visual tab (fixed in 2.14.2):** before 2.14.2 the text editor's Visual tab did not load on News and Upcoming Events
+(empty toolbar, the HTML still showing, and `<span data-mce-type="bookmark" … class="mce_SELRES_start">` appearing).
+The cause was a double quote in the "Section heading (red line)" style, which WordPress writes into a script without
+escaping (`inc/news-tools.php`; it now uses single quotes). Those leftover markers are removed when a story is saved,
+so opening an affected story and pressing **Update** cleans it.
+
 ## Upcoming Events (wp-admin → Upcoming Events)
 
 Each event gets its own page (`event.html?e=<title as a slug>`), linked from the home page's Upcoming Events and
