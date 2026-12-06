@@ -202,3 +202,27 @@
 #skrine_pw_preview .description { margin: 6px 0 0; }
 @media (max-width: 782px) { #skrine_pw_preview { position: static; } }
 #skrine_page_wording .skpw-field { scroll-margin-top: calc(44vh + 150px); } /* Tab to a box: not hidden under the preview */
+
+/* 2.18.0: Deals practice areas (admin/deal-tools.js) */
+.skd-chips .skrine-chip { cursor: default; }
+.skd-note { margin: 6px 0 0; color: #996800; }
+.skd-note:empty { display: none; }
+/* Events: Time pickers (admin/event-time.js) */
+.ske-time { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ske-time label { font-weight: 600; }
+.ske-time input[type="time"] { margin-left: 4px; }
+.ske-time-msg { margin: 6px 0 0; color: #646970; }
+.ske-time-msg.is-warn { color: #b32d2e; font-weight: 600; }
+/* Alerts: the footnote window (admin/alert-footnotes.js) */
+.skfn-back { position: fixed; inset: 0; z-index: 160000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .45); }
+.skfn-back[hidden] { display: none; }
+.skfn-dialog { width: min(560px, 92vw); padding: 20px 24px; background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .3); }
+.skfn-dialog h2 { margin: 0 0 6px; }
+.skfn-dialog label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.skfn-dialog textarea { width: 100%; }
+.skfn-where { margin: 0; color: #646970; }
+.skfn-actions { margin: 14px 0 0; }
+.skfn-tools { margin: 8px 0 0; }
+.skfn-msg { margin-left: 8px; color: #646970; }
+/* Deals and Publications previews */
+#skrine_deal_preview .skrine-pv-frame, #skrine_pub_preview .skrine-pv-frame { height: 640px; }

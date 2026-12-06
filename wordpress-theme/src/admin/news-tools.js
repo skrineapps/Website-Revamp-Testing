@@ -10,7 +10,9 @@
   // news: SKRINE_NEWS_TOOLS; events and jobs: SKRINE_EVENT_TOOLS, SKRINE_JOB_TOOLS (with meta: their field names)
   // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS;
   // (2.15.0: and People, SKRINE_PERSON_TOOLS: the profile page, inc/person-tools.php)
-  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS;
+  // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS;
+  // (2.18.0: and Deals, SKRINE_DEAL_TOOLS (inc/deal-tools.php), and Publications, SKRINE_PUB_TOOLS (inc/publication-tools.php))
+  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS;
   if (!CFG) return;
 
   /* ---------- the story on the edit screen ---------- */
@@ -28,6 +30,11 @@
     var r = $('.skrine-tag-list input[type="radio"]:checked');
     return r.length ? $.trim(r.parent().text()) : "";
   }
+  // the Topic ticked (Publications), as in admin/alert-tools.js
+  function getTopic() {
+    var c = $("#skrine_topicchecklist input:checked").first();
+    return c.length ? $.trim(c.parent().text()) : "";
+  }
   function fields() {
     var thumb = parseInt($("#_thumbnail_id").val(), 10);
     if (CFG.meta) {
@@ -36,7 +43,11 @@
         sk_title: $("#title").val() || "",
         sk_content: getContent() || "",
         sk_excerpt: $("#excerpt").val() || "",
-        sk_thumb: thumb > 0 ? String(thumb) : ""
+        sk_thumb: thumb > 0 ? String(thumb) : "",
+        // (2.18.0: the Publish date, the Topic ticked and, on Publications, Card or Pop-up)
+        sk_date: getDate(),
+        sk_topic: getTopic(),
+        sk_view: $(".skrine-pv-view button[aria-pressed=\"true\"]").data("view") || ""
       };
       CFG.meta.forEach(function (k) {
         var f = $("#skrine_f_" + k);
@@ -98,8 +109,16 @@
   function schedule() { clearTimeout(timer); timer = setTimeout(refresh, 900); }
   $("#skrine-pv-iframe").on("load", function () { stateEl.text(""); });
 
-  box.on("click", ".skrine-pv-seg button", function () {
-    box.find(".skrine-pv-seg button").attr("aria-pressed", "false");
+  // (2.18.0) Publications: Card or Pop-up, drawn again
+  box.on("click", ".skrine-pv-view button", function () {
+    box.find(".skrine-pv-view button").attr("aria-pressed", "false");
+    $(this).attr("aria-pressed", "true");
+    refresh();
+  });
+  // box.on("click", ".skrine-pv-seg button", function () {
+  //   box.find(".skrine-pv-seg button").attr("aria-pressed", "false");
+  box.on("click", ".skrine-pv-seg:not(.skrine-pv-view) button", function () {
+    box.find(".skrine-pv-seg:not(.skrine-pv-view) button").attr("aria-pressed", "false");
     $(this).attr("aria-pressed", "true");
     pvFrame.attr("data-device", $(this).data("device"));
     fit();
@@ -119,9 +138,13 @@
   $(document).on("change", '.skrine-tag-list input[type="radio"]', function () { $("#skrine-news-tag-new").val(""); });
 
   /* ---------- anything that changes the story refreshes the preview ---------- */
-  $(document).on("input change", "#title, #excerpt, #content, #skrine_fields :input, #skrine_news_catdiv :input, #aa, #mm, #jj", schedule);
+  // $(document).on("input change", "#title, #excerpt, #content, #skrine_fields :input, #skrine_news_catdiv :input, #aa, #mm, #jj", schedule);
+  // (2.18.0: and the Topic box, Publications)
+  $(document).on("input change", "#title, #excerpt, #content, #skrine_fields :input, #skrine_news_catdiv :input, #skrine_topicchecklist :input, #aa, #mm, #jj", schedule);
   // hidden fields set by scripts (people picker, gallery, photo position) and the Featured image box
-  ["skrine_f_people", "skrine_f_gallery", "skrine_f_image_focus", "skrine_f_date", "skrine_f_end_date"].forEach(function (id) {
+  // ["skrine_f_people", "skrine_f_gallery", "skrine_f_image_focus", "skrine_f_date", "skrine_f_end_date"].forEach(
+  // (2.18.0: + Deals lawyers and practice areas, Publications contributors and PDF, the event Time)
+  ["skrine_f_people", "skrine_f_gallery", "skrine_f_image_focus", "skrine_f_date", "skrine_f_end_date", "skrine_f_team", "skrine_f_practice", "skrine_f_authors", "skrine_f_pdf", "skrine_f_time"].forEach(function (id) {
     var n = document.getElementById(id);
     if (!n) return;
     var last = n.value;

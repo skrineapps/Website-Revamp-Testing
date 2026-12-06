@@ -173,9 +173,13 @@ function skrine_fields( $type ) {
 			// 'practice'  => array( 'Short practice label', 'text', 'Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
 			// 'areas'     => array( 'Practice area(s)', 'choices', 'Tick the practice area(s) this alert belongs to. They show under the title, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices() ),
 			'areas'     => array( 'Practice area(s)', 'picks', 'Choose from the list; choose again to add more. They show under the title in this order, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices(), null, null, array( 'area' => 'Practice areas', 'disputes' => 'Disputes pages', 'sector' => 'Sectors' ) ),
-			'practice'  => array( 'Short practice label', 'text', 'Optional. Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			// 'practice'  => array( 'Short practice label', 'text', 'Optional. Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			// (2.18.0: filled in by itself from the first practice area when left empty, inc/data.php)
+			'practice'  => array( 'Short practice label', 'text', 'Optional: leave it empty and the first practice area above is used. Only needed for a shorter name, e.g. "Tax" or "Corporate".' ),
 			'authors'   => array( 'Authors', 'people', 'Someone who later leaves Skrine (is removed from People) stops being shown as an author by itself; the note at the end of every alert points readers to skrine@skrine.com.' ),
-			'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
+			// 'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
+			// (2.18.0: the "Footnote" button in the text editor adds them, admin/alert-footnotes.js)
+			'notes'     => array( 'Footnotes', 'html', 'To add one: put the cursor in the text where its number goes and press the "Footnote" button in the editor\'s toolbar. Its text lands here, one footnote per line, numbered 1, 2, 3… in the order they appear. You can change a footnote\'s words here; to remove one, delete its number in the text, then press "Fix footnote numbers".' ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Alerts page (or elsewhere on the site), kept in the Archive\'s list; its page still opens' ),
 		),
@@ -198,7 +202,9 @@ function skrine_fields( $type ) {
 		'skrine_event'       => array(
 			'date'           => array( 'Date', 'date', 'The (first) day of the event.' ),
 			'end_date'       => array( 'End date', 'date', 'Only for events longer than a day.' ),
-			'time'           => array( 'Time', 'text', 'e.g. "9:00 am – 12:30 pm" (Malaysia time). Written like this, "Add to calendar" puts the right hours in visitors\' calendars.' ),
+			// 'time'           => array( 'Time', 'text', 'e.g. "9:00 am – 12:30 pm" (Malaysia time). Written like this, "Add to calendar" puts the right hours in visitors\' calendars.' ),
+			// (2.18.0: chosen with a start and an end time, admin/event-time.js; still saved as "9:00 am – 12:30 pm")
+			'time'           => array( 'Time', 'text', 'Malaysia time. Choose when it starts and ends; "Add to calendar" puts these hours in visitors\' calendars.' ),
 			'type'           => array( 'Type', 'suggest', 'The red tag, e.g. Seminar, Webinar, Conference, Breakfast briefing. Type it, or pick one used before.' ),
 			'format'         => array( 'Format', 'select', '', array( '' => '(not shown)', 'In person' => 'In person', 'Online' => 'Online', 'Hybrid' => 'Hybrid (in person and online)' ) ),
 			'location'       => array( 'Venue', 'text', 'e.g. "Skrine, Wisma UOA Damansara, Kuala Lumpur", or "Online".' ),
@@ -209,7 +215,9 @@ function skrine_fields( $type ) {
 			'register_label' => array( 'Registration button', 'text', 'Optional. Leave empty for "Register your place"; e.g. "Join the webinar" or "Request an invitation".' ),
 		),
 		'skrine_deal'        => array(
-			'sector'       => array( 'Sector tag', 'text', 'The tag at the top of the card, e.g. "Oil & Gas · Energy".' ),
+			// 'sector'       => array( 'Sector tag', 'text', 'The tag at the top of the card, e.g. "Oil & Gas · Energy".' ),
+			// (2.18.0: with suggestions from the deals before)
+			'sector'       => array( 'Sector tag', 'suggest', 'The tag at the top of the card, e.g. "Oil & Gas · Energy". Type it, or pick one used before.' ),
 			'date'         => array( 'Date', 'date', 'Shown at the top right of the card, e.g. 06 Nov 2026. Leave empty to show no date.' ),
 			'value_label'  => array( 'Value label', 'text', 'The small line above the figure, e.g. "Deal value" or "Claim value". Leave empty for "Deal value".' ),
 			'figure'       => array( 'Figure', 'text', 'The big number, e.g. "RM1", "6.5" or "US$2.325".' ),
@@ -218,7 +226,8 @@ function skrine_fields( $type ) {
 			'practice'     => array( 'Practice area(s)', 'text', 'Under "Practice area" on the card. Several: separate with " · ", e.g. "Mergers & Acquisitions · Intellectual Property".' ),
 			'team'         => array( 'Lawyers', 'people', 'The Skrine lawyers on the matter, in the order to show them.' ),
 			'client'       => array( 'Client (list)', 'text', 'Short name in the list beside the card, e.g. "TotalEnergies" or "AME Elite × UEM Sunrise".' ),
-			'list_sector'  => array( 'Sector (list)', 'text', 'Short label in the list, e.g. "Oil & Gas".' ),
+			// 'list_sector'  => array( 'Sector (list)', 'text', 'Short label in the list, e.g. "Oil & Gas".' ),
+			'list_sector'  => array( 'Sector (list)', 'suggest', 'Short label in the list, e.g. "Oil & Gas". Type it, or pick one used before.' ),
 			'date_text'    => array( 'Date line (old)', 'text', 'Only used when "Date" above is empty (kept for deals entered before the date picker).' ),
 		),
 		'skrine_job'         => array(

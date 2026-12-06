@@ -213,7 +213,9 @@ function skrine_alert_parts( $p, $refs, $with_body = true ) {
 		'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
 		'date'     => get_the_date( 'Y-m-d', $p ),
 		'topic'    => skrine_term( $p->ID, 'skrine_topic' ),
-		'practice' => skrine_meta( $p->ID, 'practice' ),
+		// 'practice' => skrine_meta( $p->ID, 'practice' ),
+		// (2.18.0: left empty, the first practice area chosen on the alert)
+		'practice' => skrine_meta( $p->ID, 'practice' ) ?: ( $areas ? $refs[ $areas[0] ][0] : '' ),
 		'authors'  => skrine_names_text( $authors ),
 		'excerpt'  => skrine_summary( $p ),
 		'areas'    => $areas,

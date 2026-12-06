@@ -198,7 +198,9 @@ function skrine_alert_preview_box( $post ) {
 		<div class="skrine-pv-code" id="skrine-pv-code" hidden>
 			<label for="skrine-html" class="screen-reader-text">Alert HTML</label>
 			<textarea id="skrine-html" rows="30"></textarea>
-			<p class="description">Changes here go straight into the alert text and the preview. Footnotes are in the Footnotes field below; link to them with <code>&lt;sup&gt;&lt;a href="#note-1" id="ref-1"&gt;1&lt;/a&gt;&lt;/sup&gt;</code>.</p>
+			<?php /* <p class="description">Changes here go straight into the alert text and the preview. Footnotes are in the Footnotes field below; link to them with <code>&lt;sup&gt;&lt;a href="#note-1" id="ref-1"&gt;1&lt;/a&gt;&lt;/sup&gt;</code>.</p> */ ?>
+			<?php /* (2.18.0: footnotes are added with the "Footnote" button, admin/alert-footnotes.js) */ ?>
+			<p class="description">Changes here go straight into the alert text and the preview. To add a footnote, use the "Footnote" button in the text editor's toolbar.</p>
 		</div>
 		<div class="skrine-pv-frame" id="skrine-pv-frame" data-device="desktop"><iframe name="skrine-pv-iframe" id="skrine-pv-iframe" title="Preview of this alert"></iframe></div>
 	</div>
@@ -227,4 +229,36 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'labels'     => array_values( array_filter( array_keys( skrine_fields( 'skrine_alert' )['label'][3] ) ) ),
 		'home'       => home_url( '/' ),
 	) );
+} );
+
+/* ---------- 2.18.0: the "Footnote" button (admin/alert-footnotes.js) ----------
+   In the alert's text editor (Visual and Text tabs): put the cursor where the number goes, press "Footnote", type
+   the footnote. The number is put in the text and the footnote in the Footnotes field, and all footnotes are
+   numbered again 1, 2, 3… in the order they appear in the text. The text and the Footnotes field keep exactly the
+   format Import from Word writes (<sup><a href="#note-1" id="ref-1">1</a></sup>; one footnote per line). */
+
+function skrine_is_alert_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	return $screen && 'skrine_alert' === $screen->post_type && 'post' === $screen->base;
+}
+
+add_filter( 'mce_external_plugins', function ( $plugins ) {
+	if ( skrine_is_alert_screen() ) {
+		$plugins['skrine_footnote'] = get_template_directory_uri() . '/admin/alert-footnotes-mce.js?v=' . SKRINE_VERSION;
+	}
+	return $plugins;
+} );
+
+add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
+	if ( 'content' === $editor_id && skrine_is_alert_screen() ) {
+		$buttons[] = 'skrine_footnote';
+	}
+	return $buttons;
+}, 10, 2 );
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! skrine_is_alert_screen() ) {
+		return;
+	}
+	wp_enqueue_script( 'skrine-alert-footnotes', get_template_directory_uri() . '/admin/alert-footnotes.js', array( 'jquery', 'quicktags' ), SKRINE_VERSION, true );
 } );

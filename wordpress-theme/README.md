@@ -478,6 +478,30 @@ a "Part of: …" line showing the sentence it belongs to.
 - An empty page starts from the design's wording (`content/<slug>.html`), as before.
 - Home, Our Story, China / India Desk, Careers, Life at Skrine pages and Contact are unchanged (Appearance → Customize).
 
+## Deals, Events, Alerts and Publications: fewer ways to get it wrong (2.18.0)
+
+- **Deals** (`inc/deal-tools.php`, `admin/deal-tools.js`): **Practice area(s)** is picked from a list (the site's
+  practice areas, then names used on deals before) and shown as chips you can reorder or remove, instead of typing
+  names with " · " between them. A name written differently from a listed one ("intellectual property") becomes the
+  listed one; a new name can still be added, with a "check the spelling" note. Still saved as "A · B".
+  **Sector tag** and **Sector (list)** suggest the values used before. **Date line (old)** shows only on a deal
+  that still has one. **Preview on the site**: the home page's Cases & Transactions box with the deal (unsaved)
+  shown first and held still, desktop or phone.
+- **Events** (`admin/event-time.js`): **Time** is set with a start and an end time picker; the box is filled in
+  as "9:00 am – 12:30 pm", the way "Add to calendar" reads it, and an end before the start is flagged. A time typed
+  by hand before (e.g. "Morning session") is kept as it is, with "Use the time pickers".
+- **Alerts** (`admin/alert-footnotes.js`, `admin/alert-footnotes-mce.js`): a **Footnote** button in the text
+  editor (Visual and Text tabs). Put the cursor where the number goes, press it, type the footnote: the number goes
+  into the text, the footnote into the Footnotes field, and all footnotes are numbered again in the order they
+  appear (one added in the middle moves the later ones along with their footnotes). **Fix footnote numbers** under
+  the Footnotes field does the same after a number is deleted; a footnote no number points to is kept at the end
+  of the list and named. The format is the one **Import from Word** writes, so the import and the page work as
+  before. **Short practice label** left empty now uses the first practice area chosen (inc/data.php).
+- **Publications** (`inc/publication-tools.php`, `admin/publication-tools.js`): choosing a PDF or pasting a link
+  ticks **Full publication**, emptying it unticks it (it can still be unticked by hand). **Preview on the site**:
+  the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
+  visitors get when they click it.
+
 ## Other pages
 
 | Page / content | Edit in |

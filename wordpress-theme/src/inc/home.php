@@ -51,6 +51,11 @@ add_shortcode( 'skrine_deals', function () {
 		return skrine_part( 'deals' );
 	}
 	$deals = array_map( 'skrine_deal_item', skrine_query( 'skrine_deal' ) );
+	// (2.18.0: the Deals preview shows the unsaved deal first, inc/deal-tools.php)
+	$pv = function_exists( 'skrine_deal_preview_list' ) ? skrine_deal_preview_list() : null;
+	if ( $pv ) {
+		$deals = $pv;
+	}
 	if ( ! $deals ) {
 		return '';
 	}
