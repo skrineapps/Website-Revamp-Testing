@@ -358,8 +358,26 @@ design's own scripts, from this content.
 | For | Fields |
 |---|---|
 | Everyone | Photo (featured image), name (title), role (Partner / Consultant / Senior Associate / Associate), order, practice areas for search and filters |
-| Partners and consultants | Division; overview (the text); email, phone; key practice areas; Experience, Credentials, Publications and talks (each: `## Heading` then one item per line; add headings and items freely); rankings; client quotes (accolades); **Profile PDF** ("Download profile"; no PDF, no button); **Insights: also show / hide** (by story title; the rest are picked automatically from News & Events talks, speaking events and SkrineCast naming them); **Related profiles: always show / never show** (people pickers; the rest are picked automatically) |
+| Partners and consultants | Division; overview (the text); email, phone; key practice areas; Experience, Credentials, Publications and talks (each a set of groups with "+ Add" buttons; as text: `## Heading` then one item per line, see below); rankings; client quotes (accolades); **Profile PDF** ("Download profile"; no PDF, no button); **Insights: also show / hide** (by story title; the rest are picked automatically from News & Events talks, speaking events and SkrineCast naming them); **Related profiles: always show / never show** (people pickers; the rest are picked automatically) |
 | Senior associates | Key practice areas, qualifications and memberships, shown in their details pop-up |
+
+**Easier fields and a live preview (2.15.0, `inc/person-tools.php`, `admin/person-fields.js`):**
+
+- **Key practice areas** and **Practice areas (search and filters)** are chosen from a list: the practice areas
+  first, then the names already used on other profiles. A new name can still be typed (lawyers list specialisms
+  that aren't practice pages, e.g. "Medical Negligence"), but a name close to one already used asks first
+  ("Employement Disputes" → "Employment Disputes"). A chip spelt differently from the usual name, or with a hidden
+  character copied from the old site, says so, with **Use that** to fix it.
+- **Experience, Credentials, Publications and talks** are groups (a heading, then its items) with
+  **+ Add practice area / group** and **+ Add matter / item**, ↑ ↓ to reorder and × to remove; a group with more
+  than 3 items starts folded. **Rankings**, qualifications, memberships and **Insights: also show / hide** (choose
+  a story by title; a title with no story is flagged) have one box per item; **Client quotes** a box for the quote
+  and one for who said it. Enter in a box adds the next one.
+- Each has **See an example**, and **Edit as plain text** for pasting a whole list (the `## Heading` / `— Source`
+  text as before). What is saved is that same text, so nothing already filled in needs changing.
+- **Preview on the site** (under the details, for partners and consultants): the real profile page drawing the
+  unsaved profile, at desktop or phone width, updating as you type. Senior associates and associates have no
+  profile page, so there is no preview for them.
 
 ## People are chosen, not typed
 

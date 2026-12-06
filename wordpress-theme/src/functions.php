@@ -32,6 +32,8 @@
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
  * inc/news-tools.php     News: one Tag per story (or a new one), live preview
  * inc/event-tools.php    Upcoming Events: live preview
+ * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
+ *                        examples, live preview of the profile page
  * inc/job-tools.php      Jobs: role details part by part, Open / Closed and Shown / Hidden switches, live preview
  * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
  * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
@@ -78,7 +80,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.13.4' ); // 2.13.4: site security: security headers and a Content Security Policy (report only to start), XML-RPC off, usernames and versions hidden, file editors off (inc/security.php; Skrine → Settings → Security)
 // define( 'SKRINE_VERSION', '2.14.0' ); // 2.14.0: AEO: practice areas' Common Questions (drafts imported switched off) with FAQ data; rankings and directory profiles in the structured data; China and India Desk as services; llms.txt with rankings and questions (inc/practices.php, inc/aeo.php)
 // define( 'SKRINE_VERSION', '2.14.1' ); // 2.14.1: Common Questions taken out of the theme (kept in the mock-up only); rankings, directory profiles and the China / India Desk data stay
-define( 'SKRINE_VERSION', '2.14.2' ); // 2.14.2: News and Events: the Visual tab of the text editor works again (a quote in its heading style broke it); leftover "mce_SELRES" markers removed on save (inc/news-tools.php)
+// define( 'SKRINE_VERSION', '2.14.2' ); // 2.14.2: News and Events: the Visual tab of the text editor works again (a quote in its heading style broke it); leftover "mce_SELRES" markers removed on save (inc/news-tools.php)
+define( 'SKRINE_VERSION', '2.15.0' ); // 2.15.0: People: practice areas chosen from a list (typed when new, with a check for near-duplicates); Experience, Credentials, Publications and talks, Rankings and Client quotes filled in with boxes and "+ Add" buttons, each with an example; a live preview of the profile page (inc/person-tools.php, admin/person-fields.js)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -116,6 +119,7 @@ require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
 require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
+require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)
 require get_template_directory() . '/inc/job-tools.php';
 require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
 require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)

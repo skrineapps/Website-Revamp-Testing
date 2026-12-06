@@ -1,4 +1,5 @@
-/* News story, Upcoming Event and Job edit screens (inc/news-tools.php, inc/event-tools.php, inc/job-tools.php)
+/* News story, Upcoming Event, Job and (2.15.0) People edit screens (inc/news-tools.php, inc/event-tools.php,
+   inc/job-tools.php, inc/person-tools.php)
    - Preview on the site: the real page drawing the unsaved story or event, posted to
      news.html?n=skrine-preview or event.html?e=skrine-preview, at desktop or phone width
      (scaled to fit), refreshed as it changes.
@@ -7,7 +8,9 @@
   "use strict";
 
   // news: SKRINE_NEWS_TOOLS; events and jobs: SKRINE_EVENT_TOOLS, SKRINE_JOB_TOOLS (with meta: their field names)
-  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS;
+  // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS;
+  // (2.15.0: and People, SKRINE_PERSON_TOOLS: the profile page, inc/person-tools.php)
+  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS;
   if (!CFG) return;
 
   /* ---------- the story on the edit screen ---------- */
