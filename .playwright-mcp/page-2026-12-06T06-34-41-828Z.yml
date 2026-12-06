@@ -1,0 +1,854 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skrine home" [ref=e4] [cursor=pointer]:
+        - /url: ../index.html
+        - img "Skrine Advocates & Solicitors" [ref=e5]
+      - navigation "Primary" [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "People" [ref=e9] [cursor=pointer]:
+              - /url: people.html
+          - listitem [ref=e10]:
+            - button "Services" [ref=e11] [cursor=pointer]:
+              - text: Services
+              - generic [aria-hidden] [ref=e12]: 
+          - listitem [ref=e13]:
+            - button "Insights" [ref=e14] [cursor=pointer]:
+              - text: Insights
+              - generic [aria-hidden] [ref=e15]: 
+          - listitem [ref=e16]:
+            - link "Career" [ref=e17] [cursor=pointer]:
+              - /url: careers.html
+          - listitem [ref=e18]:
+            - link "Contact" [ref=e19] [cursor=pointer]:
+              - /url: contact.html
+      - button "Search" [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: 
+    - search:
+      - combobox "Search the site" [ref=e22]
+      - button "Submit search":
+        - generic [ref=e23] [cursor=pointer]: 
+  - main [ref=e24]:
+    - article [ref=e25]:
+      - generic [ref=e26]:
+        - navigation "Breadcrumb" [ref=e27]:
+          - link "Services" [ref=e28] [cursor=pointer]:
+            - /url: capabilities-v2.html
+          - generic [aria-hidden] [ref=e29]: 
+          - link "Practice Areas" [ref=e30] [cursor=pointer]:
+            - /url: capabilities-v2.html
+        - heading "Employment" [level=1] [ref=e31]
+      - region "What the directories say" [ref=e32]:
+        - generic [ref=e33]:
+          - generic [aria-hidden] [ref=e34]: “
+          - blockquote [ref=e36]:
+            - paragraph [ref=e37]: Probably the best advice [they] have ever received
+            - generic [ref=e38]: Chambers Asia-Pacific
+          - generic [ref=e39]:
+            - generic [ref=e40]: 01 / 02
+            - button "Previous quote" [ref=e43] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e44]: 
+            - button "Next quote" [ref=e45] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e46]: 
+        - text: ”
+      - generic [ref=e48]:
+        - heading "Overview" [level=2] [ref=e49]
+        - paragraph [ref=e50]: We advise and represent employers on employment and industrial relations matters in Malaysia. Our work covers day-to-day advice and compliance, disputes, restructuring, trade union matters and work passes.
+        - paragraph [ref=e51]: We act in proceedings before the Labour Court, Industrial Court and the civil courts up to the Federal Court. We also advise on the employment aspects of transactions and on workplace investigations.
+      - generic [ref=e52]:
+        - heading "Our Work" [level=2] [ref=e53]
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - heading "Advisory" [level=2] [ref=e58]
+                - button "Expand all" [ref=e59] [cursor=pointer]
+              - generic [ref=e60]:
+                - group [ref=e61]:
+                  - generic "Employment Advisory and Compliance" [ref=e62] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e64]: +
+                - group [ref=e65]:
+                  - generic "Employment Aspects of Transactions and Restructuring" [ref=e66] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e68]: +
+                - group [ref=e69]:
+                  - generic "Retrenchment and Workforce Restructuring" [ref=e70] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e72]: +
+                - group [ref=e73]:
+                  - generic "Trade Unions, Collective Bargaining and Collective Agreements" [ref=e74] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e76]: +
+                - group [ref=e77]:
+                  - generic "Work Passes and Immigration" [ref=e78] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e80]: +
+                - group [ref=e81]:
+                  - generic "Occupational Safety and Health" [ref=e82] [cursor=pointer]:
+                    - generic [aria-hidden] [ref=e84]: +
+            - generic [ref=e85]:
+              - paragraph [ref=e86]: Employment
+              - heading "Key Contacts" [level=3] [ref=e87]
+              - paragraph [ref=e88]: No key contacts have been provided for this page yet.
+          - complementary "Employment Disputes" [ref=e89]:
+            - generic [ref=e90]:
+              - generic [ref=e91]:
+                - heading "Disputes" [level=2] [ref=e92]
+                - button "Expand all" [ref=e93] [cursor=pointer]
+              - group [ref=e95]:
+                - generic "Employment Disputes (Industrial Court and civil courts)" [ref=e96] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=e98]: +
+            - generic [ref=e99]:
+              - paragraph [ref=e100]: Employment Disputes
+              - heading "Key Contacts" [level=3] [ref=e101]
+              - list [ref=e102]:
+                - listitem [ref=e103]:
+                  - link "Selvamalar Alagaratnam Partner" [ref=e104] [cursor=pointer]:
+                    - /url: profile.html?p=selvamalar-alagaratnam
+                    - generic [ref=e106]:
+                      - generic [ref=e107]: Selvamalar Alagaratnam
+                      - generic [ref=e108]: Partner
+                - listitem [ref=e109]:
+                  - link "Foo Siew Li Partner" [ref=e110] [cursor=pointer]:
+                    - /url: profile.html?p=foo-siew-li
+                    - generic [ref=e112]:
+                      - generic [ref=e113]: Foo Siew Li
+                      - generic [ref=e114]: Partner
+                - listitem [ref=e115]:
+                  - link "Sara Lau Partner" [ref=e116] [cursor=pointer]:
+                    - /url: profile.html?p=sara-lau
+                    - generic [ref=e118]:
+                      - generic [ref=e119]: Sara Lau
+                      - generic [ref=e120]: Partner
+            - link "Explore our Dispute Resolution practice" [ref=e121] [cursor=pointer]:
+              - /url: practice-area-v2.html?area=dispute-resolution
+              - text: Explore our Dispute Resolution practice
+              - generic [aria-hidden] [ref=e122]: 
+      - region "Recognition" [ref=e123]:
+        - heading "Recognition" [level=2] [ref=e125]
+        - list [ref=e126]:
+          - listitem [ref=e127]:
+            - strong [ref=e152]: Ranked
+            - generic [ref=e153]: Chambers Asia-Pacific
+          - listitem [ref=e154]:
+            - strong [ref=e179]: Ranked
+            - generic [ref=e180]: Legal 500 Asia Pacific
+      - region "Selected Matters" [ref=e181]:
+        - generic [ref=e182]:
+          - heading "Selected Matters" [level=2] [ref=e183]
+          - generic [ref=e184]:
+            - button "Previous" [ref=e185] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e186]: 
+            - button "Next" [ref=e187] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e188]: 
+        - generic [ref=e189]:
+          - article [ref=e190]:
+            - generic [ref=e191]:
+              - generic [ref=e192]: "01"
+              - heading "Employment Advisory" [level=3] [ref=e193]
+            - paragraph [ref=e194]: Advised a subsidiary of a large local construction company in relation to an employment dispute at managerial level.
+          - article [ref=e195]:
+            - generic [ref=e196]:
+              - generic [ref=e197]: "02"
+              - heading "Retrenchment Exercise" [level=3] [ref=e198]
+            - paragraph [ref=e199]: Acted in various claims for unjust dismissal including those involving senior management including claims of constructive dismissal and forced resignation, redundancy, poor performance, fraud, breaches of duty and sexual harassment, non-confirmation, and non-renewal of fixed-term contracts.
+            - generic [ref=e200]: Disputes
+          - article [ref=e201]:
+            - generic [ref=e202]:
+              - generic [ref=e203]: "03"
+              - heading "Work Passes" [level=3] [ref=e204]
+            - paragraph [ref=e205]: Drafting and reviewing contracts of employment for permanent and fixed term employees (local and expatriates), employee handbooks, company policies, bond agreements, and data protection notices for employees.
+          - article [ref=e206]:
+            - generic [ref=e207]:
+              - generic [ref=e208]: "04"
+              - heading "Dismissal Claim" [level=3] [ref=e209]
+            - paragraph [ref=e210]: Advised and acted for a national development financial institution in an unjust dismissal claim filed by its former CEO for breaching internal policies and procedures.
+            - generic [ref=e211]: Disputes
+          - article [ref=e212]:
+            - generic [ref=e213]:
+              - generic [ref=e214]: "05"
+              - heading "Employment Advisory" [level=3] [ref=e215]
+            - paragraph [ref=e216]: Acted for and successfully defended a public listed company in an action by the Department of Occupational Safety and Health, Malaysia in relation to a charge under Section 17 of the Occupational Safety and Health Act 1994 (OSHA). The charge was in relation to the snapping of a highly pressurised pipe which caused the death of a contractor on site.
+          - article [ref=e217]:
+            - generic [ref=e218]:
+              - generic [ref=e219]: "06"
+              - heading "Retrenchment Exercise" [level=3] [ref=e220]
+            - paragraph [ref=e221]: Defending employers in claims for reinstatement to employment (arising from dismissals for misconduct/poor performance, constructive dismissals, retrenchments).
+            - generic [ref=e222]: Disputes
+          - article [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: "07"
+              - heading "Employment Aspects of a Transaction" [level=3] [ref=e226]
+            - paragraph [ref=e227]: Advising, assisting and providing comprehensive support in local and global level transactions of business transfers and share acquisitions which includes due diligence, negotiations with the counter-party, drafting of contractual terms, efforts to ensure retention of key personnel and harmonisation of employment terms.
+          - article [ref=e228]:
+            - generic [ref=e229]:
+              - generic [ref=e230]: "08"
+              - heading "Dismissal Claim" [level=3] [ref=e231]
+            - paragraph [ref=e232]: Acted in various judicial review applications involving challenges against decisions of the Industrial Court or the Minister of Human Resources.
+            - generic [ref=e233]: Disputes
+          - article [ref=e234]:
+            - generic [ref=e235]:
+              - generic [ref=e236]: "09"
+              - heading "Employment Advisory" [level=3] [ref=e237]
+            - paragraph [ref=e238]: Drafting and reviewing secondment agreements, supply of services agreements and contracts for services for independent contractors.
+          - article [ref=e239]:
+            - generic [ref=e240]:
+              - generic [ref=e241]: "10"
+              - heading "Industrial Relations" [level=3] [ref=e242]
+            - paragraph [ref=e243]: Advised on various industrial relations matters including on issues relating to trades union competency and recognition.
+            - generic [ref=e244]: Disputes
+          - article [ref=e245]:
+            - generic [ref=e246]:
+              - generic [ref=e247]: "11"
+              - heading "Retrenchment Exercise" [level=3] [ref=e248]
+            - paragraph [ref=e249]: Advising on and drafting all employment documentation pertaining to misconduct and termination of employment including Show Cause Letters, Warning Letters, Dismissal from Employment Letters, Redundancy Letters, and Deeds of Release.
+          - article [ref=e250]:
+            - generic [ref=e251]:
+              - generic [ref=e252]: "12"
+              - heading "Retrenchment Exercise" [level=3] [ref=e253]
+            - paragraph [ref=e254]: Advised and acted for a large multi-national data storage company in a judicial review of an award of the Industrial Court in relation to the retrenchment of its employee following a global reorganisation exercise.
+            - generic [ref=e255]: Disputes
+          - article [ref=e256]:
+            - generic [ref=e257]:
+              - generic [ref=e258]: "13"
+              - heading "Workplace Investigation" [level=3] [ref=e259]
+            - paragraph [ref=e260]: Acted for a large multinational cement company in an investigation on an explosion causing the fatality of three employees at a workplace.
+          - article [ref=e261]:
+            - generic [ref=e262]:
+              - generic [ref=e263]: "14"
+              - heading "Dismissal Claim" [level=3] [ref=e264]
+            - paragraph [ref=e265]: Advised and acted for a Singapore public-listed company in an unjust dismissal claim filed by the employee following termination from employment for breaching various suspension orders including by way of trespass, theft and intimidation.
+            - generic [ref=e266]: Disputes
+          - article [ref=e267]:
+            - generic [ref=e268]:
+              - generic [ref=e269]: "15"
+              - heading "Work Passes" [level=3] [ref=e270]
+            - paragraph [ref=e271]: Advising and assisting corporations on all aspects of global mobility including immigration, secondment arrangements and dual employment.
+          - article [ref=e272]:
+            - generic [ref=e273]:
+              - generic [ref=e274]: "16"
+              - heading "Industrial Relations" [level=3] [ref=e275]
+            - paragraph [ref=e276]: Advising and representing clients in trade disputes such as claims for recognition by trade unions and collective bargaining.
+            - generic [ref=e277]: Disputes
+          - article [aria-hidden] [ref=e278]:
+            - generic [ref=e279]:
+              - generic [ref=e280]: "01"
+              - heading [level=3] [ref=e281]: Employment Advisory
+            - paragraph [ref=e282]: Advised a subsidiary of a large local construction company in relation to an employment dispute at managerial level.
+          - article [aria-hidden] [ref=e283]:
+            - generic [ref=e284]:
+              - generic [ref=e285]: "02"
+              - heading [level=3] [ref=e286]: Retrenchment Exercise
+            - paragraph [ref=e287]: Acted in various claims for unjust dismissal including those involving senior management including claims of constructive dismissal and forced resignation, redundancy, poor performance, fraud, breaches of duty and sexual harassment, non-confirmation, and non-renewal of fixed-term contracts.
+            - generic [ref=e288]: Disputes
+          - article [aria-hidden] [ref=e289]:
+            - generic [ref=e290]:
+              - generic [ref=e291]: "03"
+              - heading [level=3] [ref=e292]: Work Passes
+            - paragraph [ref=e293]: Drafting and reviewing contracts of employment for permanent and fixed term employees (local and expatriates), employee handbooks, company policies, bond agreements, and data protection notices for employees.
+          - article [aria-hidden] [ref=e294]:
+            - generic [ref=e295]:
+              - generic [ref=e296]: "04"
+              - heading [level=3] [ref=e297]: Dismissal Claim
+            - paragraph [ref=e298]: Advised and acted for a national development financial institution in an unjust dismissal claim filed by its former CEO for breaching internal policies and procedures.
+            - generic [ref=e299]: Disputes
+          - article [aria-hidden] [ref=e300]:
+            - generic [ref=e301]:
+              - generic [ref=e302]: "05"
+              - heading [level=3] [ref=e303]: Employment Advisory
+            - paragraph [ref=e304]: Acted for and successfully defended a public listed company in an action by the Department of Occupational Safety and Health, Malaysia in relation to a charge under Section 17 of the Occupational Safety and Health Act 1994 (OSHA). The charge was in relation to the snapping of a highly pressurised pipe which caused the death of a contractor on site.
+          - article [aria-hidden] [ref=e305]:
+            - generic [ref=e306]:
+              - generic [ref=e307]: "06"
+              - heading [level=3] [ref=e308]: Retrenchment Exercise
+            - paragraph [ref=e309]: Defending employers in claims for reinstatement to employment (arising from dismissals for misconduct/poor performance, constructive dismissals, retrenchments).
+            - generic [ref=e310]: Disputes
+          - article [aria-hidden] [ref=e311]:
+            - generic [ref=e312]:
+              - generic [ref=e313]: "07"
+              - heading [level=3] [ref=e314]: Employment Aspects of a Transaction
+            - paragraph [ref=e315]: Advising, assisting and providing comprehensive support in local and global level transactions of business transfers and share acquisitions which includes due diligence, negotiations with the counter-party, drafting of contractual terms, efforts to ensure retention of key personnel and harmonisation of employment terms.
+          - article [aria-hidden] [ref=e316]:
+            - generic [ref=e317]:
+              - generic [ref=e318]: "08"
+              - heading [level=3] [ref=e319]: Dismissal Claim
+            - paragraph [ref=e320]: Acted in various judicial review applications involving challenges against decisions of the Industrial Court or the Minister of Human Resources.
+            - generic [ref=e321]: Disputes
+          - article [aria-hidden] [ref=e322]:
+            - generic [ref=e323]:
+              - generic [ref=e324]: "09"
+              - heading [level=3] [ref=e325]: Employment Advisory
+            - paragraph [ref=e326]: Drafting and reviewing secondment agreements, supply of services agreements and contracts for services for independent contractors.
+          - article [aria-hidden] [ref=e327]:
+            - generic [ref=e328]:
+              - generic [ref=e329]: "10"
+              - heading [level=3] [ref=e330]: Industrial Relations
+            - paragraph [ref=e331]: Advised on various industrial relations matters including on issues relating to trades union competency and recognition.
+            - generic [ref=e332]: Disputes
+          - article [aria-hidden] [ref=e333]:
+            - generic [ref=e334]:
+              - generic [ref=e335]: "11"
+              - heading [level=3] [ref=e336]: Retrenchment Exercise
+            - paragraph [ref=e337]: Advising on and drafting all employment documentation pertaining to misconduct and termination of employment including Show Cause Letters, Warning Letters, Dismissal from Employment Letters, Redundancy Letters, and Deeds of Release.
+          - article [aria-hidden] [ref=e338]:
+            - generic [ref=e339]:
+              - generic [ref=e340]: "12"
+              - heading [level=3] [ref=e341]: Retrenchment Exercise
+            - paragraph [ref=e342]: Advised and acted for a large multi-national data storage company in a judicial review of an award of the Industrial Court in relation to the retrenchment of its employee following a global reorganisation exercise.
+            - generic [ref=e343]: Disputes
+          - article [aria-hidden] [ref=e344]:
+            - generic [ref=e345]:
+              - generic [ref=e346]: "13"
+              - heading [level=3] [ref=e347]: Workplace Investigation
+            - paragraph [ref=e348]: Acted for a large multinational cement company in an investigation on an explosion causing the fatality of three employees at a workplace.
+          - article [aria-hidden] [ref=e349]:
+            - generic [ref=e350]:
+              - generic [ref=e351]: "14"
+              - heading [level=3] [ref=e352]: Dismissal Claim
+            - paragraph [ref=e353]: Advised and acted for a Singapore public-listed company in an unjust dismissal claim filed by the employee following termination from employment for breaching various suspension orders including by way of trespass, theft and intimidation.
+            - generic [ref=e354]: Disputes
+          - article [aria-hidden] [ref=e355]:
+            - generic [ref=e356]:
+              - generic [ref=e357]: "15"
+              - heading [level=3] [ref=e358]: Work Passes
+            - paragraph [ref=e359]: Advising and assisting corporations on all aspects of global mobility including immigration, secondment arrangements and dual employment.
+          - article [aria-hidden] [ref=e360]:
+            - generic [ref=e361]:
+              - generic [ref=e362]: "16"
+              - heading [level=3] [ref=e363]: Industrial Relations
+            - paragraph [ref=e364]: Advising and representing clients in trade disputes such as claims for recognition by trade unions and collective bargaining.
+            - generic [ref=e365]: Disputes
+          - article [aria-hidden] [ref=e366]:
+            - generic [ref=e367]:
+              - generic [ref=e368]: "01"
+              - heading [level=3] [ref=e369]: Employment Advisory
+            - paragraph [ref=e370]: Advised a subsidiary of a large local construction company in relation to an employment dispute at managerial level.
+          - article [aria-hidden] [ref=e371]:
+            - generic [ref=e372]:
+              - generic [ref=e373]: "02"
+              - heading [level=3] [ref=e374]: Retrenchment Exercise
+            - paragraph [ref=e375]: Acted in various claims for unjust dismissal including those involving senior management including claims of constructive dismissal and forced resignation, redundancy, poor performance, fraud, breaches of duty and sexual harassment, non-confirmation, and non-renewal of fixed-term contracts.
+            - generic [ref=e376]: Disputes
+          - article [aria-hidden] [ref=e377]:
+            - generic [ref=e378]:
+              - generic [ref=e379]: "03"
+              - heading [level=3] [ref=e380]: Work Passes
+            - paragraph [ref=e381]: Drafting and reviewing contracts of employment for permanent and fixed term employees (local and expatriates), employee handbooks, company policies, bond agreements, and data protection notices for employees.
+          - article [aria-hidden] [ref=e382]:
+            - generic [ref=e383]:
+              - generic [ref=e384]: "04"
+              - heading [level=3] [ref=e385]: Dismissal Claim
+            - paragraph [ref=e386]: Advised and acted for a national development financial institution in an unjust dismissal claim filed by its former CEO for breaching internal policies and procedures.
+            - generic [ref=e387]: Disputes
+          - article [aria-hidden] [ref=e388]:
+            - generic [ref=e389]:
+              - generic [ref=e390]: "05"
+              - heading [level=3] [ref=e391]: Employment Advisory
+            - paragraph [ref=e392]: Acted for and successfully defended a public listed company in an action by the Department of Occupational Safety and Health, Malaysia in relation to a charge under Section 17 of the Occupational Safety and Health Act 1994 (OSHA). The charge was in relation to the snapping of a highly pressurised pipe which caused the death of a contractor on site.
+          - article [aria-hidden] [ref=e393]:
+            - generic [ref=e394]:
+              - generic [ref=e395]: "06"
+              - heading [level=3] [ref=e396]: Retrenchment Exercise
+            - paragraph [ref=e397]: Defending employers in claims for reinstatement to employment (arising from dismissals for misconduct/poor performance, constructive dismissals, retrenchments).
+            - generic [ref=e398]: Disputes
+          - article [aria-hidden] [ref=e399]:
+            - generic [ref=e400]:
+              - generic [ref=e401]: "07"
+              - heading [level=3] [ref=e402]: Employment Aspects of a Transaction
+            - paragraph [ref=e403]: Advising, assisting and providing comprehensive support in local and global level transactions of business transfers and share acquisitions which includes due diligence, negotiations with the counter-party, drafting of contractual terms, efforts to ensure retention of key personnel and harmonisation of employment terms.
+          - article [aria-hidden] [ref=e404]:
+            - generic [ref=e405]:
+              - generic [ref=e406]: "08"
+              - heading [level=3] [ref=e407]: Dismissal Claim
+            - paragraph [ref=e408]: Acted in various judicial review applications involving challenges against decisions of the Industrial Court or the Minister of Human Resources.
+            - generic [ref=e409]: Disputes
+          - article [aria-hidden] [ref=e410]:
+            - generic [ref=e411]:
+              - generic [ref=e412]: "09"
+              - heading [level=3] [ref=e413]: Employment Advisory
+            - paragraph [ref=e414]: Drafting and reviewing secondment agreements, supply of services agreements and contracts for services for independent contractors.
+          - article [aria-hidden] [ref=e415]:
+            - generic [ref=e416]:
+              - generic [ref=e417]: "10"
+              - heading [level=3] [ref=e418]: Industrial Relations
+            - paragraph [ref=e419]: Advised on various industrial relations matters including on issues relating to trades union competency and recognition.
+            - generic [ref=e420]: Disputes
+          - article [aria-hidden] [ref=e421]:
+            - generic [ref=e422]:
+              - generic [ref=e423]: "11"
+              - heading [level=3] [ref=e424]: Retrenchment Exercise
+            - paragraph [ref=e425]: Advising on and drafting all employment documentation pertaining to misconduct and termination of employment including Show Cause Letters, Warning Letters, Dismissal from Employment Letters, Redundancy Letters, and Deeds of Release.
+          - article [aria-hidden] [ref=e426]:
+            - generic [ref=e427]:
+              - generic [ref=e428]: "12"
+              - heading [level=3] [ref=e429]: Retrenchment Exercise
+            - paragraph [ref=e430]: Advised and acted for a large multi-national data storage company in a judicial review of an award of the Industrial Court in relation to the retrenchment of its employee following a global reorganisation exercise.
+            - generic [ref=e431]: Disputes
+          - article [aria-hidden] [ref=e432]:
+            - generic [ref=e433]:
+              - generic [ref=e434]: "13"
+              - heading [level=3] [ref=e435]: Workplace Investigation
+            - paragraph [ref=e436]: Acted for a large multinational cement company in an investigation on an explosion causing the fatality of three employees at a workplace.
+          - article [aria-hidden] [ref=e437]:
+            - generic [ref=e438]:
+              - generic [ref=e439]: "14"
+              - heading [level=3] [ref=e440]: Dismissal Claim
+            - paragraph [ref=e441]: Advised and acted for a Singapore public-listed company in an unjust dismissal claim filed by the employee following termination from employment for breaching various suspension orders including by way of trespass, theft and intimidation.
+            - generic [ref=e442]: Disputes
+          - article [aria-hidden] [ref=e443]:
+            - generic [ref=e444]:
+              - generic [ref=e445]: "15"
+              - heading [level=3] [ref=e446]: Work Passes
+            - paragraph [ref=e447]: Advising and assisting corporations on all aspects of global mobility including immigration, secondment arrangements and dual employment.
+          - article [aria-hidden] [ref=e448]:
+            - generic [ref=e449]:
+              - generic [ref=e450]: "16"
+              - heading [level=3] [ref=e451]: Industrial Relations
+            - paragraph [ref=e452]: Advising and representing clients in trade disputes such as claims for recognition by trade unions and collective bargaining.
+            - generic [ref=e453]: Disputes
+        - generic [ref=e455]:
+          - button "Go to page 1" [ref=e456] [cursor=pointer]
+          - button "Go to page 2" [ref=e457] [cursor=pointer]
+          - button "Go to page 3" [ref=e458] [cursor=pointer]
+          - button "Go to page 4" [ref=e459] [cursor=pointer]
+          - button "Go to page 5" [ref=e460] [cursor=pointer]
+          - button "Go to page 6" [ref=e461] [cursor=pointer]
+          - button "Go to page 7" [ref=e462] [cursor=pointer]
+          - button "Go to page 8" [ref=e463] [cursor=pointer]
+      - region "Insights" [ref=e464]:
+        - generic [ref=e465]:
+          - heading "Insights" [level=2] [ref=e466]
+          - generic [ref=e467]:
+            - button "Previous" [ref=e468] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e469]: 
+            - button "Next" [ref=e470] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e471]: 
+        - generic [ref=e472]:
+          - link "Starting Basic Salary Guidelines to be Introduced from June 2027 (1 of 10)" [ref=e473] [cursor=pointer]:
+            - /url: alert.html?a=starting-basic-salary-guidelines-to-be-introduced-from-june-2027
+            - generic [ref=e475]:
+              - generic [ref=e476]:
+                - generic [ref=e477]: Employment Law Update
+                - generic [ref=e478]: 6 Nov 2026
+              - generic [ref=e479]: Starting Basic Salary Guidelines to be Introduced from June 2027
+              - generic [ref=e480]: Foo Siew Li and Hannis Fakhrina
+              - generic [ref=e481]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e482]: 
+          - link "Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company (2 of 10)" [ref=e483] [cursor=pointer]:
+            - /url: alert.html?a=federal-court-outlines-factors-to-be-considered-when-dismissing-a-person-who-double-hats-as-an-executive-director-and-an-employee-of-a-compa
+            - generic [ref=e485]:
+              - generic [ref=e486]:
+                - generic [ref=e487]: Alert
+                - generic [ref=e488]: 20 Oct 2026
+              - generic [ref=e489]: Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company
+              - generic [ref=e490]: Adryenne Lim Sue Yee
+              - generic [ref=e491]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e492]: 
+          - link "Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia (3 of 10)" [ref=e493] [cursor=pointer]:
+            - /url: alert.html?a=malaysian-government-launches-the-human-rights-due-diligence-guide-for-businesses-in-malaysia
+            - generic [ref=e495]:
+              - generic [ref=e496]:
+                - generic [ref=e497]: Alert
+                - generic [ref=e498]: 8 Oct 2026
+              - generic [ref=e499]: Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia
+              - generic [ref=e500]: Teng Wei Hun
+              - generic [ref=e501]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e502]: 
+          - link "Amendments to Employment Insurance System Legislation come into operation on 1 October 2026 (4 of 10)" [ref=e503] [cursor=pointer]:
+            - /url: alert.html?a=amendments-to-employment-insurance-system-legislation-come-into-operation-on-1-october-2026
+            - generic [ref=e505]:
+              - generic [ref=e506]:
+                - generic [ref=e507]: Alert
+                - generic [ref=e508]: 1 Oct 2026
+              - generic [ref=e509]: Amendments to Employment Insurance System Legislation come into operation on 1 October 2026
+              - generic [ref=e510]: Teng Wei Hun
+              - generic [ref=e511]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e512]: 
+          - link "IEL’S Guide to Workplace Investigations (5 of 10)" [ref=e513] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_3.pdf
+            - generic [ref=e515]:
+              - generic [ref=e516]:
+                - generic [ref=e517]: Publication
+                - generic [ref=e518]: 27 Nov 2025
+              - generic [ref=e519]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e520]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e521]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e522]: 
+          - link "Updated Annotated Statue of Malaysia – Occupational safety and Health Act 1994 (6 of 10)" [ref=e523] [cursor=pointer]:
+            - /url: publications.html?q=Updated%20Annotated%20Statue%20of%20Malaysia%20%E2%80%93%20Occupational%20safety%20and%20Health%20Act%201994
+            - generic [ref=e525]:
+              - generic [ref=e526]:
+                - generic [ref=e527]: Publication
+                - generic [ref=e528]: 3 Oct 2025
+              - generic [ref=e529]: Updated Annotated Statue of Malaysia – Occupational safety and Health Act 1994
+              - generic [ref=e530]: Ashok Kumar Mahadev Ranai, Tatvaruban Subramaniam
+              - generic [ref=e531]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e532]: 
+          - 'link "Q&A Guide: Data Protection in the Scope of Employment (7 of 10)" [ref=e533] [cursor=pointer]':
+            - /url: publications.html?q=Q%26A%20Guide%3A%20Data%20Protection%20in%20the%20Scope%20of%20Employment
+            - generic [ref=e535]:
+              - generic [ref=e536]:
+                - generic [ref=e537]: Publication
+                - generic [ref=e538]: 1 Jul 2025
+              - generic [ref=e539]: "Q&A Guide: Data Protection in the Scope of Employment"
+              - generic [ref=e540]: Jillian Chia Yan Ping, Foo Siew Li, Beatrice Yew
+              - generic [ref=e541]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e542]: 
+          - 'link "Panoramic: Labour & Employment 2025 (8 of 10)" [ref=e543] [cursor=pointer]':
+            - /url: https://www.skrine.com/skrine/media/assets/malaysia-labour-employment_2.pdf
+            - generic [ref=e545]:
+              - generic [ref=e546]:
+                - generic [ref=e547]: Publication
+                - generic [ref=e548]: 5 May 2025
+              - generic [ref=e549]: "Panoramic: Labour & Employment 2025"
+              - generic [ref=e550]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e551]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e552]: 
+          - link "IEL’S Guide to Workplace Investigations (9 of 10)" [ref=e553] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_2.pdf
+            - generic [ref=e555]:
+              - generic [ref=e556]:
+                - generic [ref=e557]: Publication
+                - generic [ref=e558]: 5 Feb 2025
+              - generic [ref=e559]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e560]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e561]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e562]: 
+          - 'link "A Chambers Global Practice Guide: Employment 2024 (10 of 10)" [ref=e563] [cursor=pointer]':
+            - /url: https://www.skrine.com/skrine/media/assets/employment-2024.pdf
+            - generic [ref=e565]:
+              - generic [ref=e566]:
+                - generic [ref=e567]: Publication
+                - generic [ref=e568]: 26 Sep 2024
+              - generic [ref=e569]: "A Chambers Global Practice Guide: Employment 2024"
+              - generic [ref=e570]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e571]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e572]: 
+          - link [aria-hidden] [ref=e573] [cursor=pointer]:
+            - /url: alert.html?a=starting-basic-salary-guidelines-to-be-introduced-from-june-2027
+            - generic [ref=e575]:
+              - generic [ref=e576]:
+                - generic [ref=e577]: Employment Law Update
+                - generic [ref=e578]: 6 Nov 2026
+              - generic [ref=e579]: Starting Basic Salary Guidelines to be Introduced from June 2027
+              - generic [ref=e580]: Foo Siew Li and Hannis Fakhrina
+              - generic [ref=e581]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e582]: 
+          - link [aria-hidden] [ref=e583] [cursor=pointer]:
+            - /url: alert.html?a=federal-court-outlines-factors-to-be-considered-when-dismissing-a-person-who-double-hats-as-an-executive-director-and-an-employee-of-a-compa
+            - generic [ref=e585]:
+              - generic [ref=e586]:
+                - generic [ref=e587]: Alert
+                - generic [ref=e588]: 20 Oct 2026
+              - generic [ref=e589]: Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company
+              - generic [ref=e590]: Adryenne Lim Sue Yee
+              - generic [ref=e591]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e592]: 
+          - link [aria-hidden] [ref=e593] [cursor=pointer]:
+            - /url: alert.html?a=malaysian-government-launches-the-human-rights-due-diligence-guide-for-businesses-in-malaysia
+            - generic [ref=e595]:
+              - generic [ref=e596]:
+                - generic [ref=e597]: Alert
+                - generic [ref=e598]: 8 Oct 2026
+              - generic [ref=e599]: Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia
+              - generic [ref=e600]: Teng Wei Hun
+              - generic [ref=e601]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e602]: 
+          - link [aria-hidden] [ref=e603] [cursor=pointer]:
+            - /url: alert.html?a=amendments-to-employment-insurance-system-legislation-come-into-operation-on-1-october-2026
+            - generic [ref=e605]:
+              - generic [ref=e606]:
+                - generic [ref=e607]: Alert
+                - generic [ref=e608]: 1 Oct 2026
+              - generic [ref=e609]: Amendments to Employment Insurance System Legislation come into operation on 1 October 2026
+              - generic [ref=e610]: Teng Wei Hun
+              - generic [ref=e611]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e612]: 
+          - link [aria-hidden] [ref=e613] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_3.pdf
+            - generic [ref=e615]:
+              - generic [ref=e616]:
+                - generic [ref=e617]: Publication
+                - generic [ref=e618]: 27 Nov 2025
+              - generic [ref=e619]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e620]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e621]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e622]: 
+          - link [aria-hidden] [ref=e623] [cursor=pointer]:
+            - /url: publications.html?q=Updated%20Annotated%20Statue%20of%20Malaysia%20%E2%80%93%20Occupational%20safety%20and%20Health%20Act%201994
+            - generic [ref=e625]:
+              - generic [ref=e626]:
+                - generic [ref=e627]: Publication
+                - generic [ref=e628]: 3 Oct 2025
+              - generic [ref=e629]: Updated Annotated Statue of Malaysia – Occupational safety and Health Act 1994
+              - generic [ref=e630]: Ashok Kumar Mahadev Ranai, Tatvaruban Subramaniam
+              - generic [ref=e631]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e632]: 
+          - link [aria-hidden] [ref=e633] [cursor=pointer]:
+            - /url: publications.html?q=Q%26A%20Guide%3A%20Data%20Protection%20in%20the%20Scope%20of%20Employment
+            - generic [ref=e635]:
+              - generic [ref=e636]:
+                - generic [ref=e637]: Publication
+                - generic [ref=e638]: 1 Jul 2025
+              - generic [ref=e639]: "Q&A Guide: Data Protection in the Scope of Employment"
+              - generic [ref=e640]: Jillian Chia Yan Ping, Foo Siew Li, Beatrice Yew
+              - generic [ref=e641]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e642]: 
+          - link [aria-hidden] [ref=e643] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/malaysia-labour-employment_2.pdf
+            - generic [ref=e645]:
+              - generic [ref=e646]:
+                - generic [ref=e647]: Publication
+                - generic [ref=e648]: 5 May 2025
+              - generic [ref=e649]: "Panoramic: Labour & Employment 2025"
+              - generic [ref=e650]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e651]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e652]: 
+          - link [aria-hidden] [ref=e653] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_2.pdf
+            - generic [ref=e655]:
+              - generic [ref=e656]:
+                - generic [ref=e657]: Publication
+                - generic [ref=e658]: 5 Feb 2025
+              - generic [ref=e659]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e660]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e661]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e662]: 
+          - link [aria-hidden] [ref=e663] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/employment-2024.pdf
+            - generic [ref=e665]:
+              - generic [ref=e666]:
+                - generic [ref=e667]: Publication
+                - generic [ref=e668]: 26 Sep 2024
+              - generic [ref=e669]: "A Chambers Global Practice Guide: Employment 2024"
+              - generic [ref=e670]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e671]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e672]: 
+          - link [aria-hidden] [ref=e673] [cursor=pointer]:
+            - /url: alert.html?a=starting-basic-salary-guidelines-to-be-introduced-from-june-2027
+            - generic [ref=e675]:
+              - generic [ref=e676]:
+                - generic [ref=e677]: Employment Law Update
+                - generic [ref=e678]: 6 Nov 2026
+              - generic [ref=e679]: Starting Basic Salary Guidelines to be Introduced from June 2027
+              - generic [ref=e680]: Foo Siew Li and Hannis Fakhrina
+              - generic [ref=e681]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e682]: 
+          - link [aria-hidden] [ref=e683] [cursor=pointer]:
+            - /url: alert.html?a=federal-court-outlines-factors-to-be-considered-when-dismissing-a-person-who-double-hats-as-an-executive-director-and-an-employee-of-a-compa
+            - generic [ref=e685]:
+              - generic [ref=e686]:
+                - generic [ref=e687]: Alert
+                - generic [ref=e688]: 20 Oct 2026
+              - generic [ref=e689]: Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company
+              - generic [ref=e690]: Adryenne Lim Sue Yee
+              - generic [ref=e691]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e692]: 
+          - link [aria-hidden] [ref=e693] [cursor=pointer]:
+            - /url: alert.html?a=malaysian-government-launches-the-human-rights-due-diligence-guide-for-businesses-in-malaysia
+            - generic [ref=e695]:
+              - generic [ref=e696]:
+                - generic [ref=e697]: Alert
+                - generic [ref=e698]: 8 Oct 2026
+              - generic [ref=e699]: Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia
+              - generic [ref=e700]: Teng Wei Hun
+              - generic [ref=e701]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e702]: 
+          - link [aria-hidden] [ref=e703] [cursor=pointer]:
+            - /url: alert.html?a=amendments-to-employment-insurance-system-legislation-come-into-operation-on-1-october-2026
+            - generic [ref=e705]:
+              - generic [ref=e706]:
+                - generic [ref=e707]: Alert
+                - generic [ref=e708]: 1 Oct 2026
+              - generic [ref=e709]: Amendments to Employment Insurance System Legislation come into operation on 1 October 2026
+              - generic [ref=e710]: Teng Wei Hun
+              - generic [ref=e711]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e712]: 
+          - link [aria-hidden] [ref=e713] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_3.pdf
+            - generic [ref=e715]:
+              - generic [ref=e716]:
+                - generic [ref=e717]: Publication
+                - generic [ref=e718]: 27 Nov 2025
+              - generic [ref=e719]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e720]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e721]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e722]: 
+          - link [aria-hidden] [ref=e723] [cursor=pointer]:
+            - /url: publications.html?q=Updated%20Annotated%20Statue%20of%20Malaysia%20%E2%80%93%20Occupational%20safety%20and%20Health%20Act%201994
+            - generic [ref=e725]:
+              - generic [ref=e726]:
+                - generic [ref=e727]: Publication
+                - generic [ref=e728]: 3 Oct 2025
+              - generic [ref=e729]: Updated Annotated Statue of Malaysia – Occupational safety and Health Act 1994
+              - generic [ref=e730]: Ashok Kumar Mahadev Ranai, Tatvaruban Subramaniam
+              - generic [ref=e731]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e732]: 
+          - link [aria-hidden] [ref=e733] [cursor=pointer]:
+            - /url: publications.html?q=Q%26A%20Guide%3A%20Data%20Protection%20in%20the%20Scope%20of%20Employment
+            - generic [ref=e735]:
+              - generic [ref=e736]:
+                - generic [ref=e737]: Publication
+                - generic [ref=e738]: 1 Jul 2025
+              - generic [ref=e739]: "Q&A Guide: Data Protection in the Scope of Employment"
+              - generic [ref=e740]: Jillian Chia Yan Ping, Foo Siew Li, Beatrice Yew
+              - generic [ref=e741]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e742]: 
+          - link [aria-hidden] [ref=e743] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/malaysia-labour-employment_2.pdf
+            - generic [ref=e745]:
+              - generic [ref=e746]:
+                - generic [ref=e747]: Publication
+                - generic [ref=e748]: 5 May 2025
+              - generic [ref=e749]: "Panoramic: Labour & Employment 2025"
+              - generic [ref=e750]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e751]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e752]: 
+          - link [aria-hidden] [ref=e753] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/guide-to-workplace-investigations-malaysia_2.pdf
+            - generic [ref=e755]:
+              - generic [ref=e756]:
+                - generic [ref=e757]: Publication
+                - generic [ref=e758]: 5 Feb 2025
+              - generic [ref=e759]: IEL’S Guide to Workplace Investigations
+              - generic [ref=e760]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e761]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e762]: 
+          - link [aria-hidden] [ref=e763] [cursor=pointer]:
+            - /url: https://www.skrine.com/skrine/media/assets/employment-2024.pdf
+            - generic [ref=e765]:
+              - generic [ref=e766]:
+                - generic [ref=e767]: Publication
+                - generic [ref=e768]: 26 Sep 2024
+              - generic [ref=e769]: "A Chambers Global Practice Guide: Employment 2024"
+              - generic [ref=e770]: Selvamalar Alagaratnam, Foo Siew Li, Sara Lau
+              - generic [ref=e771]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e772]: 
+        - generic [ref=e774]:
+          - button "Go to page 1" [ref=e775] [cursor=pointer]
+          - button "Go to page 2" [ref=e776] [cursor=pointer]
+          - button "Go to page 3" [ref=e777] [cursor=pointer]
+          - button "Go to page 4" [ref=e778] [cursor=pointer]
+          - button "Go to page 5" [ref=e779] [cursor=pointer]
+      - region "Common Questions" [ref=e780]:
+        - heading "Common Questions" [level=2] [ref=e782]
+        - generic [ref=e783]:
+          - group [ref=e784]:
+            - generic "Does Skrine act for employers in unfair dismissal claims at the Industrial Court?" [ref=e785] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e787]: +
+            - paragraph [ref=e788]: Yes. Skrine represents employers in unjust dismissal claims before the Industrial Court in Kuala Lumpur and across Malaysia, and in related judicial review proceedings. The firm also acts in the Labour Court and the civil courts up to the Federal Court.
+          - group [ref=e789]:
+            - generic "Which law firm in Kuala Lumpur advises employers on employment law?" [ref=e790] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e792]: +
+          - group [ref=e793]:
+            - generic "Can Skrine help with retrenchments and trade union disputes in Malaysia?" [ref=e794] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e796]: +
+      - navigation "Other Practice Areas" [ref=e797]:
+        - heading "Other Practice Areas" [level=2] [ref=e798]
+        - generic [ref=e799]:
+          - link "Arbitration and Alternative Dispute Resolution" [ref=e800] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=arbitration-and-alternative-dispute-resolution
+          - link "Banking and Finance" [ref=e801] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=banking-and-finance
+          - link "Competition and Antitrust" [ref=e802] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=competition-and-antitrust
+          - link "Constitutional and Administrative Law" [ref=e803] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=constitutional-and-administrative-law
+          - link "Construction, Engineering, Projects and Infrastructure" [ref=e804] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=construction-engineering-projects-and-infrastructure
+          - link "Corporate & Commercial" [ref=e805] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=corporate-and-commercial
+          - link "Dispute Resolution" [ref=e806] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=dispute-resolution
+          - link "Environmental, Social and Governance (ESG)" [ref=e807] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=environmental-social-and-governance-esg
+          - link "Family Law" [ref=e808] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=family-law
+          - link "Foreign Direct Investment and Business Establishment" [ref=e809] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=foreign-direct-investment-and-business-establishment
+          - link "Fraud and Asset Recovery" [ref=e810] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=fraud-and-asset-recovery
+          - link "Insurance and Reinsurance" [ref=e811] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=insurance-and-reinsurance
+          - link "Intellectual Property" [ref=e812] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=intellectual-property
+          - link "International Trade" [ref=e813] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=international-trade
+          - link "Investigations" [ref=e814] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=investigations
+          - link "Mergers and Acquisitions" [ref=e815] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=mergers-and-acquisitions
+          - link "Oil, Gas and Energy" [ref=e816] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=oil-gas-and-energy
+          - link "Privacy and Data Protection" [ref=e817] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=privacy-and-data-protection
+          - link "Professional Liability and Indemnity" [ref=e818] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=professional-liability-and-indemnity
+          - link "Real Estate" [ref=e819] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=real-estate
+          - link "Regulatory Compliance and White-Collar Defence" [ref=e820] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=regulatory-compliance-and-white-collar-defence
+          - link "Restructuring and Insolvency" [ref=e821] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=restructuring-and-insolvency
+          - link "Tax and Revenue" [ref=e822] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=tax-and-revenue
+          - link "Technology, Media and Telecommunications (TMT)" [ref=e823] [cursor=pointer]:
+            - /url: practice-area-v2.html?area=technology-media-and-telecommunications-tmt
+  - contentinfo [ref=e824]:
+    - generic [ref=e825]:
+      - generic [ref=e826]:
+        - generic [ref=e827]: Proud to be amember of
+        - img "Lex Mundi — Bringing the best together" [ref=e828]
+      - generic [ref=e829]:
+        - generic [ref=e830]: Connect with us
+        - link "Email skrine@skrine.com" [ref=e831] [cursor=pointer]:
+          - /url: mailto:skrine@skrine.com
+          - generic [ref=e832]: 
+        - link "Skrine on LinkedIn (opens in a new tab)" [ref=e833] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/skrine/
+          - generic [ref=e834]: 
+    - paragraph [ref=e835]:
+      - text: © 1963 – 2026 Skrine. All rights reserved |
+      - link "Disclaimer" [ref=e836] [cursor=pointer]:
+        - /url: disclaimer.html
+      - text: "|"
+      - link "PDPA Notice" [ref=e837] [cursor=pointer]:
+        - /url: pdpa-notice.html
+      - text: "|"
+      - link "Subscribe" [ref=e838] [cursor=pointer]:
+        - /url: subscribe.html
+      - text: "|"
+      - link "Archive" [ref=e839] [cursor=pointer]:
+        - /url: archive.html
+  - navigation "Site design" [ref=e840]:
+    - link "Design 1" [ref=e841] [cursor=pointer]:
+      - /url: http://localhost:8765/new%20design/practice-area-v2.html?area=employment&design=1
+    - link "Design 2" [ref=e842] [cursor=pointer]:
+      - /url: http://localhost:8765/new%20design/practice-area-v2.html?area=employment&design=2

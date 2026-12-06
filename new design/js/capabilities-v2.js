@@ -309,6 +309,37 @@
       '<g fill="currentColor">' + out.join("") + "</g></svg>";
   })();
   function addRecognition(root, page, isDisputes, other) { var s = recognitionSection(page, isDisputes, other); if (s) root.appendChild(s); }
+
+  /* ---------- Common questions: a question with a direct answer, as expandable rows ----------
+     For visitors, and for AI assistants and search engines, which quote pages that answer the exact
+     question asked ("Which KL firm handles …?"). Mock-up only: js/practice-faq.js (drafts);
+     the WordPress theme has none (2.14.1), so nothing shows there. */
+  var FAQ = window.SKRINE_PRACTICE_FAQ || {};
+  function faqFor(page) { return page.faq !== undefined ? page.faq : (FAQ[page.slug] || []); }
+  function addFaq(root, page) {
+    var list = faqFor(page).filter(function (x) { return x && x.q && x.a; });
+    if (!list.length) return;
+    var sec = el("section", "pa-related cv2-faq reveal");
+    sec.setAttribute("aria-labelledby", "faqTitle");
+    var head = el("div", "pa-related-head");
+    var h = el("h2", "pa-section-title", "Common Questions");
+    h.id = "faqTitle";
+    head.appendChild(h);
+    sec.appendChild(head);
+    var wrap = el("div", "cv2-faq-list");
+    list.forEach(function (x, i) {
+      var d = el("details", "cv2-faq-item");
+      if (i === 0) d.open = true;
+      var s = el("summary", "cv2-faq-q");
+      s.appendChild(el("span", null, x.q));
+      s.appendChild(icon("fa-solid fa-plus cv2-faq-icon"));
+      d.appendChild(s);
+      String(x.a).split(/\n+/).filter(function (t) { return t.trim(); }).forEach(function (t) { d.appendChild(el("p", "cv2-faq-a", t)); });
+      wrap.appendChild(d);
+    });
+    sec.appendChild(wrap);
+    root.appendChild(show(sec));
+  }
   // the write-up's sub-headings with their bullet points, as the site's expandable rows
   /* "Our Work" on a sector page: an editorial list (no numbers). A plain list gives one
      row per piece of work; a titled group gives a row headed by its title with its
@@ -1540,6 +1571,7 @@
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
+      addFaq(detail, X);
       // other disputes areas
       var all = D.drList.filter(function (r) { return !r.pending; }).map(function (r) {
         // return { slug: r.disputes || r.area, title: r.label, url: r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area) };
@@ -1688,6 +1720,7 @@
       addRecognition(detail, A, false, AX);
       addMatters(detail, A, false, undefined, AX);
       addInsights(detail, A.slug, A.kind === "disputes-only", AX ? AX.slug : null);
+      addFaq(detail, A);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
     } else {
       detail.appendChild(el("h1", "page-title", "Practice area not found"));

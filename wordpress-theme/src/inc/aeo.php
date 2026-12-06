@@ -10,6 +10,12 @@
  *   Rank Math's default Article (which named the WordPress user who posted the page as author).
  * - /llms.txt: a plain guide to the site for AI tools (practice areas, sectors, partners, the latest alerts, key
  *   pages), made from the content in WordPress.
+ * - Rankings: each practice area's Recognition lines (Chambers, Legal 500 …) as "award" on its Service, the directories
+ *   that rank the firm as "award" on the firm, and the firm's directory profiles (Skrine → Settings → AI crawlers) as
+ *   "sameAs": AI tools trust what those directories say, and this ties the site to them.
+ // (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+ // * - Common questions switched on for a practice area: an FAQPage (question-and-answer data), as printed on the page.
+ * - China Desk and India Desk: a Service each.
  * - robots.txt: the AI crawlers by name. Answer bots (which fetch a page to answer a question and cite it) are
  *   always allowed; training bots follow Skrine → Settings → "AI crawlers" (allowed unless changed).
  */
@@ -73,8 +79,23 @@ function skrine_aeo_firm_schema() {
 	if ( 0 === stripos( $email, 'mailto:' ) ) {
 		$s['email'] = substr( $email, 7 );
 	}
-	if ( $in && '#' !== $in ) {
-		$s['sameAs'] = array( $in );
+	// if ( $in && '#' !== $in ) {
+	// 	$s['sameAs'] = array( $in );
+	// }
+	// LinkedIn, and the firm's profiles on Chambers, Legal 500 … (Skrine → Settings → AI crawlers)
+	$same = ( $in && '#' !== $in ) ? array( $in ) : array();
+	foreach ( skrine_lines( get_option( 'skrine_aeo_profiles', '' ) ) as $u ) {
+		if ( preg_match( '#^https?://#i', $u ) ) {
+			$same[] = esc_url_raw( $u );
+		}
+	}
+	if ( $same ) {
+		$s['sameAs'] = array_values( array_unique( $same ) );
+	}
+	// the directories that rank the firm's practice areas
+	$dirs = skrine_aeo_directories();
+	if ( $dirs ) {
+		$s['award'] = $dirs;
 	}
 	// the practice areas, each with its page
 	$areas = array();
@@ -89,9 +110,113 @@ function skrine_aeo_firm_schema() {
 	return $s;
 }
 
+/* a Recognition line ("Chambers Asia-Pacific 2026: Banking & Finance (Malaysia); Band 1") → its directory's name */
+function skrine_aeo_directory( $line ) {
+	$dir = trim( (string) strtok( (string) $line, ':' ) );
+	return trim( preg_replace( '/\s+\d{4}$/', '', $dir ) );
+}
+
+/* every directory named in the practice areas' Recognition lists (once each) */
+function skrine_aeo_directories() {
+	$d = function_exists( 'skrine_practice_lookup' ) ? skrine_practice_lookup() : null;
+	if ( ! $d ) {
+		return array();
+	}
+	$out = array();
+	$add = function ( $item ) use ( &$out ) {
+		foreach ( isset( $item['recognition'] ) ? (array) $item['recognition'] : array() as $line ) {
+			$name = skrine_aeo_directory( $line );
+			if ( '' !== $name && ! in_array( $name, $out, true ) ) {
+				$out[] = $name;
+			}
+		}
+	};
+	foreach ( (array) $d['practices'] as $p ) {
+		$add( $p );
+	}
+	foreach ( (array) $d['disputes'] as $p ) {
+		$add( (array) $p );
+	}
+	return $out;
+}
+
+/* the practice area's rankings, one string each (its own and its disputes side's) */
+function skrine_aeo_awards( $post_id ) {
+	$out = array();
+	foreach ( array( 'recognition', 'd_recognition' ) as $k ) {
+		foreach ( skrine_lines( skrine_meta( $post_id, $k ) ) as $line ) {
+			$line = trim( preg_replace( '/\s*;\s*/', ', ', $line ) );
+			if ( '' !== $line && ! in_array( $line, $out, true ) ) {
+				$out[] = $line;
+			}
+		}
+	}
+	return $out;
+}
+
+// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+// /* Common questions switched on for this practice area → an FAQPage (null if none) */
+// function skrine_aeo_faq_schema() {
+	// if ( ( isset( $GLOBALS['skrine_item_page'] ) ? $GLOBALS['skrine_item_page'] : '' ) !== 'practice-area-v2' || ! is_singular( 'skrine_practice' ) || ! function_exists( 'skrine_practice_faq' ) ) {
+		// return null;
+	// }
+	// $post = get_queried_object();
+	// $list = skrine_practice_faq( $post->ID );
+	// if ( ! $list ) {
+		// return null;
+	// }
+	// $url = skrine_aeo_url( 'practice-area-v2.html?area=' . $post->post_name );
+	// return array(
+		// '@type'      => 'FAQPage',
+		// '@id'        => $url . '#faq',
+		// 'url'        => $url,
+		// 'about'      => array( '@id' => $url . '#service' ),
+		// 'publisher'  => array( '@id' => skrine_aeo_id() ),
+		// 'mainEntity' => array_map( function ( $x ) {
+			// return array(
+				// '@type'          => 'Question',
+				// 'name'           => $x['q'],
+				// 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => implode( ' ', skrine_lines( $x['a'] ) ) ),
+			// );
+		// }, $list ),
+	// );
+// }
+
+/* the China Desk and India Desk pages: a Service each (null on other pages) */
+function skrine_aeo_desk_schema() {
+	$desks = array(
+		'china-desk' => array( 'China Desk (中国服务组)', "Skrine's China Desk advises Chinese companies and investors doing business in Malaysia, in English and Chinese: market entry and investment, corporate and commercial matters, projects, disputes and arbitration.", array( 'en', 'zh' ), 'Chinese companies and investors in Malaysia' ),
+		'india-desk' => array( 'India Desk', "Skrine's India Desk advises Indian companies and investors doing business in Malaysia: market entry and investment, corporate and commercial matters, projects, disputes and arbitration.", array( 'en' ), 'Indian companies and investors in Malaysia' ),
+	);
+	foreach ( $desks as $slug => $d ) {
+		if ( is_page( $slug ) ) {
+			$url = skrine_aeo_url( $slug . '.html' );
+			return array(
+				'@type'             => 'Service',
+				'@id'               => $url . '#service',
+				'name'              => $d[0],
+				'serviceType'       => 'Legal services for foreign investors',
+				'url'               => $url,
+				'description'       => $d[1],
+				'provider'          => array( '@id' => skrine_aeo_id() ),
+				'areaServed'        => array( '@type' => 'Country', 'name' => 'Malaysia' ),
+				'availableLanguage' => $d[2],
+				'audience'          => array( '@type' => 'BusinessAudience', 'name' => $d[3] ),
+			);
+		}
+	}
+	return null;
+}
+
 /* ---------- the page's own thing: a practice area or sector (Service), a profile (Person) ---------- */
 function skrine_aeo_item_schema() {
 	$page = isset( $GLOBALS['skrine_item_page'] ) ? $GLOBALS['skrine_item_page'] : '';
+	// if ( ! $page || ! is_singular() ) {
+	// (the China Desk and India Desk pages are ordinary pages, not items)
+	$desk = skrine_aeo_desk_schema();
+	if ( $desk ) {
+		return $desk;
+	}
 	if ( ! $page || ! is_singular() ) {
 		return null;
 	}
@@ -112,6 +237,11 @@ function skrine_aeo_item_schema() {
 		);
 		if ( $intro ) {
 			$s['description'] = skrine_seo_trim( $intro[0], 300 );
+		}
+		// its rankings (Chambers, Legal 500 …)
+		$awards = skrine_aeo_awards( $post->ID );
+		if ( $awards ) {
+			$s['award'] = $awards;
 		}
 		return $s;
 	}
@@ -197,6 +327,11 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 	if ( $item ) {
 		$data['skrineItem'] = $item;
 	}
+	// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+	// $faq = skrine_aeo_faq_schema();
+	// if ( $faq ) {
+		// $data['skrineFaq'] = $faq;
+	// }
 	return $data;
 }, 100 );
 
@@ -210,6 +345,11 @@ add_action( 'wp_head', function () {
 	if ( $item ) {
 		$graph[] = $item;
 	}
+	// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+	// $faq = skrine_aeo_faq_schema();
+	// if ( $faq ) {
+		// $graph[] = $faq;
+	// }
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 5 );
 
@@ -247,8 +387,17 @@ function skrine_aeo_llms() {
 				continue;
 			}
 			$intro  = skrine_lines( skrine_meta( $p->ID, 'intro' ) );
+			// $rows[] = '- [' . html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) . '](' . skrine_aeo_url( $page . '.html?' . $param . '=' . $p->post_name ) . ')'
+			// 	. ( $intro ? ': ' . skrine_seo_trim( $intro[0], 200 ) : '' );
+			// (with the directories that rank it)
+			$dirs = array();
+			foreach ( skrine_aeo_awards( $p->ID ) as $a ) {
+				$dirs[] = skrine_aeo_directory( $a );
+			}
+			$dirs   = array_values( array_unique( array_filter( $dirs ) ) );
 			$rows[] = '- [' . html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) . '](' . skrine_aeo_url( $page . '.html?' . $param . '=' . $p->post_name ) . ')'
-				. ( $intro ? ': ' . skrine_seo_trim( $intro[0], 200 ) : '' );
+				. ( $intro ? ': ' . skrine_seo_trim( $intro[0], 200 ) : '' )
+				. ( $dirs ? ' Ranked by ' . implode( ', ', $dirs ) . '.' : '' );
 		}
 		if ( $rows ) {
 			$out[] = '';
@@ -258,6 +407,20 @@ function skrine_aeo_llms() {
 	};
 	$list( 'skrine_practice', 'practice-area-v2', 'area', 'Practice areas' );
 	$list( 'skrine_sector', 'sector-v2', 'sector', 'Sectors' );
+
+	// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+	// // the practice areas' common questions (those switched on), each with its answer and page
+	// $qa = array();
+	// foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC', 'suppress_filters' => true ) ) as $p ) {
+		// foreach ( function_exists( 'skrine_practice_faq' ) ? skrine_practice_faq( $p->ID ) : array() as $x ) {
+			// $qa[] = '- ' . $x['q'] . ' ' . implode( ' ', skrine_lines( $x['a'] ) ) . ' ([' . html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ) . '](' . skrine_aeo_url( 'practice-area-v2.html?area=' . $p->post_name ) . '))';
+		// }
+	// }
+	// if ( $qa ) {
+		// $out[] = '';
+		// $out[] = '## Common questions';
+		// $out   = array_merge( $out, $qa );
+	// }
 
 	// partners and consultants (they have profile pages)
 	$roles  = skrine_person_roles();
@@ -348,6 +511,19 @@ add_filter( 'robots_txt', function ( $output, $public ) {
 
 /* ---------- Skrine → Settings → AI crawlers ---------- */
 add_action( 'admin_init', function () {
+	register_setting( 'skrine_settings', 'skrine_aeo_profiles', array(
+		'type'              => 'string',
+		'default'           => '',
+		'sanitize_callback' => function ( $v ) {
+			$keep = array();
+			foreach ( skrine_lines( $v ) as $u ) {
+				if ( preg_match( '#^https?://#i', $u ) ) {
+					$keep[] = esc_url_raw( $u );
+				}
+			}
+			return implode( "\n", $keep );
+		},
+	) );
 	register_setting( 'skrine_settings', 'skrine_ai_training', array(
 		'type'              => 'string',
 		'default'           => 'allow',
@@ -367,6 +543,14 @@ add_action( 'skrine_settings_fields', function () {
 		<label><input type="radio" name="skrine_ai_training" value="allow" <?php checked( 'allow', $v ); ?>> Allow training crawlers too</label><br>
 		<label><input type="radio" name="skrine_ai_training" value="block" <?php checked( 'block', $v ); ?>> Block training crawlers (answers still allowed)</label>
 	</p>
+	<table class="form-table" role="presentation">
+		<tr>
+			<th scope="row"><label for="skrine_aeo_profiles">The firm's directory profiles</label></th>
+			<td><textarea class="large-text code" rows="5" id="skrine_aeo_profiles" name="skrine_aeo_profiles" placeholder="https://chambers.com/law-firm/skrine-asia-pacific-…"><?php echo esc_textarea( get_option( 'skrine_aeo_profiles', '' ) ); ?></textarea>
+				<p class="description">One address per line: Skrine's pages on Chambers, Legal 500, IFLR1000, asialaw, law.asia … (the sites AI assistants quote most).
+					They are added to the firm's structured data ("sameAs"), so AI tools know those rankings are about this firm. LinkedIn is added from Appearance → Customize.</p></td>
+		</tr>
+	</table>
 	<p class="description">Written into <a href="<?php echo esc_url( home_url( '/robots.txt' ) ); ?>" target="_blank">robots.txt</a>. Crawlers that follow robots.txt obey it; it is a request, not a lock.
 		The site also has a guide for AI tools at <a href="<?php echo esc_url( home_url( '/llms.txt' ) ); ?>" target="_blank">/llms.txt</a>.</p>
 	<?php

@@ -81,6 +81,14 @@ function skrine_practice_fields() {
 			'dr_list'    => array( 'Areas of Dispute', 'rows', '', skrine_dr_list_schema(), null, array( 'hub' ) ),
 		),
 		$side( '', 'practice area' ),
+		// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+		// // Common questions: for visitors, and for AI assistants and search engines, which quote pages that answer
+		// // the exact question asked ("Which KL firm handles …?"); shown only once switched on (drafts are imported off)
+		// array(
+			// 'h_faq'    => array( 'Common Questions', 'heading', 'Questions a client would type into Google or an AI assistant, each with a direct answer (start it with "Yes." where it fits, and name the court, body or law, e.g. "the Industrial Court", "MyIPO", "CIPAA"). Shown near the end of the page and given to search engines as question-and-answer data.', null, null, $pages ),
+			// 'faq'      => array( 'Questions and answers', 'sections', 'Start each question with "## " (e.g. "## Does Skrine handle trade mark oppositions at MyIPO?"), then the answer on the lines below. Leave a blank line between questions. 3 to 5 is plenty.', null, null, $pages ),
+			// 'faq_show' => array( 'Show on the page', 'checkbox', 'Show these questions on the page (tick once a lawyer has checked the answers)', null, null, $pages ),
+		// ),
 		array(
 			'h_disputes'   => array( 'Disputes', 'heading', '' ),
 			'has_disputes' => array( 'Disputes side', 'checkbox', 'This practice area also has a disputes side (its own page, linked from Dispute Resolution; on this page its work, contacts and matters show beside the advisory ones)' ),
@@ -153,6 +161,45 @@ function skrine_practice_groups( $text ) {
 	}, skrine_sections( $text ) );
 }
 
+// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+// /* Common questions: [ { q, a } ], only when "Show on the page" is ticked (otherwise none) */
+// function skrine_practice_faq( $id ) {
+	// if ( '1' !== (string) skrine_meta( $id, 'faq_show' ) ) {
+		// return array();
+	// }
+	// $out = array();
+	// foreach ( skrine_sections( (string) skrine_meta( $id, 'faq' ) ) as $s ) {
+		// $q = trim( (string) $s['heading'] );
+		// $a = trim( implode( "\n", $s['items'] ) );
+		// if ( '' !== $q && '' !== $a ) {
+			// $out[] = array( 'q' => $q, 'a' => $a );
+		// }
+	// }
+	// return $out;
+// }
+
+// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+// /* once (2.14.0): practice areas imported before then get the draft questions (switched off); questions
+   // already typed in are kept */
+// add_action( 'admin_init', function () {
+	// if ( get_option( 'skrine_faq_seeded' ) || ! function_exists( 'skrine_seed' ) || ! function_exists( 'skrine_seeded_post' ) ) {
+		// return;
+	// }
+	// $n = 0;
+	// foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+		// $faq = isset( $r['meta']['faq'] ) ? (string) $r['meta']['faq'] : '';
+		// $id  = '' !== $faq && ! empty( $r['key'] ) ? skrine_seeded_post( 'skrine_practice', $r['key'] ) : 0;
+		// if ( $id && '' === trim( (string) skrine_meta( $id, 'faq' ) ) ) {
+			// update_post_meta( $id, '_sk_faq', wp_slash( $faq ) );
+			// $n++;
+		// }
+	// }
+	// update_option( 'skrine_faq_seeded', 1 );
+	// if ( $n && function_exists( 'skrine_bump_data' ) ) {
+		// skrine_bump_data();
+	// }
+// } );
+
 /* one side of a practice area ("" or "d_"), in the shape the script reads */
 function skrine_practice_side( $id, $p ) {
 	$m    = function ( $k ) use ( $id, $p ) { return (string) skrine_meta( $id, $p . $k ); };
@@ -211,6 +258,8 @@ function skrine_practices_data() {
 					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
 					'parent'     => $sec ? substr( $home, 7 ) : 'dispute-resolution',
 					'parentType' => $sec ? 'sector' : 'practice',
+					// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+					// 'faq'        => skrine_practice_faq( $p->ID ),
 				),
 				skrine_practice_side( $p->ID, '' )
 			);
@@ -230,6 +279,8 @@ function skrine_practices_data() {
 				'kind'   => $kind,
 				'img'    => (string) skrine_meta( $p->ID, 'img' ),
 				'quotes' => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
+				// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+				// 'faq'    => 'hub' === $kind ? array() : skrine_practice_faq( $p->ID ),
 			),
 			skrine_practice_side( $p->ID, '' )
 		);
@@ -245,6 +296,8 @@ function skrine_practices_data() {
 					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'd_quotes' ) ),
 					'parent'     => $slug,
 					'parentType' => 'practice',
+					// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+					// 'faq'        => array(), // (the practice area's own questions are on its page)
 				),
 				skrine_practice_side( $p->ID, 'd_' )
 			);
@@ -372,6 +425,18 @@ add_shortcode( 'skrine_practice_page', function () {
 			$out .= '</ul></section>';
 		}
 	}
+	// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+	// // Common questions (only those switched on)
+	// if ( ! empty( $page['faq'] ) ) {
+		// $out .= '<section><h2>Common Questions</h2>';
+		// foreach ( $page['faq'] as $x ) {
+			// $out .= '<h3>' . esc_html( $x['q'] ) . '</h3>';
+			// foreach ( skrine_lines( $x['a'] ) as $t ) {
+				// $out .= '<p>' . esc_html( $t ) . '</p>';
+			// }
+		// }
+		// $out .= '</section>';
+	// }
 	return $out;
 } );
 

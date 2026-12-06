@@ -896,3 +896,18 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* ---------- Common Questions (practice area pages): expandable rows, one question each ---------- */
+.cv2-faq-list { border-top: 1px solid var(--grey-100); }
+.cv2-faq-item { border-bottom: 1px solid var(--grey-100); }
+.cv2-faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.45; color: var(--ink);
+  transition: color 0.25s;
+}
+.cv2-faq-q::-webkit-details-marker { display: none; }
+.cv2-faq-q:hover, .cv2-faq-q:focus-visible { color: var(--red); }
+.cv2-faq-icon { flex: none; font-size: 13px; color: var(--red); transition: transform 0.3s var(--ease); }
+.cv2-faq-item[open] .cv2-faq-icon { transform: rotate(45deg); }
+.cv2-faq-a { max-width: 78ch; margin: 0 0 20px; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }

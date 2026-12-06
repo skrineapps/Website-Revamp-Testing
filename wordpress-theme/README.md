@@ -476,6 +476,21 @@ Claude) to read, quote and cite.
   - While "Discourage search engines" is ticked (staging), robots.txt is left as WordPress has it.
   - If the host serves a `robots.txt` file of its own, WordPress's version (and this section) is not used.
 
+### AEO additions (2.14.0)
+
+From the AI Share of Voice report (`new design/files/Skrine_AI_Share_of_Voice_2026-09-24.pdf`): AI assistants name Skrine
+on broad "best law firm" questions (89%) but rarely on specific ones (21%), and never for employment law; they quote
+chambers.com and legal500.com most.
+- **Common Questions: mock-up only (2.14.1).** The practice area pages of the design (`new design/`) show them, from
+  `new design/js/practice-faq.js` (drafts for the lawyers to check). The theme has none: its code for them (fields,
+  FAQPage data, llms.txt list, import) is commented out in `inc/practices.php`, `inc/aeo.php` and
+  `tools/practice-seed.js`, and build.js leaves the drafts file out.
+- **Rankings:** each practice area's Recognition lines become `award` on its Service; the directories named across
+  them become `award` on the firm; llms.txt says "Ranked by …" per practice area.
+- **Directory profiles:** Skrine → Settings → AI crawlers → "The firm's directory profiles" (Chambers, Legal 500 …
+  addresses) → the firm's `sameAs`, with LinkedIn.
+- **China Desk and India Desk:** a `Service` each, with its audience and languages.
+
 ## Google Analytics (2.13.3, `inc/analytics.php`)
 
 **Skrine → Settings → Google Analytics**: paste the GA4 **Measurement ID** (`G-…`, from analytics.google.com → Admin →

@@ -16,6 +16,13 @@ module.exports = function practiceSeed(ND) {
   const W = {};
   vm.runInNewContext(fs.readFileSync(path.join(ND, "js/practice-data-v2.js"), "utf8") + fs.readFileSync(path.join(ND, "js/practice-recognition.js"), "utf8"), { window: W });
   const D = W.SKRINE_CAPABILITIES_V2, REC = W.SKRINE_PRACTICE_RECOGNITION || {};
+  // (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+  // // Common questions: the drafts in js/practice-faq.js, imported switched off (faq_show) until a lawyer checks them
+  // const FW = {};
+  // vm.runInNewContext(fs.readFileSync(path.join(ND, "js/practice-faq.js"), "utf8"), { window: FW });
+  // const FAQ = FW.SKRINE_PRACTICE_FAQ || {};
+  // // "## Question" then the answer; a blank line between questions (inc/data.php skrine_sections)
+  // const faqText = (list) => (list || []).map((x) => "## " + x.q + "\n" + x.a).join("\n\n");
   const js = fs.readFileSync(path.join(ND, "js/capabilities-v2.js"), "utf8").replace(/\r\n/g, "\n");
   const table = (name) => {
     const i = js.indexOf("var " + name + " = {");
@@ -69,6 +76,9 @@ module.exports = function practiceSeed(ND) {
       insights_hide: "",
       img: p.img || "",
       has_disputes: "",
+      // (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+      // faq: faqText(FAQ[p.slug]),
+      // faq_show: "",
     };
     const X = p.disputes && D.disputes[p.disputes];
     if (X) {

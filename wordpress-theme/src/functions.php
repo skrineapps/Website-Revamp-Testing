@@ -75,7 +75,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // (the reCAPTCHA notice was 2.12.5 in a parallel commit; merged as 2.13.2 after 2.13.1)
 // define( 'SKRINE_VERSION', '2.13.2' ); // 2.13.2: no floating reCAPTCHA badge; Google's notice shows under each form's send button instead (js/forms.js, css/style.css)
 // define( 'SKRINE_VERSION', '2.13.3' ); // 2.13.3: Google Analytics 4, with Consent Mode for the CookieYes banner (inc/analytics.php; Skrine → Settings → Google Analytics)
-define( 'SKRINE_VERSION', '2.13.4' ); // 2.13.4: site security: security headers and a Content Security Policy (report only to start), XML-RPC off, usernames and versions hidden, file editors off (inc/security.php; Skrine → Settings → Security)
+// define( 'SKRINE_VERSION', '2.13.4' ); // 2.13.4: site security: security headers and a Content Security Policy (report only to start), XML-RPC off, usernames and versions hidden, file editors off (inc/security.php; Skrine → Settings → Security)
+// define( 'SKRINE_VERSION', '2.14.0' ); // 2.14.0: AEO: practice areas' Common Questions (drafts imported switched off) with FAQ data; rankings and directory profiles in the structured data; China and India Desk as services; llms.txt with rankings and questions (inc/practices.php, inc/aeo.php)
+define( 'SKRINE_VERSION', '2.14.1' ); // 2.14.1: Common Questions taken out of the theme (kept in the mock-up only); rankings, directory profiles and the China / India Desk data stay
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
