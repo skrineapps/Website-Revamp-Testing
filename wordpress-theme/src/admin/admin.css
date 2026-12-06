@@ -165,3 +165,20 @@
 .skp-example cite { display: block; font-style: normal; color: #646970; }
 #skrine_person_preview .skrine-pv-frame { height: 760px; }
 .skp-fold { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+/* "Before you publish" and the length guides (admin/publish-checks.js, 2.16.0) */
+#skrine_checks .inside { margin-top: 6px; }
+.skc-ok { margin: 0; color: #00703c; font-weight: 600; }
+.skc-items { margin: 0; }
+.skc-items li { display: flex; gap: 6px; margin: 0 0 8px; line-height: 1.45; }
+.skc-icon { flex: none; width: 16px; height: 16px; border-radius: 50%; color: #fff; font: 700 10px/16px sans-serif; text-align: center; margin-top: 2px; }
+.skc-error .skc-icon { background: #b32d2e; }
+.skc-warn .skc-icon { background: #dba617; }
+.skc-items .button-link { white-space: nowrap; }
+.skc-key { margin: 6px 0 0; color: #646970; font-size: 12px; }
+.skc-flash { outline: 3px solid #dba617; outline-offset: 2px; transition: outline-color 0.4s; }
+#skc-notice ul { margin: 0 0 4px 4px; }
+.skc-len { margin: 4px 0 0; font-size: 12px; }
+.skc-len.is-ok { color: #646970; }
+.skc-len.is-warn { color: #996800; }
+.skc-len.is-over { color: #b32d2e; font-weight: 600; }

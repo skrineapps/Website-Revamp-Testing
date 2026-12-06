@@ -433,6 +433,28 @@ with none coming up, both places show the "no upcoming events" message. Each eve
 
 The "Also coming up" cards under each event are the next three events.
 
+## Before you publish, and length guides (2.16.0, `inc/publish-checks.php`, `admin/publish-checks.js`)
+
+On Alerts, Publications, News, Upcoming Events, People, Deals, Life at Skrine and Jobs, a **Before you publish** box
+(top of the right-hand column) lists, as you type, what would make the item not show or look wrong on the site.
+Each line has **Show**, which jumps to the field.
+
+- **✖ must be fixed:** Publish / Update stops until it is (no title; an event with no Date, or ending before it
+  starts; "Full publication" ticked with no PDF or link).
+- **! worth checking:** Publish / Update asks once, with **Publish anyway**. For example: an event that is already
+  over (it won't show), no summary, or a Time not written like "9:00 am – 12:30 pm" (Add to calendar needs it); a news
+  story with no photo (an empty grey card) or no Tag; an alert with no Topic or practice area, or whose text points
+  to footnote 3 when Footnotes has two; a publication with no cover (a broken picture); a partner with no photo,
+  email or key practice areas; a "Publish" date in the future (WordPress keeps it hidden until then).
+- **Save Draft** is never stopped, and **Import from Word** on Alerts works as before.
+
+**Length guides:** under the title (Alerts, News, Publications) a character count says whether it fits the cards.
+The limits were measured on the site's cards at laptop (1280 px) and phone (390 px) width: an alert title fits the
+"latest" cards up to 110 characters on a phone and 167 on a laptop; a news title the News & Events cards up to 100;
+a publication title its cards up to 95. Under the summary (News, Publications) it says how much the cards show
+(they trim the rest with "…" by design). If the card design changes, measure again and update
+`skrine_check_lengths()`.
+
 ## Other pages
 
 | Page / content | Edit in |

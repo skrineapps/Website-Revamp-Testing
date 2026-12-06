@@ -34,6 +34,7 @@
  * inc/event-tools.php    Upcoming Events: live preview
  * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
  *                        examples, live preview of the profile page
+ * inc/publish-checks.php "Before you publish" checklist on the edit screens, and title / summary length guides
  * inc/job-tools.php      Jobs: role details part by part, Open / Closed and Shown / Hidden switches, live preview
  * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
  * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
@@ -81,7 +82,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.14.0' ); // 2.14.0: AEO: practice areas' Common Questions (drafts imported switched off) with FAQ data; rankings and directory profiles in the structured data; China and India Desk as services; llms.txt with rankings and questions (inc/practices.php, inc/aeo.php)
 // define( 'SKRINE_VERSION', '2.14.1' ); // 2.14.1: Common Questions taken out of the theme (kept in the mock-up only); rankings, directory profiles and the China / India Desk data stay
 // define( 'SKRINE_VERSION', '2.14.2' ); // 2.14.2: News and Events: the Visual tab of the text editor works again (a quote in its heading style broke it); leftover "mce_SELRES" markers removed on save (inc/news-tools.php)
-define( 'SKRINE_VERSION', '2.15.0' ); // 2.15.0: People: practice areas chosen from a list (typed when new, with a check for near-duplicates); Experience, Credentials, Publications and talks, Rankings and Client quotes filled in with boxes and "+ Add" buttons, each with an example; a live preview of the profile page (inc/person-tools.php, admin/person-fields.js)
+// define( 'SKRINE_VERSION', '2.15.0' ); // 2.15.0: People: practice areas chosen from a list (typed when new, with a check for near-duplicates); Experience, Credentials, Publications and talks, Rankings and Client quotes filled in with boxes and "+ Add" buttons, each with an example; a live preview of the profile page (inc/person-tools.php, admin/person-fields.js)
+define( 'SKRINE_VERSION', '2.16.0' ); // 2.16.0: "Before you publish" on the edit screens (what would make an item not show or look wrong; Publish stops for what would certainly fail) and length guides under titles and summaries, measured on the cards (inc/publish-checks.php, admin/publish-checks.js)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -119,6 +121,7 @@ require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
 require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
+require get_template_directory() . '/inc/publish-checks.php';    // "Before you publish" checklist and length guides on the edit screens
 require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)
 require get_template_directory() . '/inc/job-tools.php';
 require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
