@@ -35,6 +35,7 @@
  * inc/event-tools.php    Upcoming Events: live preview; Time chosen with start and end pickers (2.18.0)
  * inc/deal-tools.php     Deals: practice areas from a list, sector suggestions, live preview (2.18.0)
  * inc/practice-tools.php Practice Areas: boxes with examples, Practice / Disputes tabs, Advanced settings, live preview (2.19.0)
+ * inc/term-tools.php     Tags, Topics, Archive lists: no Slug box (2.20.0)
  * inc/publication-tools.php Publications: live preview (card and pop-up), "Full publication" follows the PDF (2.18.0)
  * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
  *                        examples, live preview of the profile page
@@ -92,7 +93,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.17.1' ); // 2.17.1: Pages: a live preview above the "Page wording" boxes (the real page with the unsaved words, desktop or phone; the text being edited is outlined), kept in view while the boxes scroll (inc/page-wording.php, admin/page-wording.js)
 // define( 'SKRINE_VERSION', '2.18.0' ); // 2.18.0: easier Deals, Events, Alerts and Publications: deal practice areas from a list and a deal preview (inc/deal-tools.php); event Time from start / end pickers (admin/event-time.js); a "Footnote" button on alerts and the short practice label filled in by itself (admin/alert-footnotes.js, inc/data.php); a publication preview with its pop-up, and "Full publication" ticked by itself (inc/publication-tools.php)
 // define( 'SKRINE_VERSION', '2.19.0' ); // 2.19.0: Practice Areas: boxes with examples instead of text formats (Our Work, Matters, Recognition, Accolades, Overview, hide / also-show lists), Practice page / Disputes page tabs, Advanced settings folded, Type as a short dropdown with its meaning underneath (Dispute Resolution only on its own entry), live preview, "Before you publish" checks (inc/practice-tools.php, admin/practice-tools.js, admin/person-fields.js, inc/practices.php)
-define( 'SKRINE_VERSION', '2.19.1' ); // 2.19.1: Practice Areas: the preview of a new practice area saved as a draft shows it (it said "Practice area not found": the page is built from published ones only) (inc/practices.php, inc/practice-tools.php)
+// define( 'SKRINE_VERSION', '2.19.1' ); // 2.19.1: Practice Areas: the preview of a new practice area saved as a draft shows it (it said "Practice area not found": the page is built from published ones only) (inc/practices.php, inc/practice-tools.php)
+define( 'SKRINE_VERSION', '2.20.0' ); // 2.20.0: Alerts: footnotes numbered by themselves when saving (no Fix button), section headings for "On this page" (clear Paragraph menu, Section heading button, On this page box with hints, Heading 1 tidied when saving, publish check); Tags and Topics: no Slug box (admin/alert-sections.js, admin/alert-footnotes.js, inc/alert-tools.php, inc/term-tools.php)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -133,6 +135,7 @@ require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
 require get_template_directory() . '/inc/deal-tools.php';        // Deals: practice areas from a list, live preview (2.18.0)
 require get_template_directory() . '/inc/practice-tools.php';    // Practice Areas: boxes with examples, tabs, preview (2.19.0)
+require get_template_directory() . '/inc/term-tools.php';        // Tags, Topics, Archive lists: no Slug box (2.20.0)
 require get_template_directory() . '/inc/publication-tools.php'; // Publications: live preview, "Full publication" ticked by itself (2.18.0)
 require get_template_directory() . '/inc/publish-checks.php';    // "Before you publish" checklist and length guides on the edit screens
 require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)

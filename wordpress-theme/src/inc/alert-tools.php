@@ -262,3 +262,51 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	}
 	wp_enqueue_script( 'skrine-alert-footnotes', get_template_directory_uri() . '/admin/alert-footnotes.js', array( 'jquery', 'quicktags' ), SKRINE_VERSION, true );
 } );
+
+/* ---------- 2.20.0: section headings for "On this page", and the tidy-up when saving (admin/alert-sections.js) ----------
+   The alert page lists the section headings (<h2>) under "On this page" when there are 2 or more. The Paragraph menu
+   names only what the alert page uses (Heading 1 is the page title; 4-6 were never meant for alerts: text already
+   using them is kept as it is), a "Section heading" button sits in the toolbar, and the "On this page" box lists the
+   sections as you type. Saving turns "Heading 1" into section headings, drops empty headings and numbers the
+   footnotes again. Import from Word is unchanged (Word's Heading 1 already becomes a section heading). */
+
+add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
+	if ( 'content' !== $editor_id || ! skrine_is_alert_screen() ) {
+		return $buttons;
+	}
+	$at = array_search( 'formatselect', $buttons, true );
+	if ( false === $at ) {
+		$buttons[] = 'skrine_section';
+	} else {
+		array_splice( $buttons, $at + 1, 0, array( 'skrine_section' ) );
+	}
+	return $buttons;
+}, 11, 2 );
+
+add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
+	if ( 'content' !== $editor_id || ! skrine_is_alert_screen() ) {
+		return $init;
+	}
+	$init['block_formats'] = 'Paragraph=p;Section heading (listed in On this page)=h2;Sub-heading=h3';
+	// drawn as on the alert page (css/article.css .ar-body h2): a short red line above (single quotes: see inc/news-tools.php, 2.14.2)
+	$init['content_style'] = ( isset( $init['content_style'] ) ? $init['content_style'] . ' ' : '' )
+		. 'h2{position:relative;padding-top:18px;margin-top:1.6em;font:700 24px/1.3 Merriweather,Georgia,serif;color:#1d1d1f}'
+		. "h2::before{content:'';position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}"
+		. 'h3{font:700 18px/1.4 Merriweather,Georgia,serif}'
+		. 'h1{outline:2px dashed #dba617;outline-offset:3px}';
+	return $init;
+}, 10, 2 );
+
+add_action( 'add_meta_boxes_skrine_alert', function () {
+	add_meta_box( 'skrine_alert_outline', 'On this page', function () {
+		echo '<div class="ska-outline" aria-live="polite"></div>';
+		echo '<p class="description">Section headings become the “On this page” list beside the alert. To add one, put the cursor on a line and press <strong>Section heading</strong> in the toolbar (or choose it in the Paragraph menu).</p>';
+	}, 'skrine_alert', 'side', 'high' );
+} );
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! skrine_is_alert_screen() ) {
+		return;
+	}
+	wp_enqueue_script( 'skrine-alert-sections', get_template_directory_uri() . '/admin/alert-sections.js', array( 'jquery', 'quicktags', 'skrine-alert-footnotes' ), SKRINE_VERSION, true );
+} );
