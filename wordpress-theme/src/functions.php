@@ -34,6 +34,7 @@
  * inc/news-tools.php     News: one Tag per story (or a new one), live preview
  * inc/event-tools.php    Upcoming Events: live preview; Time chosen with start and end pickers (2.18.0)
  * inc/deal-tools.php     Deals: practice areas from a list, sector suggestions, live preview (2.18.0)
+ * inc/practice-tools.php Practice Areas: boxes with examples, Practice / Disputes tabs, Advanced settings, live preview (2.19.0)
  * inc/publication-tools.php Publications: live preview (card and pop-up), "Full publication" follows the PDF (2.18.0)
  * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
  *                        examples, live preview of the profile page
@@ -89,7 +90,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.16.0' ); // 2.16.0: "Before you publish" on the edit screens (what would make an item not show or look wrong; Publish stops for what would certainly fail) and length guides under titles and summaries, measured on the cards (inc/publish-checks.php, admin/publish-checks.js)
 // define( 'SKRINE_VERSION', '2.17.0' ); // 2.17.0: Pages: the wording of a design page (Alerts, Publications, Disclaimer, PDPA …) is edited in a "Page wording" box, one plain box per piece of text, instead of HTML blocks; administrators keep "Advanced: edit the HTML" (inc/page-wording.php)
 // define( 'SKRINE_VERSION', '2.17.1' ); // 2.17.1: Pages: a live preview above the "Page wording" boxes (the real page with the unsaved words, desktop or phone; the text being edited is outlined), kept in view while the boxes scroll (inc/page-wording.php, admin/page-wording.js)
-define( 'SKRINE_VERSION', '2.18.0' ); // 2.18.0: easier Deals, Events, Alerts and Publications: deal practice areas from a list and a deal preview (inc/deal-tools.php); event Time from start / end pickers (admin/event-time.js); a "Footnote" button on alerts and the short practice label filled in by itself (admin/alert-footnotes.js, inc/data.php); a publication preview with its pop-up, and "Full publication" ticked by itself (inc/publication-tools.php)
+// define( 'SKRINE_VERSION', '2.18.0' ); // 2.18.0: easier Deals, Events, Alerts and Publications: deal practice areas from a list and a deal preview (inc/deal-tools.php); event Time from start / end pickers (admin/event-time.js); a "Footnote" button on alerts and the short practice label filled in by itself (admin/alert-footnotes.js, inc/data.php); a publication preview with its pop-up, and "Full publication" ticked by itself (inc/publication-tools.php)
+define( 'SKRINE_VERSION', '2.19.0' ); // 2.19.0: Practice Areas: boxes with examples instead of text formats (Our Work, Matters, Recognition, Accolades, Overview, hide / also-show lists), Practice page / Disputes page tabs, Advanced settings folded, Type as a short dropdown with its meaning underneath (Dispute Resolution only on its own entry), live preview, "Before you publish" checks (inc/practice-tools.php, admin/practice-tools.js, admin/person-fields.js, inc/practices.php)
 
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
@@ -129,6 +131,7 @@ require get_template_directory() . '/inc/alert-tools.php';
 require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
 require get_template_directory() . '/inc/deal-tools.php';        // Deals: practice areas from a list, live preview (2.18.0)
+require get_template_directory() . '/inc/practice-tools.php';    // Practice Areas: boxes with examples, tabs, preview (2.19.0)
 require get_template_directory() . '/inc/publication-tools.php'; // Publications: live preview, "Full publication" ticked by itself (2.18.0)
 require get_template_directory() . '/inc/publish-checks.php';    // "Before you publish" checklist and length guides on the edit screens
 require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)

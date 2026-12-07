@@ -21,7 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function skrine_check_types() {
-	return array( 'skrine_alert', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_person', 'skrine_deal', 'skrine_life', 'skrine_job' );
+	// return array( 'skrine_alert', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_person', 'skrine_deal', 'skrine_life', 'skrine_job' );
+	// (2.19.0: + Practice Areas)
+	return array( 'skrine_alert', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_person', 'skrine_deal', 'skrine_life', 'skrine_job', 'skrine_practice' );
 }
 
 /* the measured limits (see above): [ field, ok up to, then, cut on every screen above, what it is ] */

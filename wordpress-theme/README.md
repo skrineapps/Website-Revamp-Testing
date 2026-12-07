@@ -502,6 +502,28 @@ a "Part of: …" line showing the sentence it belongs to.
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
 
+## Practice Areas: an easier edit screen (2.19.0)
+
+`inc/practice-tools.php`, `admin/practice-tools.js` (and `admin/person-fields.js`, shared with People).
+
+- **Type** is a short dropdown (Advisory practice, Disputes-only practice, Dispute topic); what the choice means is
+  shown under it. **Dispute Resolution** is offered only on the entry that already is it, so a second one can't be
+  made by mistake (saving accepts only the types offered).
+- **Boxes instead of text formats**, each with **See an example** and **Edit as plain text**: Overview (a box per
+  paragraph), Our Work (an area of work and its points), Matters you add (an optional card title and the matter),
+  Recognition (Directory, Year, Ranked for, Band / tier, with suggestions), Accolades (quote and source), and the
+  Matters to hide / Insights also show / hide lists (Insights: titles picked from the alerts and publications).
+  What is saved is the same text as before; checked on all 27 practice areas (432 fields: the same, apart from
+  double spaces made single).
+- **Tabs:** "Practice page", and "Disputes page" once **Disputes side** is ticked. **Show advanced settings** opens
+  the fields needed rarely: the disputes page address, profile-heading words, the "note when empty" lines and how
+  Insights are picked (alert labels, publication topics).
+- **Preview on the site:** the practice area's page (or its disputes page; a dispute topic's own page) with what is
+  on the screen, unsaved, desktop or phone. It follows the tab. A new practice area needs saving as a draft once
+  first (the page's address comes from its name).
+- **Before you publish:** no Overview, no Key Contacts, empty Our Work, a disputes side with nothing on it, or (on
+  Dispute Resolution) an empty Areas of Dispute list. **Show** opens the right tab.
+
 ## Other pages
 
 | Page / content | Edit in |

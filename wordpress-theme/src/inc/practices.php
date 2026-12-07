@@ -68,12 +68,15 @@ function skrine_practice_fields() {
 	return array_merge(
 		array(
 			'h_page'     => array( 'This page', 'heading', '' ),
-			'kind'       => array( 'Type', 'select', '', array(
-				'practice'      => 'Practice area (advisory; may also have a disputes side)',
-				'disputes-only' => 'Disputes practice (the whole practice is disputes)',
-				'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
-				'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
-			) ),
+			// 'kind'       => array( 'Type', 'select', '', array(
+			// 	'practice'      => 'Practice area (advisory; may also have a disputes side)',
+			// 	'disputes-only' => 'Disputes practice (the whole practice is disputes)',
+			// 	'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
+			// 	'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
+			// ) ),
+			// (2.19.0: the types in plain words; "Dispute Resolution" only on the entry that is it, so a second one
+			// can't be made by mistake, skrine_practice_kinds())
+			'kind'       => array( 'Type', 'select', '', skrine_practice_kinds() ),
 			'belongs_to' => array( 'Part of', 'select', 'Shown as "Part of …" in the Dispute Resolution list and in the page\'s breadcrumb. (A sector\'s disputes are set on the sector, in Sectors.)', $homes, null, array( 'dispute-area' ) ),
 			'img'        => array( 'Photo', 'file', 'Optional. Used on the practice area\'s tile panel. Landscape, at least 1600 × 900 px.' ),
 			'quotes'     => array( 'Accolades', 'quotes', $quotes_help ),
@@ -580,4 +583,48 @@ function skrine_area_choices() {
 		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
 	}
 	return $out;
+}
+
+/* ---------- 2.19.0: the Type list ----------
+   In plain words. "Dispute Resolution" (the one page that lists every area of dispute) is offered only on the entry
+   that already is it, or while there is none: on any other practice area it can't be chosen (and if it were sent
+   anyway, saving keeps only a type from the list, so it can't become a second one). */
+function skrine_practice_hub_id() {
+	static $id = null;
+	if ( null === $id ) {
+		$ids = get_posts( array(
+			'post_type'      => 'skrine_practice',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'meta_key'       => '_sk_kind', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => 'hub', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'fields'         => 'ids',
+			'posts_per_page' => 1,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+		) );
+		$id = $ids ? (int) $ids[0] : 0;
+	}
+	return $id;
+}
+
+function skrine_practice_kinds() {
+	$kinds = array(
+		// 'practice'      => 'Advisory practice: a tile on the Practice Areas page (tick "Disputes side" below if it also has court work)',
+		// 'disputes-only' => 'Disputes-only practice: a tile on the Practice Areas page, all of its work is disputes',
+		// 'dispute-area'  => 'Dispute topic: listed under Dispute Resolution only, no tile (e.g. Civil, Probate)',
+		// (2.19.0: short; what each means is shown under the dropdown, skrine_practice_kind_help())
+		'practice'      => 'Advisory practice',
+		'disputes-only' => 'Disputes-only practice',
+		'dispute-area'  => 'Dispute topic',
+	);
+	// the entry being shown or saved
+	global $post;
+	// phpcs:ignore WordPress.Security.NonceVerification -- only to know which entry is being saved (checked by the save)
+	$current = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : ( ( $post instanceof WP_Post ) ? (int) $post->ID : 0 );
+	$hub     = is_admin() ? skrine_practice_hub_id() : 0;
+	if ( ! is_admin() || ! $hub || $hub === $current ) {
+		// $kinds['hub'] = 'Dispute Resolution: the one page listing every area of dispute (there is only one)';
+		$kinds['hub'] = 'Dispute Resolution';
+	}
+	return $kinds;
 }

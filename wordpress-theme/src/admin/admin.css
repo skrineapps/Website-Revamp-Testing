@@ -226,3 +226,23 @@
 .skfn-msg { margin-left: 8px; color: #646970; }
 /* Deals and Publications previews */
 #skrine_deal_preview .skrine-pv-frame, #skrine_pub_preview .skrine-pv-frame { height: 640px; }
+
+/* 2.19.0: Practice Areas (admin/practice-tools.js) */
+.skpa-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 4px 0 0; border-bottom: 1px solid #c3c4c7; }
+.skpa-tabs { display: flex; gap: 4px; }
+.skpa-tab { margin-bottom: -1px; padding: 8px 16px; border: 1px solid #c3c4c7; border-bottom-color: #c3c4c7; border-radius: 4px 4px 0 0; background: #f0f0f1; color: #50575e; font-weight: 600; cursor: pointer; }
+.skpa-tab.is-on { background: #fff; border-bottom-color: #fff; color: #1d2327; box-shadow: inset 0 3px 0 #c32030; }
+.skpa-tab.is-new:not(.is-on) { color: #c32030; }
+.skpa-tabs.has-one .skpa-tab { cursor: default; }
+.skpa-adv-toggle { margin: 0 0 8px; color: #50575e; }
+table.skpa-show-p tr.skpa-in-d, table.skpa-show-d tr.skpa-in-p { display: none !important; }
+table.skrine-fields:not(.skpa-show-adv) tr.skpa-adv { display: none !important; }
+.skpa-kind-help { max-width: 640px; }
+#skrine_practice_preview .skrine-pv-frame { height: 760px; }
+/* the boxes for rankings and matters (admin/person-fields.js) */
+.skp-rank-row { display: grid; grid-template-columns: minmax(0, 2fr) 90px minmax(0, 2fr) minmax(0, 1fr); gap: 8px; }
+.skp-rank-row label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #50575e; }
+.skp-rank-row input { width: 100%; }
+.skp-rank-tools { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+@media (max-width: 900px) { .skp-rank-row { grid-template-columns: 1fr 1fr; } }
+.skp-matter textarea { margin-top: 6px; }

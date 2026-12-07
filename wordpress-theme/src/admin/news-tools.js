@@ -12,7 +12,9 @@
   // (2.15.0: and People, SKRINE_PERSON_TOOLS: the profile page, inc/person-tools.php)
   // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS;
   // (2.18.0: and Deals, SKRINE_DEAL_TOOLS (inc/deal-tools.php), and Publications, SKRINE_PUB_TOOLS (inc/publication-tools.php))
-  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS;
+  // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS;
+  // (2.19.0: and Practice Areas, SKRINE_PRACTICE_TOOLS (inc/practice-tools.php))
+  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS || window.SKRINE_PRACTICE_TOOLS;
   if (!CFG) return;
 
   /* ---------- the story on the edit screen ---------- */
@@ -71,7 +73,9 @@
   function postPreview(data) {
     var form = document.createElement("form");
     form.method = "post";
-    form.action = CFG.previewUrl;
+    // form.action = CFG.previewUrl;
+    // (2.19.0: a screen can choose the page each time, e.g. a practice area's disputes page)
+    form.action = (CFG.actionFor && typeof window[CFG.actionFor] === "function" && window[CFG.actionFor]()) || CFG.previewUrl;
     form.target = "skrine-pv-iframe";
     form.hidden = true;
     var all = $.extend({ skrine_preview: CFG.postId, _skn: CFG.nonce }, data);

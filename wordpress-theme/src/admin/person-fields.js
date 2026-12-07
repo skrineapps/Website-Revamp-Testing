@@ -7,7 +7,12 @@
    Each has "+ Add" buttons, an example ("See an example") and "Edit as plain text".
    The field's own text box (inc/content-types.php) stays what is saved, in the same text as before:
    "## Heading" then one item per line; quotes as the quote, then "— Source", a blank line between.
-   (the same rules as skrine_sections() and skrine_quotes() in inc/data.php) */
+   (the same rules as skrine_sections() and skrine_quotes() in inc/data.php)
+   2.19.0: also used on Practice Areas (inc/practice-tools.php), with two more kinds:
+   - "matters" (Matters you add): cards, each an optional title and the matter; saved as before
+     ("## Card title" then the matter; a blank line between), as skrine_practice_matters() reads it.
+   - "ranks" (Recognition): one badge each, Directory, Year, Practice area and Band / Tier; saved as before,
+     one per line "Directory Year: Area; Band" (or just the directory), as the page's parseRanking() reads it. */
 (function ($) {
   "use strict";
 
@@ -60,6 +65,35 @@
       var t = one(q.quote), s = one(q.source).replace(/^(—|–|--|-)\s*/, "");
       return t ? t + (s ? "\n— " + s : "") : "";
     }).filter(Boolean).join("\n\n");
+  }
+
+  // matters: [{ title, text }] (each matter of a "## Title" group gets that title)
+  function parseMatters(v) {
+    var out = [];
+    parseSections(v).forEach(function (g) { g.items.forEach(function (t) { out.push({ title: g.heading, text: t }); }); });
+    return out;
+  }
+  function mattersText(ms) {
+    return ms.map(function (m) {
+      var t = one(m.title).replace(/^#+\s*/, ""), x = one(m.text).replace(/^#+\s*/, "");
+      return x ? (t ? "## " + t + "\n" : "") + x : "";
+    }).filter(Boolean).join("\n\n");
+  }
+  // rankings: "Chambers Asia-Pacific 2026: Real Estate (Malaysia); Band 3" ↔ { dir, year, area, tier }
+  function parseRanks(v) {
+    return lines(v).map(function (t) {
+      var m = t.match(/^([^:]+):\s*(?:ranked,?\s*)?([^;]*?)(?:;\s*(.+?))?\.?$/);
+      var dir = m ? m[1].trim() : t, y = dir.match(/^(.*?)\s+(\d{4})$/);
+      return { dir: y ? y[1] : dir, year: y ? y[2] : "", area: m ? m[2].trim() : "", tier: m && m[3] ? m[3].trim() : "" };
+    });
+  }
+  function ranksText(rs) {
+    return rs.map(function (x) {
+      var d = one(x.dir).replace(/[:;]/g, " ").trim(), y = one(x.year).replace(/[^0-9]/g, "").slice(0, 4);
+      var a = one(x.area).replace(/;/g, ","), t = one(x.tier).replace(/;/g, ",");
+      if (!d) return "";
+      return d + (y ? " " + y : "") + (a || t ? ": " + a + (t ? "; " + t : "") : "");
+    }).filter(Boolean).join("\n");
   }
 
   /* ---------- the list of practice area names ---------- */
@@ -152,6 +186,12 @@
       });
     } else if (f.kind === "quotes") {
       ex.forEach(function (q) { wrap.append($("<blockquote></blockquote>").text("“" + q[0] + "”").append($("<cite></cite>").text("— " + q[1]))); });
+    } else if (f.kind === "matters") {
+      ex.forEach(function (m) { wrap.append($("<strong></strong>").text(m[0] || "(no title: one is made from the text)"), $("<p></p>").text(m[1])); });
+    } else if (f.kind === "ranks") {
+      var ulr = $("<ul></ul>");
+      ex.forEach(function (x) { ulr.append($("<li></li>").text([x[0] + (x[1] ? " " + x[1] : ""), x[2], x[3]].filter(Boolean).join(" · "))); });
+      wrap.append(ulr);
     } else {
       var ul = $("<ul></ul>");
       ex.forEach(function (i) { ul.append($("<li></li>").text(i)); });
@@ -176,11 +216,15 @@
     function toText() {
       if (f.kind === "sections") return sectionsText(state);
       if (f.kind === "quotes") return quotesText(state);
+      if (f.kind === "matters") return mattersText(state);
+      if (f.kind === "ranks") return ranksText(state);
       return state.map(one).filter(Boolean).join("\n");
     }
     function read() {
       if (f.kind === "sections") state = parseSections(area.value);
       else if (f.kind === "quotes") state = parseQuotes(area.value);
+      else if (f.kind === "matters") state = parseMatters(area.value);
+      else if (f.kind === "ranks") state = parseRanks(area.value);
       else state = lines(area.value);
     }
 
@@ -271,7 +315,8 @@
             if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); state.splice(i + 1, 0, ""); draw(i + 1); }
           });
           if (f.suggest === "news" && one(v) && (CFG.news || []).length && CFG.news.indexOf(one(v)) < 0) {
-            li.append($('<span class="skp-warn"></span>').text("No story with exactly this title"));
+            // li.append($('<span class="skp-warn"></span>').text("No story with exactly this title"));
+            li.append($('<span class="skp-warn"></span>').text(f.warn || "No story with exactly this title"));
           }
           li.append(moveTools(state, i, function (at) { save(); draw(at); }, "item"));
           btn("×", "skrine-chip-remove", "Remove").on("click", function () { state.splice(i, 1); save(); draw(); }).appendTo(li);
@@ -343,6 +388,51 @@
         btn("+ " + f.add, "button").on("click", function () { state.push({ quote: "", source: "" }); draw(state.length - 1); }).appendTo(ui);
         if (focusAt != null) ui.children(".skp-group").eq(focusAt).find("textarea").trigger("focus");
         ui.find("textarea").each(function () { grow(this); });
+      };
+    }
+    /* matters: a card per matter, an optional title and the matter */
+    if (f.kind === "matters") {
+      draw = function (focusAt) {
+        ui.empty();
+        state.forEach(function (m, i) {
+          var card = $('<div class="skp-group skp-matter"></div>').appendTo(ui);
+          var row = $('<div class="skp-group-head"></div>').appendTo(card);
+          var t = box(f.titlePh, m.title, false).addClass("skp-heading").appendTo(row);
+          t.on("input", function () { m.title = t.val(); save(); });
+          row.append(moveTools(state, i, function (at) { save(); draw(at); }, "matter"));
+          btn("Remove", "button-link button-link-delete").on("click", function () { state.splice(i, 1); save(); draw(); }).appendTo(row);
+          var x = box(f.itemPh, m.text, true).appendTo(card);
+          x.on("input", function () { m.text = x.val(); save(); });
+        });
+        btn("+ " + f.add, "button").on("click", function () { state.push({ title: "", text: "" }); draw(state.length - 1); }).appendTo(ui);
+        if (focusAt != null) ui.children(".skp-group").eq(focusAt).find("textarea").trigger("focus");
+        ui.find("textarea").each(function () { grow(this); });
+      };
+    }
+
+    /* ranks: one badge each */
+    if (f.kind === "ranks") {
+      if (f.directories) datalist("skp-dir-list", [f.directories]);
+      if (f.tiers) datalist("skp-tier-list", [f.tiers]);
+      draw = function (focusAt) {
+        ui.empty();
+        state.forEach(function (x, i) {
+          var card = $('<div class="skp-group skp-rank"></div>').appendTo(ui);
+          var row = $('<div class="skp-rank-row"></div>').appendTo(card);
+          var d = box("Directory, e.g. Chambers Asia-Pacific", x.dir, false, "skp-dir-list").addClass("skp-rank-dir").appendTo($("<label>Directory </label>").appendTo(row));
+          var y = box("2026", x.year, false).attr({ inputmode: "numeric", maxlength: 4 }).addClass("skp-rank-year").appendTo($("<label>Year </label>").appendTo(row));
+          var a = box("e.g. Banking & Finance (Malaysia)", x.area, false).addClass("skp-rank-area").appendTo($("<label>Ranked for </label>").appendTo(row));
+          var t = box("e.g. Band 1", x.tier, false, "skp-tier-list").addClass("skp-rank-tier").appendTo($("<label>Band / tier </label>").appendTo(row));
+          d.on("input", function () { x.dir = d.val(); save(); });
+          y.on("input", function () { x.year = y.val(); save(); });
+          a.on("input", function () { x.area = a.val(); save(); });
+          t.on("input", function () { x.tier = t.val(); save(); });
+          var tools = $('<div class="skp-rank-tools"></div>').appendTo(card);
+          tools.append(moveTools(state, i, function (at) { save(); draw(at); }, "ranking"));
+          btn("Remove", "button-link button-link-delete").on("click", function () { state.splice(i, 1); save(); draw(); }).appendTo(tools);
+        });
+        btn("+ " + f.add, "button").on("click", function () { state.push({ dir: "", year: String(new Date().getFullYear()), area: "", tier: "" }); draw(state.length - 1); }).appendTo(ui);
+        if (focusAt != null) ui.children(".skp-group").eq(focusAt).find("input").first().trigger("focus");
       };
     }
     if (!draw) return;

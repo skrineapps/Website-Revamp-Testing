@@ -119,6 +119,23 @@
 
     if (TYPE === "skrine_job" && !field("sections")) warn("Add the Role details (the job's parts and points).", "#skrine_f_sections");
 
+    // (2.19.0) Practice Areas
+    if (TYPE === "skrine_practice") {
+      var kind = field("kind") || "practice";
+      if (kind === "hub") {
+        var rowsList = [];
+        try { rowsList = JSON.parse($("#skrine_f_dr_list").val() || "[]"); } catch (e) { rowsList = []; }
+        if (!rowsList.length) warn("The Areas of Dispute list is empty: the Dispute Resolution page would list nothing.", "#skrine_f_dr_list");
+      } else {
+        if (!field("intro")) warn("Add the Overview: the text at the top of the page.", "#skrine_f_intro");
+        if (!field("contacts")) warn("Choose the Key Contacts: the people shown on the page.", "#skrine_f_contacts");
+        if (!field("groups")) warn("Our Work is empty: add the kinds of work the team does.", "#skrine_f_groups");
+        if (kind === "practice" && field("has_disputes") && !field("d_intro") && !field("d_groups")) {
+          warn("“Disputes side” is ticked, but the disputes page has no Overview or Our Work (Disputes page tab).", "#skrine_f_d_intro");
+        }
+      }
+    }
+
     // what must be fixed first
     return out.filter(function (c) { return c[0] === "error"; }).concat(out.filter(function (c) { return c[0] !== "error"; }));
   }
@@ -132,6 +149,8 @@
     // a folded box opens first
     var box = t.closest(".postbox");
     if (box.hasClass("closed")) box.removeClass("closed");
+    // (2.19.0: a field on another tab, e.g. Practice Areas' Disputes page, is brought into view first)
+    $(document).trigger("skrine-show-field", [t]);
     // a field kept hidden behind a picker: its row
     if (!t.is(":visible")) t = t.closest("tr").length ? t.closest("tr") : box;
     $("html, body").animate({ scrollTop: Math.max(0, t.offset().top - 120) }, 200);
