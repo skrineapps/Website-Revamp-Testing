@@ -44,15 +44,19 @@
     return box.length ? $.trim(box.parent().text()) : "";
   }
   function fields() {
+    // (2.20.0) as it will be saved: footnotes numbered in order, "Heading 1" as section headings (admin/alert-sections.js)
+    var tidied = window.SkrineAlertTidy ? window.SkrineAlertTidy(getContent() || "", $("#skrine_f_notes").val() || "") : null;
     return {
       sk_title: $("#title").val() || "",
-      sk_content: getContent() || "",
+      // sk_content: getContent() || "",
+      sk_content: tidied ? tidied.html : (getContent() || ""),
       sk_date: getDate(),
       sk_label: $("#skrine_f_label").val() || "",
       sk_practice: $("#skrine_f_practice").val() || "",
       sk_topic: getTopic(),
       sk_authors: $("#skrine_f_authors").val() || "",
-      sk_notes: $("#skrine_f_notes").val() || "",
+      // sk_notes: $("#skrine_f_notes").val() || "",
+      sk_notes: tidied ? tidied.notes : ($("#skrine_f_notes").val() || ""),
     };
   }
 

@@ -3,7 +3,10 @@
    - Put the cursor where the number goes, press it, type the footnote, press "Add footnote". The number goes into
      the text and the footnote into the Footnotes field; then every footnote is numbered again 1, 2, 3… in the order
      the numbers appear in the text (one added in the middle moves the later ones along, with their footnotes).
-   - "Fix footnote numbers" (under the Footnotes field) does the same after a number was deleted from the text.
+   // - "Fix footnote numbers" (under the Footnotes field) does the same after a number was deleted from the text.
+   - (2.20.0) No "Fix footnote numbers" button to remember: Save Draft / Publish / Update number them again by
+     themselves (admin/alert-sections.js), and so does the preview. Under the Footnotes field a note appears only
+     when something is out of order or a footnote has lost its number, with "Fix now" for those who want to see it.
    - The format is the one Import from Word writes: <sup><a href="#note-1" id="ref-1">1</a></sup> in the text,
      one footnote per line in the Footnotes field, so the page and the import work as before. */
 (function ($) {
@@ -34,7 +37,9 @@
 
   function visualEditor() {
     var ed = window.tinymce && window.tinymce.get("content");
-    return ed && !ed.isHidden() ? ed : null;
+    // return ed && !ed.isHidden() ? ed : null;
+    // (2.20.0: only once it has loaded)
+    return ed && ed.initialized && !ed.isHidden() ? ed : null;
   }
   function setNotes(list) { notesField().val(list.join("\n")).trigger("input").trigger("change"); }
 
@@ -135,6 +140,17 @@
     }
   }
 
+  // (2.20.0) the text and the Footnotes field (as text), numbered again; used when saving and by the preview
+  function tidy(html, notesText) {
+    var notes = lines(notesText);
+    if (!notes.length && !REF.test(String(html || ""))) { REF.lastIndex = 0; return { html: html, notes: notesText }; }
+    REF.lastIndex = 0;
+    var r = renumber(html, notes, null);
+    // nothing to change: leave the text exactly as it was
+    var same = !r.moved && r.notes.join("\n") === notes.join("\n");
+    return { html: same ? html : r.html, notes: same ? notesText : r.notes.join("\n") };
+  }
+
   /* ---------- "Fix footnote numbers", and what happened ---------- */
   var msg = null;
   function say(r, fixed) {
@@ -157,22 +173,53 @@
     }
     setNotes(r.notes);
     say(r, true);
+    check();
   }
 
   $(function () {
     var f = notesField();
     if (f.length) {
-      var row = $('<p class="skfn-tools"><button type="button" class="button">Fix footnote numbers</button> <span class="skfn-msg" aria-live="polite"></span></p>');
-      row.find("button").on("click", fix);
+      // var row = $('<p class="skfn-tools"><button type="button" class="button">Fix footnote numbers</button> <span class="skfn-msg" aria-live="polite"></span></p>');
+      // row.find("button").on("click", fix);
+      // (2.20.0: no button; a note only when something is off, see check())
+      var row = $('<div class="skfn-tools"><p class="skfn-msg" aria-live="polite"></p><p class="skfn-warn" hidden><span></span> <button type="button" class="button button-small">Fix now</button></p></div>');
+      row.find(".skfn-warn button").on("click", fix);
       msg = row.find(".skfn-msg");
+      warnEl = row.find(".skfn-warn");
       f.after(row);
+      f.on("input change", checkSoon);
+      $("#content").on("input change", checkSoon);
+      $(document).on("tinymce-editor-init", function (e, ed) { watchEd(ed); });
+      watchEd(window.tinymce && window.tinymce.get("content"));
+      check();
     }
   });
+
+  /* (2.20.0) the note under the Footnotes field: only when the numbers are out of order or a footnote lost its number */
+  var warnEl = null, checkTimer = null;
+  function check() {
+    if (!warnEl) return;
+    var notes = lines(notesField().val());
+    var r = renumber(currentHtml(), notes, null);
+    var bits = [];
+    if (r.moved) bits.push("The footnote numbers in the text are out of order: they are numbered 1, 2, 3… again when you save.");
+    if (notes.length > r.refs) bits.push((notes.length - r.refs === 1 ? "1 footnote has" : (notes.length - r.refs) + " footnotes have") + " no number in the text (it was deleted): " + (notes.length - r.refs === 1 ? "it moves" : "they move") + " to the end of the list when you save. Delete " + (notes.length - r.refs === 1 ? "it" : "them") + " from the list if no longer needed.");
+    warnEl.find("span").text(bits.join(" "));
+    warnEl.prop("hidden", !bits.length);
+  }
+  function checkSoon() { clearTimeout(checkTimer); checkTimer = setTimeout(check, 500); }
+  function watchEd(ed) {
+    if (!ed || ed.id !== "content" || ed._skfnWatched) return;
+    ed._skfnWatched = true;
+    checkSoon();
+    ed.on("input change keyup undo redo SetContent", checkSoon);
+  }
 
   // the Text tab's button
   if (window.QTags) {
     window.QTags.addButton("skrine_footnote", "footnote", function () { open(null); }, "", "", "Add a footnote where the cursor is", 300);
   }
 
-  window.SkrineFootnotes = { open: open, renumber: renumber };
+  // window.SkrineFootnotes = { open: open, renumber: renumber };
+  window.SkrineFootnotes = { open: open, renumber: renumber, tidy: tidy };
 })(jQuery);

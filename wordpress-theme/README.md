@@ -525,6 +525,31 @@ a "Part of: …" line showing the sentence it belongs to.
 - **Before you publish:** no Overview, no Key Contacts, empty Our Work, a disputes side with nothing on it, or (on
   Dispute Resolution) an empty Areas of Dispute list. **Show** opens the right tab.
 
+## Alerts: "On this page" sections and automatic footnote numbers (2.20.0)
+
+`admin/alert-sections.js`, `admin/alert-footnotes.js`, `admin/alert-footnotes-mce.js`, end of `inc/alert-tools.php`.
+
+- **Section headings.** The alert page lists the alert's section headings (`<h2>`) under "On this page" when there
+  are 2 or more. In the alert editor the Paragraph menu now has only *Paragraph*, *Section heading (listed in On this
+  page)* and *Sub-heading*, and the toolbar has a **Section heading** button (Text tab: "section heading"). Section
+  headings are drawn as on the site (short red line). Text already using Heading 4-6 is left as it is.
+- **"On this page" box** (right-hand column): lists the sections as the site will, updated as you type; click one to
+  jump to it. It says when the list won't show (fewer than 2), and points out lines that look like headings (a bold
+  line on its own, an old "Heading 1"), with **Make section heading** / **Change now** buttons.
+- **Tidy-up when saving** (Save Draft, Publish, Update, and the preview): "Heading 1" becomes a section heading, empty
+  headings are removed, and footnotes are numbered 1, 2, 3… in the order they appear in the text. The "Fix footnote
+  numbers" button is gone; a note appears under Footnotes only when numbers are out of order or a footnote lost its
+  number ("Fix now" does it at once). Nothing changes when everything is already in order.
+- **Before you publish:** a long alert (600+ words) with fewer than 2 section headings gets a warning.
+- **Import from Word** is unchanged: Word's Heading 1 already becomes a section heading, and its footnotes are
+  already in order, so saving leaves them as they are.
+
+### Tags and Topics: no Slug box (2.20.0, `inc/term-tools.php`)
+
+On Topics (Alerts, Publications), Tags (News & Events) and the Archive's Collections and Types, the Slug box, Quick
+Edit's Slug and the Slug column are hidden. WordPress makes the slug from the Name when one is added; renaming keeps
+the old slug, so nothing that relies on it (the Archive groups items by it) breaks.
+
 ## Other pages
 
 | Page / content | Edit in |

@@ -87,6 +87,10 @@
       var notes = String($("#skrine_f_notes").val() || "").split(/\r?\n/).filter(function (s) { return one(s); }).length;
       if (most > notes) warn("The text points to footnote " + most + ", but Footnotes has " + (notes || "no") + " note" + (notes === 1 ? "" : "s") + ".", "#skrine_f_notes");
       else if (notes && !most) warn("Footnotes has " + notes + " note" + (notes === 1 ? "" : "s") + ", but the text doesn't point to any.", "#skrine_f_notes");
+      // (2.20.0) a long alert with no "On this page" list (it needs 2 section headings)
+      var words = plain(body).split(" ").filter(Boolean).length;
+      var heads = (body.match(/<h[12]\b[^>]*>[\s\S]*?<\/h[12]>/gi) || []).filter(function (h) { return plain(h); }).length;
+      if (words >= 600 && heads < 2) warn("This alert is long (" + words + " words) but has " + (heads ? "only 1 section heading" : "no section headings") + ", so “On this page” won't show. Add section headings where the topic changes (Section heading button).", "#skrine_alert_outline");
     }
 
     if (TYPE === "skrine_publication") {
