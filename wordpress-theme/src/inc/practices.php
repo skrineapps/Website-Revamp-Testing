@@ -243,7 +243,9 @@ function skrine_practices_data() {
 	$practices = array();
 	$disputes  = (array) $base['disputes'];
 	$dr_rows   = null;
-	foreach ( skrine_query( 'skrine_practice' ) as $p ) {
+	// foreach ( skrine_query( 'skrine_practice' ) as $p ) {
+	// (2.19.1: the published ones, and in a preview also the one being edited, even as a draft: inc/practice-tools.php)
+	foreach ( apply_filters( 'skrine_practice_posts', skrine_query( 'skrine_practice' ) ) as $p ) {
 		$slug = $p->post_name;
 		if ( '' === $slug ) {
 			continue;

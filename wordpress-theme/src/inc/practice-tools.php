@@ -192,6 +192,25 @@ add_filter( 'get_post_metadata', function ( $value, $object_id, $meta_key, $sing
 	return array( $v );
 }, 10, 4 );
 
+// (2.19.1) a practice area not published yet (a draft) is still drawn in its preview: it is added to the list
+// the page is built from (otherwise the page says "Practice area not found")
+add_filter( 'skrine_practice_posts', function ( $posts ) {
+	$id = skrine_practice_preview_id();
+	if ( ! $id ) {
+		return $posts;
+	}
+	foreach ( $posts as $p ) {
+		if ( (int) $p->ID === $id ) {
+			return $posts;
+		}
+	}
+	$post = get_post( $id );
+	if ( $post && '' !== $post->post_name ) {
+		$posts[] = $post;
+	}
+	return $posts;
+} );
+
 // the page's data, built again with the screen's values (not the saved copy)
 add_action( 'skrine_data_printed', function ( $set ) {
 	if ( 'practices' !== $set || ! skrine_practice_preview_id() ) {

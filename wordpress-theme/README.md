@@ -520,7 +520,8 @@ a "Part of: …" line showing the sentence it belongs to.
   Insights are picked (alert labels, publication topics).
 - **Preview on the site:** the practice area's page (or its disputes page; a dispute topic's own page) with what is
   on the screen, unsaved, desktop or phone. It follows the tab. A new practice area needs saving as a draft once
-  first (the page's address comes from its name).
+  first (the page's address comes from its name); a draft is shown in its own preview (2.19.1: it said "Practice
+  area not found", as the page is built from published practice areas only), and not on the site until published.
 - **Before you publish:** no Overview, no Key Contacts, empty Our Work, a disputes side with nothing on it, or (on
   Dispute Resolution) an empty Areas of Dispute list. **Show** opens the right tab.
 
