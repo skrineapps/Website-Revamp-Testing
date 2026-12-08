@@ -780,6 +780,21 @@ NewsArticle structured data, with Skrine as author and the people it features wh
 The wording avoids "leading", "best", "top" and the like (the Legal Profession (Publicity) Rules 2001 limit
 self-praise).
 
+## PDFs in alerts, and the old site's files (2.22.0)
+
+- **Related documents (PDF)** on an alert (wp-admin → Alerts → an alert, under the details): press **Add**, then
+  **Choose from Media Library** to upload the PDF or pick one already there; the name fills in by itself and can be
+  shortened. They are listed under the alert's text as "Related documents" (opening in a new tab), and in the live
+  preview. To link a PDF inside a sentence instead, use **Add Media** above the text and insert it as a link.
+- **Old site files**: the content still linked to 154 PDFs and pictures on www.skrine.com (104 from the older
+  alerts, 46 from publications, 4 others). `build.js` lists them in `seed/old_files.json`; **Skrine → Import**
+  (step "Old site files (PDFs) → Media Library", after the content) downloads each from skrine.com, points every
+  link to it at the copy (post text and the theme's `_sk_` fields; any spelling: http/https, www, case, `&amp;`,
+  `&ndash;`), and lists any that failed. Run it again to retry; files already copied are not downloaded twice.
+  It must run **while www.skrine.com is still up**. The files are not in the theme zip: a copy of all 154 is kept
+  in `skrine-old-files.zip` (not in git: too big), with `index.csv` (old address → file → the item linking to it).
+- Not changed: links to other old alert *pages* on skrine.com (e.g. 2020–2023 alerts that were never brought over).
+
 ## Build
 
 ```powershell

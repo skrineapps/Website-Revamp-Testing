@@ -57,6 +57,8 @@
       sk_authors: $("#skrine_f_authors").val() || "",
       // sk_notes: $("#skrine_f_notes").val() || "",
       sk_notes: tidied ? tidied.notes : ($("#skrine_f_notes").val() || ""),
+      // (2.22.0) Related documents, as the field keeps them (JSON)
+      sk_docs: $("#skrine_f_docs").val() || "",
     };
   }
 

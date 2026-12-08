@@ -164,6 +164,31 @@
     body.appendChild(notes);
   }
 
+  // related documents (PDFs to download; "Related documents" on the alert in wp-admin)
+  if (D.docs && D.docs.length) {
+    var docs = el("section", "ar-docs");
+    docs.setAttribute("aria-label", "Related documents");
+    docs.appendChild(el("h2", "ar-notes-title", "Related documents"));
+    var ul = el("ul");
+    D.docs.forEach(function (d) {
+      if (!d || !d.url) return;
+      var ext = (String(d.url).split("?")[0].split("#")[0].match(/\.([a-z0-9]{2,4})$/i) || [])[1] || "";
+      ext = ext.toUpperCase();
+      var li = el("li");
+      var a = el("a");
+      a.href = d.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(A.icon(ext === "PDF" ? "fa-regular fa-file-pdf" : /^DOCX?$/.test(ext) ? "fa-regular fa-file-word" : "fa-regular fa-file-lines"));
+      a.appendChild(el("span", "ar-doc-name", d.title || decodeURIComponent(String(d.url).split("?")[0].split("/").pop())));
+      if (ext) a.appendChild(el("span", "ar-doc-type", ext));
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    docs.appendChild(ul);
+    body.appendChild(docs);
+  }
+
   var disc = el("aside", "ar-disclaimer");
   disc.appendChild(A.icon("fa-solid fa-circle-info"));
   var dt = el("p");

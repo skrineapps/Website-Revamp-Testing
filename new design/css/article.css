@@ -313,6 +313,19 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ar-notes ol > li::before { content: attr(value) "."; left: 0; font-size: 13px; }
 .ar-notes li:target { background: var(--red-soft); border-radius: 6px; }
 .ar-note-back { margin-left: 8px; font-size: 12px; text-decoration: none !important; }
+.ar-note-back i { font-style: normal; }  /* upright arrow (the text styles every <i> as italic) */
+
+/* related documents (PDFs to download) */
+.ar-docs { margin-top: 3em; padding-top: 20px; border-top: 1px solid var(--grey-300); }
+.ar-notes + .ar-docs { margin-top: 2em; }
+.ar-docs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ar-docs ul > li { margin: 0; padding: 0; }
+.ar-docs ul > li::before { display: none; content: none; }
+.ar-docs a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--grey-300); border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.45; text-decoration: none !important; transition: border-color .2s, box-shadow .2s; }
+.ar-docs a:hover, .ar-docs a:focus-visible { border-color: var(--red); box-shadow: 0 4px 14px rgba(0, 0, 0, .06); }
+.ar-docs a > i { flex: none; width: 24px; text-align: center; font-size: 22px; font-style: normal; color: var(--red); }  /* upright: the text styles every <i> as italic */
+.ar-doc-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ar-doc-type { flex: none; font: 700 11px var(--font-body); letter-spacing: .14em; color: var(--grey-700); }
 
 .ar-disclaimer { display: flex; gap: 14px; margin-top: 2.4em; padding: 18px 22px; border-radius: 12px; background: var(--grey-100); font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
 .ar-disclaimer i { color: var(--grey-700); margin-top: 3px; }

@@ -197,6 +197,26 @@ function skrine_type_ready( $type ) {
 	return $c && ( (int) $c->publish + (int) $c->draft + (int) $c->future + (int) $c->private ) > 0;
 }
 
+/* an alert's "Related documents" (2.22.0): [ { title, url } ], web addresses only, in the order chosen */
+function skrine_alert_docs( $id ) {
+	return skrine_docs_list( (string) skrine_meta( $id, 'docs' ) );
+}
+
+/* the same, from the field's saved JSON (also the unsaved field, for the live preview: inc/alert-tools.php) */
+function skrine_docs_list( $json ) {
+	$rows = json_decode( (string) $json, true );
+	$out  = array();
+	foreach ( is_array( $rows ) ? $rows : array() as $r ) {
+		$url = isset( $r['url'] ) ? esc_url_raw( trim( (string) $r['url'] ), array( 'http', 'https' ) ) : '';
+		if ( '' === $url ) {
+			continue;
+		}
+		$title = isset( $r['title'] ) ? trim( (string) $r['title'] ) : '';
+		$out[] = array( 'title' => '' !== $title ? $title : rawurldecode( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ), 'url' => $url );
+	}
+	return $out;
+}
+
 /* ---------- one alert: [ its row in the lists, its full entry (null without text), ticked "Archive" ] ----------
    $with_body false: the full entry without its text (cheaper, for lists) */
 function skrine_alert_parts( $p, $refs, $with_body = true ) {
@@ -247,6 +267,8 @@ function skrine_alert_parts( $p, $refs, $with_body = true ) {
 			'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
 			'body'     => $with_body ? array( skrine_body( $p ) ) : array(),
 			'notes'    => $notes,
+			// PDFs to download, under the text (2.22.0, "Related documents" on the alert)
+			'docs'     => skrine_alert_docs( $p->ID ),
 			'archived' => $archived,
 			// under the title, each linking to its page
 			'areas'    => array_map( function ( $k ) use ( $refs ) {

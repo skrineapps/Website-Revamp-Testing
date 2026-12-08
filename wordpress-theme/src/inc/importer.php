@@ -53,7 +53,9 @@ function skrine_media_id( $rel ) {
 
 /* point design image links ("images/…") at the Media Library copies */
 function skrine_media_links( $html ) {
-	$map = skrine_media_map();
+	// (2.22.0: and old skrine.com files already copied, "Old site files")
+	$html = skrine_old_file_links( $html );
+	$map  = skrine_media_map();
 	return preg_replace_callback( '#(?<![\w./-])images/[^"\'\s)&<>?]+#', function ( $m ) use ( $map ) {
 		$rel = rawurldecode( $m[0] );
 		if ( isset( $map[ $rel ] ) ) {
@@ -64,6 +66,135 @@ function skrine_media_links( $html ) {
 		}
 		return $m[0];
 	}, $html );
+}
+
+/* ---------- the old site's files (2.22.0) ----------
+   PDFs and pictures that alerts, publications and news still linked to on www.skrine.com (seed/old_files.json,
+   build.js). Each is downloaded from skrine.com into the Media Library, then every link to it (the text and the
+   fields) is pointed at the copy, so nothing breaks when the old site is switched off. Run again: only files
+   not yet copied are downloaded (a list of those that failed is shown on Skrine → Import). */
+function skrine_file_map() {
+	return (array) get_option( 'skrine_file_map', array() );
+}
+
+/* a pattern for the old address in any spelling: http or https, with or without www, any case, "&" or "&amp;" */
+function skrine_old_file_pattern( $url ) {
+	$path = preg_replace( '#^https?://(?:www\.)?skrine\.com#i', '', (string) $url );
+	// return '#https?://(?:www\.)?skrine\.com' . str_replace( '&', '(?:&|&amp;)', preg_quote( $path, '#' ) ) . '(?![\w%/-])#i';
+	// (a character written as an HTML code in the old address, e.g. "&ndash;": the code, the character, or %E2%80%93)
+	$re = '';
+	foreach ( preg_split( '/(&#?\w+;)/', $path, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY ) as $bit ) {
+		if ( preg_match( '/^&#?\w+;$/', $bit ) && '&amp;' !== $bit && $bit !== ( $ch = html_entity_decode( $bit, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ) {
+			$alts = array_unique( array( preg_quote( $bit, '#' ), preg_quote( $ch, '#' ), preg_quote( rawurlencode( $ch ), '#' ), '&\#' . mb_ord( $ch, 'UTF-8' ) . ';' ) );
+			$re  .= '(?:' . implode( '|', $alts ) . ')';
+		} else {
+			$re .= str_replace( '&', '(?:&|&amp;)', preg_quote( $bit, '#' ) );
+		}
+	}
+	return '#https?://(?:www\.)?skrine\.com' . $re . '(?![\w%/-])#iu';
+}
+
+/* the address to download: HTML codes turned back into characters ("&ndash;" → "–", sent as %E2%80%93) */
+function skrine_old_file_fetch_url( $url ) {
+	$url = html_entity_decode( (string) $url, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	return preg_replace_callback( '/[^\x21-\x7E]+/', function ( $m ) {
+		return rawurlencode( $m[0] );
+	}, $url );
+}
+
+/* old file addresses in a piece of text → the Media Library copies (for content imported after the files) */
+function skrine_old_file_links( $html ) {
+	$map = skrine_file_map();
+	if ( ! $map || false === stripos( (string) $html, 'skrine.com' ) ) {
+		return $html;
+	}
+	foreach ( $map as $url => $id ) {
+		$new = wp_get_attachment_url( $id );
+		if ( $new ) {
+			$html = preg_replace_callback( skrine_old_file_pattern( $url ), function () use ( $new ) {
+				return $new;
+			}, $html );
+		}
+	}
+	return $html;
+}
+
+/* every saved link to an old file → its copy (the text of any post, and the theme's own fields) */
+function skrine_old_file_relink( $url, $new ) {
+	global $wpdb;
+	if ( ! $new ) {
+		return;
+	}
+	$re   = skrine_old_file_pattern( $url );
+	$path = preg_replace( '#^https?://(?:www\.)?skrine\.com#i', '', $url );
+	$like = '%' . $wpdb->esc_like( 'skrine.com' . strtok( $path, '?&' ) ) . '%'; // LIKE ignores case
+	$swap = function () use ( $new ) {
+		return $new;
+	};
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type <> 'revision' AND post_content LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $ids as $id ) {
+		$old = (string) get_post_field( 'post_content', $id, 'raw' );
+		$out = preg_replace_callback( $re, $swap, $old );
+		if ( null !== $out && $out !== $old ) {
+			// straight to the database: saving the post would run the save hooks (footnote numbers, checks)
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $out ), array( 'ID' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $id );
+		}
+	}
+	$metas = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key LIKE %s AND meta_value LIKE %s", $wpdb->esc_like( '_sk_' ) . '%', $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $metas as $m ) {
+		$out = preg_replace_callback( $re, $swap, (string) $m->meta_value );
+		if ( null !== $out && $out !== $m->meta_value ) {
+			$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $out ), array( 'meta_id' => (int) $m->meta_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			wp_cache_delete( (int) $m->post_id, 'post_meta' );
+		}
+	}
+}
+
+/* one old file: copied into the Media Library (once), then its links pointed at the copy */
+function skrine_old_file_copy( $url ) {
+	$map = skrine_file_map();
+	$id  = isset( $map[ $url ] ) && get_post( $map[ $url ] ) ? (int) $map[ $url ] : 0;
+	if ( ! $id ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$failed = (array) get_option( 'skrine_file_failed', array() );
+		// $tmp    = download_url( $url, 90 );
+		$tmp    = download_url( skrine_old_file_fetch_url( $url ), 90 );
+		if ( is_wp_error( $tmp ) ) {
+			$failed[ $url ] = $tmp->get_error_message();
+			update_option( 'skrine_file_failed', $failed, false );
+			return 0;
+		}
+		// skrine.com answers a wrong address with a web page, not an error: a ".pdf" must really be a PDF
+		if ( preg_match( '/\.pdf$/i', (string) wp_parse_url( $url, PHP_URL_PATH ) ) && '%PDF' !== (string) file_get_contents( $tmp, false, null, 0, 4 ) ) {
+			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$failed[ $url ] = 'www.skrine.com sent a web page instead of the PDF (the address may be wrong)';
+			update_option( 'skrine_file_failed', $failed, false );
+			return 0;
+		}
+		$name = sanitize_file_name( rawurldecode( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) );
+		if ( '' === $name || false === strpos( $name, '.' ) ) {
+			$name = 'skrine-file-' . substr( md5( $url ), 0, 8 ) . ( $name ? '-' . $name : '' );
+		}
+		$title = ucwords( trim( preg_replace( '/[-_]+/', ' ', pathinfo( $name, PATHINFO_FILENAME ) ) ) );
+		$id    = media_handle_sideload( array( 'name' => $name, 'tmp_name' => $tmp ), 0, $title );
+		if ( is_wp_error( $id ) ) {
+			@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			$failed[ $url ] = $id->get_error_message();
+			update_option( 'skrine_file_failed', $failed, false );
+			return 0;
+		}
+		update_post_meta( $id, '_skrine_source', $url );
+		$map         = skrine_file_map();
+		$map[ $url ] = (int) $id;
+		update_option( 'skrine_file_map', $map, false );
+		unset( $failed[ $url ] );
+		update_option( 'skrine_file_failed', $failed, false );
+	}
+	skrine_old_file_relink( $url, wp_get_attachment_url( $id ) );
+	return (int) $id;
 }
 
 function skrine_seeded_post( $type, $key ) {
@@ -174,6 +305,9 @@ function skrine_import_steps() {
 		'sectors'      => array( 'Sectors', 10 ),
 		'archive'      => array( 'Archive', 25 ),
 		'life'         => array( 'Life at Skrine stories', 10 ),
+		// 2.22.0: PDFs and pictures still on www.skrine.com → Media Library, links pointed at the copies
+		// (after the content, so the links to change are there; 2 a batch, as some PDFs are large)
+		'old_files'    => array( 'Old site files (PDFs) → Media Library', 2 ),
 		'pages'        => array( 'Page wording', 6 ),
 	);
 }
@@ -226,6 +360,11 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 		$list = skrine_seed( 'media' );
 		for ( $i = $offset; $i < $end; $i++ ) {
 			skrine_media_id( $list[ $i ] );
+		}
+	} elseif ( $step === 'old_files' ) {
+		$list = skrine_seed( 'old_files' );
+		for ( $i = $offset; $i < $end; $i++ ) {
+			skrine_old_file_copy( $list[ $i ] );
 		}
 	} elseif ( $step === 'pages' ) {
 		$slugs = array_merge( array( 'home' ), array_keys( skrine_pages() ) );
@@ -320,6 +459,7 @@ function skrine_import_page() {
 		<ul class="ul-disc">
 			<li><strong>Images</strong> go into the <a href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>">Media Library</a>.</li>
 			<li><strong>People, Alerts, Publications, News, Deals, Jobs, Practice Areas, Sectors, the Archive and Life at Skrine stories</strong> (the Professional Development talks and the other sections' stories) become posts in their own menus on the left (Upcoming Events starts empty).</li>
+			<li><strong>Old site files</strong>: the PDFs and pictures that the content still links to on www.skrine.com are copied into the Media Library, and those links are pointed at the copies.</li>
 			<li><strong>Page wording</strong> goes into each page under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>">Pages</a>.</li>
 		</ul>
 		<p>It runs in small steps and takes a few minutes. Keep this tab open until it says it's finished. Running it again is safe: anything already imported is skipped.</p>
@@ -335,6 +475,25 @@ function skrine_import_page() {
 			<ol id="skrineSteps"></ol>
 			<p id="skrineStatus" aria-live="polite"></p>
 		</div>
+
+		<?php
+		// 2.22.0: old site files that could not be copied yet (run the import again while www.skrine.com is up)
+		$copied = count( skrine_file_map() );
+		$failed = (array) get_option( 'skrine_file_failed', array() );
+		if ( $copied || $failed ) :
+			?>
+			<h2>Old site files (PDFs)</h2>
+			<p><?php echo (int) $copied; ?> of <?php echo (int) count( skrine_seed( 'old_files' ) ); ?> files from www.skrine.com are in the Media Library, and the links to them point there.</p>
+			<?php if ( $failed ) : ?>
+				<div class="notice notice-warning inline"><p><strong><?php echo (int) count( $failed ); ?> could not be copied.</strong> Run the import again while www.skrine.com is still up; if one keeps failing, upload it to the Media Library by hand (a copy is in skrine-old-files.zip) and change its link in the alert.</p>
+					<ul class="ul-disc">
+						<?php foreach ( array_slice( $failed, 0, 30, true ) as $u => $why ) : ?>
+							<li><code><?php echo esc_html( $u ); ?></code>: <?php echo esc_html( $why ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
+		<?php endif; ?>
 	</div>
 	<?php
 }

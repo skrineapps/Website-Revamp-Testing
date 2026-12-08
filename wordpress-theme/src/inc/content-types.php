@@ -180,6 +180,11 @@ function skrine_fields( $type ) {
 			// 'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
 			// (2.18.0: the "Footnote" button in the text editor adds them, admin/alert-footnotes.js)
 			'notes'     => array( 'Footnotes', 'html', 'To add one: put the cursor in the text where its number goes and press the "Footnote" button in the editor\'s toolbar. Its text lands here, one footnote per line, numbered 1, 2, 3… in the order they appear. You can change a footnote\'s words here; to remove one, delete its number in the text, then press "Fix footnote numbers".' ),
+			// (2.22.0: PDFs to download, listed under the alert's text as "Related documents")
+			'docs'      => array( 'Related documents (PDF)', 'rows', 'Optional. Each one is listed under the alert\'s text as "Related documents", opening in a new tab. Press "Add", then "Choose from Media Library" to upload the PDF (or pick one already there); its name fills in by itself and can be shortened, e.g. "Employment Insurance System (Amendment) Bill 2026". To link a PDF inside a sentence instead, use the "Add Media" button above the text.', array(
+				'title' => array( 'Name shown', 'text', null, 'What readers see, e.g. "Practice Note 1/2026".' ),
+				'url'   => array( 'File', 'file', null, '' ),
+			) ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Alerts page (or elsewhere on the site), kept in the Archive\'s list; its page still opens' ),
 		),
@@ -868,6 +873,12 @@ add_action( 'save_post', function ( $post_id, $post ) {
 					$row = array();
 					foreach ( $def[3] as $k => $f ) {
 						$x         = isset( $r[ $k ] ) ? (string) $r[ $k ] : '';
+						// $row[ $k ] = 'textarea' === $f[1] ? sanitize_textarea_field( $x ) : ( 'select' === $f[1] ? ( isset( $f[2][ $x ] ) ? $x : '' ) : sanitize_text_field( $x ) );
+						// (2.22.0: a file, e.g. an alert's Related documents: a web address only)
+						if ( 'file' === $f[1] ) {
+							$row[ $k ] = preg_match( '#^https?://#i', trim( $x ) ) ? esc_url_raw( trim( $x ), array( 'http', 'https' ) ) : '';
+							continue;
+						}
 						$row[ $k ] = 'textarea' === $f[1] ? sanitize_textarea_field( $x ) : ( 'select' === $f[1] ? ( isset( $f[2][ $x ] ) ? $x : '' ) : sanitize_text_field( $x ) );
 					}
 					$out[] = $row;

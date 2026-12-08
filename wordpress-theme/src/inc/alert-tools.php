@@ -55,6 +55,7 @@ function skrine_alert_preview_data() {
 		$topic   = isset( $in['sk_topic'] ) ? sanitize_text_field( $in['sk_topic'] ) : '';
 		$authors = isset( $in['sk_authors'] ) ? skrine_lines( sanitize_textarea_field( $in['sk_authors'] ) ) : array();
 		$notes   = isset( $in['sk_notes'] ) ? skrine_lines( wp_kses_post( $in['sk_notes'] ) ) : array();
+		$docs    = isset( $in['sk_docs'] ) ? skrine_docs_list( (string) $in['sk_docs'] ) : array(); // 2.22.0: Related documents
 	} else {
 		// WordPress's Preview button: the saved alert, or the newer autosave of its text
 		$title   = $post->post_title;
@@ -70,6 +71,7 @@ function skrine_alert_preview_data() {
 		$topic   = skrine_term( $id, 'skrine_topic' );
 		$authors = skrine_lines( skrine_meta( $id, 'authors' ) );
 		$notes   = skrine_lines( skrine_meta( $id, 'notes' ) );
+		$docs    = skrine_alert_docs( $id ); // 2.22.0: Related documents
 	}
 	// phpcs:enable
 
@@ -88,6 +90,7 @@ function skrine_alert_preview_data() {
 		'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
 		'body'     => array( do_shortcode( $body ) ),
 		'notes'    => array_map( function ( $html, $i ) { return array( 'n' => $i + 1, 'html' => $html ); }, $notes, array_keys( $notes ) ),
+		'docs'     => $docs,
 		'preview'  => true,
 	);
 	return $data;
