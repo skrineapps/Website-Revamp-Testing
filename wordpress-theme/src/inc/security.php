@@ -17,6 +17,8 @@
  *   can't be used to write PHP into the site.
  * Not here (WordPress, a security plugin, or the host): login attempt limits, two-factor login, a firewall,
  * malware scans, backups, updates, readme.html. See README → Security.
+ * Cloudflare in front of the site (firewall, SQL injection rules, bots, rate limits): inc/cloudflare.php and
+ * README → Cloudflare and SQL injection (2.21.0).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,6 +57,14 @@ function skrine_csp() {
 		'form-action'     => "'self'",
 		'frame-ancestors' => "'self'",
 	);
+	/*
+	 * 2.21.0: Cloudflare, when it is in front of the site: its Web Analytics beacon (static.cloudflareinsights.com,
+	 * reporting to cloudflareinsights.com) and its challenge / Turnstile pages (challenges.cloudflare.com). Its other
+	 * scripts load from this site's own /cdn-cgi/ address, which 'self' already allows. Rocket Loader stays off.
+	 */
+	$p['script-src']  .= ' https://static.cloudflareinsights.com https://challenges.cloudflare.com';
+	$p['connect-src'] .= ' https://cloudflareinsights.com';
+	$p['frame-src']   .= ' https://challenges.cloudflare.com';
 	$p = apply_filters( 'skrine_csp', $p );
 	$out = array();
 	foreach ( $p as $k => $v ) {
@@ -200,4 +210,5 @@ add_action( 'skrine_settings_fields', function () {
 		</tr>
 	</table>
 	<?php
+	do_action( 'skrine_security_fields' ); // 2.21.0: the Cloudflare status line (inc/cloudflare.php)
 } );

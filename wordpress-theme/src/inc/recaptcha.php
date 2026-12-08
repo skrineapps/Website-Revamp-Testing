@@ -69,7 +69,8 @@ function skrine_recaptcha_verify( $action ) {
 		'body'    => array(
 			'secret'   => $rc['secret'],
 			'response' => $token,
-			'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			// 'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+			'remoteip' => skrine_client_ip(), // 2.21.0: the visitor's own address, also behind Cloudflare (inc/cloudflare.php)
 		),
 	) );
 	if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {

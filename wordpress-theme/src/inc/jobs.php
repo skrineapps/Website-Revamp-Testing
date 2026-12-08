@@ -123,7 +123,8 @@ function skrine_apply_handler() {
 	if ( (int) ( isset( $_POST['elapsed'] ) ? $_POST['elapsed'] : 0 ) < 3000 ) { // phpcs:ignore WordPress.Security.NonceVerification
 		skrine_apply_fail( 'Please take a moment to check your details, then submit again.' );
 	}
-	$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	// $ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$ip   = skrine_client_ip(); // 2.21.0: the visitor's own address, also behind Cloudflare (inc/cloudflare.php)
 	$rate = 'skrine_apply_' . md5( $ip );
 	$sent = (int) get_transient( $rate );
 	if ( $sent >= 5 ) {

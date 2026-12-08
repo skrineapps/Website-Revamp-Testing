@@ -670,6 +670,58 @@ firewall and malware scans (one security plugin, e.g. Wordfence), HTTPS, backups
 deleting `readme.html` (it comes back with WordPress updates), removing unused plugins and accounts.
 The static design (`new design/`) has no server, so nothing there changes.
 
+## Cloudflare and SQL injection (2.21.0, `inc/cloudflare.php`)
+
+**In the theme:**
+- **Visitors' own addresses.** Behind Cloudflare, `REMOTE_ADDR` is a Cloudflare server. `skrine_client_ip()` uses the
+  `CF-Connecting-IP` header instead, but only when the request came from one of Cloudflare's published addresses
+  (`skrine_cloudflare_ranges()`, from cloudflare.com/ips; anyone can send the header straight to the server, so it is
+  never trusted otherwise). The Contact / Subscribe limit (5 an hour), the job application limit and reCAPTCHA use it.
+  `REMOTE_ADDR` itself is also set to the visitor when the theme loads (the Cloudflare address is kept in
+  `$_SERVER['SKRINE_PROXY_ADDR']`), for WordPress and plugins that read it later.
+- **CSP:** Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`) and challenge pages
+  (`challenges.cloudflare.com`) are allowed; its `/cdn-cgi/` scripts are on the site's own address.
+- **Skrine → Settings → Security** shows whether the page came through Cloudflare.
+
+**SQL injection, checked in the theme (2.21.0):** every query the theme writes itself either uses `$wpdb->prepare()`
+(content-types, deal-tools, person-tools, subscribers) or has no visitor input in it (practice-tools, seo-keywords).
+Everything else goes through WordPress (`WP_Query`, `get_posts`, meta functions), which escapes for the database.
+Visitor input (`$_GET`, `$_POST`) is cleaned before use: `absint`, `sanitize_*`, `skrine_item_key()` (letters, digits
+and hyphens only), yes/no checks, and nonces on every wp-admin form. New code must keep to this: no visitor input
+in SQL except through `$wpdb->prepare()`. The remaining risk is plugins, so Cloudflare's firewall goes in front.
+
+**In Cloudflare (dashboard, at go-live on skrine.com):**
+1. **Before you start:** Cloudflare needs the domain's nameservers. Moving them moves *all* of skrine.com's DNS:
+   copy every record (MX, SPF/DKIM/DMARC TXT, Microsoft 365, other subdomains) and check them against the current
+   DNS before switching, or email stops. Agree it with IT. The Hostinger staging address (`*.hostingersite.com`) can't be put
+   behind Cloudflare, so to test early, point a test subdomain of skrine.com at Hostinger.
+2. **Add the site** (Free plan to start) and change the nameservers at the registrar. Turn **Hostinger's CDN off** (hPanel →
+   Performance → CDN), so there aren't two proxies.
+3. **SSL/TLS → Full (strict)**, with Hostinger's free SSL installed first. **Always Use HTTPS** on.
+4. **Security → WAF → Managed rules:** the *Cloudflare Free Managed Ruleset* is on automatically. The full *Cloudflare
+   Managed Ruleset* (including WordPress rules) and the *OWASP Core Ruleset* (general SQL injection and cross-site
+   scripting) need the **Pro** plan: switch both on there.
+5. **Security → WAF → Custom rules** (5 on Free):
+   - *Block XML-RPC:* `http.request.uri.path eq "/xmlrpc.php"` → Block.
+   - *Challenge logins:* `(http.request.uri.path eq "/wp-login.php") or (starts_with(http.request.uri.path, "/wp-admin/")
+     and not http.request.uri.path in {"/wp-admin/admin-ajax.php" "/wp-admin/admin-post.php"})` → Managed Challenge.
+     Visitors' forms use admin-ajax.php and admin-post.php, so those two must stay open.
+   - *SQL injection patterns (Free plan; Pro's OWASP rules do this better):*
+     `lower(url_decode(http.request.uri.query)) contains "union select" or lower(url_decode(http.request.uri.query))
+     contains "information_schema" or lower(url_decode(http.request.uri.query)) contains "sleep("` → Block.
+6. **Security → WAF → Rate limiting rules** (1 on Free): `http.request.uri.path eq "/wp-login.php" and
+   http.request.method eq "POST"`, more than 5 requests in 10 seconds from one IP → Block.
+7. **Security → Bots → Bot Fight Mode** on. Verified search engines are let through.
+8. **AEO: keep AI crawlers allowed.** Cloudflare can block AI crawlers and replace robots.txt. Make sure **Block AI bots** is
+   off and the **managed robots.txt** is off, or the theme's `robots.txt` and `/llms.txt` (`inc/aeo.php`) stop working.
+9. **Speed → Optimization:** leave **Rocket Loader off** (it rewrites scripts and breaks the CSP and Consent Mode). Don't
+   add a cache rule for HTML: Cloudflare caches files (CSS, JS, photos) only, which is right for a site with forms.
+10. **Security plugin:** set its "how to get the visitor's IP" option to Cloudflare / `CF-Connecting-IP`, so login limits
+    count each visitor.
+11. **Check:** Skrine → Settings → Security shows "✓ This page came through Cloudflare"; the CSP report shows nothing new;
+    a Contact form and a job application still send; `https://www.skrine.com/?id=1%20UNION%20SELECT%201` shows
+    Cloudflare's block page.
+
 ## SEO keywords (Skrine → SEO keywords, with Rank Math)
 
 `inc/seo-keywords.php` holds the keyword plan: focus keywords, SEO title and description for the main pages, the

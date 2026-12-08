@@ -49,6 +49,8 @@
  * inc/analytics.php      Google Analytics 4 with Consent Mode (CookieYes), Skrine → Settings → Google Analytics
  * inc/security.php       security headers (and the Content Security Policy, Skrine → Settings → Security), XML-RPC off,
  *                        usernames kept private, versions hidden, the file editors off
+ * inc/cloudflare.php     Cloudflare in front of the site: visitors' own addresses (CF-Connecting-IP, trusted only from
+ *                        Cloudflare's addresses) for the form limits and reCAPTCHA; status in Skrine → Settings → Security
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -94,8 +96,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.18.0' ); // 2.18.0: easier Deals, Events, Alerts and Publications: deal practice areas from a list and a deal preview (inc/deal-tools.php); event Time from start / end pickers (admin/event-time.js); a "Footnote" button on alerts and the short practice label filled in by itself (admin/alert-footnotes.js, inc/data.php); a publication preview with its pop-up, and "Full publication" ticked by itself (inc/publication-tools.php)
 // define( 'SKRINE_VERSION', '2.19.0' ); // 2.19.0: Practice Areas: boxes with examples instead of text formats (Our Work, Matters, Recognition, Accolades, Overview, hide / also-show lists), Practice page / Disputes page tabs, Advanced settings folded, Type as a short dropdown with its meaning underneath (Dispute Resolution only on its own entry), live preview, "Before you publish" checks (inc/practice-tools.php, admin/practice-tools.js, admin/person-fields.js, inc/practices.php)
 // define( 'SKRINE_VERSION', '2.19.1' ); // 2.19.1: Practice Areas: the preview of a new practice area saved as a draft shows it (it said "Practice area not found": the page is built from published ones only) (inc/practices.php, inc/practice-tools.php)
-define( 'SKRINE_VERSION', '2.20.0' ); // 2.20.0: Alerts: footnotes numbered by themselves when saving (no Fix button), section headings for "On this page" (clear Paragraph menu, Section heading button, On this page box with hints, Heading 1 tidied when saving, publish check); Tags and Topics: no Slug box (admin/alert-sections.js, admin/alert-footnotes.js, inc/alert-tools.php, inc/term-tools.php)
+// define( 'SKRINE_VERSION', '2.20.0' ); // 2.20.0: Alerts: footnotes numbered by themselves when saving (no Fix button), section headings for "On this page" (clear Paragraph menu, Section heading button, On this page box with hints, Heading 1 tidied when saving, publish check); Tags and Topics: no Slug box (admin/alert-sections.js, admin/alert-footnotes.js, inc/alert-tools.php, inc/term-tools.php)
+define( 'SKRINE_VERSION', '2.21.0' ); // 2.21.0: Cloudflare in front of the site: visitors' own addresses for the form limits, job applications and reCAPTCHA (CF-Connecting-IP, only from Cloudflare's addresses), Cloudflare's scripts allowed in the Content Security Policy, a Cloudflare status line in Skrine → Settings → Security (inc/cloudflare.php, inc/security.php)
 
+require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
 require get_template_directory() . '/inc/menu-default.php';
