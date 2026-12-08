@@ -1,0 +1,543 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skrine home" [ref=e4] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/
+        - img "Skrine Advocates & Solicitors" [ref=e5]
+      - navigation "Primary" [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "People" [ref=e9] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people
+          - listitem [ref=e10]:
+            - button "Services" [ref=e11] [cursor=pointer]:
+              - text: Services
+              - generic [aria-hidden] [ref=e12]: 
+          - listitem [ref=e13]:
+            - button "Insights" [ref=e14] [cursor=pointer]:
+              - text: Insights
+              - generic [aria-hidden] [ref=e15]: 
+          - listitem [ref=e16]:
+            - link "Career" [ref=e17] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/careers
+          - listitem [ref=e18]:
+            - link "Contact" [ref=e19] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/contact
+      - button "Search" [ref=e20] [cursor=pointer]:
+        - generic [ref=e21]: 
+    - search:
+      - combobox "Search the site" [ref=e22]
+      - button "Submit search":
+        - generic [ref=e23] [cursor=pointer]: 
+  - main [ref=e24]:
+    - generic [ref=e30]:
+      - paragraph [ref=e31]: Skrine · Since 1963
+      - heading [level=1] [ref=e33]:
+        - button "Wisdom." [pressed] [ref=e34] [cursor=pointer]
+        - button "Fortitude." [ref=e35] [cursor=pointer]
+        - button "Ingenuity." [ref=e36] [cursor=pointer]
+      - paragraph [ref=e37]: Six decades on, our principles remain
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - link "Our Story " [ref=e40] [cursor=pointer]:
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/our-story
+            - text: Our Story
+            - generic [ref=e41]: 
+          - link "Explore Services " [ref=e42] [cursor=pointer]:
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/practice-areas
+            - text: Explore Services
+            - generic [ref=e43]: 
+        - list "Recognitions" [ref=e44]:
+          - listitem [ref=e45]:
+            - img "Chambers Asia-Pacific 2026 — Top Ranked" [ref=e46]
+          - listitem [ref=e47]:
+            - img "Legal 500 Asia Pacific 2026 — Top Tier Firm" [ref=e48]
+    - generic [ref=e49]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - paragraph [ref=e52]: Global Network
+          - heading "Local expertise, global reach" [level=2] [ref=e53]
+          - generic [ref=e54]:
+            - img "Lex Mundi — Bringing the best together" [ref=e55]
+            - paragraph [ref=e56]:
+              - text: Skrine is the exclusive member firm in Malaysia for
+              - strong [ref=e57]: Lex Mundi
+              - text: — the world's leading network of independent law firms.
+          - paragraph [ref=e58]: Our membership positions us to seamlessly handle cross-border transactions and disputes, giving clients preferred access to in-depth experience worldwide — tapping into the best law practices and resources available internationally.
+          - generic [ref=e59]:
+            - generic [ref=e60]:
+              - paragraph [ref=e61]: Memberships & Affiliations
+              - paragraph [ref=e62]: Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.
+            - generic [ref=e63]:
+              - tablist "Memberships and affiliations" [ref=e64]:
+                - tab "INTA Intellectual Property" [selected] [ref=e65] [cursor=pointer]:
+                  - generic [ref=e66]: INTA
+                  - generic [ref=e67]: Intellectual Property
+                - tab "IBA Legal Profession" [ref=e68] [cursor=pointer]:
+                  - generic [ref=e69]: IBA
+                  - generic [ref=e70]: Legal Profession
+                - tab "Lux Laboris Employment Law" [ref=e71] [cursor=pointer]:
+                  - generic [ref=e72]: Lux Laboris
+                  - generic [ref=e73]: Employment Law
+                - tab "EuroCham Trade & Investment" [ref=e74] [cursor=pointer]:
+                  - generic [ref=e75]: EuroCham
+                  - generic [ref=e76]: Trade & Investment
+                - tab "AmCham Trade & Investment" [ref=e77] [cursor=pointer]:
+                  - generic [ref=e78]: AmCham
+                  - generic [ref=e79]: Trade & Investment
+                - tab "AIEN Energy" [ref=e80] [cursor=pointer]:
+                  - generic [ref=e81]: AIEN
+                  - generic [ref=e82]: Energy
+              - tabpanel "INTA Intellectual Property" [ref=e84]:
+                - heading "International Trademark Association" [level=3] [ref=e85]
+                - paragraph [ref=e86]: A global association dedicated to supporting trademarks and intellectual property professionals worldwide.
+                - paragraph [ref=e87]: Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions.
+        - generic [ref=e88]:
+          - generic [aria-hidden] [ref=e89]:
+            - generic: Kuala Lumpur
+            - generic: China Desk
+            - generic: India Desk
+          - generic [ref=e91]:
+            - paragraph [ref=e92]:
+              - text: Regional Desks
+              - generic [ref=e93]: Dedicated teams for inbound investment
+            - generic [ref=e94]:
+              - link "East Asia China Desk 中国服务组 Explore" [ref=e95] [cursor=pointer]:
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/china-desk
+                - generic [ref=e96]: East Asia
+                - generic [ref=e97]: China Desk
+                - generic [ref=e98]: 中国服务组
+                - generic [ref=e99]:
+                  - text: Explore
+                  - generic [aria-hidden] [ref=e100]: 
+              - link "South Asia India Desk Indian investors & businesses Explore" [ref=e101] [cursor=pointer]:
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/india-desk
+                - generic [ref=e102]: South Asia
+                - generic [ref=e103]: India Desk
+                - generic [ref=e104]: Indian investors & businesses
+                - generic [ref=e105]:
+                  - text: Explore
+                  - generic [aria-hidden] [ref=e106]: 
+      - text: Lex Mundi
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - paragraph [ref=e109]: News
+        - heading "Cases & Transactions" [level=2] [ref=e110]
+        - paragraph [ref=e111]: Landmark mandates shaping Malaysia's industries.
+      - generic [ref=e112]:
+        - article [ref=e113]:
+          - generic [ref=e115]:
+            - paragraph [ref=e117]: Tax · Dispute Resolution
+            - paragraph [ref=e118]: Claim value
+            - paragraph [ref=e119]: RM1 bn
+            - paragraph [ref=e120]: sought in civil recovery suits in Malaysia
+            - heading "Skrine leads Denmark's tax authority in civil suits to recover approximately RM1 billion" [level=3] [ref=e121]
+            - paragraph [ref=e122]: Skrine acts for the Customs and Tax Administration of the Kingdom of Denmark in a fraud claim against multiple foreign and local defendants using Labuan entities. The fraud is part of a complex worldwide fraudulent scheme involving entities and persons in the UK, US and Dubai.
+            - generic [ref=e123]:
+              - generic [ref=e124]:
+                - term [ref=e125]: Practice area
+                - definition [ref=e126]: Fraud and Asset Recovery
+              - generic [ref=e127]:
+                - term [ref=e128]: Lawyers
+                - definition [ref=e129]: Preetha Pillai · Vijay Raj · Kailash Kalaiarasu
+        - tablist "Choose a transaction" [ref=e130]:
+          - listitem [ref=e131]:
+            - tab "RM1bn Customs and Tax Authority of the Kingdom of Denmark Fraud and Asset Recovery" [selected] [ref=e132] [cursor=pointer]:
+              - generic [ref=e133]: RM1bn
+              - generic [ref=e134]: Customs and Tax Authority of the Kingdom of Denmark
+              - generic [ref=e135]: Fraud and Asset Recovery
+          - listitem [ref=e136]:
+            - tab "US$833m EnQuest PLC Oil & Gas" [ref=e137] [cursor=pointer]:
+              - generic [ref=e138]: US$833m
+              - generic [ref=e139]: EnQuest PLC
+              - generic [ref=e140]: Oil & Gas
+          - listitem [ref=e141]:
+            - tab "RM4.0bn AME Elite × UEM Sunrise Real Estate" [ref=e142] [cursor=pointer]:
+              - generic [ref=e143]: RM4.0bn
+              - generic [ref=e144]: AME Elite × UEM Sunrise
+              - generic [ref=e145]: Real Estate
+          - listitem [ref=e146]:
+            - tab "US$2.325bn AirTrunk Banking & Finance" [ref=e147] [cursor=pointer]:
+              - generic [ref=e148]: US$2.325bn
+              - generic [ref=e149]: AirTrunk
+              - generic [ref=e150]: Banking & Finance
+          - listitem [ref=e151]:
+            - tab "US$1.08bn Thermo Fisher M&A" [ref=e152] [cursor=pointer]:
+              - generic [ref=e153]: US$1.08bn
+              - generic [ref=e154]: Thermo Fisher
+              - generic [ref=e155]: M&A
+          - listitem [ref=e156]:
+            - tab "US$3.0bn SiTime × Renesas M&A · IP" [ref=e157] [cursor=pointer]:
+              - generic [ref=e158]: US$3.0bn
+              - generic [ref=e159]: SiTime × Renesas
+              - generic [ref=e160]: M&A · IP
+          - listitem [ref=e161]:
+            - tab "US$643m Carlsberg × Sapporo M&A" [ref=e162] [cursor=pointer]:
+              - generic [ref=e163]: US$643m
+              - generic [ref=e164]: Carlsberg × Sapporo
+              - generic [ref=e165]: M&A
+      - link "All Transaction News " [ref=e167] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts?topic=Transaction%20News
+        - text: All Transaction News
+        - generic [ref=e168]: 
+      - text: Cases
+    - generic [ref=e169]:
+      - generic [ref=e170]:
+        - paragraph [ref=e171]: Alerts & Publications
+        - heading "In the Spotlight" [level=2] [ref=e172]
+      - generic [ref=e174]:
+        - generic [ref=e175]:
+          - generic [ref=e176]:
+            - heading "Legal Updates" [level=3] [ref=e177]
+            - link "All legal updates" [ref=e178] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts
+              - text: All legal updates
+              - generic [aria-hidden] [ref=e179]: 
+          - link "Alert Restructuring & Insolvency 03 Dec 2026 Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees In Alliance Investment Bank Malaysia Berhad v Gula Perak Bhd (In Liquidation) & Other Appeals [2026] MLRAU 147, the Court of Appeal (comprising Ravinthran N Paramaguru, Faizah Jamaludin and Evrol Mariette Peters JJCA) set aside a… By Brenda Chan Read alert" [ref=e180] [cursor=pointer]:
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts/court-of-appeal-strikes-down-scheme-of-arrangement-aimed-at-releasing-personal-guarantees
+            - generic [ref=e182]:
+              - generic [ref=e183]:
+                - generic [ref=e184]: Alert
+                - generic [ref=e185]: Restructuring & Insolvency
+                - time [ref=e186]: 03 Dec 2026
+              - generic [ref=e187]: Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees
+              - generic [ref=e188]: In Alliance Investment Bank Malaysia Berhad v Gula Perak Bhd (In Liquidation) & Other Appeals [2026] MLRAU 147, the Court of Appeal (comprising Ravinthran N Paramaguru, Faizah Jamaludin and Evrol Mariette Peters JJCA) set aside a…
+              - generic [ref=e189]:
+                - generic [ref=e190]: By Brenda Chan
+                - generic [ref=e191]:
+                  - text: Read alert
+                  - generic [aria-hidden] [ref=e192]: 
+          - list [ref=e193]:
+            - listitem [ref=e194]:
+              - link "03 Dec Corporate & M&A Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund" [ref=e195] [cursor=pointer]:
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts/inland-revenue-board-clarifies-stamping-of-purchase-orders-and-quotations-for-goods-or-services-and-conditions-for-refund
+                - time [ref=e196]:
+                  - generic [ref=e197]: "03"
+                  - text: Dec
+                - generic [ref=e198]:
+                  - generic [ref=e199]: Corporate & M&A
+                  - text: Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund
+                - generic [aria-hidden] [ref=e200]: 
+            - listitem [ref=e201]:
+              - link "02 Dec TMT & Intellectual Property Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute" [ref=e202] [cursor=pointer]:
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts/buying-property-for-short-term-rentals-lessons-from-a-rm110-million-property-dispute
+                - time [ref=e203]:
+                  - generic [ref=e204]: "02"
+                  - text: Dec
+                - generic [ref=e205]:
+                  - generic [ref=e206]: TMT & Intellectual Property
+                  - text: Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute
+                - generic [aria-hidden] [ref=e207]: 
+            - listitem [ref=e208]:
+              - link "01 Dec Competition & Trade Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026" [ref=e209] [cursor=pointer]:
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts/competition-commission-amendment-act-2026-and-competition-amendment-act-2026-enforced-from-1-december-2026
+                - time [ref=e210]:
+                  - generic [ref=e211]: "01"
+                  - text: Dec
+                - generic [ref=e212]:
+                  - generic [ref=e213]: Competition & Trade
+                  - text: Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026
+                - generic [aria-hidden] [ref=e214]: 
+            - listitem [ref=e215]:
+              - 'link "01 Dec TMT & Intellectual Property Trouble Brewing: Geographical Indications in Malaysia" [ref=e216] [cursor=pointer]':
+                - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/alerts/trouble-brewing-geographical-indications-in-malaysia
+                - time [ref=e217]:
+                  - generic [ref=e218]: "01"
+                  - text: Dec
+                - generic [ref=e219]:
+                  - generic [ref=e220]: TMT & Intellectual Property
+                  - text: "Trouble Brewing: Geographical Indications in Malaysia"
+                - generic [aria-hidden] [ref=e221]: 
+        - generic [ref=e222]:
+          - generic [ref=e223]:
+            - heading "Publications" [level=3] [ref=e224]
+            - link "All publications" [ref=e225] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/publications
+              - text: All publications
+              - generic [aria-hidden] [ref=e226]: 
+          - 'link "Lexology In-Depth: Intellectual Property - Edition 15 Publication Lexology Apr 2026 Lexology In-Depth: Intellectual Property - Edition 15 Read more" [ref=e227] [cursor=pointer]':
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/publications?q=Lexology+In-Depth%3A+Intellectual+Property+-+Edition+15
+            - 'img "Lexology In-Depth: Intellectual Property - Edition 15" [ref=e230]'
+            - generic [ref=e231]:
+              - generic [ref=e232]:
+                - generic [ref=e233]: Publication
+                - generic [ref=e234]: Lexology
+                - time [ref=e235]: Apr 2026
+              - generic [ref=e236]: "Lexology In-Depth: Intellectual Property - Edition 15"
+              - generic [ref=e237]:
+                - text: Read more
+                - generic [aria-hidden] [ref=e238]: 
+          - link "IEL · Nov 2025 IEL’S Guide to Workplace Investigations" [ref=e239] [cursor=pointer]:
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/publications?q=IEL%E2%80%99S+Guide+to+Workplace+Investigations
+            - generic [ref=e241]:
+              - generic [ref=e242]: IEL · Nov 2025
+              - text: IEL’S Guide to Workplace Investigations
+          - link "Oct 2025 Timor-Leste – A Strategic Gateway for Investment" [ref=e243] [cursor=pointer]:
+            - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/publications?q=Timor-Leste+%E2%80%93+A+Strategic+Gateway+for+Investment
+            - generic [ref=e245]:
+              - generic [ref=e246]: Oct 2025
+              - text: Timor-Leste – A Strategic Gateway for Investment
+      - text:                                        Insights
+    - text: Events
+    - generic [ref=e248]:
+      - generic [ref=e249]:
+        - paragraph [ref=e250]: Recognition
+        - heading "Awards" [level=2] [ref=e251]
+        - paragraph [ref=e252]: Ranked by the directories our clients trust — year after year.
+      - generic [ref=e253]:
+        - article [ref=e254]:
+          - img "Chambers Asia-Pacific 2026 — Top Ranked" [ref=e256]
+          - paragraph [ref=e257]: Chambers Asia-Pacific · 2026 Guide
+          - paragraph [ref=e258]:
+            - generic [ref=e259]: "11"
+            - generic [ref=e260]: practice areas ranked
+          - paragraph [ref=e261]: Construction · Employment & Industrial Relations · Intellectual Property · Projects, Infrastructure & Energy · TMT · Competition & Antitrust · Corporate/M&A · Dispute Resolution · Shipping · Real Estate · Banking & Finance
+          - paragraph [ref=e262]:
+            - button "18 partners individually ranked" [ref=e263] [cursor=pointer]:
+              - generic [ref=e264]: "18"
+              - text: partners individually ranked
+              - generic [aria-hidden] [ref=e265]: 
+        - article [ref=e266]:
+          - img "Legal 500 Asia Pacific 2026 — Top Tier Firm" [ref=e268]
+          - paragraph [ref=e269]: Legal 500 Asia-Pacific · 2026 Edition
+          - paragraph [ref=e270]:
+            - generic [ref=e271]: "11"
+            - generic [ref=e272]: practice areas in Tier 1 & Tier 2
+          - paragraph [ref=e273]: "Hall of Fame: To' Puan Janet Looi (Corporate and M&A) · Charmayne Ong (Intellectual Property and TMT)"
+      - region "Firm awards · 2025–2026" [ref=e274]:
+        - generic [ref=e275]:
+          - tabpanel "2025 In-House Community" [ref=e276]:
+            - blockquote [ref=e277]: Law Firms of the Year, in six categories
+            - generic [ref=e278]: In-House Community Law Firms of the Year 2025
+          - tabpanel "2026 International Employment Lawyer":
+            - blockquote: Among the world’s strongest employment practices
+            - generic: IEL Elite 2026
+          - tabpanel "2025 Benchmark Litigation":
+            - blockquote: Labour and Employment Firm of the Year
+            - generic: Benchmark Litigation Asia-Pacific Awards 2025
+          - tabpanel "2025 Asia Business Law Journal":
+            - blockquote: One of the Best Overall Law Firms
+            - generic: Asia Business Law Journal · Malaysia Law Firm Awards 2025
+          - tabpanel "2025 Benchmark Litigation":
+            - blockquote: Tier 1 firm in four areas of litigation
+            - generic: Benchmark Litigation Asia-Pacific 2025 · Commercial and Transactions, Construction, Intellectual Property, Labour and Employment
+        - generic [ref=e279]:
+          - paragraph [ref=e280]: Firm awards · 2025–2026
+          - tablist "Choose an award" [ref=e281]:
+            - listitem [ref=e282]:
+              - tab "2025 In-House Community" [selected] [ref=e283] [cursor=pointer]:
+                - generic [ref=e284]: "2025"
+                - generic [ref=e285]: In-House Community
+            - listitem [ref=e286]:
+              - tab "2026 International Employment Lawyer" [ref=e287] [cursor=pointer]:
+                - generic [ref=e288]: "2026"
+                - generic [ref=e289]: International Employment Lawyer
+            - listitem [ref=e290]:
+              - tab "2025 Benchmark Litigation" [ref=e291] [cursor=pointer]:
+                - generic [ref=e292]: "2025"
+                - generic [ref=e293]: Benchmark Litigation
+            - listitem [ref=e294]:
+              - tab "2025 Asia Business Law Journal" [ref=e295] [cursor=pointer]:
+                - generic [ref=e296]: "2025"
+                - generic [ref=e297]: Asia Business Law Journal
+            - listitem [ref=e298]:
+              - tab "2025 Benchmark Litigation" [ref=e299] [cursor=pointer]:
+                - generic [ref=e300]: "2025"
+                - generic [ref=e301]: Benchmark Litigation
+      - region "Individually ranked, 2026" [ref=e302]:
+        - generic [ref=e303]:
+          - generic [ref=e304]:
+            - paragraph [ref=e305]: Our lawyers
+            - heading "Individually ranked, 2026" [level=3] [ref=e306]
+          - generic [ref=e307]:
+            - button "Previous lawyers" [ref=e308] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e309]: 
+            - button "More lawyers" [ref=e310] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e311]: 
+        - list [ref=e312]:
+          - listitem [ref=e313]:
+            - link "Legal 500 2026 Hall of Fame To' Puan Janet Looi Corporate and M&A" [ref=e314] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/to-puan-janet-looi
+              - generic [ref=e315]: Legal 500 2026
+              - generic [ref=e317]:
+                - generic [ref=e318]: Hall of Fame
+                - generic [ref=e319]: To' Puan Janet Looi
+                - generic [ref=e320]: Corporate and M&A
+          - listitem [ref=e321]:
+            - link "Chambers 2026 Band 2 Fariz Abdul Aziz Projects, Infrastructure & Energy" [ref=e322] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/fariz-abdul-aziz
+              - generic [ref=e323]: Chambers 2026
+              - generic [ref=e325]:
+                - generic [ref=e326]: Band 2
+                - generic [ref=e327]: Fariz Abdul Aziz
+                - generic [ref=e328]: Projects, Infrastructure & Energy
+          - listitem [ref=e329]:
+            - link "Legal 500 2026 Hall of Fame Charmayne Ong Intellectual Property & TMT" [ref=e330] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/charmayne-ong-poh-yin
+              - generic [ref=e331]: Legal 500 2026
+              - generic [ref=e333]:
+                - generic [ref=e334]: Hall of Fame
+                - generic [ref=e335]: Charmayne Ong
+                - generic [ref=e336]: Intellectual Property & TMT
+          - listitem [ref=e337]:
+            - link "Chambers 2026 Band 5 Sharon Chong Dispute Resolution" [ref=e338] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/sharon-chong-tze-ying
+              - generic [ref=e339]: Chambers 2026
+              - generic [ref=e341]:
+                - generic [ref=e342]: Band 5
+                - generic [ref=e343]: Sharon Chong
+                - generic [ref=e344]: Dispute Resolution
+          - listitem [ref=e345]:
+            - link "Chambers 2026 Ranked Jesy Ooi Real Estate" [ref=e346] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/jesy-ooi
+              - generic [ref=e347]: Chambers 2026
+              - generic [ref=e349]:
+                - generic [ref=e350]: Ranked
+                - generic [ref=e351]: Jesy Ooi
+                - generic [ref=e352]: Real Estate
+          - listitem [ref=e353]:
+            - link "Legal 500 2026 Next Generation Partner Tan Wei Xian Corporate and M&A" [ref=e354] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/tan-wei-xian
+              - generic [ref=e355]: Legal 500 2026
+              - generic [ref=e357]:
+                - generic [ref=e358]: Next Generation Partner
+                - generic [ref=e359]: Tan Wei Xian
+                - generic [ref=e360]: Corporate and M&A
+          - listitem [ref=e361]:
+            - link "Legal 500 2026 Next Generation Partner Rachel Chiah Projects and Energy" [ref=e362] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/rachel-chiah
+              - generic [ref=e363]: Legal 500 2026
+              - generic [ref=e365]:
+                - generic [ref=e366]: Next Generation Partner
+                - generic [ref=e367]: Rachel Chiah
+                - generic [ref=e368]: Projects and Energy
+          - listitem [ref=e369]:
+            - link "Legal 500 2026 Next Generation Partner Nimalan Devaraja Dispute Resolution" [ref=e370] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/nimalan-devaraja
+              - generic [ref=e371]: Legal 500 2026
+              - generic [ref=e373]:
+                - generic [ref=e374]: Next Generation Partner
+                - generic [ref=e375]: Nimalan Devaraja
+                - generic [ref=e376]: Dispute Resolution
+          - listitem [ref=e377]:
+            - link "Legal 500 2026 Next Generation Partner Tatvaruban Subramaniam Real Estate and Construction" [ref=e378] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/tatvaruban-subramaniam
+              - generic [ref=e379]: Legal 500 2026
+              - generic [ref=e381]:
+                - generic [ref=e382]: Next Generation Partner
+                - generic [ref=e383]: Tatvaruban Subramaniam
+                - generic [ref=e384]: Real Estate and Construction
+          - listitem [aria-hidden] [ref=e385]:
+            - link [ref=e386] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/to-puan-janet-looi
+              - generic [ref=e387]: Legal 500 2026
+              - generic [ref=e389]:
+                - generic [ref=e390]: Hall of Fame
+                - generic [ref=e391]: To' Puan Janet Looi
+                - generic [ref=e392]: Corporate and M&A
+          - listitem [aria-hidden] [ref=e393]:
+            - link [ref=e394] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/fariz-abdul-aziz
+              - generic [ref=e395]: Chambers 2026
+              - generic [ref=e397]:
+                - generic [ref=e398]: Band 2
+                - generic [ref=e399]: Fariz Abdul Aziz
+                - generic [ref=e400]: Projects, Infrastructure & Energy
+          - listitem [aria-hidden] [ref=e401]:
+            - link [ref=e402] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/charmayne-ong-poh-yin
+              - generic [ref=e403]: Legal 500 2026
+              - generic [ref=e405]:
+                - generic [ref=e406]: Hall of Fame
+                - generic [ref=e407]: Charmayne Ong
+                - generic [ref=e408]: Intellectual Property & TMT
+          - listitem [aria-hidden] [ref=e409]:
+            - link [ref=e410] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/sharon-chong-tze-ying
+              - generic [ref=e411]: Chambers 2026
+              - generic [ref=e413]:
+                - generic [ref=e414]: Band 5
+                - generic [ref=e415]: Sharon Chong
+                - generic [ref=e416]: Dispute Resolution
+          - listitem [aria-hidden] [ref=e417]:
+            - link [ref=e418] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/jesy-ooi
+              - generic [ref=e419]: Chambers 2026
+              - generic [ref=e421]:
+                - generic [ref=e422]: Ranked
+                - generic [ref=e423]: Jesy Ooi
+                - generic [ref=e424]: Real Estate
+          - listitem [aria-hidden] [ref=e425]:
+            - link [ref=e426] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/tan-wei-xian
+              - generic [ref=e427]: Legal 500 2026
+              - generic [ref=e429]:
+                - generic [ref=e430]: Next Generation Partner
+                - generic [ref=e431]: Tan Wei Xian
+                - generic [ref=e432]: Corporate and M&A
+          - listitem [aria-hidden] [ref=e433]:
+            - link [ref=e434] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/rachel-chiah
+              - generic [ref=e435]: Legal 500 2026
+              - generic [ref=e437]:
+                - generic [ref=e438]: Next Generation Partner
+                - generic [ref=e439]: Rachel Chiah
+                - generic [ref=e440]: Projects and Energy
+          - listitem [aria-hidden] [ref=e441]:
+            - link [ref=e442] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/nimalan-devaraja
+              - generic [ref=e443]: Legal 500 2026
+              - generic [ref=e445]:
+                - generic [ref=e446]: Next Generation Partner
+                - generic [ref=e447]: Nimalan Devaraja
+                - generic [ref=e448]: Dispute Resolution
+          - listitem [aria-hidden] [ref=e449]:
+            - link [ref=e450] [cursor=pointer]:
+              - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/people/tatvaruban-subramaniam
+              - generic [ref=e451]: Legal 500 2026
+              - generic [ref=e453]:
+                - generic [ref=e454]: Next Generation Partner
+                - generic [ref=e455]: Tatvaruban Subramaniam
+                - generic [ref=e456]: Real Estate and Construction
+  - contentinfo [ref=e457]:
+    - generic [ref=e458]:
+      - generic [ref=e459]:
+        - generic [ref=e460]: Proud to be a member of
+        - img "Lex Mundi — Bringing the best together" [ref=e461]
+      - generic [ref=e462]:
+        - generic [ref=e463]: Connect with us
+        - link "Email" [ref=e464] [cursor=pointer]:
+          - /url: mailto:skrine@lemonchiffon-porcupine-429174.hostingersite.com
+          - generic [ref=e465]: 
+        - link "LinkedIn" [ref=e466] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/skrine/
+          - generic [ref=e467]: 
+    - paragraph [ref=e468]:
+      - text: © 1963 – 2026 Skrine. All rights reserved |
+      - link "Disclaimer" [ref=e469] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/disclaimer
+      - text: "|"
+      - link "PDPA Notice" [ref=e470] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/pdpa-notice
+      - text: "|"
+      - link "Subscribe" [ref=e471] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/subscribe
+      - text: "|"
+      - link "Archive" [ref=e472] [cursor=pointer]:
+        - /url: https://lemonchiffon-porcupine-429174.hostingersite.com/insights/archive
+  - 'dialog "SCAM ALERT: Misuse of Skrine''s Name and Address" [ref=e474]':
+    - generic [ref=e475]:
+      - paragraph [ref=e476]:
+        - generic [aria-hidden] [ref=e477]: 
+        - text: SCAM ALERT
+      - 'heading "SCAM ALERT: Misuse of Skrine''s Name and Address" [level=2] [ref=e478]'
+      - generic [ref=e479]:
+        - paragraph [ref=e480]: We have been alerted to an ongoing scam where individuals are falsely claiming to be our lawyers and using our office address to solicit payments from the public.
+        - paragraph [ref=e481]: Please note that Skrine does not offer "investment recovery" or similar schemas.
+        - paragraph [ref=e482]: "We do not:"
+        - paragraph [ref=e483]: 1. Contact individuals via social media to offer recovery services
+        - paragraph [ref=e484]: 2. Request payments to individuals' accounts
+        - paragraph [ref=e485]: 3. Authorise any third party to act on our behalf
+        - paragraph [ref=e486]: Please verify any communication directly though our official channels. If you have been approached or affected, report the matter to the authorities immediately.
+    - button "Close the announcement" [active] [ref=e487] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e488]: 

@@ -82,6 +82,10 @@ patch("hero-immersive.js", [
    '  photo.style.setProperty("--img", \'url("\' + (HOME.heroImage || IMG + PHOTO) + \'")\');\n' +
    '  photo.style.setProperty("--pos", HOME.heroPos || art[1]);\n' +
    '  photo.style.setProperty("--origin", HOME.heroOrigin || ORIGIN);'],
+  // 2.21.1: the photo folder from the theme folder (window.SKRINE_THEME, inc/pretty-urls.php): LiteSpeed's
+  // CSS Combine hides the themes.css link this looked for, and the photo went to /wp-content/litespeed/css/… (404)
+  ["var BASE = (document.querySelector('link[href*=\"themes.css\"]') || {}).href;",
+   "var BASE = window.SKRINE_THEME ? window.SKRINE_THEME + \"css/themes.css\" : (document.querySelector('link[href*=\"themes.css\"]') || {}).href;"],
 ]);
 // spotlight: pages sit at the site root; photos and covers from WordPress are full addresses
 patch("spotlight-options.js", [
@@ -97,6 +101,16 @@ patch("design.js", [
   // clean addresses (/insights/alerts): the page's design file comes from WordPress (inc/pretty-urls.php)
   ['var hereFile = decodeURIComponent(location.pathname.split("/").pop() || "index.html") || "index.html";',
    'var hereFile = window.SKRINE_FILE || decodeURIComponent(location.pathname.split("/").pop() || "index.html") || "index.html";'],
+  // 2.21.1: heading-fx.js and smooth-scroll.js from the theme folder (window.SKRINE_THEME, inc/pretty-urls.php),
+  // not from this script's own address, which LiteSpeed's JS Combine/Minify moves to /wp-content/litespeed/js/
+  ["(document.currentScript && document.currentScript.src) || location.href",
+   '(window.SKRINE_THEME ? window.SKRINE_THEME + "js/" : (document.currentScript && document.currentScript.src) || location.href)'],
+]);
+
+// 2.21.1: the smooth-scroll library from the theme folder too (window.SKRINE_THEME)
+patch("smooth-scroll.js", [
+  ['var src = (document.currentScript && document.currentScript.src) || "";',
+   'var src = window.SKRINE_THEME ? window.SKRINE_THEME + "js/smooth-scroll.js" : (document.currentScript && document.currentScript.src) || "";'],
 ]);
 
 // Life at Skrine section pages (Professional Development's "Recent talks" …): a story ticked "Featured" in wp-admin
@@ -686,13 +700,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
-// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line); same as SKRINE_VERSION in src/functions.php
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.21.0
+Version: 2.21.1
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

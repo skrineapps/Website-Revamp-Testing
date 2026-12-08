@@ -701,14 +701,13 @@ in SQL except through `$wpdb->prepare()`. The remaining risk is plugins, so Clou
 4. **Security → WAF → Managed rules:** the *Cloudflare Free Managed Ruleset* is on automatically. The full *Cloudflare
    Managed Ruleset* (including WordPress rules) and the *OWASP Core Ruleset* (general SQL injection and cross-site
    scripting) need the **Pro** plan: switch both on there.
-5. **Security → WAF → Custom rules** (5 on Free):
-   - *Block XML-RPC:* `http.request.uri.path eq "/xmlrpc.php"` → Block.
-   - *Challenge logins:* `(http.request.uri.path eq "/wp-login.php") or (starts_with(http.request.uri.path, "/wp-admin/")
-     and not http.request.uri.path in {"/wp-admin/admin-ajax.php" "/wp-admin/admin-post.php"})` → Managed Challenge.
-     Visitors' forms use admin-ajax.php and admin-post.php, so those two must stay open.
-   - *SQL injection patterns (Free plan; Pro's OWASP rules do this better):*
-     `lower(url_decode(http.request.uri.query)) contains "union select" or lower(url_decode(http.request.uri.query))
-     contains "information_schema" or lower(url_decode(http.request.uri.query)) contains "sleep("` → Block.
+5. **Security → WAF → Custom rules** (5 on Free; the full step-by-step is in the "Cloudflare Setup Guide: skrine.com" doc):
+   - *Block WordPress files nobody needs:* `http.request.uri.path in {"/xmlrpc.php" "/readme.html" "/license.txt" "/wp-config.php"}` → Block.
+   - *Challenge the login page:* `http.request.uri.path eq "/wp-login.php"` → Managed Challenge. Not all of `/wp-admin/`:
+     visitors' forms use admin-ajax.php and admin-post.php.
+   - *SQL injection / XSS patterns (Free plan; Pro's OWASP rules do this better):* `(lower(url_decode(http.request.uri.query))
+     contains "union select") or (… "information_schema") or (… "sleep(") or (… "benchmark(") or (… "<script")
+     or (… "javascript:")` → Block, with `…` the same `lower(url_decode(http.request.uri.query)) contains`.
 6. **Security → WAF → Rate limiting rules** (1 on Free): `http.request.uri.path eq "/wp-login.php" and
    http.request.method eq "POST"`, more than 5 requests in 10 seconds from one IP → Block.
 7. **Security → Bots → Bot Fight Mode** on. Verified search engines are let through.
