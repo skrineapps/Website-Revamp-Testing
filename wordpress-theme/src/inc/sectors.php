@@ -38,8 +38,13 @@ function skrine_sector_fields() {
 		}
 	}
 	$disputes['has_disputes'] = array( 'Disputes side', 'checkbox', 'This sector also has a disputes side: Our Work then shows two boxes, Advisory and Disputes, each with its own work and Key Contacts' );
-	$disputes['d_title'][2]   = 'e.g. "Aviation Disputes". With an overview or Our Work below, the disputes side is also a page of its own, linked from Dispute Resolution.';
+	// $disputes['d_title'][2]   = 'e.g. "Aviation Disputes". With an overview or Our Work below, the disputes side is also a page of its own, linked from Dispute Resolution.';
+	// (2.23.0: the has_disputes and d_title help is reworded below)
 	$disputes['d_slug'][2]    = 'The end of the address, practice-area-v2.html?disputes=…  Leave empty for "<this sector>-disputes".';
+	// (2.23.0: what each one is for, in plain words; the Disputes tab also has a note, admin/sector-tools.js)
+	$disputes['has_disputes'][2] = 'This sector also has a disputes team. Our Work on the sector page then shows two boxes, Advisory and Disputes, each with its own work and Key Contacts. Fill them in on the "Disputes" tab above.';
+	$disputes['d_title'][2]      = 'e.g. "Aviation Disputes". The title of the separate disputes page (opened from Dispute Resolution).';
+	$disputes['d_img'][2]        = 'Not shown at the moment: the disputes pages use the quotes band (Accolades) instead of a photo.';
 	return array_merge(
 		array(
 			'h_page'       => array( 'This sector', 'heading', '' ),
@@ -65,7 +70,9 @@ function skrine_sectors_data( $disputes ) {
 		}
 	}
 	$sectors = array();
-	foreach ( skrine_query( 'skrine_sector' ) as $p ) {
+	// foreach ( skrine_query( 'skrine_sector' ) as $p ) {
+	// (2.23.0: the published ones, and in a preview also the one being edited, even as a draft: inc/sector-tools.php)
+	foreach ( apply_filters( 'skrine_sector_posts', skrine_query( 'skrine_sector' ) ) as $p ) {
 		$slug = $p->post_name;
 		if ( '' === $slug ) {
 			continue;

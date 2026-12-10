@@ -36,6 +36,7 @@
  * inc/deal-tools.php     Deals: practice areas from a list, sector suggestions, live preview (2.18.0)
  * inc/practice-tools.php Practice Areas: boxes with examples, Practice / Disputes tabs, Advanced settings, live preview (2.19.0)
  * inc/term-tools.php     Tags, Topics, Archive lists: no Slug box (2.20.0)
+ * inc/sector-tools.php   Sectors: boxes with examples, Sector page / Disputes tabs with a "where these show" note, Advanced settings, live preview (2.23.0)
  * inc/publication-tools.php Publications: live preview (card and pop-up), "Full publication" follows the PDF (2.18.0)
  * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
  *                        examples, live preview of the profile page
@@ -99,7 +100,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.20.0' ); // 2.20.0: Alerts: footnotes numbered by themselves when saving (no Fix button), section headings for "On this page" (clear Paragraph menu, Section heading button, On this page box with hints, Heading 1 tidied when saving, publish check); Tags and Topics: no Slug box (admin/alert-sections.js, admin/alert-footnotes.js, inc/alert-tools.php, inc/term-tools.php)
 // define( 'SKRINE_VERSION', '2.21.0' ); // 2.21.0: Cloudflare in front of the site: visitors' own addresses for the form limits, job applications and reCAPTCHA (CF-Connecting-IP, only from Cloudflare's addresses), Cloudflare's scripts allowed in the Content Security Policy, a Cloudflare status line in Skrine → Settings → Security (inc/cloudflare.php, inc/security.php)
 // define( 'SKRINE_VERSION', '2.21.1' ); // 2.21.1: the home hero photo and smooth scrolling work with LiteSpeed Cache's CSS/JS Combine and Minify: scripts find the theme folder from window.SKRINE_THEME instead of their own address (inc/pretty-urls.php, build.js patches to design.js, hero-immersive.js, smooth-scroll.js)
-define( 'SKRINE_VERSION', '2.22.0' ); // 2.22.0: Alerts: "Related documents (PDF)" field (upload or choose PDFs; listed under the text, also in the live preview); Skrine → Import: "Old site files" copies the PDFs and pictures the content linked to on www.skrine.com into the Media Library and points the links at the copies (inc/importer.php, inc/data.php, inc/alert-tools.php, admin/rows.js, js/alert-page.js, css/article.css)
+// define( 'SKRINE_VERSION', '2.22.0' ); // 2.22.0: Alerts: "Related documents (PDF)" field (upload or choose PDFs; listed under the text, also in the live preview); Skrine → Import: "Old site files" copies the PDFs and pictures the content linked to on www.skrine.com into the Media Library and points the links at the copies (inc/importer.php, inc/data.php, inc/alert-tools.php, admin/rows.js, js/alert-page.js, css/article.css)
+define( 'SKRINE_VERSION', '2.23.0' ); // 2.23.0: Sectors: the same easier edit screen as Practice Areas: boxes with examples instead of text formats (Overview, Our Work, and on the disputes side Accolades, Recognition, Matters, hide / also-show lists), Sector page / Disputes tabs, a note on the Disputes tab saying what shows in the Disputes box and what only on the separate disputes page (and whether Dispute Resolution lists it), Advanced settings folded, live preview of the sector page or its disputes page (inc/sector-tools.php, admin/sector-tools.js, inc/sectors.php, admin/news-tools.js)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -142,6 +144,7 @@ require get_template_directory() . '/inc/event-tools.php';
 require get_template_directory() . '/inc/deal-tools.php';        // Deals: practice areas from a list, live preview (2.18.0)
 require get_template_directory() . '/inc/practice-tools.php';    // Practice Areas: boxes with examples, tabs, preview (2.19.0)
 require get_template_directory() . '/inc/term-tools.php';        // Tags, Topics, Archive lists: no Slug box (2.20.0)
+require get_template_directory() . '/inc/sector-tools.php';      // Sectors: boxes with examples, tabs, preview (2.23.0)
 require get_template_directory() . '/inc/publication-tools.php'; // Publications: live preview, "Full publication" ticked by itself (2.18.0)
 require get_template_directory() . '/inc/publish-checks.php';    // "Before you publish" checklist and length guides on the edit screens
 require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)

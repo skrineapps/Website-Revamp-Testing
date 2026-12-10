@@ -525,6 +525,16 @@ a "Part of: …" line showing the sentence it belongs to.
 - **Before you publish:** no Overview, no Key Contacts, empty Our Work, a disputes side with nothing on it, or (on
   Dispute Resolution) an empty Areas of Dispute list. **Show** opens the right tab.
 
+## Sectors: an easier edit screen (2.23.0, `inc/sector-tools.php`, `admin/sector-tools.js`)
+
+The Sector screen now works like Practice Areas (2.19.0):
+
+- **Boxes instead of text rules.** Overview has one box per paragraph; Our Work has a box for each area of work with "+ Add point" (no more `## ` lines). On the Disputes tab, Accolades, Recognition, Matters and the hide / also-show lists get boxes too. Each has "See an example" and "Edit as plain text". What is saved is the same text as before, so the pages read it the same way. An area of work with no points stays a label over the areas after it, as before.
+- **Two tabs:** "Sector page" and, once "Disputes side" is ticked, "Disputes".
+- **A note at the top of the Disputes tab** says what shows where: Our Work and Key Contacts go in the red Disputes box on the sector page; everything else (title, Accolades, Overview, Recognition, Selected Matters, Insights) only on the separate disputes page. It also says whether that page exists (it needs an Overview or Our Work) and whether Dispute Resolution → Areas of Dispute lists it (if not, nothing links to it, with a link to Practice Areas).
+- **Advanced settings, folded:** page address, Disputes photo (not shown at the moment: the disputes pages use the quotes band), the "note when empty" lines, profile-heading words and how Insights are picked.
+- **Preview on the site:** the sector page, or its disputes page, with what is on the screen (unsaved), desktop or phone. A draft sector can be previewed once saved.
+
 ## Alerts: "On this page" sections and automatic footnote numbers (2.20.0)
 
 `admin/alert-sections.js`, `admin/alert-footnotes.js`, `admin/alert-footnotes-mce.js`, end of `inc/alert-tools.php`.

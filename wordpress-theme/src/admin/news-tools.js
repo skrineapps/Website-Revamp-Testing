@@ -14,7 +14,9 @@
   // (2.18.0: and Deals, SKRINE_DEAL_TOOLS (inc/deal-tools.php), and Publications, SKRINE_PUB_TOOLS (inc/publication-tools.php))
   // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS;
   // (2.19.0: and Practice Areas, SKRINE_PRACTICE_TOOLS (inc/practice-tools.php))
-  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS || window.SKRINE_PRACTICE_TOOLS;
+  // var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS || window.SKRINE_PRACTICE_TOOLS;
+  // (2.23.0: and Sectors, SKRINE_SECTOR_TOOLS (inc/sector-tools.php))
+  var CFG = window.SKRINE_NEWS_TOOLS || window.SKRINE_EVENT_TOOLS || window.SKRINE_JOB_TOOLS || window.SKRINE_PERSON_TOOLS || window.SKRINE_DEAL_TOOLS || window.SKRINE_PUB_TOOLS || window.SKRINE_PRACTICE_TOOLS || window.SKRINE_SECTOR_TOOLS;
   if (!CFG) return;
 
   /* ---------- the story on the edit screen ---------- */

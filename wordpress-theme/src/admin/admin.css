@@ -266,3 +266,14 @@ table.skrine-fields:not(.skpa-show-adv) tr.skpa-adv { display: none !important; 
 #skrine_alert_outline .ska-bold { margin: 0; }
 #skrine_alert_outline .ska-bold li { margin: 0 0 6px; }
 #skrine_alert_outline .ska-bold span { font-weight: 600; }
+
+/* Sectors edit screen (2.23.0, admin/sector-tools.js): the note at the top of the Disputes tab */
+.sksc-note-row td { padding: 12px 0 4px !important; }
+.sksc-note { max-width: 760px; padding: 10px 14px; border: 1px solid #c3c4c7; border-left: 4px solid #c32030; border-radius: 4px; background: #fff; }
+.sksc-note p { margin: 0 0 6px; }
+.sksc-note ul { margin: 0 0 8px 18px; list-style: disc; }
+.sksc-note li { margin: 0 0 4px; }
+.sksc-note-status { margin: 0 !important; padding: 6px 10px; border-radius: 3px; background: #f0f0f1; }
+.sksc-note-status.is-on { background: #edfaef; }
+.sksc-note-status.is-warn { background: #fcf9e8; }
+.sksc-pv-note { margin: 6px 0; }
