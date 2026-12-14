@@ -48,6 +48,21 @@ fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(SRC, OUT);
 copyDir(path.join(ND, "css"), path.join(OUT, "css"));
 copyDir(path.join(ND, "js"), path.join(OUT, "js"));
+// 2.24.1: ":nth-child(2 of .ht-word)" (the hero's words, counted without the value lines between them) is written
+// with sibling selectors instead: LiteSpeed's CSS Minify turns "2 of" into "2of", the browser then drops the rule
+// and "Fortitude." lost its grey. Same meaning, same (zero) weight inside :where().
+{
+  const OF = { 1: ".ht-word:not(.ht-word ~ .ht-word)", 2: ".ht-word ~ .ht-word:not(.ht-word ~ .ht-word ~ .ht-word)", 3: ".ht-word ~ .ht-word ~ .ht-word" };
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(OUT, "css")).filter((x) => x.endsWith(".css"))) {
+    const file = path.join(OUT, "css", f);
+    const src = fs.readFileSync(file, "utf8");
+    const out = src.replace(/:nth-child\(([123]) of \.ht-word\)/g, (m, k) => (n++, OF[k]));
+    if (out !== src) fs.writeFileSync(file, out);
+    if (/\bof \./.test(out.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"[^"]*"|'[^']*'/g, ""))) throw new Error(f + ': an ":nth-child(… of …)" selector LiteSpeed Minify would break');
+  }
+  if (n < 6) throw new Error("hero word selectors: only " + n + " rewritten (expected 6)");
+}
 // the Common questions are in the mock-up only (2.14.1): the drafts file stays out of the theme
 fs.rmSync(path.join(OUT, "js/practice-faq.js"), { force: true });
 copyDir(path.join(ND, "images"), path.join(OUT, "images"));
@@ -111,6 +126,13 @@ patch("design.js", [
 patch("smooth-scroll.js", [
   ['var src = (document.currentScript && document.currentScript.src) || "";',
    'var src = window.SKRINE_THEME ? window.SKRINE_THEME + "js/smooth-scroll.js" : (document.currentScript && document.currentScript.src) || "";'],
+]);
+
+// 2.24.0: Cases & Transactions showcase: its pills link to pages at the site root (not next to the script, which
+// sits in the theme folder or, with LiteSpeed's JS Combine, in /wp-content/litespeed/js/)
+patch("deals-showcase.js", [
+  ['var BASE = me ? me.replace(/js\\/[^\\/]*$/, "") : "new%20design/";', '// var BASE = me ? me.replace(/js\\/[^\\/]*$/, "") : "new%20design/";\n  var BASE = "";'],
+  // a deal's pills from wp-admin (Deals → "Practice areas and sectors"): { type: "practice" | "disputes" | "sector", slug, title }
 ]);
 
 // Life at Skrine section pages (Professional Development's "Recent talks" …): a story ticked "Featured" in wp-admin
@@ -269,6 +291,8 @@ const contentImages = new Set();
 function buildPage(file, slug, isHome) {
   let html = read(file);
   if (isHome) html = html.replace(/new%20design\//g, "");
+  // 2.24.0: an old description kept as a comment (contact.html) is neither the page's description nor left in <head>
+  html = html.replace(/[ \t]*<!--\s*<meta name="description"[^>]*>\s*-->\r?\n?/g, "");
   const decode = (t) => t.replace(/&amp;/g, "&").replace(/&rsquo;/g, "’").replace(/&#39;/g, "'").replace(/&quot;/g, '"').trim();
   pageMeta[slug] = [decode((html.match(/<title>([\s\S]*?)<\/title>/) || [, ""])[1]), decode((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1])];
   const open = html.search(/<main\b/);
@@ -278,9 +302,14 @@ function buildPage(file, slug, isHome) {
   inner = inner.replace(/(href|src)="\.\.\/index\.html/g, '$1="index.html');
 
   if (isHome) {
+    // 2.24.0: the design keeps old wording as HTML comments; they never reach WordPress (toBlocks drops them too),
+    // and the editable spots below must not find the commented-out copies
+    inner = inner.replace(/<!--[\s\S]*?-->/g, "");
     // In the Spotlight is drawn by js/spotlight-options.js from the latest Alerts and Publications
     const live = [
-      ["deals", /(<div class="deals-board reveal" id="dealsBoard">)([\s\S]*?)(<\/div>\s*<div class="section-cta)/, "[skrine_deals]"],
+      // ["deals", /(<div class="deals-board reveal" id="dealsBoard">)([\s\S]*?)(<\/div>\s*<div class="section-cta)/, "[skrine_deals]"],
+      // 2.24.0: the redesigned showcase (the old board stays in index.html as a comment)
+      ["deals", /(<div class="dx reveal" id="dealsX">)([\s\S]*?)(<\/div>\s*(?:<!--[\s\S]*?-->\s*)?<div class="section-cta)/, "[skrine_deals]"],
     ];
     for (const [name, re, code] of live) {
       const m = inner.match(re);
@@ -314,6 +343,8 @@ function buildPage(file, slug, isHome) {
   }
   if (slug === "contact") {
     // Contact Us: Appearance → Customize → Contact Us (inc/contact-settings.php); the form's boxes and the map stay as designed
+    // 2.24.0: sections kept in the design as comments (Patent Enquiries) are not read as departments
+    inner = inner.replace(/<!--[\s\S]*?-->/g, "");
     const ed = contactEditable(inner, read(path.join(ND, "js/contact.js")));
     inner = ed.html;
     write("content/contact-defaults.json", JSON.stringify(ed.defaults, null, 1) + "\n");
@@ -547,7 +578,16 @@ const news = W.SKRINE_NEWS.map((n) => {
 const homeJs = read(path.join(ND, "js/home.js"));
 const dealsSrc = homeJs.slice(homeJs.indexOf("[", homeJs.indexOf("var DEALS")), homeJs.indexOf("\n  ];", homeJs.indexOf("var DEALS")) + 4);
 const DEALS = vm.runInNewContext("(" + dealsSrc + ")");
-const listRows = [...read(path.join(ROOT, "index.html")).matchAll(/<span class="dl-client">([^<]*)<\/span><span class="dl-sector">([^<]*)<\/span>/g)];
+// const listRows = [...read(path.join(ROOT, "index.html")).matchAll(/<span class="dl-client">([^<]*)<\/span><span class="dl-sector">([^<]*)<\/span>/g)];
+// 2.24.0: the showcase's list (number, figure, client); no sector label in it any more
+const listRows = [...read(path.join(ROOT, "index.html")).replace(/<!--[\s\S]*?-->/g, "").matchAll(/<span class="dx-tab-client">([^<]*)<\/span>/g)].map((m) => [m[0], m[1], ""]);
+// each deal's pills (practice areas, disputes pages, sectors), from the TAGS list in js/deals-showcase.js
+const dsJs = read(path.join(ND, "js/deals-showcase.js"));
+const DEAL_TAGS = vm.runInNewContext("(" + dsJs.slice(dsJs.indexOf("{", dsJs.indexOf("var TAGS")), dsJs.indexOf("};", dsJs.indexOf("var TAGS")) + 1) + ")");
+const dealTags = (headline) => {
+  const k = Object.keys(DEAL_TAGS).find((x) => String(headline).includes(x));
+  return k ? DEAL_TAGS[k].map((t) => (t[0] === "practice" ? "area" : t[0]) + ":" + t[1]).join("\n") : "";
+};
 const ent = (s) => s.replace(/&amp;/g, "&");
 const MON = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
 const deals = DEALS.map((d, i) => {
@@ -559,7 +599,7 @@ const deals = DEALS.map((d, i) => {
     image: img(d.img.replace(/^new%20design\//, "")),
     meta: {
       sector: d.sector, value_label: d.valueLabel || "", figure: d.num, unit: d.unit, figure_label: d.label,
-      practice: d.practice || "", team: String(d.team || "").split(/\s*·\s*/).filter(Boolean).join("\n"),
+      practice: d.practice || "", areas: dealTags(d.headline), team: String(d.team || "").split(/\s*·\s*/).filter(Boolean).join("\n"),
       date: dm ? `${dm[3]}-${MON[dm[2]]}-${dm[1].padStart(2, "0")}` : "", date_text: dm ? "" : d.date,
       client: listRows[i] ? ent(listRows[i][1]) : "", list_sector: listRows[i] ? ent(listRows[i][2]) : "",
     },
@@ -721,13 +761,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
-// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview); same as SKRINE_VERSION in src/functions.php
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview) → 2.23.1 (profiles: the whole bio) → 2.24.0 (the mock-up changes: hero, Global Reach, deals showcase and pills, sectors link, Careers and Contact wording) → 2.24.1 (hero word colours with LiteSpeed CSS Minify) → 2.24.2 (smooth scrolling over the ranked carousel) → 2.24.3 (carousels ignore the pointer while the page glides); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.23.0
+Version: 2.24.3
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

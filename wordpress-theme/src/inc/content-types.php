@@ -229,6 +229,8 @@ function skrine_fields( $type ) {
 			'unit'         => array( 'Figure unit', 'text', 'e.g. "bn", "m", "tcf", "jurisdictions".' ),
 			'figure_label' => array( 'Figure caption', 'text', 'The line under the figure, e.g. "sought in civil recovery suits in Malaysia".' ),
 			'practice'     => array( 'Practice area(s)', 'text', 'Under "Practice area" on the card. Several: separate with " · ", e.g. "Mergers & Acquisitions · Intellectual Property".' ),
+			// 2.24.0: the pills at the top of the card, each linking to its page
+			'areas'        => array( 'Practice areas and sectors (pills)', 'picks', 'Choose from the list; choose again to add more. They show as pills at the top of the card (practice areas in red, sectors in grey), each linking to its page. Leave empty to use the ones the design gives this deal, if any.', skrine_area_choices(), null, null, array( 'area' => 'Practice areas', 'disputes' => 'Disputes pages', 'sector' => 'Sectors' ) ),
 			'team'         => array( 'Lawyers', 'people', 'The Skrine lawyers on the matter, in the order to show them.' ),
 			'client'       => array( 'Client (list)', 'text', 'Short name in the list beside the card, e.g. "TotalEnergies" or "AME Elite × UEM Sunrise".' ),
 			// 'list_sector'  => array( 'Sector (list)', 'text', 'Short label in the list, e.g. "Oil & Gas".' ),

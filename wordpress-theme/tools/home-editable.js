@@ -65,10 +65,14 @@ module.exports = function homeEditable(inner, heroJs) {
   /* ---------- global network ---------- */
   spot("network_eyebrow", /(<div class="network-copy reveal">\s*<p class="eyebrow">)([^<]*)(<\/p>)/);
   spot("network_title", /(<h2 class="section-title section-title--left">)([^<]*)(<\/h2>)/);
+  // 2.24.0: the paragraph under the heading ("For six decades…"), before the Lex Mundi logo (the first network-body)
+  spot("network_intro", /(<p class="network-body">)([\s\S]*?)(<\/p>)/, true);
   spot("network_lead", /(<p class="network-lead">)([\s\S]*?)(<\/p>)/, true);
-  spot("network_body", /(<p class="network-body">)([\s\S]*?)(<\/p>)/, true);
+  // spot("network_body", /(<p class="network-body">)([\s\S]*?)(<\/p>)/, true);
+  // (2.24.0: the second network-body, under the Lex Mundi logo; the first is network_intro by now)
+  spot("network_body", /(<p class="network-body">)(?!\[skrine_home_text)([\s\S]*?)(<\/p>)/, true);
   spot("assoc_eyebrow", /(<p class="nwa-eyebrow">)([^<]*)(<\/p>)/);
-  spot("assoc_intro", /(<p class="nwa-intro">)([\s\S]*?)(<\/p>)/, true);
+  // spot("assoc_intro", /(<p class="nwa-intro">)([\s\S]*?)(<\/p>)/, true);   (2.24.0: removed from the design)
   const card = region(/(<div class="nwa-card">)([\s\S]*?<span class="nwa-bar" aria-hidden="true"><\/span>)(\s*<\/div>)/, "\n[skrine_home_memberships]", "memberships").replace(/<!--[\s\S]*?-->/g, "");
   const tabs = all(card, /<span class="nwa-abbr">([^<]*)<\/span><span class="nwa-cat">([^<]*)<\/span>/g);
   const panels = all(card, /<h3 class="nwa-name">([^<]*)<\/h3>\s*(?:<p class="nwa-what">([\s\S]*?)<\/p>)?\s*(?:<p class="nwa-why">([\s\S]*?)<\/p>)?/g);
@@ -80,7 +84,7 @@ module.exports = function homeEditable(inner, heroJs) {
   /* ---------- cases & transactions (the deals list itself is [skrine_deals], set up by build.js) ---------- */
   spot("deals_eyebrow", /(id="deals"[\s\S]*?<p class="eyebrow">)([^<]*)(<\/p>)/);
   spot("deals_title", /(id="deals"[\s\S]*?<h2 class="section-title">)([^<]*)(<\/h2>)/);
-  spot("deals_deck", /(id="deals"[\s\S]*?<p class="section-deck">)([^<]*)(<\/p>)/);
+  // spot("deals_deck", /(id="deals"[\s\S]*?<p class="section-deck">)([^<]*)(<\/p>)/);   (2.24.0: removed from the design)
   link("deals_cta", /(\[skrine_deals\][\s\S]*?<div class="section-cta reveal">\s*)<a href="([^"]*)" class="btn btn--outline">([^<]*?)\s*<i class="fa-solid fa-arrow-right"><\/i><\/a>/, "btn btn--outline");
 
   /* ---------- in the spotlight (its cards come from the latest Alerts and Publications) ---------- */

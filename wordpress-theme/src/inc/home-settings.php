@@ -58,14 +58,17 @@ function skrine_home_fields() {
 		// global network
 		array( 'network_eyebrow', 'skrine_home_network', 'Small label', 'text', '' ),
 		array( 'network_title', 'skrine_home_network', 'Heading', 'text', '' ),
+		// 2.24.0: the paragraph under the heading, above the Lex Mundi logo
+		array( 'network_intro', 'skrine_home_network', 'Paragraph under the heading', 'html', 'You may use <strong>bold</strong> and links.' ),
 		array( 'network_lead', 'skrine_home_network', 'Write-up beside the Lex Mundi logo', 'html', 'You may use <strong>bold</strong> and links.' ),
-		array( 'network_body', 'skrine_home_network', 'Paragraph under it', 'html', '' ),
+		// array( 'network_body', 'skrine_home_network', 'Paragraph under it', 'html', '' ),
+		array( 'network_body', 'skrine_home_network', 'Paragraph under the Lex Mundi logo', 'html', '' ),
 		array( 'assoc_eyebrow', 'skrine_home_network', 'Memberships: small label', 'text', '' ),
-		array( 'assoc_intro', 'skrine_home_network', 'Memberships: introduction', 'html', '' ),
+		// array( 'assoc_intro', 'skrine_home_network', 'Memberships: introduction', 'html', '' ),   (2.24.0: removed from the design)
 		// cases & transactions
 		array( 'deals_eyebrow', 'skrine_home_deals', 'Small label', 'text', '' ),
 		array( 'deals_title', 'skrine_home_deals', 'Heading', 'text', '' ),
-		array( 'deals_deck', 'skrine_home_deals', 'Line under the heading', 'text', '' ),
+		// array( 'deals_deck', 'skrine_home_deals', 'Line under the heading', 'text', '' ),   (2.24.0: removed from the design)
 		array( 'deals_cta', 'skrine_home_deals', 'Button under the list', 'link', '' ),
 		// spotlight
 		array( 'spotlight_eyebrow', 'skrine_home_spotlight', 'Small label', 'text', '' ),

@@ -280,7 +280,9 @@
     var SP = window.SkrineProfile;
     var ov = section("overview", "Overview", "About " + (SP ? SP.givenName(P.name) : P.name));
     ov.classList.add("pf-overview");
-    (SP ? SP.shortOverview(P.overview) : P.overview).forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
+    // (SP ? SP.shortOverview(P.overview) : P.overview).forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
+    // the whole bio: the first paragraph large (pf-lede), the rest in body text
+    P.overview.forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
 
     // panel memberships (arbitration centres, disciplinary boards…) move out of Credentials
     // into their own container under the write-up (css/profile.css .pf-panels)

@@ -1630,6 +1630,13 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+/* while the page glides, the card carousels ignore the pointer: otherwise each card under a still pointer starts and
+   stops its hover lift / shadow / photo zoom as it passes, and the carousel pauses and restarts, which made the
+   scroll catch over them (Practice area Selected Matters and Insights, profiles, home "Individually ranked").
+   They react again as soon as scrolling stops. */
+.lenis.lenis-scrolling .cv2-car-track,
+.lenis.lenis-scrolling .pf-car-track,
+.lenis.lenis-scrolling .rs { pointer-events: none; }
 
 /* phones / tablets: the hero badges can land on the red of the artwork, where the dark
    Chambers rosette disappears; each sits on a small frosted white tile instead.

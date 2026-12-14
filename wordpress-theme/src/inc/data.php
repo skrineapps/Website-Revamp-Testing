@@ -662,7 +662,27 @@ function skrine_deal_item( $p ) {
 		'img'        => skrine_thumb( $p->ID, 'full' ),
 		'client'     => skrine_meta( $p->ID, 'client' ),
 		'short'      => skrine_meta( $p->ID, 'list_sector' ),
+		'tags'       => skrine_deal_tags( skrine_meta( $p->ID, 'areas' ) ),
 	);
+}
+
+/* 2.24.0: a deal's pills ("area:<slug>" lines, Deals → "Practice areas and sectors") for js/deals-showcase.js:
+   [ { type: practice | disputes | sector, slug, title } ]; only ones that still have a page */
+function skrine_deal_tags( $raw ) {
+	$refs = function_exists( 'skrine_area_refs' ) ? skrine_area_refs() : array();
+	$out  = array();
+	foreach ( skrine_lines( (string) $raw ) as $k ) {
+		if ( ! isset( $refs[ $k ] ) ) {
+			continue;
+		}
+		$type  = strtok( $k, ':' );
+		$out[] = array(
+			'type'  => 'area' === $type ? 'practice' : $type,
+			'slug'  => substr( $k, strlen( $type ) + 1 ),
+			'title' => $refs[ $k ][0],
+		);
+	}
+	return $out;
 }
 
 /* built once per content version (cleared when anything is edited) */

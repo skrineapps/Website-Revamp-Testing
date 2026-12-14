@@ -132,7 +132,9 @@ module.exports = function careersEditable(inner) {
     const t = D.texts;
     t[k + "_name"] = name;
     t[k + "_tag"] = text((main.match(/<span class="brush-tag">([\s\S]*?)<\/span>/) || [])[1]);
-    t[k + "_text"] = text((main.match(/<\/h3>\s*<p>([\s\S]*?)<\/p>/) || [])[1]);
+    // t[k + "_text"] = text((main.match(/<\/h3>\s*<p>([\s\S]*?)<\/p>/) || [])[1]);
+    // 2.24.0: old wording may be kept as a comment between the heading and the paragraph
+    t[k + "_text"] = text((main.match(/<\/h3>\s*(?:<!--[\s\S]*?-->\s*)*<p>([\s\S]*?)<\/p>/) || [])[1]);
     t[k + "_note"] = text((main.match(/<p class="cr-route-note">([\s\S]*?)<\/p>/) || [])[1]);
     const btn = main.match(/<a class="btn btn--solid" href="([^"]*)">([\s\S]*?)<\/a>/);
     t[k + "_btn"] = { label: btn ? text(btn[2]) : "", url: btn ? unent(btn[1]) : "" };

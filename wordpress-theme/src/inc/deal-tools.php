@@ -63,6 +63,7 @@ function skrine_deal_preview_list() {
 		'img'        => $thumb ? skrine_abs_url( (string) wp_get_attachment_image_url( $thumb, 'full' ) ) : '',
 		'client'     => $m( 'client' ),
 		'short'      => $m( 'list_sector' ),
+		'tags'       => skrine_deal_tags( isset( $meta['areas'] ) ? sanitize_textarea_field( (string) $meta['areas'] ) : '' ),
 	);
 	$list = array( $item );
 	foreach ( skrine_query( 'skrine_deal' ) as $p ) {
@@ -95,7 +96,9 @@ add_action( 'template_redirect', function () {
 	add_action( 'wp_footer', function () {
 		echo '<div style="position:fixed;left:16px;bottom:16px;z-index:999;padding:6px 14px;border-radius:20px;background:#2a2a2a;color:#fff;font:700 12px/1.6 Karla,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.2)">Preview · not published</div>';
 		// go to the Cases & Transactions box and hold it on this deal (as when the mouse is over it)
-		echo '<script>window.addEventListener("load", function () { var b = document.getElementById("dealsBoard"); if (!b) return;'
+		// echo '<script>window.addEventListener("load", function () { var b = document.getElementById("dealsBoard"); if (!b) return;'
+		// 2.24.0: the redesigned showcase (#dealsX)
+		echo '<script>window.addEventListener("load", function () { var b = document.getElementById("dealsX") || document.getElementById("dealsBoard"); if (!b) return;'
 			. ' b.dispatchEvent(new Event("mouseenter")); b.dispatchEvent(new Event("focusin"));'
 			. ' window.scrollTo(0, Math.max(0, b.getBoundingClientRect().top + window.pageYOffset - 90));'
 			. ' Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function (n) { n.classList.add("is-visible", "in"); }); });</script>';
