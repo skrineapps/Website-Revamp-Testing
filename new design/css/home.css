@@ -287,6 +287,34 @@
 .deals-board.is-paused .deal-list button::before { animation-play-state: paused; }
 @keyframes dlTime { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* a lighter touch, so the board speaks the same language as the rest of the page (laptop and up):
+   - the seven deals sit together in one soft panel, like the Memberships & Affiliations card,
+     with hairlines between them, instead of seven separate floating boxes
+   - the rows share the panel's height evenly, so the list lines up with the feature card
+   - the feature card takes the same 20px corners and the thin red top edge the
+     Legal Updates card uses; the dark chosen row, photos and timing line stay as they were */
+/* (switched off: the mock-up now uses the redesigned showcase in deals-showcase.css)
+@media (min-width: 1025px) {
+  .deal-feature { border-radius: 20px; border-top: 3px solid var(--red); }
+  .deal-list {
+    gap: 0;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #cecbcc;
+    background: linear-gradient(160deg, #f5f6f5 0%, #ecedec 100%);
+    box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.35);
+  }
+  .deal-list li { flex: 1 1 0; display: flex; }
+  .deal-list button { height: 100%; align-content: center; border: 0; border-radius: 14px; background: transparent; }
+  .deal-list li + li button { box-shadow: inset 0 1px 0 rgba(31, 32, 35, 0.08); }
+  .deal-list button:hover { background: rgba(255, 255, 255, 0.75); transform: none; }
+  .deal-list li:has(button[aria-selected="true"]) + li button { box-shadow: none; }
+  .deal-list li + li button[aria-selected="true"],
+  .deal-list button[aria-selected="true"] { box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.6); }
+  .dl-sector { background: rgba(255, 255, 255, 0.9); border-color: rgba(31, 32, 35, 0.08); }
+}
+*/
+
 /* ---------- Global Network ---------- */
 .network-wrap {
   position: relative;
@@ -341,6 +369,10 @@
 }
 
 .network-body { font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+/* even spacing down the network column: the paragraphs sit ~30px from the title rule and the
+   Lex Mundi lockup, the same gap the lockup and affiliations already use */
+.network-copy .section-title + .network-body { margin-top: 28px; }
+.nw-member + .network-body { margin-top: 30px; }
 
 /* ---------- Regional desks: cards that drive the globe ---------- */
 .network-desks { margin-top: 30px; }
@@ -460,7 +492,8 @@
    the chosen name. Right: its write-up, the short name large and faint behind.
    It moves to the next name on its own every few seconds. */
 .nw-assoc { position: relative; z-index: 1; margin-top: 30px; }
-.nwa-head { margin-bottom: 14px; }
+/* .nwa-head { margin-bottom: 14px; } */
+.nwa-head { margin-bottom: 20px; }   /* intro sentence removed: a little more room between the label and the card */
 .nwa-eyebrow {
   display: flex;
   align-items: center;

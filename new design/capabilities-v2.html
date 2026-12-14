@@ -88,6 +88,28 @@
     <!-- Tiles are rendered from js/practice-data-v2.js (new structure from the write-ups document); clicking one opens its preview panel in place -->
     <div class="pa-grid" id="paGridV2" role="list"></div>
     <noscript><p class="page-intro">Please enable JavaScript to view the practice areas.</p></noscript>
+
+    <!-- A way across to Sectors without going back up to the Services menu.
+         The sector pills are filled from js/practice-data-v2.js (SKRINE_CAPABILITIES_V2.sectors). -->
+    <!-- (the larger band with every sector, switched off: replaced by the one line below)
+    <aside class="pa-cross" aria-labelledby="paCrossTitle">
+      <div class="pa-cross-copy">
+        <p class="pa-cross-eyebrow">Sectors</p>
+        <h2 class="pa-cross-title" id="paCrossTitle">Prefer to start with your industry?</h2>
+        <p class="pa-cross-text">See how our teams come together for the sectors we serve, from aviation and data centres to life sciences and maritime.</p>
+        <a class="btn btn--solid pa-cross-btn" href="sectors-v2.html">View all sectors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <ul class="pa-cross-list" id="paCrossList" aria-label="Sectors"></ul>
+    </aside>
+    -->
+    <!-- <p class="pa-cross-line">Prefer to start with your industry? <a href="sectors-v2.html">Explore our Sectors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p> -->
+    <!-- same layout as the "Six decades on, our principles remain." close on Our Story -->
+    <section class="pa-next" aria-label="Sectors">
+      <h2>Prefer to start with your industry?</h2>
+      <div class="pa-next-actions">
+        <a class="btn btn--solid" href="sectors-v2.html">Explore our sectors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </main>
 
   <!-- review aid (hidden: Layout 3 chosen as the Practice Areas page). To bring the switch back, remove this comment wrapper.
@@ -131,5 +153,21 @@
   <script src="js/people-data.js"></script>
   <script src="js/practice-data-v2.js"></script>
   <script src="js/capabilities-v2.js"></script>
+  <script>
+    /* the sector pills in the "Prefer to start with your industry?" band */
+    (function () {
+      var list = document.getElementById("paCrossList");
+      var data = window.SKRINE_CAPABILITIES_V2;
+      if (!list || !data || !data.sectors) return;
+      data.sectors.forEach(function (s) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "sector-v2.html?sector=" + encodeURIComponent(s.slug);
+        a.textContent = s.title;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    })();
+  </script>
 </body>
 </html>

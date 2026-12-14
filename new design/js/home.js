@@ -110,6 +110,9 @@
     }
   ];
 
+  // shared with js/deals-showcase.js (the redesigned Cases & Transactions in the mock-up)
+  window.SKRINE_DEALS_LIST = DEALS;
+
   var board = document.getElementById("dealsBoard");
   if (board) {
     var feature = document.getElementById("dealFeature");

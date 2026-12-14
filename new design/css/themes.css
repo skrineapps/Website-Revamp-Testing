@@ -172,6 +172,7 @@
 .themed .hero-eyebrow { color: var(--grey-700); }
 .themed .hero-eyebrow span { background: var(--rule); }
 .themed .ht-word:nth-child(2) { color: var(--muted-word); }
+.themed .ht-word:where(:nth-child(2 of .ht-word)) { color: var(--muted-word); }  /* counting the words only (value lines sit between them) */
 .themed .hero-sub { color: var(--ink-soft); }
 .themed .awards {
   --foil-1: var(--grey-300);
@@ -516,6 +517,7 @@ html.skin-2 {
 /* the three words: the active one is full ink and underlined in red brush */
 .imm .ht-word { color: rgba(var(--dark-rgb), 0.28); cursor: pointer; text-shadow: none; transition: color 0.5s; }
 .imm .ht-word:nth-child(2) { color: rgba(var(--dark-rgb), 0.28); }
+.imm .ht-word:where(:nth-child(2 of .ht-word)) { color: rgba(var(--dark-rgb), 0.28); }
 .imm .ht-word.is-on { color: var(--ink); }
 .imm .ht-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .imm .ht-swatch { display: none; }
@@ -532,6 +534,7 @@ html.skin-2 {
 /* after the third value: the finished look, Ingenuity on the red band */
 .imm .v9-done .ht-word { color: var(--ink); }
 .imm .v9-done .ht-word:nth-child(2) { color: var(--muted-word); }
+.imm .v9-done .ht-word:where(:nth-child(2 of .ht-word)) { color: var(--muted-word); }
 .imm .v9-done .ht-word--swatch { margin-top: 0.08em; padding: 0.04em 0.28em 0.1em 0.2em; margin-left: -0.2em; }
 .imm .v9-done .ht-swatch { display: block; transform: scaleX(0); animation: swatchIn 0.75s cubic-bezier(0.7, 0, 0.2, 1) 0.15s forwards; }
 .imm .v9-done .ht-text { color: var(--white); transition: color 0.3s ease 0.55s; }
@@ -546,6 +549,58 @@ html.skin-2 {
   transition: opacity 0.4s;
 }
 .imm .hero-sub.is-swapping { opacity: 0; }
+/* while the values play, the tagline steps aside (each value's line is under its own word) */
+.imm .hero-sub.is-hidden { opacity: 0; min-height: 0; height: 0; margin-top: 0; overflow: hidden; }
+
+/* each value's line, under its own word: opens while the word is on; a red side bar, no quotation marks */
+.imm .v9-line { display: grid; grid-template-rows: 0fr; opacity: 0; margin: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.4s, margin 0.5s var(--ease); }
+.imm .v9-line > span {
+  overflow: hidden; display: flex; align-items: flex-start; gap: 12px; max-width: 28em;
+  font: italic 400 clamp(15px, 1.25vw, 19px) / 1.5 var(--font-display); letter-spacing: 0;
+  color: var(--ink-soft); text-shadow: 0 1px 10px rgba(var(--canvas-rgb), 0.6);
+}
+/* .imm .v9-line > span::before { content: ""; flex: none; width: 26px; height: 2px; margin-top: 0.78em; background: var(--red); } */
+/* red side bar down the left of the line (pull-quote style), in place of the short red rule */
+.imm .v9-line > span { min-height: 0; border-left: 3px solid var(--red); padding-left: 16px; }
+/* the line is clipped so it can fold open/shut; italic letters lean past their box, so give the
+   last letter's slant room (otherwise the end of "still" was shaved off) */
+.imm .v9-line > span { padding-right: 0.4em; }
+.imm .v9-line.is-on { grid-template-rows: 1fr; opacity: 1; margin: 8px 0 16px; }
+.imm .v9-done .v9-line { grid-template-rows: 0fr; opacity: 0; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .imm .v9-line { transition: none; } }
+
+/* landing, before the first scroll: the three words clear and settled (Fortitude in grey, as in the
+   finished look), no value line; the first scroll brings Wisdom forward with its line */
+.imm .v9-intro .ht-word,
+.imm .v9-intro .ht-word:hover { color: var(--ink); filter: none; transform: none; }
+.imm .v9-intro .ht-word:where(:nth-child(2 of .ht-word)) { color: var(--muted-word); }
+
+/* last value -> red block, as one movement instead of everything at once:
+   0.0s  Ingenuity's line folds away while the tagline's space opens in the same spot (no jump)
+   0.3s  Wisdom and Fortitude come into focus; the red block sweeps in behind Ingenuity
+   0.7s  Ingenuity turns white on the block
+   0.8s  "Six decades on, our principles remain" fades up into the space already made */
+.imm .hero-sub {
+  max-height: 8em;
+  min-height: 0;   /* was 3.4em, room for the two-line quotes that used to sit here; one line now, so no jump */
+  transition: opacity 0.6s ease 0.8s, transform 0.6s var(--ease) 0.8s,
+              max-height 0.5s var(--ease), min-height 0.5s var(--ease), margin-top 0.5s var(--ease);
+}
+.imm .hero-sub.is-hidden {
+  height: auto; max-height: 0; transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s,
+              max-height 0.5s var(--ease), min-height 0.5s var(--ease), margin-top 0.5s var(--ease);
+}
+/* laptop scroll: the page-load fade-up animation would pin the tagline's opacity, so let the transition drive it */
+.imm .v9-scroll .hero-sub { animation: none; opacity: 1; }
+.imm .v9-scroll .hero-sub.is-hidden { opacity: 0; }
+.imm .v9-done .v9-line { transition: grid-template-rows 0.5s var(--ease), opacity 0.25s, margin 0.5s var(--ease); }
+.imm .v9-done .ht-word { transition: color 0.6s ease 0.3s, filter 0.6s var(--ease) 0.3s, transform 0.5s var(--ease), padding 0.5s var(--ease), margin 0.5s var(--ease); }
+html.imm .v9-done .ht-swatch { animation-delay: 0.3s; }
+html.imm .v9-done .ht-text { transition: color 0.3s ease 0.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .imm .hero-sub, .imm .hero-sub.is-hidden, .imm .v9-done .ht-word { transition: none; transform: none; }
+}
 .imm .v9-from { display: block; margin-top: 6px; font: 700 11px var(--font-body); font-style: normal; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); text-shadow: none; }
 
 .imm .hero .btn--outline { border-color: var(--red); color: var(--red); background: rgba(var(--canvas-rgb), 0.6); }

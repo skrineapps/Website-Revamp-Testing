@@ -12,6 +12,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="new%20design/css/style.css">
   <link rel="stylesheet" href="new%20design/css/home.css">
+  <link rel="stylesheet" href="new%20design/css/deals-showcase.css">
   <link rel="stylesheet" href="new%20design/css/spotlight-options.css">
   <link rel="stylesheet" href="new%20design/css/themes.css">
   <link rel="stylesheet" href="new%20design/css/announcement.css">
@@ -119,11 +120,14 @@
       <div class="network-wrap">
         <div class="network-copy reveal">
           <p class="eyebrow">Global Network</p>
-          <h2 class="section-title section-title--left">Local expertise, global reach</h2>
+          <!-- <h2 class="section-title section-title--left">Local expertise, global reach</h2> -->
+          <h2 class="section-title section-title--left">Our Global Reach</h2>
+          <p class="network-body">For six decades we have built on relationships and continue to collaborate closely with top firms across the globe ensuring that we work with the best teams to suit your needs.</p>
           <!-- Lex Mundi membership leads the section: logo + sentence as one lockup -->
           <div class="nw-member">
             <img src="new%20design/images/lexmundi.svg" alt="Lex Mundi — Bringing the best together" class="nw-member-logo">
-            <p class="network-lead">Skrine is the exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.</p>
+            <!-- <p class="network-lead">Skrine is the exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.</p> -->
+            <p class="network-lead">Skrine is also an exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.</p>
           </div>
 
           <!-- statistics switched off (commented out, not deleted)
@@ -141,7 +145,7 @@
           <div class="nw-assoc" id="nwAssoc">
             <div class="nwa-head">
               <p class="nwa-eyebrow">Memberships &amp; Affiliations</p>
-              <p class="nwa-intro">Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.</p>
+              <!-- <p class="nwa-intro">Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.</p> -->
             </div>
 
             <div class="nwa-card">
@@ -230,11 +234,56 @@
       <header class="section-head reveal">
         <p class="eyebrow">News</p>
         <h2 class="section-title">Cases &amp; Transactions</h2>
-        <p class="section-deck">Landmark mandates shaping Malaysia's industries.</p>
+        <!-- <p class="section-deck">Landmark mandates shaping Malaysia's industries.</p> -->
       </header>
 
+      <!-- Redesigned showcase (filled by js/deals-showcase.js from the same deal list; the first deal
+           is written out so it shows without JavaScript). The previous board is kept below, commented out. -->
+      <div class="dx reveal" id="dealsX">
+        <article class="dx-card" aria-live="polite">
+          <div class="dx-media">
+            <div class="dx-photo" aria-hidden="true" style="background-image: url(&quot;new%20design/images/practice/fraud-and-asset-recovery.jpg&quot;)"></div>
+            <div class="dx-media-foot">
+              <p class="dx-count"><b class="dx-count-now">01</b><span class="dx-count-all"> / 07</span></p>
+              <div class="dx-nav">
+                <button type="button" class="dx-prev" aria-label="Previous transaction"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="dx-next" aria-label="Next transaction"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="dx-body">
+            <!-- practice areas (red) and sectors (grey) this deal involves, each linking to its page (filled by deals-showcase.js) -->
+            <div class="dx-tags">
+              <a class="dx-tag dx-tag--practice" href="new%20design/practice-area-v2.html?area=fraud-and-asset-recovery"><span class="dx-tag-kind">Practice</span><span class="dx-tag-name">Fraud and Asset Recovery</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="dx-tag dx-tag--practice" href="new%20design/practice-area-v2.html?disputes=tax-and-revenue-disputes"><span class="dx-tag-kind">Practice</span><span class="dx-tag-name">Tax and Revenue Disputes</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <p class="dx-meta"><span class="dx-sector">Tax · Dispute Resolution</span><time class="dx-date" hidden></time></p>
+            <p class="dx-value-label">Claim value</p>
+            <p class="dx-figure"><span class="dx-num">RM1</span><span class="dx-unit">bn</span></p>
+            <p class="dx-figure-label">sought in civil recovery suits in Malaysia</p>
+            <h3 class="dx-headline">Skrine leads Denmark's tax authority in civil suits to recover approximately RM1 billion</h3>
+            <p class="dx-summary">Skrine acts for the Customs and Tax Administration of the Kingdom of Denmark in a fraud claim against multiple foreign and local defendants using Labuan entities. The fraud is part of a complex worldwide fraudulent scheme involving entities and persons in the UK, US and Dubai.</p>
+            <dl class="dx-facts">
+              <div class="dx-fact-practice"><dt>Practice area</dt><dd class="dx-practice">Fraud and Asset Recovery</dd></div>
+              <div><dt>Lawyers</dt><dd class="dx-team">Preetha Pillai · Vijay Raj · Kailash Kalaiarasu</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <ol class="dx-tabs" role="tablist" aria-label="Choose a transaction">
+          <li><button type="button" role="tab" aria-selected="true"><span class="dx-tab-num">01</span><span class="dx-tab-fig">RM1bn</span><span class="dx-tab-client">Customs and Tax Authority of Denmark</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">02</span><span class="dx-tab-fig">US$833m</span><span class="dx-tab-client">EnQuest PLC</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">03</span><span class="dx-tab-fig">RM4.0bn</span><span class="dx-tab-client">AME Elite × UEM Sunrise</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">04</span><span class="dx-tab-fig">US$2.325bn</span><span class="dx-tab-client">AirTrunk</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">05</span><span class="dx-tab-fig">US$1.08bn</span><span class="dx-tab-client">Thermo Fisher</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">06</span><span class="dx-tab-fig">US$3.0bn</span><span class="dx-tab-client">SiTime × Renesas</span></button></li>
+          <li><button type="button" role="tab" aria-selected="false"><span class="dx-tab-num">07</span><span class="dx-tab-fig">US$643m</span><span class="dx-tab-client">Carlsberg × Sapporo</span></button></li>
+        </ol>
+      </div>
+
+      <!-- previous board (replaced by the showcase above)
       <div class="deals-board reveal" id="dealsBoard">
-        <!-- Filled from the deal list below; the first deal is shown without JavaScript -->
+        [Filled from the deal list below; the first deal is shown without JavaScript]
         <article class="deal-feature" id="dealFeature" aria-live="polite">
           <div class="deal-feature-art" aria-hidden="true" style="background-image: url(&quot;new%20design/images/practice/fraud-and-asset-recovery.jpg&quot;)"></div>
           <div class="deal-feature-content">
@@ -261,6 +310,7 @@
           <li><button type="button" role="tab" aria-selected="false" data-deal="6"><span class="dl-figure">US$643m</span><span class="dl-client">Carlsberg × Sapporo</span><span class="dl-sector">M&amp;A</span></button></li>
         </ol>
       </div>
+      -->
 
       <div class="section-cta reveal">
         <a href="new%20design/alerts.html?topic=Transaction%20News" class="btn btn--outline">All Transaction News <i class="fa-solid fa-arrow-right"></i></a>
@@ -504,6 +554,7 @@
   <script src="new%20design/js/news-data.js"></script>
   <script src="new%20design/js/globe-land.js"></script>
   <script src="new%20design/js/home.js"></script>
+  <script src="new%20design/js/deals-showcase.js"></script>
   <script src="new%20design/js/hero-immersive.js"></script>
   <script src="new%20design/js/announcement.js"></script>
 </body>
