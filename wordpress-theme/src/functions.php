@@ -106,7 +106,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.24.0' ); // 2.24.0: the mock-up changes: hero value lines, Global Reach wording, Cases & Transactions showcase with practice/sector pills, Practice Areas → Sectors link, Careers and Contact wording
 // define( 'SKRINE_VERSION', '2.24.1' ); // 2.24.1: the hero grey "Fortitude." survives LiteSpeed CSS Minify
 // define( 'SKRINE_VERSION', '2.24.2' ); // 2.24.2: smooth scrolling no longer sticks with the pointer over a sideways carousel
-define( 'SKRINE_VERSION', '2.24.3' ); // 2.24.3: card carousels ignore the pointer while the page glides (no catch over Selected Matters / Insights)
+// define( 'SKRINE_VERSION', '2.24.3' ); // 2.24.3: card carousels ignore the pointer while the page glides (no catch over Selected Matters / Insights)
+define( 'SKRINE_VERSION', '2.24.4' ); // 2.24.4: alerts: source links shown as links, not headings in On this page; Outlook safelinks point at the real page
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

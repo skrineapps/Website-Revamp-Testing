@@ -140,6 +140,10 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ar-body strong { color: var(--ink); }
 .ar-body a { color: var(--red); text-decoration: underline; text-decoration-color: rgba(195, 32, 48, 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
 .ar-body a:hover { text-decoration-color: var(--red); }
+/* source links listed at the end of some alerts (headings on the old site; js/article-common.js) */
+.ar-body p.ar-source { margin: 0 0 0.6em; padding-left: 22px; position: relative; font-size: 14.5px; line-height: 1.55; text-align: left; -webkit-hyphens: none; hyphens: none; }
+.ar-body p.ar-source::before { content: "\f35d"; position: absolute; left: 0; top: 0.2em; font: 900 11px "Font Awesome 6 Free"; color: var(--grey-500); }
+.ar-body p.ar-source + p:not(.ar-source) { margin-top: 1.4em; }
 .ar-body ul, .ar-body ol { margin: 0 0 1.3em; padding: 0; }
 .ar-body ul > li, .ar-body ol > li { position: relative; padding-left: 30px; margin-bottom: 0.6em; }
 .ar-body ul > li::before { content: ""; position: absolute; left: 6px; top: 0.75em; width: 8px; height: 8px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
