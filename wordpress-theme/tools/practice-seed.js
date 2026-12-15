@@ -16,6 +16,9 @@ module.exports = function practiceSeed(ND) {
   const W = {};
   vm.runInNewContext(fs.readFileSync(path.join(ND, "js/practice-data-v2.js"), "utf8") + fs.readFileSync(path.join(ND, "js/practice-recognition.js"), "utf8"), { window: W });
   const D = W.SKRINE_CAPABILITIES_V2, REC = W.SKRINE_PRACTICE_RECOGNITION || {};
+  // (2.25.0) the Dec 2026 directory testimonials, by practice / sector slug (js/testimonials-data.js)
+  vm.runInNewContext(fs.readFileSync(path.join(ND, "js/testimonials-data.js"), "utf8"), { window: W });
+  const TP = (W.SKRINE_TESTIMONIALS || {}).practices || {};
   // (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
   // // Common questions: the drafts in js/practice-faq.js, imported switched off (faq_show) until a lawyer checks them
   // const FW = {};
@@ -52,7 +55,8 @@ module.exports = function practiceSeed(ND) {
   const quotes = (list) => (list || []).map((q) => q.quote + "\n— " + q.source).join("\n\n");
   const lines = (a) => (a || []).join("\n");
   const reSrc = (re) => (re ? re.source : "");
-  const LIT_QUOTES = quotes((REC["litigation-and-arbitration"] || {}).quotes);
+  // const LIT_QUOTES = quotes((REC["litigation-and-arbitration"] || {}).quotes);
+  const LIT_QUOTES = TP["dispute-resolution"] ? quotes(TP["dispute-resolution"]) : quotes((REC["litigation-and-arbitration"] || {}).quotes);
 
   const seeds = D.practices.map((p, i) => {
     const key = REC_KEY[p.slug];
@@ -64,7 +68,8 @@ module.exports = function practiceSeed(ND) {
       contacts: lines(p.contacts),
       contacts_note: p.contactsNote || "",
       groups: sections(workGroups(p.groups || [])),
-      quotes: quotes(key && REC[key] ? REC[key].quotes : []),
+      // quotes: quotes(key && REC[key] ? REC[key].quotes : []),
+      quotes: TP[p.slug] ? quotes(TP[p.slug]) : quotes(key && REC[key] ? REC[key].quotes : []),
       recognition: lines(recItems(p.groups || [], key).map(rankingLine)),
       matters: lines(p.matters),
       matters_mode: p.matters && p.matters.length ? "own" : "auto",
@@ -152,6 +157,8 @@ module.exports = function practiceSeed(ND) {
     const meta = {
       img: S.img || "", intro: lines(S.intro), contacts: lines(S.contacts), groups: sections(S.groups || []),
       related_add: "", related_hide: "", has_disputes: "",
+      // (2.25.0) the sector's directory testimonials (the quotes band under its photo)
+      quotes: quotes(TP[S.slug]),
     };
     const X = S.disputes && D.disputes[S.disputes];
     if (X) {

@@ -128,6 +128,8 @@
       body.classList.remove("is-leaving");
       countUp(q(".dx-num"), d.num);
       requestAnimationFrame(function () { card.classList.add("is-playing"); });
+      // the new story may change the rows' height: put the lid on its row again once it has settled
+      if (window.SkrineDealsPlaceLid) { requestAnimationFrame(window.SkrineDealsPlaceLid); setTimeout(window.SkrineDealsPlaceLid, 450); }
     }, reduce ? 0 : 280);
     tabs.forEach(function (t, k) {
       t.setAttribute("aria-selected", String(k === i));
@@ -157,6 +159,16 @@
   }
   moveLid(false);
   window.addEventListener("resize", function () { moveLid(false); });
+  // the rows share the card's height, so they grow or shrink when the next deal's story is longer or shorter
+  // (it comes in a moment after the lid set off): the lid follows its row whenever the rows change size,
+  // gliding there, instead of stopping halfway between two rows
+  function placeLid() {
+    var li = tabs[current].parentNode;
+    lid.style.setProperty("--lid-y", li.offsetTop + "px");
+    lid.style.setProperty("--lid-h", li.offsetHeight + "px");
+  }
+  window.SkrineDealsPlaceLid = placeLid;
+  if (window.ResizeObserver) new ResizeObserver(placeLid).observe(list);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveLid(false); });
 
   // tablet / phone: the ribbon scrolls; keep the chosen deal in sight (sideways only)

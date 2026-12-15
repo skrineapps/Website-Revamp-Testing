@@ -108,7 +108,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.24.2' ); // 2.24.2: smooth scrolling no longer sticks with the pointer over a sideways carousel
 // define( 'SKRINE_VERSION', '2.24.3' ); // 2.24.3: card carousels ignore the pointer while the page glides (no catch over Selected Matters / Insights)
 // define( 'SKRINE_VERSION', '2.24.4' ); // 2.24.4: alerts: source links shown as links, not headings in On this page; Outlook safelinks point at the real page
-define( 'SKRINE_VERSION', '2.24.5' ); // 2.24.5: profiles: the bio justified
+// define( 'SKRINE_VERSION', '2.24.5' ); // 2.24.5: profiles: the bio justified
+// define( 'SKRINE_VERSION', '2.24.6' ); // 2.24.6: practice areas: Recognition as dark honour cards instead of laurel badges
+// define( 'SKRINE_VERSION', '2.24.7' ); // 2.24.7: deals highlight stays on its row; Recognition cards all one layout
+// define( 'SKRINE_VERSION', '2.25.0' ); // 2.25.0: the Dec 2026 directory testimonials (lawyers, practice areas, sectors; Import → Testimonials)
+define( 'SKRINE_VERSION', '2.25.1' ); // 2.25.1: sector with testimonials: photo and quotes as one blended panel
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

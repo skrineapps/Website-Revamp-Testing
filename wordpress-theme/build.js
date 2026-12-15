@@ -240,6 +240,8 @@ function shellFor(html, slug) {
   if (hf !== 2) throw new Error("header or footer not found in " + slug);
   // home links -> site root
   s = s.replace(/href="(\.\.\/)?index\.html(#[^"]*)?"/g, (m, up, hash) => `href="${HOME}${hash || ""}"`);
+  // (2.25.0) the testimonials file is the mock-up's stand-in for the Client quotes / Accolades fields: not on WordPress
+  s = s.replace(/[ \t]*<script src="js\/testimonials-data\.js"><\/script>\r?\n?/g, "");
   // static assets -> theme folder
   s = s.replace(/(href|src|srcset)="(css|js|images)\//g, `$1="${T}/$2/`);
   s = s.replace(/url\((&quot;|'|")?(images\/)/g, (m, q) => `url(${q || ""}${T}/images/`);
@@ -607,6 +609,9 @@ const deals = DEALS.map((d, i) => {
 });
 // people: the directory (js/people-data.js) plus full profiles for partners and consultants (js/profiles-data.js)
 vm.runInNewContext(read(path.join(ND, "js/profiles-data.js")), { window: W });
+// (2.25.0) the Dec 2026 directory testimonials replace a lawyer's older quotes (js/testimonials-data.js)
+vm.runInNewContext(read(path.join(ND, "js/testimonials-data.js")), { window: W });
+const TESTI_PEOPLE = (W.SKRINE_TESTIMONIALS || {}).people || {};
 const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const profileSlug = (n) => String(n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const sectionsText = (list, h, items) => (list || []).map((s) => (s[h] ? "## " + s[h] + "\n" : "") + (s[items] || []).join("\n")).join("\n\n");
@@ -625,7 +630,8 @@ for (const group of Object.keys(GROUP_LABEL)) {
       credentials: sectionsText(pr.credentials, "heading", "items"),
       talks: sectionsText(pr.talks, "heading", "items"),
       rankings: (pr.rankings || []).join("\n"),
-      quotes: (pr.quotes || []).map((q) => q.quote + (q.source ? "\n— " + q.source : "")).join("\n\n"),
+      // quotes: (pr.quotes || []).map((q) => q.quote + (q.source ? "\n— " + q.source : "")).join("\n\n"),
+      quotes: (TESTI_PEOPLE[profileSlug(p.name)] || pr.quotes || []).map((q) => q.quote + (q.source ? "\n— " + q.source : "")).join("\n\n"),
     });
     people.push({
       // (the profile's spelling of the name when there is one, e.g. "Dato’" with a curly apostrophe)
@@ -689,6 +695,23 @@ write("seed/life.json", JSON.stringify(life));
 const PR = practiceSeed(ND);
 write("seed/practices.json", JSON.stringify(PR.seeds));
 write("seed/sectors.json", JSON.stringify(PR.sectorSeeds));   // Sectors in wp-admin (inc/sectors.php)
+// (2.25.0) Skrine → Import → Testimonials: the Dec 2026 directory testimonials put into lawyers, practice
+// areas (and their disputes pages) and sectors that were imported before, replacing their older quotes
+{
+  const TPR = (W.SKRINE_TESTIMONIALS || {}).practices || {};
+  const pick = (type, r, keys) => {
+    const meta = {};
+    keys.forEach((k) => { if (r.meta && typeof r.meta[k] === "string") meta[k] = r.meta[k]; });
+    return Object.keys(meta).length ? { type, key: r.key, meta } : null;
+  };
+  const testi = [].concat(
+    people.filter((r) => TESTI_PEOPLE[r.key.replace(/^[a-z]+-/, "")] || Object.keys(TESTI_PEOPLE).some((k) => r.key.endsWith("-" + k))).map((r) => pick("skrine_person", r, ["quotes"])),
+    PR.seeds.filter((r) => TPR[r.slug] || r.meta.kind === "dispute-area" || r.meta.d_quotes).map((r) => pick("skrine_practice", r, ["quotes", "d_quotes"])),
+    PR.sectorSeeds.filter((r) => TPR[r.slug] || r.meta.d_quotes).map((r) => pick("skrine_sector", r, ["quotes", "d_quotes"]))
+  ).filter(Boolean);
+  write("seed/testimonials.json", JSON.stringify(testi));
+  console.log("testimonials: " + testi.length + " posts to update");
+}
 
 // the Archive: its sections (COVID-19, Legal Insights) and every article with its text (inc/archive.php)
 {
@@ -761,13 +784,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
-// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview) → 2.23.1 (profiles: the whole bio) → 2.24.0 (the mock-up changes: hero, Global Reach, deals showcase and pills, sectors link, Careers and Contact wording) → 2.24.1 (hero word colours with LiteSpeed CSS Minify) → 2.24.2 (smooth scrolling over the ranked carousel) → 2.24.3 (carousels ignore the pointer while the page glides) → 2.24.4 (alerts: source links out of On this page, safelinks unwrapped) → 2.24.5 (profiles: the bio justified); same as SKRINE_VERSION in src/functions.php
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview) → 2.23.1 (profiles: the whole bio) → 2.24.0 (the mock-up changes: hero, Global Reach, deals showcase and pills, sectors link, Careers and Contact wording) → 2.24.1 (hero word colours with LiteSpeed CSS Minify) → 2.24.2 (smooth scrolling over the ranked carousel) → 2.24.3 (carousels ignore the pointer while the page glides) → 2.24.4 (alerts: source links out of On this page, safelinks unwrapped) → 2.24.5 (profiles: the bio justified) → 2.24.6 (practice areas: Recognition cards) → 2.24.7 (deals: highlight stays on its row; Recognition cards all one layout) → 2.25.0 (the Dec 2026 directory testimonials: lawyers, practice areas, sectors; Import → Testimonials) → 2.25.1 (sector with testimonials: photo and quotes as one blended panel); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.24.5
+Version: 2.25.1
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

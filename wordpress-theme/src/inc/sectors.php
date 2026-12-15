@@ -50,6 +50,8 @@ function skrine_sector_fields() {
 			'h_page'       => array( 'This sector', 'heading', '' ),
 			'img'          => array( 'Header image', 'file', 'The photo at the top of the sector\'s page (and on the Sectors page). Landscape, at least 2000 × 900 px, JPG under 500 KB.' ),
 			'intro'        => array( 'Overview', 'lines', 'One paragraph per line.' ),
+			// 2.25.0: the sector's directory testimonials, in the quotes band under the photo
+			'quotes'       => array( 'Accolades', 'quotes', 'The quotes band under the photo. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Leave empty for no band.' ),
 			'contacts'     => array( 'Key Contacts', 'people', 'With a disputes side, these show in the Advisory box; the disputes contacts are set below.' ),
 			'groups'       => array( 'Our Work', 'sections', 'With a heading: "## Heading" then one point per line (a heading with nothing under it is a label over the rows after it). Without one: one row per line. Leave a blank line between groups. With a disputes side, this is the Advisory box.' ),
 			'h_related'    => array( 'Related Practice Areas', 'heading', 'Up to four practice areas, picked automatically (the ones sharing the most Key Contacts). Choose any to always show (they come first) or never show.' ),
@@ -81,6 +83,7 @@ function skrine_sectors_data( $disputes ) {
 			'slug'        => $slug,
 			'title'       => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
 			'intro'       => skrine_lines( skrine_meta( $p->ID, 'intro' ) ),
+			'quotes'      => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
 			'groups'      => skrine_practice_groups( skrine_meta( $p->ID, 'groups' ) ),
 			'contacts'    => skrine_lines( skrine_meta( $p->ID, 'contacts' ) ),
 			'img'         => (string) skrine_meta( $p->ID, 'img' ),

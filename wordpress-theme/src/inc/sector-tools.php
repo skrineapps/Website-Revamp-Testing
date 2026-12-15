@@ -31,6 +31,10 @@ function skrine_sector_field_ui() {
 	}
 	$out['intro']['help']        = 'The text at the top of the sector\'s page. One box per paragraph (Enter starts the next one).';
 	$out['intro']['placeholder'] = 'A paragraph about the sector…';
+	// 2.25.0: the sector's directory testimonials
+	if ( isset( $out['quotes'] ) ) {
+		$out['quotes']['help'] = 'Directory testimonials, in the quotes band under the sector\'s photo (all of them show, one after another). Leave it empty for no band.';
+	}
 	$out['intro']['example'] = array(
 		'Skrine advises airlines, lessors, financiers and airport operators on the full range of aviation matters.',
 		'Our team works with our corporate, finance and regulatory practices so clients have one point of contact.',

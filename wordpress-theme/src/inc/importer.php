@@ -303,6 +303,8 @@ function skrine_import_steps() {
 		'jobs'         => array( 'Jobs', 20 ),
 		'practices'    => array( 'Practice Areas', 10 ),
 		'sectors'      => array( 'Sectors', 10 ),
+		// 2.25.0: the Dec 2026 directory testimonials into lawyers, practice areas and sectors imported before (once)
+		'testimonials' => array( 'Testimonials (Dec 2026)', 25 ),
 		'archive'      => array( 'Archive', 25 ),
 		'life'         => array( 'Life at Skrine stories', 10 ),
 		// 2.22.0: PDFs and pictures still on www.skrine.com → Media Library, links pointed at the copies
@@ -360,6 +362,24 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 		$list = skrine_seed( 'media' );
 		for ( $i = $offset; $i < $end; $i++ ) {
 			skrine_media_id( $list[ $i ] );
+		}
+	} elseif ( $step === 'testimonials' ) {
+		// once only: after that the Client quotes / Accolades fields are the editors' own
+		if ( ! get_option( 'skrine_testimonials_2026_12' ) ) {
+			$list = skrine_seed( 'testimonials' );
+			for ( $i = $offset; $i < $end; $i++ ) {
+				$r  = $list[ $i ];
+				$id = skrine_seeded_post( $r['type'], $r['type'] . ':' . $r['key'] );
+				if ( ! $id ) {
+					continue;   // not imported yet: the People / Practice Areas / Sectors step brings it in with these quotes
+				}
+				foreach ( (array) $r['meta'] as $k => $v ) {
+					update_post_meta( $id, '_sk_' . $k, wp_slash( $v ) );
+				}
+			}
+			if ( $end >= $total ) {
+				update_option( 'skrine_testimonials_2026_12', 1 );
+			}
 		}
 	} elseif ( $step === 'old_files' ) {
 		$list = skrine_seed( 'old_files' );

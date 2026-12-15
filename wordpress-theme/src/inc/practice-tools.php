@@ -70,7 +70,8 @@ function skrine_practice_field_ui() {
 		),
 		'quotes'         => array(
 			'kind'     => 'quotes',
-			'help'     => 'The quotes band at the top of the page (up to two are shown). Leave it empty for no band.',
+			// 'help'     => 'The quotes band at the top of the page (up to two are shown). Leave it empty for no band.',
+			'help'     => 'The quotes band at the top of the page (all of them show, one after another). Leave it empty for no band.',
 			'add'      => 'Add quote',
 			'quotePh'  => 'The quote, without quotation marks',
 			'sourcePh' => 'Who said it, e.g. Chambers Asia-Pacific 2026',
@@ -107,7 +108,8 @@ function skrine_practice_field_ui() {
 	$out['d_intro']['help']   = 'The text at the top of the disputes page. One box per paragraph.';
 	$out['d_groups']['help']  = 'The kinds of disputes the team handles. Each group is a heading with its points under it.';
 	$out['d_groups']['headPh'] = 'Kind of dispute, e.g. Banking Litigation (leave empty for points with no heading)';
-	$out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (up to two are shown).';
+	// $out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (up to two are shown).';
+	$out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (all of them show, one after another).';
 	return $out;
 }
 

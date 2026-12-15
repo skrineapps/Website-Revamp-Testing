@@ -29,7 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ---------- the fields (see skrine_fields() in inc/content-types.php) ---------- */
 function skrine_practice_fields() {
 	$matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
-	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
+	// $quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
+	// (2.25.0: every quote shows; the band steps through them)
+	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. All of them show, one after another. Leave empty for no band.';
 	// the types each field applies to (6th entry; the edit screen shows a field only for its types)
 	$all   = array( 'practice', 'disputes-only', 'hub', 'dispute-area' );
 	$pages = array( 'practice', 'disputes-only', 'dispute-area' );   // not the Dispute Resolution hub

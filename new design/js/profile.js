@@ -112,6 +112,9 @@
   /* ---------- which profile ---------- */
   var slug = new URLSearchParams(location.search).get("p") || "";
   var P = PROFILES[slug];
+  // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only; on WordPress: the Client quotes field)
+  var TQ = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.people[slug];
+  if (P && TQ) P.quotes = TQ;
   var navItems = [];
 
   // keys: which profiles to list (all but `exclude` when not given)

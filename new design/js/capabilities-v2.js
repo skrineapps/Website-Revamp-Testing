@@ -157,7 +157,8 @@
   };
   var NO_PHOTO = document.documentElement.classList.contains("pa-nophoto");
   function quoteBand(quotes) {
-    quotes = quotes.slice(0, 2);   // at most two quotes
+    // quotes = quotes.slice(0, 2);   // at most two quotes
+    // (Dec 2026: every testimonial in the compilation shows; the band steps through them)
     var hero = el("section", "pa-qband cv2-qband reveal");
     hero.setAttribute("aria-label", "What the directories say");
     var inner = el("div", "pa-qband-inner");
@@ -207,6 +208,10 @@
     // WordPress: the page's own accolades (Practice Areas → Accolades, or a disputes page's); none = no band
     // if (!isDisputes && Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     if (Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
+    // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only)
+    var TP = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices;
+    var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
+    if (tq && tq.length) return quoteBand(tq);
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
@@ -263,7 +268,38 @@
     head.appendChild(h);
     sec.appendChild(head);
 
-    // each ranking as an award badge: a laurel wreath round the band / tier, the directory below
+    // each ranking as a dark "honour" card, in the look of the home page's Awards: the band / tier large in a
+    // metallic finish (or the directory, when no band is given), the directory and year above, the area below
+    if (items.length) {
+      var cards = el("ul", "cv2-rk-grid");
+      // design options for review (mock-up): ?rk=light | stats | ribbon | red  (no ?rk: the dark cards)
+      var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      if (rkStyle) cards.classList.add("cv2-rk-grid--" + rkStyle);
+      items.forEach(function (r) {
+        var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
+        var dir = ym ? ym[1] : r.dir, year = ym ? ym[2] : "";
+        var li = el("li", "cv2-rk" + (r.tier ? "" : " is-plain"));
+        li.appendChild(el("span", "cv2-rk-glow"));
+        li.lastChild.setAttribute("aria-hidden", "true");
+        var top = el("p", "cv2-rk-top");
+        // top.appendChild(el("span", "cv2-rk-label", r.tier ? dir : "Ranked in"));
+        // every card the same: the directory small at the top, the band / tier (or "Ranked") large, the area under
+        top.appendChild(el("span", "cv2-rk-label", dir));
+        if (year) top.appendChild(el("span", "cv2-rk-year", year));
+        li.appendChild(top);
+        // (a non-breaking hyphen: "Chambers Asia-Pacific" doesn't split at "Asia-")
+        // li.appendChild(el("strong", "cv2-rk-big", (r.tier || dir).replace(/-/g, "‑")));
+        li.appendChild(el("strong", "cv2-rk-big", (r.tier || "Ranked").replace(/-/g, "‑")));
+        // if (r.area) li.appendChild(el("span", "cv2-rk-area", r.area));
+        // no area given (directory-only rankings): the practice's own name, so every card has the same three lines
+        var area = r.area || (page.title || page.name || "");
+        if (area) li.appendChild(el("span", "cv2-rk-area", area));
+        cards.appendChild(li);
+      });
+      sec.appendChild(cards);
+      return show(sec);
+    }
+    // (before: each ranking as an award badge, a laurel wreath round the band / tier, the directory below)
     if (items.length) {
       var badges = el("ul", "cv2-rec-badges");
       items.forEach(function (r) {
@@ -1744,7 +1780,27 @@
     } else {
       document.title = S.title + " | Skrine";
       heading(sdetail, [["Services", "capabilities-v2.html"], ["Sectors", "sectors-v2.html"]], S.title);
-      sdetail.appendChild(bannerFor(S.img));
+      // sdetail.appendChild(bannerFor(S.img));
+      // (Dec 2026) the sector's directory testimonials, when it has any, in the quotes band under the photo
+      // (WordPress: the sector's Accolades field; mock-up: js/testimonials-data.js)
+      var SQ = Array.isArray(S.quotes) ? S.quotes
+        : (window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices[S.slug]) || [];
+      // if (SQ.length) sdetail.appendChild(quoteBand(SQ));
+      // with quotes: one panel, the photo a faded backdrop behind the quote (no separate photo block)
+      if (SQ.length) {
+        var SB = quoteBand(SQ);
+        SB.classList.add("pa-qband--photo");
+        var sph = el("div", "pa-qband-photo");
+        sph.setAttribute("aria-hidden", "true");
+        var spi = el("img");
+        spi.src = imgSrc(S.img);
+        spi.alt = "";
+        sph.appendChild(spi);
+        SB.insertBefore(sph, SB.firstChild);
+        sdetail.appendChild(SB);
+      } else {
+        sdetail.appendChild(bannerFor(S.img));
+      }
       // a sector with a disputes side (its own disputes write-up, or only separate disputes
       // lawyers: "disputesContacts"): the practice area template, overview full width, Our Work
       // split into Advisory (with this sector's Key Contacts) and Disputes (its contacts, a way
