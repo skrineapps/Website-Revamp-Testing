@@ -37,6 +37,7 @@
     ["News & Events", "news-events.html", "The latest news from Skrine, and upcoming events our lawyers are speaking at.", "insights news events press"],
     ["Upcoming events", "news-events.html#upcoming", "Events and talks Skrine lawyers are speaking at.", "seminar webinar talk conference"],
     ["Our Story", "our-story.html", "Founded on 1 May 1963, Skrine is guided by one belief: integrity is the cornerstone of the practice of law.", "about history founded 1963 values integrity firm"],
+    ["Awards", "awards.html", "Skrine's awards and rankings: Chambers Asia-Pacific, Legal 500 Asia Pacific, IFLR1000, asialaw, Who's Who Legal, Benchmark Litigation and GAR 100.", "awards rankings recognition chambers legal 500 iflr1000 asialaw benchmark gar who's who"],
     ["Careers", "careers.html", "Life at Skrine, and how to join us as a lawyer, pupil, attachment student or member of our office team.", "jobs vacancies join us pupillage chambering internship attachment recruitment hiring work"],
     ["Professional Development", "professional-development.html", "Skrine's Professional Development programme: at least two legal talks a month, CPD accredited by the Bar Council Malaysia.", "training cpd learning talks"],
     ["Social Responsibility", "social-responsibility.html", "Skrine for the Greater Good: our social responsibility initiatives, from Skrine x Project ID to the Pertiwi Soup Kitchen.", "csr pro bono community charity volunteering"],

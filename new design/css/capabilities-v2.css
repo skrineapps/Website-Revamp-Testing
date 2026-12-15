@@ -806,6 +806,27 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .cv2-rk-area { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
 @media (prefers-reduced-motion: reduce) { .cv2-rk, .cv2-rk::after { transition: none; } .cv2-rk:hover { transform: none; } }
 
+/* (Dec 2026) new order of emphasis: the directory first (large, metallic Merriweather), the practice area second,
+   and the result (Band 3 / Tier 2 / Ranked) last, as a small red badge at the foot with the year beside it */
+.cv2-rk { gap: 12px; }
+.cv2-rk-dir {
+  font: 800 clamp(24px, 2.1vw, 30px)/1.18 var(--font-display);
+  background: linear-gradient(100deg, #d6d3d4 0%, #ffffff 40%, #ecedec 60%, #c4c1c2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 24px; /* clear of the corner glow */
+}
+.cv2-rk .cv2-rk-area { font: 600 16px/1.45 var(--font-body); color: rgba(255, 255, 255, 0.82); }
+.cv2-rk-foot { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.cv2-rk-result {
+  padding: 5px 12px; border-radius: 999px; background: var(--red); color: #fff;
+  font: 700 11.5px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.cv2-rk-foot .cv2-rk-year { padding: 0; border: 0; color: rgba(255, 255, 255, 0.55); }
+/* (2.26.4) the result as muted text, not a red pill: a small red dot leads it in */
+.cv2-rk-result { padding: 0; border-radius: 0; background: none; color: rgba(255, 255, 255, 0.68); display: inline-flex; align-items: center; gap: 8px; }
+.cv2-rk-result::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.cv2-rk-foot .cv2-rk-year::before { content: "·"; margin-right: 10px; color: rgba(255, 255, 255, 0.35); }
+
 /* ---------- design options for review (js: ?rk=light | stats | ribbon | red) ---------- */
 
 /* A. light: white cards like the Insights cards, a red rule along the top, the band in large red */
@@ -1121,3 +1142,5 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 @media (max-width: 760px) {
   .pa-qband-photo { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%); }
 }
+/* (2.27.0) no red dot before the result */
+.cv2-rk-result::before { content: none; }

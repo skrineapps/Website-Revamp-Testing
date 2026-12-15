@@ -20,7 +20,8 @@ function skrine_default_redirects() {
 		'/profile/our-story → our-story.html',
 		'/profile/our-values → our-story.html',
 		'/profile/global-network* → /#network',
-		'/profile/award* → /#awards',
+		// '/profile/award* → /#awards',
+		'/profile/award* → awards.html',
 		'/profile* → our-story.html',
 		'/experience/practice-areas* → capabilities.html',
 		'/experience/industries* → sectors.html',
@@ -109,6 +110,12 @@ function skrine_smart_redirect( $path ) {
 				$id = $p->ID;
 				break;
 			}
+		}
+	} elseif ( $a === 'profile' && $b === 'award' && $n >= 3 && skrine_type_ready( 'skrine_award' ) ) {
+		// 2.28.0: a directory, or one of its honours (inc/awards.php)
+		$to = skrine_award_old_url( $seg );
+		if ( $to ) {
+			return $to;
 		}
 	} elseif ( $a === 'experience' && $b === 'practice-areas' && $n >= 3 && in_array( $seg[2], skrine_practice_slugs(), true ) ) {
 		return home_url( 'practice-area.html?area=' . rawurlencode( $seg[2] ) );

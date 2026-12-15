@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function skrine_slugless_taxonomies() {
-	return array( 'skrine_topic', 'skrine_news_cat', 'skrine_collection', 'skrine_archive_type' );
+	return array( 'skrine_topic', 'skrine_news_cat', 'skrine_collection', 'skrine_archive_type', 'skrine_award_dir' );
 }
 
 function skrine_hide_term_slug() {

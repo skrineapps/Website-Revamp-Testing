@@ -1467,3 +1467,8 @@
   /* the timing line stays, thin, along the foot of the row on show */
   .deal-list button::before, .deal-list button[aria-selected="true"]::before { left: 14px; right: 14px; height: 2px; border-radius: 2px; }
 }
+
+/* (Dec 2026) "View all awards →" under the Awards deck, to the Awards page */
+.awards-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff; font: 700 15px/1.2 var(--font-body); letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.3s, gap 0.3s; }
+.awards-more:hover { border-color: #fff; gap: 14px; }
+.awards-more i { font-size: 12px; }

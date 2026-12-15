@@ -115,7 +115,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.25.1' ); // 2.25.1: sector with testimonials: photo and quotes as one blended panel
 // define( 'SKRINE_VERSION', '2.26.0' ); // 2.26.0: Google Analytics reads the cookie choice from Complianz as well as CookieYes
 // define( 'SKRINE_VERSION', '2.26.1' ); // 2.26.1: a footer menu link to #cookie-settings reopens the cookie banner
-define( 'SKRINE_VERSION', '2.26.2' ); // 2.26.2: Complianz's floating Manage consent tab hidden (the footer Cookie settings link replaces it)
+// define( 'SKRINE_VERSION', '2.26.2' ); // 2.26.2: Complianz's floating Manage consent tab hidden (the footer Cookie settings link replaces it)
+// define( 'SKRINE_VERSION', '2.26.3' ); // 2.26.3: Recognition cards re-ordered (directory first, practice area second, Band / Tier / Ranked as a small badge)
+// define( 'SKRINE_VERSION', '2.26.4' ); // 2.26.4: Recognition result (Band / Tier / Ranked) as muted text, no pill
+// define( 'SKRINE_VERSION', '2.27.0' ); // 2.27.0: new Awards page (/our-story/awards), linked from the home Awards section and Our Story; /profile/award redirects to it
+define( 'SKRINE_VERSION', '2.28.0' ); // 2.28.0: the Awards page from WordPress (Awards → Directories and their honours, editable in wp-admin; Skrine → Import → Awards), its final design (light glass board, honour pages at /our-story/awards/<directory>/<honour>), old skrine.com award addresses to the matching honour
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -130,6 +134,7 @@ require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/practices.php';
 require get_template_directory() . '/inc/sectors.php';
 require get_template_directory() . '/inc/archive.php';
+require get_template_directory() . '/inc/awards.php';          // the Awards page: Directories and their honours (2.28.0)
 require get_template_directory() . '/inc/life.php';
 require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/home-settings.php';

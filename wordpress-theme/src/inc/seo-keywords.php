@@ -23,6 +23,7 @@ function skrine_seo_pages() {
 	return array(
 		'home'                     => array( 'law firm Malaysia, Malaysian law firm, lawyers in Kuala Lumpur, full-service law firm, advocates and solicitors Malaysia', 'Skrine | Advocates & Solicitors', 'Skrine is a full-service Malaysian law firm in Kuala Lumpur, founded in 1963. Advocates and solicitors advising on corporate, disputes, IP and more.' ),
 		'our-story'                => array( 'Skrine history, Malaysian law firm since 1963, Skrine values', 'Our Story | Skrine', 'Founded on 1 May 1963, Skrine is a Malaysian law firm guided by one belief: integrity is the cornerstone of the practice of law. Read our story and values.' ),
+		'awards'                   => array( 'Skrine awards, law firm rankings Malaysia, Chambers Asia-Pacific Malaysia, Legal 500 Malaysia', 'Awards & Rankings | Skrine', 'Skrine\'s awards and rankings: Chambers Asia-Pacific Leading Firm, Legal 500 Top Tier Firm, IFLR1000, asialaw, Benchmark Litigation, Who\'s Who Legal and GAR 100.' ),
 		'capabilities-v2'          => array( 'legal services Malaysia, practice areas, corporate lawyers Malaysia, litigation lawyers Malaysia', 'Practice Areas | Skrine', 'Skrine\'s practice areas, from corporate and M&A to arbitration, intellectual property, tax and employment, each with its own advisory and disputes teams.' ),
 		'sectors-v2'               => array( 'industry sectors Malaysia, sector legal advice Malaysia, industry lawyers Malaysia', 'Sectors | Skrine', 'The industries Skrine advises in Malaysia, from aviation, automotive and fintech to data centres, healthcare, the halal industry and maritime and shipping.' ),
 		'people'                   => array( 'Skrine lawyers, Malaysian lawyers, Skrine partners, lawyers Kuala Lumpur', 'People | Skrine', 'Meet Skrine\'s partners, consultants and associates: Malaysian lawyers in Kuala Lumpur advising on corporate, disputes and regulatory matters.' ),
@@ -202,7 +203,7 @@ function skrine_seo_topic( $key ) {
 /* page => its main focus keyword */
 function skrine_seo_primary_pages() {
 	return array(
-		'home' => 'Skrine', 'our-story' => 'our story', 'capabilities-v2' => 'practice areas', 'sectors-v2' => 'sectors',
+		'home' => 'Skrine', 'our-story' => 'our story', 'awards' => 'awards', 'capabilities-v2' => 'practice areas', 'sectors-v2' => 'sectors',
 		'people' => 'people', 'china-desk' => 'China Desk', 'india-desk' => 'India Desk', 'alerts' => 'alerts',
 		'publications' => 'publications', 'news-events' => 'news & events', 'careers' => 'careers',
 		'professional-development' => 'professional development', 'skrine-dragons' => 'Skrine Dragons',
@@ -215,6 +216,7 @@ function skrine_seo_primary_pages() {
 function skrine_seo_page_descriptions() {
 	return array(
 		'our-story'      => 'Our story: founded on 1 May 1963, Skrine is a Malaysian law firm guided by one belief, that integrity is the cornerstone of the practice of law.',
+		'awards'         => 'Skrine\'s awards and rankings, from Chambers Asia-Pacific and Legal 500 Asia Pacific to IFLR1000, asialaw, Benchmark Litigation, Who\'s Who Legal and GAR 100.',
 		'sectors-v2'     => 'The sectors Skrine advises in Malaysia, from aviation, automotive and fintech to data centres, healthcare, the halal industry and maritime and shipping.',
 		'people'         => 'Skrine\'s people: meet our partners, consultants and associates, Malaysian lawyers in Kuala Lumpur advising on corporate, disputes and regulatory matters.',
 		'news-events'    => 'News & events from Skrine, a Malaysian law firm in Kuala Lumpur: the latest news, and the upcoming events and seminars our lawyers are speaking at.',

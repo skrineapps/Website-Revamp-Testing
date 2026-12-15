@@ -277,6 +277,13 @@ function skrine_import_item( $type, $r ) {
 			wp_set_object_terms( $id, array( (int) $t->term_id ), 'skrine_collection' );
 		}
 	}
+	// an honour: its directory, by its key (created first, skrine_import_award_dirs)
+	if ( ! empty( $r['award_dir'] ) ) {
+		$t = get_term_by( 'slug', $r['award_dir'], 'skrine_award_dir' );
+		if ( $t ) {
+			wp_set_object_terms( $id, array( (int) $t->term_id ), 'skrine_award_dir' );
+		}
+	}
 	if ( ! empty( $r['image'] ) ) {
 		$aid = skrine_media_id( $r['image'] );
 		if ( $aid ) {
@@ -307,11 +314,33 @@ function skrine_import_steps() {
 		'testimonials' => array( 'Testimonials (Dec 2026)', 25 ),
 		'archive'      => array( 'Archive', 25 ),
 		'life'         => array( 'Life at Skrine stories', 10 ),
+		// 2.28.0: the Awards page: its directories (with their badges), then every honour's write-up
+		'awards'       => array( 'Awards', 10 ),
 		// 2.22.0: PDFs and pictures still on www.skrine.com → Media Library, links pointed at the copies
 		// (after the content, so the links to change are there; 2 a batch, as some PDFs are large)
 		'old_files'    => array( 'Old site files (PDFs) → Media Library', 2 ),
 		'pages'        => array( 'Page wording', 6 ),
 	);
+}
+
+/* 2.28.0: the Awards page's directories with their details and badges, before their honours */
+function skrine_import_award_dirs() {
+	foreach ( skrine_seed( 'award-dirs' ) as $i => $c ) {
+		if ( get_term_by( 'slug', $c['key'], 'skrine_award_dir' ) ) {
+			continue;
+		}
+		$new = wp_insert_term( $c['name'], 'skrine_award_dir', array( 'slug' => $c['key'] ) );
+		if ( is_wp_error( $new ) ) {
+			continue;
+		}
+		update_term_meta( $new['term_id'], 'skrine_about', isset( $c['about'] ) ? $c['about'] : '' );
+		update_term_meta( $new['term_id'], 'skrine_accolade', isset( $c['accolade'] ) ? $c['accolade'] : '' );
+		update_term_meta( $new['term_id'], 'skrine_ayear', isset( $c['year'] ) ? $c['year'] : '' );
+		update_term_meta( $new['term_id'], 'skrine_order', (string) ( $i + 1 ) );
+		// the badge into the Media Library (else the design's file in the theme)
+		$aid = ! empty( $c['badge'] ) ? skrine_media_id( $c['badge'] ) : 0;
+		update_term_meta( $new['term_id'], 'skrine_badge', $aid ? (string) $aid : ( isset( $c['badge'] ) ? $c['badge'] : '' ) );
+	}
 }
 
 /* the Archive's sections (COVID-19, Legal Insights) with their details, before their articles */
@@ -340,7 +369,7 @@ function skrine_import_types() {
 	// (+ Life at Skrine stories: the Professional Development talks and the other sections' stories)
 	// return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life' );
 	// (+ the older alerts kept in the Archive: alerts too)
-	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'alerts_archive' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life' );
+	return array( 'people' => 'skrine_person', 'alerts' => 'skrine_alert', 'alerts_archive' => 'skrine_alert', 'publications' => 'skrine_publication', 'news' => 'skrine_news', 'deals' => 'skrine_deal', 'jobs' => 'skrine_job', 'practices' => 'skrine_practice', 'sectors' => 'skrine_sector', 'archive' => 'skrine_archive', 'life' => 'skrine_life', 'awards' => 'skrine_award' );
 }
 
 function skrine_import_total( $step ) {
@@ -357,6 +386,9 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 
 	if ( $step === 'archive' && 0 === (int) $offset ) {
 		skrine_import_collections();
+	}
+	if ( $step === 'awards' && 0 === (int) $offset ) {
+		skrine_import_award_dirs();
 	}
 	if ( $step === 'media' ) {
 		$list = skrine_seed( 'media' );

@@ -114,6 +114,17 @@ function skrine_content_types() {
 				'editor' => 'The article\'s text, shown on its own page with an "Archived" note. The date (Publish box) is its publication date.',
 			),
 		),
+		// 2.28.0: the Awards page (inc/awards.php): each honour's write-up, in a directory chosen on the right
+		'skrine_award'       => array(
+			'plural'   => 'Awards',
+			'singular' => 'Honour',
+			'icon'     => 'dashicons-awards',
+			'supports' => array( 'title', 'editor', 'revisions' ),
+			'notes'    => array(
+				'title'  => 'The honour\'s title, e.g. "2027" for a year\'s rankings (shown as "Rankings 2027"), or "2026 - IFLR1000 Asia-Pacific Awards". Tick its directory under "Directories" on the right. The date under the title is the "Published on" date in the Publish box (click Edit beside it to change it).',
+				'editor' => 'The write-up, on the honour\'s own page. Add pictures (e.g. the rankings graphic) with Add Media; lawyers\' names can link to their profiles.',
+			),
+		),
 		'skrine_sector'      => array(
 			'plural'   => 'Sectors',
 			'singular' => 'Sector',
@@ -263,6 +274,8 @@ function skrine_fields( $type ) {
 		'skrine_archive'     => skrine_archive_fields(),
 		// sectors: inc/sectors.php
 		'skrine_sector'      => skrine_sector_fields(),
+		// 2.28.0: the Awards page's honours: inc/awards.php
+		'skrine_award'       => skrine_award_fields(),
 		// Life at Skrine stories (Professional Development talks …): inc/life.php
 		'skrine_life'        => skrine_life_fields(),
 	);
@@ -347,6 +360,10 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			$col = get_the_terms( $post->ID, 'skrine_collection' );
 			$key = ( $col && ! is_wp_error( $col ) ) ? $col[0]->slug : '_items';
 			return $post->post_name ? home_url( 'archive-article.html?c=' . rawurlencode( $key ) . '&a=' . rawurlencode( $post->post_name ) ) : home_url( 'archive.html' );
+		case 'skrine_award':
+			// 2.28.0: its own page, under its directory
+			$dir = get_the_terms( $post->ID, 'skrine_award_dir' );
+			return ( $post->post_name && $dir && ! is_wp_error( $dir ) ) ? home_url( 'award.html?d=' . rawurlencode( $dir[0]->slug ) . '&e=' . rawurlencode( $post->post_name ) ) : home_url( 'awards.html' );
 		case 'skrine_practice':
 			// an area of dispute is a disputes page
 			if ( $post->post_name && 'dispute-area' === skrine_meta( $post->ID, 'kind' ) ) {
@@ -375,7 +392,9 @@ add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// (archive items too: the text, then its details, on one page)
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive' ), true ) ? false : $use;
 	// (Life at Skrine stories too: the write-up, then section, photo position and gallery, on one page)
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life' ), true ) ? false : $use;
+	// (2.28.0: the Awards' honours too: the write-up, then its year, on one page)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life', 'skrine_award' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */

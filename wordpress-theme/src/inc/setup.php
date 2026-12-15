@@ -60,6 +60,12 @@ add_action( 'admin_init', function () {
 		if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
 			update_option( 'skrine_redirects', preg_replace( $old, '/search* → search.html', $rules ) );
 		}
+		// 2.27.0: the old site's awards page now opens the new Awards page (saved lists still had "→ /#awards")
+		$rules = get_option( 'skrine_redirects' );
+		$old = '#^/profile/award\*?\s*(→|->|=>)\s*/\#awards\s*$#mu';
+		if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
+			update_option( 'skrine_redirects', preg_replace( $old, '/profile/award* → awards.html', $rules ) );
+		}
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );

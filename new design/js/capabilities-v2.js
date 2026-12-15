@@ -281,19 +281,30 @@
         var li = el("li", "cv2-rk" + (r.tier ? "" : " is-plain"));
         li.appendChild(el("span", "cv2-rk-glow"));
         li.lastChild.setAttribute("aria-hidden", "true");
-        var top = el("p", "cv2-rk-top");
-        // top.appendChild(el("span", "cv2-rk-label", r.tier ? dir : "Ranked in"));
-        // every card the same: the directory small at the top, the band / tier (or "Ranked") large, the area under
-        top.appendChild(el("span", "cv2-rk-label", dir));
-        if (year) top.appendChild(el("span", "cv2-rk-year", year));
-        li.appendChild(top);
+        // var top = el("p", "cv2-rk-top");
+        // // top.appendChild(el("span", "cv2-rk-label", r.tier ? dir : "Ranked in"));
+        // // every card the same: the directory small at the top, the band / tier (or "Ranked") large, the area under
+        // top.appendChild(el("span", "cv2-rk-label", dir));
+        // if (year) top.appendChild(el("span", "cv2-rk-year", year));
+        // li.appendChild(top);
+        // // (a non-breaking hyphen: "Chambers Asia-Pacific" doesn't split at "Asia-")
+        // // li.appendChild(el("strong", "cv2-rk-big", (r.tier || dir).replace(/-/g, "‑")));
+        // li.appendChild(el("strong", "cv2-rk-big", (r.tier || "Ranked").replace(/-/g, "‑")));
+        // // if (r.area) li.appendChild(el("span", "cv2-rk-area", r.area));
+        // // no area given (directory-only rankings): the practice's own name, so every card has the same three lines
+        // var area = r.area || (page.title || page.name || "");
+        // if (area) li.appendChild(el("span", "cv2-rk-area", area));
+
+        // (Dec 2026) new order of emphasis: 1) the directory, large; 2) the practice area; 3) the result
+        // (Band 3 / Tier 2 / Ranked) as a small red badge at the foot, with the year beside it
         // (a non-breaking hyphen: "Chambers Asia-Pacific" doesn't split at "Asia-")
-        // li.appendChild(el("strong", "cv2-rk-big", (r.tier || dir).replace(/-/g, "‑")));
-        li.appendChild(el("strong", "cv2-rk-big", (r.tier || "Ranked").replace(/-/g, "‑")));
-        // if (r.area) li.appendChild(el("span", "cv2-rk-area", r.area));
-        // no area given (directory-only rankings): the practice's own name, so every card has the same three lines
+        li.appendChild(el("strong", "cv2-rk-dir", dir.replace(/-/g, "‑")));
         var area = r.area || (page.title || page.name || "");
         if (area) li.appendChild(el("span", "cv2-rk-area", area));
+        var foot = el("p", "cv2-rk-foot");
+        foot.appendChild(el("span", "cv2-rk-result", r.tier || "Ranked"));
+        if (year) foot.appendChild(el("span", "cv2-rk-year", year));
+        li.appendChild(foot);
         cards.appendChild(li);
       });
       sec.appendChild(cards);

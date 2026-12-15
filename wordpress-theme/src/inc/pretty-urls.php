@@ -20,6 +20,7 @@ function skrine_pretty_pages() {
 	return array(
 		'home'                     => '',
 		'our-story'                => 'our-story',
+		'awards'                   => 'our-story/awards',
 		'capabilities-v2'          => 'practice-areas',
 		'sectors-v2'               => 'sectors',
 		'people'                   => 'people',
@@ -73,6 +74,8 @@ function skrine_pretty_items() {
 		array( 'practice-area-v2', array( 'disputes' ), 'practice-areas/dispute-resolution' ),
 		array( 'practice-area-v2', array( 'area' ), 'practice-areas' ),
 		array( 'sector-v2', array( 'sector' ), 'sectors' ),
+		// 2.28.0: an honour's page, under the Awards page (our-story/awards/chambers-asia-pacific/2027)
+		array( 'award', array( 'd', 'e' ), 'our-story/awards' ),
 	);
 }
 

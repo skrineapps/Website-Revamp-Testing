@@ -222,6 +222,8 @@ const DATA_SETS = {
   archive: ["archive-collections.js", "archive-data/index.js"],
   // Life at Skrine stories: the Professional Development talks and the other sections' stories (inc/life.php)
   life: ["life-data.js", "life-full-data.js"],
+  // 2.28.0: the Awards page: its directories and every honour (inc/awards.php)
+  awards: ["awards-data.js"],
 };
 const pageMeta = {};
 function shellFor(html, slug) {
@@ -681,7 +683,32 @@ const life = Object.values(LW.SKRINE_LIFE_FULL).map((f) => ({
 }));
 if (life.length < 10) throw new Error("life data format changed");
 
-for (const r of [...alerts, ...news, ...life]) for (const m of (r.body || "").matchAll(/(?<![\w./-])images\/[^"'\s)&<>?]+/g)) img(decodeURIComponent(m[0]));
+// 2.28.0: the Awards page (js/awards-data.js): the directories (Awards → Directories, with their badges) and one post
+// per honour (Awards → All Awards), ticked into its directory. Its date: "12 December 2026" → 2026-12-12.
+const AWW = {};
+vm.runInNewContext(read(path.join(ND, "js/awards-data.js")), { window: AWW });
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const awardDate = (s, year) => {
+  const m = String(s || "").trim().match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  const mi = m ? MONTHS.indexOf(m[2].toLowerCase()) : -1;
+  if (mi < 0) return (year || "2000") + "-01-01";
+  return m[3] + "-" + String(mi + 1).padStart(2, "0") + "-" + String(+m[1]).padStart(2, "0");
+};
+const awardDirs = AWW.SKRINE_AWARDS.map((d) => ({ key: d.slug, name: d.name, about: d.about || "", badge: img(d.badge) || "", accolade: d.accolade || "", year: d.year || "" }));
+const awards = [];
+for (const d of AWW.SKRINE_AWARDS) d.entries.forEach((e, i) => awards.push({
+  key: d.slug + ":" + e.slug, slug: e.slug, title: e.title, date: awardDate(e.date, e.year), order: i, award_dir: d.slug,
+  body: e.body || "", meta: { year: e.year || "" },
+}));
+if (awardDirs.length < 5 || awards.length < 50) throw new Error("awards data format changed");
+console.log("awards: " + awardDirs.length + " directories · " + awards.length + " honours");
+// the design's PDFs linked from the write-ups ("files/awards/…") go into the theme, where js/awards.js finds them
+if (fs.existsSync(path.join(ND, "files/awards"))) {
+  fs.mkdirSync(path.join(OUT, "files/awards"), { recursive: true });
+  for (const f of fs.readdirSync(path.join(ND, "files/awards"))) fs.copyFileSync(path.join(ND, "files/awards", f), path.join(OUT, "files/awards", f));
+}
+
+for (const r of [...alerts, ...news, ...life, ...awards]) for (const m of (r.body || "").matchAll(/(?<![\w./-])images\/[^"'\s)&<>?]+/g)) img(decodeURIComponent(m[0]));
 
 write("seed/people.json", JSON.stringify(people));
 write("seed/alerts.json", JSON.stringify(alerts));
@@ -691,6 +718,8 @@ write("seed/news.json", JSON.stringify(news));
 write("seed/deals.json", JSON.stringify(deals));
 write("seed/jobs.json", JSON.stringify(jobs));
 write("seed/life.json", JSON.stringify(life));
+write("seed/award-dirs.json", JSON.stringify(awardDirs));
+write("seed/awards.json", JSON.stringify(awards));
 // practice areas: one post each (Practice Areas in wp-admin); sectors and the other disputes pages stay as data for now
 const PR = practiceSeed(ND);
 write("seed/practices.json", JSON.stringify(PR.seeds));
@@ -784,13 +813,13 @@ write("seed/media.json", JSON.stringify(mediaList, null, 1));
 
 /* ---------- theme files ---------- */
 write("index.php", "<?php\n// Fallback template: show the home page design.\nrequire get_template_directory() . '/front-page.php';\n");
-// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview) → 2.23.1 (profiles: the whole bio) → 2.24.0 (the mock-up changes: hero, Global Reach, deals showcase and pills, sectors link, Careers and Contact wording) → 2.24.1 (hero word colours with LiteSpeed CSS Minify) → 2.24.2 (smooth scrolling over the ranked carousel) → 2.24.3 (carousels ignore the pointer while the page glides) → 2.24.4 (alerts: source links out of On this page, safelinks unwrapped) → 2.24.5 (profiles: the bio justified) → 2.24.6 (practice areas: Recognition cards) → 2.24.7 (deals: highlight stays on its row; Recognition cards all one layout) → 2.25.0 (the Dec 2026 directory testimonials: lawyers, practice areas, sectors; Import → Testimonials) → 2.25.1 (sector with testimonials: photo and quotes as one blended panel) → 2.26.0 (Analytics reads the cookie choice from Complianz as well as CookieYes) → 2.26.1 (a footer menu link to #cookie-settings reopens the cookie banner) → 2.26.2 (Complianz's floating Manage consent tab hidden); same as SKRINE_VERSION in src/functions.php
+// Version: 2.9.0 → 2.10.0 (the older alerts in the Archive) → 2.11.0 (reCAPTCHA on the forms) → 2.12.0 (Rank Math keywords for alerts and news) → 2.12.1 (the Customizer opens again) → 2.12.2 (the same for text fields) → 2.12.3 (SEO keywords: alerts and news status and button) → 2.12.4 (the Contact thank-you message) → 2.13.0 (AEO: structured data, llms.txt, AI crawlers) → 2.13.1 (announcement: one close button) → 2.13.2 (reCAPTCHA notice instead of the badge) → 2.13.3 (Google Analytics with Consent Mode) → 2.13.4 (site security: headers, XML-RPC off, usernames and versions hidden) → 2.14.0 (AEO: common questions, rankings in the structured data, China and India Desk) → 2.14.1 (common questions in the mock-up only) → 2.14.2 (News and Events: the Visual editor tab works again) → 2.15.0 (People: practice area list, boxes with examples, profile preview) → 2.16.0 ("Before you publish" checks and length guides) → 2.17.0 (page wording in plain boxes) → 2.17.1 (page wording: live preview) → 2.18.0 (Deals, Events, Alerts footnotes, Publications: easier fields and previews) → 2.19.0 (Practice Areas: boxes, tabs, preview, checks) → 2.19.1 (Practice Areas: preview of a draft) → 2.20.0 (Alerts: automatic footnote numbers, section headings for On this page; no Slug box on Tags and Topics) → 2.21.0 (Cloudflare: visitors' own addresses, Cloudflare scripts in the CSP, status line) → 2.21.1 (hero photo and smooth scrolling with LiteSpeed Combine/Minify) → 2.22.0 (alerts: Related documents; import: old site files into the Media Library) → 2.23.0 (Sectors: boxes, tabs, disputes note, preview) → 2.23.1 (profiles: the whole bio) → 2.24.0 (the mock-up changes: hero, Global Reach, deals showcase and pills, sectors link, Careers and Contact wording) → 2.24.1 (hero word colours with LiteSpeed CSS Minify) → 2.24.2 (smooth scrolling over the ranked carousel) → 2.24.3 (carousels ignore the pointer while the page glides) → 2.24.4 (alerts: source links out of On this page, safelinks unwrapped) → 2.24.5 (profiles: the bio justified) → 2.24.6 (practice areas: Recognition cards) → 2.24.7 (deals: highlight stays on its row; Recognition cards all one layout) → 2.25.0 (the Dec 2026 directory testimonials: lawyers, practice areas, sectors; Import → Testimonials) → 2.25.1 (sector with testimonials: photo and quotes as one blended panel) → 2.26.0 (Analytics reads the cookie choice from Complianz as well as CookieYes) → 2.26.1 (a footer menu link to #cookie-settings reopens the cookie banner) → 2.26.2 (Complianz's floating Manage consent tab hidden) → 2.26.3 (Recognition cards re-ordered) → 2.26.4 (Recognition result muted, no pill) → 2.27.0 (Awards page) → 2.28.0 (Awards editable in wp-admin, final design); same as SKRINE_VERSION in src/functions.php
 write("style.css", `/*
 Theme Name: Skrine
 Theme URI: https://www.skrine.com
 Author: Skrine
 Description: The Skrine website design. People, Alerts (with Import from Word and a live preview), Publications, News, Upcoming Events, Deals, Jobs (each can be hidden without deleting it) and Life at Skrine stories are edited in wp-admin; the home page, Careers, Professional Development, Skrine Dragons and Sports & Social in Appearance → Customize (live preview); the site search covers all of it; page wording is each page's content; the menu and footer are in Appearance. After activating, run Skrine → Import once.
-Version: 2.26.2
+Version: 2.28.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: skrine

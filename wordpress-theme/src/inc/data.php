@@ -566,6 +566,10 @@ function skrine_build_set( $set ) {
 			// same shape as js/practice-data-v2.js (inc/practices.php)
 			return array( 'SKRINE_CAPABILITIES_V2' => skrine_practices_data() );
 
+		case 'awards':
+			// 2.28.0: the Awards page, same shape as js/awards-data.js (inc/awards.php)
+			return skrine_awards_data();
+
 		case 'life':
 			// same shape as js/life-data.js and js/life-full-data.js (inc/life.php)
 			return skrine_life_data();
@@ -731,6 +735,7 @@ function skrine_set_types() {
 		'practices'    => 'skrine_practice',
 		'archive'      => 'skrine_archive',
 		'life'         => 'skrine_life',
+		'awards'       => 'skrine_award',
 	);
 }
 
