@@ -61,7 +61,7 @@ module.exports = function contactEditable(inner, contactJs) {
 
   /* ---------- who to contact ---------- */
   spot("dir_eyebrow", /(<aside class="ct-dir[^"]*"[^>]*>\s*<p class="kit-eyebrow">)([^<]*)(<\/p>)/);
-  const dir = region(/(\[skrine_contact_text k="dir_eyebrow"\]<\/p>)([\s\S]*?)(\s*(?:<!--[\s\S]*?-->\s*)?<p class="ct-pay">)/, "\n[skrine_contact_directory]", "directory");
+  const dir = region(/(\[skrine_contact_text k="dir_eyebrow"\]<\/p>)([\s\S]*?)(\s*<\/aside>)/, "\n[skrine_contact_directory]", "directory");
   D.depts = all(dir, /<section class="ct-dept">([\s\S]*?)<\/section>/g).map((m) => ({
     title: text((m[1].match(/<h3>([\s\S]*?)<\/h3>/) || [])[1]),
     sub: text((m[1].match(/<p class="ct-dept-sub">([\s\S]*?)<\/p>/) || [])[1]),
@@ -71,10 +71,6 @@ module.exports = function contactEditable(inner, contactJs) {
       return [text(r[1]), value].concat(note ? [text(note)] : []).join(" | ");
     }).join("\n"),
   }));
-  const pay = region(/(<p class="ct-pay">)([\s\S]*?)(<\/p>)/, "[skrine_contact_pay]", "payment line");
-  const pm = pay.match(/^([\s\S]*?)<a href="([^"]*)" target="_blank" rel="noopener" aria-label="([^"]*)">([\s\S]*?)<\/a>\s*$/);
-  if (!pm) throw new Error("contact: payment link changed");
-  Object.assign(D.texts, { pay_text: text(pm[1]), pay_link: text(pm[2]), pay_aria: text(pm[3]), pay_label: text(pm[4]) });
 
   /* ---------- visit our office (the map stays as designed) ---------- */
   spot("visit_eyebrow", /(<section class="ct-visit[\s\S]*?<p class="kit-eyebrow">)([^<]*)(<\/p>)/);

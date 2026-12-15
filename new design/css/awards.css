@@ -301,7 +301,6 @@ body.aw-dark .site-footer { border-top-color: rgba(255, 255, 255, 0.08); }
 /* fit the board on a laptop screen */
 .awh-btn { padding-top: 11px; padding-bottom: 11px; }
 .awh-head { margin-bottom: clamp(22px, 2.6vw, 34px); }
-body.aw-dark .site-header, body.aw-dark .site-header.is-scrolled { background: #fff; }
 
 /* (v2.1) a lighter charcoal: slate grey instead of near-black */
 body.aw-dark { background: #3a3c42; }

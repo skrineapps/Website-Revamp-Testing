@@ -44,7 +44,7 @@
     ["Sports & Social", "sports-social.html", "Company trips, family days, lawyers' socials, sport and the Annual Dinner: life outside the office at Skrine.", "life at skrine events trips dinner"],
     ["Skrine Awards", "skrine-awards.html", "Skrine Awards: long-service awards at every five-year milestone, academic and sporting awards for staff's children, and the Staff Provident Fund.", "long service gratuity recognition academic sporting award provident fund"],
     ["Skrine Dragons", "skrine-dragons.html", "The Skrine Dragons: the only dragon boat team backed by a legal firm in Malaysia, racing since 2005.", "dragon boat team sport"],
-    ["Contact", "contact.html", "Contact Skrine: general enquiries, legal support, and directions to our office at Wisma UOA Damansara, Kuala Lumpur.", "address office location phone email enquiry map directions"],
+    ["Contact", "contact.html", "Contact Skrine: general enquiries, legal enquiries, and directions to our office at Wisma UOA Damansara, Kuala Lumpur.", "address office location phone email enquiry map directions"],
   ];
 
   var LIFE_LABEL = { dragons: "Skrine Dragons", socials: "Sports & Social", development: "Professional Development", responsibility: "Social Responsibility", awards: "Skrine Awards" };

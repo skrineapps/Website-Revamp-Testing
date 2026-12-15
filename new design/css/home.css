@@ -914,15 +914,15 @@
   border-radius: 16px;
   background: var(--white);
   box-shadow: 0 14px 30px rgba(60, 8, 16, 0.35);
-  transform: perspective(600px) rotate(-4deg);
+  transform: none;
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .award-lead:first-child .award-rosette { right: 40px; }
 .award-lead + .award-lead .award-rosette { right: 0; }
 .award-rosette img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.award-rosette--badge { padding: 0; overflow: hidden; background: #0d2340; transform: perspective(600px) rotate(4deg); }
+.award-rosette--badge { padding: 0; overflow: hidden; background: #0d2340; }
 .award-rosette--badge img { width: 100%; height: 100%; object-fit: cover; }
-.award-lead:hover .award-rosette { transform: perspective(600px) rotateY(-14deg) translateY(-4px); box-shadow: 0 22px 40px rgba(60, 8, 16, 0.45); }
+.award-lead:hover .award-rosette { transform: translateY(-4px); box-shadow: 0 22px 40px rgba(60, 8, 16, 0.45); }
 
 .award-mark {
   display: grid;
@@ -937,7 +937,7 @@
   transition: transform 0.45s var(--ease);
 }
 .award-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.award-rest li:hover .award-mark { transform: perspective(500px) rotateY(-16deg) translateY(-3px); }
+.award-rest li:hover .award-mark { transform: translateY(-3px); }
 
 @media (max-width: 760px) {
   .award-rosette { width: 76px; height: 76px; top: 30px; right: 0; }

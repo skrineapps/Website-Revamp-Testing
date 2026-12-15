@@ -108,7 +108,7 @@ Skrine > Email & forms, not here.
 |---|---|
 | **Top of the page** | Small label, title, paragraph, the quick contacts (small label, text, link; add, remove, reorder) |
 | **Enquiry form** | Small label, heading, the note under it, the sentence beside the tick box (the words "Personal Data Protection Notice" become the link to `pdpa-notice.html`), the button label and the thank-you message shown after sending |
-| **Who to contact** | Small label; the departments (heading, line under it, details one per line as `Label \| value \| small note`: email addresses and phone numbers are linked, fax numbers are not, words in (brackets) show lighter); the payment line (text, link label, screen-reader description, and a PDF from the Media Library or a link; the design's PDF is copied into the theme) |
+| **Who to contact** | Small label; the departments (heading, line under it, details one per line as `Label \| value \| small note`: email addresses and phone numbers are linked, fax numbers are not, words in (brackets) show lighter) |
 | **Visit our office** | Small label, heading, the address (small label, first line in bold, the other lines) and the "Get directions" button (label, link). The map cannot be changed. |
 
 ## Careers: Appearance > Customize > Careers
