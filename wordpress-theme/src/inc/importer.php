@@ -450,6 +450,12 @@ function skrine_import_run( $step, $offset, $overwrite_pages = false ) {
 		$rows = skrine_seed( $step );
 		$type = skrine_import_types()[ $step ];
 		for ( $i = $offset; $i < $end; $i++ ) {
+			// 2.28.0: an honour's pictures (the rankings graphics) into the Media Library first, so its text points at them
+			if ( 'awards' === $step && ! empty( $rows[ $i ]['body'] ) && preg_match_all( '#(?<![\w./-])images/[^"\'\s)&<>?]+#', $rows[ $i ]['body'], $pics ) ) {
+				foreach ( array_unique( $pics[0] ) as $pic ) {
+					skrine_media_id( rawurldecode( $pic ) );
+				}
+			}
 			skrine_import_item( $type, $rows[ $i ] );
 		}
 	}

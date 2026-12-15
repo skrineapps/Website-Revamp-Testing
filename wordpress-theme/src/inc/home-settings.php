@@ -245,7 +245,10 @@ add_shortcode( 'skrine_home_awards', function () {
 	$t   = function ( $k ) { return esc_html( skrine_home( $k ) ); };
 	$out = '<header class="awards-head reveal"><p class="eyebrow eyebrow--foil">' . $t( 'awards_eyebrow' ) . '</p>'
 		. '<h2 class="awards-title foil">' . $t( 'awards_title' ) . '</h2>'
-		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
+		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
+		// 2.28.1: "View all awards" to the Awards page, as in the design
+		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
+		. '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
 
 	// lead cards
 	$leads = skrine_home_list( 'award_leads' );

@@ -301,3 +301,15 @@ add_action( 'manage_skrine_award_posts_custom_column', function ( $col, $id ) {
 add_filter( 'wp_unique_post_slug', function ( $slug, $post_id, $status, $type, $parent, $original ) {
 	return 'skrine_award' === $type && '' !== (string) $original ? $original : $slug;
 }, 10, 6 );
+
+/* the Directories screens: no "Parent" or "Description" boxes (a directory has neither; "About the directory" is
+   its text on the page) */
+function skrine_award_dir_tidy() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'skrine_award_dir' !== $screen->taxonomy ) {
+		return;
+	}
+	echo '<style>.term-parent-wrap, .term-description-wrap { display: none !important; }</style>' . "\n";
+}
+add_action( 'admin_head-edit-tags.php', 'skrine_award_dir_tidy' );
+add_action( 'admin_head-term.php', 'skrine_award_dir_tidy' );

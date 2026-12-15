@@ -119,7 +119,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.26.3' ); // 2.26.3: Recognition cards re-ordered (directory first, practice area second, Band / Tier / Ranked as a small badge)
 // define( 'SKRINE_VERSION', '2.26.4' ); // 2.26.4: Recognition result (Band / Tier / Ranked) as muted text, no pill
 // define( 'SKRINE_VERSION', '2.27.0' ); // 2.27.0: new Awards page (/our-story/awards), linked from the home Awards section and Our Story; /profile/award redirects to it
-define( 'SKRINE_VERSION', '2.28.0' ); // 2.28.0: the Awards page from WordPress (Awards → Directories and their honours, editable in wp-admin; Skrine → Import → Awards), its final design (light glass board, honour pages at /our-story/awards/<directory>/<honour>), old skrine.com award addresses to the matching honour
+// define( 'SKRINE_VERSION', '2.28.0' ); // 2.28.0: the Awards page from WordPress (Awards → Directories and their honours, editable in wp-admin; Skrine → Import → Awards), its final design (light glass board, honour pages at /our-story/awards/<directory>/<honour>), old skrine.com award addresses to the matching honour
+// define( 'SKRINE_VERSION', '2.28.1' ); // 2.28.1: "View all awards" under the home page's Awards heading; Our Story's "See our awards" link added to its saved wording
+define( 'SKRINE_VERSION', '2.28.2' ); // 2.28.2: Awards board rows show only the directory name (accolade line removed)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

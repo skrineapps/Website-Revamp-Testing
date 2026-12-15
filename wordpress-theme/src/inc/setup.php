@@ -66,6 +66,20 @@ add_action( 'admin_init', function () {
 		if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
 			update_option( 'skrine_redirects', preg_replace( $old, '/profile/award* → awards.html', $rules ) );
 		}
+		// 2.28.1: Our Story's "See our awards" link under "A reputation that grew", added to the page's saved wording
+		// (the rest of the page, as edited in WordPress, is left as it is)
+		$story = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'our-story' ) : null;
+		if ( $story && false === strpos( $story->post_content, 'st-step-link' ) ) {
+			$new = preg_replace(
+				'#(<h3>\s*A reputation that grew\s*</h3>\s*<p>.*?</p>)#s',
+				"$1\n      <a class=\"st-step-link\" href=\"awards.html\">See our awards <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>",
+				$story->post_content,
+				1
+			);
+			if ( $new && $new !== $story->post_content ) {
+				wp_update_post( array( 'ID' => $story->ID, 'post_content' => wp_slash( $new ) ) );
+			}
+		}
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );

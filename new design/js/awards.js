@@ -323,7 +323,9 @@
       if (small.matches) rows[i].li.appendChild(panel); else board.appendChild(panel);
       panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in");
       if (scroll && small.matches) rows[i].li.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", "?d=" + A[i].slug);
+      // history.replaceState(null, "", "?d=" + A[i].slug);
+      // this page's own address (on WordPress a bare "?d=" would be read from the site root, the home page)
+      history.replaceState(null, "", location.pathname + "?d=" + encodeURIComponent(A[i].slug));
     }
     A.forEach(function (d, i) {
       var li = el("li", "awh-row");
@@ -336,7 +338,7 @@
       b.appendChild(logo);
       var tx = el("span", "awh-tx");
       tx.appendChild(el("span", "awh-name", d.name));
-      tx.appendChild(el("span", "awh-acc", d.accolade + (d.year ? " · " + d.year : "")));
+      // tx.appendChild(el("span", "awh-acc", d.accolade + (d.year ? " · " + d.year : "")));  (Dec 2026: the accolade line removed from the rows)
       b.appendChild(tx);
       // b.appendChild(el("span", "awh-yrs", years(d)));  (Dec 2026: the years and honour count removed from the rows)
       var ch = el("i", "fa-solid fa-chevron-right awh-chev"); ch.setAttribute("aria-hidden", "true");
