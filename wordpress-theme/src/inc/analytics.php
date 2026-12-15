@@ -50,17 +50,40 @@ function gtag() { dataLayer.push(arguments); }
 /* Consent Mode v2: nothing stored until the visitor accepts in the cookie banner (CookieYes) */
 gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500 });
 gtag("set", "ads_data_redaction", true);
+// (function () {
+// 	function apply() {
+// 		if (typeof window.getCkyConsent !== "function") return;
+// 		var c = (window.getCkyConsent() || {}).categories || {};
+// 		var ads = c.advertisement ? "granted" : "denied";
+// 		gtag("consent", "update", { analytics_storage: c.analytics ? "granted" : "denied", ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+// 	}
+// 	apply();
+// 	document.addEventListener("cookieyes_banner_load", apply);
+// 	document.addEventListener("cookieyes_consent_update", apply);
+// 	document.addEventListener("DOMContentLoaded", apply);
+// })();
+/* 2.26.0: the choice is read from whichever banner is installed: Complianz (its cmplz_statistics /
+   cmplz_marketing cookies and events) or CookieYes (getCkyConsent() and its events) */
 (function () {
+	function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
 	function apply() {
-		if (typeof window.getCkyConsent !== "function") return;
-		var c = (window.getCkyConsent() || {}).categories || {};
-		var ads = c.advertisement ? "granted" : "denied";
-		gtag("consent", "update", { analytics_storage: c.analytics ? "granted" : "denied", ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+		var stats = null, ads = null;
+		if (typeof window.cmplz_has_consent === "function") {
+			stats = !!window.cmplz_has_consent("statistics"); ads = !!window.cmplz_has_consent("marketing");
+		} else if (cookie("cmplz_statistics") || cookie("cmplz_marketing")) {
+			stats = cookie("cmplz_statistics") === "allow"; ads = cookie("cmplz_marketing") === "allow";
+		} else if (typeof window.getCkyConsent === "function") {
+			var c = (window.getCkyConsent() || {}).categories || {};
+			stats = !!c.analytics; ads = !!c.advertisement;
+		}
+		if (stats === null) return;
+		var a = ads ? "granted" : "denied";
+		gtag("consent", "update", { analytics_storage: stats ? "granted" : "denied", ad_storage: a, ad_user_data: a, ad_personalization: a });
 	}
 	apply();
-	document.addEventListener("cookieyes_banner_load", apply);
-	document.addEventListener("cookieyes_consent_update", apply);
-	document.addEventListener("DOMContentLoaded", apply);
+	["cookieyes_banner_load", "cookieyes_consent_update", "cmplz_fire_categories", "cmplz_status_change", "cmplz_enable_category", "cmplz_revoke", "DOMContentLoaded"].forEach(function (e) {
+		document.addEventListener(e, function () { setTimeout(apply, 0); });
+	});
 })();
 <?php else : ?>
 /* every visitor counted (Skrine → Settings → Google Analytics: "Count every visitor") */
@@ -125,7 +148,8 @@ add_action( 'skrine_settings_fields', function () {
 			<td>
 				<label><input type="radio" name="skrine_ga_consent" value="wait" <?php checked( 'wait', $consent ); ?>> Wait for "Accept" in the cookie banner (recommended)</label><br>
 				<label><input type="radio" name="skrine_ga_consent" value="all" <?php checked( 'all', $consent ); ?>> Count every visitor (only for a site without a consent banner, or with an opt-out one)</label>
-				<p class="description">Waiting uses Google Consent Mode: no Analytics cookies until the visitor accepts "Analytics" in the CookieYes banner; Google then estimates the visitors who did not accept.</p>
+				<!-- <p class="description">Waiting uses Google Consent Mode: no Analytics cookies until the visitor accepts "Analytics" in the CookieYes banner; Google then estimates the visitors who did not accept.</p> -->
+				<p class="description">Waiting uses Google Consent Mode: no Analytics cookies until the visitor accepts "Statistics" (Complianz) or "Analytics" (CookieYes) in the cookie banner; Google then estimates the visitors who did not accept.</p>
 			</td>
 		</tr>
 		<tr>

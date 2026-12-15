@@ -151,6 +151,11 @@ function skrine_link_attrs( $node ) {
 	if ( $node['target'] === '_blank' ) {
 		$a .= ' target="_blank" rel="noopener"';
 	}
+	// 2.26.1: a menu link to "#cookie-settings" reopens the cookie banner (Complianz's cmplz-show-banner;
+	// CookieYes's cky-banner-element), in place of the banner's floating "Manage consent" tab
+	if ( preg_match( '/#cookie-settings$/', (string) $node['url'] ) ) {
+		$a .= ' class="cmplz-show-banner cky-banner-element" role="button"';
+	}
 	return $a;
 }
 
@@ -393,3 +398,22 @@ function skrine_footer( $class = '' ) {
   </footer>
 	<?php
 }
+
+/* 2.26.1: "Cookie settings" footer link (a menu link to #cookie-settings): reopens the cookie banner.
+   Complianz and CookieYes handle their own classes (skrine_link_attrs); this only keeps the page from
+   jumping to the top and calls the banner directly if neither picked the click up. */
+add_action( 'wp_footer', function () {
+	?>
+<script>
+document.addEventListener("click", function (e) {
+	var a = e.target.closest && e.target.closest('a[href$="#cookie-settings"]');
+	if (!a) return;
+	e.preventDefault();
+	setTimeout(function () {
+		if (typeof window.cmplz_set_banner_status === "function") { window.cmplz_set_banner_status("show"); return; }
+		if (typeof window.revisitCkyConsent === "function") { window.revisitCkyConsent(); }
+	}, 0);
+});
+</script>
+	<?php
+}, 99 );

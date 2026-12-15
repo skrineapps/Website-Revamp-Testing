@@ -1691,3 +1691,8 @@ html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
 .sk-rc-notice { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-soft, #6b6b6b); }
 .sk-rc-notice a { color: inherit; text-decoration: underline; }
 .sk-rc-notice a:hover { color: var(--red, #c8102e); }
+
+/* (WordPress, 2.26.2) Complianz's floating "Manage consent" tab is not used: the footer's
+   "Cookie settings" link reopens the banner instead (inc/layout.php). Hidden here because
+   the banner's own setting comes in a stylesheet that LiteSpeed combines and caches. */
+#cmplz-manage-consent, #cmplz-manage-consent .cmplz-manage-consent { display: none !important; }

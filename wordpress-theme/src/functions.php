@@ -112,7 +112,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.24.6' ); // 2.24.6: practice areas: Recognition as dark honour cards instead of laurel badges
 // define( 'SKRINE_VERSION', '2.24.7' ); // 2.24.7: deals highlight stays on its row; Recognition cards all one layout
 // define( 'SKRINE_VERSION', '2.25.0' ); // 2.25.0: the Dec 2026 directory testimonials (lawyers, practice areas, sectors; Import → Testimonials)
-define( 'SKRINE_VERSION', '2.25.1' ); // 2.25.1: sector with testimonials: photo and quotes as one blended panel
+// define( 'SKRINE_VERSION', '2.25.1' ); // 2.25.1: sector with testimonials: photo and quotes as one blended panel
+// define( 'SKRINE_VERSION', '2.26.0' ); // 2.26.0: Google Analytics reads the cookie choice from Complianz as well as CookieYes
+// define( 'SKRINE_VERSION', '2.26.1' ); // 2.26.1: a footer menu link to #cookie-settings reopens the cookie banner
+define( 'SKRINE_VERSION', '2.26.2' ); // 2.26.2: Complianz's floating Manage consent tab hidden (the footer Cookie settings link replaces it)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
