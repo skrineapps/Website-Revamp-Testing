@@ -260,7 +260,9 @@ function skrine_cr_moments( $section, $n = 3 ) {
 		foreach ( array_slice( $list, 0, $n ) as $it ) {
 			// a leading emoji in a story's title is left off in this short list
 			$title = trim( preg_replace( '/^[^\p{L}\p{N}"“‘\'(]+/u', '', $it['title'] ) );
-			$out[] = array( 'life-story.html?n=' . rawurlencode( $it['slug'] ), $it['date'], mysql2date( 'd M Y', $it['date'] ), '' !== $title ? $title : $it['title'] );
+			// $out[] = array( 'life-story.html?n=' . rawurlencode( $it['slug'] ), $it['date'], mysql2date( 'd M Y', $it['date'] ), '' !== $title ? $title : $it['title'] );
+			// 2.30.0: the talks have no page of their own, so they aren't links
+			$out[] = array( 'development' === $section ? '' : 'life-story.html?n=' . rawurlencode( $it['slug'] ), $it['date'], mysql2date( 'd M Y', $it['date'] ), '' !== $title ? $title : $it['title'] );
 		}
 		return $out;
 	}

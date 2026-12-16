@@ -1,0 +1,57 @@
+/* =========================================================
+   SKRINE — home page loading screen (js/loader.js)
+   Covers the home page until the hero photo is ready, so the bare
+   layout underneath never flashes. A fast load shows only a plain cover in the
+   page's own colour, gone in a blink. Only a slow load (still going after 0.6s,
+   .is-slow) shows the logo: a pale Skrine logo, the real red logo sweeping in
+   from left to right at the pace the page actually loads; the screen fades away
+   once the sweep reaches the end.
+   ========================================================= */
+.sk-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: rgb(var(--canvas-rgb, 255, 255, 255));
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.sk-loader.is-slow { background: #fff; transition: opacity 0.55s ease, visibility 0s linear 0.55s, background-color 0.3s; }
+.sk-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.sk-loader-mark {
+  position: relative;
+  width: min(360px, 70vw);
+  aspect-ratio: 1250 / 160;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sk-loader.is-slow .sk-loader-mark { opacity: 1; }
+/* the pale logo underneath: the same image, faded to a light grey */
+.sk-loader-mark .sk-loader-ghost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.12;
+}
+/* the real logo, revealed from left to right as the page loads: js/loader.js sets --p (0% to 100%) */
+.sk-loader-mark .sk-loader-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+  transition: clip-path 0.4s cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+/* while it covers the page, the page underneath doesn't scroll */
+html.sk-loading, html.sk-loading body,
+html:has(#skLoader:not(.is-done)), html:has(#skLoader:not(.is-done)) body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-loader-mark .sk-loader-fill { transition: none; }
+}

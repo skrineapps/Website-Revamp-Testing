@@ -66,7 +66,8 @@ function skrine_content_types() {
 			'supports' => array( 'title', 'editor', 'thumbnail', 'revisions' ),
 			'notes'    => array(
 				'title'     => 'The talk\'s or story\'s title. The date is the "Published on" date in the Publish box (click Edit beside it to change it). Its page lists the newest first; the newest is featured at the top unless another story is ticked "Featured".',
-				'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading.',
+				// 'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading.',
+				'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading. Talks (Professional Development) have no page of their own: only the title, date and image show, so a talk\'s write-up is for your records.',
 				'thumbnail' => 'The featured image: on the story\'s card and at the top of its page (shown whole there). Landscape, at least 1200 × 630 px (talk posters: 1200 × 627), JPG under 500 KB. Set "Photo position" below for the cards.',
 			),
 		),
@@ -348,6 +349,10 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			return home_url( 'event.html?e=' . rawurlencode( skrine_slugify( $post->post_title ) ) );
 		case 'skrine_life':
 			// its own page (life-story.html?n=…, js/life-story.js)
+			// 2.30.0: a talk has no page of its own; it is listed on Professional Development
+			if ( 'development' === skrine_meta( $post->ID, 'section' ) ) {
+				return home_url( 'professional-development.html#storiesHead' );
+			}
 			return home_url( 'life-story.html?n=' . rawurlencode( skrine_life_slug( $post ) ) );
 		case 'skrine_deal':
 			return home_url( '/#deals' );

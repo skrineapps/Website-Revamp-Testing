@@ -16,7 +16,7 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 | **Global Network** | Small label, heading, the write-up beside the Lex Mundi logo, the paragraph under it, and **Memberships & Affiliations** (add, remove, reorder; short name, area, full name, what it is, what it means for clients). The globe and Regional Desks are part of the design. |
 | **Cases & Transactions** | Heading, line under it and the button. The deals themselves are in the **Deals** menu: headline, summary, background photo, sector tag, date, value label, figure, unit, words under the figure, practice area(s), lawyers (picked from People), the client and tag in the list, and their order. Add or delete deals there. |
 | **In the Spotlight** | Heading only. The cards are always the latest Alerts and the latest Publications (newest first); nothing to pick. |
-| **Awards** | Heading and intro; the **lead cards** (badge, directory, big number, list, the optional note and the names that open under it, one per line as `Name \| profile link`); the **firm awards** that roll over (award, full name, year, who gave it); and the **individually ranked lawyers** (name, ranking, directory, practice area, cut-out photo, profile link). All add / remove / reorder. |
+| **Awards** | Heading and intro; the **lead cards** (badge, directory, big number, list, the optional note and the names that open under it, one per line as `Name \| profile link`); a **View all awards** link under the cards (to the Awards page); and the **individually ranked lawyers** (name, ranking, directory, practice area, cut-out photo, profile link). All add / remove / reorder. |
 
 **Image requirements** (also shown beside each image field):
 
@@ -26,6 +26,14 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 - Deal background: at least **1600 × 1000 px**, landscape, JPG under 400 KB.
 - Award badges: PNG with a transparent background, about 320 px tall, under 150 KB.
 - Individually ranked photos: cut-out PNG (transparent background), at least 400 px tall.
+
+**Loading screen** (2.31.0, `css/loader.css`, `js/loader.js`): while the home page loads, a plain cover in the
+page's own colour hides it, so a half-loaded page never flashes. If the page is still loading after 0.6 s, the
+Skrine logo shows and fills in red at the pace the page really loads. Nothing to set.
+
+If the Awards lead cards or the individually ranked lawyers were ever changed and published in the Customizer,
+that saved version stays after the 2.31.0 update: edit those two lists under **Awards** to show the Chambers 2027
+card and the 25 ranked lawyers. Lists never changed there follow the update on their own.
 
 ## Home page announcement: Appearance > Customize > Home page announcement
 
@@ -218,7 +226,8 @@ A story without a featured image shows the trophy photo in the list, so the list
 
 The **Recent talks** on Professional Development, the **Recent moments** on Careers, and the stories on Skrine Dragons, Sports & Social, Social
 Responsibility and the Skrine Awards. Each story has its own page (`life-story.html?n=<its address>`) with its own
-SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
+SEO box, **except the talks**: Professional Development lists them as they are (title, date, poster), with no page
+of their own and nothing to click; an old talk address opens Professional Development. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
 (`seed/life.json`). The pages are drawn by the design's scripts (`js/life.js`, `js/life-story.js`), as before.
 
 | On the site | Edit in the story |
@@ -230,6 +239,7 @@ SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their wr
 | Write-up | The text editor ("Heading 2" gives a section heading) |
 | Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos**: one per line, the YouTube or Vimeo link as copied (watch, youtu.be, Shorts or the embed code all work), shown under the write-up |
 | Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
+| Off the website, kept in wp-admin | **Archive**: not listed anywhere (its page, Careers, search, sitemap) and its own page no longer opens. Also **Archive** / **Restore to the website** under its title in the list, or several at once with Bulk actions. Filter the list by "Archived". The 13 talks from 2024 and 2025 are imported archived |
 
 Add a talk from the **Recent talks** section of the Customizer ("add a talk"), or a race-diary story from Skrine
 Dragons' **Race diary** section; either starts in the right section. On Life at Skrine filtered by a section, the

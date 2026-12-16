@@ -77,9 +77,10 @@ function skrine_home_fields() {
 		array( 'awards_eyebrow', 'skrine_home_awards', 'Small label', 'text', '' ),
 		array( 'awards_title', 'skrine_home_awards', 'Heading', 'text', '' ),
 		array( 'awards_deck', 'skrine_home_awards', 'Line under the heading', 'text', '' ),
-		array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards · 2025–2026".' ),
+		// 2.30.0: the rolling firm awards were taken off the home page
+		// array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards · 2025–2026".' ),
 		array( 'ranked_eyebrow', 'skrine_home_awards', 'Individually ranked: small label', 'text', '' ),
-		array( 'ranked_title', 'skrine_home_awards', 'Individually ranked: heading', 'text', 'e.g. "Individually ranked, 2026".' ),
+		array( 'ranked_title', 'skrine_home_awards', 'Individually ranked: heading', 'text', 'e.g. "Individually ranked".' ),
 	);
 }
 
@@ -111,12 +112,12 @@ function skrine_home_lists() {
 			// 'names'       => array( 'Names that open under the note (optional)', 'textarea' ),
 			'names'       => array( 'People that open under the note (optional; each links to their profile)', 'people' ),
 		), 'source' ),
-		array( 'awards_roll', 'skrine_home_awards', 'Firm awards', 'The awards that roll over on their own; the newest first.', array(
-			'title'   => array( 'Award (large text)', 'text' ),
-			'caption' => array( 'Full name of the award / ranking', 'text' ),
-			'year'    => array( 'Year', 'text' ),
-			'source'  => array( 'Who gave it (in the index)', 'text' ),
-		), 'title' ),
+		// array( 'awards_roll', 'skrine_home_awards', 'Firm awards', 'The awards that roll over on their own; the newest first.', array(
+		// 'title'   => array( 'Award (large text)', 'text' ),
+		// 'caption' => array( 'Full name of the award / ranking', 'text' ),
+		// 'year'    => array( 'Year', 'text' ),
+		// 'source'  => array( 'Who gave it (in the index)', 'text' ),
+		// ), 'title' ),
 		array( 'ranked', 'skrine_home_awards', 'Individually ranked lawyers', 'The portrait cards that drift past. Photo: a cut-out PNG (transparent background), at least 400 px tall.', array(
 			// 'name'      => array( 'Name', 'text' ),
 			'name'      => array( 'Lawyer (from People)', 'person' ),
@@ -247,8 +248,10 @@ add_shortcode( 'skrine_home_awards', function () {
 		. '<h2 class="awards-title foil">' . $t( 'awards_title' ) . '</h2>'
 		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
 		// 2.28.1: "View all awards" to the Awards page, as in the design
-		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
-		. '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
+		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
+		// . '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
+		// 2.30.0: "View all awards" moved below the Chambers and Legal 500 cards
+		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
 
 	// lead cards
 	$leads = skrine_home_list( 'award_leads' );
@@ -291,8 +294,10 @@ add_shortcode( 'skrine_home_awards', function () {
 		}
 		$out .= '</div>';
 	}
+	$out .= '<p class="awards-more-row"><a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>';
 
-	// firm awards: the rolodex
+	// firm awards: the rolodex (2.30.0: no longer on the home page; kept switched off)
+	/*
 	$roll = array_values( array_filter( skrine_home_list( 'awards_roll' ), function ( $a ) { return ! empty( $a['title'] ); } ) );
 	if ( $roll ) {
 		$stage = '';
@@ -308,6 +313,8 @@ add_shortcode( 'skrine_home_awards', function () {
 			. '<div class="aw-stage">' . $stage . '</div>'
 			. '<div class="aw-side"><p class="aw-side-label">' . $t( 'roll_label' ) . '</p><ol class="aw-index" role="tablist" aria-label="Choose an award">' . $index . '</ol></div></section>';
 	}
+
+	*/
 
 	// individually ranked
 	$ranked = array_values( array_filter( skrine_home_list( 'ranked' ), function ( $r ) { return ! empty( $r['name'] ); } ) );

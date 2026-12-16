@@ -124,7 +124,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.28.2' ); // 2.28.2: Awards board rows show only the directory name (accolade line removed)
 // define( 'SKRINE_VERSION', '2.29.0' ); // 2.29.0: Social Responsibility as Life at Skrine chapter 04 (Customizer), Awards chapter 05; the home page announcement (pop-up, photo pop-up or bar); Contact: Legal Enquiries email only, payment line removed; new Skrine Dragons intro; award pictures without the tilt; award pages use the site's own header
 // define( 'SKRINE_VERSION', '2.29.1' ); // 2.29.1: Global Network body paragraphs justified
-define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
+// define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
+define( 'SKRINE_VERSION', '2.31.0' ); // 2.31.0: home page: Chambers 2027 card, 25 individually ranked (Chambers 2027, else Legal 500 2026), "View all awards" under the cards, rolling firm awards removed, loading screen when the page is slow; Life at Skrine: "Archive" on any story; Professional Development talks shown without pages of their own; Sports & Social list (Firm trips … Founders' Day)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

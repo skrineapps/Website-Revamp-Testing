@@ -201,6 +201,12 @@ function skrine_no_page_ids() {
 			}
 		}
 	}
+	// 2.30.0: Life at Skrine: the talks (no page of their own) and archived stories
+	foreach ( get_posts( array( 'post_type' => 'skrine_life', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => true ) ) as $id ) {
+		if ( skrine_meta( $id, 'archived' ) || 'development' === skrine_meta( $id, 'section' ) ) {
+			$ids[] = (int) $id;
+		}
+	}
 	// foreach ( array( 'alert', 'news', 'job', 'profile', 'life-story', 'practice-area', 'sector', 'search' ) as $slug ) {
 	foreach ( array( 'alert', 'news', 'event', 'job', 'profile', 'life-story', 'practice-area', 'practice-area-v2', 'sector', 'sector-v2', 'search' ) as $slug ) {
 		$p = get_page_by_path( $slug );
