@@ -153,6 +153,8 @@
 .ct-dept dd em { font-style: normal; font-weight: 400; color: var(--grey-700); }
 .ct-dept dd small { display: block; font-size: 13px; font-weight: 400; font-style: italic; color: var(--grey-700); }
 .ct-pay { padding-top: 18px; border-top: 1px solid var(--grey-300); font-size: 14.5px; color: var(--ink-soft); }
+/* the payment line was removed (Dec 2026); on a site imported before then its empty paragraph stays hidden */
+.ct-pay:empty { display: none; }
 .ct-pay a { color: var(--red); font-weight: 700; }
 .ct-pay i { font-size: 11px; }
 

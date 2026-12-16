@@ -13,7 +13,8 @@
      no scroll-through (a phone can't pin the hero), so it opens straight
      on the finished look, with no animation to wait for.
 
-   Value lines: each value's tagline (VALUES below).
+   Value lines: each value's tagline (VALUES below), shown under its own word
+   (a short red rule in front, no quotation marks) while that word is on.
    After the third value the hero settles into the finished look (all three
    words, "Ingenuity." on the red band, the original tagline) and "Our Story"
    pulses once. Scrolling back up (or tapping a word) returns to the values.
@@ -28,7 +29,7 @@
   if (!hero) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var BASE = (document.querySelector('link[href*="themes.css"]') || {}).href;
+  var BASE = window.SKRINE_THEME ? window.SKRINE_THEME + "css/themes.css" : (document.querySelector('link[href*="themes.css"]') || {}).href;
   // every design's own painting: [file under images/, where it sits, where the camera moves in]
   var ART = {
     "1": ["d25/arches.jpg", "70% 50%", "78% 50%"],     // white arches, a red ribbon
@@ -84,6 +85,18 @@
   VALUES.forEach(function () { steps.appendChild(document.createElement("span")); });
   panel.insertBefore(steps, panel.querySelector(".hero-tagline"));
 
+  // each value's line sits under its own word (was one quoted line under all three, in .hero-sub);
+  // it opens while its word is on, led by a short red rule instead of quotation marks
+  var lines = words.map(function (w, i) {
+    var ln = document.createElement("span");
+    ln.className = "v9-line";
+    var t = document.createElement("span");
+    t.textContent = VALUES[i] ? VALUES[i].line : "";
+    ln.appendChild(t);
+    w.insertAdjacentElement("afterend", ln);
+    return ln;
+  });
+
   var subOriginal = sub ? sub.innerHTML : "";
   var current = -1, seen = {}, DONE = VALUES.length;
 
@@ -92,29 +105,49 @@
     if (current === DONE) return;
     current = DONE;
     hero.classList.add("v9-done");
+    hero.classList.remove("v9-intro");
     words.forEach(function (w) { w.classList.remove("is-on"); w.setAttribute("aria-pressed", "false"); });
     Array.prototype.forEach.call(steps.children, function (s) { s.classList.remove("is-on"); s.classList.add("is-done"); });
-    if (sub) {
-      sub.classList.add("is-swapping");
-      setTimeout(function () { sub.innerHTML = subOriginal; sub.classList.remove("is-swapping"); }, reduce ? 0 : 320);
-    }
+    lines.forEach(function (ln) { ln.classList.remove("is-on"); });
+    // if (sub) {
+    //   sub.classList.add("is-swapping");
+    //   setTimeout(function () { sub.innerHTML = subOriginal; sub.classList.remove("is-swapping"); }, reduce ? 0 : 320);
+    // }
+    // (the original tagline comes back under the words; the value lines are under their own words)
+    if (sub) { sub.innerHTML = subOriginal; sub.classList.remove("is-hidden"); }
     if (story && !story.classList.contains("v9-ready")) story.classList.add("v9-ready");
+  }
+
+  // landing (laptop, before any scroll): just the three words, clear; no value line yet
+  var INTRO = -2;
+  function intro() {
+    if (current === INTRO) return;
+    current = INTRO;
+    hero.classList.remove("v9-done");
+    hero.classList.add("v9-intro");
+    words.forEach(function (w) { w.classList.remove("is-on"); w.setAttribute("aria-pressed", "false"); });
+    lines.forEach(function (ln) { ln.classList.remove("is-on"); });
+    if (sub) sub.classList.add("is-hidden");
   }
 
   function show(i) {
     if (i === current) return;
     current = i;
     hero.classList.remove("v9-done");
+    hero.classList.remove("v9-intro");
     if (mode !== "scroll") photo.style.setProperty("--zoom", VALUES[i].zoom);   // phone: step to this value's zoom
     words.forEach(function (w, k) { w.classList.toggle("is-on", k === i); w.setAttribute("aria-pressed", String(k === i)); });
     Array.prototype.forEach.call(steps.children, function (s, k) { s.classList.toggle("is-on", k === i); s.classList.toggle("is-done", k < i); });
-    if (sub) {
-      sub.classList.add("is-swapping");
-      setTimeout(function () {
-        sub.textContent = "“" + VALUES[i].line + "”";
-        sub.classList.remove("is-swapping");
-      }, reduce ? 0 : 320);
-    }
+    // if (sub) {
+    //   sub.classList.add("is-swapping");
+    //   setTimeout(function () {
+    //     sub.textContent = "“" + VALUES[i].line + "”";
+    //     sub.classList.remove("is-swapping");
+    //   }, reduce ? 0 : 320);
+    // }
+    // (the line opens under its own word; the tagline under the words steps aside meanwhile)
+    lines.forEach(function (ln, k) { ln.classList.toggle("is-on", k === i); });
+    if (sub) sub.classList.add("is-hidden");
     seen[i] = true;
     clearTimeout(settle);
     // phone: after resting on the last value, settle into the finished look
@@ -157,7 +190,10 @@
       var p = progress();
       // four bands of scroll: Wisdom, Fortitude, Ingenuity, then the finished look
       var band = Math.floor(p * (VALUES.length + 1) * 0.999);
-      if (band >= VALUES.length) finish(); else show(band);
+      // if (band >= VALUES.length) finish(); else show(band);
+      // before the visitor starts scrolling: the three words only; Wisdom's line opens on the first scroll
+      if (-hero.getBoundingClientRect().top < 24) intro();
+      else if (band >= VALUES.length) finish(); else show(band);
       hero.style.setProperty("--v9-p", p.toFixed(3));
       // zoom glides continuously with the scroll, from the first value's framing to the last
       var z = VALUES[0].zoom + (VALUES[VALUES.length - 1].zoom - VALUES[0].zoom) * p;
@@ -199,16 +235,20 @@
     photo.style.setProperty("--hz", "1");
     photo.style.setProperty("--zoom", VALUES[VALUES.length - 1].zoom);
     hero.classList.add("v9-static");
+    hero.classList.remove("v9-intro");
     if (current === DONE) return;
     current = DONE;
     hero.classList.add("v9-done");
     words.forEach(function (w) { w.classList.remove("is-on"); w.setAttribute("aria-pressed", "false"); w.removeAttribute("tabindex"); w.removeAttribute("role"); });
     Array.prototype.forEach.call(steps.children, function (s) { s.classList.remove("is-on"); s.classList.add("is-done"); });
-    if (sub) sub.innerHTML = subOriginal;
+    lines.forEach(function (ln) { ln.classList.remove("is-on"); });
+    // if (sub) sub.innerHTML = subOriginal;
+    if (sub) { sub.innerHTML = subOriginal; sub.classList.remove("is-hidden"); }
   }
 
   setMode();
-  if (mode === "scroll" && current < 0) show(0);
+  // if (mode === "scroll" && current < 0) show(0);
+  if (mode === "scroll" && current === -1) intro();
   if (desktopMQ.addEventListener) desktopMQ.addEventListener("change", setMode);
   else if (desktopMQ.addListener) desktopMQ.addListener(setMode);
 })();

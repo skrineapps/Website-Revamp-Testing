@@ -151,6 +151,11 @@ function skrine_link_attrs( $node ) {
 	if ( $node['target'] === '_blank' ) {
 		$a .= ' target="_blank" rel="noopener"';
 	}
+	// 2.26.1: a menu link to "#cookie-settings" reopens the cookie banner (Complianz's cmplz-show-banner;
+	// CookieYes's cky-banner-element), in place of the banner's floating "Manage consent" tab
+	if ( preg_match( '/#cookie-settings$/', (string) $node['url'] ) ) {
+		$a .= ' class="cmplz-show-banner cky-banner-element" role="button"';
+	}
 	return $a;
 }
 
@@ -174,10 +179,54 @@ function skrine_layout_defaults() {
 	);
 }
 
+/* get_theme_mod() without its sprintf() step on the default (a default with a link copied from Outlook,
+   "…%2B…", made it fail): the default is used only when nothing is saved */
+function skrine_get_mod( $name, $def = false ) {
+	$v = get_theme_mod( $name, null );
+	return null === $v ? $def : $v;
+}
+
 function skrine_mod( $key ) {
 	$d = skrine_layout_defaults();
-	return get_theme_mod( $key, $d[ $key ] );
+	return skrine_get_mod( $key, $d[ $key ] ); // was get_theme_mod()
 }
+
+/* The Customizer stopped with an error (500) on every Skrine panel. WordPress's get_theme_mod() runs a default
+   through sprintf() when it holds something like "%s". The lists' defaults are the design's content as JSON, and
+   some stories have links copied from Outlook ("…%3A%2F%2F…%2B…"): sprintf() met "%2B" and failed
+   ("Unknown format specifier B"). In JSON a "%" can be written "%" (the same character once read), so no
+   default contains a "%" for sprintf() to see. Runs after every panel has added its settings. */
+// add_action( 'customize_register', function ( $wp ) {
+// 	foreach ( $wp->settings() as $s ) {
+// 		if ( 'theme_mod' !== $s->type || ! is_string( $s->default ) || false === strpos( $s->default, '%' ) ) {
+// 			continue;
+// 		}
+// 		$t = ltrim( $s->default );
+// 		if ( '' !== $t && ( '[' === $t[0] || '{' === $t[0] ) && null !== json_decode( $s->default ) ) {
+// 			$s->default = str_replace( '%', '%', $s->default );
+// 		}
+// 	}
+// }, 999 );
+// (2.12.2: that covered only the lists; text and HTML fields with such a link still failed.) Now any default with a
+// "%" is swapped for a stand-in without one, and the real default is given back by the "theme_mod_<name>" filter,
+// which WordPress applies after its sprintf() step.
+add_action( 'customize_register', function ( $wp ) {
+	foreach ( $wp->settings() as $s ) {
+		if ( 'theme_mod' !== $s->type || ! is_string( $s->default ) || false === strpos( $s->default, '%' ) ) {
+			continue;
+		}
+		$id = $s->id_data();
+		if ( ! empty( $id['keys'] ) ) {
+			continue; // a part of a setting ("x[label]"): its default is not passed to get_theme_mod()
+		}
+		$real       = $s->default;
+		$stand_in   = 'skrine-default-' . md5( $real );
+		$s->default = $stand_in;
+		add_filter( 'theme_mod_' . $id['base'], function ( $v ) use ( $stand_in, $real ) {
+			return $v === $stand_in ? $real : $v;
+		} );
+	}
+}, 999 );
 
 add_action( 'customize_register', function ( $wp ) {
 	$d = skrine_layout_defaults();
@@ -349,3 +398,22 @@ function skrine_footer( $class = '' ) {
   </footer>
 	<?php
 }
+
+/* 2.26.1: "Cookie settings" footer link (a menu link to #cookie-settings): reopens the cookie banner.
+   Complianz and CookieYes handle their own classes (skrine_link_attrs); this only keeps the page from
+   jumping to the top and calls the banner directly if neither picked the click up. */
+add_action( 'wp_footer', function () {
+	?>
+<script>
+document.addEventListener("click", function (e) {
+	var a = e.target.closest && e.target.closest('a[href$="#cookie-settings"]');
+	if (!a) return;
+	e.preventDefault();
+	setTimeout(function () {
+		if (typeof window.cmplz_set_banner_status === "function") { window.cmplz_set_banner_status("show"); return; }
+		if (typeof window.revisitCkyConsent === "function") { window.revisitCkyConsent(); }
+	}, 0);
+});
+</script>
+	<?php
+}, 99 );

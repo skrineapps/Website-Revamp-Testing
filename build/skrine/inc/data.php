@@ -197,6 +197,26 @@ function skrine_type_ready( $type ) {
 	return $c && ( (int) $c->publish + (int) $c->draft + (int) $c->future + (int) $c->private ) > 0;
 }
 
+/* an alert's "Related documents" (2.22.0): [ { title, url } ], web addresses only, in the order chosen */
+function skrine_alert_docs( $id ) {
+	return skrine_docs_list( (string) skrine_meta( $id, 'docs' ) );
+}
+
+/* the same, from the field's saved JSON (also the unsaved field, for the live preview: inc/alert-tools.php) */
+function skrine_docs_list( $json ) {
+	$rows = json_decode( (string) $json, true );
+	$out  = array();
+	foreach ( is_array( $rows ) ? $rows : array() as $r ) {
+		$url = isset( $r['url'] ) ? esc_url_raw( trim( (string) $r['url'] ), array( 'http', 'https' ) ) : '';
+		if ( '' === $url ) {
+			continue;
+		}
+		$title = isset( $r['title'] ) ? trim( (string) $r['title'] ) : '';
+		$out[] = array( 'title' => '' !== $title ? $title : rawurldecode( basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ), 'url' => $url );
+	}
+	return $out;
+}
+
 /* ---------- one alert: [ its row in the lists, its full entry (null without text), ticked "Archive" ] ----------
    $with_body false: the full entry without its text (cheaper, for lists) */
 function skrine_alert_parts( $p, $refs, $with_body = true ) {
@@ -213,7 +233,9 @@ function skrine_alert_parts( $p, $refs, $with_body = true ) {
 		'label'    => skrine_meta( $p->ID, 'label' ) ?: null,
 		'date'     => get_the_date( 'Y-m-d', $p ),
 		'topic'    => skrine_term( $p->ID, 'skrine_topic' ),
-		'practice' => skrine_meta( $p->ID, 'practice' ),
+		// 'practice' => skrine_meta( $p->ID, 'practice' ),
+		// (2.18.0: left empty, the first practice area chosen on the alert)
+		'practice' => skrine_meta( $p->ID, 'practice' ) ?: ( $areas ? $refs[ $areas[0] ][0] : '' ),
 		'authors'  => skrine_names_text( $authors ),
 		'excerpt'  => skrine_summary( $p ),
 		'areas'    => $areas,
@@ -245,6 +267,8 @@ function skrine_alert_parts( $p, $refs, $with_body = true ) {
 			'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
 			'body'     => $with_body ? array( skrine_body( $p ) ) : array(),
 			'notes'    => $notes,
+			// PDFs to download, under the text (2.22.0, "Related documents" on the alert)
+			'docs'     => skrine_alert_docs( $p->ID ),
 			'archived' => $archived,
 			// under the title, each linking to its page
 			'areas'    => array_map( function ( $k ) use ( $refs ) {
@@ -542,6 +566,10 @@ function skrine_build_set( $set ) {
 			// same shape as js/practice-data-v2.js (inc/practices.php)
 			return array( 'SKRINE_CAPABILITIES_V2' => skrine_practices_data() );
 
+		case 'awards':
+			// 2.28.0: the Awards page, same shape as js/awards-data.js (inc/awards.php)
+			return skrine_awards_data();
+
 		case 'life':
 			// same shape as js/life-data.js and js/life-full-data.js (inc/life.php)
 			return skrine_life_data();
@@ -638,7 +666,27 @@ function skrine_deal_item( $p ) {
 		'img'        => skrine_thumb( $p->ID, 'full' ),
 		'client'     => skrine_meta( $p->ID, 'client' ),
 		'short'      => skrine_meta( $p->ID, 'list_sector' ),
+		'tags'       => skrine_deal_tags( skrine_meta( $p->ID, 'areas' ) ),
 	);
+}
+
+/* 2.24.0: a deal's pills ("area:<slug>" lines, Deals → "Practice areas and sectors") for js/deals-showcase.js:
+   [ { type: practice | disputes | sector, slug, title } ]; only ones that still have a page */
+function skrine_deal_tags( $raw ) {
+	$refs = function_exists( 'skrine_area_refs' ) ? skrine_area_refs() : array();
+	$out  = array();
+	foreach ( skrine_lines( (string) $raw ) as $k ) {
+		if ( ! isset( $refs[ $k ] ) ) {
+			continue;
+		}
+		$type  = strtok( $k, ':' );
+		$out[] = array(
+			'type'  => 'area' === $type ? 'practice' : $type,
+			'slug'  => substr( $k, strlen( $type ) + 1 ),
+			'title' => $refs[ $k ][0],
+		);
+	}
+	return $out;
 }
 
 /* built once per content version (cleared when anything is edited) */
@@ -687,6 +735,7 @@ function skrine_set_types() {
 		'practices'    => 'skrine_practice',
 		'archive'      => 'skrine_archive',
 		'life'         => 'skrine_life',
+		'awards'       => 'skrine_award',
 	);
 }
 

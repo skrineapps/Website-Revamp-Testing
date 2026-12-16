@@ -479,7 +479,7 @@
      ========================================================= */
   var detail = document.getElementById("paDetail");
   if (detail) {
-    var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("area");
+    var slug = new URLSearchParams(location.search).get("area");
     var area = AREAS.find(function (a) { return a.slug === slug; });
 
     if (!area) {
@@ -749,7 +749,7 @@
   /* ---------- Individual sector page ---------- */
   var sectorDetail = document.getElementById("sectorDetail");
   if (sectorDetail) {
-    var sslug = new URLSearchParams(window.SKRINE_QS || location.search).get("sector");
+    var sslug = new URLSearchParams(location.search).get("sector");
     var sector = SECTORS.find(function (s) { return s.slug === sslug; });
 
     if (!sector) {

@@ -114,6 +114,17 @@ function skrine_content_types() {
 				'editor' => 'The article\'s text, shown on its own page with an "Archived" note. The date (Publish box) is its publication date.',
 			),
 		),
+		// 2.28.0: the Awards page (inc/awards.php): each honour's write-up, in a directory chosen on the right
+		'skrine_award'       => array(
+			'plural'   => 'Awards',
+			'singular' => 'Honour',
+			'icon'     => 'dashicons-awards',
+			'supports' => array( 'title', 'editor', 'revisions' ),
+			'notes'    => array(
+				'title'  => 'The honour\'s title, e.g. "2027" for a year\'s rankings (shown as "Rankings 2027"), or "2026 - IFLR1000 Asia-Pacific Awards". Tick its directory under "Directories" on the right. The date under the title is the "Published on" date in the Publish box (click Edit beside it to change it).',
+				'editor' => 'The write-up, on the honour\'s own page. Add pictures (e.g. the rankings graphic) with Add Media; lawyers\' names can link to their profiles.',
+			),
+		),
 		'skrine_sector'      => array(
 			'plural'   => 'Sectors',
 			'singular' => 'Sector',
@@ -173,9 +184,18 @@ function skrine_fields( $type ) {
 			// 'practice'  => array( 'Short practice label', 'text', 'Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
 			// 'areas'     => array( 'Practice area(s)', 'choices', 'Tick the practice area(s) this alert belongs to. They show under the title, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices() ),
 			'areas'     => array( 'Practice area(s)', 'picks', 'Choose from the list; choose again to add more. They show under the title in this order, each linking to its page, and the alert is listed in their Insights.', skrine_area_choices(), null, null, array( 'area' => 'Practice areas', 'disputes' => 'Disputes pages', 'sector' => 'Sectors' ) ),
-			'practice'  => array( 'Short practice label', 'text', 'Optional. Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			// 'practice'  => array( 'Short practice label', 'text', 'Optional. Shown on the home page cards, e.g. "Tax" or "Corporate".' ),
+			// (2.18.0: filled in by itself from the first practice area when left empty, inc/data.php)
+			'practice'  => array( 'Short practice label', 'text', 'Optional: leave it empty and the first practice area above is used. Only needed for a shorter name, e.g. "Tax" or "Corporate".' ),
 			'authors'   => array( 'Authors', 'people', 'Someone who later leaves Skrine (is removed from People) stops being shown as an author by itself; the note at the end of every alert points readers to skrine@skrine.com.' ),
-			'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
+			// 'notes'     => array( 'Footnotes', 'html', 'One footnote per line, in order (1, 2, 3…). Link to them in the text with <sup><a href="#note-1" id="ref-1">1</a></sup>.' ),
+			// (2.18.0: the "Footnote" button in the text editor adds them, admin/alert-footnotes.js)
+			'notes'     => array( 'Footnotes', 'html', 'To add one: put the cursor in the text where its number goes and press the "Footnote" button in the editor\'s toolbar. Its text lands here, one footnote per line, numbered 1, 2, 3… in the order they appear. You can change a footnote\'s words here; to remove one, delete its number in the text, then press "Fix footnote numbers".' ),
+			// (2.22.0: PDFs to download, listed under the alert's text as "Related documents")
+			'docs'      => array( 'Related documents (PDF)', 'rows', 'Optional. Each one is listed under the alert\'s text as "Related documents", opening in a new tab. Press "Add", then "Choose from Media Library" to upload the PDF (or pick one already there); its name fills in by itself and can be shortened, e.g. "Employment Insurance System (Amendment) Bill 2026". To link a PDF inside a sentence instead, use the "Add Media" button above the text.', array(
+				'title' => array( 'Name shown', 'text', null, 'What readers see, e.g. "Practice Note 1/2026".' ),
+				'url'   => array( 'File', 'file', null, '' ),
+			) ),
 			'image_focus' => array( 'Photo position', 'focus', 'Click the part of the photo that must stay in view; the previews show how it sits on the Alerts page. Set the photo itself under "Featured image" (on the right): at least 1600 px wide, JPG under 400 KB. The cards are taller than wide, so keep the subject away from the edges. Without one, a photo is picked from the topic.' ),
 			'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on the Alerts page (or elsewhere on the site), kept in the Archive\'s list; its page still opens' ),
 		),
@@ -198,7 +218,9 @@ function skrine_fields( $type ) {
 		'skrine_event'       => array(
 			'date'           => array( 'Date', 'date', 'The (first) day of the event.' ),
 			'end_date'       => array( 'End date', 'date', 'Only for events longer than a day.' ),
-			'time'           => array( 'Time', 'text', 'e.g. "9:00 am – 12:30 pm" (Malaysia time). Written like this, "Add to calendar" puts the right hours in visitors\' calendars.' ),
+			// 'time'           => array( 'Time', 'text', 'e.g. "9:00 am – 12:30 pm" (Malaysia time). Written like this, "Add to calendar" puts the right hours in visitors\' calendars.' ),
+			// (2.18.0: chosen with a start and an end time, admin/event-time.js; still saved as "9:00 am – 12:30 pm")
+			'time'           => array( 'Time', 'text', 'Malaysia time. Choose when it starts and ends; "Add to calendar" puts these hours in visitors\' calendars.' ),
 			'type'           => array( 'Type', 'suggest', 'The red tag, e.g. Seminar, Webinar, Conference, Breakfast briefing. Type it, or pick one used before.' ),
 			'format'         => array( 'Format', 'select', '', array( '' => '(not shown)', 'In person' => 'In person', 'Online' => 'Online', 'Hybrid' => 'Hybrid (in person and online)' ) ),
 			'location'       => array( 'Venue', 'text', 'e.g. "Skrine, Wisma UOA Damansara, Kuala Lumpur", or "Online".' ),
@@ -209,16 +231,21 @@ function skrine_fields( $type ) {
 			'register_label' => array( 'Registration button', 'text', 'Optional. Leave empty for "Register your place"; e.g. "Join the webinar" or "Request an invitation".' ),
 		),
 		'skrine_deal'        => array(
-			'sector'       => array( 'Sector tag', 'text', 'The tag at the top of the card, e.g. "Oil & Gas · Energy".' ),
+			// 'sector'       => array( 'Sector tag', 'text', 'The tag at the top of the card, e.g. "Oil & Gas · Energy".' ),
+			// (2.18.0: with suggestions from the deals before)
+			'sector'       => array( 'Sector tag', 'suggest', 'The tag at the top of the card, e.g. "Oil & Gas · Energy". Type it, or pick one used before.' ),
 			'date'         => array( 'Date', 'date', 'Shown at the top right of the card, e.g. 06 Nov 2026. Leave empty to show no date.' ),
 			'value_label'  => array( 'Value label', 'text', 'The small line above the figure, e.g. "Deal value" or "Claim value". Leave empty for "Deal value".' ),
 			'figure'       => array( 'Figure', 'text', 'The big number, e.g. "RM1", "6.5" or "US$2.325".' ),
 			'unit'         => array( 'Figure unit', 'text', 'e.g. "bn", "m", "tcf", "jurisdictions".' ),
 			'figure_label' => array( 'Figure caption', 'text', 'The line under the figure, e.g. "sought in civil recovery suits in Malaysia".' ),
 			'practice'     => array( 'Practice area(s)', 'text', 'Under "Practice area" on the card. Several: separate with " · ", e.g. "Mergers & Acquisitions · Intellectual Property".' ),
+			// 2.24.0: the pills at the top of the card, each linking to its page
+			'areas'        => array( 'Practice areas and sectors (pills)', 'picks', 'Choose from the list; choose again to add more. They show as pills at the top of the card (practice areas in red, sectors in grey), each linking to its page. Leave empty to use the ones the design gives this deal, if any.', skrine_area_choices(), null, null, array( 'area' => 'Practice areas', 'disputes' => 'Disputes pages', 'sector' => 'Sectors' ) ),
 			'team'         => array( 'Lawyers', 'people', 'The Skrine lawyers on the matter, in the order to show them.' ),
 			'client'       => array( 'Client (list)', 'text', 'Short name in the list beside the card, e.g. "TotalEnergies" or "AME Elite × UEM Sunrise".' ),
-			'list_sector'  => array( 'Sector (list)', 'text', 'Short label in the list, e.g. "Oil & Gas".' ),
+			// 'list_sector'  => array( 'Sector (list)', 'text', 'Short label in the list, e.g. "Oil & Gas".' ),
+			'list_sector'  => array( 'Sector (list)', 'suggest', 'Short label in the list, e.g. "Oil & Gas". Type it, or pick one used before.' ),
 			'date_text'    => array( 'Date line (old)', 'text', 'Only used when "Date" above is empty (kept for deals entered before the date picker).' ),
 		),
 		'skrine_job'         => array(
@@ -247,6 +274,8 @@ function skrine_fields( $type ) {
 		'skrine_archive'     => skrine_archive_fields(),
 		// sectors: inc/sectors.php
 		'skrine_sector'      => skrine_sector_fields(),
+		// 2.28.0: the Awards page's honours: inc/awards.php
+		'skrine_award'       => skrine_award_fields(),
 		// Life at Skrine stories (Professional Development talks …): inc/life.php
 		'skrine_life'        => skrine_life_fields(),
 	);
@@ -331,6 +360,10 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			$col = get_the_terms( $post->ID, 'skrine_collection' );
 			$key = ( $col && ! is_wp_error( $col ) ) ? $col[0]->slug : '_items';
 			return $post->post_name ? home_url( 'archive-article.html?c=' . rawurlencode( $key ) . '&a=' . rawurlencode( $post->post_name ) ) : home_url( 'archive.html' );
+		case 'skrine_award':
+			// 2.28.0: its own page, under its directory
+			$dir = get_the_terms( $post->ID, 'skrine_award_dir' );
+			return ( $post->post_name && $dir && ! is_wp_error( $dir ) ) ? home_url( 'award.html?d=' . rawurlencode( $dir[0]->slug ) . '&e=' . rawurlencode( $post->post_name ) ) : home_url( 'awards.html' );
 		case 'skrine_practice':
 			// an area of dispute is a disputes page
 			if ( $post->post_name && 'dispute-area' === skrine_meta( $post->ID, 'kind' ) ) {
@@ -359,7 +392,9 @@ add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
 	// (archive items too: the text, then its details, on one page)
 	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive' ), true ) ? false : $use;
 	// (Life at Skrine stories too: the write-up, then section, photo position and gallery, on one page)
-	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life' ), true ) ? false : $use;
+	// return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life' ), true ) ? false : $use;
+	// (2.28.0: the Awards' honours too: the write-up, then its year, on one page)
+	return in_array( $type, array( 'skrine_person', 'skrine_job', 'skrine_alert', 'skrine_practice', 'skrine_sector', 'skrine_publication', 'skrine_news', 'skrine_event', 'skrine_archive', 'skrine_life', 'skrine_award' ), true ) ? false : $use;
 }, 10, 2 );
 
 /* ---------- People: list columns, role filter, title placeholder ---------- */
@@ -859,6 +894,12 @@ add_action( 'save_post', function ( $post_id, $post ) {
 					$row = array();
 					foreach ( $def[3] as $k => $f ) {
 						$x         = isset( $r[ $k ] ) ? (string) $r[ $k ] : '';
+						// $row[ $k ] = 'textarea' === $f[1] ? sanitize_textarea_field( $x ) : ( 'select' === $f[1] ? ( isset( $f[2][ $x ] ) ? $x : '' ) : sanitize_text_field( $x ) );
+						// (2.22.0: a file, e.g. an alert's Related documents: a web address only)
+						if ( 'file' === $f[1] ) {
+							$row[ $k ] = preg_match( '#^https?://#i', trim( $x ) ) ? esc_url_raw( trim( $x ), array( 'http', 'https' ) ) : '';
+							continue;
+						}
 						$row[ $k ] = 'textarea' === $f[1] ? sanitize_textarea_field( $x ) : ( 'select' === $f[1] ? ( isset( $f[2][ $x ] ) ? $x : '' ) : sanitize_text_field( $x ) );
 					}
 					$out[] = $row;

@@ -48,6 +48,27 @@
             save();
           });
           p.append(input);
+          // a file (2.22.0, an alert's Related documents): upload or choose it in the Media Library;
+          // an empty title takes the file's own name
+          if (f[1] === "file" && window.wp && wp.media) {
+            input.attr("placeholder", "https://…  (press the button to upload or choose)");
+            $('<button type="button" class="button" style="margin-top:6px">Choose from Media Library</button>').on("click", function (e) {
+              e.preventDefault();
+              var frame = wp.media({ title: "Choose a document", button: { text: "Use this document" }, multiple: false, library: { type: "application" } });
+              frame.on("select", function () {
+                var a = frame.state().get("selection").first().toJSON();
+                r[k] = a.url;
+                input.val(a.url);
+                if (!r[titleKey] && titleKey !== k) {
+                  r[titleKey] = a.title || a.filename || "";
+                  body.find(".skrine-row-field").first().find("input,textarea").val(r[titleKey]);
+                  head.find(".skrine-row-title").text(title(r, i));
+                }
+                save();
+              });
+              frame.open();
+            }).appendTo(p);
+          }
           if (f[3]) p.append($('<span class="description"></span>').text(f[3]));
           body.append(p);
         });

@@ -21,7 +21,10 @@
     action: "skrine_enquiry",
     errorEl: err,
     onDone: function () {
-      done.textContent = (form.getAttribute("data-done") || "").trim() || DONE;
+      // done.textContent = (form.getAttribute("data-done") || "").trim() || DONE;
+      // (a WordPress shortcode left unfilled, e.g. "[skrine_contact_done]", is never shown: DONE instead)
+      var said = (form.getAttribute("data-done") || "").trim();
+      done.textContent = said && !/^\[[a-z0-9_ ="]+\]$/i.test(said) ? said : DONE;
       done.hidden = false;
       form.reset();
     }

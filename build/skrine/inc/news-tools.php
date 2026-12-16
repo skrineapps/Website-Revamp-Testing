@@ -223,7 +223,19 @@ add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
 	// as on the story page (css/article.css .ar-body h2): a short red line above the heading
 	$init['content_style'] = ( isset( $init['content_style'] ) ? $init['content_style'] . ' ' : '' )
 		. 'h2{position:relative;padding-top:18px;margin-top:1.6em;font:700 24px/1.3 Merriweather,Georgia,serif;color:#1d1d1f}'
-		. 'h2::before{content:"";position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}'
+		// . 'h2::before{content:"";position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}'
+		// (2.14.2: single quotes. WordPress writes this style into a script inside double quotes without escaping them,
+		//  so content:"" broke that script: the Visual tab never loaded, showed the HTML, and left "mce_SELRES" markers)
+		. "h2::before{content:'';position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}"
 		. 'h3{font:700 18px/1.4 Merriweather,Georgia,serif}';
 	return $init;
 }, 10, 2 );
+
+/* 2.14.2: the empty markers the broken Visual tab left in stories (<span data-mce-type="bookmark" … class="mce_SELRES_start">)
+   are taken out when a story is saved. They are only the editor's own cursor markers, never real content. */
+add_filter( 'content_save_pre', function ( $content ) {
+	if ( ! is_string( $content ) || false === strpos( $content, 'mce_SELRES_' ) ) {
+		return $content;
+	}
+	return preg_replace( '#<span\b[^>]*\bmce_SELRES_(?:start|end)\b[^>]*>[^<]*</span>#i', '', $content );
+} );

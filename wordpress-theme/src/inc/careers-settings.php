@@ -37,11 +37,15 @@ function skrine_cr_defaults() {
 /* the chapters: number, layout (fixed by the design) and the Life at Skrine section their moments come from */
 function skrine_cr_chapters() {
 	return array(
-		'development' => array( 'num' => '01', 'flip' => false, 'grey' => false, 'extra' => 'lead', 'name' => 'Professional Development' ),
+		// 'development' => array( 'num' => '01', 'flip' => false, 'grey' => false, 'extra' => 'lead', 'name' => 'Professional Development' ),
+		// 2.30.0: the committee head's card gave way to three small photos, as in the other chapters
+		'development' => array( 'num' => '01', 'flip' => false, 'grey' => false, 'extra' => 'stack', 'name' => 'Professional Development' ),
 		'dragons'     => array( 'num' => '02', 'flip' => true, 'grey' => false, 'extra' => 'stack', 'name' => 'Skrine Dragons' ),
 		'socials'     => array( 'num' => '03', 'flip' => false, 'grey' => true, 'extra' => 'stack', 'name' => 'Sports & Social' ),
 		'responsibility' => array( 'num' => '04', 'flip' => true, 'grey' => false, 'extra' => 'stack', 'name' => 'Social Responsibility' ),
-		'awards'      => array( 'num' => '05', 'flip' => false, 'grey' => true, 'extra' => 'service', 'name' => 'Skrine Awards' ),
+		// 'awards'      => array( 'num' => '05', 'flip' => false, 'grey' => true, 'extra' => 'service', 'name' => 'Skrine Awards' ),
+		// 2.30.0: three small photos, then the long-service years
+		'awards'      => array( 'num' => '05', 'flip' => false, 'grey' => true, 'extra' => 'service', 'stack' => true, 'name' => 'Skrine Awards' ),
 	);
 }
 
@@ -59,7 +63,7 @@ function skrine_cr_routes() {
 function skrine_cr_sections() {
 	$jobs = admin_url( 'edit.php?post_type=skrine_job' );
 	$out  = array(
-		'skrine_cr_top'     => array( 'Top of the page', 'The heading, the write-up about Life at Skrine, the two buttons and the four photos beside them.' ),
+		'skrine_cr_top'     => array( 'Top of the page', 'The heading, the write-up about Life at Skrine, the button(s) and the four photos beside them. Leave the second button\'s text empty to leave it out.' ),
 		'skrine_cr_values'  => array( 'How we look after our people', '' ),
 		'skrine_cr_marquee' => array( 'Photo carousel', 'The strip of photos that slides across the page.' ),
 	);
@@ -166,7 +170,8 @@ function skrine_cr_lists() {
 		array( 'marquee', 'skrine_cr_marquee', 'Photos', 'As many as you like; the strip loops by itself, so it never runs out. Each at least 600 × 450 px (cropped to 4:3).', $photo( 'marquee', array( 4, 3, 120, 'In the strip' ) ), 'caption' ),
 	);
 	foreach ( skrine_cr_chapters() as $k => $c ) {
-		if ( 'stack' === $c['extra'] ) {
+		// if ( 'stack' === $c['extra'] ) {
+		if ( 'stack' === $c['extra'] || ! empty( $c['stack'] ) ) {
 			$out[] = array( $k . '_stack', 'skrine_cr_ch_' . $k, 'Small photos under the large one', 'Three fit the design. Each at least 600 × 450 px (cropped to 4:3).', $photo( 'stack', array( 4, 3, 120, 'Small photo' ) ), 'caption' );
 		}
 	}
@@ -368,7 +373,10 @@ function skrine_cr_chapter( $k, $c ) {
 				. ( $photo ? '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy"' . skrine_lp_pos( skrine_get_mod( 'skrine_cr_focus_' . $k . '_lead', skrine_cr_design_image( $k . '_lead' )['focus'] ) ) . '>' : '' )
 				. '<figcaption>' . ( '' !== $name ? '<strong>' . esc_html( $name ) . '</strong>' : '' ) . esc_html( $t( 'lead_line' ) ) . '</figcaption></figure>' . "\n";
 		}
-	} elseif ( 'stack' === $c['extra'] ) {
+	}
+	// } elseif ( 'stack' === $c['extra'] ) {
+	// 2.30.0: a chapter can have the small photos as well as its long-service years (Skrine Awards)
+	if ( 'stack' === $c['extra'] || ! empty( $c['stack'] ) ) {
 		$stack = array_filter( skrine_cr_list( $k . '_stack' ), 'skrine_cr_has_photo' );
 		if ( $stack ) {
 			$media .= '<div class="kit-stack">' . "\n";
@@ -377,7 +385,9 @@ function skrine_cr_chapter( $k, $c ) {
 			}
 			$media .= '</div>' . "\n";
 		}
-	} elseif ( 'service' === $c['extra'] ) {
+	}
+	// } elseif ( 'service' === $c['extra'] ) {
+	if ( 'service' === $c['extra'] ) {
 		$years = skrine_cr_lines( $k . '_service' );
 		if ( $years ) {
 			$media .= '<ol class="cr-service" aria-label="Long-service award milestones">';

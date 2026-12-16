@@ -767,6 +767,119 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) { .cv2-rec-medal { transition: none; } .cv2-rec-badge:hover .cv2-rec-medal { transform: none; } }
 
+/* (in use) each ranking as a dark "honour" card, in the look of the home page's Awards section: the band / tier
+   large in a metallic finish (the directory, when there is no band), directory and year above, area below; a red
+   rule down the side, a soft red glow in the corner, and a sheen across it on hover */
+.cv2-rk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(12px, 1.6vw, 20px); }
+.cv2-rk {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 190px; padding: clamp(24px, 2.4vw, 32px) clamp(24px, 2.4vw, 32px) clamp(22px, 2.2vw, 28px) calc(clamp(24px, 2.4vw, 32px) + 6px);
+  border-radius: 16px;
+  background: linear-gradient(150deg, #2b2c31 0%, #1c1d21 60%, #16171a 100%);
+  color: #fff;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.cv2-rk::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+/* the sheen: a band of light that crosses the card on hover */
+.cv2-rk::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.09) 48%, transparent 61%);
+  transform: translateX(-100%); transition: transform 0.9s var(--ease);
+}
+.cv2-rk:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -24px rgba(0, 0, 0, 0.6); }
+.cv2-rk:hover::after { transform: translateX(100%); }
+.cv2-rk-glow { position: absolute; right: -60px; top: -70px; z-index: -1; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(195, 32, 48, 0.45), transparent 70%); pointer-events: none; }
+.cv2-rk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+.cv2-rk-label { font: 700 11.5px/1.4 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.cv2-rk-year { flex: none; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; font: 700 11px/1 var(--font-body); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.85); }
+.cv2-rk-big {
+  margin-top: auto;
+  font: 900 clamp(38px, 3.6vw, 52px)/1.02 var(--font-display);
+  background: linear-gradient(100deg, #cecbcc 0%, #ffffff 40%, #ecedec 60%, #bdbabb 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* no band given: the directory's name is the big line, a little smaller */
+/* .cv2-rk.is-plain .cv2-rk-big { font-size: clamp(26px, 2.3vw, 32px); line-height: 1.15; } */
+/* (every card now has the same layout: "Ranked" is as large as "Band 3") */
+.cv2-rk-area { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+@media (prefers-reduced-motion: reduce) { .cv2-rk, .cv2-rk::after { transition: none; } .cv2-rk:hover { transform: none; } }
+
+/* (Dec 2026) new order of emphasis: the directory first (large, metallic Merriweather), the practice area second,
+   and the result (Band 3 / Tier 2 / Ranked) last, as a small red badge at the foot with the year beside it */
+.cv2-rk { gap: 12px; }
+.cv2-rk-dir {
+  font: 800 clamp(24px, 2.1vw, 30px)/1.18 var(--font-display);
+  background: linear-gradient(100deg, #d6d3d4 0%, #ffffff 40%, #ecedec 60%, #c4c1c2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: 24px; /* clear of the corner glow */
+}
+.cv2-rk .cv2-rk-area { font: 600 16px/1.45 var(--font-body); color: rgba(255, 255, 255, 0.82); }
+.cv2-rk-foot { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.cv2-rk-result {
+  padding: 5px 12px; border-radius: 999px; background: var(--red); color: #fff;
+  font: 700 11.5px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.cv2-rk-foot .cv2-rk-year { padding: 0; border: 0; color: rgba(255, 255, 255, 0.55); }
+/* (2.26.4) the result as muted text, not a red pill: a small red dot leads it in */
+.cv2-rk-result { padding: 0; border-radius: 0; background: none; color: rgba(255, 255, 255, 0.68); display: inline-flex; align-items: center; gap: 8px; }
+.cv2-rk-result::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.cv2-rk-foot .cv2-rk-year::before { content: "·"; margin-right: 10px; color: rgba(255, 255, 255, 0.35); }
+
+/* ---------- design options for review (js: ?rk=light | stats | ribbon | red) ---------- */
+
+/* A. light: white cards like the Insights cards, a red rule along the top, the band in large red */
+.cv2-rk-grid--light .cv2-rk { background: var(--white); color: var(--ink); box-shadow: 0 1px 0 var(--grey-300), 0 14px 32px -22px rgba(0, 0, 0, 0.35); }
+.cv2-rk-grid--light .cv2-rk::before { left: 0; right: 0; bottom: auto; width: auto; height: 4px; }
+.cv2-rk-grid--light .cv2-rk::after { background: linear-gradient(105deg, transparent 35%, rgba(195, 32, 48, 0.06) 48%, transparent 61%); }
+.cv2-rk-grid--light .cv2-rk-glow { background: radial-gradient(circle, rgba(195, 32, 48, 0.1), transparent 70%); }
+.cv2-rk-grid--light .cv2-rk-label { color: var(--grey-500); }
+.cv2-rk-grid--light .cv2-rk-year { border-color: var(--red-soft, #f6dfe2); background: var(--red-soft, #f6dfe2); color: var(--red); }
+.cv2-rk-grid--light .cv2-rk-big { background: none; color: var(--red); }
+.cv2-rk-grid--light .cv2-rk.is-plain .cv2-rk-big { color: var(--ink); }
+.cv2-rk-grid--light .cv2-rk-area { color: var(--grey-700); }
+
+/* B. stats: no boxes, an editorial row of big figures split by thin rules (as a magazine's facts panel) */
+.cv2-rk-grid--stats { gap: 0; border-top: 1px solid var(--grey-300); border-bottom: 1px solid var(--grey-300); }
+.cv2-rk-grid--stats .cv2-rk { min-height: 0; padding: clamp(26px, 3vw, 38px) clamp(20px, 2.4vw, 34px); border-radius: 0; background: none; color: var(--ink); box-shadow: none; }
+.cv2-rk-grid--stats .cv2-rk + .cv2-rk { border-left: 1px solid var(--grey-300); }
+.cv2-rk-grid--stats .cv2-rk::before { top: clamp(26px, 3vw, 38px); bottom: auto; left: clamp(20px, 2.4vw, 34px); width: 36px; height: 3px; transform: translateY(-14px); }
+.cv2-rk-grid--stats .cv2-rk::after, .cv2-rk-grid--stats .cv2-rk-glow { display: none; }
+.cv2-rk-grid--stats .cv2-rk:hover { transform: none; box-shadow: none; }
+.cv2-rk-grid--stats .cv2-rk-label { color: var(--grey-500); }
+.cv2-rk-grid--stats .cv2-rk-year { border: 0; padding: 0; color: var(--grey-500); }
+.cv2-rk-grid--stats .cv2-rk-big { margin-top: 6px; background: none; color: var(--red); font-size: clamp(44px, 4.4vw, 64px); }
+.cv2-rk-grid--stats .cv2-rk.is-plain .cv2-rk-big { color: var(--ink); font-size: clamp(26px, 2.3vw, 32px); }
+.cv2-rk-grid--stats .cv2-rk-area { color: var(--grey-700); }
+@media (max-width: 640px) { .cv2-rk-grid--stats .cv2-rk + .cv2-rk { border-left: 0; border-top: 1px solid var(--grey-300); } }
+
+/* C. ribbon: white cards with a red bookmark ribbon at the top right carrying the year; the band in ink
+   over a short red rule */
+.cv2-rk-grid--ribbon .cv2-rk { background: var(--white); color: var(--ink); padding-right: 90px; box-shadow: 0 1px 0 var(--grey-300), 0 14px 32px -22px rgba(0, 0, 0, 0.35); }
+.cv2-rk-grid--ribbon .cv2-rk::before { display: none; }
+.cv2-rk-grid--ribbon .cv2-rk::after { background: linear-gradient(105deg, transparent 35%, rgba(195, 32, 48, 0.06) 48%, transparent 61%); }
+.cv2-rk-grid--ribbon .cv2-rk-glow { display: none; }
+.cv2-rk-grid--ribbon .cv2-rk-label { color: var(--grey-500); }
+.cv2-rk-grid--ribbon .cv2-rk-year {
+  position: absolute; top: 0; right: 26px; display: flex; align-items: flex-start; justify-content: center;
+  width: 46px; height: 64px; padding: 14px 0 0; border: 0; border-radius: 0; background: var(--red); color: var(--white);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transition: height 0.35s var(--ease);
+}
+.cv2-rk-grid--ribbon .cv2-rk:hover .cv2-rk-year { height: 74px; }
+.cv2-rk-grid--ribbon .cv2-rk-big { background: none; color: var(--ink); padding-bottom: 14px; position: relative; }
+.cv2-rk-grid--ribbon .cv2-rk-big::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; background: var(--red); }
+.cv2-rk-grid--ribbon .cv2-rk-area { color: var(--grey-700); }
+
+/* D. red: solid brand-red cards, white wording; the band large in white */
+.cv2-rk-grid--red .cv2-rk { background: linear-gradient(150deg, #d02a3a 0%, var(--red) 55%, #a51a28 100%); box-shadow: 0 18px 40px -24px rgba(140, 20, 30, 0.6); }
+.cv2-rk-grid--red .cv2-rk::before { background: rgba(255, 255, 255, 0.35); }
+.cv2-rk-grid--red .cv2-rk::after { background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 48%, transparent 61%); }
+.cv2-rk-grid--red .cv2-rk-glow { background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%); }
+.cv2-rk-grid--red .cv2-rk-label, .cv2-rk-grid--red .cv2-rk-area { color: rgba(255, 255, 255, 0.85); }
+.cv2-rk-grid--red .cv2-rk-year { border-color: rgba(255, 255, 255, 0.5); color: var(--white); }
+.cv2-rk-grid--red .cv2-rk-big { background: none; color: var(--white); }
+
 /* ---------- Our Work split 70 / 30 (js: addWork) ----------
    wide: this page's own work, same expandable rows as before;
    narrow: the other side of the practice (Disputes on an advisory page, Advisory on a
@@ -896,3 +1009,138 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* ---------- Common Questions (practice area pages): expandable rows, one question each ---------- */
+.cv2-faq-list { border-top: 1px solid var(--grey-100); }
+.cv2-faq-item { border-bottom: 1px solid var(--grey-100); }
+.cv2-faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.45; color: var(--ink);
+  transition: color 0.25s;
+}
+.cv2-faq-q::-webkit-details-marker { display: none; }
+.cv2-faq-q:hover, .cv2-faq-q:focus-visible { color: var(--red); }
+.cv2-faq-icon { flex: none; font-size: 13px; color: var(--red); transition: transform 0.3s var(--ease); }
+.cv2-faq-item[open] .cv2-faq-icon { transform: rotate(45deg); }
+.cv2-faq-a { max-width: 78ch; margin: 0 0 20px; font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+
+/* =========================================================
+   Practice Areas page: "Prefer to start with your industry?"
+   A band under the grid that leads straight to Sectors (no trip back up to the Services menu):
+   a short invitation and button on the left, every sector as a pill on the right.
+   ========================================================= */
+.pa-cross {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 3.6vw, 44px) clamp(24px, 3.6vw, 48px);
+  border-radius: 20px;
+  border: 1px solid #cecbcc;
+  border-top: 3px solid var(--red);
+  background: linear-gradient(160deg, #f8f8f7 0%, #eeeeed 100%);
+  box-shadow: 0 30px 60px -44px rgba(0, 0, 0, 0.45);
+}
+.pa-cross-eyebrow { font: 700 11.5px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
+.pa-cross-title { margin-top: 8px; font: 900 clamp(24px, 2.4vw, 32px) / 1.2 var(--font-display); color: var(--ink); }
+.pa-cross-text { margin-top: 12px; max-width: 46ch; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+.pa-cross-btn { margin-top: 22px; }
+.pa-cross-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pa-cross-list:empty { display: none; }
+.pa-cross-list a {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 32, 35, 0.16);
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+.pa-cross-list a:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-2px); }
+.pa-cross-list a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .pa-cross { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .pa-cross { padding: 24px 20px; border-radius: 16px; }
+  .pa-cross-btn { width: 100%; justify-content: center; }
+  .pa-cross-list { gap: 8px; }
+  .pa-cross-list a { padding: 8px 13px; font-size: 13px; }
+}
+
+/* the one-line version (in use): a quiet line under the grid, the link in brand red */
+.pa-cross-line {
+  margin-top: clamp(28px, 3.5vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(31, 32, 35, 0.12);
+  text-align: center;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+.pa-cross-line a { margin-left: 6px; font-weight: 700; color: var(--red); white-space: nowrap; text-decoration: none; }
+.pa-cross-line a i { margin-left: 4px; font-size: 12px; transition: transform 0.25s var(--ease); }
+.pa-cross-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pa-cross-line a:hover i { transform: translateX(3px); }
+/* bigger: the question in Merriweather, the link a size up */
+.pa-cross-line { padding-top: 28px; font: 400 clamp(19px, 1.7vw, 24px) / 1.5 var(--font-display); color: var(--ink); }
+.pa-cross-line a { margin-left: 10px; font: 700 clamp(17px, 1.4vw, 20px) var(--font-body); }
+.pa-cross-line a i { font-size: 15px; }
+
+/* "Prefer to start with your industry?" close: the same layout as Our Story's
+   "Six decades on, our principles remain." (story.css .st-next) */
+.pa-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--grey-300);
+}
+.pa-next h2 { font: 900 clamp(24px, 2.4vw, 34px) / 1.25 var(--font-display); color: var(--ink); }
+.pa-next-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 700px) {
+  .pa-next { flex-direction: column; align-items: flex-start; }
+}
+
+/* (Dec 2026) sector page with directory testimonials: the photo and the quotes are one panel.
+   The photo sits behind the right side, softened and fading into the band's pale tone on the left,
+   so the quote reads on the page colour and the picture is only atmosphere (js/capabilities-v2.js) */
+.pa-qband--photo { padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px); }
+.pa-qband--photo::after { display: none; }
+.pa-qband-photo { position: absolute; inset: 0 0 0 auto; width: 62%; z-index: -1; pointer-events: none; }
+.pa-qband-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(0.35) saturate(0.8) contrast(0.95);
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 85%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 35%, #000 85%);
+}
+/* a brand wash over the picture, so it takes on the site's grey-and-red */
+.pa-qband-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(var(--pale-rgb, 236, 237, 236)) 0%, rgba(var(--pale-rgb, 236, 237, 236), 0.2) 60%, rgba(195, 32, 48, 0.12) 100%);
+}
+@media (max-width: 760px) {
+  .pa-qband-photo { width: 100%; }
+  .pa-qband-photo img { opacity: 0.22; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+}
+/* the fade on the whole photo layer (picture and wash together), so no edge shows where it starts */
+.pa-qband-photo {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 30%, #000 80%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.4) 30%, #000 80%);
+}
+.pa-qband-photo img { -webkit-mask-image: none; mask-image: none; }
+.pa-qband-photo::after { background: linear-gradient(90deg, rgba(var(--pale-rgb, 236, 237, 236), 0.55) 0%, rgba(var(--pale-rgb, 236, 237, 236), 0.15) 60%, rgba(195, 32, 48, 0.12) 100%); }
+@media (max-width: 760px) {
+  .pa-qband-photo { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%); }
+}
+/* (2.27.0) no red dot before the result */
+.cv2-rk-result::before { content: none; }

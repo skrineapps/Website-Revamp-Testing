@@ -55,6 +55,7 @@ function skrine_alert_preview_data() {
 		$topic   = isset( $in['sk_topic'] ) ? sanitize_text_field( $in['sk_topic'] ) : '';
 		$authors = isset( $in['sk_authors'] ) ? skrine_lines( sanitize_textarea_field( $in['sk_authors'] ) ) : array();
 		$notes   = isset( $in['sk_notes'] ) ? skrine_lines( wp_kses_post( $in['sk_notes'] ) ) : array();
+		$docs    = isset( $in['sk_docs'] ) ? skrine_docs_list( (string) $in['sk_docs'] ) : array(); // 2.22.0: Related documents
 	} else {
 		// WordPress's Preview button: the saved alert, or the newer autosave of its text
 		$title   = $post->post_title;
@@ -70,6 +71,7 @@ function skrine_alert_preview_data() {
 		$topic   = skrine_term( $id, 'skrine_topic' );
 		$authors = skrine_lines( skrine_meta( $id, 'authors' ) );
 		$notes   = skrine_lines( skrine_meta( $id, 'notes' ) );
+		$docs    = skrine_alert_docs( $id ); // 2.22.0: Related documents
 	}
 	// phpcs:enable
 
@@ -88,6 +90,7 @@ function skrine_alert_preview_data() {
 		'authors'  => array_map( function ( $n ) { return array( 'name' => $n, 'role' => '' ); }, $authors ),
 		'body'     => array( do_shortcode( $body ) ),
 		'notes'    => array_map( function ( $html, $i ) { return array( 'n' => $i + 1, 'html' => $html ); }, $notes, array_keys( $notes ) ),
+		'docs'     => $docs,
 		'preview'  => true,
 	);
 	return $data;
@@ -198,7 +201,9 @@ function skrine_alert_preview_box( $post ) {
 		<div class="skrine-pv-code" id="skrine-pv-code" hidden>
 			<label for="skrine-html" class="screen-reader-text">Alert HTML</label>
 			<textarea id="skrine-html" rows="30"></textarea>
-			<p class="description">Changes here go straight into the alert text and the preview. Footnotes are in the Footnotes field below; link to them with <code>&lt;sup&gt;&lt;a href="#note-1" id="ref-1"&gt;1&lt;/a&gt;&lt;/sup&gt;</code>.</p>
+			<?php /* <p class="description">Changes here go straight into the alert text and the preview. Footnotes are in the Footnotes field below; link to them with <code>&lt;sup&gt;&lt;a href="#note-1" id="ref-1"&gt;1&lt;/a&gt;&lt;/sup&gt;</code>.</p> */ ?>
+			<?php /* (2.18.0: footnotes are added with the "Footnote" button, admin/alert-footnotes.js) */ ?>
+			<p class="description">Changes here go straight into the alert text and the preview. To add a footnote, use the "Footnote" button in the text editor's toolbar.</p>
 		</div>
 		<div class="skrine-pv-frame" id="skrine-pv-frame" data-device="desktop"><iframe name="skrine-pv-iframe" id="skrine-pv-iframe" title="Preview of this alert"></iframe></div>
 	</div>
@@ -227,4 +232,84 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'labels'     => array_values( array_filter( array_keys( skrine_fields( 'skrine_alert' )['label'][3] ) ) ),
 		'home'       => home_url( '/' ),
 	) );
+} );
+
+/* ---------- 2.18.0: the "Footnote" button (admin/alert-footnotes.js) ----------
+   In the alert's text editor (Visual and Text tabs): put the cursor where the number goes, press "Footnote", type
+   the footnote. The number is put in the text and the footnote in the Footnotes field, and all footnotes are
+   numbered again 1, 2, 3… in the order they appear in the text. The text and the Footnotes field keep exactly the
+   format Import from Word writes (<sup><a href="#note-1" id="ref-1">1</a></sup>; one footnote per line). */
+
+function skrine_is_alert_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	return $screen && 'skrine_alert' === $screen->post_type && 'post' === $screen->base;
+}
+
+add_filter( 'mce_external_plugins', function ( $plugins ) {
+	if ( skrine_is_alert_screen() ) {
+		$plugins['skrine_footnote'] = get_template_directory_uri() . '/admin/alert-footnotes-mce.js?v=' . SKRINE_VERSION;
+	}
+	return $plugins;
+} );
+
+add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
+	if ( 'content' === $editor_id && skrine_is_alert_screen() ) {
+		$buttons[] = 'skrine_footnote';
+	}
+	return $buttons;
+}, 10, 2 );
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! skrine_is_alert_screen() ) {
+		return;
+	}
+	wp_enqueue_script( 'skrine-alert-footnotes', get_template_directory_uri() . '/admin/alert-footnotes.js', array( 'jquery', 'quicktags' ), SKRINE_VERSION, true );
+} );
+
+/* ---------- 2.20.0: section headings for "On this page", and the tidy-up when saving (admin/alert-sections.js) ----------
+   The alert page lists the section headings (<h2>) under "On this page" when there are 2 or more. The Paragraph menu
+   names only what the alert page uses (Heading 1 is the page title; 4-6 were never meant for alerts: text already
+   using them is kept as it is), a "Section heading" button sits in the toolbar, and the "On this page" box lists the
+   sections as you type. Saving turns "Heading 1" into section headings, drops empty headings and numbers the
+   footnotes again. Import from Word is unchanged (Word's Heading 1 already becomes a section heading). */
+
+add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
+	if ( 'content' !== $editor_id || ! skrine_is_alert_screen() ) {
+		return $buttons;
+	}
+	$at = array_search( 'formatselect', $buttons, true );
+	if ( false === $at ) {
+		$buttons[] = 'skrine_section';
+	} else {
+		array_splice( $buttons, $at + 1, 0, array( 'skrine_section' ) );
+	}
+	return $buttons;
+}, 11, 2 );
+
+add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
+	if ( 'content' !== $editor_id || ! skrine_is_alert_screen() ) {
+		return $init;
+	}
+	$init['block_formats'] = 'Paragraph=p;Section heading (listed in On this page)=h2;Sub-heading=h3';
+	// drawn as on the alert page (css/article.css .ar-body h2): a short red line above (single quotes: see inc/news-tools.php, 2.14.2)
+	$init['content_style'] = ( isset( $init['content_style'] ) ? $init['content_style'] . ' ' : '' )
+		. 'h2{position:relative;padding-top:18px;margin-top:1.6em;font:700 24px/1.3 Merriweather,Georgia,serif;color:#1d1d1f}'
+		. "h2::before{content:'';position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}"
+		. 'h3{font:700 18px/1.4 Merriweather,Georgia,serif}'
+		. 'h1{outline:2px dashed #dba617;outline-offset:3px}';
+	return $init;
+}, 10, 2 );
+
+add_action( 'add_meta_boxes_skrine_alert', function () {
+	add_meta_box( 'skrine_alert_outline', 'On this page', function () {
+		echo '<div class="ska-outline" aria-live="polite"></div>';
+		echo '<p class="description">Section headings become the “On this page” list beside the alert. To add one, put the cursor on a line and press <strong>Section heading</strong> in the toolbar (or choose it in the Paragraph menu).</p>';
+	}, 'skrine_alert', 'side', 'high' );
+} );
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! skrine_is_alert_screen() ) {
+		return;
+	}
+	wp_enqueue_script( 'skrine-alert-sections', get_template_directory_uri() . '/admin/alert-sections.js', array( 'jquery', 'quicktags', 'skrine-alert-footnotes' ), SKRINE_VERSION, true );
 } );

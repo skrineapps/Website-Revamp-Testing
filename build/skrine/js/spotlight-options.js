@@ -281,7 +281,7 @@
 
   // the switch pill was removed: Layout A (two columns) is shown. ?spot=b / ?spot=c in the address
   // still opens the others for comparison, without being remembered.
-  var asked = (new URLSearchParams(window.SKRINE_QS || location.search).get("spot") || "").toLowerCase();
+  var asked = (new URLSearchParams(location.search).get("spot") || "").toLowerCase();
   if (OPTIONS.indexOf(asked) < 0) asked = null;
   var current = asked || "a";
 

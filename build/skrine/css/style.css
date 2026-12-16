@@ -427,6 +427,9 @@ body.header-hidden { --sticky-top: 0px; }
 .ht-word:nth-child(1) { animation-delay: 0.45s; }
 .ht-word:nth-child(2) { animation-delay: 0.6s; color: var(--grey-700); }
 .ht-word:nth-child(3) { animation-delay: 0.75s; }
+/* the same, counting the words only (the home hero puts each value's line between them, js/hero-immersive.js) */
+.ht-word:where(.ht-word ~ .ht-word:not(.ht-word ~ .ht-word ~ .ht-word)) { animation-delay: 0.6s; color: var(--grey-700); }
+.ht-word:where(.ht-word ~ .ht-word ~ .ht-word) { animation-delay: 0.75s; }
 
 /* "Ingenuity." — knocked out of a red palette-knife stroke that sweeps in */
 .ht-word--swatch { margin-top: 0.08em; padding: 0.04em 0.28em 0.1em 0.2em; margin-left: -0.2em; }
@@ -1627,6 +1630,13 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
+/* while the page glides, the card carousels ignore the pointer: otherwise each card under a still pointer starts and
+   stops its hover lift / shadow / photo zoom as it passes, and the carousel pauses and restarts, which made the
+   scroll catch over them (Practice area Selected Matters and Insights, profiles, home "Individually ranked").
+   They react again as soon as scrolling stops. */
+.lenis.lenis-scrolling .cv2-car-track,
+.lenis.lenis-scrolling .pf-car-track,
+.lenis.lenis-scrolling .rs { pointer-events: none; }
 
 /* phones / tablets: the hero badges can land on the red of the artwork, where the dark
    Chambers rosette disappears; each sits on a small frosted white tile instead.
@@ -1672,3 +1682,17 @@ html.lenis, html.lenis body { height: auto; }
     hyphens: auto;
   }
 }
+
+/* ---------- reCAPTCHA (js/forms.js): Google's notice under a form's send button, in place of its floating badge ----------
+   Google allows hiding the badge only when this notice shows in the form, so the badge is hidden only on
+   pages where js/forms.js has added the notice (it adds the class "sk-rc-quiet" to <html>).
+   visibility, not display:none: with display:none reCAPTCHA may stop working in some browsers. */
+html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
+.sk-rc-notice { margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-soft, #6b6b6b); }
+.sk-rc-notice a { color: inherit; text-decoration: underline; }
+.sk-rc-notice a:hover { color: var(--red, #c8102e); }
+
+/* (WordPress, 2.26.2) Complianz's floating "Manage consent" tab is not used: the footer's
+   "Cookie settings" link reopens the banner instead (inc/layout.php). Hidden here because
+   the banner's own setting comes in a stylesheet that LiteSpeed combines and caches. */
+#cmplz-manage-consent, #cmplz-manage-consent .cmplz-manage-consent { display: none !important; }

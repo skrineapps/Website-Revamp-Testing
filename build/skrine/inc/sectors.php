@@ -38,13 +38,20 @@ function skrine_sector_fields() {
 		}
 	}
 	$disputes['has_disputes'] = array( 'Disputes side', 'checkbox', 'This sector also has a disputes side: Our Work then shows two boxes, Advisory and Disputes, each with its own work and Key Contacts' );
-	$disputes['d_title'][2]   = 'e.g. "Aviation Disputes". With an overview or Our Work below, the disputes side is also a page of its own, linked from Dispute Resolution.';
+	// $disputes['d_title'][2]   = 'e.g. "Aviation Disputes". With an overview or Our Work below, the disputes side is also a page of its own, linked from Dispute Resolution.';
+	// (2.23.0: the has_disputes and d_title help is reworded below)
 	$disputes['d_slug'][2]    = 'The end of the address, practice-area-v2.html?disputes=…  Leave empty for "<this sector>-disputes".';
+	// (2.23.0: what each one is for, in plain words; the Disputes tab also has a note, admin/sector-tools.js)
+	$disputes['has_disputes'][2] = 'This sector also has a disputes team. Our Work on the sector page then shows two boxes, Advisory and Disputes, each with its own work and Key Contacts. Fill them in on the "Disputes" tab above.';
+	$disputes['d_title'][2]      = 'e.g. "Aviation Disputes". The title of the separate disputes page (opened from Dispute Resolution).';
+	$disputes['d_img'][2]        = 'Not shown at the moment: the disputes pages use the quotes band (Accolades) instead of a photo.';
 	return array_merge(
 		array(
 			'h_page'       => array( 'This sector', 'heading', '' ),
 			'img'          => array( 'Header image', 'file', 'The photo at the top of the sector\'s page (and on the Sectors page). Landscape, at least 2000 × 900 px, JPG under 500 KB.' ),
 			'intro'        => array( 'Overview', 'lines', 'One paragraph per line.' ),
+			// 2.25.0: the sector's directory testimonials, in the quotes band under the photo
+			'quotes'       => array( 'Accolades', 'quotes', 'The quotes band under the photo. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Leave empty for no band.' ),
 			'contacts'     => array( 'Key Contacts', 'people', 'With a disputes side, these show in the Advisory box; the disputes contacts are set below.' ),
 			'groups'       => array( 'Our Work', 'sections', 'With a heading: "## Heading" then one point per line (a heading with nothing under it is a label over the rows after it). Without one: one row per line. Leave a blank line between groups. With a disputes side, this is the Advisory box.' ),
 			'h_related'    => array( 'Related Practice Areas', 'heading', 'Up to four practice areas, picked automatically (the ones sharing the most Key Contacts). Choose any to always show (they come first) or never show.' ),
@@ -65,7 +72,9 @@ function skrine_sectors_data( $disputes ) {
 		}
 	}
 	$sectors = array();
-	foreach ( skrine_query( 'skrine_sector' ) as $p ) {
+	// foreach ( skrine_query( 'skrine_sector' ) as $p ) {
+	// (2.23.0: the published ones, and in a preview also the one being edited, even as a draft: inc/sector-tools.php)
+	foreach ( apply_filters( 'skrine_sector_posts', skrine_query( 'skrine_sector' ) ) as $p ) {
 		$slug = $p->post_name;
 		if ( '' === $slug ) {
 			continue;
@@ -74,6 +83,7 @@ function skrine_sectors_data( $disputes ) {
 			'slug'        => $slug,
 			'title'       => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
 			'intro'       => skrine_lines( skrine_meta( $p->ID, 'intro' ) ),
+			'quotes'      => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
 			'groups'      => skrine_practice_groups( skrine_meta( $p->ID, 'groups' ) ),
 			'contacts'    => skrine_lines( skrine_meta( $p->ID, 'contacts' ) ),
 			'img'         => (string) skrine_meta( $p->ID, 'img' ),

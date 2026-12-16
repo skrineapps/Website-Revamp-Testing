@@ -275,3 +275,10 @@
   .life-banner::before { font-size: 64px; bottom: -28px; -webkit-text-stroke-width: 1.5px; }
   .life-pin figcaption { font-size: 10px; bottom: 4px; }
 }
+
+/* (Dec 2026) Professional Development: once the page is a single column, the
+   banner photo is followed straight by the programme text (no second big photo) */
+@media (max-width: 1024px) {
+  .life-feature--pd .life-feature-media { display: none; }
+  .life-feature--pd { padding-top: clamp(56px, 8vw, 80px); }
+}

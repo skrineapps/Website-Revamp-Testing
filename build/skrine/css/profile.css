@@ -187,6 +187,8 @@
 .pf-overview p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 78ch; }
 .pf-overview p + p { margin-top: 16px; }
 .pf-overview .pf-lede { font: 400 clamp(19px, 1.6vw, 23px)/1.65 var(--font-display); color: var(--ink); }
+/* the bio's paragraphs justified, as the alerts' text (hyphens keep the gaps between words even) */
+.pf-overview > p:not([class]), .pf-overview > p.pf-lede { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 
 /* panel memberships under the About write-up (js/profile.js): an editorial list, no card —
    a red eyebrow like the section labels, roles on the left, institutions in the display serif,

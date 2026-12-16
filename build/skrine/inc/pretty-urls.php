@@ -20,6 +20,7 @@ function skrine_pretty_pages() {
 	return array(
 		'home'                     => '',
 		'our-story'                => 'our-story',
+		'awards'                   => 'our-story/awards',
 		'capabilities-v2'          => 'practice-areas',
 		'sectors-v2'               => 'sectors',
 		'people'                   => 'people',
@@ -73,6 +74,8 @@ function skrine_pretty_items() {
 		array( 'practice-area-v2', array( 'disputes' ), 'practice-areas/dispute-resolution' ),
 		array( 'practice-area-v2', array( 'area' ), 'practice-areas' ),
 		array( 'sector-v2', array( 'sector' ), 'sectors' ),
+		// 2.28.0: an honour's page, under the Awards page (our-story/awards/chambers-asia-pacific/2027)
+		array( 'award', array( 'd', 'e' ), 'our-story/awards' ),
 	);
 }
 
@@ -242,6 +245,9 @@ function skrine_pretty_head() {
   <script>
   window.SKRINE_FILE = <?php echo wp_json_encode( ( 'home' === $slug || '' === $slug ? 'index' : $slug ) . '.html' ); ?>;
   window.SKRINE_QS = <?php echo wp_json_encode( $qs ? '?' . $qs : '' ); ?>;
+  /* the theme folder (2.21.1): scripts find images and their helper scripts here, not from their own address,
+     which a cache plugin's Combine/Minify (LiteSpeed: /wp-content/litespeed/…) changes */
+  window.SKRINE_THEME = <?php echo wp_json_encode( trailingslashit( get_template_directory_uri() ) ); ?>;
   (function (P) {
     /* "alerts.html?q=x" → "/insights/alerts?q=x" (the same rules as skrine_pretty_url() in inc/pretty-urls.php) */
     function pretty(h) {

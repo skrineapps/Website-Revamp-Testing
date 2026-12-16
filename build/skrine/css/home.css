@@ -287,6 +287,34 @@
 .deals-board.is-paused .deal-list button::before { animation-play-state: paused; }
 @keyframes dlTime { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* a lighter touch, so the board speaks the same language as the rest of the page (laptop and up):
+   - the seven deals sit together in one soft panel, like the Memberships & Affiliations card,
+     with hairlines between them, instead of seven separate floating boxes
+   - the rows share the panel's height evenly, so the list lines up with the feature card
+   - the feature card takes the same 20px corners and the thin red top edge the
+     Legal Updates card uses; the dark chosen row, photos and timing line stay as they were */
+/* (switched off: the mock-up now uses the redesigned showcase in deals-showcase.css)
+@media (min-width: 1025px) {
+  .deal-feature { border-radius: 20px; border-top: 3px solid var(--red); }
+  .deal-list {
+    gap: 0;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #cecbcc;
+    background: linear-gradient(160deg, #f5f6f5 0%, #ecedec 100%);
+    box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.35);
+  }
+  .deal-list li { flex: 1 1 0; display: flex; }
+  .deal-list button { height: 100%; align-content: center; border: 0; border-radius: 14px; background: transparent; }
+  .deal-list li + li button { box-shadow: inset 0 1px 0 rgba(31, 32, 35, 0.08); }
+  .deal-list button:hover { background: rgba(255, 255, 255, 0.75); transform: none; }
+  .deal-list li:has(button[aria-selected="true"]) + li button { box-shadow: none; }
+  .deal-list li + li button[aria-selected="true"],
+  .deal-list button[aria-selected="true"] { box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.6); }
+  .dl-sector { background: rgba(255, 255, 255, 0.9); border-color: rgba(31, 32, 35, 0.08); }
+}
+*/
+
 /* ---------- Global Network ---------- */
 .network-wrap {
   position: relative;
@@ -341,6 +369,10 @@
 }
 
 .network-body { font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+/* even spacing down the network column: the paragraphs sit ~30px from the title rule and the
+   Lex Mundi lockup, the same gap the lockup and affiliations already use */
+.network-copy .section-title + .network-body { margin-top: 28px; }
+.nw-member + .network-body { margin-top: 30px; }
 
 /* ---------- Regional desks: cards that drive the globe ---------- */
 .network-desks { margin-top: 30px; }
@@ -460,7 +492,8 @@
    the chosen name. Right: its write-up, the short name large and faint behind.
    It moves to the next name on its own every few seconds. */
 .nw-assoc { position: relative; z-index: 1; margin-top: 30px; }
-.nwa-head { margin-bottom: 14px; }
+/* .nwa-head { margin-bottom: 14px; } */
+.nwa-head { margin-bottom: 20px; }   /* intro sentence removed: a little more room between the label and the card */
 .nwa-eyebrow {
   display: flex;
   align-items: center;
@@ -881,15 +914,15 @@
   border-radius: 16px;
   background: var(--white);
   box-shadow: 0 14px 30px rgba(60, 8, 16, 0.35);
-  transform: perspective(600px) rotate(-4deg);
+  transform: none;
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .award-lead:first-child .award-rosette { right: 40px; }
 .award-lead + .award-lead .award-rosette { right: 0; }
 .award-rosette img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.award-rosette--badge { padding: 0; overflow: hidden; background: #0d2340; transform: perspective(600px) rotate(4deg); }
+.award-rosette--badge { padding: 0; overflow: hidden; background: #0d2340; }
 .award-rosette--badge img { width: 100%; height: 100%; object-fit: cover; }
-.award-lead:hover .award-rosette { transform: perspective(600px) rotateY(-14deg) translateY(-4px); box-shadow: 0 22px 40px rgba(60, 8, 16, 0.45); }
+.award-lead:hover .award-rosette { transform: translateY(-4px); box-shadow: 0 22px 40px rgba(60, 8, 16, 0.45); }
 
 .award-mark {
   display: grid;
@@ -904,7 +937,7 @@
   transition: transform 0.45s var(--ease);
 }
 .award-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.award-rest li:hover .award-mark { transform: perspective(500px) rotateY(-16deg) translateY(-3px); }
+.award-rest li:hover .award-mark { transform: translateY(-3px); }
 
 @media (max-width: 760px) {
   .award-rosette { width: 76px; height: 76px; top: 30px; right: 0; }
@@ -1434,3 +1467,91 @@
   /* the timing line stays, thin, along the foot of the row on show */
   .deal-list button::before, .deal-list button[aria-selected="true"]::before { left: 14px; right: 14px; height: 2px; border-radius: 2px; }
 }
+
+/* (Dec 2026) "View all awards →" under the Awards deck, to the Awards page */
+.awards-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff; font: 700 15px/1.2 var(--font-body); letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.3s, gap 0.3s; }
+.awards-more:hover { border-color: #fff; gap: 14px; }
+.awards-more i { font-size: 12px; }
+
+/* (Dec 2026) globe redesign trials, set aside — the original globe is back.
+/* (Dec 2026) globe labels as quiet map captions, not pills: small caps text
+   with a short leader line from the point * /
+.globe-pin, .globe-pin--desk {
+  margin: -30px 0 0 16px;
+  padding: 0 0 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.globe-pin::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 100%;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transform-origin: 0 0;
+  transform: rotate(-52deg) translate(-2px, 6px);
+}
+.globe-pin:not(.globe-pin--desk) { color: var(--red); }
+.globe-pin--desk { color: var(--grey-500); }
+.globe-pin--desk.is-on { color: var(--ink); }
+/* (Dec 2026, v2) labels easier to read: a small white tag with a red edge * /
+.globe-pin, .globe-pin--desk {
+  margin: -36px 0 0 12px;
+  padding: 5px 10px 5px 9px;
+  background: rgba(255, 255, 255, 0.96);
+  border-left: 2px solid var(--grey-500);
+  border-radius: 3px;
+  box-shadow: 0 6px 16px -8px rgba(29, 31, 35, 0.45), 0 0 0 1px rgba(29, 31, 35, 0.06);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.globe-pin::before { display: none; }
+.globe-pin:not(.globe-pin--desk) { color: var(--white); background: var(--red); border-left-color: var(--red-dark, #8f1622); }
+.globe-pin--desk { color: var(--ink-soft); }
+.globe-pin--desk.is-on { color: var(--ink); border-left-color: var(--red); }
+/* (Dec 2026, v3) desk labels without the coloured edge line * /
+.globe-pin--desk, .globe-pin--desk.is-on { border-left: 0; padding-left: 10px; }
+
+/* (Dec 2026, v5) globe labels: positioned by the script beside their point,
+   joined to it by a thin leader drawn on the globe * /
+.globe-pin, .globe-pin--desk {
+  margin: 0;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: opacity 0.3s;
+}
+.globe-pin:not(.globe-pin--desk) {
+  background: #c32030;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -8px rgba(195, 32, 48, 0.6);
+}
+.globe-pin--desk, .globe-pin--desk.is-on {
+  background: #ffffff;
+  color: #757575;
+  box-shadow: 0 6px 16px -10px rgba(117, 117, 117, 0.7), 0 0 0 1px #ecedec;
+}
+.globe-pin--desk.is-on { color: #4a4a4a; }
+
+/* (Dec 2026) the paint wash behind the globe toned down to a faint blush * /
+.section--network::before, .themed .section--network::before { opacity: 0.18; }
+
+*/
+
+/* (Dec 2026) Global Network: the small body paragraphs justified */
+.network-copy .network-body { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }

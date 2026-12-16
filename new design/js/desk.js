@@ -13,7 +13,9 @@
   if (!page) return;
 
   /* ---------- language switch ---------- */
-  var LANG_KEY = "skrine-desk-lang";
+  // var LANG_KEY = "skrine-desk-lang";
+  // (Dec 2026) a new key, so an English choice saved before Mandarin became the default doesn't stick
+  var LANG_KEY = "skrine-desk-lang-2";
   var langBtns = Array.prototype.slice.call(document.querySelectorAll(".dk-lang button"));
   function setLang(l) {
     page.setAttribute("data-lang-mode", l);

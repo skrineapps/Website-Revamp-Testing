@@ -25,7 +25,7 @@
   // each design's classes on <html> (names kept from the earlier numbering)
   var CLASSES = { "1": ["skin-2", "skin-2-5"], "2": ["skin-9"] };
   var html = document.documentElement;
-  var params = new URLSearchParams(window.SKRINE_QS || location.search);
+  var params = new URLSearchParams(location.search);
   var asked = params.get("design");
   var OLD = { "2.5": "1", "9": "2" };   // links made with the earlier numbers still land on the right look
   if (OLD[asked]) asked = OLD[asked];
@@ -56,7 +56,7 @@
   if (headingPage) { html.classList.add("heading-el"); html.classList.add("el-" + headMode); }
   // the effect lives in js/heading-fx.js
   if (headingPage) {
-    var fxSrc = new URL("heading-fx.js", (document.currentScript && document.currentScript.src) || location.href).href;
+    var fxSrc = new URL("heading-fx.js", (window.SKRINE_THEME ? window.SKRINE_THEME + "js/" : (document.currentScript && document.currentScript.src) || location.href)).href;
     var fxScript = document.createElement("script");
     fxScript.src = fxSrc;
     fxScript.defer = true;
@@ -67,7 +67,7 @@
   // smooth scrolling on every page (js/smooth-scroll.js, Lenis)
   (function () {
     var ss = document.createElement("script");
-    ss.src = new URL("smooth-scroll.js", (document.currentScript && document.currentScript.src) || location.href).href;
+    ss.src = new URL("smooth-scroll.js", (window.SKRINE_THEME ? window.SKRINE_THEME + "js/" : (document.currentScript && document.currentScript.src) || location.href)).href;
     ss.defer = true;
     document.head.appendChild(ss);
   })();

@@ -475,7 +475,7 @@
   /* ---------- people.html?q=Name ----------
      Name links from alerts, news and publications (js/people-links.js) arrive here
      for lawyers without a profile page: show that person straight away. */
-  var arriving = new URLSearchParams(window.SKRINE_QS || location.search).get("q");
+  var arriving = new URLSearchParams(location.search).get("q");
   if (arriving) {
     searchInput.value = arriving;
     state.q = arriving;

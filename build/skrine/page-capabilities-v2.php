@@ -62,6 +62,22 @@
   <?php skrine_data( 'people', array( 'people-data.js' ) ); ?>
   <?php skrine_data( 'practices', array( 'practice-data-v2.js' ) ); ?>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/capabilities-v2.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
+  <script>
+    /* the sector pills in the "Prefer to start with your industry?" band */
+    (function () {
+      var list = document.getElementById("paCrossList");
+      var data = window.SKRINE_CAPABILITIES_V2;
+      if (!list || !data || !data.sectors) return;
+      data.sectors.forEach(function (s) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "sector-v2.html?sector=" + encodeURIComponent(s.slug);
+        a.textContent = s.title;
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    })();
+  </script>
   <?php wp_footer(); ?>
 </body>
 </html>

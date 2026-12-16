@@ -20,7 +20,8 @@ function skrine_default_redirects() {
 		'/profile/our-story → our-story.html',
 		'/profile/our-values → our-story.html',
 		'/profile/global-network* → /#network',
-		'/profile/award* → /#awards',
+		// '/profile/award* → /#awards',
+		'/profile/award* → awards.html',
 		'/profile* → our-story.html',
 		'/experience/practice-areas* → capabilities.html',
 		'/experience/industries* → sectors.html',
@@ -110,6 +111,12 @@ function skrine_smart_redirect( $path ) {
 				break;
 			}
 		}
+	} elseif ( $a === 'profile' && $b === 'award' && $n >= 3 && skrine_type_ready( 'skrine_award' ) ) {
+		// 2.28.0: a directory, or one of its honours (inc/awards.php)
+		$to = skrine_award_old_url( $seg );
+		if ( $to ) {
+			return $to;
+		}
 	} elseif ( $a === 'experience' && $b === 'practice-areas' && $n >= 3 && in_array( $seg[2], skrine_practice_slugs(), true ) ) {
 		return home_url( 'practice-area.html?area=' . rawurlencode( $seg[2] ) );
 	} elseif ( $a === 'experience' && $b === 'industries' && $n >= 3 && in_array( $seg[2], skrine_sector_slugs(), true ) ) {
@@ -179,6 +186,7 @@ function skrine_settings_page() {
 				Alerts, news stories, people, job openings, practice areas and sectors are matched automatically; everything else follows these rules.</p>
 			<textarea name="skrine_redirects" class="large-text code" rows="22"><?php echo esc_textarea( get_option( 'skrine_redirects', skrine_default_redirects() ) ); ?></textarea>
 			<p class="description">Example: <code>/more/contact → contact.html</code>. Old pages with no rule and no match show the "not found" page.</p>
+			<?php do_action( 'skrine_settings_fields' ); // more settings (e.g. AI crawlers, inc/aeo.php) ?>
 			<?php submit_button(); ?>
 		</form>
 	</div>

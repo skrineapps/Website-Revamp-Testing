@@ -29,6 +29,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/style.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/home.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
+  <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/deals-showcase.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/spotlight-options.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/themes.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
   <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/announcement.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>">
@@ -58,6 +59,7 @@
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/globe-land.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php skrine_data( 'deals' ); ?>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/home.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
+  <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/deals-showcase.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/hero-immersive.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/announcement.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>"></script>
   <?php wp_footer(); ?>

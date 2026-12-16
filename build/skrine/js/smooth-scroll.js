@@ -17,14 +17,41 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // an element under the pointer that can scroll the way the wheel is going keeps the wheel
+  // function scrollsItself(node) {
+  //   for (var el = node; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+  //     if (el.hasAttribute && el.hasAttribute("data-lenis-prevent")) return true;
+  //     if (el.tagName === "DIALOG" && el.open) return true;
+  //     var cs = getComputedStyle(el);
+  //     var y = cs.overflowY, x = cs.overflowX;
+  //     if ((y === "auto" || y === "scroll") && el.scrollHeight > el.clientHeight + 1) return true;
+  //     if ((x === "auto" || x === "scroll") && el.scrollWidth > el.clientWidth + 1) return true;
+  //   }
+  //   return false;
+  // }
+  // (that handed every wheel turn to a sideways carousel under the pointer, such as "Individually ranked" on the
+  // home page: it can't scroll up or down, so the page jumped natively mid-glide and seemed to stick. Now an element
+  // keeps the wheel only if it can still scroll the way the wheel is going, from where it is.)
+  var wheelX = 0, wheelY = 0;
+  window.addEventListener("wheel", function (e) {
+    // shift + wheel scrolls sideways
+    wheelX = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    wheelY = e.shiftKey && !e.deltaX ? 0 : e.deltaY;
+  }, { capture: true, passive: true });
+  function canScroll(el, cs, vertical, d) {
+    var ov = vertical ? cs.overflowY : cs.overflowX;
+    if (ov !== "auto" && ov !== "scroll") return false;
+    var pos = vertical ? el.scrollTop : Math.abs(el.scrollLeft);
+    var max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+    if (max <= 1) return false;
+    return d > 0 ? pos < max - 1 : pos > 1;
+  }
   function scrollsItself(node) {
+    var vertical = Math.abs(wheelY) >= Math.abs(wheelX);
+    var d = vertical ? wheelY : wheelX;
     for (var el = node; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
       if (el.hasAttribute && el.hasAttribute("data-lenis-prevent")) return true;
       if (el.tagName === "DIALOG" && el.open) return true;
-      var cs = getComputedStyle(el);
-      var y = cs.overflowY, x = cs.overflowX;
-      if ((y === "auto" || y === "scroll") && el.scrollHeight > el.clientHeight + 1) return true;
-      if ((x === "auto" || x === "scroll") && el.scrollWidth > el.clientWidth + 1) return true;
+      if (d && canScroll(el, getComputedStyle(el), vertical, d)) return true;
     }
     return false;
   }
@@ -90,7 +117,7 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (alive) lenis.resize(); }).observe(document.body);
   }
 
-  var src = (document.currentScript && document.currentScript.src) || "";
+  var src = window.SKRINE_THEME ? window.SKRINE_THEME + "js/smooth-scroll.js" : (document.currentScript && document.currentScript.src) || "";
   var s = document.createElement("script");
   s.src = src ? new URL("vendor/lenis.min.js", src).href : "js/vendor/lenis.min.js";
   s.onload = function () {

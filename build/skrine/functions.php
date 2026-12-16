@@ -19,6 +19,7 @@
  * inc/careers-settings.php  Appearance → Customize → Careers (texts, photos, carousel, chapters, ways in)
  * inc/life.php           Life at Skrine stories (the Professional Development talks …): fields, data for the pages
  * inc/page-content.php   editable page wording
+ * inc/page-wording.php   "Page wording" box: a page's words edited in plain boxes, no HTML (2.17.0), with a live preview (2.17.1)
  * inc/layout.php         header and footer (Appearance → Menus, Appearance → Customize)
  * inc/jobs.php           Careers "Open roles" list, job applications (Jobs → Applications)
  * inc/forms.php          Contact enquiries and Subscribe (Forms menu), email sending / SMTP settings
@@ -31,11 +32,26 @@
  * inc/search.php         site search: where the search page and the latest content are
  * inc/alert-tools.php    Alerts: Import from Word, live preview, HTML editor
  * inc/news-tools.php     News: one Tag per story (or a new one), live preview
- * inc/event-tools.php    Upcoming Events: live preview
+ * inc/event-tools.php    Upcoming Events: live preview; Time chosen with start and end pickers (2.18.0)
+ * inc/deal-tools.php     Deals: practice areas from a list, sector suggestions, live preview (2.18.0)
+ * inc/practice-tools.php Practice Areas: boxes with examples, Practice / Disputes tabs, Advanced settings, live preview (2.19.0)
+ * inc/term-tools.php     Tags, Topics, Archive lists: no Slug box (2.20.0)
+ * inc/sector-tools.php   Sectors: boxes with examples, Sector page / Disputes tabs with a "where these show" note, Advanced settings, live preview (2.23.0)
+ * inc/publication-tools.php Publications: live preview (card and pop-up), "Full publication" follows the PDF (2.18.0)
+ * inc/person-tools.php   People: practice areas chosen from a list, Experience / Credentials / quotes … with boxes and
+ *                        examples, live preview of the profile page
+ * inc/publish-checks.php "Before you publish" checklist on the edit screens, and title / summary length guides
  * inc/job-tools.php      Jobs: role details part by part, Open / Closed and Shown / Hidden switches, live preview
  * inc/mail-settings.php  Skrine → Email & forms: where form emails go, the SMTP connection, test email
  * inc/subscribers.php    Alert emails to subscribers, welcome email, unsubscribing
  * inc/importer.php       Skrine → Import: design content and media into WordPress
+ * inc/aeo.php            AI assistants (AEO): the firm and each practice area, sector and profile as structured data,
+ *                        /llms.txt, AI crawlers in robots.txt (Skrine → Settings → AI crawlers)
+ * inc/analytics.php      Google Analytics 4 with Consent Mode (CookieYes), Skrine → Settings → Google Analytics
+ * inc/security.php       security headers (and the Content Security Policy, Skrine → Settings → Security), XML-RPC off,
+ *                        usernames kept private, versions hidden, the file editors off
+ * inc/cloudflare.php     Cloudflare in front of the site: visitors' own addresses (CF-Connecting-IP, trusted only from
+ *                        Cloudflare's addresses) for the form limits and reCAPTCHA; status in Skrine → Settings → Security
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,8 +71,62 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.8.5' ); // 2.8.5: Rank Math tests: main keyword = page name, descriptions with it, the page's real text scored
 // define( 'SKRINE_VERSION', '2.9.0' ); // 2.9.0: all 111 alerts have their full text (fetched from skrine.com); Chinese-language alerts and long titles get their own address
 // (2.9.0 replaced by 2.10.0 for the older alerts)
-define( 'SKRINE_VERSION', '2.10.0' ); // 2.10.0: the older alerts (Jan 2024 – Jun 2026) with their full text, listed in the Archive; Skrine → Import step "Older alerts (Archive)"
+// define( 'SKRINE_VERSION', '2.10.0' ); // 2.10.0: the older alerts (Jan 2024 – Jun 2026) with their full text, listed in the Archive; Skrine → Import step "Older alerts (Archive)"
+// (2.10.0 replaced by 2.11.0 for the forms' spam protection)
+// define( 'SKRINE_VERSION', '2.11.0' ); // 2.11.0: spam protection for the forms, Google reCAPTCHA v3 (inc/recaptcha.php; keys in Skrine → Email & forms)
+// (2.11.0 replaced by 2.12.0 for the Rank Math keywords of alerts and news)
+// define( 'SKRINE_VERSION', '2.12.0' ); // 2.12.0: Rank Math: alerts and news get a main keyword from their own title, which passes the Basic SEO tests (inc/seo-keywords.php)
+// define( 'SKRINE_VERSION', '2.12.1' ); // 2.12.1: the Customizer opens again (a "%" in the lists' defaults made WordPress's sprintf() fail; inc/layout.php)
+// define( 'SKRINE_VERSION', '2.12.2' ); // 2.12.2: the same fix for text and HTML fields too (2.12.1 covered only the lists); the theme reads its settings with skrine_get_mod()
+// define( 'SKRINE_VERSION', '2.12.3' ); // 2.12.3: Skrine → SEO keywords shows how many alerts and news have a main keyword, and fills them all with one button
+// (2.12.3 was also used for the Contact fix below in a parallel commit; merged as 2.12.4 so browsers fetch the fixed js/contact.js)
+// define( 'SKRINE_VERSION', '2.12.4' ); // 2.12.4: the Contact form thank-you message shows (it showed "[skrine_contact_done]"; inc/page-content.php, js/contact.js)
+// define( 'SKRINE_VERSION', '2.13.0' ); // 2.13.0: AEO for AI assistants: the firm and each practice area, sector and profile as structured data, /llms.txt, AI crawlers in robots.txt (inc/aeo.php; Skrine → Settings → AI crawlers)
+// define( 'SKRINE_VERSION', '2.13.1' ); // 2.13.1: the announcement pop-up shows its "Close" button only beside a link button (the ✕ alone otherwise)
+// (the reCAPTCHA notice was 2.12.5 in a parallel commit; merged as 2.13.2 after 2.13.1)
+// define( 'SKRINE_VERSION', '2.13.2' ); // 2.13.2: no floating reCAPTCHA badge; Google's notice shows under each form's send button instead (js/forms.js, css/style.css)
+// define( 'SKRINE_VERSION', '2.13.3' ); // 2.13.3: Google Analytics 4, with Consent Mode for the CookieYes banner (inc/analytics.php; Skrine → Settings → Google Analytics)
+// define( 'SKRINE_VERSION', '2.13.4' ); // 2.13.4: site security: security headers and a Content Security Policy (report only to start), XML-RPC off, usernames and versions hidden, file editors off (inc/security.php; Skrine → Settings → Security)
+// define( 'SKRINE_VERSION', '2.14.0' ); // 2.14.0: AEO: practice areas' Common Questions (drafts imported switched off) with FAQ data; rankings and directory profiles in the structured data; China and India Desk as services; llms.txt with rankings and questions (inc/practices.php, inc/aeo.php)
+// define( 'SKRINE_VERSION', '2.14.1' ); // 2.14.1: Common Questions taken out of the theme (kept in the mock-up only); rankings, directory profiles and the China / India Desk data stay
+// define( 'SKRINE_VERSION', '2.14.2' ); // 2.14.2: News and Events: the Visual tab of the text editor works again (a quote in its heading style broke it); leftover "mce_SELRES" markers removed on save (inc/news-tools.php)
+// define( 'SKRINE_VERSION', '2.15.0' ); // 2.15.0: People: practice areas chosen from a list (typed when new, with a check for near-duplicates); Experience, Credentials, Publications and talks, Rankings and Client quotes filled in with boxes and "+ Add" buttons, each with an example; a live preview of the profile page (inc/person-tools.php, admin/person-fields.js)
+// define( 'SKRINE_VERSION', '2.16.0' ); // 2.16.0: "Before you publish" on the edit screens (what would make an item not show or look wrong; Publish stops for what would certainly fail) and length guides under titles and summaries, measured on the cards (inc/publish-checks.php, admin/publish-checks.js)
+// define( 'SKRINE_VERSION', '2.17.0' ); // 2.17.0: Pages: the wording of a design page (Alerts, Publications, Disclaimer, PDPA …) is edited in a "Page wording" box, one plain box per piece of text, instead of HTML blocks; administrators keep "Advanced: edit the HTML" (inc/page-wording.php)
+// define( 'SKRINE_VERSION', '2.17.1' ); // 2.17.1: Pages: a live preview above the "Page wording" boxes (the real page with the unsaved words, desktop or phone; the text being edited is outlined), kept in view while the boxes scroll (inc/page-wording.php, admin/page-wording.js)
+// define( 'SKRINE_VERSION', '2.18.0' ); // 2.18.0: easier Deals, Events, Alerts and Publications: deal practice areas from a list and a deal preview (inc/deal-tools.php); event Time from start / end pickers (admin/event-time.js); a "Footnote" button on alerts and the short practice label filled in by itself (admin/alert-footnotes.js, inc/data.php); a publication preview with its pop-up, and "Full publication" ticked by itself (inc/publication-tools.php)
+// define( 'SKRINE_VERSION', '2.19.0' ); // 2.19.0: Practice Areas: boxes with examples instead of text formats (Our Work, Matters, Recognition, Accolades, Overview, hide / also-show lists), Practice page / Disputes page tabs, Advanced settings folded, Type as a short dropdown with its meaning underneath (Dispute Resolution only on its own entry), live preview, "Before you publish" checks (inc/practice-tools.php, admin/practice-tools.js, admin/person-fields.js, inc/practices.php)
+// define( 'SKRINE_VERSION', '2.19.1' ); // 2.19.1: Practice Areas: the preview of a new practice area saved as a draft shows it (it said "Practice area not found": the page is built from published ones only) (inc/practices.php, inc/practice-tools.php)
+// define( 'SKRINE_VERSION', '2.20.0' ); // 2.20.0: Alerts: footnotes numbered by themselves when saving (no Fix button), section headings for "On this page" (clear Paragraph menu, Section heading button, On this page box with hints, Heading 1 tidied when saving, publish check); Tags and Topics: no Slug box (admin/alert-sections.js, admin/alert-footnotes.js, inc/alert-tools.php, inc/term-tools.php)
+// define( 'SKRINE_VERSION', '2.21.0' ); // 2.21.0: Cloudflare in front of the site: visitors' own addresses for the form limits, job applications and reCAPTCHA (CF-Connecting-IP, only from Cloudflare's addresses), Cloudflare's scripts allowed in the Content Security Policy, a Cloudflare status line in Skrine → Settings → Security (inc/cloudflare.php, inc/security.php)
+// define( 'SKRINE_VERSION', '2.21.1' ); // 2.21.1: the home hero photo and smooth scrolling work with LiteSpeed Cache's CSS/JS Combine and Minify: scripts find the theme folder from window.SKRINE_THEME instead of their own address (inc/pretty-urls.php, build.js patches to design.js, hero-immersive.js, smooth-scroll.js)
+// define( 'SKRINE_VERSION', '2.22.0' ); // 2.22.0: Alerts: "Related documents (PDF)" field (upload or choose PDFs; listed under the text, also in the live preview); Skrine → Import: "Old site files" copies the PDFs and pictures the content linked to on www.skrine.com into the Media Library and points the links at the copies (inc/importer.php, inc/data.php, inc/alert-tools.php, admin/rows.js, js/alert-page.js, css/article.css)
+// define( 'SKRINE_VERSION', '2.23.0' ); // 2.23.0: Sectors: the same easier edit screen as Practice Areas: boxes with examples instead of text formats (Overview, Our Work, and on the disputes side Accolades, Recognition, Matters, hide / also-show lists), Sector page / Disputes tabs, a note on the Disputes tab saying what shows in the Disputes box and what only on the separate disputes page (and whether Dispute Resolution lists it), Advanced settings folded, live preview of the sector page or its disputes page (inc/sector-tools.php, admin/sector-tools.js, inc/sectors.php, admin/news-tools.js)
+// define( 'SKRINE_VERSION', '2.23.1' ); // 2.23.1: profiles show the whole overview (bio), not just its opening paragraph
+// define( 'SKRINE_VERSION', '2.24.0' ); // 2.24.0: the mock-up changes: hero value lines, Global Reach wording, Cases & Transactions showcase with practice/sector pills, Practice Areas → Sectors link, Careers and Contact wording
+// define( 'SKRINE_VERSION', '2.24.1' ); // 2.24.1: the hero grey "Fortitude." survives LiteSpeed CSS Minify
+// define( 'SKRINE_VERSION', '2.24.2' ); // 2.24.2: smooth scrolling no longer sticks with the pointer over a sideways carousel
+// define( 'SKRINE_VERSION', '2.24.3' ); // 2.24.3: card carousels ignore the pointer while the page glides (no catch over Selected Matters / Insights)
+// define( 'SKRINE_VERSION', '2.24.4' ); // 2.24.4: alerts: source links shown as links, not headings in On this page; Outlook safelinks point at the real page
+// define( 'SKRINE_VERSION', '2.24.5' ); // 2.24.5: profiles: the bio justified
+// define( 'SKRINE_VERSION', '2.24.6' ); // 2.24.6: practice areas: Recognition as dark honour cards instead of laurel badges
+// define( 'SKRINE_VERSION', '2.24.7' ); // 2.24.7: deals highlight stays on its row; Recognition cards all one layout
+// define( 'SKRINE_VERSION', '2.25.0' ); // 2.25.0: the Dec 2026 directory testimonials (lawyers, practice areas, sectors; Import → Testimonials)
+// define( 'SKRINE_VERSION', '2.25.1' ); // 2.25.1: sector with testimonials: photo and quotes as one blended panel
+// define( 'SKRINE_VERSION', '2.26.0' ); // 2.26.0: Google Analytics reads the cookie choice from Complianz as well as CookieYes
+// define( 'SKRINE_VERSION', '2.26.1' ); // 2.26.1: a footer menu link to #cookie-settings reopens the cookie banner
+// define( 'SKRINE_VERSION', '2.26.2' ); // 2.26.2: Complianz's floating Manage consent tab hidden (the footer Cookie settings link replaces it)
+// define( 'SKRINE_VERSION', '2.26.3' ); // 2.26.3: Recognition cards re-ordered (directory first, practice area second, Band / Tier / Ranked as a small badge)
+// define( 'SKRINE_VERSION', '2.26.4' ); // 2.26.4: Recognition result (Band / Tier / Ranked) as muted text, no pill
+// define( 'SKRINE_VERSION', '2.27.0' ); // 2.27.0: new Awards page (/our-story/awards), linked from the home Awards section and Our Story; /profile/award redirects to it
+// define( 'SKRINE_VERSION', '2.28.0' ); // 2.28.0: the Awards page from WordPress (Awards → Directories and their honours, editable in wp-admin; Skrine → Import → Awards), its final design (light glass board, honour pages at /our-story/awards/<directory>/<honour>), old skrine.com award addresses to the matching honour
+// define( 'SKRINE_VERSION', '2.28.1' ); // 2.28.1: "View all awards" under the home page's Awards heading; Our Story's "See our awards" link added to its saved wording
+// define( 'SKRINE_VERSION', '2.28.2' ); // 2.28.2: Awards board rows show only the directory name (accolade line removed)
+// define( 'SKRINE_VERSION', '2.29.0' ); // 2.29.0: Social Responsibility as Life at Skrine chapter 04 (Customizer), Awards chapter 05; the home page announcement (pop-up, photo pop-up or bar); Contact: Legal Enquiries email only, payment line removed; new Skrine Dragons intro; award pictures without the tilt; award pages use the site's own header
+// define( 'SKRINE_VERSION', '2.29.1' ); // 2.29.1: Global Network body paragraphs justified
+define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
 
+require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
 require get_template_directory() . '/inc/page-meta.php';
 require get_template_directory() . '/inc/menu-default.php';
@@ -69,6 +139,7 @@ require get_template_directory() . '/inc/data.php';
 require get_template_directory() . '/inc/practices.php';
 require get_template_directory() . '/inc/sectors.php';
 require get_template_directory() . '/inc/archive.php';
+require get_template_directory() . '/inc/awards.php';          // the Awards page: Directories and their honours (2.28.0)
 require get_template_directory() . '/inc/life.php';
 require get_template_directory() . '/inc/home.php';
 require get_template_directory() . '/inc/home-settings.php';
@@ -80,6 +151,7 @@ require get_template_directory() . '/inc/announcement.php';
 require get_template_directory() . '/inc/life-pages.php';
 require get_template_directory() . '/inc/careers-settings.php';   // after life-pages.php (shared helpers)
 require get_template_directory() . '/inc/page-content.php';
+require get_template_directory() . '/inc/page-wording.php';     // after page-content.php: "Page wording" box instead of HTML blocks
 require get_template_directory() . '/inc/layout.php';
 require get_template_directory() . '/inc/jobs.php';
 require get_template_directory() . '/inc/forms.php';
@@ -93,7 +165,18 @@ require get_template_directory() . '/inc/search.php';
 require get_template_directory() . '/inc/alert-tools.php';
 require get_template_directory() . '/inc/news-tools.php';
 require get_template_directory() . '/inc/event-tools.php';
+require get_template_directory() . '/inc/deal-tools.php';        // Deals: practice areas from a list, live preview (2.18.0)
+require get_template_directory() . '/inc/practice-tools.php';    // Practice Areas: boxes with examples, tabs, preview (2.19.0)
+require get_template_directory() . '/inc/term-tools.php';        // Tags, Topics, Archive lists: no Slug box (2.20.0)
+require get_template_directory() . '/inc/sector-tools.php';      // Sectors: boxes with examples, tabs, preview (2.23.0)
+require get_template_directory() . '/inc/publication-tools.php'; // Publications: live preview, "Full publication" ticked by itself (2.18.0)
+require get_template_directory() . '/inc/publish-checks.php';    // "Before you publish" checklist and length guides on the edit screens
+require get_template_directory() . '/inc/person-tools.php';      // People: easier fields and a profile preview (after alert-tools.php: the preview address)
 require get_template_directory() . '/inc/job-tools.php';
 require get_template_directory() . '/inc/mail-settings.php';    // after forms.php and jobs.php
+require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';
+require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
+require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
+require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)

@@ -10,7 +10,7 @@
  *   [skrine_contact_consent]       the sentence beside the tick box (with the link to the PDPA notice)
  *   [skrine_contact_done]          the thank-you message after sending (read by js/contact.js)
  *   [skrine_contact_directory]     "Who to contact": the departments
- *   [skrine_contact_pay]           the payment line and its PDF
+ *   [skrine_contact_pay]           (removed Dec 2026: prints nothing; kept for pages imported before then)
  *   [skrine_contact_address]       the address beside the map
  *   [skrine_contact_directions]    the "Get directions" button
  *
@@ -37,7 +37,7 @@ function skrine_contact_sections() {
 	return array(
 		'skrine_contact_top'   => array( 'Top of the page', 'The title, the paragraph under it and the row of quick contacts.' ),
 		'skrine_contact_form'  => array( 'Enquiry form', 'The words around the form. The boxes people fill in stay as designed. Enquiries are emailed to the address set in Skrine → Email & forms.' ),
-		'skrine_contact_dir'   => array( 'Who to contact', 'The departments beside the form, and the payment line under them.' ),
+		'skrine_contact_dir'   => array( 'Who to contact', 'The departments beside the form.' ),
 		'skrine_contact_visit' => array( 'Visit our office', 'The heading and the address beside the map. The map itself is fixed and cannot be changed here.' ),
 	);
 }
@@ -55,11 +55,6 @@ function skrine_contact_fields() {
 		array( 'submit', 'skrine_contact_form', 'Button label', 'text', '' ),
 		array( 'done', 'skrine_contact_form', 'Message after sending', 'textarea', 'Shown under the button once the enquiry has been sent.' ),
 		array( 'dir_eyebrow', 'skrine_contact_dir', 'Small label', 'text', '' ),
-		array( 'pay_text', 'skrine_contact_dir', 'Payment line: text', 'text', 'The words before the link.' ),
-		array( 'pay_label', 'skrine_contact_dir', 'Payment line: link label', 'text', '' ),
-		array( 'pay_aria', 'skrine_contact_dir', 'Payment line: link description', 'text', 'Read out by screen readers instead of the link label. Say what the link opens.' ),
-		array( 'pay_file', 'skrine_contact_dir', 'Payment line: PDF', 'file', 'Choose the PDF from the Media Library (or upload it). Leave empty to use the link below.' ),
-		array( 'pay_link', 'skrine_contact_dir', 'Payment line: or a link', 'url', 'Used when no PDF is chosen above. A file or page of this site, or a full address.' ),
 		array( 'visit_eyebrow', 'skrine_contact_visit', 'Small label', 'text', '' ),
 		array( 'visit_title', 'skrine_contact_visit', 'Heading', 'text', '' ),
 		array( 'address_name', 'skrine_contact_visit', 'Address: small label', 'text', 'e.g. "Skrine".' ),
@@ -89,29 +84,14 @@ function skrine_contact_lists() {
 function skrine_contact( $key ) {
 	$d   = skrine_contact_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : '';
-	return (string) get_theme_mod( 'skrine_contact_' . $key, $def );
+	return (string) skrine_get_mod( 'skrine_contact_' . $key, $def );
 }
 
 function skrine_contact_list( $key ) {
 	$d   = skrine_contact_defaults();
-	$raw = get_theme_mod( 'skrine_contact_' . $key, null );
+	$raw = skrine_get_mod( 'skrine_contact_' . $key, null );
 	$v   = null === $raw ? ( isset( $d[ $key ] ) ? $d[ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array();
-}
-
-/* the payment PDF: the file chosen, else the link; the design's own PDF ("files/…") is in the theme */
-function skrine_contact_pay_href() {
-	$u = trim( skrine_contact( 'pay_file' ) );
-	if ( '' === $u ) {
-		$u = trim( skrine_contact( 'pay_link' ) );
-	}
-	if ( '' === $u ) {
-		return '';
-	}
-	if ( ! preg_match( '#^([a-z][a-z0-9+.-]*:|//|/|\#|\?)#i', $u ) && false === strpos( $u, '..' ) && is_file( get_template_directory() . '/' . $u ) ) {
-		return get_template_directory_uri() . '/' . $u;
-	}
-	return skrine_home_href( $u );
 }
 
 /* one detail of a department: "Label | value | note" → <div><dt>…</dt><dd>…</dd></div> */
@@ -191,17 +171,8 @@ add_shortcode( 'skrine_contact_directory', function () {
 	return $out;
 } );
 
-add_shortcode( 'skrine_contact_pay', function () {
-	$text = esc_html( trim( skrine_contact( 'pay_text' ) ) );
-	$href = skrine_contact_pay_href();
-	if ( '' === $href ) {
-		return $text;
-	}
-	$aria = trim( skrine_contact( 'pay_aria' ) );
-	return ( '' !== $text ? $text . ' ' : '' )
-		. '<a href="' . esc_url( $href ) . '" target="_blank" rel="noopener"' . ( '' !== $aria ? ' aria-label="' . esc_attr( $aria ) . '"' : '' ) . '>'
-		. esc_html( skrine_contact( 'pay_label' ) ) . ' <i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a>';
-} );
+// the payment line was removed from the page (Dec 2026); pages imported before then still hold this shortcode
+add_shortcode( 'skrine_contact_pay', '__return_empty_string' );
 
 add_shortcode( 'skrine_contact_address', function () {
 	$lines = skrine_lines( skrine_contact( 'address' ) );

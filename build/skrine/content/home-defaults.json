@@ -16,14 +16,13 @@
   "hero_image": "",
   "hero_focus": "right",
   "network_eyebrow": "Global Network",
-  "network_title": "Local expertise, global reach",
-  "network_lead": "Skrine is the exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.",
+  "network_title": "Our Global Reach",
+  "network_intro": "For six decades we have built on relationships and continue to collaborate closely with top firms across the globe ensuring that we work with the best teams to suit your needs.",
+  "network_lead": "Skrine is also an exclusive member firm in Malaysia for <strong>Lex Mundi</strong> — the world's leading network of independent law firms.",
   "network_body": "Our membership positions us to seamlessly handle cross-border transactions and disputes, giving clients preferred access to in-depth experience worldwide — tapping into the best law practices and resources available internationally.",
   "assoc_eyebrow": "Memberships & Affiliations",
-  "assoc_intro": "Beyond Lex Mundi, Skrine is a member of international associations and chambers that connect us with specialists, industries and business communities worldwide.",
   "deals_eyebrow": "News",
   "deals_title": "Cases & Transactions",
-  "deals_deck": "Landmark mandates shaping Malaysia's industries.",
   "deals_cta": {
    "label": "All Transaction News",
    "url": "alerts.html?topic=Transaction%20News"

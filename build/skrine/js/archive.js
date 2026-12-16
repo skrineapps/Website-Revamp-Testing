@@ -119,7 +119,7 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
     });
   });
   // ?type=pub|news from the "browse the archive" links
-  var asked = new URLSearchParams(window.SKRINE_QS || location.search).get("type");
+  var asked = new URLSearchParams(location.search).get("type");
   var btn = asked && document.querySelector('.arc-types button[data-type="' + asked + '"]');
   if (btn) btn.click(); else render();
 })();

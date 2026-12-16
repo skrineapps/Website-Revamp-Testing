@@ -29,7 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ---------- the fields (see skrine_fields() in inc/content-types.php) ---------- */
 function skrine_practice_fields() {
 	$matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
-	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
+	// $quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
+	// (2.25.0: every quote shows; the band steps through them)
+	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. All of them show, one after another. Leave empty for no band.';
 	// the types each field applies to (6th entry; the edit screen shows a field only for its types)
 	$all   = array( 'practice', 'disputes-only', 'hub', 'dispute-area' );
 	$pages = array( 'practice', 'disputes-only', 'dispute-area' );   // not the Dispute Resolution hub
@@ -68,12 +70,15 @@ function skrine_practice_fields() {
 	return array_merge(
 		array(
 			'h_page'     => array( 'This page', 'heading', '' ),
-			'kind'       => array( 'Type', 'select', '', array(
-				'practice'      => 'Practice area (advisory; may also have a disputes side)',
-				'disputes-only' => 'Disputes practice (the whole practice is disputes)',
-				'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
-				'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
-			) ),
+			// 'kind'       => array( 'Type', 'select', '', array(
+			// 	'practice'      => 'Practice area (advisory; may also have a disputes side)',
+			// 	'disputes-only' => 'Disputes practice (the whole practice is disputes)',
+			// 	'dispute-area'  => 'Area of dispute (listed under Dispute Resolution only, e.g. Civil Disputes; no tile on the Practice Areas page)',
+			// 	'hub'           => 'Dispute Resolution (the page listing every area of dispute)',
+			// ) ),
+			// (2.19.0: the types in plain words; "Dispute Resolution" only on the entry that is it, so a second one
+			// can't be made by mistake, skrine_practice_kinds())
+			'kind'       => array( 'Type', 'select', '', skrine_practice_kinds() ),
 			'belongs_to' => array( 'Part of', 'select', 'Shown as "Part of …" in the Dispute Resolution list and in the page\'s breadcrumb. (A sector\'s disputes are set on the sector, in Sectors.)', $homes, null, array( 'dispute-area' ) ),
 			'img'        => array( 'Photo', 'file', 'Optional. Used on the practice area\'s tile panel. Landscape, at least 1600 × 900 px.' ),
 			'quotes'     => array( 'Accolades', 'quotes', $quotes_help ),
@@ -81,6 +86,14 @@ function skrine_practice_fields() {
 			'dr_list'    => array( 'Areas of Dispute', 'rows', '', skrine_dr_list_schema(), null, array( 'hub' ) ),
 		),
 		$side( '', 'practice area' ),
+		// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+		// // Common questions: for visitors, and for AI assistants and search engines, which quote pages that answer
+		// // the exact question asked ("Which KL firm handles …?"); shown only once switched on (drafts are imported off)
+		// array(
+			// 'h_faq'    => array( 'Common Questions', 'heading', 'Questions a client would type into Google or an AI assistant, each with a direct answer (start it with "Yes." where it fits, and name the court, body or law, e.g. "the Industrial Court", "MyIPO", "CIPAA"). Shown near the end of the page and given to search engines as question-and-answer data.', null, null, $pages ),
+			// 'faq'      => array( 'Questions and answers', 'sections', 'Start each question with "## " (e.g. "## Does Skrine handle trade mark oppositions at MyIPO?"), then the answer on the lines below. Leave a blank line between questions. 3 to 5 is plenty.', null, null, $pages ),
+			// 'faq_show' => array( 'Show on the page', 'checkbox', 'Show these questions on the page (tick once a lawyer has checked the answers)', null, null, $pages ),
+		// ),
 		array(
 			'h_disputes'   => array( 'Disputes', 'heading', '' ),
 			'has_disputes' => array( 'Disputes side', 'checkbox', 'This practice area also has a disputes side (its own page, linked from Dispute Resolution; on this page its work, contacts and matters show beside the advisory ones)' ),
@@ -153,6 +166,45 @@ function skrine_practice_groups( $text ) {
 	}, skrine_sections( $text ) );
 }
 
+// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+// /* Common questions: [ { q, a } ], only when "Show on the page" is ticked (otherwise none) */
+// function skrine_practice_faq( $id ) {
+	// if ( '1' !== (string) skrine_meta( $id, 'faq_show' ) ) {
+		// return array();
+	// }
+	// $out = array();
+	// foreach ( skrine_sections( (string) skrine_meta( $id, 'faq' ) ) as $s ) {
+		// $q = trim( (string) $s['heading'] );
+		// $a = trim( implode( "\n", $s['items'] ) );
+		// if ( '' !== $q && '' !== $a ) {
+			// $out[] = array( 'q' => $q, 'a' => $a );
+		// }
+	// }
+	// return $out;
+// }
+
+// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+// /* once (2.14.0): practice areas imported before then get the draft questions (switched off); questions
+   // already typed in are kept */
+// add_action( 'admin_init', function () {
+	// if ( get_option( 'skrine_faq_seeded' ) || ! function_exists( 'skrine_seed' ) || ! function_exists( 'skrine_seeded_post' ) ) {
+		// return;
+	// }
+	// $n = 0;
+	// foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+		// $faq = isset( $r['meta']['faq'] ) ? (string) $r['meta']['faq'] : '';
+		// $id  = '' !== $faq && ! empty( $r['key'] ) ? skrine_seeded_post( 'skrine_practice', $r['key'] ) : 0;
+		// if ( $id && '' === trim( (string) skrine_meta( $id, 'faq' ) ) ) {
+			// update_post_meta( $id, '_sk_faq', wp_slash( $faq ) );
+			// $n++;
+		// }
+	// }
+	// update_option( 'skrine_faq_seeded', 1 );
+	// if ( $n && function_exists( 'skrine_bump_data' ) ) {
+		// skrine_bump_data();
+	// }
+// } );
+
 /* one side of a practice area ("" or "d_"), in the shape the script reads */
 function skrine_practice_side( $id, $p ) {
 	$m    = function ( $k ) use ( $id, $p ) { return (string) skrine_meta( $id, $p . $k ); };
@@ -193,7 +245,9 @@ function skrine_practices_data() {
 	$practices = array();
 	$disputes  = (array) $base['disputes'];
 	$dr_rows   = null;
-	foreach ( skrine_query( 'skrine_practice' ) as $p ) {
+	// foreach ( skrine_query( 'skrine_practice' ) as $p ) {
+	// (2.19.1: the published ones, and in a preview also the one being edited, even as a draft: inc/practice-tools.php)
+	foreach ( apply_filters( 'skrine_practice_posts', skrine_query( 'skrine_practice' ) ) as $p ) {
 		$slug = $p->post_name;
 		if ( '' === $slug ) {
 			continue;
@@ -211,6 +265,8 @@ function skrine_practices_data() {
 					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
 					'parent'     => $sec ? substr( $home, 7 ) : 'dispute-resolution',
 					'parentType' => $sec ? 'sector' : 'practice',
+					// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+					// 'faq'        => skrine_practice_faq( $p->ID ),
 				),
 				skrine_practice_side( $p->ID, '' )
 			);
@@ -230,6 +286,8 @@ function skrine_practices_data() {
 				'kind'   => $kind,
 				'img'    => (string) skrine_meta( $p->ID, 'img' ),
 				'quotes' => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),
+				// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+				// 'faq'    => 'hub' === $kind ? array() : skrine_practice_faq( $p->ID ),
 			),
 			skrine_practice_side( $p->ID, '' )
 		);
@@ -245,6 +303,8 @@ function skrine_practices_data() {
 					'quotes'     => skrine_quotes( skrine_meta( $p->ID, 'd_quotes' ) ),
 					'parent'     => $slug,
 					'parentType' => 'practice',
+					// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+					// 'faq'        => array(), // (the practice area's own questions are on its page)
 				),
 				skrine_practice_side( $p->ID, 'd_' )
 			);
@@ -372,6 +432,18 @@ add_shortcode( 'skrine_practice_page', function () {
 			$out .= '</ul></section>';
 		}
 	}
+	// (2.14.1: Common Questions taken out of the theme; they stay in the mock-up, js/practice-faq.js)
+	// // Common questions (only those switched on)
+	// if ( ! empty( $page['faq'] ) ) {
+		// $out .= '<section><h2>Common Questions</h2>';
+		// foreach ( $page['faq'] as $x ) {
+			// $out .= '<h3>' . esc_html( $x['q'] ) . '</h3>';
+			// foreach ( skrine_lines( $x['a'] ) as $t ) {
+				// $out .= '<p>' . esc_html( $t ) . '</p>';
+			// }
+		// }
+		// $out .= '</section>';
+	// }
 	return $out;
 } );
 
@@ -515,4 +587,48 @@ function skrine_area_choices() {
 		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
 	}
 	return $out;
+}
+
+/* ---------- 2.19.0: the Type list ----------
+   In plain words. "Dispute Resolution" (the one page that lists every area of dispute) is offered only on the entry
+   that already is it, or while there is none: on any other practice area it can't be chosen (and if it were sent
+   anyway, saving keeps only a type from the list, so it can't become a second one). */
+function skrine_practice_hub_id() {
+	static $id = null;
+	if ( null === $id ) {
+		$ids = get_posts( array(
+			'post_type'      => 'skrine_practice',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'meta_key'       => '_sk_kind', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => 'hub', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'fields'         => 'ids',
+			'posts_per_page' => 1,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+		) );
+		$id = $ids ? (int) $ids[0] : 0;
+	}
+	return $id;
+}
+
+function skrine_practice_kinds() {
+	$kinds = array(
+		// 'practice'      => 'Advisory practice: a tile on the Practice Areas page (tick "Disputes side" below if it also has court work)',
+		// 'disputes-only' => 'Disputes-only practice: a tile on the Practice Areas page, all of its work is disputes',
+		// 'dispute-area'  => 'Dispute topic: listed under Dispute Resolution only, no tile (e.g. Civil, Probate)',
+		// (2.19.0: short; what each means is shown under the dropdown, skrine_practice_kind_help())
+		'practice'      => 'Advisory practice',
+		'disputes-only' => 'Disputes-only practice',
+		'dispute-area'  => 'Dispute topic',
+	);
+	// the entry being shown or saved
+	global $post;
+	// phpcs:ignore WordPress.Security.NonceVerification -- only to know which entry is being saved (checked by the save)
+	$current = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : ( ( $post instanceof WP_Post ) ? (int) $post->ID : 0 );
+	$hub     = is_admin() ? skrine_practice_hub_id() : 0;
+	if ( ! is_admin() || ! $hub || $hub === $current ) {
+		// $kinds['hub'] = 'Dispute Resolution: the one page listing every area of dispute (there is only one)';
+		$kinds['hub'] = 'Dispute Resolution';
+	}
+	return $kinds;
 }

@@ -513,3 +513,12 @@
   .st-roll-name, .st-roll-note { transition: none; }
   .st-vc, .st-vc::before { transition: none; }
 }
+
+/* (Dec 2026) "See our awards →" under the "A reputation that grew" chapter */
+.st-step-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--red); font: 700 15px/1.3 var(--font-body); text-decoration: none; }
+.st-step-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.st-step-link i { font-size: 12px; transition: transform 0.25s; }
+.st-step-link:hover i { transform: translateX(3px); }
+/* the "See our awards" link fades and lights up with its chapter, like the chapter's words */
+.st-step-link { transition: opacity 0.4s var(--ease); }
+.st-steps.is-words .st-step:not(.is-active):not(.is-past) .st-step-link { opacity: 0.3; pointer-events: none; }

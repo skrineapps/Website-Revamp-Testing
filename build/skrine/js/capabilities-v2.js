@@ -157,7 +157,8 @@
   };
   var NO_PHOTO = document.documentElement.classList.contains("pa-nophoto");
   function quoteBand(quotes) {
-    quotes = quotes.slice(0, 2);   // at most two quotes
+    // quotes = quotes.slice(0, 2);   // at most two quotes
+    // (Dec 2026: every testimonial in the compilation shows; the band steps through them)
     var hero = el("section", "pa-qband cv2-qband reveal");
     hero.setAttribute("aria-label", "What the directories say");
     var inner = el("div", "pa-qband-inner");
@@ -207,6 +208,10 @@
     // WordPress: the page's own accolades (Practice Areas → Accolades, or a disputes page's); none = no band
     // if (!isDisputes && Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     if (Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
+    // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only)
+    var TP = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices;
+    var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
+    if (tq && tq.length) return quoteBand(tq);
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
@@ -263,7 +268,49 @@
     head.appendChild(h);
     sec.appendChild(head);
 
-    // each ranking as an award badge: a laurel wreath round the band / tier, the directory below
+    // each ranking as a dark "honour" card, in the look of the home page's Awards: the band / tier large in a
+    // metallic finish (or the directory, when no band is given), the directory and year above, the area below
+    if (items.length) {
+      var cards = el("ul", "cv2-rk-grid");
+      // design options for review (mock-up): ?rk=light | stats | ribbon | red  (no ?rk: the dark cards)
+      var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      if (rkStyle) cards.classList.add("cv2-rk-grid--" + rkStyle);
+      items.forEach(function (r) {
+        var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
+        var dir = ym ? ym[1] : r.dir, year = ym ? ym[2] : "";
+        var li = el("li", "cv2-rk" + (r.tier ? "" : " is-plain"));
+        li.appendChild(el("span", "cv2-rk-glow"));
+        li.lastChild.setAttribute("aria-hidden", "true");
+        // var top = el("p", "cv2-rk-top");
+        // // top.appendChild(el("span", "cv2-rk-label", r.tier ? dir : "Ranked in"));
+        // // every card the same: the directory small at the top, the band / tier (or "Ranked") large, the area under
+        // top.appendChild(el("span", "cv2-rk-label", dir));
+        // if (year) top.appendChild(el("span", "cv2-rk-year", year));
+        // li.appendChild(top);
+        // // (a non-breaking hyphen: "Chambers Asia-Pacific" doesn't split at "Asia-")
+        // // li.appendChild(el("strong", "cv2-rk-big", (r.tier || dir).replace(/-/g, "‑")));
+        // li.appendChild(el("strong", "cv2-rk-big", (r.tier || "Ranked").replace(/-/g, "‑")));
+        // // if (r.area) li.appendChild(el("span", "cv2-rk-area", r.area));
+        // // no area given (directory-only rankings): the practice's own name, so every card has the same three lines
+        // var area = r.area || (page.title || page.name || "");
+        // if (area) li.appendChild(el("span", "cv2-rk-area", area));
+
+        // (Dec 2026) new order of emphasis: 1) the directory, large; 2) the practice area; 3) the result
+        // (Band 3 / Tier 2 / Ranked) as a small red badge at the foot, with the year beside it
+        // (a non-breaking hyphen: "Chambers Asia-Pacific" doesn't split at "Asia-")
+        li.appendChild(el("strong", "cv2-rk-dir", dir.replace(/-/g, "‑")));
+        var area = r.area || (page.title || page.name || "");
+        if (area) li.appendChild(el("span", "cv2-rk-area", area));
+        var foot = el("p", "cv2-rk-foot");
+        foot.appendChild(el("span", "cv2-rk-result", r.tier || "Ranked"));
+        if (year) foot.appendChild(el("span", "cv2-rk-year", year));
+        li.appendChild(foot);
+        cards.appendChild(li);
+      });
+      sec.appendChild(cards);
+      return show(sec);
+    }
+    // (before: each ranking as an award badge, a laurel wreath round the band / tier, the directory below)
     if (items.length) {
       var badges = el("ul", "cv2-rec-badges");
       items.forEach(function (r) {
@@ -309,6 +356,37 @@
       '<g fill="currentColor">' + out.join("") + "</g></svg>";
   })();
   function addRecognition(root, page, isDisputes, other) { var s = recognitionSection(page, isDisputes, other); if (s) root.appendChild(s); }
+
+  /* ---------- Common questions: a question with a direct answer, as expandable rows ----------
+     For visitors, and for AI assistants and search engines, which quote pages that answer the exact
+     question asked ("Which KL firm handles …?"). Mock-up only: js/practice-faq.js (drafts);
+     the WordPress theme has none (2.14.1), so nothing shows there. */
+  var FAQ = window.SKRINE_PRACTICE_FAQ || {};
+  function faqFor(page) { return page.faq !== undefined ? page.faq : (FAQ[page.slug] || []); }
+  function addFaq(root, page) {
+    var list = faqFor(page).filter(function (x) { return x && x.q && x.a; });
+    if (!list.length) return;
+    var sec = el("section", "pa-related cv2-faq reveal");
+    sec.setAttribute("aria-labelledby", "faqTitle");
+    var head = el("div", "pa-related-head");
+    var h = el("h2", "pa-section-title", "Common Questions");
+    h.id = "faqTitle";
+    head.appendChild(h);
+    sec.appendChild(head);
+    var wrap = el("div", "cv2-faq-list");
+    list.forEach(function (x, i) {
+      var d = el("details", "cv2-faq-item");
+      if (i === 0) d.open = true;
+      var s = el("summary", "cv2-faq-q");
+      s.appendChild(el("span", null, x.q));
+      s.appendChild(icon("fa-solid fa-plus cv2-faq-icon"));
+      d.appendChild(s);
+      String(x.a).split(/\n+/).filter(function (t) { return t.trim(); }).forEach(function (t) { d.appendChild(el("p", "cv2-faq-a", t)); });
+      wrap.appendChild(d);
+    });
+    sec.appendChild(wrap);
+    root.appendChild(show(sec));
+  }
   // the write-up's sub-headings with their bullet points, as the site's expandable rows
   /* "Our Work" on a sector page: an editorial list (no numbers). A plain list gives one
      row per piece of work; a titled group gives a row headed by its title with its
@@ -1494,7 +1572,7 @@
   if (detail) {
     // WordPress prints the page's text here for search engines; the designed page replaces it
     detail.textContent = "";
-    var q = new URLSearchParams(window.SKRINE_QS || location.search);
+    var q = new URLSearchParams(location.search);
     var dSlug = q.get("disputes"), aSlug = q.get("area");
     // old addresses: the Regulatory Compliance and White-Collar Defence Disputes page is now part of the one page
     var MOVED = { "white-collar-defence": "regulatory-compliance-and-white-collar-defence", "regulatory-compliance-and-white-collar-defence-disputes": "regulatory-compliance-and-white-collar-defence" };
@@ -1540,6 +1618,7 @@
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
+      addFaq(detail, X);
       // other disputes areas
       var all = D.drList.filter(function (r) { return !r.pending; }).map(function (r) {
         // return { slug: r.disputes || r.area, title: r.label, url: r.disputes ? disputesUrl(r.disputes) : areaUrl(r.area) };
@@ -1688,6 +1767,7 @@
       addRecognition(detail, A, false, AX);
       addMatters(detail, A, false, undefined, AX);
       addInsights(detail, A.slug, A.kind === "disputes-only", AX ? AX.slug : null);
+      addFaq(detail, A);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
     } else {
       detail.appendChild(el("h1", "page-title", "Practice area not found"));
@@ -1702,7 +1782,7 @@
   if (sdetail) {
     // WordPress prints the sector's text here for search engines; the designed page replaces it
     sdetail.textContent = "";
-    var S = SECTOR[new URLSearchParams(window.SKRINE_QS || location.search).get("sector")];
+    var S = SECTOR[new URLSearchParams(location.search).get("sector")];
     if (!S) {
       sdetail.appendChild(el("h1", "page-title", "Sector not found"));
       var sb = el("a", "btn btn--outline", "See all sectors");
@@ -1711,7 +1791,27 @@
     } else {
       document.title = S.title + " | Skrine";
       heading(sdetail, [["Services", "capabilities-v2.html"], ["Sectors", "sectors-v2.html"]], S.title);
-      sdetail.appendChild(bannerFor(S.img));
+      // sdetail.appendChild(bannerFor(S.img));
+      // (Dec 2026) the sector's directory testimonials, when it has any, in the quotes band under the photo
+      // (WordPress: the sector's Accolades field; mock-up: js/testimonials-data.js)
+      var SQ = Array.isArray(S.quotes) ? S.quotes
+        : (window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices[S.slug]) || [];
+      // if (SQ.length) sdetail.appendChild(quoteBand(SQ));
+      // with quotes: one panel, the photo a faded backdrop behind the quote (no separate photo block)
+      if (SQ.length) {
+        var SB = quoteBand(SQ);
+        SB.classList.add("pa-qband--photo");
+        var sph = el("div", "pa-qband-photo");
+        sph.setAttribute("aria-hidden", "true");
+        var spi = el("img");
+        spi.src = imgSrc(S.img);
+        spi.alt = "";
+        sph.appendChild(spi);
+        SB.insertBefore(sph, SB.firstChild);
+        sdetail.appendChild(SB);
+      } else {
+        sdetail.appendChild(bannerFor(S.img));
+      }
       // a sector with a disputes side (its own disputes write-up, or only separate disputes
       // lawyers: "disputesContacts"): the practice area template, overview full width, Our Work
       // split into Advisory (with this sector's Key Contacts) and Disputes (its contacts, a way

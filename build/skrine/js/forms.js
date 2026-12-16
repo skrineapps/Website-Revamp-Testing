@@ -12,11 +12,71 @@
      The reply is WordPress's JSON: { success: true } or { success: false, data: { message } }.
    - On the static design (no SKRINE_FORMS) nothing is sent: the form shows its done state,
      so the pages can be reviewed as they will look.
+   - Spam protection (reCAPTCHA v3): when Skrine → Email & forms has the keys, SKRINE_FORMS.recaptcha holds the
+     site key. Google's script is then loaded on the pages with a form, and each sending carries a fresh token
+     ("recaptcha") that WordPress checks with Google (inc/recaptcha.php). No keys: nothing is loaded.
+     Google's floating badge is hidden and its notice ("This site is protected by reCAPTCHA…") shows under
+     the form's send button instead (notice(); Google's rule for hiding the badge).
 
    Use:  SkrineForms.wire(form, { action: "skrine_subscribe", onDone: fn, errorEl: el })
+         SkrineForms.token("skrine_apply", function (token) { … })   (job.js; "" when off or unavailable)
    ========================================================= */
 (function () {
   "use strict";
+
+  /* ---------- reCAPTCHA v3: Google's script, loaded once, only when the site has keys ---------- */
+  var rcWaiting = null;
+  function recaptchaLoad(cb) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!CFG.recaptcha) { cb(false); return; }
+    if (window.grecaptcha && window.grecaptcha.execute) { cb(true); return; }
+    if (rcWaiting) { rcWaiting.push(cb); return; }
+    rcWaiting = [cb];
+    var s = document.createElement("script");
+    s.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(CFG.recaptcha);
+    s.async = true;
+    function done(ok) { var w = rcWaiting || []; rcWaiting = null; w.forEach(function (f) { f(ok); }); }
+    s.onload = function () { done(!!window.grecaptcha); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+  // a token for one sending (they last two minutes, so one is asked for at the moment of sending);
+  // "" when the site has no keys or Google can't be reached (WordPress then decides)
+  function token(action, cb) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!CFG.recaptcha) { cb(""); return; }
+    var called = false;
+    function once(t) { if (!called) { called = true; cb(t || ""); } }
+    setTimeout(function () { once(""); }, 10000);
+    recaptchaLoad(function (ok) {
+      if (!ok) { once(""); return; }
+      window.grecaptcha.ready(function () {
+        // (an action name may only use letters, "/" and "_")
+        window.grecaptcha.execute(CFG.recaptcha, { action: String(action).replace(/[^A-Za-z_\/]/g, "_") })
+          .then(once, function () { once(""); });
+      });
+    });
+  }
+
+  /* Google's notice under the form's send button, in place of its floating badge (bottom right).
+     Google allows hiding the badge only when this text shows in the form, so both happen here together,
+     and only when the site has keys (no keys: no reCAPTCHA, no badge, no notice).
+     The badge is hidden by css/style.css (html.sk-rc-quiet .grecaptcha-badge). */
+  function notice(form) {
+    var CFG = window.SKRINE_FORMS || {};
+    if (!form || !CFG.recaptcha || form.querySelector(".sk-rc-notice")) return;
+    var btns = form.querySelectorAll('button[type="submit"]');
+    var btn = btns[btns.length - 1];
+    var row = btn ? btn.parentNode : null;
+    var p = document.createElement("p");
+    p.className = "sk-rc-notice";
+    p.innerHTML = 'This site is protected by reCAPTCHA and the Google ' +
+      '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and ' +
+      '<a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.';
+    if (row && row !== form) row.parentNode.insertBefore(p, row.nextSibling);
+    else form.appendChild(p);
+    document.documentElement.classList.add("sk-rc-quiet");
+  }
 
   function trap(form) {
     if (form.querySelector('input[name="website"]')) return;
@@ -34,6 +94,10 @@
     var opened = Date.now();
     var err = opts.errorEl || null;
     if (live) trap(form);
+    // (Google's script loads with the page, so its badge shows and sending isn't held up)
+    if (live) recaptchaLoad(function () {});
+    // (and Google's notice under the send button, instead of the badge)
+    if (live) notice(form);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -57,15 +121,28 @@
           err.hidden = false;
         }
       }
-      fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
-        .then(function (r) { return r.json().catch(function () { return null; }); })
-        .then(function (res) {
-          if (res && res.success) opts.onDone && opts.onDone(res.data || {});
-          else fail(res && res.data && res.data.message);
-        })
-        .catch(function () { fail(); });
+      // fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
+      //   .then(function (r) { return r.json().catch(function () { return null; }); })
+      //   .then(function (res) {
+      //     if (res && res.success) opts.onDone && opts.onDone(res.data || {});
+      //     else fail(res && res.data && res.data.message);
+      //   })
+      //   .catch(function () { fail(); });
+      // (with the reCAPTCHA token, when the site has keys)
+      token(opts.action, function (t) {
+        if (t) data.append("recaptcha", t);
+        fetch(CFG.ajax, { method: "POST", body: data, credentials: "same-origin" })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (res) {
+            if (res && res.success) opts.onDone && opts.onDone(res.data || {});
+            else fail(res && res.data && res.data.message);
+          })
+          .catch(function () { fail(); });
+      });
     });
   }
 
-  window.SkrineForms = { wire: wire };
+  // window.SkrineForms = { wire: wire };
+  // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
+  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice };
 })();

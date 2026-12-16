@@ -23,7 +23,7 @@
   };
   var el = A.el;
 
-  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("n") || "";
+  var slug = new URLSearchParams(location.search).get("n") || "";
   var D = FULL[slug];
   if (!D) {
     document.querySelectorAll(".ar-crumbs, .nw-head, .nw-hero, .nw-layout").forEach(function (n) { n.hidden = true; });

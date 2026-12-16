@@ -1,0 +1,519 @@
+/* =========================================================
+   Awards (awards.html) and its sub-pages (award.html): js/awards.js draws them from js/awards-data.js.
+   A hall of honours: a dark plaque for the heading, the directories as medallions, a dated roll of honours;
+   each directory's honours as framed plaques; each write-up set as a certificate.
+   ========================================================= */
+
+.aw-page {
+  --awx-foil: linear-gradient(100deg, #b9b6b7 0%, #f4f3f3 30%, #d9d7d8 48%, #ffffff 62%, #c4c1c2 100%);
+  --awx-ring: conic-gradient(from 210deg, #d8d6d7, #ffffff, #a9a6a7, #f1f0f0, #bcb9ba, #ffffff, #d8d6d7);
+  --awx-dark: linear-gradient(150deg, #2b2c31 0%, #1c1d21 60%, #16171a 100%);
+}
+
+/* ---------- breadcrumb ---------- */
+.aw-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; font: 600 12.5px/1.4 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-500); }
+.aw-crumb a { color: var(--grey-700); text-decoration: none; }
+.aw-crumb a:hover { color: var(--red); }
+.aw-crumb i { font-size: 9px; color: var(--grey-500); }
+.aw-crumb span { color: var(--red); }
+.aw-crumb--light a { color: rgba(255, 255, 255, 0.7); }
+.aw-crumb--light a:hover { color: #fff; }
+.aw-crumb--light i { color: rgba(255, 255, 255, 0.4); }
+.aw-crumb--light span { color: #fff; }
+
+.awx-kicker { font: 700 12.5px/1.4 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); }
+.awx-kicker--light { color: rgba(255, 255, 255, 0.72); }
+.awx-sec-head { margin-bottom: clamp(26px, 3vw, 40px); }
+.awx-sec-head--row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.awx-sec-title { margin-top: 8px; font: 900 clamp(28px, 3vw, 42px)/1.15 var(--font-display); color: var(--ink); }
+
+/* ---------- the hero: a dark plaque, foil title, counters ---------- */
+.awx-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-bottom: clamp(56px, 7vw, 96px);
+  padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 72px);
+  border-radius: 24px; background: var(--awx-dark); color: #fff;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.6);
+}
+.awx-hero::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--red); }
+.awx-hero::after { content: ""; position: absolute; right: -140px; top: -160px; z-index: -1; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(195, 32, 48, 0.42), transparent 68%); }
+.awx-hero-lines { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: rgba(255, 255, 255, 0.1); }
+.awx-title {
+  margin-top: 10px; font: 900 clamp(56px, 8vw, 120px)/1 var(--font-display); letter-spacing: -0.02em;
+  background: var(--awx-foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.awx-intro { margin-top: 18px; max-width: 62ch; font-size: clamp(16px, 1.3vw, 18.5px); line-height: 1.7; color: rgba(255, 255, 255, 0.8); }
+.awx-stats { list-style: none; margin: clamp(28px, 3.4vw, 44px) 0 0; padding: clamp(22px, 2.4vw, 30px) 0 0; display: flex; flex-wrap: wrap; gap: clamp(26px, 5vw, 72px); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.awx-stat { display: flex; flex-direction: column; gap: 6px; }
+.awx-stat-num { font: 900 clamp(40px, 4.4vw, 60px)/1 var(--font-display); background: var(--awx-foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.awx-stat-label { font: 700 12px/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+
+/* ---------- medallions ---------- */
+.awx-medal {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 148px; height: 148px; border-radius: 50%; padding: 6px;
+  background: var(--awx-ring);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.awx-medal::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(195, 32, 48, 0.55), inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(0, 0, 0, 0.08); }
+.awx-medal img { position: relative; width: 64%; height: 64%; object-fit: contain; }
+.awx-medal--md { width: 112px; height: 112px; }
+.awx-medal--lg { width: clamp(150px, 16vw, 200px); height: clamp(150px, 16vw, 200px); }
+
+.awx-medals { margin-bottom: clamp(64px, 8vw, 110px); }
+.awx-wall { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 2.4vw, 30px); }
+.awx-dir { flex: 0 1 calc(25% - 30px); min-width: 220px; }
+.awx-dir-link {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; height: 100%;
+  padding: clamp(24px, 2.6vw, 34px) 18px clamp(22px, 2.4vw, 28px);
+  border-radius: 20px; background: #fff; text-decoration: none; color: var(--ink);
+  box-shadow: 0 1px 0 var(--grey-300), 0 14px 30px -24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.awx-dir-link .awx-medal { margin-bottom: 14px; transition: transform 0.7s var(--ease); }
+.awx-dir-link:hover { transform: translateY(-5px); box-shadow: 0 1px 0 var(--grey-300), 0 26px 44px -26px rgba(0, 0, 0, 0.4); }
+.awx-dir-link:hover .awx-medal { transform: rotate(-8deg) scale(1.04); }
+.awx-dir-name { font: 800 19px/1.3 var(--font-display); }
+.awx-dir-acc { font: 600 14.5px/1.45 var(--font-body); color: var(--grey-700); }
+.awx-dir-more { margin-top: auto; padding-top: 12px; font: 700 12px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.awx-dir-more::after { content: " →"; }
+
+/* ---------- the roll of honours ---------- */
+.awx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.awx-chip { padding: 8px 14px; border: 1px solid var(--grey-300); border-radius: 999px; background: #fff; font: 700 13px/1 var(--font-body); color: var(--grey-700); cursor: pointer; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.awx-chip:hover { border-color: var(--red); color: var(--red); }
+.awx-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.awx-roll { list-style: none; margin: 0; padding: 0; }
+.awx-year { display: grid; grid-template-columns: clamp(96px, 11vw, 150px) 1fr; gap: clamp(16px, 3vw, 44px); padding: clamp(20px, 2.4vw, 30px) 0; border-top: 1px solid var(--grey-300); }
+.awx-year-num { position: sticky; top: calc(var(--header-h) + 20px); align-self: start; font: 900 clamp(34px, 3.6vw, 52px)/1 var(--font-display); color: var(--red); }
+.awx-year-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.awx-honour {
+  display: grid; grid-template-columns: 56px 1fr auto 18px; align-items: center; gap: clamp(12px, 1.6vw, 22px);
+  padding: 14px 18px; border-radius: 14px; background: #fff; text-decoration: none; color: var(--ink);
+  box-shadow: 0 1px 0 var(--grey-300);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.awx-honour:hover { transform: translateX(6px); box-shadow: 0 1px 0 var(--grey-300), 0 16px 30px -22px rgba(0, 0, 0, 0.35); }
+.awx-honour-logo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--grey-300); }
+.awx-honour-logo img { width: 70%; height: 70%; object-fit: contain; }
+.awx-honour-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.awx-honour-dir { font: 700 11.5px/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-500); }
+.awx-honour-title { font: 700 clamp(16px, 1.3vw, 18px)/1.35 var(--font-display); }
+.awx-honour-date { font-size: 13.5px; color: var(--grey-500); white-space: nowrap; }
+.awx-honour-go { font-size: 13px; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity 0.3s, transform 0.3s; }
+.awx-honour:hover .awx-honour-go { opacity: 1; transform: none; }
+
+/* ---------- a directory: heading and framed plaques ---------- */
+.awx-dhead { display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); margin-bottom: clamp(44px, 5vw, 72px); }
+.awx-dtitle { margin-top: 8px; font: 900 clamp(36px, 4.6vw, 64px)/1.08 var(--font-display); color: var(--ink); }
+.awx-dabout { margin-top: 16px; max-width: 66ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: var(--ink-soft); }
+.awx-plaques { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.awx-plaque {
+  position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%;
+  padding: 30px 26px 24px; border-radius: 6px; background: #fff; text-decoration: none; color: var(--ink);
+  box-shadow: 0 1px 0 var(--grey-300), 0 14px 30px -24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+/* the frame: a fine double rule inside the plaque */
+.awx-plaque::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--grey-300); outline: 1px solid rgba(195, 32, 48, 0.35); outline-offset: -5px; pointer-events: none; transition: border-color 0.4s; }
+.awx-plaque:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--grey-300), 0 26px 44px -26px rgba(0, 0, 0, 0.4); }
+.awx-plaque:hover::before { border-color: var(--red); }
+.awx-plaque-year { font: 900 44px/1 var(--font-display); color: var(--red); }
+.awx-plaque-title { font: 700 17px/1.4 var(--font-display); }
+.awx-plaque-date { font-size: 13.5px; color: var(--grey-500); }
+.awx-plaque-go { margin-top: auto; padding-top: 10px; font: 700 12px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.awx-plaque-go i { font-size: 11px; margin-left: 4px; transition: transform 0.25s; }
+.awx-plaque:hover .awx-plaque-go i { transform: translateX(3px); }
+.awx-empty { margin-top: 10px; }
+
+/* ---------- a write-up: the certificate ---------- */
+.awx-cert { max-width: 920px !important; padding: clamp(10px, 1.4vw, 16px); border-radius: 8px; background: #fff; box-shadow: 0 1px 0 var(--grey-300), 0 30px 60px -40px rgba(0, 0, 0, 0.45); }
+.awx-cert-frame {
+  position: relative; padding: clamp(32px, 5vw, 64px) clamp(22px, 5vw, 72px);
+  border: 1px solid var(--grey-300); outline: 1px solid rgba(195, 32, 48, 0.45); outline-offset: -7px;
+}
+/* corner flourishes */
+.awx-cert-frame::before, .awx-cert-frame::after { content: ""; position: absolute; width: 26px; height: 26px; border: 2px solid var(--red); }
+.awx-cert-frame::before { left: 14px; top: 14px; border-right: 0; border-bottom: 0; }
+.awx-cert-frame::after { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+.awx-cert-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: clamp(24px, 3vw, 36px); margin-bottom: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--grey-300); }
+.awx-cert-head .awx-medal { margin-bottom: 8px; }
+.awx-cert-title { max-width: 24ch; font: 900 clamp(28px, 3.2vw, 44px)/1.15 var(--font-display); color: var(--ink); }
+.awx-cert-date { font: 600 14px/1 var(--font-body); letter-spacing: 0.08em; color: var(--grey-500); }
+.awx-cert-body { font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); text-align: justify; hyphens: auto; }
+.awx-cert-body a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.awx-cert-body ul, .awx-cert-body ol { margin: 10px 0 10px 1.2em; text-align: left; }
+.awx-cert-body li { margin: 4px 0; }
+.awx-cert-body img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 10px; }
+.awx-cert-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; text-align: left; }
+.awx-cert-body td, .awx-cert-body th { padding: 8px 10px; border-bottom: 1px solid var(--grey-300); vertical-align: top; }
+
+.awx-pager { max-width: 920px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(26px, 3vw, 40px); }
+.awx-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; border-radius: 14px; background: #fff; text-decoration: none; color: var(--ink); box-shadow: 0 1px 0 var(--grey-300); transition: box-shadow 0.3s, transform 0.3s; }
+.awx-pager-link:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--grey-300), 0 16px 30px -22px rgba(0, 0, 0, 0.35); }
+.awx-pager-link--next { text-align: right; }
+.awx-pager-dir { font: 700 11.5px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
+.awx-pager-link--prev .awx-pager-dir::before { content: "← "; }
+.awx-pager-link--next .awx-pager-dir::after { content: " →"; }
+.awx-pager-title { font: 700 16px/1.35 var(--font-display); }
+.awx-back { max-width: 920px !important; margin-top: 24px; text-align: center; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .awx-dir { flex-basis: calc(50% - 20px); min-width: 0; }
+  .awx-dhead { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .awx-hero { border-radius: 18px; }
+  .awx-dir { flex-basis: 100%; }
+  .awx-year { grid-template-columns: 1fr; gap: 12px; }
+  .awx-year-num { position: static; }
+  .awx-honour { grid-template-columns: 44px 1fr; padding: 12px 14px; }
+  .awx-honour-logo { width: 44px; height: 44px; }
+  .awx-honour-date { grid-column: 2; margin-top: -4px; }
+  .awx-honour-go { display: none; }
+  .awx-medal--lg { width: 140px; height: 140px; }
+  .awx-cert-body { text-align: left; }
+  .awx-pager { grid-template-columns: 1fr; }
+  .awx-pager-link--next { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awx-dir-link, .awx-dir-link .awx-medal, .awx-honour, .awx-plaque, .awx-pager-link { transition: none; }
+  .awx-dir-link:hover, .awx-dir-link:hover .awx-medal, .awx-honour:hover, .awx-plaque:hover { transform: none; }
+}
+
+.awx-more { display: flex; width: fit-content; margin: 26px auto 0; }
+.awx-medal--md img, .awx-medal--lg img { width: 74%; height: 74%; }
+
+/* =========================================================
+   (v2) one dark page: the honours board (awards.html) and the certificate (award.html)
+   ========================================================= */
+body.aw-dark { background: #17181b; }
+body.aw-dark .page-main { background: radial-gradient(900px 520px at 88% -4%, rgba(195, 32, 48, 0.28), transparent 70%), linear-gradient(180deg, #1f2024 0%, #17181b 60%); }
+body.aw-dark .page-main::before { mix-blend-mode: screen; opacity: 0.06; }
+body.aw-dark .page-main::after { display: none; }
+/* the page's engraved lines, faint, across the top */
+body.aw-dark .page-main > .awh-head, body.aw-dark .page-main > .aw-crumb { position: relative; }
+
+.awh-head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: clamp(24px, 5vw, 80px); margin-bottom: clamp(28px, 3.4vw, 44px); }
+.awh-title {
+  font: 900 clamp(56px, 7.4vw, 108px)/0.95 var(--font-display); letter-spacing: -0.02em;
+  background: var(--awx-foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.awh-intro { max-width: 60ch; justify-self: end; padding-bottom: 6px; font-size: clamp(15.5px, 1.2vw, 17.5px); line-height: 1.7; color: rgba(255, 255, 255, 0.72); }
+
+/* the board: a single engraved slab; rows on the left, the reader on the right */
+.awh-board {
+  position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  border-radius: 22px; overflow: hidden;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+}
+.awh-board::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--red), rgba(195, 32, 48, 0) 70%); }
+.awh-list { list-style: none; margin: 0; padding: 10px 0; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+.awh-row + .awh-row .awh-btn { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.awh-btn {
+  position: relative; width: 100%; display: grid; grid-template-columns: 52px 1fr auto 14px; align-items: center; gap: 16px;
+  padding: 14px clamp(18px, 2vw, 28px); border: 0; background: none; text-align: left; color: #fff; cursor: pointer;
+  transition: background 0.35s var(--ease);
+}
+.awh-btn::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 3px; border-radius: 0 3px 3px 0; background: var(--red); transform: scaleY(0); transition: transform 0.4s var(--ease); }
+.awh-btn:hover { background: rgba(255, 255, 255, 0.035); }
+.awh-row.is-on .awh-btn { background: rgba(255, 255, 255, 0.07); }
+.awh-row.is-on .awh-btn::before { transform: scaleY(1); }
+.awh-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: -2px; }
+.awh-logo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12); }
+.awh-logo img { width: 72%; height: 72%; object-fit: contain; }
+.awh-tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.awh-name { font: 700 clamp(16px, 1.25vw, 18.5px)/1.3 var(--font-display); color: rgba(255, 255, 255, 0.86); transition: color 0.3s; }
+.awh-row.is-on .awh-name, .awh-btn:hover .awh-name { color: #fff; }
+.awh-acc { font-size: 13.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.55); }
+.awh-yrs { font: 700 11px/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
+.awh-chev { font-size: 11px; color: rgba(255, 255, 255, 0.3); transition: transform 0.3s, color 0.3s; }
+.awh-row.is-on .awh-chev { color: var(--red); transform: translateX(3px); }
+
+/* the reader */
+.awh-panel { display: flex; flex-direction: column; min-height: 0; max-height: 100%; padding: clamp(24px, 2.6vw, 36px) clamp(22px, 2.8vw, 40px) 0; }
+.awh-board > .awh-panel { position: absolute; top: 0; bottom: 0; right: 0; width: calc(100% * 6 / 11); }
+.awh-panel.is-in > * { animation: awh-in 0.5s var(--ease) both; }
+.awh-panel.is-in > :nth-child(2) { animation-delay: 0.05s; }
+.awh-panel.is-in > :nth-child(3) { animation-delay: 0.1s; }
+@keyframes awh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.awh-p-head { display: flex; align-items: center; gap: 20px; }
+.awh-p-head .awx-medal--md { width: 84px; height: 84px; padding: 4px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.8); }
+.awh-p-head .awx-medal--md::before { inset: 4px; }
+.awh-p-acc { font: 700 11.5px/1.4 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: #e0626e; }
+.awh-p-name { margin-top: 4px; font: 900 clamp(22px, 2vw, 30px)/1.15 var(--font-display); color: #fff; }
+.awh-p-about { margin-top: 16px; font-size: 14.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.62); }
+.awh-p-list {
+  list-style: none; margin: 18px calc(-1 * clamp(22px, 2.8vw, 40px)) 0; padding: 0 clamp(22px, 2.8vw, 40px) 20px;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+}
+.awh-p-item {
+  display: grid; grid-template-columns: 64px 1fr 14px; align-items: center; gap: 14px;
+  padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-decoration: none; color: #fff;
+}
+.awh-p-yr { font: 900 22px/1 var(--font-display); background: var(--awx-foil); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.awh-p-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.awh-p-title { font: 700 15.5px/1.35 var(--font-display); color: rgba(255, 255, 255, 0.88); transition: color 0.25s; }
+.awh-p-date { font-size: 12.5px; color: rgba(255, 255, 255, 0.45); }
+.awh-p-go { font-size: 12px; color: rgba(255, 255, 255, 0.25); transition: color 0.25s, transform 0.25s; }
+.awh-p-item:hover .awh-p-title { color: #fff; }
+.awh-p-item:hover .awh-p-go { color: var(--red); transform: translateX(3px); }
+
+.awh-foot { margin-top: 22px; font-size: 14.5px; color: rgba(255, 255, 255, 0.55); }
+.awh-foot a { margin-left: 6px; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+.awh-foot a:hover { border-color: #fff; }
+.awh-foot i { font-size: 11px; margin-left: 4px; }
+
+/* the certificate on the dark page */
+body.aw-dark .aw-crumb a { color: rgba(255, 255, 255, 0.65); }
+body.aw-dark .aw-crumb a:hover { color: #fff; }
+body.aw-dark .aw-crumb i { color: rgba(255, 255, 255, 0.35); }
+body.aw-dark .aw-crumb span { color: #fff; }
+body.aw-dark .awx-cert { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9); }
+body.aw-dark .awx-pager-link { background: rgba(255, 255, 255, 0.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+body.aw-dark .awx-pager-link:hover { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+body.aw-dark .awx-pager-dir { color: #e0626e; }
+body.aw-dark .awx-back .btn--outline { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+body.aw-dark .awx-back .btn--outline:hover { background: #fff; color: var(--ink); }
+/* the dark page runs straight into the dark footer */
+body.aw-dark .site-footer { border-top-color: rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 900px) {
+  .awh-head { grid-template-columns: 1fr; gap: 14px; }
+  .awh-intro { justify-self: start; }
+  .awh-board { grid-template-columns: 1fr; }
+  .awh-list { border-right: 0; padding: 6px 0; }
+  .awh-btn { grid-template-columns: 44px 1fr 14px; }
+  .awh-logo { width: 44px; height: 44px; }
+  .awh-yrs { display: none; }
+  .awh-row.is-on .awh-chev { transform: rotate(90deg); }
+  .awh-row > .awh-panel { padding: 6px 18px 18px; background: rgba(0, 0, 0, 0.18); }
+  .awh-row > .awh-panel .awh-p-head { display: none; }
+  .awh-row > .awh-panel .awh-p-about { margin-top: 8px; }
+  .awh-p-list { max-height: 360px; margin-left: -18px; margin-right: -18px; padding: 0 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .awh-panel.is-in > * { animation: none; } }
+/* fit the board on a laptop screen */
+.awh-btn { padding-top: 11px; padding-bottom: 11px; }
+.awh-head { margin-bottom: clamp(22px, 2.6vw, 34px); }
+
+/* (v2.1) a lighter charcoal: slate grey instead of near-black */
+body.aw-dark { background: #3a3c42; }
+body.aw-dark .page-main { background: radial-gradient(900px 520px at 88% -4%, rgba(195, 32, 48, 0.24), transparent 70%), linear-gradient(180deg, #45474e 0%, #3a3c42 65%); }
+body.aw-dark .page-main::before { opacity: 0.08; }
+.awh-board { background: linear-gradient(150deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 80px -50px rgba(0, 0, 0, 0.55); }
+.awh-row.is-on .awh-btn { background: rgba(255, 255, 255, 0.1); }
+.awh-acc, .awh-p-about { color: rgba(255, 255, 255, 0.7); }
+.awh-yrs, .awh-p-date { color: rgba(255, 255, 255, 0.58); }
+
+/* (v2.2) top to bottom: the earlier near-black into the slate grey */
+body.aw-dark { background: #3a3c42; }
+body.aw-dark .page-main { background: radial-gradient(900px 520px at 88% -4%, rgba(195, 32, 48, 0.26), transparent 70%), linear-gradient(180deg, #17181b 0%, #23252a 35%, #3a3c42 100%); }
+
+/* (v2.2) the certificate belongs to the dark page: no white sheet. The same framed panel as the board,
+   silver double rule with the red inner line, light text; the medallion larger */
+body.aw-dark .awx-cert {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 80px -50px rgba(0, 0, 0, 0.6);
+  border-radius: 22px;
+}
+body.aw-dark .awx-cert-frame { border-color: rgba(255, 255, 255, 0.14); outline-color: rgba(195, 32, 48, 0.55); border-radius: 14px; }
+body.aw-dark .awx-cert-frame::before, body.aw-dark .awx-cert-frame::after { border-color: #e0626e; }
+body.aw-dark .awx-cert-head { border-bottom-color: rgba(255, 255, 255, 0.12); }
+body.aw-dark .awx-cert-head .awx-kicker { color: #e0626e; }
+body.aw-dark .awx-cert-title { color: #fff; }
+body.aw-dark .awx-cert-date { color: rgba(255, 255, 255, 0.6); }
+body.aw-dark .awx-cert-body { color: rgba(255, 255, 255, 0.82); }
+body.aw-dark .awx-cert-body strong, body.aw-dark .awx-cert-body b { color: #fff; }
+body.aw-dark .awx-cert-body a { color: #fff; text-decoration-color: rgba(224, 98, 110, 0.8); }
+body.aw-dark .awx-cert-body a:hover { color: #f2a3aa; }
+body.aw-dark .awx-cert-body td, body.aw-dark .awx-cert-body th { border-bottom-color: rgba(255, 255, 255, 0.12); }
+body.aw-dark .awx-cert-body img { box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7); }
+.awx-cert-head .awx-medal--md { width: clamp(140px, 13vw, 172px); height: clamp(140px, 13vw, 172px); }
+.awx-cert-head .awx-medal--md img { width: 80%; height: 80%; }
+
+/* (v2.3) no round frame for the badge (square badges looked boxed inside a circle): the badge sits on a
+   plain white rounded tile, sized to the badge, on the certificate and in the board's panel */
+.awx-medal--md { width: auto !important; height: auto !important; padding: 14px 18px !important; border-radius: 14px; background: #fff; box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.7); }
+.awx-medal--md::before { content: none; }
+.awx-medal--md img { width: auto !important; height: clamp(110px, 10vw, 140px) !important; max-width: 220px; }
+.awh-p-head .awx-medal--md { padding: 8px 10px !important; border-radius: 10px; }
+.awh-p-head .awx-medal--md img { height: 64px !important; max-width: 110px; }
+/* (v2.4) the rows without the "2017–2027 · 12 honours" column: badge, name and accolade, chevron */
+.awh-btn { grid-template-columns: 52px 1fr 14px; }
+@media (max-width: 900px) { .awh-btn { grid-template-columns: 44px 1fr 14px; } }
+
+/* (v2.5) more air, and the chosen row as a pane of frosted glass */
+.awh-head { margin-bottom: clamp(34px, 4vw, 56px); }
+.awh-list { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.awh-row + .awh-row .awh-btn { border-top: 0; }
+.awh-btn { gap: 20px; padding: 16px 20px; border-radius: 16px; isolation: isolate; overflow: hidden; }
+.awh-btn::before { left: 0; top: 22%; bottom: 22%; }
+.awh-tx { gap: 6px; }
+.awh-row.is-on .awh-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 18px 34px -20px rgba(0, 0, 0, 0.65);
+}
+/* a soft red glow and a light sheen behind the glass */
+.awh-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(120% 140% at 0% 50%, rgba(195, 32, 48, 0.28), transparent 55%), linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.1) 46%, transparent 62%);
+  transition: opacity 0.45s var(--ease);
+}
+.awh-row.is-on .awh-btn::after { opacity: 1; }
+.awh-row.is-on .awh-logo { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3), 0 10px 22px -10px rgba(0, 0, 0, 0.7); }
+.awh-btn:hover { background: rgba(255, 255, 255, 0.05); }
+
+.awh-panel { padding: clamp(30px, 3.2vw, 44px) clamp(28px, 3.4vw, 48px) 0; }
+.awh-p-head { gap: 26px; }
+.awh-p-about { margin-top: 22px; line-height: 1.75; }
+.awh-p-list { margin-top: 24px; margin-left: calc(-1 * clamp(28px, 3.4vw, 48px)); margin-right: calc(-1 * clamp(28px, 3.4vw, 48px)); padding: 6px clamp(28px, 3.4vw, 48px) 24px; }
+.awh-p-item { padding: 18px 0; gap: 20px; grid-template-columns: 72px 1fr 14px; }
+.awh-p-tx { gap: 5px; }
+.awh-foot { margin-top: 30px; }
+@media (max-width: 900px) {
+  .awh-list { padding: 10px; }
+  .awh-btn { padding: 14px 16px; gap: 16px; }
+  .awh-row > .awh-panel { margin: 6px 0 4px; border-radius: 14px; padding: 10px 18px 18px; }
+  .awh-p-list { margin-left: -18px; margin-right: -18px; padding: 0 18px 16px; }
+}
+
+/* (v2.6) a clear order on the write-up page: the certificate first, then the earlier / later links as plain
+   text under a hairline, then a quiet link back to the directory */
+body.aw-dark .awx-cert {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 50px 90px -50px rgba(0, 0, 0, 0.75);
+}
+.awx-pager { gap: 0; margin-top: clamp(34px, 4vw, 52px); padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+body.aw-dark .awx-pager-link, body.aw-dark .awx-pager-link:hover { background: none; box-shadow: none; transform: none; padding: 4px 0; border-radius: 0; }
+.awx-pager-link--next { padding-left: 24px !important; }
+.awx-pager-link--prev { padding-right: 24px !important; }
+body.aw-dark .awx-pager-title { font-size: 15.5px; color: rgba(255, 255, 255, 0.78); transition: color 0.25s; }
+body.aw-dark .awx-pager-link:hover .awx-pager-title { color: #fff; }
+body.aw-dark .awx-pager-dir { color: rgba(255, 255, 255, 0.5); }
+body.aw-dark .awx-pager-link:hover .awx-pager-dir { color: #e0626e; }
+.awx-back { margin-top: 30px; }
+.awx-back-link { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: rgba(255, 255, 255, 0.6); transition: color 0.25s, gap 0.25s; }
+.awx-back-link:hover { color: #fff; gap: 14px; }
+.awx-back-link i { font-size: 11px; color: #e0626e; }
+.awx-cert-body > :last-child { margin-bottom: 0; }
+.awx-cert-body img:last-child { margin-bottom: 0; }
+
+/* (v2.7) the page keeps the site's own light background (the canvas relief and paint wash every inner page
+   has); the board and the certificate stay dark, as solid panels on the light page, like the dark
+   Recognition cards on the practice pages. Everything outside the panels goes back to dark text. */
+body.aw-dark { background: var(--white); }
+body.aw-dark .page-main { background: none; }
+body.aw-dark .page-main::before { mix-blend-mode: multiply; opacity: 0.2; }
+body.aw-dark .page-main::after { display: block; }
+body.aw-dark .site-footer { border-top-color: var(--grey-300); }
+
+body.aw-dark .aw-crumb a { color: var(--ink-soft); }
+body.aw-dark .aw-crumb a:hover { color: var(--red); }
+body.aw-dark .aw-crumb i { color: var(--grey-500); }
+body.aw-dark .aw-crumb span { color: var(--ink); }
+.awh-title { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; }
+.awh-intro { color: var(--ink-soft); }
+.awh-foot { color: var(--ink-soft); }
+.awh-foot a { color: var(--red); border-bottom-color: rgba(195, 32, 48, 0.35); }
+.awh-foot a:hover { border-color: var(--red); }
+
+/* the board: a solid dark slab with the red glow in its corner */
+.awh-board {
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(195, 32, 48, 0.22), transparent 70%),
+    linear-gradient(160deg, #2b2d32 0%, #1d1e22 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 80px -40px rgba(20, 20, 24, 0.55);
+}
+
+/* the certificate: the same dark slab */
+body.aw-dark .awx-cert {
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(195, 32, 48, 0.2), transparent 70%),
+    linear-gradient(160deg, #2b2d32 0%, #1d1e22 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 80px -40px rgba(20, 20, 24, 0.55);
+}
+
+/* below the certificate, on the light page: earlier / later and the way back, in dark text */
+.awx-pager { border-top-color: var(--grey-300); }
+body.aw-dark .awx-pager-title { color: var(--ink); }
+body.aw-dark .awx-pager-link:hover .awx-pager-title { color: var(--red); }
+body.aw-dark .awx-pager-dir { color: var(--grey-500); }
+body.aw-dark .awx-pager-link:hover .awx-pager-dir { color: var(--red); }
+.awx-back-link { color: var(--ink-soft); }
+.awx-back-link:hover { color: var(--red); }
+.awx-back-link i { color: var(--red); }
+body.aw-dark .awx-pager-link, body.aw-dark .awx-pager-link:hover { color: var(--ink); }
+
+/* (v2.8) the board and the certificate as half-transparent frosted glass on the light page (not solid
+   charcoal): white glass with a blur, a bright top edge and a soft shadow, dark text inside. The chosen
+   directory is a brighter pane of glass with the red glow. */
+.awh-board, body.aw-dark .awx-cert {
+  background:
+    radial-gradient(640px 380px at 100% 0%, rgba(195, 32, 48, 0.08), transparent 70%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.38) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 1px 0 rgba(0, 0, 0, 0.04), 0 40px 80px -44px rgba(30, 30, 40, 0.35);
+}
+
+/* the rows */
+.awh-list { border-right-color: rgba(42, 42, 42, 0.08); }
+.awh-btn { color: var(--ink); }
+.awh-btn:hover { background: rgba(255, 255, 255, 0.45); }
+.awh-btn:focus-visible { outline-color: rgba(195, 32, 48, 0.6); }
+.awh-name { color: var(--ink); }
+.awh-row.is-on .awh-name, .awh-btn:hover .awh-name { color: var(--ink); }
+.awh-acc { color: var(--ink-soft); }
+.awh-chev { color: var(--grey-500); }
+.awh-logo { box-shadow: 0 0 0 1px rgba(42, 42, 42, 0.08), 0 8px 18px -10px rgba(0, 0, 0, 0.25); }
+.awh-row.is-on .awh-btn {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 60%, rgba(255, 255, 255, 0.85) 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 16px 32px -20px rgba(30, 30, 40, 0.35);
+}
+.awh-btn::after { background: radial-gradient(120% 140% at 0% 50%, rgba(195, 32, 48, 0.12), transparent 55%), linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.6) 46%, transparent 62%); }
+.awh-row.is-on .awh-logo { box-shadow: 0 0 0 3px rgba(195, 32, 48, 0.15), 0 10px 22px -10px rgba(0, 0, 0, 0.3); }
+
+/* the reader */
+.awh-p-head .awx-medal--md { box-shadow: 0 0 0 1px rgba(42, 42, 42, 0.06), 0 14px 30px -16px rgba(0, 0, 0, 0.3); }
+.awh-p-acc { color: var(--red); }
+.awh-p-name { color: var(--ink); }
+.awh-p-about { color: var(--ink-soft); }
+.awh-p-list { border-top-color: rgba(42, 42, 42, 0.1); scrollbar-color: rgba(42, 42, 42, 0.25) transparent; }
+.awh-p-item { border-bottom-color: rgba(42, 42, 42, 0.08); color: var(--ink); }
+.awh-p-yr { background: none; color: var(--red); -webkit-text-fill-color: currentColor; }
+.awh-p-title { color: var(--ink); }
+.awh-p-item:hover .awh-p-title { color: var(--red); }
+.awh-p-date { color: var(--grey-500); }
+.awh-p-go { color: var(--grey-500); }
+@media (max-width: 900px) { .awh-row > .awh-panel { background: rgba(255, 255, 255, 0.5); } }
+
+/* the certificate */
+body.aw-dark .awx-cert-frame { border-color: rgba(42, 42, 42, 0.1); outline-color: rgba(195, 32, 48, 0.4); }
+body.aw-dark .awx-cert-frame::before, body.aw-dark .awx-cert-frame::after { border-color: var(--red); }
+body.aw-dark .awx-cert-head { border-bottom-color: rgba(42, 42, 42, 0.1); }
+body.aw-dark .awx-cert-head .awx-kicker { color: var(--red); }
+body.aw-dark .awx-cert-title { color: var(--ink); }
+body.aw-dark .awx-cert-date { color: var(--grey-500); }
+body.aw-dark .awx-cert-body { color: var(--ink-soft); }
+body.aw-dark .awx-cert-body strong, body.aw-dark .awx-cert-body b { color: var(--ink); }
+body.aw-dark .awx-cert-body a { color: var(--red); text-decoration-color: rgba(195, 32, 48, 0.5); }
+body.aw-dark .awx-cert-body a:hover { color: #9e1826; }
+body.aw-dark .awx-cert-body td, body.aw-dark .awx-cert-body th { border-bottom-color: rgba(42, 42, 42, 0.1); }
+body.aw-dark .awx-cert-body img { box-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.35); }
+body.aw-dark .awx-cert .awx-medal--md { box-shadow: 0 0 0 1px rgba(42, 42, 42, 0.06), 0 14px 30px -16px rgba(0, 0, 0, 0.3); }
+
+/* (v2.9) the "Awards" title in Skrine red */
+.awh-title { color: var(--red); }
+
+/* (v2.10) the row badges without the round frame: the badge on a small white rounded tile, like the
+   badge at the top of the reader and on the write-up pages */
+.awh-logo { width: 52px; height: 52px; padding: 5px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(42, 42, 42, 0.06), 0 6px 14px -8px rgba(0, 0, 0, 0.25); }
+.awh-logo img { width: 100%; height: 100%; object-fit: contain; }
+.awh-row.is-on .awh-logo { box-shadow: 0 0 0 1px rgba(195, 32, 48, 0.25), 0 10px 20px -10px rgba(0, 0, 0, 0.3); }
+@media (max-width: 900px) { .awh-logo { width: 44px; height: 44px; padding: 4px; } }

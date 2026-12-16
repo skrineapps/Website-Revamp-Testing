@@ -31,7 +31,10 @@ const CHAPTERS = ["development", "dragons", "socials", "responsibility", "awards
 const ROUTES = { Lawyer: "lawyer", Pupil: "pupil", Attachment: "attachment", "Office Support": "support" };
 
 module.exports = function careersEditable(inner) {
-  let s = inner;
+  // let s = inner;
+  // (Dec 2026) markup the design has commented out (old buttons, a removed card) is dropped first,
+  // so it is never mistaken for the real thing; plain comments are kept
+  let s = String(inner).replace(/<!--((?!-->)[\s\S])*?-->/g, (m) => (/<[a-z]/i.test(m) ? "" : m));
   const D = { texts: {}, images: {}, lists: {}, moments: {} };
 
   function spot(key, re, keepMarks) {
@@ -46,8 +49,12 @@ module.exports = function careersEditable(inner) {
   }
   const buttons = (html, what) => {
     const b = all(html, /<a href="([^"]*)" class="btn [^"]*"[^>]*>([\s\S]*?)<\/a>/g);
-    if (b.length < 2) throw new Error("careers: buttons not found: " + what);
-    return b.slice(0, 2).map((m) => ({ label: text(m[2]), url: unent(m[1]) }));
+    // if (b.length < 2) throw new Error("careers: buttons not found: " + what);
+    // (Dec 2026) the top of the page now has one button; a missing second one is left empty
+    if (!b.length) throw new Error("careers: buttons not found: " + what);
+    const out = b.slice(0, 2).map((m) => ({ label: text(m[2]), url: unent(m[1]) }));
+    while (out.length < 2) out.push({ label: "", url: "" });
+    return out;
   };
   const polaroids = (html) => all(html, /<figure class="kit-polaroid[^"]*"(?![^>]*aria-hidden)[^>]*>(<img[^>]*>)<figcaption>([\s\S]*?)<\/figcaption><\/figure>/g)
     .map((m) => ({ image: path(attr(m[1], "src")), caption: text(m[2]), focus: focusOf(m[1]) }));

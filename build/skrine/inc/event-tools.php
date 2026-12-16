@@ -144,6 +144,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		return;
 	}
 	global $post;
+	// (2.18.0: Time from a start and an end picker)
+	wp_enqueue_script( 'skrine-event-time', get_template_directory_uri() . '/admin/event-time.js', array( 'jquery' ), SKRINE_VERSION, true );
 	wp_enqueue_script( 'skrine-event-tools', get_template_directory_uri() . '/admin/news-tools.js', array( 'jquery', 'skrine-admin-fields' ), SKRINE_VERSION, true );
 	wp_localize_script( 'skrine-event-tools', 'SKRINE_EVENT_TOOLS', array(
 		'postId'     => $post ? (int) $post->ID : 0,

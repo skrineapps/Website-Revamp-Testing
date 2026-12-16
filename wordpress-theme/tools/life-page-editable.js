@@ -28,7 +28,10 @@ const path = (src) => decodeURIComponent(String(src)).replace(/^(\.\.\/)+/, "");
 const focusOf = (tag) => ((attr(tag, "style").match(/object-position:\s*([\d.]+% [\d.]+%)/) || [])[1]) || "";
 
 module.exports = function lifePageEditable(inner, p, section) {
-  let s = inner;
+  // let s = inner;
+  // (Dec 2026) markup the design has commented out (old buttons, a removed card) is dropped first,
+  // so it is never mistaken for the real thing; plain comments are kept
+  let s = String(inner).replace(/<!--((?!-->)[\s\S])*?-->/g, (m) => (/<[a-z]/i.test(m) ? "" : m));
   const name = "life page " + p;
   const D = { texts: {}, images: {} };
   const P = ` p="${p}"`;

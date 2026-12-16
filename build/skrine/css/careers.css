@@ -263,3 +263,20 @@ html.themed .cr-join .kit-painted::before { background: url("../images/story/skr
 
 /* each chapter ends with a button to its own page */
 .cr-chapter-cta { margin-top: 24px; }
+
+/* (Dec 2026) the four hero photos in a neat 2 × 2 layout, each fully in view,
+   with only a slight tilt so they still feel like pinned prints */
+.cr-hero-fan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2vw, 28px) clamp(16px, 1.8vw, 24px);
+  height: auto;
+  align-content: center;
+  padding: 14px 6px;
+}
+.cr-hero-fan .kit-polaroid { position: relative; width: auto; left: auto; right: auto; top: auto; bottom: auto; z-index: 1; }
+.cr-fan-1 { --r: -2deg; }
+.cr-fan-2 { --r: 1.5deg; margin-top: 18px; }
+.cr-fan-3 { --r: 1.5deg; margin-top: -18px; }
+.cr-fan-4 { --r: -1.5deg; }
+@media (max-width: 1024px) { .cr-hero-fan { height: auto; } }

@@ -313,7 +313,7 @@
   });
 
   // publications.html?q=… (from the site search): start with that search
-  var startQ = new URLSearchParams(window.SKRINE_QS || location.search).get("q");
+  var startQ = new URLSearchParams(location.search).get("q");
   if (startQ) { document.getElementById("pubSearch").value = startQ; state.q = startQ; }
   render();
 })();

@@ -58,14 +58,17 @@ function skrine_home_fields() {
 		// global network
 		array( 'network_eyebrow', 'skrine_home_network', 'Small label', 'text', '' ),
 		array( 'network_title', 'skrine_home_network', 'Heading', 'text', '' ),
+		// 2.24.0: the paragraph under the heading, above the Lex Mundi logo
+		array( 'network_intro', 'skrine_home_network', 'Paragraph under the heading', 'html', 'You may use <strong>bold</strong> and links.' ),
 		array( 'network_lead', 'skrine_home_network', 'Write-up beside the Lex Mundi logo', 'html', 'You may use <strong>bold</strong> and links.' ),
-		array( 'network_body', 'skrine_home_network', 'Paragraph under it', 'html', '' ),
+		// array( 'network_body', 'skrine_home_network', 'Paragraph under it', 'html', '' ),
+		array( 'network_body', 'skrine_home_network', 'Paragraph under the Lex Mundi logo', 'html', '' ),
 		array( 'assoc_eyebrow', 'skrine_home_network', 'Memberships: small label', 'text', '' ),
-		array( 'assoc_intro', 'skrine_home_network', 'Memberships: introduction', 'html', '' ),
+		// array( 'assoc_intro', 'skrine_home_network', 'Memberships: introduction', 'html', '' ),   (2.24.0: removed from the design)
 		// cases & transactions
 		array( 'deals_eyebrow', 'skrine_home_deals', 'Small label', 'text', '' ),
 		array( 'deals_title', 'skrine_home_deals', 'Heading', 'text', '' ),
-		array( 'deals_deck', 'skrine_home_deals', 'Line under the heading', 'text', '' ),
+		// array( 'deals_deck', 'skrine_home_deals', 'Line under the heading', 'text', '' ),   (2.24.0: removed from the design)
 		array( 'deals_cta', 'skrine_home_deals', 'Button under the list', 'link', '' ),
 		// spotlight
 		array( 'spotlight_eyebrow', 'skrine_home_spotlight', 'Small label', 'text', '' ),
@@ -130,12 +133,12 @@ function skrine_home_lists() {
 function skrine_home( $key ) {
 	$d   = skrine_home_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : ( isset( $d[ $key ] ) ? $d[ $key ] : '' );
-	return get_theme_mod( 'skrine_home_' . $key, $def );
+	return skrine_get_mod( 'skrine_home_' . $key, $def );
 }
 
 function skrine_home_list( $key ) {
 	$d   = skrine_home_defaults();
-	$raw = get_theme_mod( 'skrine_home_' . $key, null );
+	$raw = skrine_get_mod( 'skrine_home_' . $key, null );
 	$v   = null === $raw ? ( isset( $d[ $key ] ) ? $d[ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( $v ) : array();
 }
@@ -144,7 +147,7 @@ function skrine_home_link_value( $key ) {
 	// the Customizer saves the label and the link separately: a part not yet changed keeps the design's value
 	$d   = skrine_home_defaults();
 	$def = isset( $d['texts'][ $key ] ) && is_array( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : array();
-	$v   = get_theme_mod( 'skrine_home_' . $key, array() );
+	$v   = skrine_get_mod( 'skrine_home_' . $key, array() );
 	return ( is_array( $v ) ? $v : array() ) + $def + array( 'label' => '', 'url' => '' );
 }
 
@@ -242,7 +245,10 @@ add_shortcode( 'skrine_home_awards', function () {
 	$t   = function ( $k ) { return esc_html( skrine_home( $k ) ); };
 	$out = '<header class="awards-head reveal"><p class="eyebrow eyebrow--foil">' . $t( 'awards_eyebrow' ) . '</p>'
 		. '<h2 class="awards-title foil">' . $t( 'awards_title' ) . '</h2>'
-		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
+		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
+		// 2.28.1: "View all awards" to the Awards page, as in the design
+		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
+		. '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
 
 	// lead cards
 	$leads = skrine_home_list( 'award_leads' );

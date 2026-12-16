@@ -58,7 +58,7 @@ function skrine_story_fields() {
 function skrine_story( $key ) {
 	$d   = skrine_story_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : '';
-	return get_theme_mod( 'skrine_story_' . $key, $def );
+	return skrine_get_mod( 'skrine_story_' . $key, $def );
 }
 
 /* the Our Story page's address (the Customizer preview opens it) */

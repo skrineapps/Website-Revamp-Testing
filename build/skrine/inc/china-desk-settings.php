@@ -136,12 +136,12 @@ function skrine_china_lists() {
 function skrine_china( $key ) {
 	$d   = skrine_china_defaults();
 	$def = isset( $d['texts'][ $key ] ) ? $d['texts'][ $key ] : '';
-	return (string) get_theme_mod( 'skrine_china_' . $key, $def );
+	return (string) skrine_get_mod( 'skrine_china_' . $key, $def );
 }
 
 function skrine_china_list( $key ) {
 	$d   = skrine_china_defaults();
-	$raw = get_theme_mod( 'skrine_china_' . $key, null );
+	$raw = skrine_get_mod( 'skrine_china_' . $key, null );
 	$v   = null === $raw ? ( isset( $d[ $key ] ) ? $d[ $key ] : array() ) : json_decode( (string) $raw, true );
 	return is_array( $v ) ? array_values( array_filter( $v, 'is_array' ) ) : array();
 }

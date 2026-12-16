@@ -110,8 +110,11 @@
   }
 
   /* ---------- which profile ---------- */
-  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("p") || "";
+  var slug = new URLSearchParams(location.search).get("p") || "";
   var P = PROFILES[slug];
+  // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only; on WordPress: the Client quotes field)
+  var TQ = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.people[slug];
+  if (P && TQ) P.quotes = TQ;
   var navItems = [];
 
   // keys: which profiles to list (all but `exclude` when not given)
@@ -280,7 +283,9 @@
     var SP = window.SkrineProfile;
     var ov = section("overview", "Overview", "About " + (SP ? SP.givenName(P.name) : P.name));
     ov.classList.add("pf-overview");
-    (SP ? SP.shortOverview(P.overview) : P.overview).forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
+    // (SP ? SP.shortOverview(P.overview) : P.overview).forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
+    // the whole bio: the first paragraph large (pf-lede), the rest in body text
+    P.overview.forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
 
     // panel memberships (arbitration centres, disciplinary boards…) move out of Credentials
     // into their own container under the write-up (css/profile.css .pf-panels)

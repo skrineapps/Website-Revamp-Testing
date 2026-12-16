@@ -201,5 +201,28 @@
       t.parentNode.insertBefore(wrap, t);
       wrap.appendChild(t);
     });
+    // links copied out of Outlook go through its "safelinks" address: point them at the real page
+    Array.prototype.forEach.call(target.querySelectorAll('a[href*="safelinks.protection.outlook.com"]'), function (a) {
+      var m = /[?&]url=([^&]+)/.exec(a.getAttribute("href"));
+      if (!m) return;
+      var real;
+      try { real = decodeURIComponent(m[1]); } catch (e) { return; }
+      if (!/^https?:\/\//i.test(real)) return;
+      a.setAttribute("href", real);
+      if (/safelinks\.protection\.outlook\.com/.test(a.textContent)) a.textContent = real;
+    });
+    // a heading that is only a link (the source articles listed at the end of some alerts on the old site) is a
+    // source line, not a section: it stays out of "On this page" and reads as a plain link
+    Array.prototype.forEach.call(target.querySelectorAll("h2, h3, h4"), function (h) {
+      var a = h.querySelector("a");
+      if (!a || h.textContent.trim() !== a.textContent.trim() || !h.textContent.trim()) return;
+      var p = document.createElement("p");
+      p.className = "ar-source";
+      while (h.firstChild) p.appendChild(h.firstChild);
+      h.parentNode.replaceChild(p, h);
+    });
+    Array.prototype.forEach.call(target.querySelectorAll("p.ar-source a"), function (a) {
+      if (!a.target) { a.target = "_blank"; a.rel = "noopener"; }
+    });
   }
 })();

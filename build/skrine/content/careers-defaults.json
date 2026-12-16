@@ -5,24 +5,22 @@
   "hero_lead": "Our culture is something people notice. We give individual talent room to grow, reward initiative and fresh ideas, and keep the friendly, close-knit spirit that has defined the firm for six decades. It is why so many of our partners and senior associates first joined us as pupils.",
   "hero_motto": "Integrity is the cornerstone of our practice.",
   "hero_btn1": {
-   "label": "Experience life here",
-   "url": "#life"
-  },
-  "hero_btn2": {
    "label": "Find your role",
    "url": "#join"
+  },
+  "hero_btn2": {
+   "label": "",
+   "url": ""
   },
   "values_eyebrow": "How we look after our people",
   "values_title": "A firm that takes *care* of its own",
   "development_nav": "Professional Development",
   "development_wm": "Learn",
-  "development_lead_name": "Claudia Cheah Pek Yee",
-  "development_lead_line": "Partner and head of our Professional Development committee, with more than 25 years in dispute resolution",
   "development_num": "Life at Skrine",
   "development_title": "Professional *Development*",
   "development_quote": "",
   "development_tags": "",
-  "development_bullets": "At least **two legal talks every month**\n**Accredited by the Bar Council Malaysia** for CPD points\nAn annual calendar of international conferences, with partners and senior lawyers sharing what they learn",
+  "development_bullets": "**Talks every month**, led by our own in-house legal team and invited speakers\n**Accredited by the Bar Council Malaysia** for CPD points\nAn annual calendar of international conferences, with partners and senior associate attend conferences worldwide where they network and learn from the international legal community and bring back what they learn",
   "development_text": "Our lawyers and pupils keep learning through a programme run by a committee of partners and supported by a legally qualified Knowledge Management Officer.",
   "development_after": "",
   "development_moments": "Recent talks",
@@ -37,7 +35,7 @@
   "dragons_quote": "“The only dragon boat team backed by a legal firm in Malaysia.”",
   "dragons_tags": "",
   "dragons_bullets": "",
-  "dragons_text": "Since 2005, partners, associates, staff and pupils have trained, travelled and raced side by side. The crew has paddled in Penang, Sabah, Malacca, Hong Kong and Boracay, and was the only Malaysian team at the IDBF 8th Club Crew World Championships.",
+  "dragons_text": "Formed in 2005, the Skrine Dragons has since become a unique part of the Firm’s culture. We take pride in the firm’s dragon boat team, the Skrine Dragons. The dragon boat team brings together our partners, associates, staff and pupils to paddle together as one unit.",
   "dragons_after": "",
   "dragons_moments": "Recent moments",
   "dragons_cta": {
@@ -89,7 +87,7 @@
   },
   "join_eyebrow": "Join us",
   "join_title": "Your Skrine story *starts here*",
-  "join_lead": "The crew, the talks, the celebrations: all of it can be yours. We look for highly motivated people with integrity, grit and team spirit, and in return offer challenging, complex work alongside some of Malaysia's leading lawyers. Pick your way in.",
+  "join_lead": "The crew, the talks, the celebrations: all of it can be yours. We look for highly motivated people with integrity, grit and team spirit, and in return offer challenging, complex work alongside some of Malaysia's leading lawyers.",
   "lawyer_name": "Lawyer",
   "lawyer_tag": "",
   "lawyer_text": "Challenging, complex work for clients in Malaysia and abroad, with a team that has your back.",
@@ -122,7 +120,7 @@
   "attachment_items": "Session 1 · 29 Jun – 24 Jul 2026\nSession 2 · 3 – 28 Aug 2026",
   "support_name": "Office Support",
   "support_tag": "",
-  "support_text": "The team that keeps the firm running, and a full part of everything in Life at Skrine.",
+  "support_text": "The team that keeps the firm running.",
   "support_note": "",
   "support_btn": {
    "label": "",
@@ -146,11 +144,6 @@
   "development_photo": {
    "src": "images/careers/pd-ai.jpg",
    "alt": "An in-house Professional Development talk at Skrine",
-   "focus": ""
-  },
-  "development_lead": {
-   "src": "current design/images/people/Claudia.png",
-   "alt": "",
    "focus": ""
   },
   "dragons_photo": {
@@ -275,6 +268,23 @@
     "focus": ""
    }
   ],
+  "development_stack": [
+   {
+    "image": "images/life/development/talk-in-session.jpg",
+    "caption": "Talk in session",
+    "focus": ""
+   },
+   {
+    "image": "images/life/development/2026-05-asset-tracing-online-meets-offline.jpg",
+    "caption": "Asset tracing, 2026",
+    "focus": ""
+   },
+   {
+    "image": "images/life/development/2025-05-dialogue-session-on-business-development-for-lawyers.jpg",
+    "caption": "Dialogue session, 2025",
+    "focus": ""
+   }
+  ],
   "dragons_stack": [
    {
     "image": "images/careers/dragons-podium-2026.jpg",
@@ -323,6 +333,23 @@
    {
     "image": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
     "caption": "KL Marathon, 2022",
+    "focus": ""
+   }
+  ],
+  "awards_stack": [
+   {
+    "image": "images/life/gallery/awards/skrine-academic-sporting-award-2019/01.jpg",
+    "caption": "Award day, 2019",
+    "focus": ""
+   },
+   {
+    "image": "images/careers/cover-awards.jpg",
+    "caption": "Skrine Awards",
+    "focus": ""
+   },
+   {
+    "image": "images/life/gallery/awards/skrine-academic-sporting-award-2019/02.jpg",
+    "caption": "Sporting award, 2019",
     "focus": ""
    }
   ]
