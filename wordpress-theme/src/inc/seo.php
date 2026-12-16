@@ -201,9 +201,9 @@ function skrine_no_page_ids() {
 			}
 		}
 	}
-	// 2.30.0: Life at Skrine: the talks (no page of their own) and archived stories
+	// 2.31.0: Life at Skrine: the talks (no page of their own)
 	foreach ( get_posts( array( 'post_type' => 'skrine_life', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'suppress_filters' => true ) ) as $id ) {
-		if ( skrine_meta( $id, 'archived' ) || 'development' === skrine_meta( $id, 'section' ) ) {
+		if ( 'development' === skrine_meta( $id, 'section' ) ) {
 			$ids[] = (int) $id;
 		}
 	}

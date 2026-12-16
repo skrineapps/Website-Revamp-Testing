@@ -6,8 +6,9 @@
  * Each story has its own page, life-story.html?n=<address>, drawn by the design's js/life-story.js
  * (title, date, featured image at the top, write-up, video, photo gallery, "more stories").
  * 2.30.0: except the talks: Professional Development lists them as they are, with no page of their own
- * (an old talk address opens Professional Development). And any story can be ticked "Archive": it is
- * then left off the whole site (lists, its own page, Careers, search) but kept here, to bring back.
+ * (an old talk address opens Professional Development). And any story can be ticked "Archive": like an
+ * archived alert or news story, it leaves its section page, Careers and search and is listed in the Archive
+ * (inc/archive.php), where it still opens its own page (a talk: listed, nothing to open).
  * Each section page lists its stories with js/life.js: the newest first and featured at the top,
  * unless a story is ticked "Feature at the top of its page".
  * WordPress hands both scripts the stories in the same shape as js/life-data.js and js/life-full-data.js.
@@ -36,7 +37,7 @@ function skrine_life_fields() {
 		'featured'    => array( 'Featured', 'checkbox', 'Feature at the top of its page (as "Latest"). Leave unticked to feature the newest story, which is the usual way; if several are ticked, the newest of them is featured' ),
 		'unlisted'    => array( 'Hide from the list', 'checkbox', 'Not listed on its section page (its own page still opens, e.g. when linked from elsewhere)' ),
 		// 2.30.0
-		'archived'    => array( 'Archive', 'checkbox', 'Take it off the website: no longer listed anywhere (its section page, Careers, search) and its own page no longer opens. It stays here; untick to bring it back. Also: "Archive" / "Restore" under its title in the list.' ),
+		'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on its section page, Careers or search, kept in the Archive\'s list under "Life at Skrine"; its page still opens (a talk is listed only). Untick to bring it back. Also: "Archive" / "Restore" under its title in the list.' ),
 		'image_focus' => array( 'Photo position', 'focus', 'Click the part of the featured image that must stay in view on the cards; the previews show how they crop it. Set the photo itself under "Featured image" (on the right).' ),
 		// (the same guidance as News' gallery)
 		'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer, when there are two or more photos. Recommended: 4 to 12 photos (up to 20 is fine). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order.' ),
@@ -89,10 +90,6 @@ function skrine_life_data() {
 		if ( ! isset( $lists[ $section ] ) ) {
 			$section = 'development';
 		}
-		// 2.30.0: an archived story is left off the site altogether
-		if ( skrine_meta( $p->ID, 'archived' ) ) {
-			continue;
-		}
 		$slug = skrine_life_slug( $p );
 		$item = array(
 			'title' => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
@@ -107,7 +104,9 @@ function skrine_life_data() {
 		if ( skrine_meta( $p->ID, 'featured' ) ) {
 			$item['featured'] = true;
 		}
-		if ( ! skrine_meta( $p->ID, 'unlisted' ) ) {
+		// 2.31.0: an archived story leaves its section's list (it is in the Archive, inc/archive.php); its page still opens
+		// if ( ! skrine_meta( $p->ID, 'unlisted' ) ) {
+		if ( ! skrine_meta( $p->ID, 'unlisted' ) && ! skrine_meta( $p->ID, 'archived' ) ) {
 			$lists[ $section ][] = $item;
 		}
 		$gallery = array();
@@ -177,7 +176,7 @@ add_action( 'manage_skrine_life_posts_custom_column', function ( $col, $id ) {
 	echo esc_html( isset( $s[ $k ] ) ? $s[ $k ] : '—' );
 	echo skrine_meta( $id, 'featured' ) ? ' · <strong>Featured</strong>' : '';
 	echo skrine_meta( $id, 'unlisted' ) ? ' · Hidden from the list' : '';
-	echo skrine_meta( $id, 'archived' ) ? ' · <strong>Archived</strong> (not on the website)' : '';
+	echo skrine_meta( $id, 'archived' ) ? ' · <strong>Archived</strong> (in the Archive)' : '';
 }, 10, 2 );
 add_action( 'restrict_manage_posts', function ( $type ) {
 	if ( 'skrine_life' !== $type ) {
@@ -191,8 +190,8 @@ add_action( 'restrict_manage_posts', function ( $type ) {
 	echo '</select>';
 	// 2.30.0: on the website / archived
 	$st = isset( $_GET['skrine_archived'] ) ? sanitize_key( $_GET['skrine_archived'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	echo '<select name="skrine_archived"><option value="">On the website and archived</option>'
-		. '<option value="live"' . selected( $st, 'live', false ) . '>On the website</option>'
+	echo '<select name="skrine_archived"><option value="">On their pages and archived</option>'
+		. '<option value="live"' . selected( $st, 'live', false ) . '>On their pages</option>'
 		. '<option value="archived"' . selected( $st, 'archived', false ) . '>Archived</option></select>';
 } );
 add_action( 'pre_get_posts', function ( $q ) {
@@ -236,7 +235,7 @@ add_filter( 'post_row_actions', function ( $actions, $post ) {
 	}
 	$on  = (bool) skrine_meta( $post->ID, 'archived' );
 	$url = wp_nonce_url( admin_url( 'admin-post.php?action=skrine_life_archive&post=' . $post->ID . '&to=' . ( $on ? '0' : '1' ) ), 'skrine_life_archive_' . $post->ID );
-	$actions['skrine_archive'] = '<a href="' . esc_url( $url ) . '">' . ( $on ? 'Restore to the website' : 'Archive' ) . '</a>';
+	$actions['skrine_archive'] = '<a href="' . esc_url( $url ) . '">' . ( $on ? 'Restore from the Archive' : 'Archive' ) . '</a>';
 	return $actions;
 }, 10, 2 );
 add_action( 'admin_post_skrine_life_archive', function () {
@@ -250,7 +249,7 @@ add_action( 'admin_post_skrine_life_archive', function () {
 } );
 add_filter( 'bulk_actions-edit-skrine_life', function ( $a ) {
 	$a['skrine_archive'] = 'Archive';
-	$a['skrine_restore'] = 'Restore to the website';
+	$a['skrine_restore'] = 'Restore from the Archive';
 	return $a;
 } );
 add_filter( 'handle_bulk_actions-edit-skrine_life', function ( $back, $action, $ids ) {
@@ -270,8 +269,8 @@ add_action( 'admin_notices', function () {
 	}
 	$n   = isset( $_GET['skrine_archived_n'] ) ? absint( $_GET['skrine_archived_n'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
 	$msg = 'archived' === $_GET['skrine_archived_msg'] // phpcs:ignore WordPress.Security.NonceVerification
-		? sprintf( _n( '%d story archived: it is no longer on the website.', '%d stories archived: they are no longer on the website.', $n ), $n )
-		: sprintf( _n( '%d story restored to the website.', '%d stories restored to the website.', $n ), $n );
+		? sprintf( _n( '%d story moved to the Archive.', '%d stories moved to the Archive.', $n ), $n )
+		: sprintf( _n( '%d story back on its page.', '%d stories back on their pages.', $n ), $n );
 	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 } );
 

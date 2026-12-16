@@ -239,7 +239,7 @@ of their own and nothing to click; an old talk address opens Professional Develo
 | Write-up | The text editor ("Heading 2" gives a section heading) |
 | Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos**: one per line, the YouTube or Vimeo link as copied (watch, youtu.be, Shorts or the embed code all work), shown under the write-up |
 | Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
-| Off the website, kept in wp-admin | **Archive**: not listed anywhere (its page, Careers, search, sitemap) and its own page no longer opens. Also **Archive** / **Restore to the website** under its title in the list, or several at once with Bulk actions. Filter the list by "Archived". The 13 talks from 2024 and 2025 are imported archived |
+| Moved to the Archive | **Archive**: as with alerts and news, it leaves its section page, Careers and search and is listed on the Archive page under **Life at Skrine**, where it still opens its own page (a talk is listed only, as it has no page). Also **Archive** / **Restore from the Archive** under its title in the list, or several at once with Bulk actions. Filter the list by "Archived". The 13 talks from 2024 and 2025 are imported archived |
 
 Add a talk from the **Recent talks** section of the Customizer ("add a talk"), or a race-diary story from Skrine
 Dragons' **Race diary** section; either starts in the right section. On Life at Skrine filtered by a section, the

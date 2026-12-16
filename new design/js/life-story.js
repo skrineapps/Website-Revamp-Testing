@@ -25,8 +25,9 @@
   var slug = new URLSearchParams(location.search).get("n") || "";
   var D = FULL[slug];
   // an archived story is shut, like a missing one
-  var listed = [].concat.apply([], Object.keys(LIFE).map(function (k) { return LIFE[k]; }));
-  if (D && listed.some(function (n) { return n.slug === slug && n.archived; })) D = null;
+  // (no longer: an archived story is listed in the Archive and its page still opens, as archived alerts and news do)
+  // var listed = [].concat.apply([], Object.keys(LIFE).map(function (k) { return LIFE[k]; }));
+  // if (D && listed.some(function (n) { return n.slug === slug && n.archived; })) D = null;
   // Professional Development's talks have no pages of their own: an old link goes to the talks
   if (D && D.section === "development") { location.replace("professional-development.html#storiesHead"); return; }
   if (!D) {
