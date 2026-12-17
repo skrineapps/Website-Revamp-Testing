@@ -408,6 +408,46 @@
         </div>
         <p class="awards-more-row"><a class="awards-more" href="new%20design/awards.html">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
+        <!-- (17 Dec 2026) the firm awards roll is back on the home page -->
+        <!-- firm awards of the last two years (2025-2026), most recent first; sources: Skrine's
+             Awards & Rankings news. A rolodex: the title rolls over to the next one on its own,
+             or pick one from the index (js/home.js). Malaysia Law Firm of the Year (Chambers,
+             2024) falls outside the window, so it is not in the roll. -->
+        <section class="aw-roll reveal" id="awRoll" aria-label="Firm awards, 2025 to 2026">
+          <div class="aw-stage">
+              <figure class="aw-item is-current" id="aw-0" role="tabpanel" aria-labelledby="awt-0">
+                <blockquote>Law Firms of the Year, in six categories</blockquote>
+                <figcaption>In-House Community Law Firms of the Year 2025</figcaption>
+              </figure>
+              <figure class="aw-item" id="aw-1" role="tabpanel" aria-labelledby="awt-1">
+                <blockquote>Among the world&rsquo;s strongest employment practices</blockquote>
+                <figcaption>IEL Elite 2026</figcaption>
+              </figure>
+              <figure class="aw-item" id="aw-2" role="tabpanel" aria-labelledby="awt-2">
+                <blockquote>Labour and Employment Firm of the Year</blockquote>
+                <figcaption>Benchmark Litigation Asia-Pacific Awards 2025</figcaption>
+              </figure>
+              <figure class="aw-item" id="aw-3" role="tabpanel" aria-labelledby="awt-3">
+                <blockquote>One of the Best Overall Law Firms</blockquote>
+                <figcaption>Asia Business Law Journal · Malaysia Law Firm Awards 2025</figcaption>
+              </figure>
+              <figure class="aw-item" id="aw-4" role="tabpanel" aria-labelledby="awt-4">
+                <blockquote>Tier 1 firm in four areas of litigation</blockquote>
+                <figcaption>Benchmark Litigation Asia-Pacific 2025 · Commercial and Transactions, Construction, Intellectual Property, Labour and Employment</figcaption>
+              </figure>
+          </div>
+          <div class="aw-side">
+            <p class="aw-side-label">Firm awards · 2025–2026</p>
+            <ol class="aw-index" role="tablist" aria-label="Choose an award">
+              <li><button type="button" role="tab" id="awt-0" aria-controls="aw-0" aria-selected="true"><span class="aw-yr">2025</span><span class="aw-src">In-House Community</span></button></li>
+              <li><button type="button" role="tab" id="awt-1" aria-controls="aw-1" aria-selected="false"><span class="aw-yr">2026</span><span class="aw-src">International Employment Lawyer</span></button></li>
+              <li><button type="button" role="tab" id="awt-2" aria-controls="aw-2" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Benchmark Litigation</span></button></li>
+              <li><button type="button" role="tab" id="awt-3" aria-controls="aw-3" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Asia Business Law Journal</span></button></li>
+              <li><button type="button" role="tab" id="awt-4" aria-controls="aw-4" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Benchmark Litigation</span></button></li>
+            </ol>
+          </div>
+        </section>
+
         <!-- individual lawyers, latest edition only (Chambers 2027, Legal 500 2026): portrait cards that drift
              past on their own, each linking to the profile (js/home.js) -->
         <section class="ranked reveal" aria-labelledby="rankedHead">
