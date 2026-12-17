@@ -61,7 +61,7 @@ function skrine_sector_field_ui() {
 	if ( isset( $out['d_quotes'] ) ) {
 		$out['d_quotes']['help'] = 'The quotes band at the top of the separate disputes page (up to two are shown). Leave it empty for no band.';
 	}
-	// 2.31.0: the sector's own Recognition and Selected Matters (after Our Work on the sector page)
+	// 2.32.0: the sector's own Recognition and Selected Matters (after Our Work on the sector page)
 	if ( isset( $out['recognition'] ) ) {
 		$out['recognition']['help']    = 'One badge each in the Recognition section, after Our Work. Leave it empty and the sector page has no Recognition section. Only the directory is needed; add the year, what it is ranked for and the band or tier when known.';
 		$out['recognition']['example'] = array(

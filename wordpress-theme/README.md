@@ -16,7 +16,7 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 | **Global Network** | Small label, heading, the write-up beside the Lex Mundi logo, the paragraph under it, and **Memberships & Affiliations** (add, remove, reorder; short name, area, full name, what it is, what it means for clients). The globe and Regional Desks are part of the design. |
 | **Cases & Transactions** | Heading, line under it and the button. The deals themselves are in the **Deals** menu: headline, summary, background photo, sector tag, date, value label, figure, unit, words under the figure, practice area(s), lawyers (picked from People), the client and tag in the list, and their order. Add or delete deals there. |
 | **In the Spotlight** | Heading only. The cards are always the latest Alerts and the latest Publications (newest first); nothing to pick. |
-| **Awards** | Heading and intro; the **lead cards** (badge, directory, big number, list, the optional note and the names that open under it, one per line as `Name \| profile link`); the **firm awards** that roll over (award, full name, year, who gave it); and the **individually ranked lawyers** (name, ranking, directory, practice area, cut-out photo, profile link). All add / remove / reorder. |
+| **Awards** | Heading and intro; the **lead cards** (badge, directory, big number, list, the optional note and the names that open under it, one per line as `Name \| profile link`); a **View all awards** link under the cards (to the Awards page); and the **individually ranked lawyers** (name, ranking, directory, practice area, cut-out photo, profile link). All add / remove / reorder. |
 
 **Image requirements** (also shown beside each image field):
 
@@ -26,6 +26,14 @@ wording (`content/home-defaults.json`, written by the build from `index.html`).
 - Deal background: at least **1600 × 1000 px**, landscape, JPG under 400 KB.
 - Award badges: PNG with a transparent background, about 320 px tall, under 150 KB.
 - Individually ranked photos: cut-out PNG (transparent background), at least 400 px tall.
+
+**Loading screen** (2.31.0, `css/loader.css`, `js/loader.js`): while the home page loads, a plain cover in the
+page's own colour hides it, so a half-loaded page never flashes. If the page is still loading after 0.6 s, the
+Skrine logo shows and fills in red at the pace the page really loads. Nothing to set.
+
+If the Awards lead cards or the individually ranked lawyers were ever changed and published in the Customizer,
+that saved version stays after the 2.31.0 update: edit those two lists under **Awards** to show the Chambers 2027
+card and the 25 ranked lawyers. Lists never changed there follow the update on their own.
 
 ## Home page announcement: Appearance > Customize > Home page announcement
 
@@ -218,7 +226,8 @@ A story without a featured image shows the trophy photo in the list, so the list
 
 The **Recent talks** on Professional Development, the **Recent moments** on Careers, and the stories on Skrine Dragons, Sports & Social, Social
 Responsibility and the Skrine Awards. Each story has its own page (`life-story.html?n=<its address>`) with its own
-SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
+SEO box, **except the talks**: Professional Development lists them as they are (title, date, poster), with no page
+of their own and nothing to click; an old talk address opens Professional Development. **Skrine → Import** brings in the 65 stories (22 talks) with their write-ups, photos and galleries
 (`seed/life.json`). The pages are drawn by the design's scripts (`js/life.js`, `js/life-story.js`), as before.
 
 | On the site | Edit in the story |
@@ -230,6 +239,7 @@ SEO box. **Skrine → Import** brings in the 65 stories (22 talks) with their wr
 | Write-up | The text editor ("Heading 2" gives a section heading) |
 | Photo gallery, videos | **Photo gallery** (shown with two or more photos) and **Videos**: one per line, the YouTube or Vimeo link as copied (watch, youtu.be, Shorts or the embed code all work), shown under the write-up |
 | Not listed, page kept | **Hide from the list** (three older stories are imported this way, as on the design) |
+| Moved to the Archive | **Archive**: as with alerts and news, it leaves its section page, Careers and search and is listed on the Archive page under **Life at Skrine**, where it still opens its own page (a talk is listed only, as it has no page). Also **Archive** / **Restore from the Archive** under its title in the list, or several at once with Bulk actions. Filter the list by "Archived". The 13 talks from 2024 and 2025 are imported archived |
 
 Add a talk from the **Recent talks** section of the Customizer ("add a talk"), or a race-diary story from Skrine
 Dragons' **Race diary** section; either starts in the right section. On Life at Skrine filtered by a section, the
@@ -251,7 +261,7 @@ the 25 practice areas with today's content (`seed/practices.json`, from `tools/p
 | **Accolades** | The quotes band at the top (quote, then "— Source"; up to two shown) |
 | **Overview**, **Key Contacts** (people picker), **Our Work** (`## Heading` then one point per line) | As on the page |
 | **Recognition** | One badge per line: `Directory Year: Area; Band`, or just the directory |
-| **Selected Matters** | (2.31.0) **Only the matters typed in show**, in the order typed (`## Card title` above a matter gives its title; otherwise one is made from the text). Nothing typed: no Selected Matters section. Nothing is taken from lawyers' profiles, Transaction News or example text any more, and the **Show**, **Matters to hide** and **Profile headings that count** boxes are gone |
+| **Selected Matters** | (2.32.0) **Only the matters typed in show**, in the order typed (`## Card title` above a matter gives its title; otherwise one is made from the text). Nothing typed: no Selected Matters section. Nothing is taken from lawyers' profiles, Transaction News or example text any more, and the **Show**, **Matters to hide** and **Profile headings that count** boxes are gone |
 | **Insights** | Alerts with the listed practice labels and Publications with the listed topics, newest first (up to 10); **Also show** / **Hide** by exact title |
 | **Disputes side** | Tick to give the practice area a disputes side: its own title, page address, Overview, Key Contacts, Our Work, Recognition, Selected Matters and Insights. On the practice area's page these appear in the Disputes box and join Recognition, Selected Matters (red cards) and Insights, as now; the disputes page is `practice-area-v2.html?disputes=<address>` |
 
@@ -346,7 +356,7 @@ with today's content (`seed/sectors.json`). The pages are drawn by the design's 
 |---|---|
 | **Header image** | The photo at the top of the sector's page and on the Sectors page |
 | **Overview**, **Key Contacts**, **Our Work** | As on the page (Our Work: `## Heading` then one point per line, or one row per line) |
-| **Recognition**, **Selected Matters** | (2.31.0) After Our Work, as on a practice area's page: the sector's rankings (one badge each) and its matters (only the ones typed in, in order). With a disputes side, its Recognition and Selected Matters join in (matters as red cards). Each section shows only when something is typed in |
+| **Recognition**, **Selected Matters** | (2.32.0) After Our Work, as on a practice area's page: the sector's rankings (one badge each) and its matters (only the ones typed in, in order). With a disputes side, its Recognition and Selected Matters join in (matters as red cards). Each section shows only when something is typed in |
 | **Related Practice Areas** | Up to four, picked automatically (the ones sharing the most Key Contacts); tick practice areas to **always show** (they come first) or **never show** |
 | **Disputes side** | Tick it and Our Work shows two boxes, **Advisory** (this sector's Our Work and Key Contacts) and **Disputes** (its own Our Work and Key Contacts), with no separate Key Contacts box. Without it, one Key Contacts box. With a disputes overview or Our Work, the disputes side is also its own page (as Aviation and Maritime), with the same fields as a practice area's disputes side, and can be listed under Dispute Resolution |
 
@@ -503,7 +513,7 @@ a "Part of: …" line showing the sentence it belongs to.
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
 
-## Selected Matters and Recognition: only what is typed in (2.31.0)
+## Selected Matters and Recognition: only what is typed in (2.32.0)
 
 - **Practice areas, Dispute Resolution topics and sectors** show under **Selected Matters** only the matters typed
   into that entry, in the order typed. The disputes side's typed matters join in turn as red cards. If none are

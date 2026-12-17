@@ -9,7 +9,7 @@
  * - Archive → Sections: the section cards on the Archive page (title, line under it, introduction, label, position).
  * - Archive → Types: extra filter buttons for the Archive's list (Alerts, Publications and News & Events come by themselves).
  * - Alerts, Publications and News each have "Archive": ticked, the item leaves its own page's list and is kept
- *   in the Archive. Archive → Settings: the date before which publications and news are also listed in the
+ *   in the Archive. So do Life at Skrine stories (2.31.0), under "Life at Skrine". Archive → Settings: the date before which publications and news are also listed in the
  *   Archive (while staying on their pages, as the design did); empty for none.
  *
  * The pages are drawn by the design's scripts (js/archive.js, archive-collection.js, archive-article.js), which
@@ -217,11 +217,24 @@ function skrine_archive_data() {
 		}
 	}
 
+	// 2.31.0: Life at Skrine stories ticked "Archive" (inc/life.php); each opens its own page, except the
+	// Professional Development talks, which have no page of their own
+	$life_names = skrine_life_sections();
+	foreach ( skrine_query( 'skrine_life' ) as $p ) {
+		if ( skrine_meta( $p->ID, 'archived' ) ) {
+			$sec    = (string) skrine_meta( $p->ID, 'section' );
+			$list[] = array( 'type' => 'life', 'label' => 'Life at Skrine', 'date' => get_the_date( 'Y-m-d', $p ), 'title' => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
+				'meta' => isset( $life_names[ $sec ] ) ? preg_replace( '/\s*\(.*\)$/', '', $life_names[ $sec ] ) : '',
+				'href' => 'development' === $sec ? '' : 'life-story.html?n=' . rawurlencode( skrine_life_slug( $p ) ), 'ext' => false );
+		}
+	}
+
 	// the filter buttons, in this order; only those with items are shown (js/archive.js)
 	$type_list = array(
 		array( 'key' => 'alert', 'label' => 'Alerts' ),
 		array( 'key' => 'pub', 'label' => 'Publications' ),
 		array( 'key' => 'news', 'label' => 'News & Events' ),
+		array( 'key' => 'life', 'label' => 'Life at Skrine' ),
 	);
 	foreach ( $types as $k => $label ) {
 		$type_list[] = array( 'key' => $k, 'label' => $label );

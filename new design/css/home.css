@@ -1469,9 +1469,13 @@
 }
 
 /* (Dec 2026) "View all awards →" under the Awards deck, to the Awards page */
-.awards-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff; font: 700 15px/1.2 var(--font-body); letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.3s, gap 0.3s; }
-.awards-more:hover { border-color: #fff; gap: 14px; }
-.awards-more i { font-size: 12px; }
+/* "View all awards": a plain full-width row under the Chambers and Legal 500 cards */
+.awards-more-row { margin: 0; }
+.awards-more { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; border-bottom: 1px solid rgba(236, 237, 236, 0.25); color: #fff; font: 700 clamp(20px, 1.9vw, 26px)/1.2 var(--font-display); text-decoration: none; }
+.awards-more i { font-size: 0.8em; transition: transform 0.3s var(--ease); }
+.awards-more:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.awards-more:hover i, .awards-more:focus-visible i { transform: translateX(6px); }
+.awards-more:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* (Dec 2026) globe redesign trials, set aside — the original globe is back.
 /* (Dec 2026) globe labels as quiet map captions, not pills: small caps text

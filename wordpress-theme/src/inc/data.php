@@ -765,6 +765,17 @@ function skrine_data( $set, $files = array() ) {
 	do_action( 'skrine_data_printed', $set );
 }
 
+/* 2.30.0: how many script files skrine_data() prints for these sets (set => its design files), for the
+ * home page's loading screen (data-assets on #skLoader, js/loader.js): one per set once imported, else its files */
+function skrine_data_count( $sets ) {
+	$types = skrine_set_types();
+	$n     = 0;
+	foreach ( $sets as $set => $files ) {
+		$n += skrine_type_ready( $types[ $set ] ) ? 1 : (int) $files;
+	}
+	return $n;
+}
+
 /* serve /skrine-data/<set>.js */
 add_action( 'init', function () {
 	$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput

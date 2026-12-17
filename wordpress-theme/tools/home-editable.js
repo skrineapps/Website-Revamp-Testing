@@ -114,11 +114,8 @@ module.exports = function homeEditable(inner, heroJs) {
   });
   if (!award_leads.length) throw new Error("home: no award lead cards");
 
-  texts.roll_label = text(one(aw, /<p class="aw-side-label">([^<]*)<\/p>/, "awards roll label")[1]);
-  const figs = all(aw, /<figure class="aw-item[^"]*"[^>]*>\s*<blockquote>([\s\S]*?)<\/blockquote>\s*<figcaption>([\s\S]*?)<\/figcaption>/g);
-  const idx = all(aw, /<span class="aw-yr">([^<]*)<\/span><span class="aw-src">([^<]*)<\/span>/g);
-  if (!figs.length || figs.length !== idx.length) throw new Error("home: firm awards and their index don't pair up");
-  const awards_roll = figs.map((f, i) => ({ title: text(f[1]), caption: text(f[2]), year: text(idx[i][1]), source: text(idx[i][2]) }));
+  // 2.30.0: the rolling "Firm awards" list was taken off the home page
+  const awards_roll = [];
 
   const rk = one(aw, /<section class="ranked[\s\S]*?<\/section>/, "individually ranked")[0];
   texts.ranked_eyebrow = text(one(rk, /<p class="eyebrow eyebrow--foil">([^<]*)<\/p>/, "ranked eyebrow")[1]);

@@ -6,6 +6,8 @@
   <title>Skrine | Advocates &amp; Solicitors</title>
   <meta name="description" content="Skrine — Malaysia's full-service law firm with global insight and local expertise.">
 
+  <link rel="stylesheet" href="new%20design/css/loader.css">
+  <noscript><style>.sk-loader { display: none; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -22,6 +24,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="new%20design/images/apple-touch-icon.png">
 </head>
 <body>
+
+  <!-- loading screen: covers the page until the hero photo is ready (css/loader.css, js/loader.js) -->
+  <!-- data-assets: how many style sheets and scripts the page loads (the sweep counts them as they finish) -->
+  <div class="sk-loader" id="skLoader" aria-hidden="true" data-assets="22">
+    <div class="sk-loader-mark"><img class="sk-loader-ghost" src="new%20design/images/skrine-logo-2.png" alt="" width="1250" height="160"><img class="sk-loader-fill" src="new%20design/images/skrine-logo-2.png" alt="" width="1250" height="160"></div>
+  </div>
+  <script src="new%20design/js/loader.js"></script>
+
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="siteHeader">
@@ -352,30 +362,39 @@
           <p class="eyebrow eyebrow--foil">Recognition</p>
           <h2 class="awards-title foil">Awards</h2>
           <p class="awards-deck">Ranked by the directories our clients trust — year after year.</p>
-          <a class="awards-more" href="new%20design/awards.html">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </header>
 
         <div class="awards-lead">
           <article class="award-lead reveal">
-            <span class="award-rosette"><img src="new%20design/images/chambers-2026.png" alt="Chambers Asia-Pacific 2026 — Top Ranked" loading="lazy"></span>
-            <p class="award-src">Chambers Asia-Pacific · 2026 Guide</p>
+            <span class="award-rosette"><img src="new%20design/images/chambers-2027.png" alt="Chambers Asia-Pacific 2027 — Leading Firm" loading="lazy"></span>
+            <p class="award-src">Chambers Asia-Pacific · 2027 Guide</p>
             <p class="award-big"><span class="foil count-up" data-to="11">11</span><span class="award-big-label">practice areas ranked</span></p>
             <p class="award-list">Construction · Employment &amp; Industrial Relations · Intellectual Property · Projects, Infrastructure &amp; Energy · TMT · Competition &amp; Antitrust · Corporate/M&amp;A · Dispute Resolution · Shipping · Real Estate · Banking &amp; Finance</p>
-            <p class="award-note"><button type="button" class="award-note-btn" aria-expanded="false" aria-controls="chambersNames"><span class="foil">18</span> partners individually ranked <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></p>
-            <!-- Chambers Asia-Pacific 2026, individually ranked: the 12 below are confirmed from
-                 their profiles (js/profiles-data.js). Add the other 6 from the 2026 guide. -->
+            <p class="award-note"><button type="button" class="award-note-btn" aria-expanded="false" aria-controls="chambersNames"><span class="foil">21</span> lawyers individually ranked <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></p>
+            <!-- Chambers Asia-Pacific 2027 (chambers.com/law-firm/skrine-asia-pacific-8:3035): 11 practice areas,
+                 21 lawyers individually ranked (24 rankings: Charmayne Ong, Fariz Abdul Aziz and Richard Khoo
+                 are each ranked in two areas) -->
             <ul class="award-names" id="chambersNames" hidden>
               <li><a href="new%20design/profile.html?p=ashok-kumar-mahadev-ranai">Ashok Kumar Mahadev Ranai</a></li>
               <li><a href="new%20design/profile.html?p=charmayne-ong-poh-yin">Charmayne Ong</a></li>
               <li><a href="new%20design/profile.html?p=fariz-abdul-aziz">Fariz Abdul Aziz</a></li>
               <li><a href="new%20design/profile.html?p=foo-siew-li">Foo Siew Li</a></li>
+              <li><a href="new%20design/profile.html?p=ivan-loo">Ivan Loo</a></li>
               <li><a href="new%20design/profile.html?p=jesy-ooi">Jesy Ooi</a></li>
               <li><a href="new%20design/profile.html?p=jillian-chia-yan-ping">Jillian Chia</a></li>
+              <li><a href="new%20design/profile.html?p=kuek-pei-yee">Kuek Pei Yee</a></li>
+              <li><a href="new%20design/profile.html?p=lee-ai-hsian">Lee Ai Hsian</a></li>
               <li><a href="new%20design/profile.html?p=loshini-ramarmuty">Loshini Ramarmuty</a></li>
               <li><a href="new%20design/profile.html?p=melissa-long">Melissa Long</a></li>
+              <li><a href="new%20design/profile.html?p=natalie-lim-yen-kuan">Natalie Lim</a></li>
+              <li><a href="new%20design/profile.html?p=preetha-pillai">Preetha Pillai</a></li>
+              <li><a href="new%20design/profile.html?p=richard-khoo-boo-hin">Richard Khoo</a></li>
+              <li><a href="new%20design/profile.html?p=sara-lau">Sara Lau</a></li>
               <li><a href="new%20design/profile.html?p=selvamalar-alagaratnam">Selvamalar Alagaratnam</a></li>
               <li><a href="new%20design/profile.html?p=sharon-chong-tze-ying">Sharon Chong</a></li>
+              <li><a href="new%20design/profile.html?p=sheba-gumis">Sheba Gumis</a></li>
               <li><a href="new%20design/profile.html?p=tan-shi-wen">Tan Shi Wen</a></li>
+              <li><a href="new%20design/profile.html?p=tan-wei-xian">Tan Wei Xian</a></li>
               <li><a href="new%20design/profile.html?p=to-puan-janet-looi">To' Puan Janet Looi</a></li>
             </ul>
           </article>
@@ -387,114 +406,199 @@
             <p class="award-list">Hall of Fame: To' Puan Janet Looi (Corporate and M&amp;A) · Charmayne Ong (Intellectual Property and TMT)</p>
           </article>
         </div>
+        <p class="awards-more-row"><a class="awards-more" href="new%20design/awards.html">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 
-        <!-- firm awards of the last two years (2025-2026), most recent first; sources: Skrine's
-             Awards & Rankings news. A rolodex: the title rolls over to the next one on its own,
-             or pick one from the index (js/home.js). Malaysia Law Firm of the Year (Chambers,
-             2024) falls outside the window, so it is not in the roll. -->
-        <section class="aw-roll reveal" id="awRoll" aria-label="Firm awards, 2025 to 2026">
-          <div class="aw-stage">
-              <figure class="aw-item is-current" id="aw-0" role="tabpanel" aria-labelledby="awt-0">
-                <blockquote>Law Firms of the Year, in six categories</blockquote>
-                <figcaption>In-House Community Law Firms of the Year 2025</figcaption>
-              </figure>
-              <figure class="aw-item" id="aw-1" role="tabpanel" aria-labelledby="awt-1">
-                <blockquote>Among the world&rsquo;s strongest employment practices</blockquote>
-                <figcaption>IEL Elite 2026</figcaption>
-              </figure>
-              <figure class="aw-item" id="aw-2" role="tabpanel" aria-labelledby="awt-2">
-                <blockquote>Labour and Employment Firm of the Year</blockquote>
-                <figcaption>Benchmark Litigation Asia-Pacific Awards 2025</figcaption>
-              </figure>
-              <figure class="aw-item" id="aw-3" role="tabpanel" aria-labelledby="awt-3">
-                <blockquote>One of the Best Overall Law Firms</blockquote>
-                <figcaption>Asia Business Law Journal · Malaysia Law Firm Awards 2025</figcaption>
-              </figure>
-              <figure class="aw-item" id="aw-4" role="tabpanel" aria-labelledby="awt-4">
-                <blockquote>Tier 1 firm in four areas of litigation</blockquote>
-                <figcaption>Benchmark Litigation Asia-Pacific 2025 · Commercial and Transactions, Construction, Intellectual Property, Labour and Employment</figcaption>
-              </figure>
-          </div>
-          <div class="aw-side">
-            <p class="aw-side-label">Firm awards · 2025–2026</p>
-            <ol class="aw-index" role="tablist" aria-label="Choose an award">
-              <li><button type="button" role="tab" id="awt-0" aria-controls="aw-0" aria-selected="true"><span class="aw-yr">2025</span><span class="aw-src">In-House Community</span></button></li>
-              <li><button type="button" role="tab" id="awt-1" aria-controls="aw-1" aria-selected="false"><span class="aw-yr">2026</span><span class="aw-src">International Employment Lawyer</span></button></li>
-              <li><button type="button" role="tab" id="awt-2" aria-controls="aw-2" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Benchmark Litigation</span></button></li>
-              <li><button type="button" role="tab" id="awt-3" aria-controls="aw-3" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Asia Business Law Journal</span></button></li>
-              <li><button type="button" role="tab" id="awt-4" aria-controls="aw-4" aria-selected="false"><span class="aw-yr">2025</span><span class="aw-src">Benchmark Litigation</span></button></li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- individual lawyers, latest edition only (2026): portrait cards that drift
+        <!-- individual lawyers, latest edition only (Chambers 2027, Legal 500 2026): portrait cards that drift
              past on their own, each linking to the profile (js/home.js) -->
         <section class="ranked reveal" aria-labelledby="rankedHead">
           <header class="ranked-head">
             <div>
               <p class="eyebrow eyebrow--foil">Our lawyers</p>
-              <h3 class="ranked-title" id="rankedHead">Individually ranked, 2026</h3>
+              <h3 class="ranked-title" id="rankedHead">Individually ranked</h3>
             </div>
             <div class="rs-nav">
               <button type="button" class="rk-btn" data-rs="-1" aria-label="Previous lawyers"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
               <button type="button" class="rk-btn" data-rs="1" aria-label="More lawyers"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </header>
+          <!-- every lawyer ranked in Chambers Asia-Pacific 2027 (chambers.com, 21; highest band shown, best first),
+               then those ranked only in Legal 500 Asia Pacific 2026 (Skrine's 2026 announcement, js/awards-data.js).
+               Not shown: Dhanyaa Shreeya, Leading Associate (Shipping), Legal 500 2026: no profile or photo here -->
           <ul class="rs" id="rankedStrip">
-            <li><a class="rs-card" href="new%20design/profile.html?p=to-puan-janet-looi">
-              <span class="rs-photo"><img src="current%20design/images/people/To%20Puan%20Janet%20Looi.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+            <li><a class="rs-card" href="new%20design/profile.html?p=charmayne-ong-poh-yin">
+              <span class="rs-photo"><img src="current%20design/images/people/Charmayne%20Ong.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
-                <span class="rs-tier">Hall of Fame</span>
+                <span class="rs-tier">Band 1</span>
+                <span class="rs-name">Charmayne Ong</span>
+                <span class="rs-meta">TMT</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=ivan-loo">
+              <span class="rs-photo"><img src="current%20design/images/people/Ivan%20Loo.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 1</span>
+                <span class="rs-name">Ivan Loo</span>
+                <span class="rs-meta">Construction</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=selvamalar-alagaratnam">
+              <span class="rs-photo"><img src="current%20design/images/people/Selvamalar.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 1</span>
+                <span class="rs-name">Selvamalar Alagaratnam</span>
+                <span class="rs-meta">Employment &amp; Industrial Relations</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=to-puan-janet-looi">
+              <span class="rs-photo"><img src="current%20design/images/people/To%20Puan%20Janet%20Looi.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 2</span>
                 <span class="rs-name">To' Puan Janet Looi</span>
-                <span class="rs-meta">Corporate and M&amp;A</span>
+                <span class="rs-meta">Corporate/M&amp;A</span>
               </span>
             </a></li>
             <li><a class="rs-card" href="new%20design/profile.html?p=fariz-abdul-aziz">
-              <span class="rs-photo"><img src="current%20design/images/people/Fariz.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2026</span></span>
+              <span class="rs-photo"><img src="current%20design/images/people/Fariz.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
                 <span class="rs-tier">Band 2</span>
                 <span class="rs-name">Fariz Abdul Aziz</span>
                 <span class="rs-meta">Projects, Infrastructure &amp; Energy</span>
               </span>
             </a></li>
-            <li><a class="rs-card" href="new%20design/profile.html?p=charmayne-ong-poh-yin">
-              <span class="rs-photo"><img src="current%20design/images/people/Charmayne%20Ong.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+            <li><a class="rs-card" href="new%20design/profile.html?p=jillian-chia-yan-ping">
+              <span class="rs-photo"><img src="current%20design/images/people/Jillian.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
-                <span class="rs-tier">Hall of Fame</span>
-                <span class="rs-name">Charmayne Ong</span>
-                <span class="rs-meta">Intellectual Property &amp; TMT</span>
+                <span class="rs-tier">Band 2</span>
+                <span class="rs-name">Jillian Chia</span>
+                <span class="rs-meta">TMT</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=kuek-pei-yee">
+              <span class="rs-photo"><img src="current%20design/images/people/Kuek%20Pei%20Yee.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 2</span>
+                <span class="rs-name">Kuek Pei Yee</span>
+                <span class="rs-meta">Intellectual Property</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=tan-shi-wen">
+              <span class="rs-photo"><img src="current%20design/images/people/Tan%20Shi%20Wen.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 2</span>
+                <span class="rs-name">Tan Shi Wen</span>
+                <span class="rs-meta">Competition/Antitrust</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=ashok-kumar-mahadev-ranai">
+              <span class="rs-photo"><img src="current%20design/images/people/Ashok.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 3</span>
+                <span class="rs-name">Ashok Kumar Mahadev Ranai</span>
+                <span class="rs-meta">Construction</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=lee-ai-hsian">
+              <span class="rs-photo"><img src="current%20design/images/people/Lee%20Ai%20Hsian.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 3</span>
+                <span class="rs-name">Lee Ai Hsian</span>
+                <span class="rs-meta">Banking &amp; Finance</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=richard-khoo-boo-hin">
+              <span class="rs-photo"><img src="current%20design/images/people/Richard.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 3</span>
+                <span class="rs-name">Richard Khoo</span>
+                <span class="rs-meta">Construction</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=jesy-ooi">
+              <span class="rs-photo"><img src="current%20design/images/people/Jesy.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 3</span>
+                <span class="rs-name">Jesy Ooi</span>
+                <span class="rs-meta">Real Estate</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=natalie-lim-yen-kuan">
+              <span class="rs-photo"><img src="current%20design/images/people/Natalie%20Lim.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 3</span>
+                <span class="rs-name">Natalie Lim</span>
+                <span class="rs-meta">TMT</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=loshini-ramarmuty">
+              <span class="rs-photo"><img src="current%20design/images/people/Loshini.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 4</span>
+                <span class="rs-name">Loshini Ramarmuty</span>
+                <span class="rs-meta">Construction</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=preetha-pillai">
+              <span class="rs-photo"><img src="current%20design/images/people/Preetha.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 4</span>
+                <span class="rs-name">Preetha Pillai</span>
+                <span class="rs-meta">Dispute Resolution</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=foo-siew-li">
+              <span class="rs-photo"><img src="current%20design/images/people/Foo%20Siew%20Li.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 4</span>
+                <span class="rs-name">Foo Siew Li</span>
+                <span class="rs-meta">Employment &amp; Industrial Relations</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=sheba-gumis">
+              <span class="rs-photo"><img src="current%20design/images/people/Sheba%20Gumis.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Band 5</span>
+                <span class="rs-name">Sheba Gumis</span>
+                <span class="rs-meta">Corporate/M&amp;A</span>
               </span>
             </a></li>
             <li><a class="rs-card" href="new%20design/profile.html?p=sharon-chong-tze-ying">
-              <span class="rs-photo"><img src="current%20design/images/people/Sharon%20Chong.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2026</span></span>
+              <span class="rs-photo"><img src="current%20design/images/people/Sharon%20Chong.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
                 <span class="rs-tier">Band 5</span>
                 <span class="rs-name">Sharon Chong</span>
                 <span class="rs-meta">Dispute Resolution</span>
               </span>
             </a></li>
-            <li><a class="rs-card" href="new%20design/profile.html?p=jesy-ooi">
-              <span class="rs-photo"><img src="current%20design/images/people/Jesy.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2026</span></span>
-              <span class="rs-body">
-                <span class="rs-tier">Ranked</span>
-                <span class="rs-name">Jesy Ooi</span>
-                <span class="rs-meta">Real Estate</span>
-              </span>
-            </a></li>
             <li><a class="rs-card" href="new%20design/profile.html?p=tan-wei-xian">
-              <span class="rs-photo"><img src="current%20design/images/people/Wei%20Xian.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+              <span class="rs-photo"><img src="current%20design/images/people/Wei%20Xian.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
-                <span class="rs-tier">Next Generation Partner</span>
+                <span class="rs-tier">Up and Coming</span>
                 <span class="rs-name">Tan Wei Xian</span>
-                <span class="rs-meta">Corporate and M&amp;A</span>
+                <span class="rs-meta">Corporate/M&amp;A</span>
               </span>
             </a></li>
-            <li><a class="rs-card" href="new%20design/profile.html?p=rachel-chiah">
-              <span class="rs-photo"><img src="current%20design/images/people/Rachel.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+            <li><a class="rs-card" href="new%20design/profile.html?p=sara-lau">
+              <span class="rs-photo"><img src="current%20design/images/people/Sara.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
               <span class="rs-body">
-                <span class="rs-tier">Next Generation Partner</span>
-                <span class="rs-name">Rachel Chiah</span>
-                <span class="rs-meta">Projects and Energy</span>
+                <span class="rs-tier">Up and Coming</span>
+                <span class="rs-name">Sara Lau</span>
+                <span class="rs-meta">Employment &amp; Industrial Relations</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=melissa-long">
+              <span class="rs-photo"><img src="current%20design/images/people/Melissa.png" alt="" loading="lazy"><span class="rs-dir">Chambers 2027</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Up and Coming</span>
+                <span class="rs-name">Melissa Long</span>
+                <span class="rs-meta">Intellectual Property</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=teh-hong-koon">
+              <span class="rs-photo"><img src="current%20design/images/people/Teh%20Hong%20Koon.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Leading Partner</span>
+                <span class="rs-name">Teh Hong Koon</span>
+                <span class="rs-meta">Intellectual Property</span>
               </span>
             </a></li>
             <li><a class="rs-card" href="new%20design/profile.html?p=nimalan-devaraja">
@@ -511,6 +615,14 @@
                 <span class="rs-tier">Next Generation Partner</span>
                 <span class="rs-name">Tatvaruban Subramaniam</span>
                 <span class="rs-meta">Real Estate and Construction</span>
+              </span>
+            </a></li>
+            <li><a class="rs-card" href="new%20design/profile.html?p=rachel-chiah">
+              <span class="rs-photo"><img src="current%20design/images/people/Rachel.png" alt="" loading="lazy"><span class="rs-dir">Legal 500 2026</span></span>
+              <span class="rs-body">
+                <span class="rs-tier">Next Generation Partner</span>
+                <span class="rs-name">Rachel Chiah</span>
+                <span class="rs-meta">Projects and Energy</span>
               </span>
             </a></li>
           </ul>

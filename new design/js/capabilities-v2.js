@@ -1373,7 +1373,7 @@
   /* other: the page's disputes side. Its matters (write-up, else lawyer profiles; no stand-in
      content) join the same carousel, alternating with the page's own, as red cards (.cv2-mt--disputes). */
   function addMatters(root, page, isDisputes, parentSlug, other) {
-    // (2.31.0: the old way, switched off)
+    // (2.32.0: the old way, switched off)
     // var list, note;
     // var theirs = [];
     // if (other) {
@@ -1424,7 +1424,7 @@
       // list = both.slice(0, 16);
       // note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
     // }
-    // (2.31.0) only the matters typed for the page (Selected Matters), in the order typed, with the typed
+    // (2.32.0) only the matters typed for the page (Selected Matters), in the order typed, with the typed
     // matters of its disputes side in turn as red cards: never the lawyer profiles, Transaction News or
     // example text. Nothing typed: no Selected Matters section. (The old way is kept above, switched off.)
     var list = ownMatters(page), note = null;
@@ -1845,7 +1845,7 @@
         body(sdetail, S, []);
         if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));
       }
-      // (2.31.0) Recognition and Selected Matters, as on a practice area's page: the sector's own rankings and
+      // (2.32.0) Recognition and Selected Matters, as on a practice area's page: the sector's own rankings and
       // matters, joined by its disputes side's (its matters as red cards). Each section only when something is
       // typed (no directories or matters filled in from elsewhere).
       addRecognition(sdetail, S, false, SX && Array.isArray(SX.recognition) ? SX : null);

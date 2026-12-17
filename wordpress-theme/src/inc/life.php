@@ -5,6 +5,10 @@
  *
  * Each story has its own page, life-story.html?n=<address>, drawn by the design's js/life-story.js
  * (title, date, featured image at the top, write-up, video, photo gallery, "more stories").
+ * 2.30.0: except the talks: Professional Development lists them as they are, with no page of their own
+ * (an old talk address opens Professional Development). And any story can be ticked "Archive": like an
+ * archived alert or news story, it leaves its section page, Careers and search and is listed in the Archive
+ * (inc/archive.php), where it still opens its own page (a talk: listed, nothing to open).
  * Each section page lists its stories with js/life.js: the newest first and featured at the top,
  * unless a story is ticked "Feature at the top of its page".
  * WordPress hands both scripts the stories in the same shape as js/life-data.js and js/life-full-data.js.
@@ -32,6 +36,8 @@ function skrine_life_fields() {
 		'section'     => array( 'Section', 'select', '', skrine_life_sections() ),
 		'featured'    => array( 'Featured', 'checkbox', 'Feature at the top of its page (as "Latest"). Leave unticked to feature the newest story, which is the usual way; if several are ticked, the newest of them is featured' ),
 		'unlisted'    => array( 'Hide from the list', 'checkbox', 'Not listed on its section page (its own page still opens, e.g. when linked from elsewhere)' ),
+		// 2.30.0
+		'archived'    => array( 'Archive', 'checkbox', 'Move to the Archive: no longer on its section page, Careers or search, kept in the Archive\'s list under "Life at Skrine"; its page still opens (a talk is listed only). Untick to bring it back. Also: "Archive" / "Restore" under its title in the list.' ),
 		'image_focus' => array( 'Photo position', 'focus', 'Click the part of the featured image that must stay in view on the cards; the previews show how they crop it. Set the photo itself under "Featured image" (on the right).' ),
 		// (the same guidance as News' gallery)
 		'gallery'     => array( 'Photo gallery', 'gallery', 'Shown under the write-up, with a full-screen viewer, when there are two or more photos. Recommended: 4 to 12 photos (up to 20 is fine). Each at least 1600 px on the long side (2000 px is ideal), JPG under 500 KB; portrait and landscape can be mixed. Leave out near-duplicates and blurred shots. Drag to change the order.' ),
@@ -98,7 +104,9 @@ function skrine_life_data() {
 		if ( skrine_meta( $p->ID, 'featured' ) ) {
 			$item['featured'] = true;
 		}
-		if ( ! skrine_meta( $p->ID, 'unlisted' ) ) {
+		// 2.31.0: an archived story leaves its section's list (it is in the Archive, inc/archive.php); its page still opens
+		// if ( ! skrine_meta( $p->ID, 'unlisted' ) ) {
+		if ( ! skrine_meta( $p->ID, 'unlisted' ) && ! skrine_meta( $p->ID, 'archived' ) ) {
 			$lists[ $section ][] = $item;
 		}
 		$gallery = array();
@@ -138,6 +146,11 @@ add_shortcode( 'skrine_life_list', function ( $atts ) {
 	}
 	$out = '<ul class="life-plain">';
 	foreach ( $items as $it ) {
+		// 2.30.0: the talks have no page of their own
+		if ( 'development' === $atts['section'] ) {
+			$out .= '<li>' . esc_html( $it['title'] ) . ' <time datetime="' . esc_attr( $it['date'] ) . '">' . esc_html( mysql2date( 'j M Y', $it['date'] ) ) . '</time></li>';
+			continue;
+		}
 		$out .= '<li><a href="' . esc_url( home_url( 'life-story.html?n=' . rawurlencode( $it['slug'] ) ) ) . '">' . esc_html( $it['title'] ) . '</a> <time datetime="' . esc_attr( $it['date'] ) . '">' . esc_html( mysql2date( 'j M Y', $it['date'] ) ) . '</time></li>';
 	}
 	return $out . '</ul>';
@@ -163,6 +176,7 @@ add_action( 'manage_skrine_life_posts_custom_column', function ( $col, $id ) {
 	echo esc_html( isset( $s[ $k ] ) ? $s[ $k ] : '—' );
 	echo skrine_meta( $id, 'featured' ) ? ' · <strong>Featured</strong>' : '';
 	echo skrine_meta( $id, 'unlisted' ) ? ' · Hidden from the list' : '';
+	echo skrine_meta( $id, 'archived' ) ? ' · <strong>Archived</strong> (in the Archive)' : '';
 }, 10, 2 );
 add_action( 'restrict_manage_posts', function ( $type ) {
 	if ( 'skrine_life' !== $type ) {
@@ -174,13 +188,90 @@ add_action( 'restrict_manage_posts', function ( $type ) {
 		echo '<option value="' . esc_attr( $k ) . '"' . selected( $cur, $k, false ) . '>' . esc_html( $v ) . '</option>';
 	}
 	echo '</select>';
+	// 2.30.0: on the website / archived
+	$st = isset( $_GET['skrine_archived'] ) ? sanitize_key( $_GET['skrine_archived'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	echo '<select name="skrine_archived"><option value="">On their pages and archived</option>'
+		. '<option value="live"' . selected( $st, 'live', false ) . '>On their pages</option>'
+		. '<option value="archived"' . selected( $st, 'archived', false ) . '>Archived</option></select>';
 } );
 add_action( 'pre_get_posts', function ( $q ) {
-	if ( ! is_admin() || ! $q->is_main_query() || 'skrine_life' !== $q->get( 'post_type' ) || empty( $_GET['skrine_section'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	// if ( ! is_admin() || ! $q->is_main_query() || 'skrine_life' !== $q->get( 'post_type' ) || empty( $_GET['skrine_section'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! is_admin() || ! $q->is_main_query() || 'skrine_life' !== $q->get( 'post_type' ) ) {
 		return;
 	}
-	$q->set( 'meta_key', '_sk_section' );
-	$q->set( 'meta_value', sanitize_key( $_GET['skrine_section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	$mq = array();
+	if ( ! empty( $_GET['skrine_section'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$mq[] = array( 'key' => '_sk_section', 'value' => sanitize_key( $_GET['skrine_section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	}
+	$st = isset( $_GET['skrine_archived'] ) ? sanitize_key( $_GET['skrine_archived'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( 'archived' === $st ) {
+		$mq[] = array( 'key' => '_sk_archived', 'value' => '1' );
+	} elseif ( 'live' === $st ) {
+		$mq[] = array( 'relation' => 'OR', array( 'key' => '_sk_archived', 'compare' => 'NOT EXISTS' ), array( 'key' => '_sk_archived', 'value' => '1', 'compare' => '!=' ) );
+	}
+	if ( $mq ) {
+		$q->set( 'meta_query', $mq );
+	}
+} );
+
+/* 2.30.0: "Archive" / "Restore to the website" under a story's title, and as bulk actions on the list */
+function skrine_life_set_archived( $id, $on ) {
+	if ( 'skrine_life' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		return false;
+	}
+	if ( $on ) {
+		update_post_meta( $id, '_sk_archived', '1' );
+	} else {
+		delete_post_meta( $id, '_sk_archived' );
+	}
+	clean_post_cache( $id );
+	// the site's copy of the stories is refreshed, as when a story is saved (inc/data.php)
+	skrine_bump_data();
+	return true;
+}
+add_filter( 'post_row_actions', function ( $actions, $post ) {
+	if ( 'skrine_life' !== $post->post_type || ! current_user_can( 'edit_post', $post->ID ) ) {
+		return $actions;
+	}
+	$on  = (bool) skrine_meta( $post->ID, 'archived' );
+	$url = wp_nonce_url( admin_url( 'admin-post.php?action=skrine_life_archive&post=' . $post->ID . '&to=' . ( $on ? '0' : '1' ) ), 'skrine_life_archive_' . $post->ID );
+	$actions['skrine_archive'] = '<a href="' . esc_url( $url ) . '">' . ( $on ? 'Restore from the Archive' : 'Archive' ) . '</a>';
+	return $actions;
+}, 10, 2 );
+add_action( 'admin_post_skrine_life_archive', function () {
+	$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+	check_admin_referer( 'skrine_life_archive_' . $id );
+	$on = ! empty( $_GET['to'] );
+	skrine_life_set_archived( $id, $on );
+	$back = wp_get_referer() ? wp_get_referer() : admin_url( 'edit.php?post_type=skrine_life' );
+	wp_safe_redirect( add_query_arg( 'skrine_archived_msg', $on ? 'archived' : 'restored', remove_query_arg( array( 'skrine_archived_msg', 'skrine_archived_n' ), $back ) ) );
+	exit;
+} );
+add_filter( 'bulk_actions-edit-skrine_life', function ( $a ) {
+	$a['skrine_archive'] = 'Archive';
+	$a['skrine_restore'] = 'Restore from the Archive';
+	return $a;
+} );
+add_filter( 'handle_bulk_actions-edit-skrine_life', function ( $back, $action, $ids ) {
+	if ( 'skrine_archive' !== $action && 'skrine_restore' !== $action ) {
+		return $back;
+	}
+	$n = 0;
+	foreach ( $ids as $id ) {
+		$n += skrine_life_set_archived( (int) $id, 'skrine_archive' === $action ) ? 1 : 0;
+	}
+	return add_query_arg( array( 'skrine_archived_msg' => 'skrine_archive' === $action ? 'archived' : 'restored', 'skrine_archived_n' => $n ), remove_query_arg( array( 'skrine_archived_msg', 'skrine_archived_n' ), $back ) );
+}, 10, 3 );
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-skrine_life' !== $screen->id || empty( $_GET['skrine_archived_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$n   = isset( $_GET['skrine_archived_n'] ) ? absint( $_GET['skrine_archived_n'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
+	$msg = 'archived' === $_GET['skrine_archived_msg'] // phpcs:ignore WordPress.Security.NonceVerification
+		? sprintf( _n( '%d story moved to the Archive.', '%d stories moved to the Archive.', $n ), $n )
+		: sprintf( _n( '%d story back on its page.', '%d stories back on their pages.', $n ), $n );
+	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 } );
 
 /* "Add New" on a list filtered by section (e.g. Skrine Dragons) files the new story under that section too */
