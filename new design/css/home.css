@@ -1559,3 +1559,98 @@
 
 /* (Dec 2026) Global Network: the small body paragraphs justified */
 .network-copy .network-body { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* (17 Dec 2026) globe options A/B/C (?globe=a|b|c): calmer labels, same family as the site's pills.
+   Kuala Lumpur leads in Skrine red; the desks are quiet white tags that firm up when active. */
+.globe-v .globe-pin {
+  margin: -38px 0 0 12px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 11px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(195, 32, 48, 0.55);
+}
+.globe-v .globe-pin--desk {
+  margin: -36px 0 0 10px;
+  background: #fff;
+  color: #757575;
+  border: 0;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px -8px rgba(29, 31, 35, 0.35);
+}
+.globe-v .globe-pin--desk.is-on { color: #2a2a2a; }
+/* B: Kuala Lumpur in charcoal, desk tags with a small red dot */
+.globe-v-b .globe-pin:not(.globe-pin--desk) { background: #2a2a2a; box-shadow: 0 6px 16px -8px rgba(29, 31, 35, 0.6); }
+.globe-v-b .globe-pin--desk::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #cecbcc; vertical-align: 1px; }
+.globe-v-b .globe-pin--desk.is-on::before { background: var(--red); }
+/* C: square-cornered tags, like captions on a printed map */
+.globe-v-c .globe-pin, .globe-v-c .globe-pin--desk { border-radius: 3px; padding: 6px 10px; }
+/* (17 Dec 2026) zoomed globe trials 1-2 (cropped and faded), dropped: no fade wanted
+/* (17 Dec 2026) zoomed globe (?globe=z): the big sphere fades out towards the sides and bottom,
+   so KL, India and China lead and the rest of the world stays as background *\/
+.globe-z canvas {
+  -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 42%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 66% at 50% 42%, #000 58%, transparent 100%);
+}
+/* (v2) a round, softer fade (no boxy corners) and the full column width *\/
+.network-globe.globe-z { width: 100%; max-width: 600px; }
+.globe-z canvas {
+  -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000 55%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 48%, #000 55%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+}
+*/
+
+/* (17 Dec 2026) zoomed globe (?globe=z), v3: the whole globe, large, sitting behind the right
+   column with the Regional Desks cards overlapping its lower part; its round edge stays sharp
+   (no fade). It zooms in on KL, India and China as you scroll (home.js, frameV). */
+@media (min-width: 1025px) {
+  .network-side { position: relative; }
+  .network-globe.globe-z {
+    width: 128%;
+    max-width: none;
+    margin: -14% -14% -34%;
+    z-index: 0;
+  }
+  .globe-z ~ .network-desks { position: relative; z-index: 1; }
+}
+
+/* (17 Dec 2026) zoomed globe: a light frosted veil behind the text where the globe runs under it,
+   so the words read clearly while the globe still shows through (no hard panel, no heavy fade) */
+@media (min-width: 1025px) {
+  .network-wrap:has(.globe-z) .network-copy::before {
+    content: "";
+    position: absolute;
+    top: -20px; bottom: -20px; right: -28px;
+    width: 34%;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(240, 241, 242, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+  .globe-z ~ .network-desks::before {
+    content: "";
+    position: absolute;
+    inset: -34px -26px -26px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 22px;
+    background: rgba(240, 241, 242, 0.5);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 46px);
+  }
+}
+/* (v2) no visible straight edge: the left veil fades in and out on both sides */
+@media (min-width: 1025px) {
+  .network-wrap:has(.globe-z) .network-copy::before {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 72%, transparent 100%);
+  }
+}

@@ -556,14 +556,21 @@
       globe.height = size * dpr;
     }
 
+    // (17 Dec 2026) zoom: the sphere's radius and centre on the canvas (original: 0.44 of the canvas, centred)
+    var GZ = 1, gOffY = 0;
+    function gR() { return size * 0.44 * GZ; }
+    function gCy() { return size / 2 + gOffY * size; }
+
     function project(p) {
       var cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
       var x = p[0] * cy - p[2] * sy;
       var z = p[0] * sy + p[2] * cy;
       var y2 = p[1] * cx - z * sx;
       var z2 = p[1] * sx + z * cx;
-      var R = size * 0.44;
-      return { x: size / 2 + x * R, y: size / 2 - y2 * R, z: z2 };
+      // var R = size * 0.44;
+      // return { x: size / 2 + x * R, y: size / 2 - y2 * R, z: z2 };
+      var R = gR();
+      return { x: size / 2 + x * R, y: gCy() - y2 * R, z: z2 };
     }
 
     // A route between two points on the globe: follows the great circle,
@@ -579,7 +586,8 @@
     function onShow(p) {
       // in front of the sphere, or outside its outline on screen
       if (p.z >= 0) return true;
-      var dx = p.x - size / 2, dy = p.y - size / 2, R = size * 0.44;
+      // var dx = p.x - size / 2, dy = p.y - size / 2, R = size * 0.44;
+      var dx = p.x - size / 2, dy = p.y - gCy(), R = gR();
       return dx * dx + dy * dy > R * R;
     }
     function arc(a, b, t, strong) {
@@ -1461,13 +1469,312 @@
     });
     cycleDesks();
 
+    /* (17 Dec 2026) cleaner, corporate takes on the ORIGINAL globe, for comparison.
+       Same shaded sphere, dotted continents and red routes from KL, but tidier:
+       no ocean dot lattice, even land dots, fewer routes chosen so they fan out
+       evenly, no pulsing ripples. Pick one with ?globe=a, ?globe=b or ?globe=c;
+       without it the page shows the original globe. */
+    // var GV = (location.search.match(/[?&]globe=([abc])/) || [])[1];
+    // ?globe=z is the zoomed-in view (option C styling); &zoom=1 zooms option a, b or c
+    // var GV = (location.search.match(/[?&]globe=([abcz])/) || [])[1];
+    // (17 Dec 2026) the zoomed globe is now the default; ?globe=a/b/c shows the other options,
+    // ?globe=orig the original globe
+    var GVq = (location.search.match(/[?&]globe=(orig|[abcz])/) || [])[1];
+    var GV = GVq === "orig" ? undefined : (GVq || "z");
+    var GZOOM = GV === "z" || /[?&]zoom=1/.test(location.search);
+    if (GV === "z") GV = "c";
+    var GCFG = {
+      a: { routes: 10, routeCol: "195,32,48", routeA: 0.22, routeW: 0.9, land: "#5f6267", landR: 1.9, grid: false, nodeRing: false, inactiveDesk: "dash", lowArc: false },
+      b: { routes: 12, routeCol: "117,117,117", routeA: 0.30, routeW: 0.8, land: "#74777c", landR: 1.75, grid: true, nodeRing: false, inactiveDesk: "soft", lowArc: false },
+      c: { routes: 14, routeCol: "149,152,151", routeA: 0.42, routeW: 0.75, land: "#6b6e73", landR: 1.6, grid: false, nodeRing: true, inactiveDesk: "dash", lowArc: true }
+    }[GV];
+    function latLonOf(p) { return [Math.asin(p[1]), Math.atan2(-p[2], p[0])]; }
+    function angBetween(a, b) { return Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))); }
+    var VNODES = [];
+    if (GCFG) {
+      // one partner node per compass sector round KL, alternating near / far, so routes fan out evenly
+      var hl = latLonOf(HUB), sectors = GCFG.routes;
+      for (var sct = 0; sct < sectors; sct++) {
+        var want = sct % 2 ? 0.95 : 0.55, best = null, bestErr = 9;
+        for (var li = 0; li < LAND.length; li += 3) {
+          var cand2 = LAND[li], ll = latLonOf(cand2), d2 = angBetween(HUB, cand2);
+          if (d2 < 0.3 || d2 > 1.25) continue;
+          var dl = ll[1] - hl[1];
+          var brg = Math.atan2(Math.sin(dl) * Math.cos(ll[0]), Math.cos(hl[0]) * Math.sin(ll[0]) - Math.sin(hl[0]) * Math.cos(ll[0]) * Math.cos(dl));
+          var sec = Math.floor(((brg + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2) * sectors);
+          if (sec !== sct) continue;
+          var tooClose = Object.keys(DESKS).some(function (k) { return angBetween(DESKS[k].pos, cand2) < 0.18; });
+          if (tooClose) continue;
+          var err = Math.abs(d2 - want);
+          if (err < bestErr) { bestErr = err; best = cand2; }
+        }
+        if (best) VNODES.push(best);
+      }
+      globe.parentElement.classList.add("globe-v", "globe-v-" + GV);
+      if (GZOOM) {
+        // a much bigger sphere whose top edge curves across the top of the frame; it turns to hold
+        // the KL / India / China triangle in the middle, the rest of the world runs off and fades
+        // GZ = 2.1; gOffY = 0.5;  (v1: cropped and faded, dropped)
+        GZ = 0.78; gOffY = 0;   // the whole globe, large and behind the section; it zooms in on scroll (see frameV)
+        globe.parentElement.classList.add("globe-z");
+        var fv = [HUB[0] + DESKS.india.pos[0] + DESKS.china.pos[0], HUB[1] + DESKS.india.pos[1] + DESKS.china.pos[1], HUB[2] + DESKS.india.pos[2] + DESKS.china.pos[2]];
+        var fl = Math.hypot(fv[0], fv[1], fv[2]); fv = [fv[0] / fl, fv[1] / fl, fv[2] / fl];
+        var zFocusY = Math.atan2(fv[0], fv[2]);
+        var zz = fv[0] * Math.sin(zFocusY) + fv[2] * Math.cos(zFocusY);
+        var want = (gOffY) / (0.44 * GZ) * 0.92;   // how far above the sphere's centre the triangle sits
+        var M = Math.hypot(fv[1], zz), phi = Math.atan2(zz, fv[1]);
+        var rxA = Math.acos(Math.min(1, want / M)) - phi, rxB = -Math.acos(Math.min(1, want / M)) - phi;
+        var zFocusX = (fv[1] * Math.sin(rxA) + zz * Math.cos(rxA)) > 0 ? rxA : rxB;
+        Object.keys(DESKS).forEach(function (k) { DESKS[k].focusY = zFocusY; DESKS[k].focusX = zFocusX; });
+        rotY = zFocusY; rotX = targetX = zFocusX;
+      }
+    }
+    function vArc(a, b, style, t) {
+      var ang = angBetween(a, b);
+      if (ang < 0.01) return;
+      var h = GCFG.lowArc ? Math.min(0.09, 0.02 + ang * 0.05) : Math.min(0.14, 0.03 + ang * 0.08);
+      var pts = [];
+      for (var i = 0; i <= ARC_STEPS; i++) { var pr = project(arcPoint(a, b, ang, i / ARC_STEPS, h)); pr.v = onShow(pr); pts.push(pr); }
+      gctx.save();
+      gctx.lineCap = "round";
+      // (17 Dec 2026) thicker lines on the zoomed globe
+      if (style === "active") { gctx.lineWidth = GZOOM ? 3 : 2; gctx.strokeStyle = "#c32030"; }
+      else if (style === "dash") { gctx.lineWidth = GZOOM ? 1.8 : 1.2; gctx.strokeStyle = "rgba(117,117,117,0.55)"; gctx.setLineDash([3, 4]); }
+      else if (style === "soft") { gctx.lineWidth = 1.3; gctx.strokeStyle = "rgba(195,32,48,0.4)"; }
+      else { gctx.lineWidth = GCFG.routeW; gctx.strokeStyle = "rgba(" + GCFG.routeCol + "," + GCFG.routeA + ")"; }
+      gctx.beginPath();
+      var drawing = false;
+      for (var k = 0; k < pts.length; k++) {
+        var q = pts[k];
+        if (!q.v) { drawing = false; continue; }
+        if (drawing) gctx.lineTo(q.x, q.y); else { gctx.moveTo(q.x, q.y); drawing = true; }
+      }
+      gctx.stroke();
+      gctx.restore();
+      if (style === "active" && !reduceMotion) {
+        // one small dot travelling KL → desk
+        // var pp = project(arcPoint(a, b, ang, (t * 0.9) % 1, h));
+        var pp = project(arcPoint(a, b, ang, GZOOM ? (t * 0.6) % 1 : (t * 0.9) % 1, h));
+        if (onShow(pp)) { gctx.beginPath(); gctx.arc(pp.x, pp.y, GZOOM ? 3.6 : 3, 0, Math.PI * 2); gctx.fillStyle = "#c32030"; gctx.fill(); }
+      }
+    }
+    function vGrid() {
+      gctx.save();
+      gctx.strokeStyle = "rgba(117,120,126,0.13)";
+      gctx.lineWidth = 0.7;
+      function line(ptsFn) {
+        gctx.beginPath(); var on = false;
+        for (var s = 0; s <= 72; s++) { var q = project(ptsFn(s / 72)); if (q.z < 0) { on = false; continue; } if (on) gctx.lineTo(q.x, q.y); else { gctx.moveTo(q.x, q.y); on = true; } }
+        gctx.stroke();
+      }
+      for (var lat = -60; lat <= 60; lat += 30) line(function (u) { return fromLatLon(lat, u * 360 - 180); });
+      for (var lon = -180; lon < 180; lon += 30) line(function (u) { return fromLatLon(u * 180 - 90, lon); });
+      gctx.restore();
+    }
+    var zP = 0;
+    /* (17 Dec 2026) the zoomed globe's network: routes from KL to cities on every continent
+       (illustrative, not a list of member firms). Long routes rise high off the surface, so the
+       ones to Europe, Africa and the Americas arch out past the globe's edge, showing reach
+       beyond what faces you. Each route fades from Skrine red at KL to grey at the far end;
+       a few city-to-city links suggest the wider web; small lights travel outwards from KL. */
+/* (v2, replaced by the even fan below)
+    // (v2) fewer cities, spread round the compass so routes don't bunch towards Europe
+    var ZCITY = [[51.51,-0.13],[25.2,55.27],[-1.29,36.82],[-26.2,28.05],[40.71,-74.01],[37.77,-122.42],[-23.55,-46.63],
+      [35.68,139.69],[37.57,126.98],[22.32,114.17],[1.35,103.82],[-6.21,106.85],[14.6,120.98],[13.76,100.5],
+      [23.81,90.41],[6.93,79.86],[-33.87,151.21],[-36.85,174.76],[-31.95,115.86],[43.24,76.89]].map(function (c) { return fromLatLon(c[0], c[1]); });
+    var ZLINK = [[0,4],[0,1],[1,2],[2,3],[7,5],[9,7],[8,9],[16,17],[18,16],[12,9],[14,15],[19,0]];
+*/
+    // (v3) routes spaced evenly round KL: one per 20° of compass bearing, ending on land, with
+    // reach alternating short / middle / long so neither the near nor the far ring is crowded.
+    var ZCITY = [], ZLINK = [];
+    (function () {
+      var hl = latLonOf(HUB), SECT = 18, reach = [0.55, 1.05, 1.7];
+      for (var sc = 0; sc < SECT; sc++) {
+        var want = reach[sc % 3], best = null, bestErr = 9;
+        // first look near the middle of the sector; over open ocean, accept any land in the sector
+        for (var pass = 0; pass < 2 && !best; pass++)
+        for (var li = 0; li < LAND.length; li += 2) {
+          var c = LAND[li], d = angBetween(HUB, c);
+          if (d < 0.35 || d > 2.3) continue;
+          if (angBetween(DESKS.india.pos, c) < 0.3 || angBetween(DESKS.china.pos, c) < 0.3) continue;
+          var ll = latLonOf(c), dl = ll[1] - hl[1];
+          var brg = Math.atan2(Math.sin(dl) * Math.cos(ll[0]), Math.cos(hl[0]) * Math.sin(ll[0]) - Math.sin(hl[0]) * Math.cos(ll[0]) * Math.cos(dl));
+          var b = ((brg + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2) * SECT;
+          if (Math.abs(b - (sc + 0.5)) > (pass ? 0.5 : 0.35)) continue;   // keep to the middle of its sector, so gaps stay even
+          var err = Math.abs(d - want);
+          if (err < bestErr) { bestErr = err; best = c; }
+        }
+        if (best) ZCITY.push(best);
+      }
+      // a few faint city-to-city links between the outer ends, away from the desks
+      for (var i = 0; i < ZCITY.length; i += 3) {
+        var j = (i + 2) % ZCITY.length;
+        if (angBetween(HUB, ZCITY[i]) > 0.9 && angBetween(HUB, ZCITY[j]) > 0.9) ZLINK.push([i, j]);
+      }
+    })();
+    function zPath(a, b, h) {
+      var ang = angBetween(a, b), pts = [];
+      for (var i = 0; i <= 48; i++) { var pr = project(arcPoint(a, b, ang, i / 48, h)); pr.v = onShow(pr); pr.u = i / 48; pts.push(pr); }
+      return pts;
+    }
+    function zNetwork(t) {
+      gctx.save(); gctx.lineCap = "round";
+      // faint city-to-city links first
+      ZLINK.forEach(function (l) {
+        var a = ZCITY[l[0]], b = ZCITY[l[1]], ang = angBetween(a, b), pts = zPath(a, b, Math.min(0.3, 0.05 + ang * 0.12));
+        for (var i = 1; i < pts.length; i++) {
+          var p0 = pts[i - 1], p1 = pts[i]; if (!p0.v || !p1.v) continue;
+          gctx.strokeStyle = "rgba(117, 117, 117, " + (p1.z >= 0 ? 0.14 + p1.z * 0.16 : 0.12) + ")"; gctx.lineWidth = 1.3;
+          gctx.beginPath(); gctx.moveTo(p0.x, p0.y); gctx.lineTo(p1.x, p1.y); gctx.stroke();
+        }
+      });
+      // routes from KL: red at KL, easing to grey, nearer = stronger
+      ZCITY.forEach(function (c, idx) {
+        var ang = angBetween(HUB, c), h = Math.min(0.3, 0.05 + ang * 0.12), pts = zPath(HUB, c, h);
+        for (var i = 1; i < pts.length; i++) {
+          var p0 = pts[i - 1], p1 = pts[i]; if (!p0.v || !p1.v) continue;
+          var u = p1.u, depth = p1.z >= 0 ? 0.55 + p1.z * 0.45 : 0.45;
+          // red only for the first stretch out of KL, then a quiet grey
+          var m = Math.min(1, u / 0.22);
+          var r = Math.round(195 + (149 - 195) * m), g2 = Math.round(32 + (152 - 32) * m), b2 = Math.round(48 + (151 - 48) * m);
+          gctx.strokeStyle = "rgba(" + r + "," + g2 + "," + b2 + "," + ((0.5 - 0.22 * u) * depth) + ")";
+          // gctx.lineWidth = 1.1 - 0.45 * u;
+          gctx.lineWidth = 2 - 0.7 * u;
+          gctx.beginPath(); gctx.moveTo(p0.x, p0.y); gctx.lineTo(p1.x, p1.y); gctx.stroke();
+        }
+        // a light travelling out from KL, with a short tail
+        if (!reduceMotion && idx % 3 === 0) {   // lights on every third route only
+          // var u0 = (t * 0.32 + idx * 0.173) % 1;
+          // one steady rhythm: the lights leave KL together, in a wave, and a little faster
+          var u0 = (t * 0.6) % 1;   // (v3) a little faster again
+          for (var k = 0; k < 4; k++) {
+            var uk = u0 - k * 0.018; if (uk < 0) break;
+            var pp = project(arcPoint(HUB, c, ang, uk, h)); if (!onShow(pp)) continue;
+            gctx.beginPath(); gctx.arc(pp.x, pp.y, 3 - k * 0.5, 0, Math.PI * 2);
+            gctx.fillStyle = "rgba(195, 32, 48, " + (0.85 - k * 0.22) * (1 - uk * 0.5) + ")"; gctx.fill();
+          }
+        }
+        // the city: a small white node with a grey ring, only where it faces us
+        var e = project(c);
+        if (e.z > 0.05) {
+          gctx.beginPath(); gctx.arc(e.x, e.y, 6, 0, Math.PI * 2); gctx.fillStyle = "rgba(149, 152, 151, 0.14)"; gctx.fill();
+          gctx.beginPath(); gctx.arc(e.x, e.y, 2.6, 0, Math.PI * 2); gctx.fillStyle = "#fff"; gctx.fill();
+          gctx.lineWidth = 1.2; gctx.strokeStyle = "#959897"; gctx.stroke();
+        }
+      });
+      gctx.restore();
+    }
+    function frameV(time) {
+      requestAnimationFrame(frameV);
+      if (!visible || !size) return;
+      if (activeDesk && time - lastUserSpin > 4000) {
+        var goal = DESKS[activeDesk].focusY;
+        if (GZOOM) goal += 0.7 * (1 - zP);   // before the zoom, the globe is turned a little west; it turns to the triangle as you scroll
+        var diff = Math.atan2(Math.sin(goal - rotY), Math.cos(goal - rotY));
+        rotY += reduceMotion ? diff : diff * 0.045;
+        targetX = DESKS[activeDesk].focusX;
+      } else {
+        rotY -= (reduceMotion ? 0 : 0.0016) + dragV;
+      }
+      dragV *= 0.94;
+      rotX += (targetX - rotX) * 0.05;
+      if (GZOOM) {
+        // scroll-driven zoom: 0 as the section comes into view, 1 once the globe is mid-screen
+        var gr = globe.getBoundingClientRect(), vh = window.innerHeight || 800;
+        var want2 = Math.max(0, Math.min(1, (vh - (gr.top + gr.height * 0.5)) / (vh * 0.6)));
+        zP += reduceMotion ? (want2 - zP) : (want2 - zP) * 0.08;
+        GZ = 0.78 + 0.32 * zP;            // the sphere always stays inside the canvas, so its round edge shows
+      }
+
+      gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gctx.clearRect(0, 0, size, size);
+      // var R = size * 0.44;
+      var R = gR(), cy0 = gCy();
+
+      // the same lit sphere, with a softer shadow
+      // var g = gctx.createRadialGradient(size * 0.4, size * 0.36, size * 0.04, size / 2, size / 2, R * 1.02);
+      var g = gctx.createRadialGradient(size / 2 - R * 0.23, cy0 - R * 0.32, R * 0.09, size / 2, cy0, R * 1.02);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.6, "#f2f2f3");
+      g.addColorStop(1, "#d9dadd");
+      gctx.save();
+      gctx.shadowColor = GZOOM ? "rgba(29, 31, 35, 0.22)" : "rgba(29, 31, 35, 0.14)";
+      gctx.shadowBlur = size * (GZOOM ? 0.07 : 0.06);
+      gctx.shadowOffsetY = size * 0.025;
+      gctx.beginPath(); gctx.arc(size / 2, cy0, R, 0, Math.PI * 2); gctx.fillStyle = g; gctx.fill();
+      gctx.restore();
+      gctx.beginPath(); gctx.arc(size / 2, cy0, R, 0, Math.PI * 2);
+      gctx.strokeStyle = "rgba(117, 117, 117, 0.28)"; gctx.lineWidth = 1; gctx.stroke();
+      if (GZOOM) {
+        // (17 Dec 2026) a soft shadow round the inside of the edge, so the sphere turns away from you
+        var rim = gctx.createRadialGradient(size / 2, cy0, R * 0.78, size / 2, cy0, R);
+        rim.addColorStop(0, "rgba(40, 42, 48, 0)");
+        rim.addColorStop(0.75, "rgba(40, 42, 48, 0.06)");
+        rim.addColorStop(1, "rgba(40, 42, 48, 0.2)");
+        gctx.beginPath(); gctx.arc(size / 2, cy0, R, 0, Math.PI * 2); gctx.fillStyle = rim; gctx.fill();
+      }
+
+      if (GCFG.grid) vGrid();
+
+      // continents: one dot size, fading only towards the edge
+      gctx.fillStyle = GCFG.land;
+      for (var l = 0; l < LAND.length; l++) {
+        var q = project(LAND[l]);
+        if (q.z < 0.04) continue;
+        gctx.globalAlpha = Math.min(1, 0.25 + q.z * 0.9);
+        gctx.beginPath(); gctx.arc(q.x, q.y, GCFG.landR * (GZOOM ? GZ * 1.15 : 1), 0, Math.PI * 2); gctx.fill();
+      }
+      gctx.globalAlpha = 1;
+
+      var t = time / 2600;
+      // VNODES.forEach(function (nd) { vArc(HUB, nd, "net", t); });
+      if (GZOOM) zNetwork(t); else VNODES.forEach(function (nd) { vArc(HUB, nd, "net", t); });
+      Object.keys(DESKS).forEach(function (k) { if (k !== activeDesk) vArc(HUB, DESKS[k].pos, GCFG.inactiveDesk, t); });
+      if (activeDesk) vArc(HUB, DESKS[activeDesk].pos, "active", t);
+
+      // partner nodes: small and quiet
+      (GZOOM ? [] : VNODES).forEach(function (nd) {
+        var p = project(nd);
+        if (p.z < 0.05) return;
+        gctx.beginPath(); gctx.arc(p.x, p.y, GCFG.nodeRing ? 2.6 : 2.1, 0, Math.PI * 2);
+        if (GCFG.nodeRing) { gctx.fillStyle = "#fff"; gctx.fill(); gctx.lineWidth = 1.2; gctx.strokeStyle = "#959897"; gctx.stroke(); }
+        else { gctx.fillStyle = "#959897"; gctx.fill(); }
+      });
+
+      // desks: white ring markers, the active one red
+      Object.keys(DESKS).forEach(function (k) {
+        var d = DESKS[k], p = project(d.pos), on = k === activeDesk;
+        if (d.pin) {
+          d.pin.style.transform = "translate(" + p.x + "px," + p.y + "px)";
+          d.pin.style.opacity = p.z > 0.12 ? (on ? 1 : 0.8) : 0;
+          d.pin.classList.toggle("is-on", on);
+        }
+        if (p.z < 0) return;
+        gctx.beginPath(); gctx.arc(p.x, p.y, on ? 5 : 4, 0, Math.PI * 2);
+        gctx.fillStyle = on ? "#c32030" : "#fff"; gctx.fill();
+        gctx.lineWidth = 2; gctx.strokeStyle = on ? "#fff" : "#959897"; gctx.stroke();
+        if (on) { gctx.beginPath(); gctx.arc(p.x, p.y, 9, 0, Math.PI * 2); gctx.lineWidth = 1; gctx.strokeStyle = "rgba(195,32,48,0.35)"; gctx.stroke(); }
+      });
+
+      // Kuala Lumpur: a still red point with a white edge and a soft halo (no ripples)
+      var hp = project(HUB);
+      gctx.beginPath(); gctx.arc(hp.x, hp.y, 13, 0, Math.PI * 2); gctx.fillStyle = "rgba(195,32,48,0.1)"; gctx.fill();
+      gctx.beginPath(); gctx.arc(hp.x, hp.y, 6, 0, Math.PI * 2); gctx.fillStyle = "#c32030"; gctx.fill();
+      gctx.lineWidth = 2; gctx.strokeStyle = "#fff"; gctx.stroke();
+      if (pin) {
+        pin.style.transform = "translate(" + hp.x + "px," + hp.y + "px)";
+        pin.style.opacity = hp.z > 0.1 ? 1 : 0;
+      }
+    }
+
     resize();
     window.addEventListener("resize", resize);
     // requestAnimationFrame(frame);  (Dec 2026: the calmer frame2 below replaces it)
     // requestAnimationFrame(frame2);  (Dec 2026: frame5, the premium version, replaces it)
     // requestAnimationFrame(frame5);  (Dec 2026: frame6, the fuller network, replaces it)
     // requestAnimationFrame(frame6);  (Dec 2026: set aside for now, back to the original globe)
-    requestAnimationFrame(frame);
+    // requestAnimationFrame(frame);  (17 Dec 2026: the original stays the default; ?globe=a/b/c shows a cleaner option)
+    requestAnimationFrame(GCFG ? frameV : frame);
   }
 
   /* ---------- Awards: guilloché + foil ---------- */
