@@ -205,17 +205,40 @@
       fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
     }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function restart() { clearInterval(timer); if (many && !reduce) timer = setInterval(function () { go(qi + 1); }, 7000); }
+    // function restart() { clearInterval(timer); if (many && !reduce) timer = setInterval(function () { go(qi + 1); }, 7000); }
+    // (2.34.7) the timer can pause and carry on: "left" is what remains of the 7 seconds, "t0" when it last started
+    var left = 7000, t0 = 0, paused = false;
+    function tick(ms) {
+      clearTimeout(timer);
+      if (!many || reduce) return;
+      left = ms; t0 = Date.now();
+      timer = setTimeout(function () { go(qi + 1); tick(7000); }, ms);
+    }
+    function restart() { tick(7000); }
     prev.addEventListener("click", function () { go(qi - 1); restart(); });
     next.addEventListener("click", function () { go(qi + 1); restart(); });
-    hero.addEventListener("mouseenter", function () { clearInterval(timer); hero.classList.add("is-paused"); });
+    // hero.addEventListener("mouseenter", function () { clearInterval(timer); hero.classList.add("is-paused"); });
+    hero.addEventListener("mouseenter", function () {
+      if (paused) return;
+      paused = true;
+      clearTimeout(timer);
+      left = Math.max(0, left - (Date.now() - t0));   // what was still to run
+      hero.classList.add("is-paused");                // (CSS pauses the progress bar where it is)
+    });
     // hero.addEventListener("mouseleave", function () { hero.classList.remove("is-paused"); go(qi); restart(); });
     // (2.34.7) leaving the band no longer redraws the same quote (that replayed its fade-in: a flicker);
     // only the progress bar starts again, with the timer
+    // hero.addEventListener("mouseleave", function () {
+    //   hero.classList.remove("is-paused");
+    //   fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+    //   restart();
+    // });
+    // (2.34.7) leaving the band carries on from where it paused: the bar and the timer are not started again
     hero.addEventListener("mouseleave", function () {
+      if (!paused) return;
+      paused = false;
       hero.classList.remove("is-paused");
-      fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
-      restart();
+      if (many && !reduce) tick(left);
     });
     go(0);
     restart();
