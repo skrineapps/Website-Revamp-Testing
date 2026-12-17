@@ -133,6 +133,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.33.2' ); // 2.33.2: ordinary WordPress pages (e.g. Complianz's Cookie Policy) get their own layout instead of showing the home page
 // define( 'SKRINE_VERSION', '2.33.3' ); // 2.33.3: cookie banner: the bottom "Cookie Policy" link hidden (Manage services opens the same page)
 // define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
+// define( 'SKRINE_VERSION', '2.34.1' ); // 2.34.1: Recognition on practice area and sector pages in the Firm awards layout (one dark panel, the ranking large on the left, an index on the right, rolling every 2 seconds)
+// define( 'SKRINE_VERSION', '2.34.2' ); // 2.34.2: Legal Updates cards without the Alert tag; senior associate cards without the + icon
+// define( 'SKRINE_VERSION', '2.34.3' ); // 2.34.3: sectors band on saved Practice Areas pages; Sports & Social stories plain, justified, no paragraph gaps; smooth Our Work opening
+// define( 'SKRINE_VERSION', '2.34.4' ); // 2.34.4: Mergers and Acquisitions taken off the practice areas (saved page set to Draft; its address opens Corporate & Commercial)
+// define( 'SKRINE_VERSION', '2.34.5' ); // 2.34.5: Professional Liability and Indemnity taken off the practice areas and the Areas of Dispute list (Draft; its address opens Dispute Resolution)
+// define( 'SKRINE_VERSION', '2.34.6' ); // 2.34.6: Restructuring and Insolvency with an advisory page and its Disputes side (new write-up; saved page updated once); Overview lines starting with "•" show as a list
 define( 'SKRINE_VERSION', '2.34.7' ); // 2.34.7: Partners' write-ups, second batch for items (1)–(13): quotes and matters from the quotes document, disputes pages share quotes and rankings, Construction & Engineering Disputes and Projects, Infrastructure & Energy as new pages, Corporate / Mergers & Acquisitions as one page, Constitutional, Professional Liability and Corporate & Shareholder Disputes under Dispute Resolution only, old addresses redirected; no flicker when the mouse leaves the quotes
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR

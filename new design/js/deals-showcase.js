@@ -15,12 +15,16 @@
   // otherwise it is matched here by a name in its headline.
   var TAGS = {
     "Denmark": [["practice", "fraud-and-asset-recovery", "Fraud and Asset Recovery"], ["disputes", "tax-and-revenue-disputes", "Tax and Revenue Disputes"]],
-    "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"]],
+    // "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "corporate-and-commercial", "Corporate & Commercial"]],
     "AME Elite": [["practice", "real-estate", "Real Estate"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "industrials-and-manufacturing", "Industrials and Manufacturing"]],
     "AirTrunk": [["practice", "banking-and-finance", "Banking and Finance"], ["sector", "data-centres-and-digital-infrastructure", "Data Centres and Digital Infrastructure"]],
-    "Thermo Fisher": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],
-    "SiTime": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],
-    "Carlsberg": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]
+    // "Thermo Fisher": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "Thermo Fisher": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],
+    // "SiTime": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "SiTime": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],
+    // "Carlsberg": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]   (Dec 2026: Mergers and Acquisitions page removed)
+    "Carlsberg": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]
   };
   // pages sit next to this script's folder (new design/), wherever the home page is
   var me = document.currentScript && document.currentScript.src;

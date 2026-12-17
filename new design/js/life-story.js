@@ -49,6 +49,8 @@
 
   /* ---------- header ---------- */
   var SEC = SECTIONS[D.section] || { label: "Life at Skrine", page: "careers.html#life" };
+  // (Dec 2026) the section as a page class, so a section's stories can be styled on their own (css/article.css)
+  if (D.section) document.body.classList.add("ls-" + D.section);
   var crumb = document.getElementById("lsCrumbSection");
   crumb.textContent = SEC.label;
   crumb.href = SEC.page;

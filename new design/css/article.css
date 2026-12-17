@@ -539,3 +539,9 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ls-back:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .ls-back i { transition: transform 0.3s var(--ease); }
 .ls-back:hover i { transform: translateX(-4px); }
+
+/* (Dec 2026) Sports & Social stories: plain body text all the way down (no large first paragraph),
+   justified, and no gap between paragraphs, so each Enter starts a new line straight under the last */
+.ls-socials .ar-body > p:first-child { font: inherit; color: inherit; }
+.ls-socials .ar-body p { margin: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+@media (max-width: 560px) { .ls-socials .ar-body p { text-align: justify; } }

@@ -1151,3 +1151,68 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .pa-rel.is-closing .pa-rel-icon { transform: none; background: var(--red-soft); color: var(--red); }
 .pa-rel.is-closing .pa-rel-name { color: var(--ink); }
 .pa-rel.is-closing .pa-rel-num { color: var(--grey-300); }
+
+/* (17 Dec 2026) Recognition in the layout of the home page's Firm awards, in the dark cards' colours:
+   one charcoal panel with the red edge and red glow; the ranking on show large on the left (directory,
+   practice area, then the result and year), the index of rankings on the right (js: recognitionSection) */
+.cv2-rr {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px); align-items: center;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  padding: clamp(30px, 3.6vw, 52px) clamp(28px, 3.6vw, 52px) clamp(30px, 3.6vw, 52px) calc(clamp(28px, 3.6vw, 52px) + 6px);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #2b2c31 0%, #1c1d21 60%, #16171a 100%);
+  color: #fff;
+  box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.6);
+}
+.cv2-rr::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+.cv2-rr .cv2-rk-glow { right: auto; left: 40%; top: -120px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(195, 32, 48, 0.4), transparent 70%); }
+.cv2-rr.is-single { grid-template-columns: 1fr; }
+
+.cv2-rr-stage { display: grid; perspective: 900px; }
+.cv2-rr-item {
+  grid-area: 1 / 1; margin: 0; align-self: center;
+  display: flex; flex-direction: column; gap: 14px;
+  transform-origin: 50% 50% -60px; opacity: 0; transform: rotateX(-70deg) translateY(30px);
+  transition: opacity 0.55s var(--ease), transform 0.8s var(--ease);
+  backface-visibility: hidden; pointer-events: none;
+}
+.cv2-rr-item.is-current { opacity: 1; transform: none; pointer-events: auto; }
+.cv2-rr-item.is-gone { opacity: 0; transform: rotateX(70deg) translateY(-30px); }
+/* the wording, in the same order as before: 1) the directory, large; 2) the practice area; 3) the result and year */
+.cv2-rr-dir {
+  font: 900 clamp(30px, 3.4vw, 50px)/1.1 var(--font-display); letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #d6d3d4 0%, #ffffff 40%, #ecedec 60%, #c4c1c2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cv2-rr-area { font: 600 clamp(16px, 1.3vw, 18px)/1.45 var(--font-body); color: rgba(255, 255, 255, 0.82); }
+.cv2-rr-foot { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); max-width: 420px; }
+.cv2-rr-result { font: 700 11.5px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.cv2-rr-year { font: 700 11.5px/1 var(--font-body); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.5); }
+
+.cv2-rr-label { margin: 0 0 10px; font: 700 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.cv2-rr-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.cv2-rr-index button {
+  display: flex; align-items: baseline; gap: 14px; width: 100%;
+  padding: 12px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: none; text-align: left; cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s, padding 0.3s var(--ease);
+}
+.cv2-rr-index button:hover { color: rgba(255, 255, 255, 0.85); }
+.cv2-rr-index button[aria-selected="true"] { color: #fff; padding-left: 10px; box-shadow: inset 2px 0 0 var(--red); }
+.cv2-rr-index button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.cv2-rr-yr { flex: 0 0 64px; font: 700 10.5px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.cv2-rr-src { font: 700 15px/1.3 var(--font-display); }
+@media (max-width: 900px) { .cv2-rr { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cv2-rr-item { transition: none; } }
+
+/* (Dec 2026) Our Work rows open without lag: the sliding text is laid out once and only its
+   clipped height changes each frame (js/capabilities-v2.js slideRow) */
+.pa-rel.is-sliding .pa-rel-body { contain: layout paint; }
+.pa-rel.is-animating .pa-rel-body { will-change: height, opacity; }
+
+/* (Dec 2026) a bullet list inside a page's Overview (Overview lines starting with "•"), sized like its paragraphs */
+.pa-overview .pa-overview-list { margin: 12px 0 16px; padding-left: 20px; font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); }
+.pa-overview .pa-overview-list li + li { margin-top: 2px; }
