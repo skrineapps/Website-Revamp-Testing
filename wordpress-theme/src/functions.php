@@ -154,7 +154,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.37.0' ); // 2.37.0: Alerts and Publications in wp-admin: "Archive" / "Restore from the Archive" under each title and as bulk actions (as Life at Skrine), and "Archived" beside archived titles (inc/archive.php)
 // define( 'SKRINE_VERSION', '2.37.1' ); // 2.37.1: the "Archive" label above the Alerts months list also gone where the page's wording was saved in WordPress before (css/insights.css; inc/setup.php takes it out of the saved wording once)
 // define( 'SKRINE_VERSION', '2.37.2' ); // Alerts page: Older alerts in the Archive button under the months list (above the list on phones)
-define( 'SKRINE_VERSION', '2.37.3' ); // 2.37.3: Partners' write-ups, third batch: disputes pages of (14) Intellectual Property onwards and of the sectors share their Recognition; quotes per the documents (IP, Oil, Gas & Energy, TMT take the practice area's; Aviation disputes: general quotes removed)
+// define( 'SKRINE_VERSION', '2.37.3' ); // China / India Desk: hero photo kept inside the hero on wide screens; China Desk language pill 中文 first
+define( 'SKRINE_VERSION', '2.37.4' ); // 2.37.4: Partners' write-ups, third batch: disputes pages of (14) Intellectual Property onwards and of the sectors share their Recognition; quotes per the documents (IP, Oil, Gas & Energy, TMT take the practice area's; Aviation disputes: general quotes removed)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -209,7 +210,7 @@ require get_template_directory() . '/inc/subscribers.php';      // after mail-se
 require get_template_directory() . '/inc/importer.php';
 require get_template_directory() . '/inc/partner-writeups.php'; // Skrine → Partners' write-ups: the Dec 2026 write-ups in one click, with Put back (2.33.0; after importer.php)
 require get_template_directory() . '/inc/partner-writeups-2.php'; // its second batch: corrections for items (1)–(13), new and removed pages, old addresses (2.34.7; after partner-writeups.php)
-require get_template_directory() . '/inc/partner-writeups-3.php'; // its third batch: disputes pages of (14) onwards and the sectors share Recognition, quotes per the documents (2.37.3; after partner-writeups-2.php)
+require get_template_directory() . '/inc/partner-writeups-3.php'; // its third batch: disputes pages of (14) onwards and the sectors share Recognition, quotes per the documents (2.37.4; after partner-writeups-2.php)
 require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
 require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
 require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)

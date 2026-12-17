@@ -1,6 +1,6 @@
 <?php
 /**
- * Skrine → Partners' write-ups, third batch (2.37.3)
+ * Skrine → Partners' write-ups, third batch (2.37.4)
  *
  * The disputes pages of (14) Intellectual Property onwards and of the sectors, made to work the same way as
  * items (1)–(13): a disputes page shares its practice area's / sector's rankings (Recognition), and its quotes

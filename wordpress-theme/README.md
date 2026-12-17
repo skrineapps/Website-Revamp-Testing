@@ -544,7 +544,7 @@ What the batch does:
 
 Also: the quotes band no longer flickers when the mouse leaves it. The data is `src/seed/partner-writeups-2.json`.
 
-## Partners' write-ups, third batch: disputes pages from (14) onwards and sectors (2.37.3)
+## Partners' write-ups, third batch: disputes pages from (14) onwards and sectors (2.37.4)
 
 Skrine → Partners' write-ups → **Third batch** (under the second). It makes the disputes pages of (14) Intellectual
 Property onwards and of the sectors work the same way as items (1) to (13):

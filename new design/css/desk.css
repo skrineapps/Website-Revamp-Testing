@@ -287,3 +287,17 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   html .dk-page .pf-nav { clip-path: none; box-shadow: none; background: transparent; }
   .dk-jump-menu { z-index: 30; }
 }
+
+/* (Dec 2026) wide screens: "height: auto" let the photo take its natural height, so at 1920px+
+   it ran past the hero and sat under the section tabs and the overview text. Size it to the hero
+   (from the top of the page to the hero's bottom) so the fade ends it inside the hero. */
+.dk-hero-img { height: calc(100% + var(--header-h) + clamp(40px, 5vw, 72px)); }
+/* wide screens: the text column reaches about half the width, so keep the wash strong up to there */
+@media (min-width: 1500px) {
+  .dk-hero::before {
+    background:
+      linear-gradient(90deg, rgba(251, 251, 251, 0.97) 0%, rgba(251, 251, 251, 0.92) 40%, rgba(251, 251, 251, 0.78) 50%, rgba(251, 251, 251, 0) 70%),
+      linear-gradient(to bottom, rgba(251, 251, 251, 0) 60%, #fbfbfb 100%);
+  }
+  /* the themed version is in themes.css, which loads after this file */
+}
