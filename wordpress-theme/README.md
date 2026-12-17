@@ -581,6 +581,7 @@ It follows the Dispute Resolution list (Practice Areas → Dispute Resolution �
   - the import also looks in the Bin (`inc/importer.php`, `skrine_seeded_post`), so **anything you move to the Bin stays deleted**;
   - once, when 2.37.6 is uploaded, the copy that came back goes to the Bin (`inc/setup.php`). Its old address still opens Construction and Engineering Disputes.
 - **Consumer Products and Industrials & Manufacturing.** The document gives one contact list for each (not split into Advisory and Disputes), so the Disputes box shows the same people. Consumer Products' disputes page also gets the sector's Benchmark quote. These are in the **third batch** (Skrine → Partners' write-ups): the button offers **Apply the third batch (2)**; Put back still undoes the whole batch.
+- (2.37.9) When a sector's Disputes Key Contacts are the same people as its own Key Contacts (as here), the sector page shows **one** Key Contacts box beside the Overview, as on Fintech, and Our Work's Advisory and Disputes boxes no longer repeat them (`js/capabilities-v2.js`). Different people on the Disputes side keep the two boxes.
 - From the quotes document: Dispute Resolution lists Aviation and Maritime and Shipping, not Automotive, Industrials & Manufacturing or Consumer Products (those show their disputes work on the sector page only).
 
 ## Sector Our Work: numbered rows (2.34.13)

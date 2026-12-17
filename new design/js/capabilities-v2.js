@@ -683,7 +683,9 @@
     // side.appendChild(el("p", "cv2-split-kind", otherLabel));
     if (theirs.length) side.appendChild(groupsSection(theirs, otherLabel));
     else side.appendChild(el("h3", "pa-section-title cv2-split-head", otherLabel));
-    if (people.length) side.appendChild(teamBlock(other));
+    // if (people.length) side.appendChild(teamBlock(other));
+    // opts.otherTeam false: the other side's Key Contacts are already shown (the same people, beside the overview)
+    if (people.length && opts.otherTeam !== false) side.appendChild(teamBlock(other));
     var go = el("a", "cv2-split-go", (opts.goText || "Visit " + other.title) + " ");
     go.href = otherHref;
     go.appendChild(icon("fa-solid fa-arrow-right"));
@@ -2139,16 +2141,22 @@
       // to Dispute Resolution). Otherwise the sector layout as before.
       var SX = S.disputes ? D.disputes[S.disputes]
         : (S.disputesContacts && S.disputesContacts.length ? { slug: "", title: S.title + " Disputes", groups: [], contacts: S.disputesContacts } : null);
+      // (Dec 2026) the same people on both sides (Consumer Products, Industrials & Manufacturing: one contact list
+      // in the document): one Key Contacts box beside the overview, as on a sector without a disputes side,
+      // and neither box in Our Work repeats them
+      var sameTeam = !!(SX && S.contacts.length && (SX.contacts || []).length === S.contacts.length &&
+        SX.contacts.every(function (n) { var a = person(n).name; return S.contacts.some(function (m) { return person(m).name === a; }); }));
       if (SX) {
         // body(sdetail, S, [S.disputes ? disputesLink(D.disputes[S.disputes]) : null]);   (red Disputes card)
-        body(sdetail, S, [], null, true);
+        // body(sdetail, S, [], null, true);
+        body(sdetail, S, [], null, !sameTeam);
         // addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
         //   { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
         // (2.37.7) a sector whose disputes page is listed under Dispute Resolution (Aviation, Maritime and
         // Shipping) opens that page; the others (no page of their own there) open Dispute Resolution
         var ownDR = S.disputes && SX.slug && DR_LABEL.hasOwnProperty(S.disputes);
         addWork(sdetail, S, "Advisory", SX, "Disputes", ownDR ? disputesPageUrl(S.disputes) : areaUrl("dispute-resolution"),
-          { ownContacts: true, goText: ownDR ? "Explore our " + SX.title + " practice" : "Explore our Dispute Resolution practice" });
+          { ownContacts: !sameTeam, otherTeam: !sameTeam, goText: ownDR ? "Explore our " + SX.title + " practice" : "Explore our Dispute Resolution practice" });
       } else {
         body(sdetail, S, []);
         if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));

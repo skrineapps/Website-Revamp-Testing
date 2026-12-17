@@ -1638,37 +1638,64 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "sectors/aviation",
    "disputes": "aviation-disputes"
   },
+  // (Dec 2026) synced with the partners' write-ups (as in WordPress): overview, work points, the one contact
+  // list, and a Disputes side with the same people (the page shows one Key Contacts box beside the overview)
+  //   {
+  //    "slug": "consumer-products",
+  //    "title": "Consumer Products",
+  //    "intro": [
+  //     "We advise manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
+  //     "Our work covers regulatory compliance, claims and recalls, drawing on our regulatory compliance, intellectual property and dispute resolution practices."
+  //    ],
+  //    "groups": [
+  //     {
+  //      "title": "Advertising, Consumer Protection and Product Compliance",
+  //      "items": [
+  //       "Review of advertising and promotional materials.",
+  //       "Compliance with consumer protection and product safety requirements, including labelling and product liability."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Consumer Claims and Tribunal Proceedings",
+  //      "items": [
+  //       "Representation of suppliers and manufacturers in consumer claims, including before the Tribunal for Consumer Claims."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Product Defect Claims",
+  //      "items": [
+  //       "Claims arising from the sale or supply of allegedly defective goods."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Product Recalls",
+  //      "items": [
+  //       "Planning and managing product recalls, and dealings with regulators."
+  //      ]
+  //     }
+  //    ],
+  //    "contacts": [
+  //     "Kuek Pei Yee",
+  //     "Melissa Long",
+  //     "Alyshea Low Khye Lyn"
+  //    ],
+  //    "img": "sectors/consumer-products"
+  //   }
   {
    "slug": "consumer-products",
    "title": "Consumer Products",
    "intro": [
-    "We advise manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
-    "Our work covers regulatory compliance, claims and recalls, drawing on our regulatory compliance, intellectual property and dispute resolution practices."
+    "We advise and represent manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
+    "Our work covers advertising and product compliance, consumer claims, product defects and recalls, drawing on our intellectual property and dispute resolution practices."
    ],
    "groups": [
     {
-     "title": "Advertising, Consumer Protection and Product Compliance",
+     "title": "",
      "items": [
-      "Review of advertising and promotional materials.",
-      "Compliance with consumer protection and product safety requirements, including labelling and product liability."
-     ]
-    },
-    {
-     "title": "Consumer Claims and Tribunal Proceedings",
-     "items": [
-      "Representation of suppliers and manufacturers in consumer claims, including before the Tribunal for Consumer Claims."
-     ]
-    },
-    {
-     "title": "Product Defect Claims",
-     "items": [
-      "Claims arising from the sale or supply of allegedly defective goods."
-     ]
-    },
-    {
-     "title": "Product Recalls",
-     "items": [
-      "Planning and managing product recalls, and dealings with regulators."
+      "Reviewing advertising, promotions and marketing claims, including online and influencer campaigns.",
+      "Consumer protection compliance, including e-commerce, pricing, warranties and terms of sale.",
+      "Product safety, labelling and standards requirements for market entry.",
+      "Product recalls, including planning, deciding when to notify, engaging with regulators and managing the recall itself."
      ]
     }
    ],
@@ -1677,7 +1704,8 @@ window.SKRINE_CAPABILITIES_V2 = {
     "Melissa Long",
     "Alyshea Low Khye Lyn"
    ],
-   "img": "sectors/consumer-products"
+   "img": "sectors/consumer-products",
+   "disputes": "consumer-products-disputes"
   },
   {
    "slug": "data-centres-and-digital-infrastructure",
@@ -1806,34 +1834,64 @@ window.SKRINE_CAPABILITIES_V2 = {
    ],
    "img": "sectors/hospitality-and-tourism"
   },
+  // (Dec 2026) synced with the partners' write-ups (as in WordPress): overview, work points, the one contact
+  // list, and a Disputes side with the same people (the page shows one Key Contacts box beside the overview)
+  //   {
+  //    "slug": "industrials-and-manufacturing",
+  //    "title": "Industrials and Manufacturing",
+  //    "intro": [
+  //     "We advise manufacturers and industrial businesses on investment, operations, regulation and disputes in Malaysia, including in the high technology semiconductor and electronics industry.",
+  //     "Our lawyers draw on our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices."
+  //    ],
+  //    "groups": [
+  //     {
+  //      "title": "",
+  //      "items": [
+  //       "Investments, acquisitions and joint ventures, including manufacturing licences and incentives.",
+  //       "Supply, distribution and technology licensing arrangements.",
+  //       "Customs, trade remedies and export controls.",
+  //       "Patent and trade secret protection.",
+  //       "Supply chain and rules of origin issues.",
+  //       "Environmental and occupational safety and health compliance.",
+  //       "Employment and industrial relations, and commercial disputes."
+  //      ]
+  //     }
+  //    ],
+  //    "contacts": [
+  //     "To' Puan Janet Looi",
+  //     "Lim Koon Huan",
+  //     "Sheba Gumis",
+  //     "Manshan Singh"
+  //    ],
+  //    "img": "sectors/industrial-and-manufacturing"
+  //   }
   {
    "slug": "industrials-and-manufacturing",
    "title": "Industrials and Manufacturing",
    "intro": [
-    "We advise manufacturers and industrial businesses on investment, operations, regulation and disputes in Malaysia, including in the high technology semiconductor and electronics industry.",
-    "Our lawyers draw on our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices."
+    "We advise and represent manufacturers and industrial businesses in Malaysia on investment, operations, regulation and disputes, including companies in the semiconductor and electronics sector.",
+    "Our team brings together lawyers from our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices. Clients get one joined-up team, from their first investment through to day-to-day operations and any disputes that arise."
    ],
    "groups": [
     {
      "title": "",
      "items": [
-      "Investments, acquisitions and joint ventures, including manufacturing licences and incentives.",
+      "Investments, acquisitions and joint ventures, including manufacturing licences and investment incentives.",
       "Supply, distribution and technology licensing arrangements.",
-      "Customs, trade remedies and export controls.",
-      "Patent and trade secret protection.",
-      "Supply chain and rules of origin issues.",
-      "Environmental and occupational safety and health compliance.",
-      "Employment and industrial relations, and commercial disputes."
+      "Customs, export controls, supply chain and rules of origin matters.",
+      "Protection of patents and trade secrets.",
+      "Compliance with environmental and occupational safety and health requirements.",
+      "Employment and industrial relations."
      ]
     }
    ],
    "contacts": [
     "To' Puan Janet Looi",
     "Lim Koon Huan",
-    "Sheba Gumis",
-    "Manshan Singh"
+    "Charmayne Ong Poh Yin"
    ],
-   "img": "sectors/industrial-and-manufacturing"
+   "img": "sectors/industrial-and-manufacturing",
+   "disputes": "industrials-and-manufacturing-disputes"
   },
   {
    "slug": "life-sciences-healthcare-biotechnology-and-pharmaceuticals",
@@ -2576,6 +2634,57 @@ window.SKRINE_CAPABILITIES_V2 = {
    "matters": [
     "Acted for a European financial institution and a bunker supplier in enforcing a London-seated maritime arbitration award, resulting in a Federal Court decision on the routes for enforcing foreign awards."
    ]
+  },
+  // (Dec 2026) the sector's Disputes side (partners' write-ups); not listed under Dispute Resolution
+  "consumer-products-disputes": {
+   "slug": "consumer-products-disputes",
+   "title": "Consumer Products Disputes",
+   "intro": [],
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      "Defending manufacturers, suppliers and retailers against product liability and defect claims under the Consumer Protection Act 1999 and the Sale of Goods Act 1957.",
+      "Representing clients before the Tribunal for Consumer Claims and in related enforcement and appeal proceedings.",
+      "Claims between parties in the supply chain over defective goods, indemnities and contribution.",
+      "Disputes over advertising and product claims brought by competitors or regulators."
+     ]
+    }
+   ],
+   "contacts": [
+    "Kuek Pei Yee",
+    "Melissa Long",
+    "Alyshea Low Khye Lyn"
+   ],
+   "img": "sectors/consumer-products",
+   "parent": "consumer-products",
+   "parentType": "sector"
+  },
+  // (Dec 2026) the sector's Disputes side (partners' write-ups); not listed under Dispute Resolution
+  "industrials-and-manufacturing-disputes": {
+   "slug": "industrials-and-manufacturing-disputes",
+   "title": "Industrials and Manufacturing Disputes",
+   "intro": [],
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      "Commercial disputes and arbitration, including supply chain and joint venture disputes.",
+      "Patent and trade secret litigation and enforcement.",
+      "Trade remedy investigations, including anti-dumping and safeguard proceedings.",
+      "Customs and regulatory investigations and appeals.",
+      "Industrial Court proceedings and employment disputes."
+     ]
+    }
+   ],
+   "contacts": [
+    "To' Puan Janet Looi",
+    "Lim Koon Huan",
+    "Charmayne Ong Poh Yin"
+   ],
+   "img": "sectors/industrial-and-manufacturing",
+   "parent": "industrials-and-manufacturing",
+   "parentType": "sector"
   }
  },
  "drList": [
