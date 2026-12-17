@@ -1238,3 +1238,40 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
    out of it), so it fades out naturally instead of ending in a straight edge */
 .cv2-mt.is-open { box-shadow: 0 1px 0 var(--grey-300), 0 14px 28px -16px rgba(0, 0, 0, 0.28), 0 4px 10px -6px rgba(0, 0, 0, 0.12); }
 .cv2-car-track.has-open { padding-bottom: 44px; margin-bottom: -24px; }
+
+/* ---------- (2.34.13) sector pages: Our Work points without headings as numbered rows ----------
+   A sector whose Our Work has no "## " headings showed plain bullet points. Each point is now a row with a
+   large number (01, 02 ...) and a thin line between rows; the wording is unchanged. Headed groups keep
+   their expandable rows. Grey box: red numbers; red Disputes box: white numbers and lines. */
+#sectorDetailV2 .cv2-points { list-style: none; padding-left: 0; counter-reset: cv2pt; }
+#sectorDetailV2 .cv2-points li {
+  counter-increment: cv2pt;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 4px;
+  border-top: 1px solid #d3d1d2;
+  border-radius: 6px;
+  text-align: left;
+  transition: transform 0.25s ease;
+}
+#sectorDetailV2 .cv2-points li:first-child { border-top: 0; }
+#sectorDetailV2 .cv2-points li::marker { content: ""; }
+#sectorDetailV2 .cv2-points li::before {
+  content: counter(cv2pt, decimal-leading-zero);
+  position: static; width: auto; height: auto; margin: 0; border-radius: 0;
+  background: none !important;
+  font: 700 22px/1 var(--font-display);
+  color: var(--red);
+}
+#sectorDetailV2 .cv2-points li:hover { transform: translateX(6px); }
+#sectorDetailV2 .cv2-split-side .cv2-points li + li { margin-top: 0; }
+#sectorDetailV2 .cv2-split-side .cv2-points li { border-top-color: rgba(255, 255, 255, 0.25); }
+#sectorDetailV2 .cv2-split-side .cv2-points li:first-child { border-top: 0; }
+#sectorDetailV2 .cv2-split-side .cv2-points li::before { color: #fff; opacity: 0.85; }
+@media (max-width: 600px) {
+  #sectorDetailV2 .cv2-points li { grid-template-columns: 40px minmax(0, 1fr); padding: 14px 2px; }
+  #sectorDetailV2 .cv2-points li::before { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { #sectorDetailV2 .cv2-points li { transition: none; } #sectorDetailV2 .cv2-points li:hover { transform: none; } }

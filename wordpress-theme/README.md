@@ -544,6 +544,14 @@ What the batch does:
 
 Also: the quotes band no longer flickers when the mouse leaves it. The data is `src/seed/partner-writeups-2.json`.
 
+## Sector Our Work: numbered rows (2.34.13)
+
+On a sector page with a Disputes side, Our Work has an Advisory box and a red Disputes box. Points typed without
+`## ` headings used to show as plain bullet points. They now show as numbered rows: a large number (01, 02 …) and a
+thin line between rows (red numbers in the grey box, white in the red one). The wording is not changed. Points under
+`## ` headings keep the expandable rows, as on the practice area pages. Sectors without a Disputes side keep their
+own layout. The styles are at the end of `new design/css/capabilities-v2.css`.
+
 ## Quotes band carries on after a pause (2.34.10)
 
 Pointing at the quotes band pauses it (the quote stays, the red bar stops). Moving the mouse off now carries on from
