@@ -1212,3 +1212,7 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
    clipped height changes each frame (js/capabilities-v2.js slideRow) */
 .pa-rel.is-sliding .pa-rel-body { contain: layout paint; }
 .pa-rel.is-animating .pa-rel-body { will-change: height, opacity; }
+
+/* (Dec 2026) a bullet list inside a page's Overview (Overview lines starting with "•"), sized like its paragraphs */
+.pa-overview .pa-overview-list { margin: 12px 0 16px; padding-left: 20px; font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); }
+.pa-overview .pa-overview-list li + li { margin-top: 2px; }

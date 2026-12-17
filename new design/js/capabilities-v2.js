@@ -712,7 +712,20 @@
     var ov = el("section", "pa-overview reveal");
     if (page.intro.length) {
       ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));
-      page.intro.forEach(function (p) { ov.appendChild(el("p", "pa-overview-text", p)); });
+      // page.intro.forEach(function (p) { ov.appendChild(el("p", "pa-overview-text", p)); });
+      // (Dec 2026) a line starting with "•" (or "- ") is a bullet; bullets in a row make one list
+      // (wp-admin: Overview, one paragraph per line)
+      var ovList = null;
+      page.intro.forEach(function (p) {
+        var b = /^\s*(?:[•·▪●◦]|-)\s+/.exec(p);
+        if (b) {
+          if (!ovList) ovList = ov.appendChild(el("ul", "pa-rel-points pa-overview-list"));
+          ovList.appendChild(el("li", null, p.slice(b[0].length)));
+        } else {
+          ovList = null;
+          ov.appendChild(el("p", "pa-overview-text", p));
+        }
+      });
     } else if (page.introNote) {
       // no write-up yet: a small note in its place (data: "introNote" in js/practice-data-v2.js)
       ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));

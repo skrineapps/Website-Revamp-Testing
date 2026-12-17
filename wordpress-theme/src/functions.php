@@ -136,7 +136,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.34.1' ); // 2.34.1: Recognition on practice area and sector pages in the Firm awards layout (one dark panel, the ranking large on the left, an index on the right, rolling every 2 seconds)
 // define( 'SKRINE_VERSION', '2.34.2' ); // 2.34.2: Legal Updates cards without the Alert tag; senior associate cards without the + icon
 // define( 'SKRINE_VERSION', '2.34.3' ); // 2.34.3: sectors band on saved Practice Areas pages; Sports & Social stories plain, justified, no paragraph gaps; smooth Our Work opening
-define( 'SKRINE_VERSION', '2.34.4' ); // 2.34.4: Mergers and Acquisitions taken off the practice areas (saved page set to Draft; its address opens Corporate & Commercial)
+// define( 'SKRINE_VERSION', '2.34.4' ); // 2.34.4: Mergers and Acquisitions taken off the practice areas (saved page set to Draft; its address opens Corporate & Commercial)
+// define( 'SKRINE_VERSION', '2.34.5' ); // 2.34.5: Professional Liability and Indemnity taken off the practice areas and the Areas of Dispute list (Draft; its address opens Dispute Resolution)
+define( 'SKRINE_VERSION', '2.34.6' ); // 2.34.6: Restructuring and Insolvency with an advisory page and its Disputes side (new write-up; saved page updated once); Overview lines starting with "•" show as a list
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

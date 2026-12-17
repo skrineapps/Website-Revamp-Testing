@@ -664,21 +664,51 @@ function skrine_practice_kinds() {
 	return $kinds;
 }
 
-/* ---------- 2.34.4: Mergers and Acquisitions is no longer a practice area page ----------
-   Its address (old links, bookmarks, search results) opens Corporate & Commercial instead of
-   "Practice area not found". If the page is published again in wp-admin, this steps aside. */
+// (2.34.5: replaced by the list version below)
+// /* ---------- 2.34.4: Mergers and Acquisitions is no longer a practice area page ----------
+//    Its address (old links, bookmarks, search results) opens Corporate & Commercial instead of
+//    "Practice area not found". If the page is published again in wp-admin, this steps aside. */
+// add_action( 'template_redirect', function () {
+// 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+// 	$area = isset( $_GET['area'] ) ? sanitize_title( wp_unslash( $_GET['area'] ) ) : '';
+// 	$hit  = $path === 'practice-areas/mergers-and-acquisitions'
+// 		|| ( $area === 'mergers-and-acquisitions' && preg_match( '#(^|/)practice-area(-v2)?(\.html)?$#', $path ) );
+// 	if ( ! $hit ) {
+// 		return;
+// 	}
+// 	$live = get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'mergers-and-acquisitions', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+// 	if ( $live ) {
+// 		return;
+// 	}
+// 	wp_safe_redirect( home_url( '/practice-areas/corporate-and-commercial' ), 301 );
+// 	exit;
+// } );
+
+
+/* ---------- removed practice areas (2.34.4 Mergers and Acquisitions, 2.34.5 Professional Liability and Indemnity) ----------
+   Their saved pages are set to Draft once (inc/setup.php), and their addresses (old links, bookmarks,
+   search results) open the page below instead of "Practice area not found". If a page is published
+   again in wp-admin, its redirect steps aside. */
+function skrine_removed_practices() {
+	return array(
+		'mergers-and-acquisitions'             => 'practice-areas/corporate-and-commercial',
+		'professional-liability-and-indemnity' => 'practice-areas/dispute-resolution',
+	);
+}
 add_action( 'template_redirect', function () {
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
 	$area = isset( $_GET['area'] ) ? sanitize_title( wp_unslash( $_GET['area'] ) ) : '';
-	$hit  = $path === 'practice-areas/mergers-and-acquisitions'
-		|| ( $area === 'mergers-and-acquisitions' && preg_match( '#(^|/)practice-area(-v2)?(\.html)?$#', $path ) );
-	if ( ! $hit ) {
-		return;
+	foreach ( skrine_removed_practices() as $slug => $to ) {
+		$hit = $path === 'practice-areas/' . $slug
+			|| ( $area === $slug && preg_match( '#(^|/)practice-area(-v2)?(\.html)?$#', $path ) );
+		if ( ! $hit ) {
+			continue;
+		}
+		$live = get_posts( array( 'post_type' => 'skrine_practice', 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $live ) {
+			return;
+		}
+		wp_safe_redirect( home_url( '/' . $to ), 301 );
+		exit;
 	}
-	$live = get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'mergers-and-acquisitions', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
-	if ( $live ) {
-		return;
-	}
-	wp_safe_redirect( home_url( '/practice-areas/corporate-and-commercial' ), 301 );
-	exit;
 } );

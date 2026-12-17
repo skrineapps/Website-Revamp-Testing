@@ -1088,6 +1088,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "sectors/telecommunications-media-and-technology",
    "kind": "practice"
   },
+  /* (Dec 2026) Professional Liability and Indemnity removed from the practice areas (the entry is kept here, switched off)
   {
    "slug": "professional-liability-and-indemnity",
    "title": "Professional Liability and Indemnity",
@@ -1131,6 +1132,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/litigation-and-arbitration",
    "kind": "disputes-only"
   },
+  */
   {
    "slug": "real-estate",
    "title": "Real Estate",
@@ -1237,38 +1239,84 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/regulatory-compliance",
    "kind": "disputes-only"
   },
+  // (Dec 2026) Restructuring and Insolvency: advisory and disputes, like Banking and Finance (the old entry, disputes only, below)
+  // {
+  //  "slug": "restructuring-and-insolvency",
+  //  "title": "Restructuring and Insolvency",
+  //  "intro": [
+  //   "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders.",
+  //   "Our work covers schemes of arrangement, judicial management, receivership, liquidation and personal bankruptcy. We work with our banking, corporate and dispute resolution colleagues, including on asset tracing where needed."
+  //  ],
+  //  "groups": [
+  //   {
+  //    "title": "Corporate Liquidation and Winding-Up",
+  //    "items": [
+  //     "Winding-up petitions for creditors and defence of petitions for companies.",
+  //     "Members' and creditors' voluntary liquidations, and advice to liquidators."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Insolvency Litigation",
+  //    "items": [
+  //     "Claims by liquidators, including for undue preference and fraudulent trading.",
+  //     "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Judicial Management",
+  //    "items": [
+  //     "Applications for judicial management orders and the conduct of judicial management."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Personal Bankruptcy",
+  //    "items": [
+  //     "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Receivership",
+  //    "items": [
+  //     "Appointment of receivers and receivers and managers, and enforcement of security."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Schemes of Arrangement and Corporate Rescue",
+  //    "items": [
+  //     "Schemes of arrangement and restraining orders under the Companies Act 2016.",
+  //     "Cross-border debt restructuring and corporate rescue mechanisms."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Sheba Gumis",
+  //   "Claudia Cheah Pek Yee",
+  //   "Sharon Chong Tze Ying",
+  //   "Nimalan Devaraja",
+  //   "Aufa binti Radzi"
+  //  ],
+  //  "img": "practice/restructuring-and-insolvency",
+  //  "kind": "disputes-only"
+  // },
   {
    "slug": "restructuring-and-insolvency",
    "title": "Restructuring and Insolvency",
    "intro": [
-    "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders.",
-    "Our work covers schemes of arrangement, judicial management, receivership, liquidation and personal bankruptcy. We work with our banking, corporate and dispute resolution colleagues, including on asset tracing where needed."
+    "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders. Our work covers schemes of arrangement, judicial management, receivership and liquidation.",
+    "We advise receivers and liquidators on the disposal, leasing and development of assets held by companies in receivership and liquidation. Our experience spans a diverse range of assets, including palm oil refinery, hotel, solar power plant, abandoned property, agriculture land, bulk condominium units, and plant and machinery. Our services encompass:",
+    "• Transaction structuring",
+    "• Information memorandum and letter of acceptance",
+    "• Sale and purchase agreement",
+    "• Lease and tenancy agreement",
+    "• Development agreement",
+    "• Novation, supplemental and ancillary agreement in schemes of arrangement for property development",
+    "• Advice on the regulatory framework governing the transaction"
    ],
    "groups": [
-    {
-     "title": "Corporate Liquidation and Winding-Up",
-     "items": [
-      "Winding-up petitions for creditors and defence of petitions for companies.",
-      "Members' and creditors' voluntary liquidations, and advice to liquidators."
-     ]
-    },
-    {
-     "title": "Insolvency Litigation",
-     "items": [
-      "Claims by liquidators, including for undue preference and fraudulent trading.",
-      "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
-     ]
-    },
     {
      "title": "Judicial Management",
      "items": [
       "Applications for judicial management orders and the conduct of judicial management."
-     ]
-    },
-    {
-     "title": "Personal Bankruptcy",
-     "items": [
-      "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
      ]
     },
     {
@@ -1283,17 +1331,28 @@ window.SKRINE_CAPABILITIES_V2 = {
       "Schemes of arrangement and restraining orders under the Companies Act 2016.",
       "Cross-border debt restructuring and corporate rescue mechanisms."
      ]
+    },
+    {
+     "title": "Voluntary Liquidation",
+     "items": [
+      "Members’ and creditors’ voluntary liquidations, and advice to liquidators."
+     ]
     }
    ],
    "contacts": [
     "Sheba Gumis",
-    "Claudia Cheah Pek Yee",
-    "Sharon Chong Tze Ying",
-    "Nimalan Devaraja",
-    "Aufa binti Radzi"
+    "Jesy Ooi",
+    "Lee Ai Hsian",
+    "Engy Tan"
    ],
    "img": "practice/restructuring-and-insolvency",
-   "kind": "disputes-only"
+   "kind": "practice",
+   "disputes": "restructuring-and-insolvency-disputes",
+   "matters": [
+    "Acted for the receivers and managers of Andaman Resort Sdn. Bhd., a wholly-owned subsidiary of Landmarks Berhad, in the sale of The Andaman in Langkawi to Mutiara Hotels & Resorts Sdn. Bhd. for RM130million.",
+    "Acted for the receivers and managers of PKNP Reneuco Sdn. Bhd., a 95%-owned subsidiary of Reneuco Berhad, in the sale of a large-scale solar photovoltaic power generation plant to SAM 2 Sdn Bhd, an indirect wholly-owned subsidiary of Sunview Group Bhd.",
+    "Acted for liquidators of 11 entities within a group of companies in their disposal of 71 lands in various States of Peninsular Malaysia and other movable assets."
+   ]
   },
   {
    "slug": "tax-and-revenue",
@@ -1746,6 +1805,52 @@ window.SKRINE_CAPABILITIES_V2 = {
   }
  ],
  "disputes": {
+  // (Dec 2026) the Disputes side of Restructuring and Insolvency
+  "restructuring-and-insolvency-disputes": {
+   "slug": "restructuring-and-insolvency-disputes",
+   "title": "Restructuring and Insolvency Disputes",
+   "intro": [
+    "We advise and represent creditors, companies, liquidators and other insolvency practitioners in insolvency disputes. Our work covers winding-up petitions, claims by liquidators, disputes over proofs of debt and the conduct of insolvency practitioners, and bankruptcy proceedings."
+   ],
+   "groups": [
+    {
+     "title": "Insolvency Litigation",
+     "items": [
+      "Claims by liquidators, including for undue preference and fraudulent trading.",
+      "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
+     ]
+    },
+    {
+     "title": "Personal Bankruptcy",
+     "items": [
+      "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
+     ]
+    },
+    {
+     "title": "Winding-Up Petitions",
+     "items": [
+      "Winding-up petitions for creditors and defence of petitions for companies."
+     ]
+    }
+   ],
+   "contacts": [
+    "Claudia Cheah Pek Yee",
+    "Sharon Chong Tze Ying",
+    "Nimalan Devaraja",
+    "Aufa binti Radzi",
+    "Vijay Raj",
+    "Ratha Govindasamy",
+    "Brenda Chan"
+   ],
+   "img": "practice/restructuring-and-insolvency",
+   "parent": "restructuring-and-insolvency",
+   "parentType": "practice",
+   "matters": [
+    "Acted for the liquidators of 13 companies in a technology group in recovering assets and debts of about USD300 million, including court examinations and applications to compel statements of affairs.",
+    "Acted for a main contractor and major creditor in opposing a contributory’s application to terminate the winding-up of a property developer. The application failed in the High Court and the Court of Appeal.",
+    "Acted for a bank in recovering post-winding-up interest from guarantors. The Federal Court dismissed the guarantors’ appeal in November 2025."
+   ]
+  },
   "banking-and-finance-disputes": {
    "slug": "banking-and-finance-disputes",
    "title": "Banking and Finance Disputes",
@@ -2358,7 +2463,8 @@ window.SKRINE_CAPABILITIES_V2 = {
   },
   {
    "label": "Insolvency & Restructuring",
-   "area": "restructuring-and-insolvency"
+   // "area": "restructuring-and-insolvency"
+   "disputes": "restructuring-and-insolvency-disputes"
   },
   {
    "label": "Insurance and Reinsurance",
@@ -2384,10 +2490,12 @@ window.SKRINE_CAPABILITIES_V2 = {
    "label": "Probate",
    "pending": true
   },
+  /* (Dec 2026) Professional Liability and Indemnity removed (its page is gone)
   {
    "label": "Professional Liability and Indemnity",
    "area": "professional-liability-and-indemnity"
   },
+  */
   {
    "label": "Tax",
    "disputes": "tax-and-revenue-disputes"

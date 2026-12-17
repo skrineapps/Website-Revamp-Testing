@@ -95,6 +95,52 @@ add_action( 'admin_init', function () {
 			}
 			update_option( 'skrine_ma_drafted', 1 );
 		}
+		// 2.34.5: the same for Professional Liability and Indemnity (inc/practices.php skrine_removed_practices)
+		if ( ! get_option( 'skrine_pl_drafted' ) ) {
+			foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'professional-liability-and-indemnity', 'post_status' => 'publish', 'numberposts' => 1 ) ) as $pl ) {
+				wp_update_post( array( 'ID' => $pl->ID, 'post_status' => 'draft' ) );
+			}
+			update_option( 'skrine_pl_drafted', 1 );
+		}
+		// 2.34.6: Restructuring and Insolvency now has an advisory page as well as its Disputes side (it was
+		// disputes only). Its saved Practice Area takes the new write-up from the theme's seed, once; its photos stay.
+		if ( ! get_option( 'skrine_ri_split' ) && function_exists( 'skrine_seed' ) ) {
+			$seed = null;
+			foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+				if ( isset( $r['slug'] ) && 'restructuring-and-insolvency' === $r['slug'] ) {
+					$seed = $r;
+				}
+			}
+			$ri = get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'restructuring-and-insolvency', 'post_status' => 'any', 'numberposts' => 1 ) );
+			if ( $seed && $ri ) {
+				foreach ( (array) $seed['meta'] as $k => $v ) {
+					if ( in_array( $k, array( 'img', 'd_img' ), true ) && '' !== (string) get_post_meta( $ri[0]->ID, '_sk_' . $k, true ) ) {
+						continue;
+					}
+					update_post_meta( $ri[0]->ID, '_sk_' . $k, wp_slash( $v ) );
+				}
+			}
+			// Dispute Resolution's Areas of Dispute: the Insolvency row opens the new Disputes side, not the advisory page
+			foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'post_status' => 'any', 'numberposts' => -1, 'meta_key' => '_sk_kind', 'meta_value' => 'hub' ) ) as $hub ) {
+				$rows = json_decode( (string) get_post_meta( $hub->ID, '_sk_dr_list', true ), true );
+				if ( ! is_array( $rows ) ) {
+					continue;
+				}
+				$changed = false;
+				foreach ( $rows as $i => $row ) {
+					if ( isset( $row['target'] ) && 'area:restructuring-and-insolvency' === $row['target'] ) {
+						$rows[ $i ]['target'] = 'disputes:restructuring-and-insolvency-disputes';
+						$changed = true;
+					}
+				}
+				if ( $changed ) {
+					update_post_meta( $hub->ID, '_sk_dr_list', wp_slash( wp_json_encode( $rows ) ) );
+				}
+			}
+			if ( $seed ) {
+				update_option( 'skrine_ri_split', 1 );
+			}
+		}
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );
