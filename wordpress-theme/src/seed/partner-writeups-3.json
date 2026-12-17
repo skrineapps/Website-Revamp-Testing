@@ -1,6 +1,6 @@
 {
- "version": "2.37.4",
- "note": "Disputes pages share the practice area / sector rankings; quotes from the quotes document, or the main document where it says so (own Disputes quotes if given, else the main page’s)",
+ "version": "2.37.6",
+ "note": "Disputes pages share the practice area / sector rankings; quotes from the quotes document, or the main document where it says so (own Disputes quotes if given, else the main page’s). 2.37.6: Consumer Products and Industrials & Manufacturing: the document gives one contact list, so the Disputes box shows the same people; Consumer Products disputes page gets the sector’s quote",
  "entries": [
   {
    "type": "skrine_practice",
@@ -51,6 +51,23 @@
    "label": "Aviation (sector)",
    "set": {
     "d_quotes": ""
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "consumer-products",
+   "label": "Consumer Products (sector)",
+   "set": {
+    "d_contacts": "Kuek Pei Yee\nMelissa Long\nAlyshea Low Khye Lyn",
+    "d_quotes": "Skrine is able to draft pleadings internally, the principal lawyer involved also considers the wider picture and is good at considering issues of strategy. I have also had the opportunity to witness the principal lawyer advocating at a court hearing (remotely) and this was impressive and successful in achieving a strike out.\n— Benchmark Litigation Asia-Pacific 2026"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "industrials-and-manufacturing",
+   "label": "Industrials & Manufacturing (sector)",
+   "set": {
+    "d_contacts": "To' Puan Janet Looi\nLim Koon Huan\nCharmayne Ong Poh Yin"
    }
   }
  ]

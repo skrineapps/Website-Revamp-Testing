@@ -217,6 +217,17 @@ add_action( 'admin_init', function () {
 			}
 			$done['alerts-2026-2361'] = 1;
 		}
+		// 2.37.6: the old combined "Construction, Engineering, Projects and Infrastructure" page, replaced by
+		// Construction and Engineering Disputes and Projects, Infrastructure and Energy (Partners' write-ups, second
+		// batch), was made again by an import (it was in the Bin, which the import did not look in). The copy that came
+		// back goes to the Bin, once; its address still opens Construction and Engineering Disputes. The import now
+		// looks in the Bin (inc/importer.php) and the page is no longer in the theme's data (js/practice-data-v2.js).
+		if ( empty( $done['old-construction-2376'] ) ) {
+			foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'construction-engineering-projects-and-infrastructure', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1, 'suppress_filters' => true ) ) as $old ) {
+				wp_trash_post( $old->ID );
+			}
+			$done['old-construction-2376'] = 1;
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}

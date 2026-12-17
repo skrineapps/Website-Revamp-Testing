@@ -8,6 +8,9 @@
  * document: the Disputes part's own quotes if it gives any (Real Estate, Tax: unchanged), else the practice
  * area's own quotes (Intellectual Property, Oil, Gas & Energy, TMT). Aviation's disputes page loses the general
  * Dispute Resolution quotes (the document: none yet).
+ * (2.37.6) Consumer Products and Industrials & Manufacturing: the document gives one contact list (not split into
+ * Advisory and Disputes), so their Disputes box shows the same people; Consumer Products' disputes page also gets the
+ * sector's quote. Added to this batch: the screen offers Apply again for these two pages only.
  * Data: seed/partner-writeups-3.json. Only boxes change (no pages are made or removed). "Put back" restores them.
  * Shown on the same screen as the first two batches (inc/partner-writeups.php), after the second.
  */
@@ -111,7 +114,8 @@ add_action( 'admin_post_skrine_wu3_undo', function () {
 
 /* ---------- its part of the screen (Skrine → Partners' write-ups), after the second batch ---------- */
 add_action( 'skrine_wu_after', function () {
-	$names = array( 'd_quotes' => 'Disputes page: Accolades (quotes)', 'd_recognition' => 'Disputes page: Recognition' );
+	// $names = array( 'd_quotes' => 'Disputes page: Accolades (quotes)', 'd_recognition' => 'Disputes page: Recognition' );
+	$names = array( 'd_quotes' => 'Disputes page: Accolades (quotes)', 'd_recognition' => 'Disputes page: Recognition', 'd_contacts' => 'Disputes: Key Contacts' );   // (2.37.6) contacts too
 	$plan   = skrine_wu3_plan();
 	$backup = get_option( SKRINE_WU3_BACKUP );
 	$todo   = 0;
@@ -126,7 +130,7 @@ add_action( 'skrine_wu_after', function () {
 	<?php elseif ( isset( $_GET['undone3'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 		<div class="notice notice-success inline"><p>Put back: the third batch is undone. Purge the cache to see it on the site.</p></div>
 	<?php endif; ?>
-	<p style="max-width:780px">The same way as items (1) to (13): a disputes page shares its practice area's (or sector's) Recognition. Its quotes follow "Practice areas quotes and selected matters"; where that says "From main practice area", the main document: the Disputes part's own quotes if it has any (Real Estate and Tax keep theirs), otherwise the practice area's quotes. Aviation's disputes page loses the general Dispute Resolution quotes (the document has none for Aviation yet). Only these boxes change; <strong>Put back</strong> restores them.</p>
+	<p style="max-width:780px">The same way as items (1) to (13): a disputes page shares its practice area's (or sector's) Recognition. Its quotes follow "Practice areas quotes and selected matters"; where that says "From main practice area", the main document: the Disputes part's own quotes if it has any (Real Estate and Tax keep theirs), otherwise the practice area's quotes. Aviation's disputes page loses the general Dispute Resolution quotes (the document has none for Aviation yet). Consumer Products and Industrials &amp; Manufacturing: the document gives one contact list, so the Disputes box shows the same people (and Consumer Products' disputes page gets the sector's quote). Only these boxes change; <strong>Put back</strong> restores them.</p>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin:16px 0;display:inline-block">
 		<?php wp_nonce_field( 'skrine_wu3' ); ?>
 		<input type="hidden" name="action" value="skrine_wu3_apply">

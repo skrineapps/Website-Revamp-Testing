@@ -559,6 +559,15 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## The old Construction page stays gone; one contact list for two sectors (2.37.6)
+
+- **Old "Construction, Engineering, Projects and Infrastructure" page.** It was replaced (second batch) by *Construction and Engineering Disputes* and *Projects, Infrastructure and Energy*, but it came back after an import: the import did not look in the Bin, so it made the page again. Now:
+  - the page is switched off in the theme data (`new design/js/practice-data-v2.js`, entry kept and commented out, with its disputes side and its Dispute Resolution row);
+  - the import also looks in the Bin (`inc/importer.php`, `skrine_seeded_post`), so **anything you move to the Bin stays deleted**;
+  - once, when 2.37.6 is uploaded, the copy that came back goes to the Bin (`inc/setup.php`). Its old address still opens Construction and Engineering Disputes.
+- **Consumer Products and Industrials & Manufacturing.** The document gives one contact list for each (not split into Advisory and Disputes), so the Disputes box shows the same people. Consumer Products' disputes page also gets the sector's Benchmark quote. These are in the **third batch** (Skrine → Partners' write-ups): the button offers **Apply the third batch (2)**; Put back still undoes the whole batch.
+- From the quotes document: Dispute Resolution lists Aviation and Maritime and Shipping, not Automotive, Industrials & Manufacturing or Consumer Products (those show their disputes work on the sector page only).
+
 ## Sector Our Work: numbered rows (2.34.13)
 
 On a sector page with a Disputes side, Our Work has an Advisory box and a red Disputes box. Points typed without

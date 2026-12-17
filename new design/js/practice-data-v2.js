@@ -269,6 +269,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/litigation-and-arbitration",
    "kind": "disputes-only"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction, Engineering, Projects and Infrastructure page removed from the practice areas: replaced on the site by Construction and Engineering Disputes and Projects, Infrastructure and Energy (the entry is kept here, switched off)
   {
    "slug": "construction-engineering-projects-and-infrastructure",
    "title": "Construction, Engineering, Projects and Infrastructure",
@@ -334,6 +335,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "kind": "practice",
    "disputes": "construction-engineering-projects-and-infrastructure-disputes"
   },
+  */
   {
    "slug": "corporate-and-commercial",
    "title": "Corporate & Commercial",
@@ -1989,6 +1991,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "banking-and-finance",
    "parentType": "practice"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction page removed (its disputes side, kept here, switched off)
   "construction-engineering-projects-and-infrastructure-disputes": {
    "slug": "construction-engineering-projects-and-infrastructure-disputes",
    "title": "Construction, Engineering, Projects and Infrastructure Disputes",
@@ -2040,6 +2043,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "construction-engineering-projects-and-infrastructure",
    "parentType": "practice"
   },
+  */
   "corporate-and-commercial-disputes": {
    "slug": "corporate-and-commercial-disputes",
    "title": "Corporate & Commercial Disputes",
@@ -2599,10 +2603,12 @@ window.SKRINE_CAPABILITIES_V2 = {
    "label": "Constitutional and Administrative Law",
    "area": "constitutional-and-administrative-law"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction page removed (its disputes page is gone; Dispute Resolution lists Construction and Engineering Disputes on the site)
   {
    "label": "Construction Engineering, Projects and Infrastructure",
    "disputes": "construction-engineering-projects-and-infrastructure-disputes"
   },
+  */
   {
    "label": "Corporate & Shareholders’ Disputes",
    "disputes": "corporate-and-commercial-disputes"
