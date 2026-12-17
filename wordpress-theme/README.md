@@ -251,7 +251,7 @@ the 25 practice areas with today's content (`seed/practices.json`, from `tools/p
 | **Accolades** | The quotes band at the top (quote, then "— Source"; up to two shown) |
 | **Overview**, **Key Contacts** (people picker), **Our Work** (`## Heading` then one point per line) | As on the page |
 | **Recognition** | One badge per line: `Directory Year: Area; Band`, or just the directory |
-| **Selected Matters** | Taken automatically from lawyers' profiles (their Experience headings that match "Profile headings that count"). **Matters you add** show first (`## Card title` above a matter gives its title); **Show** = add to the automatic ones or only yours; **Matters to hide** by card title or first words |
+| **Selected Matters** | (2.31.0) **Only the matters typed in show**, in the order typed (`## Card title` above a matter gives its title; otherwise one is made from the text). Nothing typed: no Selected Matters section. Nothing is taken from lawyers' profiles, Transaction News or example text any more, and the **Show**, **Matters to hide** and **Profile headings that count** boxes are gone |
 | **Insights** | Alerts with the listed practice labels and Publications with the listed topics, newest first (up to 10); **Also show** / **Hide** by exact title |
 | **Disputes side** | Tick to give the practice area a disputes side: its own title, page address, Overview, Key Contacts, Our Work, Recognition, Selected Matters and Insights. On the practice area's page these appear in the Disputes box and join Recognition, Selected Matters (red cards) and Insights, as now; the disputes page is `practice-area-v2.html?disputes=<address>` |
 
@@ -346,6 +346,7 @@ with today's content (`seed/sectors.json`). The pages are drawn by the design's 
 |---|---|
 | **Header image** | The photo at the top of the sector's page and on the Sectors page |
 | **Overview**, **Key Contacts**, **Our Work** | As on the page (Our Work: `## Heading` then one point per line, or one row per line) |
+| **Recognition**, **Selected Matters** | (2.31.0) After Our Work, as on a practice area's page: the sector's rankings (one badge each) and its matters (only the ones typed in, in order). With a disputes side, its Recognition and Selected Matters join in (matters as red cards). Each section shows only when something is typed in |
 | **Related Practice Areas** | Up to four, picked automatically (the ones sharing the most Key Contacts); tick practice areas to **always show** (they come first) or **never show** |
 | **Disputes side** | Tick it and Our Work shows two boxes, **Advisory** (this sector's Our Work and Key Contacts) and **Disputes** (its own Our Work and Key Contacts), with no separate Key Contacts box. Without it, one Key Contacts box. With a disputes overview or Our Work, the disputes side is also its own page (as Aviation and Maritime), with the same fields as a practice area's disputes side, and can be listed under Dispute Resolution |
 
@@ -501,6 +502,21 @@ a "Part of: …" line showing the sentence it belongs to.
   ticks **Full publication**, emptying it unticks it (it can still be unticked by hand). **Preview on the site**:
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
+
+## Selected Matters and Recognition: only what is typed in (2.31.0)
+
+- **Practice areas, Dispute Resolution topics and sectors** show under **Selected Matters** only the matters typed
+  into that entry, in the order typed. The disputes side's typed matters join in turn as red cards. If none are
+  typed, the page has **no Selected Matters section**. Nothing comes from lawyers' profiles, Transaction News or
+  example text any more (`addMatters()` in `js/capabilities-v2.js`; the old code is kept, switched off).
+- Card titles: typed with `## Card title` on the line above a matter, otherwise made from the matter's words.
+- Removed from the edit screen, because they no longer do anything: **Show** ("Mine first…" / "Only mine"),
+  **Matters to hide** and **Profile headings that count (advanced)**, for both sides. Values already saved stay in
+  the database, unused.
+- **Sectors** get **Recognition** and **Selected Matters** boxes on the "Sector page" tab. They show after Our
+  Work, before Related Practice Areas, each only when filled in. Recognition already hid itself when empty on
+  practice areas; sectors now do the same.
+- Mock-up: the same script, so its pages show Selected Matters only where `js/practice-data-v2.js` has typed matters.
 
 ## Practice Areas: an easier edit screen (2.19.0)
 

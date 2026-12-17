@@ -1373,55 +1373,73 @@
   /* other: the page's disputes side. Its matters (write-up, else lawyer profiles; no stand-in
      content) join the same carousel, alternating with the page's own, as red cards (.cv2-mt--disputes). */
   function addMatters(root, page, isDisputes, parentSlug, other) {
-    var list, note;
-    var theirs = [];
-    if (other) {
+    // (2.31.0: the old way, switched off)
+    // var list, note;
+    // var theirs = [];
+    // if (other) {
+      // // theirs = other.matters && other.matters.length
+      // //   ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
+      // //   : mattersFor(other, true, page.slug);
+      // // (WordPress: "mattersAuto" adds the matching ones from lawyer profiles after the typed ones)
       // theirs = other.matters && other.matters.length
-      //   ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
-      //   : mattersFor(other, true, page.slug);
-      // (WordPress: "mattersAuto" adds the matching ones from lawyer profiles after the typed ones)
-      theirs = other.matters && other.matters.length
-        ? (other.mattersAuto ? ownMatters(other).concat(mattersFor(other, true, page.slug)) : ownMatters(other))
-        : mattersFor(other, true, page.slug);
-      theirs.forEach(function (m) { m.disputes = true; });
-    }
-    if (page.matters && page.matters.length) {
-      // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
-      // list = page.matters.map(function (t) { return { text: t, area: page.title }; });
-      list = page.mattersAuto ? ownMatters(page).concat(mattersFor(page, isDisputes, parentSlug)) : ownMatters(page);
-      note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
-    } else {
-      list = mattersFor(page, isDisputes, parentSlug);
-      note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
-    }
-    if (!list.length) {
-      // the Transaction News titles for this area (no values), else example text
-      var key = { "corporate-and-commercial": "corporate", "mergers-and-acquisitions": "corporate", "real-estate": "real-estate", "construction-engineering-projects-and-infrastructure": "construction-and-engineering", "employment": "employment", "banking-and-finance": "banking-and-finance" }[page.slug];
-      list = key ? DEALS.filter(function (d) { return d.areas.indexOf(key) > -1; }).slice(0, 8).map(function (d) { return { text: d.title, area: "Transaction News", href: d.url }; }) : [];
-      note = "Matters from Transaction News on skrine.com; card titles generated. Shown for design review.";
-    }
-    if (!list.length && !theirs.length) {
-      list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
-      note = "Example content for design review only.";
-    }
-    // list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
-    // list = spreadTitles(list);
-    // WordPress: a card title typed for a matter is kept, typed matters keep their order, and hidden ones are left out
-    list.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area); });
-    list = keepOwn(list).filter(notHidden(page));
+        // ? (other.mattersAuto ? ownMatters(other).concat(mattersFor(other, true, page.slug)) : ownMatters(other))
+        // : mattersFor(other, true, page.slug);
+      // theirs.forEach(function (m) { m.disputes = true; });
+    // }
+    // if (page.matters && page.matters.length) {
+      // // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
+      // // list = page.matters.map(function (t) { return { text: t, area: page.title }; });
+      // list = page.mattersAuto ? ownMatters(page).concat(mattersFor(page, isDisputes, parentSlug)) : ownMatters(page);
+      // note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
+    // } else {
+      // list = mattersFor(page, isDisputes, parentSlug);
+      // note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
+    // }
+    // if (!list.length) {
+      // // the Transaction News titles for this area (no values), else example text
+      // var key = { "corporate-and-commercial": "corporate", "mergers-and-acquisitions": "corporate", "real-estate": "real-estate", "construction-engineering-projects-and-infrastructure": "construction-and-engineering", "employment": "employment", "banking-and-finance": "banking-and-finance" }[page.slug];
+      // list = key ? DEALS.filter(function (d) { return d.areas.indexOf(key) > -1; }).slice(0, 8).map(function (d) { return { text: d.title, area: "Transaction News", href: d.url }; }) : [];
+      // note = "Matters from Transaction News on skrine.com; card titles generated. Shown for design review.";
+    // }
+    // if (!list.length && !theirs.length) {
+      // list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
+      // note = "Example content for design review only.";
+    // }
+    // // list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
+    // // list = spreadTitles(list);
+    // // WordPress: a card title typed for a matter is kept, typed matters keep their order, and hidden ones are left out
+    // list.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area); });
+    // list = keepOwn(list).filter(notHidden(page));
+    // if (theirs.length) {
+      // // theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
+      // // theirs = spreadTitles(theirs);
+      // theirs.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
+      // theirs = keepOwn(theirs).filter(notHidden(other));
+      // // advisory and disputes in turn, up to 16 cards
+      // var both = [];
+      // for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
+        // if (list[k]) both.push(list[k]);
+        // if (theirs[k]) both.push(theirs[k]);
+      // }
+      // list = both.slice(0, 16);
+      // note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
+    // }
+    // (2.31.0) only the matters typed for the page (Selected Matters), in the order typed, with the typed
+    // matters of its disputes side in turn as red cards: never the lawyer profiles, Transaction News or
+    // example text. Nothing typed: no Selected Matters section. (The old way is kept above, switched off.)
+    var list = ownMatters(page), note = null;
+    var theirs = other ? ownMatters(other) : [];
+    if (!list.length && !theirs.length) return;
+    list.forEach(function (m) { m.title = m.title || matterTitle(m.text, m.area); });
+    theirs.forEach(function (m) { m.disputes = true; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
     if (theirs.length) {
-      // theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
-      // theirs = spreadTitles(theirs);
-      theirs.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
-      theirs = keepOwn(theirs).filter(notHidden(other));
-      // advisory and disputes in turn, up to 16 cards
+      // advisory and disputes in turn, every one of them
       var both = [];
       for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
         if (list[k]) both.push(list[k]);
         if (theirs[k]) both.push(theirs[k]);
       }
-      list = both.slice(0, 16);
-      note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
+      list = both;
     }
     var cards = list.map(function (m, i) {
       var card = el("article", "cv2-mt" + (m.disputes ? " cv2-mt--disputes" : ""));
@@ -1827,6 +1845,11 @@
         body(sdetail, S, []);
         if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));
       }
+      // (2.31.0) Recognition and Selected Matters, as on a practice area's page: the sector's own rankings and
+      // matters, joined by its disputes side's (its matters as red cards). Each section only when something is
+      // typed (no directories or matters filled in from elsewhere).
+      addRecognition(sdetail, S, false, SX && Array.isArray(SX.recognition) ? SX : null);
+      addMatters(sdetail, S, false, undefined, SX);
       // related practice areas (as Layout 1): the ones sharing the most key contacts
       var mine = {};
       S.contacts.concat(SX ? SX.contacts : []).forEach(function (n) { mine[person(n).name] = 1; });

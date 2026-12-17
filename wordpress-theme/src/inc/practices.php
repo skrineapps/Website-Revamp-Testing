@@ -9,6 +9,8 @@
  *   recognition   Recognition: one ranking per line
  *   matters       Selected matters added by hand ({ title, text }); mattersAuto: also the matching
  *                 ones from lawyer profiles; mattersHide; matterMatch: which profile headings match
+ *                 (2.31.0: only the matters typed here show; mattersAuto, mattersHide and matterMatch are
+ *                 no longer used or sent, and the page has no Selected Matters section when none are typed)
  *   insightKeys   Insights: [ alert practice labels, publication topics ]; insightsAdd; insightsHide
  * A practice area with a disputes side ("This practice area also has a disputes side") brings its
  * disputes page (practice-area-v2.html?disputes=…) with its own Our Work, contacts, recognition,
@@ -28,7 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* ---------- the fields (see skrine_fields() in inc/content-types.php) ---------- */
 function skrine_practice_fields() {
-	$matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
+	// $matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
+	// (2.31.0: no "Show" choice any more: only the matters typed in show)
 	// $quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
 	// (2.25.0: every quote shows; the band steps through them)
 	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. All of them show, one after another. Leave empty for no band.';
@@ -36,7 +39,8 @@ function skrine_practice_fields() {
 	$all   = array( 'practice', 'disputes-only', 'hub', 'dispute-area' );
 	$pages = array( 'practice', 'disputes-only', 'dispute-area' );   // not the Dispute Resolution hub
 	// the same set of fields for the practice area and for its disputes side ("d_")
-	$side = function ( $p, $what ) use ( $matters_mode, $all, $pages ) {
+	// $side = function ( $p, $what ) use ( $matters_mode, $all, $pages ) {
+	$side = function ( $p, $what ) use ( $all, $pages ) {
 		$k = $p ? null : $pages;
 		return array(
 			$p . 'h_overview'      => array( 'Overview', 'heading', '', null, null, $p ? null : $all ),
@@ -49,11 +53,14 @@ function skrine_practice_fields() {
 			$p . 'groups'          => array( 'Our Work', 'sections', 'Start each area of work with "## " (e.g. "## Islamic Finance and Sukuk"), then one point per line. Leave a blank line between areas. Points before any "## " show as plain rows.', null, null, $k ),
 			$p . 'h_recognition'   => array( 'Recognition', 'heading', '', null, null, $p ? null : $all ),
 			$p . 'recognition'     => array( 'Recognition', 'lines', 'One ranking per line: "Directory Year: Area; Band", e.g. "Chambers Asia-Pacific 2026: Banking & Finance (Malaysia); Band 1". Or just the directory\'s name, e.g. "Legal 500 Asia Pacific". Each line is one badge.', null, null, $p ? null : $all ),
-			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.', null, null, $k ),
-			$p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.', null, null, $k ),
-			$p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode, null, $k ),
-			$p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.', null, null, $k ),
-			$p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.', null, null, $k ),
+			// $p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.', null, null, $k ),
+			// $p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.', null, null, $k ),
+			// $p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode, null, $k ),
+			// $p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.', null, null, $k ),
+			// $p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.', null, null, $k ),
+			// (2.31.0) only the matters typed here show, in this order; nothing from lawyers' profiles. None: no section.
+			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Only the matters typed here show on the page, in this order. Leave it empty and the page has no Selected Matters section.', null, null, $k ),
+			$p . 'matters'         => array( 'Matters', 'sections', 'One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text).', null, null, $k ),
 			$p . 'h_insights'      => array( 'Insights', 'heading', 'Alerts and publications are picked by their practice label and topic, newest first (up to 10). Add any that were missed, or hide wrongly classified ones.', null, null, $k ),
 			$p . 'insight_labels'  => array( 'Alerts with these practice labels', 'lines', 'One per line: an Alert\'s "Short practice label", e.g. "Banking and Finance".', null, null, $k ),
 			$p . 'insight_topics'  => array( 'Publications with these topics', 'lines', 'One per line: a Publication\'s topic.', null, null, $k ),
@@ -214,9 +221,10 @@ function skrine_practice_side( $id, $p ) {
 		'contacts'     => skrine_lines( $m( 'contacts' ) ),
 		'recognition'  => skrine_lines( $m( 'recognition' ) ),
 		'matters'      => skrine_practice_matters( $m( 'matters' ) ),
-		'mattersAuto'  => 'own' !== $m( 'matters_mode' ),
-		'mattersHide'  => skrine_lines( $m( 'matters_hide' ) ),
-		'matterMatch'  => trim( $m( 'matter_match' ) ),
+		// 'mattersAuto'  => 'own' !== $m( 'matters_mode' ),
+		// 'mattersHide'  => skrine_lines( $m( 'matters_hide' ) ),
+		// 'matterMatch'  => trim( $m( 'matter_match' ) ),
+		// (2.31.0: only the typed matters show; the old "Show", "Matters to hide" and profile-heading settings are not used)
 		'insightKeys'  => array( skrine_lines( $m( 'insight_labels' ) ), skrine_lines( $m( 'insight_topics' ) ) ),
 		'insightsAdd'  => skrine_lines( $m( 'insights_add' ) ),
 		'insightsHide' => skrine_lines( $m( 'insights_hide' ) ),

@@ -50,7 +50,10 @@
     note.append($("<p><strong>Where these show</strong></p>"));
     var ul = $("<ul></ul>").appendTo(note);
     ul.append($("<li></li>").html("<strong>Our Work</strong> and <strong>Key Contacts</strong>: in the red <em>Disputes</em> box on the sector page."));
-    ul.append($("<li></li>").html("<strong>Everything else</strong> (title, Accolades, Overview, Recognition, Selected Matters, Insights): only on the <em>separate disputes page</em>."));
+    // ul.append($("<li></li>").html("<strong>Everything else</strong> (title, Accolades, Overview, Recognition, Selected Matters, Insights): only on the <em>separate disputes page</em>."));
+    // (2.31.0: Recognition and Selected Matters also join the sector page's own sections)
+    ul.append($("<li></li>").html("<strong>Recognition</strong> and <strong>Selected Matters</strong>: on the separate disputes page, and also in the sector page's Recognition and Selected Matters sections (matters as red cards)."));
+    ul.append($("<li></li>").html("<strong>Everything else</strong> (title, Accolades, Overview, Insights): only on the <em>separate disputes page</em>."));
     var st = $('<p class="sksc-note-status"></p>').appendTo(note);
     if (!hasPage()) {
       st.addClass("is-off").text("There is no separate disputes page: it is made once Overview or Our Work below has something in it. Until then only Key Contacts are used (in the Disputes box).");
