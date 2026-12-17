@@ -134,7 +134,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.33.3' ); // 2.33.3: cookie banner: the bottom "Cookie Policy" link hidden (Manage services opens the same page)
 // define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
 // define( 'SKRINE_VERSION', '2.34.1' ); // 2.34.1: Recognition on practice area and sector pages in the Firm awards layout (one dark panel, the ranking large on the left, an index on the right, rolling every 2 seconds)
-define( 'SKRINE_VERSION', '2.34.2' ); // 2.34.2: Legal Updates cards without the Alert tag; senior associate cards without the + icon
+// define( 'SKRINE_VERSION', '2.34.2' ); // 2.34.2: Legal Updates cards without the Alert tag; senior associate cards without the + icon
+define( 'SKRINE_VERSION', '2.34.3' ); // 2.34.3: sectors band on saved Practice Areas pages; Sports & Social stories plain, justified, no paragraph gaps; smooth Our Work opening
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

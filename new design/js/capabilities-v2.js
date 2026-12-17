@@ -534,13 +534,14 @@
     item.classList.toggle("is-closing", !open);
     var to = open ? body.scrollHeight : 0;
     body.style.overflow = "hidden";
+    item.classList.add("is-animating");   // (Dec 2026) css: will-change while it slides
     var a = item._slide = body.animate(
       [{ height: from + "px", opacity: open ? 0.2 : 1 }, { height: to + "px", opacity: open ? 1 : 0 }],
       { duration: open ? 420 : 320, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" });
     a.onfinish = function () {
       item._slide = null;
       body.style.overflow = "";
-      item.classList.remove("is-closing");
+      item.classList.remove("is-closing", "is-animating");
       if (!open) item.open = false;
     };
   }

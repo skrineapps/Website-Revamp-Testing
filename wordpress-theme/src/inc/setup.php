@@ -80,6 +80,13 @@ add_action( 'admin_init', function () {
 				wp_update_post( array( 'ID' => $story->ID, 'post_content' => wp_slash( $new ) ) );
 			}
 		}
+		// 2.34.3: the "Prefer to start with your industry?  [Explore our sectors →]" band at the foot of
+		// Practice Areas, added to the page's saved wording (saved before the band existed); the rest is left as it is
+		$pa = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'capabilities-v2' ) : null;
+		if ( $pa && false === strpos( $pa->post_content, 'pa-next' ) ) {
+			$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";
+			wp_update_post( array( 'ID' => $pa->ID, 'post_content' => wp_slash( rtrim( $pa->post_content ) . $band ) ) );
+		}
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );

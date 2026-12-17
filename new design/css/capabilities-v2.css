@@ -1207,3 +1207,8 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .cv2-rr-src { font: 700 15px/1.3 var(--font-display); }
 @media (max-width: 900px) { .cv2-rr { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .cv2-rr-item { transition: none; } }
+
+/* (Dec 2026) Our Work rows open without lag: the sliding text is laid out once and only its
+   clipped height changes each frame (js/capabilities-v2.js slideRow) */
+.pa-rel.is-sliding .pa-rel-body { contain: layout paint; }
+.pa-rel.is-animating .pa-rel-body { will-change: height, opacity; }
