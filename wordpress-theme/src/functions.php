@@ -140,7 +140,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.34.5' ); // 2.34.5: Professional Liability and Indemnity taken off the practice areas and the Areas of Dispute list (Draft; its address opens Dispute Resolution)
 // define( 'SKRINE_VERSION', '2.34.6' ); // 2.34.6: Restructuring and Insolvency with an advisory page and its Disputes side (new write-up; saved page updated once); Overview lines starting with "•" show as a list
 // define( 'SKRINE_VERSION', '2.34.7' ); // 2.34.7: Partners' write-ups, second batch for items (1)–(13): quotes and matters from the quotes document, disputes pages share quotes and rankings, Construction & Engineering Disputes and Projects, Infrastructure & Energy as new pages, Corporate / Mergers & Acquisitions as one page, Constitutional, Professional Liability and Corporate & Shareholder Disputes under Dispute Resolution only, old addresses redirected; no flicker when the mouse leaves the quotes
-define( 'SKRINE_VERSION', '2.34.8' ); // 2.34.8: advisory and disputes pages each keep their own quotes; Tax and Revenue new write-up (both sides, own quotes, Legal 500 2026 Tier 2)
+// define( 'SKRINE_VERSION', '2.34.8' ); // 2.34.8: advisory and disputes pages each keep their own quotes; Tax and Revenue new write-up (both sides, own quotes, Legal 500 2026 Tier 2)
+define( 'SKRINE_VERSION', '2.34.9' ); // 2.34.9: new practice area Wills, Probate and Estate Administration (made once on the site); the Probate row of Areas of Dispute opens it
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

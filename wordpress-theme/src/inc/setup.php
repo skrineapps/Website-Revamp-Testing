@@ -153,6 +153,38 @@ add_action( 'admin_init', function () {
 				$done[ $job ] = 1;
 			}
 		}
+		// 2.34.9: the new practice area, Wills, Probate and Estate Administration, made from the theme's seed (once,
+		// and only if it isn't there yet), and the "Probate" row of Areas of Dispute opens it instead of "Coming soon"
+		if ( empty( $done['wills-2349'] ) && function_exists( 'skrine_seed' ) && function_exists( 'skrine_import_item' ) ) {
+			$wslug = 'wills-probate-and-estate-administration';
+			foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+				if ( isset( $r['slug'] ) && $wslug === $r['slug'] ) {
+					$have = get_posts( array( 'post_type' => 'skrine_practice', 'name' => $wslug, 'post_status' => 'any', 'numberposts' => 1 ) );
+					if ( ! $have ) {
+						skrine_import_item( 'skrine_practice', $r );
+					}
+					foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'post_status' => 'any', 'numberposts' => -1, 'meta_key' => '_sk_kind', 'meta_value' => 'hub' ) ) as $hub ) {
+						$rows = json_decode( (string) get_post_meta( $hub->ID, '_sk_dr_list', true ), true );
+						if ( ! is_array( $rows ) ) {
+							continue;
+						}
+						$changed = false;
+						foreach ( $rows as $i => $row ) {
+							$lab = isset( $row['label'] ) ? strtolower( trim( $row['label'] ) ) : '';
+							$tgt = isset( $row['target'] ) ? (string) $row['target'] : '';
+							if ( 'probate' === $lab && ( '' === $tgt || 'pending' === $tgt ) ) {
+								$rows[ $i ]['target'] = 'area:' . $wslug;
+								$changed = true;
+							}
+						}
+						if ( $changed ) {
+							update_post_meta( $hub->ID, '_sk_dr_list', wp_slash( wp_json_encode( $rows ) ) );
+						}
+					}
+					$done['wills-2349'] = 1;
+				}
+			}
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}

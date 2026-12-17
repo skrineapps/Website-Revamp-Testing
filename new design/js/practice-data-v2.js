@@ -1511,6 +1511,53 @@ window.SKRINE_CAPABILITIES_V2 = {
    "kind": "practice",
    "disputes": "technology-media-and-telecommunications-tmt-disputes"
   },
+  // (Dec 2026) new practice area: Wills, Probate and Estate Administration
+  {
+   "slug": "wills-probate-and-estate-administration",
+   "title": "Wills, Probate and Estate Administration",
+   "intro": [
+    "We advise individuals, families, executors and beneficiaries on planning for succession and on administering estates after a death. We prepare wills that set out our clients’ wishes clearly, and guide families through the court process and the distribution of assets. We act in matters involving family homes, investments, business interests and assets in more than one country."
+   ],
+   "groups": [
+    {
+     "title": "Will Drafting and Review",
+     "items": [
+      "We draft and review wills that reflect each client’s assets, family circumstances and intentions. This includes advice on choosing executors and trustees, appointing guardians for minor children, making specific and charitable gifts, and meeting the formal requirements for a valid will. We also update existing wills after events such as marriage, divorce, the birth of a child or the acquisition of significant assets."
+     ]
+    },
+    {
+     "title": "Grants of Probate and Letters of Administration",
+     "items": [
+      "We act for executors in applying to the High Court for a grant of probate and, where there is no will, for family members seeking letters of administration. We identify the appropriate procedure for the estate, prepare the court papers and see the application through to the issue of the grant."
+     ]
+    },
+    {
+     "title": "Estate Administration and Distribution",
+     "items": [
+      "We assist with the transmission, sale and transfer of real property."
+     ]
+    },
+    {
+     "title": "Cross-Border Estates",
+     "items": [
+      "We advise on wills and estates with a foreign element, taking into account the client’s domicile and the location of the assets. We assist with the resealing in Malaysia of grants issued by qualifying foreign courts, and coordinate with overseas counsel where assets are held abroad."
+     ]
+    },
+    {
+     "title": "Contested Estates",
+     "items": [
+      "We represent executors, administrators and beneficiaries in disputes over the validity or interpretation of wills, entitlement to a grant, the conduct or removal of personal representatives, and claims for provision from an estate."
+     ]
+    }
+   ],
+   "contacts": [
+    "Jesy Ooi",
+    "Nimalan Devaraja",
+    "Engy Tan"
+   ],
+   "img": null,
+   "kind": "practice"
+  },
   {
    "slug": "dispute-resolution",
    "title": "Dispute Resolution",
@@ -2589,7 +2636,8 @@ window.SKRINE_CAPABILITIES_V2 = {
   },
   {
    "label": "Probate",
-   "pending": true
+   // "pending": true
+   "area": "wills-probate-and-estate-administration"
   },
   /* (Dec 2026) Professional Liability and Indemnity removed (its page is gone)
   {
