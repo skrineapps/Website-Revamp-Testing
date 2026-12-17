@@ -2134,8 +2134,13 @@
       if (SX) {
         // body(sdetail, S, [S.disputes ? disputesLink(D.disputes[S.disputes]) : null]);   (red Disputes card)
         body(sdetail, S, [], null, true);
-        addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
-          { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+        // addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
+        //   { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+        // (2.37.7) a sector whose disputes page is listed under Dispute Resolution (Aviation, Maritime and
+        // Shipping) opens that page; the others (no page of their own there) open Dispute Resolution
+        var ownDR = S.disputes && SX.slug && DR_LABEL.hasOwnProperty(S.disputes);
+        addWork(sdetail, S, "Advisory", SX, "Disputes", ownDR ? disputesPageUrl(S.disputes) : areaUrl("dispute-resolution"),
+          { ownContacts: true, goText: ownDR ? "Explore our " + SX.title + " practice" : "Explore our Dispute Resolution practice" });
       } else {
         body(sdetail, S, []);
         if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));

@@ -559,6 +559,17 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## Sector Disputes button: own disputes page or Dispute Resolution (2.37.7)
+
+On a sector page, the button at the bottom of the **Disputes** box (Our Work) now goes:
+
+| Sector | Button | Opens |
+|---|---|---|
+| Aviation, Maritime and Shipping | Explore our Aviation Disputes practice (etc.) | the sector's own disputes page (the one Dispute Resolution's list opens) |
+| Automotive, Industrials & Manufacturing, Consumer Products | Explore our Dispute Resolution practice | Dispute Resolution (they have no disputes page there) |
+
+It follows the Dispute Resolution list (Practice Areas → Dispute Resolution → list of areas): if a sector's disputes page is added to or taken off that list, its button changes by itself. Code: `new design/js/capabilities-v2.js` (sector page, `ownDR`).
+
 ## The old Construction page stays gone; one contact list for two sectors (2.37.6)
 
 - **Old "Construction, Engineering, Projects and Infrastructure" page.** It was replaced (second batch) by *Construction and Engineering Disputes* and *Projects, Infrastructure and Energy*, but it came back after an import: the import did not look in the Bin, so it made the page again. Now:

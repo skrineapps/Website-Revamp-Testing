@@ -157,7 +157,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.37.3' ); // China / India Desk: hero photo kept inside the hero on wide screens; China Desk language pill 中文 first
 // define( 'SKRINE_VERSION', '2.37.4' ); // 2.37.4: Partners' write-ups, third batch: disputes pages of (14) Intellectual Property onwards and of the sectors share their Recognition; quotes per the documents (IP, Oil, Gas & Energy, TMT take the practice area's; Aviation disputes: general quotes removed)
 // define( 'SKRINE_VERSION', '2.37.5' ); // Alerts page: the Archive button now just reads "Archive"
-define( 'SKRINE_VERSION', '2.37.6' ); // the old Construction, Engineering, Projects and Infrastructure page stays gone; same Key Contacts both sides for Consumer Products and Industrials & Manufacturing
+// define( 'SKRINE_VERSION', '2.37.6' ); // the old Construction, Engineering, Projects and Infrastructure page stays gone; same Key Contacts both sides for Consumer Products and Industrials & Manufacturing
+define( 'SKRINE_VERSION', '2.37.7' ); // sector Disputes button: Aviation and Maritime open their own disputes page, the others Dispute Resolution
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
