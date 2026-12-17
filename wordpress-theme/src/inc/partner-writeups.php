@@ -248,13 +248,18 @@ function skrine_wu_page() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin:16px 0;display:inline-block">
 			<?php wp_nonce_field( 'skrine_wu' ); ?>
 			<input type="hidden" name="action" value="skrine_wu_apply">
-			<?php if ( $todo || $dr_todo ) : ?>
+			<?php // if ( $todo || $dr_todo ) : ?>
+			<?php // (2.34.7) once applied, no second Apply: it would undo the second batch's corrections (below) ?>
+			<?php if ( ( $todo || $dr_todo ) && ! is_array( $backup ) ) : ?>
 				<button class="button button-primary button-hero" onclick="return confirm('Put the write-ups into <?php echo (int) $todo; ?> page(s)? You can undo it with Put back.')">Apply to <?php echo (int) $todo; ?> page(s)<?php echo $dr_todo ? ' and the Areas of Dispute list' : ''; ?></button>
 			<?php else : ?>
-				<p><strong>Everything is already in.</strong></p>
+				<?php // <p><strong>Everything is already in.</strong></p> ?>
+				<p><strong><?php echo is_array( $backup ) ? 'The first batch is in.' : 'Everything is already in.'; ?></strong></p>
 			<?php endif; ?>
 		</form>
-		<?php if ( is_array( $backup ) ) : ?>
+		<?php // if ( is_array( $backup ) ) : ?>
+		<?php // (2.34.7) the second batch is put back first (it was applied on top of this one) ?>
+		<?php if ( is_array( $backup ) && ! get_option( 'skrine_wu2_backup' ) ) : ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin:16px 0 16px 12px;display:inline-block">
 				<?php wp_nonce_field( 'skrine_wu' ); ?>
 				<input type="hidden" name="action" value="skrine_wu_undo">
@@ -263,6 +268,8 @@ function skrine_wu_page() {
 			</form>
 		<?php endif; ?>
 
+		<?php // (2.34.7) once applied, the first batch's list folds away: it now differs where the second batch corrected it ?>
+		<?php if ( is_array( $backup ) ) : ?><details><summary style="cursor:pointer;margin:0 0 10px">Show the first batch's list</summary><?php endif; ?>
 		<table class="widefat striped" style="max-width:1100px">
 			<thead><tr><th style="width:28%">Page</th><th>What changes (click to see the wording)</th></tr></thead>
 			<tbody>
@@ -313,6 +320,8 @@ function skrine_wu_page() {
 				</tr>
 			</tbody>
 		</table>
+		<?php if ( is_array( $backup ) ) : ?></details><?php endif; ?>
+		<?php do_action( 'skrine_wu_after' ); // (2.34.7) the second batch (inc/partner-writeups-2.php) ?>
 	</div>
 	<?php
 }

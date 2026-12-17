@@ -513,6 +513,36 @@ a "Part of: …" line showing the sentence it belongs to.
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
 
+## Partners' write-ups, second batch: items (1) to (13) (2.34.7)
+
+On **Skrine → Partners' write-ups**, below the first batch. Only items (1) Arbitration to (13) Insurance of the documents and the Dispute Resolution sub-practices; (14) Intellectual Property onwards and the sectors are not touched (a colleague does those).
+
+| Rule | |
+|---|---|
+| Write-up (overview, Our Work, Key Contacts) | From the main document, "Practice Area Selected Experience Quotes". |
+| Quotes and Selected Matters | From "Practice areas quotes and selected matters". Where it says "From main practice area" or "See main practice area document", from the main document. |
+| A practice area's disputes page | Shares the practice area's quotes and rankings (the documents list them once, for both sides). Its matters: its own Disputes Selected Experience if the document gives one (Banking), else the practice area's (Competition). |
+| Dispute Resolution sub-practices that are not practice areas of their own | No quotes, no Recognition, no Insights (Commercial, Civil, Constitutional, Corporate & Shareholder Disputes, Professional Liability). |
+
+What the batch does:
+
+| Page | Change |
+|---|---|
+| Arbitration | Quotes as in the quotes document (the "fast, professional" quote is there twice: shown once). |
+| Banking & Finance | Disputes page: the same 3 Chambers quotes and the same rankings as the main page. |
+| Competition & Antitrust | All 5 matters on both pages; the disputes page gets the same quotes and rankings. |
+| Construction & Engineering Disputes | **New page** (disputes-only: in Practice Areas and in Dispute Resolution): write-up, 4 contacts, 11 quotes, matters under their sub-headings (card titles), rankings with Band / Tier. |
+| Projects, Infrastructure & Energy | **New page**: write-up, Richard Khoo and Rachel Chiah, 5 quotes, 5 matters. |
+| Construction, Engineering, Projects and Infrastructure | Old page: **to the Bin**. Its address opens Construction & Engineering Disputes. |
+| Corporate / Mergers & Acquisitions | One page (the Corporate & Commercial one, renamed): full write-up, 8 matters, 6 quotes, Band 2 / Tier 1, no Disputes side. Mergers & Acquisitions goes **to the Bin**; its address opens this page, and its Insights show here. |
+| Corporate & Shareholder Disputes | **New** Dispute Resolution sub-page (write-up and 3 contacts). |
+| Constitutional & Administrative Law, Professional Liability & Indemnity | Now Dispute Resolution sub-pages only (no tile on Practice Areas), no quotes; 5 matters each; Professional Liability's write-up from the document. |
+| Insurance & Reinsurance | No quote on the main page (the document has none yet); the Benchmark quote stays on its disputes page. |
+
+**Put back the second batch** deletes the new pages, brings the removed ones back as they were, and restores every box, the Areas of Dispute list and the old addresses. Put back the second batch before the first. Pages in the Bin can be emptied later (Practice Areas → Bin) once everyone is happy.
+
+Also: the quotes band no longer flickers when the mouse leaves it. The data is `src/seed/partner-writeups-2.json`.
+
 ## Each page shows its own matters, "&" in names, smooth Our Work (2.34.0)
 
 | What | How it works now |

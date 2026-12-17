@@ -209,7 +209,14 @@
     prev.addEventListener("click", function () { go(qi - 1); restart(); });
     next.addEventListener("click", function () { go(qi + 1); restart(); });
     hero.addEventListener("mouseenter", function () { clearInterval(timer); hero.classList.add("is-paused"); });
-    hero.addEventListener("mouseleave", function () { hero.classList.remove("is-paused"); go(qi); restart(); });
+    // hero.addEventListener("mouseleave", function () { hero.classList.remove("is-paused"); go(qi); restart(); });
+    // (2.34.7) leaving the band no longer redraws the same quote (that replayed its fade-in: a flicker);
+    // only the progress bar starts again, with the timer
+    hero.addEventListener("mouseleave", function () {
+      hero.classList.remove("is-paused");
+      fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+      restart();
+    });
     go(0);
     restart();
     return show(hero);
@@ -1563,6 +1570,12 @@
     // "disputes:<slug>"), or its practice label points here (js/alert-practice-links.js)
     var MAP = window.SKRINE_ALERT_PRACTICE || {};
     var mine = [slug].concat(otherSlug ? [otherSlug] : []);
+    // (2.34.7) a page that replaced others (e.g. Corporate / M&A for Mergers & Acquisitions) also lists what
+    // was tagged with them (D.moved: "area:old" → "area:new")
+    Object.keys(D.moved || {}).forEach(function (k) {
+      var to = String(D.moved[k]).replace(/^(area|disputes):/, "");
+      if (mine.indexOf(to) > -1) mine.push(k.replace(/^(area|disputes):/, ""));
+    });
     var linked = function (a) {
       if (a.areas) return mine.some(function (s) { return a.areas.indexOf("area:" + s) > -1 || a.areas.indexOf("disputes:" + s) > -1; });
       var m = a.practice && MAP[a.practice];

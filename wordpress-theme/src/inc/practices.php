@@ -371,6 +371,9 @@ function skrine_practices_data() {
 		'sectors'   => $sectors,
 		'disputes'  => (object) $disputes,
 		'drList'    => $drlist,
+		// (2.34.7) pages that replaced others: old address → new one ("area:…" / "disputes:…"), so the page
+		// also lists the Insights tagged with the page it replaced (inc/partner-writeups-2.php)
+		'moved'     => (object) (array) get_option( 'skrine_practice_moved', array() ),
 	);
 }
 

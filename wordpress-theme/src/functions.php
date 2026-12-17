@@ -132,7 +132,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.33.1' ); // 2.33.1: home page: the Firm awards roll (Law Firms of the Year and others) is back, editable in Customize → Home page → Awards
 // define( 'SKRINE_VERSION', '2.33.2' ); // 2.33.2: ordinary WordPress pages (e.g. Complianz's Cookie Policy) get their own layout instead of showing the home page
 // define( 'SKRINE_VERSION', '2.33.3' ); // 2.33.3: cookie banner: the bottom "Cookie Policy" link hidden (Manage services opens the same page)
-define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
+// define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
+define( 'SKRINE_VERSION', '2.34.7' ); // 2.34.7: Partners' write-ups, second batch for items (1)–(13): quotes and matters from the quotes document, disputes pages share quotes and rankings, Construction & Engineering Disputes and Projects, Infrastructure & Energy as new pages, Corporate / Mergers & Acquisitions as one page, Constitutional, Professional Liability and Corporate & Shareholder Disputes under Dispute Resolution only, old addresses redirected; no flicker when the mouse leaves the quotes
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -186,6 +187,7 @@ require get_template_directory() . '/inc/recaptcha.php';        // after mail-se
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';
 require get_template_directory() . '/inc/partner-writeups.php'; // Skrine → Partners' write-ups: the Dec 2026 write-ups in one click, with Put back (2.33.0; after importer.php)
+require get_template_directory() . '/inc/partner-writeups-2.php'; // its second batch: corrections for items (1)–(13), new and removed pages, old addresses (2.34.7; after partner-writeups.php)
 require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
 require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
 require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)
