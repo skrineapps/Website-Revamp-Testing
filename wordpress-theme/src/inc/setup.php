@@ -185,6 +185,16 @@ add_action( 'admin_init', function () {
 				}
 			}
 		}
+		// 2.34.10: Maritime and Shipping Disputes from the (11) write-up: its opening line, its selected matter and
+		// its own quotes (the Maritime sector post's disputes side). Once.
+		if ( empty( $done['maritime-disputes-23410'] ) && skrine_refresh_practice( 'maritime-and-shipping', array( 'd_intro', 'd_matters', 'd_matters_mode', 'd_quotes' ), 'skrine_sector' ) ) {
+			$done['maritime-disputes-23410'] = 1;
+		}
+		// 2.34.10: the home page Firm awards label without the years, if it was saved with the old wording
+		$rl = get_theme_mod( 'skrine_home_roll_label', null );
+		if ( null !== $rl && false !== strpos( (string) $rl, '2025' ) ) {
+			set_theme_mod( 'skrine_home_roll_label', trim( preg_replace( '/\s*[·\-–—|]\s*\d{4}\s*[–\-]\s*\d{4}\s*$/u', '', (string) $rl ) ) );
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
@@ -192,17 +202,18 @@ add_action( 'admin_init', function () {
 
 /* a saved Practice Area takes its fields from the theme's seed (seed/practices.json): all of them, or only
    the ones named; its photos stay when it has some. False when the seed or the saved page is missing. */
-function skrine_refresh_practice( $slug, $keys = null ) {
+// (2.34.10) also for a Sector post: $type 'skrine_sector' reads seed/sectors.json
+function skrine_refresh_practice( $slug, $keys = null, $type = 'skrine_practice' ) {
 	if ( ! function_exists( 'skrine_seed' ) ) {
 		return false;
 	}
 	$seed = null;
-	foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+	foreach ( (array) skrine_seed( 'skrine_sector' === $type ? 'sectors' : 'practices' ) as $r ) {
 		if ( isset( $r['slug'] ) && $slug === $r['slug'] ) {
 			$seed = $r;
 		}
 	}
-	$post = get_posts( array( 'post_type' => 'skrine_practice', 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1 ) );
+	$post = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1 ) );
 	if ( ! $seed || ! $post ) {
 		return false;
 	}

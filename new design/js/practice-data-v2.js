@@ -2543,7 +2543,10 @@ window.SKRINE_CAPABILITIES_V2 = {
   "maritime-and-shipping-disputes": {
    "slug": "maritime-and-shipping-disputes",
    "title": "Maritime and Shipping Disputes",
-   "intro": [],
+   // "intro": [],
+   "intro": [
+    "We advise and represent shipowners, charterers, cargo interests, P&I clubs, insurers, financiers, port operators and other participants in the maritime industry on corporate, finance, regulatory and contentious matters."
+   ],
    "groups": [
     {
      "title": "Charterparty, Cargo and Casualty Claims",
@@ -2565,7 +2568,10 @@ window.SKRINE_CAPABILITIES_V2 = {
    ],
    "img": "sectors/maritime-and-shipping",
    "parent": "maritime-and-shipping",
-   "parentType": "sector"
+   "parentType": "sector",
+   "matters": [
+    "Acted for a European financial institution and a bunker supplier in enforcing a London-seated maritime arbitration award, resulting in a Federal Court decision on the routes for enforcing foreign awards."
+   ]
   }
  },
  "drList": [

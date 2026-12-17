@@ -1248,7 +1248,9 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (every && !reduce) {
       var hold = { hover: false, focus: false, touch: false, away: true }, timer = 0, touchTimer = 0;
-      var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden; };
+      // var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden; };
+      // (Dec 2026) also held while a matter card is open (readMore)
+      var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden || sec.classList.contains("has-open-card"); };
       var tick = function () {
         if (held() || !looping) return;
         by(1, 800);
@@ -1608,7 +1610,110 @@
       }
       return card;
     });
-    root.appendChild(carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 }));
+    // root.appendChild(carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 }));
+    var mSec = carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 });
+    root.appendChild(mSec);
+    readMore(mSec);
+  }
+
+  /* (Dec 2026) a long matter: "Read more" under its cut-off text opens the card downwards to the full
+     text (the other cards keep their size). Hovering another card, leaving the carousel, or a tap
+     anywhere else closes it again. Works on the carousel's copies too (one listener on the strip). */
+  function readMore(sec) {
+    var track = sec.querySelector(".cv2-car-track");
+    if (!track) return;
+    var open = null;
+    function mark() {
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) {
+        var p = c.querySelector(".cv2-mt-text");
+        if (!p || c.classList.contains("is-open")) return;
+        var long = p.scrollHeight > p.clientHeight + 2;
+        c.classList.toggle("has-more", long);
+        if (long && !c.querySelector(".cv2-mt-more")) {
+          var b = el("button", "cv2-mt-more", "Read more");
+          b.type = "button";
+          b.setAttribute("aria-expanded", "false");
+          b.appendChild(icon("fa-solid fa-chevron-down"));
+          p.insertAdjacentElement("afterend", b);
+        }
+      });
+    }
+    function lock() {
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) { c.style.height = c.offsetHeight + "px"; });
+      track.classList.add("has-open");
+    }
+    function unlock() {
+      track.classList.remove("has-open");
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) { c.style.height = ""; });
+    }
+    function setLabel(c, isOpen) {
+      var b = c.querySelector(".cv2-mt-more");
+      if (!b) return;
+      b.firstChild.nodeValue = isOpen ? "Show less" : "Read more";
+      b.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+    function close(now) {
+      var c = open;
+      if (!c) return;
+      open = null;
+      sec.classList.remove("has-open-card");
+      setLabel(c, false);
+      var shut = function () {
+        c.classList.remove("is-open");
+        if (!open) unlock();
+      };
+      if (now) { shut(); return; }
+      c.style.height = c.offsetHeight + "px";
+      void c.offsetHeight;
+      c.style.height = (c._h || 0) + "px";
+      setTimeout(shut, 380);
+    }
+    function openCard(c) {
+      if (open === c) return;
+      if (open) close(true);
+      if (!track.classList.contains("has-open")) lock();
+      c._h = parseFloat(c.style.height) || c.offsetHeight;
+      c.classList.add("is-open");
+      c.style.height = "auto";
+      var full = c.offsetHeight;
+      c.style.height = c._h + "px";
+      void c.offsetHeight;
+      c.style.height = full + "px";
+      open = c;
+      sec.classList.add("has-open-card");
+      setLabel(c, true);
+    }
+    track.addEventListener("click", function (e) {
+      var b = e.target.closest(".cv2-mt-more");
+      if (!b) return;
+      e.preventDefault();
+      var c = b.closest(".cv2-mt");
+      if (open === c) close(); else openCard(c);
+    });
+    // another card under the pointer, or the pointer leaves the carousel: back to size
+    track.addEventListener("mouseover", function (e) {
+      var c = e.target.closest(".cv2-mt");
+      if (open && c && c !== open) close();
+    });
+    sec.addEventListener("mouseleave", function () { if (open) close(); });
+    // a tap or click anywhere outside the open card
+    document.addEventListener("pointerdown", function (e) {
+      if (open && !open.contains(e.target)) close();
+    });
+    // the strip moved on (arrows, dots, swipe): close, so nothing stays open out of view
+    track.addEventListener("scroll", function () {
+      if (open && !open.contains(document.activeElement)) {
+        var r = open.getBoundingClientRect(), t = track.getBoundingClientRect();
+        if (r.right < t.left + 20 || r.left > t.right - 20) close(true);
+      }
+    }, { passive: true });
+    requestAnimationFrame(function () { requestAnimationFrame(mark); });
+    setTimeout(mark, 600);
+    var rw = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rw);
+      rw = setTimeout(function () { close(true); mark(); }, 150);
+    });
   }
 
   /* ---------- Insights ---------- */

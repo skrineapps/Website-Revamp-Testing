@@ -79,7 +79,7 @@ function skrine_home_fields() {
 		array( 'awards_deck', 'skrine_home_awards', 'Line under the heading', 'text', '' ),
 		// 2.30.0: the rolling firm awards were taken off the home page
 		// 2.32.2: back on the home page
-		array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards · 2025–2026".' ),
+		array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards".' ),
 		array( 'ranked_eyebrow', 'skrine_home_awards', 'Individually ranked: small label', 'text', '' ),
 		array( 'ranked_title', 'skrine_home_awards', 'Individually ranked: heading', 'text', 'e.g. "Individually ranked".' ),
 	);

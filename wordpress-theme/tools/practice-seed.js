@@ -168,7 +168,9 @@ module.exports = function practiceSeed(ND) {
     if (X) {
       const dk = INSIGHT_KEYS[X.slug] || [[], []];
       Object.assign(meta, {
-        has_disputes: "1", d_slug: X.slug, d_title: X.title, d_img: X.img || "", d_quotes: LIT_QUOTES,
+        // has_disputes: "1", d_slug: X.slug, d_title: X.title, d_img: X.img || "", d_quotes: LIT_QUOTES,
+        // (2.34.10) a sector disputes page with its own quotes (e.g. Maritime) keeps them; others: Dispute Resolution's
+        has_disputes: "1", d_slug: X.slug, d_title: X.title, d_img: X.img || "", d_quotes: X.slug in TP ? quotes(TP[X.slug]) : LIT_QUOTES,
         d_intro: lines(X.intro), d_intro_note: X.introNote || "",
         d_contacts: lines(X.contacts), d_contacts_note: X.contactsNote || "",
         d_groups: sections(workGroups(X.groups || [])),

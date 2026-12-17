@@ -1216,3 +1216,25 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 /* (Dec 2026) a bullet list inside a page's Overview (Overview lines starting with "•"), sized like its paragraphs */
 .pa-overview .pa-overview-list { margin: 12px 0 16px; padding-left: 20px; font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); }
 .pa-overview .pa-overview-list li + li { margin-top: 2px; }
+
+/* (Dec 2026) Selected Matters: "Read more" on a long matter opens its card downwards to the full text
+   (js: readMore). While one is open the strip lines its cards up at the top, each held at its own height,
+   so only the open card grows. */
+.cv2-car-track.has-open { align-items: start; }
+.cv2-car-track.has-open .cv2-mt { transition: transform 0.35s var(--ease), box-shadow 0.35s, height 0.38s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.cv2-mt.is-open .cv2-mt-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.cv2-mt.is-open { z-index: 2; box-shadow: 0 1px 0 var(--grey-300), 0 26px 48px -22px rgba(0, 0, 0, 0.45); }
+.cv2-mt-more {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 700 13.5px/1.2 var(--font-body); color: var(--red);
+}
+.cv2-mt-more i { font-size: 10px; transition: transform 0.3s var(--ease); }
+.cv2-mt-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cv2-mt.is-open .cv2-mt-more i { transform: rotate(180deg); }
+.cv2-mt--disputes .cv2-mt-more { color: #fff; }
+/* the open card's shadow: softer and closer, and room for it under the strip (the strip clips what spills
+   out of it), so it fades out naturally instead of ending in a straight edge */
+.cv2-mt.is-open { box-shadow: 0 1px 0 var(--grey-300), 0 14px 28px -16px rgba(0, 0, 0, 0.28), 0 4px 10px -6px rgba(0, 0, 0, 0.12); }
+.cv2-car-track.has-open { padding-bottom: 44px; margin-bottom: -24px; }
