@@ -129,7 +129,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.32.0' ); // 2.32.0: Selected Matters shows only the matters typed in (no lawyer profiles, Transaction News or example text; none = no section); Show / Matters to hide / Profile headings boxes removed; sectors get Recognition and Selected Matters
 // define( 'SKRINE_VERSION', '2.32.1' ); // 2.32.1: home globe redesigned: a large globe behind the section that zooms in on KL, India and China as you scroll, an even network of routes, frosted veils behind the text; Cases & Transactions arrows clickable again (fix lost in a merge)
 // define( 'SKRINE_VERSION', '2.33.0' ); // 2.33.0: Skrine → Partners' write-ups: one click puts the partners' Dec 2026 write-ups into the Practice Areas and Sectors (with Put back); no Insights on Dispute Resolution topics (Commercial, Civil …)
-define( 'SKRINE_VERSION', '2.33.1' ); // 2.33.1: home page: the Firm awards roll (Law Firms of the Year and others) is back, editable in Customize → Home page → Awards
+// define( 'SKRINE_VERSION', '2.33.1' ); // 2.33.1: home page: the Firm awards roll (Law Firms of the Year and others) is back, editable in Customize → Home page → Awards
+// define( 'SKRINE_VERSION', '2.33.2' ); // 2.33.2: ordinary WordPress pages (e.g. Complianz's Cookie Policy) get their own layout instead of showing the home page
+define( 'SKRINE_VERSION', '2.33.3' ); // 2.33.3: cookie banner: the bottom "Cookie Policy" link hidden (Manage services opens the same page)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
