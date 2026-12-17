@@ -25,7 +25,7 @@
     var arcLink = document.createElement("a");
     arcLink.className = "month-rail-archive";
     arcLink.href = "archive.html?type=alert";
-    arcLink.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Older alerts in the Archive</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    arcLink.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Archive</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
     railEl.parentNode.insertBefore(arcLink, railEl.nextSibling);
     /* phones and tablets: the months list is hidden there, so the same link sits above the alerts */
     var listEl = document.getElementById("alertList");
