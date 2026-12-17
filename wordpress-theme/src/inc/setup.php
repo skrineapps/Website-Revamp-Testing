@@ -82,6 +82,14 @@ add_action( 'admin_init', function () {
 		}
 		// 2.34.3: the "Prefer to start with your industry?  [Explore our sectors →]" band at the foot of
 		// Practice Areas, added to the page's saved wording (saved before the band existed); the rest is left as it is
+		// 2.37.1: the Alerts page's saved wording without the "Archive" label above the months list (alerts.html)
+		$al = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'alerts' ) : null;
+		if ( $al && false !== strpos( $al->post_content, 'month-rail-title' ) ) {
+			$new = preg_replace( '#[ \t]*<p class="month-rail-title">[^<]*</p>[ \t]*\r?\n?#', '', $al->post_content );
+			if ( null !== $new && $new !== $al->post_content ) {
+				wp_update_post( array( 'ID' => $al->ID, 'post_content' => wp_slash( $new ) ) );
+			}
+		}
 		$pa = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'capabilities-v2' ) : null;
 		if ( $pa && false === strpos( $pa->post_content, 'pa-next' ) ) {
 			$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";
