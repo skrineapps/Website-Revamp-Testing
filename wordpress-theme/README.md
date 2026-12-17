@@ -513,6 +513,24 @@ a "Part of: …" line showing the sentence it belongs to.
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
 
+## Partners' write-ups: one click (2.33.0)
+
+**Skrine → Partners' write-ups** puts the partners' December 2026 write-ups into the site in one click. The text comes from "Practice Area Selected Experience Quotes - 15122026" (the write-ups); the quotes and Selected Matters come from "Practice areas quotes and selected matters", which wins where the two differ.
+
+| What | How |
+|---|---|
+| Before you click | The screen lists every page and the boxes that will change. Click a box name to see the wording now and after. Pages it cannot find are skipped and listed at the top. |
+| Apply | Writes only the boxes listed (Overview, Our Work, Key Contacts, Selected Matters, Accolades, Recognition, and the same on the Disputes side). Everything else on the page stays. White-Collar is renamed "White-Collar Defence" (same address). |
+| Recognition | Replaced where the document gives rankings. Otherwise emptied, so the section is hidden. Banking ("as per new website") keeps what it shows now. |
+| Employment, International Trade | One page each (the Disputes side is switched off). Their rows in the Areas of Dispute list now open the practice area page. |
+| Areas of Dispute list | Adds "Competition and Antitrust" after Commercial. |
+| Put back | Undoes everything: the old wording, titles and list come back. Edits made to those boxes after Apply are lost, so use it soon or not at all. |
+| After either button | Purge the cache: LiteSpeed Cache → Toolbox → Purge All. |
+
+Not in this import (waiting for the partners): Corporate + M&A, Construction, Restructuring, Wills & Probate, Media and Entertainment, the "[BDCS Team to insert]" items.
+
+The data is `src/seed/partner-writeups.json`. Dispute Resolution topics (Commercial Disputes, Civil Disputes …) no longer show an Insights section.
+
 ## Selected Matters and Recognition: only what is typed in (2.32.0)
 
 - **Practice areas, Dispute Resolution topics and sectors** show under **Selected Matters** only the matters typed

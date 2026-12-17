@@ -127,7 +127,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
 // define( 'SKRINE_VERSION', '2.31.0' ); // 2.31.0: home page: Chambers 2027 card, 25 individually ranked (Chambers 2027, else Legal 500 2026), "View all awards" under the cards, rolling firm awards removed, loading screen when the page is slow; Life at Skrine: "Archive" on any story; Professional Development talks shown without pages of their own; Sports & Social list (Firm trips … Founders' Day)
 // define( 'SKRINE_VERSION', '2.32.0' ); // 2.32.0: Selected Matters shows only the matters typed in (no lawyer profiles, Transaction News or example text; none = no section); Show / Matters to hide / Profile headings boxes removed; sectors get Recognition and Selected Matters
-define( 'SKRINE_VERSION', '2.32.1' ); // 2.32.1: home globe redesigned: a large globe behind the section that zooms in on KL, India and China as you scroll, an even network of routes, frosted veils behind the text; Cases & Transactions arrows clickable again (fix lost in a merge)
+// define( 'SKRINE_VERSION', '2.32.1' ); // 2.32.1: home globe redesigned: a large globe behind the section that zooms in on KL, India and China as you scroll, an even network of routes, frosted veils behind the text; Cases & Transactions arrows clickable again (fix lost in a merge)
+define( 'SKRINE_VERSION', '2.33.0' ); // 2.33.0: Skrine → Partners' write-ups: one click puts the partners' Dec 2026 write-ups into the Practice Areas and Sectors (with Put back); no Insights on Dispute Resolution topics (Commercial, Civil …)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -180,6 +181,7 @@ require get_template_directory() . '/inc/mail-settings.php';    // after forms.p
 require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';
+require get_template_directory() . '/inc/partner-writeups.php'; // Skrine → Partners' write-ups: the Dec 2026 write-ups in one click, with Put back (2.33.0; after importer.php)
 require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
 require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
 require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)

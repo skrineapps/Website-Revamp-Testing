@@ -1523,6 +1523,13 @@
       var m = a.practice && MAP[a.practice];
       return !!m && !m.sector && mine.indexOf(m.slug) > -1;
     };
+    // (2.33.0) a Dispute Resolution topic (e.g. Civil Disputes, Commercial Disputes): no Insights picked by
+    // practice label, topic or alert link (the partners asked for none on these pages), only the alerts and
+    // publications chosen for it by hand ("Also show")
+    if (page.parent === "dispute-resolution" && page.parentType !== "sector" && !otherSlug) {
+      keys = null;
+      linked = function () { return false; };
+    }
     if (!keys && !add.length && !ALERTS.some(linked)) return;
     var items = [];
     var alertItem = function (a) {
