@@ -134,21 +134,6 @@
   },
   {
    "type": "skrine_practice",
-   "slug": "professional-liability-and-indemnity",
-   "label": "Professional Liability & Indemnity",
-   "set": {
-    "kind": "dispute-area",
-    "belongs_to": "dispute-resolution",
-    "intro": "We advise and represent lawyers and medical practitioners, and their insurers, in negligence claims, professional indemnity matters and disciplinary proceedings. We handle matters from the initial assessment of liability and exposure through to pre-trial proceedings, trial, appeals and settlement negotiations.\nWhere a matter involves specialised professional, technical or medical issues, we work closely with experts to assess the evidence and develop the defence strategy. We also advise on the interaction between civil claims, insurance and disciplinary proceedings. For our work for engineers, architects and construction professionals, please see our Construction and Engineering practice area.",
-    "groups": "## Doctors and Hospitals\nRepresentation of medical practitioners in inquiries and disciplinary proceedings before the Malaysian Medical Council.\nDefence of negligence claims against medical practitioners and healthcare providers.\nAdvice on consultancy agreements, service agreements and other contractual arrangements between medical practitioners, hospitals and healthcare facilities.\n\n## Legal Professionals\nDefence of negligence claims against lawyers and law firms, including under the Malaysian Bar’s professional indemnity scheme.",
-    "contacts": "Loo Peh Fern",
-    "matters": "Acted as lead counsel for a law firm in a contested trial involving impersonation fraud conducted through emails and a fictitious email domain.\nActed as lead counsel for a solicitor in a suit alleging failure to follow the client’s instructions.\nDefended an advocate and solicitor sued for conspiracy to defraud and professional negligence.\nDefended a medical professional before the High Court in a claim alleging negligent treatment and management of a patient.\nActed for medical professionals in disciplinary inquiries before the Malaysian Medical Council involving allegations concerning the preparation of a medical report and the professional’s personal conduct.",
-    "quotes": "",
-    "recognition": ""
-   }
-  },
-  {
-   "type": "skrine_practice",
    "slug": "insurance-and-reinsurance",
    "label": "Insurance & Reinsurance",
    "set": {
@@ -160,8 +145,7 @@
   "retarget": {
    "disputes:construction-engineering-projects-and-infrastructure-disputes": "area:construction-and-engineering-disputes",
    "disputes:corporate-and-commercial-disputes": "disputes:corporate-and-shareholder-disputes",
-   "area:constitutional-and-administrative-law": "disputes:constitutional-and-administrative-law",
-   "area:professional-liability-and-indemnity": "disputes:professional-liability-and-indemnity"
+   "area:constitutional-and-administrative-law": "disputes:constitutional-and-administrative-law"
   },
   "relabel": {
    "area:construction-and-engineering-disputes": "Construction and Engineering",
@@ -174,7 +158,7 @@
   "disputes:construction-engineering-projects-and-infrastructure-disputes": "area:construction-and-engineering-disputes",
   "area:mergers-and-acquisitions": "area:corporate-and-commercial",
   "disputes:corporate-and-commercial-disputes": "disputes:corporate-and-shareholder-disputes",
-  "area:constitutional-and-administrative-law": "disputes:constitutional-and-administrative-law",
-  "area:professional-liability-and-indemnity": "disputes:professional-liability-and-indemnity"
- }
+  "area:constitutional-and-administrative-law": "disputes:constitutional-and-administrative-law"
+ },
+ "note_2_34_10": "Professional Liability and Indemnity taken out of this batch: it stays removed (Draft) as in 2.34.5"
 }

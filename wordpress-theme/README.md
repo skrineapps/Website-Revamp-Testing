@@ -536,12 +536,22 @@ What the batch does:
 | Construction, Engineering, Projects and Infrastructure | Old page: **to the Bin**. Its address opens Construction & Engineering Disputes. |
 | Corporate / Mergers & Acquisitions | One page (the Corporate & Commercial one, renamed): full write-up, 8 matters, 6 quotes, Band 2 / Tier 1, no Disputes side. Mergers & Acquisitions goes **to the Bin**; its address opens this page, and its Insights show here. |
 | Corporate & Shareholder Disputes | **New** Dispute Resolution sub-page (write-up and 3 contacts). |
-| Constitutional & Administrative Law, Professional Liability & Indemnity | Now Dispute Resolution sub-pages only (no tile on Practice Areas), no quotes; 5 matters each; Professional Liability's write-up from the document. |
+<!-- (2.34.10: Professional Liability taken out, see below) | Constitutional & Administrative Law, Professional Liability & Indemnity | Now Dispute Resolution sub-pages only (no tile on Practice Areas), no quotes; 5 matters each; Professional Liability's write-up from the document. | -->
+| Constitutional & Administrative Law | Now a Dispute Resolution sub-page only (no tile on Practice Areas), no quotes; 5 matters. |
 | Insurance & Reinsurance | No quote on the main page (the document has none yet); the Benchmark quote stays on its disputes page. |
 
 **Put back the second batch** deletes the new pages, brings the removed ones back as they were, and restores every box, the Areas of Dispute list and the old addresses. Put back the second batch before the first. Pages in the Bin can be emptied later (Practice Areas → Bin) once everyone is happy.
 
 Also: the quotes band no longer flickers when the mouse leaves it. The data is `src/seed/partner-writeups-2.json`.
+
+## Quotes band carries on after a pause (2.34.10)
+
+Pointing at the quotes band pauses it (the quote stays, the red bar stops). Moving the mouse off now carries on from
+where it stopped: the bar continues and the next quote comes when the bar is full. Before, the bar and the 7-second
+timer started again from zero.
+
+Also in 2.34.10: **Professional Liability and Indemnity is taken out of the second batch.** It stays removed, as in
+2.34.5 (Draft; its address opens Dispute Resolution). The batch no longer changes it, its Areas of Dispute row, or its address.
 
 ## Each page shows its own matters, "&" in names, smooth Our Work (2.34.0)
 
