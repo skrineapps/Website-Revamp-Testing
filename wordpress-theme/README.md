@@ -544,6 +544,21 @@ What the batch does:
 
 Also: the quotes band no longer flickers when the mouse leaves it. The data is `src/seed/partner-writeups-2.json`.
 
+## Partners' write-ups, third batch: disputes pages from (14) onwards and sectors (2.37.3)
+
+Skrine → Partners' write-ups → **Third batch** (under the second). It makes the disputes pages of (14) Intellectual
+Property onwards and of the sectors work the same way as items (1) to (13):
+
+| Disputes page | Change |
+|---|---|
+| Intellectual Property, Oil, Gas & Energy, TMT | Quotes: the practice area's (the quotes document says "From main practice area"; the main document gives the Disputes part none of its own). Recognition: the practice area's. |
+| Real Estate | Recognition: the practice area's. Its own Benchmark quote stays (the main document gives the Disputes part its own). |
+| Maritime & Shipping (sector) | Recognition: the sector's. |
+| Aviation (sector) | The 11 general Dispute Resolution quotes removed (the document: none for Aviation yet). |
+
+Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
+batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
+
 ## Sector Our Work: numbered rows (2.34.13)
 
 On a sector page with a Disputes side, Our Work has an Advisory box and a red Disputes box. Points typed without

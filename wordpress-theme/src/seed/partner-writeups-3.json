@@ -1,0 +1,57 @@
+{
+ "version": "2.37.3",
+ "note": "Disputes pages share the practice area / sector rankings; quotes from the quotes document, or the main document where it says so (own Disputes quotes if given, else the main page’s)",
+ "entries": [
+  {
+   "type": "skrine_practice",
+   "slug": "intellectual-property",
+   "label": "Intellectual Property",
+   "set": {
+    "d_quotes": "The team at Skrine has a varied and experienced skillset and knowledge, making it cross-functional to service a business in multiple areas.\n— Chambers Asia-Pacific 2027\n\nSkrine provides strong professional knowledge, technical expertise and can field a team of experienced and commercially-minded lawyers.\n— Chambers Asia-Pacific 2027\n\nThe team exhibits very strong communication and risk mitigation skills.\n— Chambers Asia-Pacific 2027",
+    "d_recognition": "Chambers Asia-Pacific 2026: Intellectual Property; Band 1\nBenchmark Litigation Asia-Pacific 2026: Intellectual Property; Tier 1\nLegal 500 Asia Pacific 2026: Intellectual Property; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "oil-gas-and-energy",
+   "label": "Oil, Gas & Energy",
+   "set": {
+    "d_quotes": "The team has strong local knowledge of the energy industry and the commercial norms of the energy market. They are timely, easy to deal with and very commercial.\n— The Legal 500 Asia Pacific\n\nSkrine has always been able to address our issues thoroughly. They always provide solutions which are practical to our business. Professional and knowledgeable in their areas of expertise.\n— Chambers Asia-Pacific 2027\n\nFariz Abdul Aziz is very effective in supporting the client’s needs. He provides on-point and direct advice.\n— Chambers Asia-Pacific 2026\n\nFariz Bin Abdul Aziz is super responsive and takes an active role in keeping me updated on changes to legislation that might affect our business. He gives clear advice and is excellent on conference calls.\n— The Legal 500 Asia Pacific 2026\n\nFariz Abdul Aziz is an exceptional partner, well versed in the complex oil and gas industry.\n— The Legal 500 Asia Pacific 2025\n\nRichard Khoo Boo Hin and Rachel Chiah lead the projects practice and clearly work together as a team.\n— The Legal 500 Asia Pacific 2026\n\nRachel Chiah is a real stand out. Rachel meets deadlines, works to tight timeframes and provides practical and commercial advice.\n— The Legal 500 Asia Pacific 2026\n\nRichard Khoo Boo Hin and Rachel Chiah are very professional, approachable and down to earth.\n— The Legal 500 Asia Pacific 2025",
+    "d_recognition": "Chambers Asia-Pacific 2026: Projects, Infrastructure & Energy; Band 1\nLegal 500 Asia Pacific 2026: Projects and Energy; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "technology-media-and-telecommunications-tmt",
+   "label": "Technology, Media & Telecommunications (TMT)",
+   "set": {
+    "d_quotes": "Skrine are highly respected and well known for a number of their practice areas, particularly TMT.\n— The Legal 500 Asia Pacific 2026\n\nSkrine’s TMT and DP teams are top-notch. They are responsive, commercial and very reliable, both in terms of turnaround time and advice sought.\n— The Legal 500 Asia Pacific 2026\n\nJillian Chia and Charmayne Ong are excellent, true experts, and provide timely, commercial and clear advice.\n— The Legal 500 Asia Pacific 2026",
+    "d_recognition": "Chambers Asia-Pacific 2026: TMT; Band 1\nLegal 500 Asia Pacific 2026: Telecommunications, Media and Technology; Tier 1"
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "real-estate",
+   "label": "Real Estate",
+   "set": {
+    "d_recognition": "Chambers Asia-Pacific 2026: Real Estate; Band 3\nLegal 500 Asia Pacific 2026: Real Estate and Construction; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "maritime-and-shipping",
+   "label": "Maritime & Shipping (sector)",
+   "set": {
+    "d_recognition": "Chambers Asia-Pacific 2026: Shipping; Band 2\nLegal 500 Asia Pacific 2026: Shipping; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "aviation",
+   "label": "Aviation (sector)",
+   "set": {
+    "d_quotes": ""
+   }
+  }
+ ]
+}
