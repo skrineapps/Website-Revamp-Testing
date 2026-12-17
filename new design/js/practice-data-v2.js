@@ -891,6 +891,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/regulatory-compliance",
    "kind": "practice"
   },
+  /* (Dec 2026) Mergers and Acquisitions removed from the practice areas (the entry is kept here, switched off)
   {
    "slug": "mergers-and-acquisitions",
    "title": "Mergers and Acquisitions",
@@ -960,6 +961,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/corporate",
    "kind": "practice"
   },
+  */
   {
    "slug": "oil-gas-and-energy",
    "title": "Oil, Gas and Energy",

@@ -87,6 +87,14 @@ add_action( 'admin_init', function () {
 			$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";
 			wp_update_post( array( 'ID' => $pa->ID, 'post_content' => wp_slash( rtrim( $pa->post_content ) . $band ) ) );
 		}
+		// 2.34.4: Mergers and Acquisitions taken off the practice areas: its saved page is set to Draft (kept in
+		// wp-admin → Practice Areas, so it can be published again). Once only, so a later re-publish stays.
+		if ( ! get_option( 'skrine_ma_drafted' ) ) {
+			foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'mergers-and-acquisitions', 'post_status' => 'publish', 'numberposts' => 1 ) ) as $ma ) {
+				wp_update_post( array( 'ID' => $ma->ID, 'post_status' => 'draft' ) );
+			}
+			update_option( 'skrine_ma_drafted', 1 );
+		}
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );
