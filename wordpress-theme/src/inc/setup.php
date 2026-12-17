@@ -195,6 +195,20 @@ add_action( 'admin_init', function () {
 		if ( null !== $rl && false !== strpos( (string) $rl, '2025' ) ) {
 			set_theme_mod( 'skrine_home_roll_label', trim( preg_replace( '/\s*[·\-–—|]\s*\d{4}\s*[–\-]\s*\d{4}\s*$/u', '', (string) $rl ) ) );
 		}
+		// 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts the theme brought in as "Archive" are
+		// current alerts now (seed/alerts.json). Only the theme's own posts are changed (found by their seed key), once.
+		if ( empty( $done['alerts-2026-2361'] ) && function_exists( 'skrine_seed' ) && function_exists( 'skrine_seeded_post' ) ) {
+			foreach ( (array) skrine_seed( 'alerts' ) as $r ) {
+				if ( empty( $r['key'] ) || empty( $r['date'] ) || 0 !== strpos( (string) $r['date'], '2026-' ) || (string) $r['date'] >= '2026-07-01' ) {
+					continue;
+				}
+				$pid = skrine_seeded_post( 'skrine_alert', 'skrine_alert:' . $r['key'] );
+				if ( $pid ) {
+					delete_post_meta( is_object( $pid ) ? $pid->ID : (int) $pid, '_sk_archived' );
+				}
+			}
+			$done['alerts-2026-2361'] = 1;
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
