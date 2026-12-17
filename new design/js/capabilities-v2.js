@@ -1922,7 +1922,15 @@
       // Our Work split: Disputes wide, its Advisory side narrow (not for areas sitting only under Dispute Resolution)
       // addWork(detail, X, "Disputes", X.parent !== "dispute-resolution" ? parent : null, "Advisory", parentUrl(X));
       // disputes only: no Advisory box
-      addWork(detail, X, "Disputes", null);
+      // addWork(detail, X, "Disputes", null);
+      // (2.37.8) a sector's disputes page (Aviation, Maritime and Shipping): Our Work in the sector design
+      // (numbered rows, as on a sector without a Disputes side); practice areas' disputes pages as before
+      if (isSector) {
+        var xw = workGroups(X.groups || []).filter(function (g) { return !g.title || g.items.length; });
+        if (xw.length) detail.appendChild(sectorWork(xw));
+      } else {
+        addWork(detail, X, "Disputes", null);
+      }
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
