@@ -143,7 +143,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.34.8' ); // 2.34.8: advisory and disputes pages each keep their own quotes; Tax and Revenue new write-up (both sides, own quotes, Legal 500 2026 Tier 2)
 // define( 'SKRINE_VERSION', '2.34.9' ); // 2.34.9: new practice area Wills, Probate and Estate Administration (made once on the site); the Probate row of Areas of Dispute opens it
 // define( 'SKRINE_VERSION', '2.34.10' ); // 2.34.10: quote band: moving the mouse off it carries on from where it paused (the timer and the bar are not started again); Professional Liability and Indemnity taken out of the Partners' write-ups second batch (it stays removed, as in 2.34.5)
-define( 'SKRINE_VERSION', '2.34.11' ); // 2.34.11 (includes 2.34.10): Selected Matters "Read more" (long matters open in place; softer shadow), Maritime and Shipping Disputes from the (11) write-up (opening line, selected matter, own quotes), home Firm awards label without the years (index.html, js/capabilities-v2.js, css/capabilities-v2.css, tools/practice-seed.js, inc/setup.php)
+// define( 'SKRINE_VERSION', '2.34.11' ); // 2.34.11 (includes 2.34.10): Selected Matters "Read more" (long matters open in place; softer shadow), Maritime and Shipping Disputes from the (11) write-up (opening line, selected matter, own quotes), home Firm awards label without the years (index.html, js/capabilities-v2.js, css/capabilities-v2.css, tools/practice-seed.js, inc/setup.php)
+define( 'SKRINE_VERSION', '2.34.12' ); // 2.34.12: alert numbered lists: numbers follow the list's own start / item numbers (points saved one list at a time now read 1, 2, 3 instead of 1, 1, 1), and the unnumbered wrapper the editor's indent adds no longer shows an extra "1." (css/article.css)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
