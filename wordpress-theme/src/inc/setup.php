@@ -141,9 +141,50 @@ add_action( 'admin_init', function () {
 				update_option( 'skrine_ri_split', 1 );
 			}
 		}
+		// 2.34.8: each side keeps its own quotes (advisory / disputes never mixed), and Tax and Revenue's new
+		// write-up. Once each (option skrine_seed_refresh lists what is done).
+		$done = (array) get_option( 'skrine_seed_refresh', array() );
+		$jobs = array(
+			'tax-and-revenue-2348'              => array( 'tax-and-revenue', null ),                                  // the whole write-up
+			'restructuring-and-insolvency-2348' => array( 'restructuring-and-insolvency', array( 'quotes', 'd_quotes' ) ), // quotes only
+		);
+		foreach ( $jobs as $job => $what ) {
+			if ( empty( $done[ $job ] ) && skrine_refresh_practice( $what[0], $what[1] ) ) {
+				$done[ $job ] = 1;
+			}
+		}
+		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
 } );
+
+/* a saved Practice Area takes its fields from the theme's seed (seed/practices.json): all of them, or only
+   the ones named; its photos stay when it has some. False when the seed or the saved page is missing. */
+function skrine_refresh_practice( $slug, $keys = null ) {
+	if ( ! function_exists( 'skrine_seed' ) ) {
+		return false;
+	}
+	$seed = null;
+	foreach ( (array) skrine_seed( 'practices' ) as $r ) {
+		if ( isset( $r['slug'] ) && $slug === $r['slug'] ) {
+			$seed = $r;
+		}
+	}
+	$post = get_posts( array( 'post_type' => 'skrine_practice', 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1 ) );
+	if ( ! $seed || ! $post ) {
+		return false;
+	}
+	foreach ( (array) $seed['meta'] as $k => $v ) {
+		if ( null !== $keys && ! in_array( $k, $keys, true ) ) {
+			continue;
+		}
+		if ( in_array( $k, array( 'img', 'd_img' ), true ) && '' !== (string) get_post_meta( $post[0]->ID, '_sk_' . $k, true ) ) {
+			continue;
+		}
+		update_post_meta( $post[0]->ID, '_sk_' . $k, wp_slash( $v ) );
+	}
+	return true;
+}
 
 /* ---------- "people.html" -> the People page ---------- */
 function skrine_rewrites() {

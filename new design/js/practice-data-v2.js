@@ -1354,12 +1354,56 @@ window.SKRINE_CAPABILITIES_V2 = {
     "Acted for liquidators of 11 entities within a group of companies in their disposal of 71 lands in various States of Peninsular Malaysia and other movable assets."
    ]
   },
+  // {
+  //  "slug": "tax-and-revenue",
+  //  "title": "Tax and Revenue",
+  //  "intro": [
+  //   "We advise Malaysian and international businesses and individuals on direct and indirect tax matters. We help clients assess the tax implications of transactions and business operations, respond to audits and investigations, and challenge assessments and other decisions by revenue authorities.",
+  //   "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings. Customs duties are covered under International Trade, and local authority rates under Real Estate."
+  //  ],
+  //  "groups": [
+  //   {
+  //    "title": "Indirect Tax (Sales and Service Tax)",
+  //    "items": [
+  //     "Sales and service tax (SST) advice on the treatment of goods and services, including registration and exemption issues.",
+  //     "SST audits, disputes and appeals."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Stamp Duty and Real Property Gains Tax",
+  //    "items": [
+  //     "Stamp duty and real property gains tax in connection with transactions and restructurings, including reliefs and exemptions."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Tax Advisory and Incentives",
+  //    "items": [
+  //     "Corporate income tax advice on commercial transactions, business arrangements and restructurings.",
+  //     "Withholding tax and the tax implications of proposed arrangements before implementation.",
+  //     "Tax incentives and exemptions."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Tax Audits, Investigations",
+  //    "items": [
+  //     "Representation in audits and investigations by the Inland Revenue Board of Malaysia, including responding to information requests and making submissions on proposed adjustments."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Sheba Gumis"
+  //  ],
+  //  "img": "practice/tax-and-revenue",
+  //  "kind": "practice",
+  //  "disputes": "tax-and-revenue-disputes"
+  // },
+  // (Dec 2026) Tax and Revenue: the new write-up (the old entry above)
   {
    "slug": "tax-and-revenue",
    "title": "Tax and Revenue",
    "intro": [
     "We advise Malaysian and international businesses and individuals on direct and indirect tax matters. We help clients assess the tax implications of transactions and business operations, respond to audits and investigations, and challenge assessments and other decisions by revenue authorities.",
-    "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings. Customs duties are covered under International Trade, and local authority rates under Real Estate."
+    "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings."
    ],
    "groups": [
     {
@@ -1384,9 +1428,15 @@ window.SKRINE_CAPABILITIES_V2 = {
      ]
     },
     {
-     "title": "Tax Audits, Investigations",
+     "title": "Tax Audits and Investigations",
      "items": [
       "Representation in audits and investigations by the Inland Revenue Board of Malaysia, including responding to information requests and making submissions on proposed adjustments."
+     ]
+    },
+    {
+     "title": "Recognition",
+     "items": [
+      "Legal 500 Asia Pacific 2026: Tax; Tier 2"
      ]
     }
    ],
@@ -2211,29 +2261,80 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "real-estate",
    "parentType": "practice"
   },
+  // "tax-and-revenue-disputes": {
+  //  "slug": "tax-and-revenue-disputes",
+  //  "title": "Tax and Revenue Disputes",
+  //  "intro": [],
+  //  "introNote": "No introductory paragraph has been provided for this page yet.",
+  //  "groups": [
+  //   {
+  //    "title": "",
+  //    "items": [
+  //     "Disputed income tax assessments, transfer pricing adjustments and other contentious tax matters.  ( stamp duty?)",
+  //     "Appeals before the Special Commissioners of Income Tax and the courts, and judicial review proceedings where appropriate."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Lim Koon Huan",
+  //   "Preetha Pillai",
+  //   "Vijay Raj",
+  //   "Manshan Singh"
+  //  ],
+  //  "img": "practice/tax-and-revenue",
+  //  "parent": "tax-and-revenue",
+  //  "parentType": "practice"
+  // },
+  // (Dec 2026) Tax and Revenue Disputes: the new write-up (the old entry above)
   "tax-and-revenue-disputes": {
    "slug": "tax-and-revenue-disputes",
    "title": "Tax and Revenue Disputes",
-   "intro": [],
-   "introNote": "No introductory paragraph has been provided for this page yet.",
+   "intro": [
+    "We advise and represent taxpayers in disputes with the Inland Revenue Board of Malaysia, the Royal Malaysian Customs Department, local authorities and other revenue authorities. Our work covers income tax, real property gains tax, transfer pricing and stamp duty assessments, customs duties and sales and service tax, and local authority rates and assessments, from objections and appeals before the Special Commissioners of Income Tax and the Customs Appeal Tribunal to proceedings in the courts and judicial review.",
+    "Trade remedy matters, including anti-dumping investigations, are covered under International Trade."
+   ],
    "groups": [
     {
-     "title": "",
+     "title": "Customs and Indirect Tax Disputes",
      "items": [
-      "Disputed income tax assessments, transfer pricing adjustments and other contentious tax matters.  ( stamp duty?)",
+      "Disputes over customs duties, tariff classification, customs valuation, preferential tariff treatment and sales and service tax.",
+      "Appeals before the Customs Appeal Tribunal and the courts, and applications for the remission of duties."
+     ]
+    },
+    {
+     "title": "Income Tax, Real Property Gains Tax and Stamp Duty Disputes",
+     "items": [
+      "Disputed income tax assessments, transfer pricing adjustments, real property gains tax and stamp duty assessments, and other contentious tax matters.",
       "Appeals before the Special Commissioners of Income Tax and the courts, and judicial review proceedings where appropriate."
+     ]
+    },
+    {
+     "title": "Local Authority Rates and Assessments",
+     "items": [
+      "Objections to valuation lists and assessment tax (cukai taksiran) imposed by local authorities.",
+      "Rating appeals and judicial review proceedings against local authorities, including challenges to retrospective assessments."
+     ]
+    },
+    {
+     "title": "Recognition",
+     "items": [
+      "Legal 500 Asia Pacific 2026: Tax; Tier 2"
      ]
     }
    ],
    "contacts": [
-    "Lim Koon Huan",
     "Preetha Pillai",
     "Vijay Raj",
     "Manshan Singh"
    ],
    "img": "practice/tax-and-revenue",
    "parent": "tax-and-revenue",
-   "parentType": "practice"
+   "parentType": "practice",
+   "matters": [
+    "Acted for a Japanese construction company in a High Court tax appeal against the Inland Revenue Board on whether a partner’s share of partnership income may be assessed on an estimated basis.",
+    "Acted for a palm oil plantation company in a constitutional challenge to the Windfall Profit Levy Act 1998 and the retrospective validation of levies collected from 1999 to 2023.",
+    "Acted for a foreign government’s tax authority in a claim of about RM1 billion against 64 defendants before the Labuan High Court, arising from a dividend withholding tax refund fraud. The matter has involved interlocutory proceedings up to the Federal Court on freezing orders, offshore secrecy provisions and document seizures, and a trial of more than 250 days, alongside related proceedings in several other jurisdictions."
+   ]
   },
   "technology-media-and-telecommunications-tmt-disputes": {
    "slug": "technology-media-and-telecommunications-tmt-disputes",

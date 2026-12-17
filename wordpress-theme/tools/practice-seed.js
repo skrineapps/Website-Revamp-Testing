@@ -69,7 +69,9 @@ module.exports = function practiceSeed(ND) {
       contacts_note: p.contactsNote || "",
       groups: sections(workGroups(p.groups || [])),
       // quotes: quotes(key && REC[key] ? REC[key].quotes : []),
-      quotes: TP[p.slug] ? quotes(TP[p.slug]) : quotes(key && REC[key] ? REC[key].quotes : []),
+      // quotes: TP[p.slug] ? quotes(TP[p.slug]) : quotes(key && REC[key] ? REC[key].quotes : []),
+      // (Dec 2026) a page listed in testimonials-data.js uses only its own list (an empty list: no quotes yet)
+      quotes: p.slug in TP ? quotes(TP[p.slug]) : quotes(key && REC[key] ? REC[key].quotes : []),
       recognition: lines(recItems(p.groups || [], key).map(rankingLine)),
       matters: lines(p.matters),
       matters_mode: p.matters && p.matters.length ? "own" : "auto",
@@ -108,7 +110,9 @@ module.exports = function practiceSeed(ND) {
         d_insights_hide: "",
         d_img: X.img || "",
         // disputes pages show the dispute resolution quotes (capabilities-v2.js heroFor)
-        d_quotes: LIT_QUOTES,
+        // d_quotes: LIT_QUOTES,
+        // (Dec 2026) the disputes side's own quotes when it has some (testimonials-data.js), never the advisory ones
+        d_quotes: X.slug in TP ? quotes(TP[X.slug]) : LIT_QUOTES,
       });
     }
     // Dispute Resolution: its Areas of Dispute list, as rows ("Opens": disputes:<address> / area:<address> / pending)

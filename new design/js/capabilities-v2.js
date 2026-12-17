@@ -229,8 +229,12 @@
     if (Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only)
     var TP = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices;
-    var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
-    if (tq && tq.length) return quoteBand(tq);
+    // var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
+    // if (tq && tq.length) return quoteBand(tq);
+    // (Dec 2026) each side has its own quotes: a disputes page uses its own list when it has one (else the
+    // dispute resolution quotes), an advisory page only its own; a page listed with none shows no band
+    var tq = TP && (TP.hasOwnProperty(page.slug) ? TP[page.slug] : isDisputes ? TP["dispute-resolution"] : null);
+    if (tq) return tq.length ? quoteBand(tq) : null;
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
