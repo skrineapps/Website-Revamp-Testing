@@ -282,10 +282,89 @@
 
     // each ranking as a dark "honour" card, in the look of the home page's Awards: the band / tier large in a
     // metallic finish (or the directory, when no band is given), the directory and year above, the area below
+    /* (17 Dec 2026) the layout of the home page's Firm awards: one dark panel (the cards' charcoal, red edge and
+       red glow), the ranking on show large on the left (directory, then the practice area, then the result and
+       year), and an index of every ranking on the right. It rolls on by itself every 5 seconds and pauses
+       while the pointer is over it; click a ranking in the index to show it. (?rk=cards: the cards before.) */
+    var rkPick = (/[?&]rk=(cards|light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+    if (items.length && !rkPick) {
+      var parts = items.map(function (r) {
+        var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
+        return { dir: ym ? ym[1] : r.dir, year: ym ? ym[2] : "", area: r.area || (page.title || page.name || ""), result: r.tier || "Ranked" };
+      });
+      var roll = el("div", "cv2-rr" + (parts.length > 1 ? "" : " is-single"));
+      var glow = el("span", "cv2-rk-glow"); glow.setAttribute("aria-hidden", "true"); roll.appendChild(glow);
+      var stage = el("div", "cv2-rr-stage");
+      var uid = "rr" + Math.random().toString(36).slice(2, 7);
+      parts.forEach(function (p, i) {
+        var fig = el("figure", "cv2-rr-item" + (i === 0 ? " is-current" : ""));
+        fig.id = uid + "-" + i;
+        if (parts.length > 1) { fig.setAttribute("role", "tabpanel"); fig.setAttribute("aria-labelledby", uid + "-t" + i); }
+        fig.appendChild(el("strong", "cv2-rr-dir", p.dir.replace(/-/g, "‑")));
+        if (p.area) fig.appendChild(el("span", "cv2-rr-area", p.area));
+        var foot = el("p", "cv2-rr-foot");
+        foot.appendChild(el("span", "cv2-rr-result", p.result));
+        if (p.year) foot.appendChild(el("span", "cv2-rr-year", p.year));
+        fig.appendChild(foot);
+        stage.appendChild(fig);
+      });
+      roll.appendChild(stage);
+      if (parts.length > 1) {
+        var side = el("div", "cv2-rr-side");
+        // side.appendChild(el("p", "cv2-rr-label", "Rankings · " + parts.length));
+        side.appendChild(el("p", "cv2-rr-label", "Rankings"));   // (the count removed)
+        var ol = el("ol", "cv2-rr-index");
+        ol.setAttribute("role", "tablist");
+        ol.setAttribute("aria-label", "Choose a ranking");
+        var tabs = [];
+        parts.forEach(function (p, i) {
+          var li2 = el("li");
+          var b = el("button", "");
+          b.type = "button"; b.id = uid + "-t" + i;
+          b.setAttribute("role", "tab"); b.setAttribute("aria-controls", uid + "-" + i);
+          b.setAttribute("aria-selected", String(i === 0)); b.tabIndex = i === 0 ? 0 : -1;
+          b.appendChild(el("span", "cv2-rr-yr", p.result));
+          b.appendChild(el("span", "cv2-rr-src", p.dir));
+          li2.appendChild(b); ol.appendChild(li2); tabs.push(b);
+        });
+        side.appendChild(ol);
+        roll.appendChild(side);
+        var figs = stage.children, at = 0, timer = null, held = false;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var showAt = function (i) {
+          i = (i + parts.length) % parts.length;
+          if (i === at) return;
+          var out = figs[at];
+          out.classList.remove("is-current"); out.classList.add("is-gone");
+          setTimeout(function () { out.classList.remove("is-gone"); }, 800);
+          at = i;
+          figs[i].classList.remove("is-gone"); figs[i].classList.add("is-current");
+          tabs.forEach(function (t, k) { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+        };
+        var run = function () { clearInterval(timer); if (reduce || held) return; timer = setInterval(function () { showAt(at + 1); }, 2000); };   // (was 5000, then 3500: now every 2 seconds)
+        tabs.forEach(function (t, k) {
+          t.addEventListener("click", function () { showAt(k); run(); });
+          t.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+            if (!d) return;
+            e.preventDefault(); showAt(at + d); tabs[at].focus();
+          });
+        });
+        roll.addEventListener("mouseenter", function () { held = true; run(); });
+        roll.addEventListener("mouseleave", function () { held = false; run(); });
+        roll.addEventListener("focusin", function () { held = true; run(); });
+        roll.addEventListener("focusout", function () { held = false; run(); });
+        run();
+      }
+      sec.appendChild(roll);
+      return show(sec);
+    }
+
     if (items.length) {
       var cards = el("ul", "cv2-rk-grid");
       // design options for review (mock-up): ?rk=light | stats | ribbon | red  (no ?rk: the dark cards)
-      var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      // var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      var rkStyle = rkPick === "cards" ? "" : rkPick;
       if (rkStyle) cards.classList.add("cv2-rk-grid--" + rkStyle);
       items.forEach(function (r) {
         var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
