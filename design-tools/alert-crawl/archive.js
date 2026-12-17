@@ -10,6 +10,9 @@
 const fs = require("fs");
 const path = require("path");
 const WORK = path.resolve(process.argv[2] || ".");
+// (Dec 2026) --merge: add these alerts to the ones already in alerts-archive/ (e.g. 2018–2023 next to 2024–2026)
+// instead of replacing the list; a year file already there gets the new alerts added to it
+const MERGE = process.argv.includes("--merge");
 const { JSDOM } = require(path.join(WORK, "node_modules/jsdom"));
 const parse = require("./parse.js");
 const ND = path.resolve(__dirname, "../../new design/js") + "/";
@@ -19,6 +22,14 @@ global.window = {};
 global.document = { createElement: () => ({}) };
 ["alerts-data.js", "people-data.js", "people-links.js", "profiles-data.js"].forEach((f) => require(ND + f));
 const A = window.SKRINE_ALERTS, P = window.SkrinePeople;
+// (--merge) the older alerts already kept, and their text by year
+const OLD = { index: [], text: {} };
+if (MERGE && fs.existsSync(ND + "alerts-archive/index.js")) {
+  require(ND + "alerts-archive/index.js");
+  OLD.index = window.SKRINE_ALERTS_ARCHIVE || [];
+  for (const f of fs.readdirSync(ND + "alerts-archive").filter((x) => /^\d{4}\.js$/.test(x))) require(ND + "alerts-archive/" + f);
+  OLD.text = window.SKRINE_ALERTS_ARCHIVE_TEXT || {};
+}
 const PROFILES = window.SKRINE_PROFILES || window.SKRINE_PROFILE_DATA || {};
 if (!Object.keys(PROFILES).length) throw new Error("profiles data not found");
 
@@ -152,6 +163,10 @@ const listing = fs.existsSync(path.join(WORK, "listing.json")) ? JSON.parse(fs.r
 const curByTitle = {};
 A.forEach((a) => { curByTitle[norm(a.title)] = a; curByTitle[norm((a.label ? a.label + ": " : "") + a.title)] = a; });
 listing.forEach((i) => { const a = curByTitle[norm(i.title)]; if (a) urlToSlug[decodeURI(i.url)] = slugify(a.title); });
+// (--merge) links to the older alerts already kept go to their pages too
+const oldByTitle = {};
+OLD.index.forEach((a) => { oldByTitle[norm(a.title)] = a.slug; oldByTitle[norm((a.label ? a.label + ": " : "") + a.title)] = a.slug; });
+listing.forEach((i) => { const sl = oldByTitle[norm(i.title)]; if (sl && !urlToSlug[decodeURI(i.url)]) urlToSlug[decodeURI(i.url)] = sl; });
 // the listing title → title and label ("Transaction News: …" → label Transaction News)
 function titled(listed) {
   let title = dec(listed), label = null;
@@ -232,7 +247,7 @@ function excerptOf(body) {
 
 /* ---------- each alert ---------- */
 const index = [], text = {};
-const slugs = new Set(A.map((a) => slugify(a.title)));
+const slugs = new Set(A.map((a) => slugify(a.title)).concat(OLD.index.map((a) => a.slug)));
 todo.forEach((t) => {
   const f = path.join(WORK, pageFile(t.url));
   if (!fs.existsSync(f)) { report.failed.push(t.url + " (not fetched)"); return; }
@@ -296,6 +311,12 @@ todo.forEach((t) => {
   const y = t.date.slice(0, 4);
   (text[y] = text[y] || {})[slug] = { slug, title, label, date: t.date, topic, practice, authors, body, notes };
 });
+// (--merge) the alerts already kept come along
+const added = index.length;
+if (MERGE) {
+  OLD.index.forEach((a) => index.push(a));
+  Object.keys(OLD.text).forEach((y) => { text[y] = Object.assign({}, OLD.text[y], text[y] || {}); });
+}
 index.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 /* ---------- write ---------- */
@@ -319,6 +340,7 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["${y}"] = ${JSON.stringify(text[y], null, 1)};
 `);
 });
 fs.writeFileSync(path.join(WORK, "report.json"), JSON.stringify(report, null, 1));
+console.log("added", added, MERGE ? "(merged)" : "");
 console.log("alerts", index.length, "by year", years.map((y) => y + ":" + Object.keys(text[y]).length).join(" "));
 console.log("failed", report.failed.length, "no credit", report.noCredit.length, "unknown practices", Object.keys(report.unknownPractice));
 console.log("skrine.com links left", Object.keys(report.skrineLinks).length, "images", report.images.length);

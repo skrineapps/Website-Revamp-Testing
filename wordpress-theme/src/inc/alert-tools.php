@@ -248,6 +248,7 @@ function skrine_is_alert_screen() {
 add_filter( 'mce_external_plugins', function ( $plugins ) {
 	if ( skrine_is_alert_screen() ) {
 		$plugins['skrine_footnote'] = get_template_directory_uri() . '/admin/alert-footnotes-mce.js?v=' . SKRINE_VERSION;
+		$plugins['skrine_lists']    = get_template_directory_uri() . '/admin/alert-lists-mce.js?v=' . SKRINE_VERSION; // (2.35.0) List settings
 	}
 	return $plugins;
 } );
@@ -255,6 +256,7 @@ add_filter( 'mce_external_plugins', function ( $plugins ) {
 add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
 	if ( 'content' === $editor_id && skrine_is_alert_screen() ) {
 		$buttons[] = 'skrine_footnote';
+		$buttons[] = 'skrine_lists'; // (2.35.0)
 	}
 	return $buttons;
 }, 10, 2 );
@@ -296,7 +298,9 @@ add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
 		. 'h2{position:relative;padding-top:18px;margin-top:1.6em;font:700 24px/1.3 Merriweather,Georgia,serif;color:#1d1d1f}'
 		. "h2::before{content:'';position:absolute;left:0;top:0;width:36px;height:3px;background:#c32030}"
 		. 'h3{font:700 18px/1.4 Merriweather,Georgia,serif}'
-		. 'h1{outline:2px dashed #dba617;outline-offset:3px}';
+		. 'h1{outline:2px dashed #dba617;outline-offset:3px}'
+		// (2.35.0) numbered lists as List settings leaves them (admin/alert-lists-mce.js; the alert page: css/article.css)
+		. "@counter-style skp-dec{system:extends decimal;prefix:'(';suffix:') '}@counter-style skc-dec{system:extends decimal;suffix:') '}@counter-style skp-la{system:extends lower-alpha;prefix:'(';suffix:') '}@counter-style skc-la{system:extends lower-alpha;suffix:') '}@counter-style skp-ua{system:extends upper-alpha;prefix:'(';suffix:') '}@counter-style skc-ua{system:extends upper-alpha;suffix:') '}@counter-style skp-lr{system:extends lower-roman;prefix:'(';suffix:') '}@counter-style skc-lr{system:extends lower-roman;suffix:') '}@counter-style skp-ur{system:extends upper-roman;prefix:'(';suffix:') '}@counter-style skc-ur{system:extends upper-roman;suffix:') '}ol.sk-la{list-style-type:lower-alpha}ol.sk-ua{list-style-type:upper-alpha}ol.sk-lr{list-style-type:lower-roman}ol.sk-ur{list-style-type:upper-roman}ol.sk-paren{list-style-type:skp-dec}ol.sk-close{list-style-type:skc-dec}ol.sk-paren.sk-la{list-style-type:skp-la}ol.sk-close.sk-la{list-style-type:skc-la}ol.sk-paren.sk-ua{list-style-type:skp-ua}ol.sk-close.sk-ua{list-style-type:skc-ua}ol.sk-paren.sk-lr{list-style-type:skp-lr}ol.sk-close.sk-lr{list-style-type:skc-lr}ol.sk-paren.sk-ur{list-style-type:skp-ur}ol.sk-close.sk-ur{list-style-type:skc-ur}ol.sk-none{list-style-type:none}ol.sk-ind-1{margin-left:30px}ol.sk-ind-2{margin-left:60px}ol.sk-ind-3{margin-left:90px}ol.sk-narrow>li{padding-left:0}ol.sk-wide>li{padding-left:22px}ol.sk-tight>li{margin-bottom:.15em}ol.sk-roomy>li{margin-bottom:1.2em}ol>li{text-align:justify}ol.sk-left>li{text-align:left}";
 	return $init;
 }, 10, 2 );
 
