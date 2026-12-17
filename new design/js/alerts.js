@@ -19,6 +19,22 @@
   var latestEl = document.getElementById("alertLatest");
   var latestSection = latestEl.closest(".alerts-latest");
   var railEl = document.getElementById("monthRail");
+  // (Dec 2026) a way to the older alerts right under the months, so nobody has to scroll to the footer for the
+  // Archive; added here (not only in alerts.html) so it also shows where the page's wording was saved before
+  if (railEl && !document.querySelector(".month-rail-archive")) {
+    var arcLink = document.createElement("a");
+    arcLink.className = "month-rail-archive";
+    arcLink.href = "archive.html?type=alert";
+    arcLink.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Older alerts in the Archive</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    railEl.parentNode.insertBefore(arcLink, railEl.nextSibling);
+    /* phones and tablets: the months list is hidden there, so the same link sits above the alerts */
+    var listEl = document.getElementById("alertList");
+    if (listEl) {
+      var arcMob = arcLink.cloneNode(true);
+      arcMob.classList.add("month-rail-archive--mobile");
+      listEl.parentNode.insertBefore(arcMob, listEl);
+    }
+  }
   var chipsEl = document.getElementById("alertTopics");
   var searchEl = document.getElementById("alertSearch");
   var resultsEl = document.getElementById("alertResults");

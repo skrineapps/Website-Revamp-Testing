@@ -152,7 +152,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.36.1' ); // 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts move from the Archive to the current alerts (js/alerts-data.js, js/alerts-full-data.js); the Archive keeps Nov 2018 – Dec 2025; on WordPress the theme's own Jan–Jun 2026 alert posts lose their Archive tick once (inc/setup.php)
 // define( 'SKRINE_VERSION', '2.36.2' ); // 2.36.2: Alerts page: no "Archive" label above the months list (alerts.html)
 // define( 'SKRINE_VERSION', '2.37.0' ); // 2.37.0: Alerts and Publications in wp-admin: "Archive" / "Restore from the Archive" under each title and as bulk actions (as Life at Skrine), and "Archived" beside archived titles (inc/archive.php)
-define( 'SKRINE_VERSION', '2.37.1' ); // 2.37.1: the "Archive" label above the Alerts months list also gone where the page's wording was saved in WordPress before (css/insights.css; inc/setup.php takes it out of the saved wording once)
+// define( 'SKRINE_VERSION', '2.37.1' ); // 2.37.1: the "Archive" label above the Alerts months list also gone where the page's wording was saved in WordPress before (css/insights.css; inc/setup.php takes it out of the saved wording once)
+define( 'SKRINE_VERSION', '2.37.2' ); // Alerts page: Older alerts in the Archive button under the months list (above the list on phones)
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
