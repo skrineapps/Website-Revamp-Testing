@@ -79,10 +79,12 @@ function skrine_sector_field_ui() {
 		);
 	}
 	if ( isset( $out['d_recognition'] ) ) {
-		$out['d_recognition']['help'] = 'The disputes team\'s rankings: on the separate disputes page, and added to the Recognition section on the sector page.';
+		// $out['d_recognition']['help'] = 'The disputes team\'s rankings: on the separate disputes page, and added to the Recognition section on the sector page.';
+		$out['d_recognition']['help'] = 'The disputes team\'s rankings: only on the separate disputes page (2.34.0: no longer added to the sector page).';
 	}
 	if ( isset( $out['d_matters'] ) ) {
-		$out['d_matters']['help'] = 'The disputes team\'s matters: on the separate disputes page, and among the sector page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+		// $out['d_matters']['help'] = 'The disputes team\'s matters: on the separate disputes page, and among the sector page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+		$out['d_matters']['help'] = 'The disputes team\'s matters: only on the separate disputes page, in this order (only these show). The sector page shows only its own matters (Overview tab). The title is optional (one is made from the text).';
 	}
 	return $out;
 }

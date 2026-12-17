@@ -16,6 +16,18 @@
   "use strict";
   var D = window.SKRINE_CAPABILITIES_V2;
   if (!D) return;
+  // (2.34.0) practice area names, and their disputes pages, show "&" instead of "and" ("Banking & Finance",
+  // "Banking & Finance Disputes", also in the Areas of Dispute list), however they are typed in wp-admin.
+  // Sector names (and sectors' disputes pages) keep "and". Pages are matched by address, never by name.
+  (function () {
+    var amp = function (s) { return typeof s === "string" ? s.replace(/ and /g, " & ") : s; };
+    var SECTOR_SIDE = {};
+    (D.sectors || []).forEach(function (s) { if (s.disputes) SECTOR_SIDE[s.disputes] = 1; });
+    var sectorSide = function (k, d) { return !!SECTOR_SIDE[k] || (d && d.parentType === "sector"); };
+    (D.practices || []).forEach(function (p) { p.title = amp(p.title); });
+    Object.keys(D.disputes || {}).forEach(function (k) { var d = D.disputes[k]; if (d && !sectorSide(k, d)) d.title = amp(d.title); });
+    (D.drList || []).forEach(function (r) { if (!(r.disputes && sectorSide(r.disputes, D.disputes && D.disputes[r.disputes]))) r.label = amp(r.label); });
+  })();
   var PEOPLE = window.SKRINE_PEOPLE || {};
   var FX = window.SkrineFX || { observeReveal: function (n) { n.classList.add("is-visible"); }, attachTilt: function () {} };
   var PHOTO_DIR = "../current design/images/people/";
@@ -430,6 +442,30 @@
     return show(sec);
   }
 
+  /* (2.34.0) an Our Work row opens and closes smoothly: its text slides down / up and fades
+     (Web Animations API), instead of appearing in one jump. A second click mid-way turns it
+     round from where it is. People who ask for reduced motion get the plain open / close. */
+  var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function slideRow(item, open) {
+    var body = item.querySelector(".pa-rel-body");
+    if (!body || REDUCED_MOTION || !body.animate) { item.open = open; return; }
+    var from = item.open ? body.getBoundingClientRect().height : 0;
+    if (item._slide) { item._slide.onfinish = null; item._slide.cancel(); }
+    if (open) item.open = true;
+    item.classList.toggle("is-closing", !open);
+    var to = open ? body.scrollHeight : 0;
+    body.style.overflow = "hidden";
+    var a = item._slide = body.animate(
+      [{ height: from + "px", opacity: open ? 0.2 : 1 }, { height: to + "px", opacity: open ? 1 : 0 }],
+      { duration: open ? 420 : 320, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" });
+    a.onfinish = function () {
+      item._slide = null;
+      body.style.overflow = "";
+      item.classList.remove("is-closing");
+      if (!open) item.open = false;
+    };
+  }
+
   function groupsSection(groups, title) {
     var sec = el("section", "pa-related");
     var head = el("div", "pa-related-head");
@@ -452,6 +488,12 @@
       sum.appendChild(el("span", "pa-rel-name", g.title));
       sum.appendChild(icon("fa-solid fa-plus pa-rel-icon"));
       item.appendChild(sum);
+      // (2.34.0) smooth open / close (slideRow)
+      item.classList.add("is-sliding");
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        slideRow(item, !item.open || item.classList.contains("is-closing"));
+      });
       if (g.items.length) {
         var body = el("div", "pa-rel-body");
         var ul = el("ul", "pa-rel-points");
@@ -469,8 +511,11 @@
     if (list.children.length) sec.appendChild(list); else all.remove();
     all.addEventListener("click", function () {
       var items = list.querySelectorAll("details");
-      var open = Array.prototype.some.call(items, function (x) { return !x.open; });
-      items.forEach(function (x) { x.open = open; });
+      // var open = Array.prototype.some.call(items, function (x) { return !x.open; });
+      // items.forEach(function (x) { x.open = open; });
+      // (2.34.0) all rows slide open / closed together (slideRow)
+      var open = Array.prototype.some.call(items, function (x) { return !x.open || x.classList.contains("is-closing"); });
+      items.forEach(function (x) { if (open !== (x.open && !x.classList.contains("is-closing"))) slideRow(x, open); });
       all.textContent = open ? "Collapse all" : "Expand all";
     });
     return sec;
@@ -1785,12 +1830,17 @@
       // One page for advisory and disputes: overview full width; Our Work split, Advisory wide
       // (with this page's Key Contacts) and Disputes narrow (its contacts, a way to Dispute Resolution);
       // Recognition, Selected Matters and Insights cover both
+      // (2.34.0: Recognition and Selected Matters now only this page's own; Insights still cover both)
       var AX = A.disputes ? D.disputes[A.disputes] : null;
       body(detail, A, [], null, !!AX);
       addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
         { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
-      addRecognition(detail, A, false, AX);
-      addMatters(detail, A, false, undefined, AX);
+      // addRecognition(detail, A, false, AX);
+      // addMatters(detail, A, false, undefined, AX);
+      // (2.34.0) this page: only its own (advisory) Recognition and Selected Matters; the disputes side's
+      // show only on its own disputes page (opened from Dispute Resolution)
+      addRecognition(detail, A, false);
+      addMatters(detail, A, false);
       addInsights(detail, A.slug, A.kind === "disputes-only", AX ? AX.slug : null);
       addFaq(detail, A);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
@@ -1855,8 +1905,11 @@
       // (2.32.0) Recognition and Selected Matters, as on a practice area's page: the sector's own rankings and
       // matters, joined by its disputes side's (its matters as red cards). Each section only when something is
       // typed (no directories or matters filled in from elsewhere).
-      addRecognition(sdetail, S, false, SX && Array.isArray(SX.recognition) ? SX : null);
-      addMatters(sdetail, S, false, undefined, SX);
+      // addRecognition(sdetail, S, false, SX && Array.isArray(SX.recognition) ? SX : null);
+      // addMatters(sdetail, S, false, undefined, SX);
+      // (2.34.0) only the sector's own; its disputes side's show on the sector's disputes page
+      addRecognition(sdetail, S, false);
+      addMatters(sdetail, S, false);
       // related practice areas (as Layout 1): the ones sharing the most key contacts
       var mine = {};
       S.contacts.concat(SX ? SX.contacts : []).forEach(function (n) { mine[person(n).name] = 1; });

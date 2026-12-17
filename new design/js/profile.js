@@ -12,6 +12,17 @@
 (function () {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
+
   var PROFILES = window.SKRINE_PROFILES || {};
   var PEOPLE = window.SKRINE_PEOPLE || {};
   var NEWS = (window.SKRINE_NEWS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -202,7 +213,8 @@
   document.getElementById("pfName").textContent = P.name;
 
   var areasEl = document.getElementById("pfAreas");
-  if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, a)); });
+  // if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, a)); });
+  if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, ampName(a))); });   // (2.34.0) "&"
   else areasEl.remove();
 
   var actions = document.getElementById("pfActions");
@@ -349,7 +361,8 @@
       t.setAttribute("aria-controls", "pf-panel-" + i);
       t.setAttribute("aria-selected", String(i === 0));
       t.tabIndex = i === 0 ? 0 : -1;
-      t.appendChild(el("span", null, e.area));
+      // t.appendChild(el("span", null, e.area));
+      t.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
       tabs.appendChild(t);
 
       var panel = el("div", "pf-panel");
@@ -391,7 +404,8 @@
         var li = el("li", "pf-pick-opt");
         li.setAttribute("role", "option");
         li.tabIndex = -1;
-        li.appendChild(el("span", null, e.area));
+        // li.appendChild(el("span", null, e.area));
+        li.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
         li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
         li.addEventListener("click", function () { selectTab(i); openPick(false); pickBtn.focus(); });
         li.addEventListener("keydown", function (ev) {
@@ -416,7 +430,8 @@
       document.addEventListener("click", function (ev) { if (!pickWrap.contains(ev.target)) openPick(false); });
       pick = {
         set: function (i) {
-          pickText.textContent = P.experience[i].area;
+          // pickText.textContent = P.experience[i].area;
+          pickText.textContent = ampName(P.experience[i].area);   // (2.34.0) "&"
           pickOpts.forEach(function (o, k) { o.setAttribute("aria-selected", String(k === i)); });
         }
       };

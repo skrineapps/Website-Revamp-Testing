@@ -128,7 +128,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.31.0' ); // 2.31.0: home page: Chambers 2027 card, 25 individually ranked (Chambers 2027, else Legal 500 2026), "View all awards" under the cards, rolling firm awards removed, loading screen when the page is slow; Life at Skrine: "Archive" on any story; Professional Development talks shown without pages of their own; Sports & Social list (Firm trips … Founders' Day)
 // define( 'SKRINE_VERSION', '2.32.0' ); // 2.32.0: Selected Matters shows only the matters typed in (no lawyer profiles, Transaction News or example text; none = no section); Show / Matters to hide / Profile headings boxes removed; sectors get Recognition and Selected Matters
 // define( 'SKRINE_VERSION', '2.32.1' ); // 2.32.1: home globe redesigned: a large globe behind the section that zooms in on KL, India and China as you scroll, an even network of routes, frosted veils behind the text; Cases & Transactions arrows clickable again (fix lost in a merge)
-define( 'SKRINE_VERSION', '2.33.0' ); // 2.33.0: Skrine → Partners' write-ups: one click puts the partners' Dec 2026 write-ups into the Practice Areas and Sectors (with Put back); no Insights on Dispute Resolution topics (Commercial, Civil …)
+// define( 'SKRINE_VERSION', '2.33.0' ); // 2.33.0: Skrine → Partners' write-ups: one click puts the partners' Dec 2026 write-ups into the Practice Areas and Sectors (with Put back); no Insights on Dispute Resolution topics (Commercial, Civil …)
+define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

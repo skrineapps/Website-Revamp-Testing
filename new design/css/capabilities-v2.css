@@ -1144,3 +1144,10 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 }
 /* (2.27.0) no red dot before the result */
 .cv2-rk-result::before { content: none; }
+/* (2.34.0) Our Work rows slide open and closed (js/capabilities-v2.js slideRow): no fade-up jump
+   on top of the slide, and while a row closes it already looks closed (icon back to +, grey name) */
+.pa-rel.is-sliding[open] .pa-rel-body { animation: none; }
+.pa-rel.is-closing { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04); border-color: rgba(206, 203, 204, 0.55); }
+.pa-rel.is-closing .pa-rel-icon { transform: none; background: var(--red-soft); color: var(--red); }
+.pa-rel.is-closing .pa-rel-name { color: var(--ink); }
+.pa-rel.is-closing .pa-rel-num { color: var(--grey-300); }

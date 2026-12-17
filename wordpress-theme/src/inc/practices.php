@@ -510,6 +510,29 @@ function skrine_practice_admin_js() {
 	<?php
 }
 
+/* (2.34.0) a practice area's name with "&" instead of "and" in the browser tab, on Google and when shared
+   ("Banking & Finance | Skrine"), as on the page itself (js/capabilities-v2.js). Only the name part of the
+   title changes, never other words typed in Rank Math; wp-admin keeps the title as typed. */
+function skrine_amp_title( $title ) {
+	if ( is_admin() || ! is_singular( 'skrine_practice' ) || ! is_string( $title ) ) {
+		return $title;
+	}
+	$name = html_entity_decode( (string) get_queried_object()->post_title, ENT_QUOTES, 'UTF-8' );
+	if ( false === strpos( $name, ' and ' ) ) {
+		return $title;
+	}
+	return str_replace( $name, str_replace( ' and ', ' & ', $name ), $title );
+}
+add_filter( 'document_title_parts', function ( $parts ) {
+	if ( isset( $parts['title'] ) ) {
+		$parts['title'] = skrine_amp_title( $parts['title'] );
+	}
+	return $parts;
+} );
+add_filter( 'rank_math/frontend/title', 'skrine_amp_title' );
+add_filter( 'rank_math/opengraph/facebook/og_title', 'skrine_amp_title' );
+add_filter( 'rank_math/opengraph/twitter/title', 'skrine_amp_title' );
+
 // a slug is needed for the page address: make one from the title when it is first saved
 add_filter( 'wp_insert_post_data', function ( $data ) {
 	if ( 'skrine_practice' === $data['post_type'] && '' === $data['post_name'] && '' !== $data['post_title'] && 'auto-draft' !== $data['post_status'] ) {

@@ -12,6 +12,17 @@
 (function () {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
+
   // review aid: keep ?q= etc. when switching designs
 
   var DATA = window.SKRINE_PEOPLE;
@@ -118,6 +129,7 @@
       p._profile = prof;
       // skrine.com profile first; the directory's own list when the profile has none
       p._areas = fromProfile.length ? fromProfile : (p.areas || p.keyAreas || []).map(cleanArea).filter(Boolean);
+      p._areas = p._areas.map(ampName);   // (2.34.0) shown with "&"; search still finds "and" (p.areas below)
       p._areasHay = " " + norm([].concat(p._areas, p.areas || [], p.keyAreas || []).join(" | ")) + " ";
       everyone.push(p);
     });

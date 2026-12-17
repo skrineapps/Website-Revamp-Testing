@@ -14,6 +14,17 @@
 (function run() {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
+
   var A = window.SkrineArticle;
   var FULL = window.SKRINE_ALERTS_FULL || {};
   var ALL = (window.SKRINE_ALERTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -86,7 +97,8 @@
     pa.appendChild(document.createTextNode(" "));
     areas.forEach(function (x, k) {
       if (k) pa.appendChild(document.createTextNode(" · "));
-      var a = el("a", null, x.title);
+      // var a = el("a", null, x.title);
+      var a = el("a", null, /sector-v2/.test(x.href || "") ? x.title : ampName(x.title));   // (2.34.0) "&"
       a.href = x.href;
       pa.appendChild(a);
     });

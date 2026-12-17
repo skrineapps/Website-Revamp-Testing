@@ -114,7 +114,8 @@ function skrine_practice_field_ui() {
 	// $out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (up to two are shown).';
 	$out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (all of them show, one after another).';
 	// (2.32.0) only typed matters show
-	$out['d_matters']['help'] = 'The disputes team\'s matters: on the disputes page, and among the practice page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+	// $out['d_matters']['help'] = 'The disputes team\'s matters: on the disputes page, and among the practice page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+	$out['d_matters']['help'] = 'The disputes team\'s matters: only on the disputes page (opened from Dispute Resolution), in this order (only these show). The practice area page shows only its own matters. The title is optional (one is made from the text).';
 	return $out;
 }
 

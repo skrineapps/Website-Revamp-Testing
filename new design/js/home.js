@@ -10,6 +10,17 @@
 (function () {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
+
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -143,7 +154,8 @@
         q(".deal-headline").textContent = d.headline;
         q(".deal-summary").textContent = d.summary;
         q(".deal-value-label").textContent = d.valueLabel || "Deal value";
-        q(".deal-practice").textContent = d.practice || d.sector;
+        // q(".deal-practice").textContent = d.practice || d.sector;
+        q(".deal-practice").textContent = ampName(d.practice) || d.sector;   // (2.34.0) "&"
         q(".deal-team").textContent = d.team;
         q("time").textContent = d.date || "";
         q("time").hidden = !d.date;

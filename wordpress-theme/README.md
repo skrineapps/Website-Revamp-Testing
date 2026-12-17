@@ -513,6 +513,14 @@ a "Part of: …" line showing the sentence it belongs to.
   the Publications page with the publication (unsaved) outlined, in date order; **Pop-up** shows the window
   visitors get when they click it.
 
+## Each page shows its own matters, "&" in names, smooth Our Work (2.34.0)
+
+| What | How it works now |
+|---|---|
+| Selected Matters and Recognition | A practice area page (e.g. Banking & Finance) shows only its own (advisory) matters and rankings. The Disputes tab's matters and rankings show only on the disputes page, the one opened from Dispute Resolution → Areas of Dispute. Sectors work the same way. |
+| "&" in names | Practice area names, and their disputes pages, show "&" instead of "and" everywhere on the site: page titles, lists, Areas of Dispute, browser tab, Google, alert and deal tags, lawyer profiles and the People page. Nothing to retype: wp-admin keeps "and", and a new page typed with "and" shows "&" by itself. Sector names keep "and". |
+| Our Work | The rows (and Expand all) open and close with a smooth slide instead of a jump. |
+
 ## Partners' write-ups: one click (2.33.0)
 
 **Skrine → Partners' write-ups** puts the partners' December 2026 write-ups into the site in one click. The text comes from "Practice Area Selected Experience Quotes - 15122026" (the write-ups); the quotes and Selected Matters come from "Practice areas quotes and selected matters", which wins where the two differ.
