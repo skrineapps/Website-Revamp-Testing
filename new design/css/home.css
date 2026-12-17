@@ -761,9 +761,11 @@
 .awards-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(48px, 7vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  /* font-size: clamp(48px, 7vw, 104px); */
+  /* (Dec 2026) the same size as the other home section titles (.section-title) */
+  font-size: clamp(32px, 4.4vw, 56px);
+  /* line-height: 1.1; letter-spacing: -0.02em; */
+  line-height: 1.15;
 }
 .awards-deck {
   margin-top: 16px;
@@ -800,7 +802,9 @@
 .award-big > .foil {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(80px, 10vw, 150px);
+  /* font-size: clamp(80px, 10vw, 150px); */
+  /* (Dec 2026) smaller, in proportion to the heading above */
+  font-size: clamp(64px, 7vw, 108px);
   line-height: 0.85;
   letter-spacing: -0.03em;
 }
