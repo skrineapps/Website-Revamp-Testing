@@ -505,6 +505,28 @@ add_action( 'customize_controls_enqueue_scripts', function () {
 	wp_enqueue_style( 'skrine-home-customizer', get_template_directory_uri() . '/admin/home-customizer.css', array(), SKRINE_VERSION );
 } );
 
+/* (Dec 2026) the home page's "Individually ranked" lawyers are edited in the Customizer (Home page → Awards); a way in
+ * from wp-admin → Awards too, where people look for them, plus a note on the Awards list */
+function skrine_home_ranked_url() {
+	return admin_url( 'customize.php?autofocus[control]=skrine_home_ranked&url=' . rawurlencode( home_url( '/' ) ) );
+}
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'edit.php?post_type=skrine_award', 'Individually ranked (home page)', 'Individually ranked (home page)', 'edit_theme_options', 'skrine-home-ranked', '__return_null' );
+}, 20 );
+add_action( 'admin_init', function () {
+	if ( isset( $_GET['page'] ) && 'skrine-home-ranked' === $_GET['page'] && current_user_can( 'edit_theme_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		wp_safe_redirect( skrine_home_ranked_url() );
+		exit;
+	}
+} );
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-skrine_award' !== $screen->id || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	echo '<div class="notice notice-info"><p>The lawyers in <strong>Individually ranked</strong> on the home page (name, ranking, directory, practice area, photo) are edited in the Customizer: <a href="' . esc_url( skrine_home_ranked_url() ) . '">Edit Individually ranked</a>.</p></div>';
+} );
+
 /* a direct way in: Skrine → Home page, and a note on the Home page's edit screen */
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'skrine', 'Edit the home page', 'Home page', 'edit_theme_options', 'skrine-home', function () {

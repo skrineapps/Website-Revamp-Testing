@@ -33,7 +33,13 @@ Skrine logo shows and fills in red at the pace the page really loads. Nothing to
 
 If the Awards lead cards or the individually ranked lawyers were ever changed and published in the Customizer,
 that saved version stays after the 2.31.0 update: edit those two lists under **Awards** to show the Chambers 2027
-card and the 25 ranked lawyers. Lists never changed there follow the update on their own.
+card and the ranked lawyers. Lists never changed there follow the update on their own.
+
+**Individually ranked** (Dec 2026): Chambers Asia-Pacific 2027 only, 21 lawyers (the Legal 500 2026 cards were taken
+out). Edit them under Customize → Home page → Awards → *Individually ranked lawyers*, or **Awards → Individually ranked
+(home page)** in wp-admin, which opens the same place. The list used to open empty in the Customizer (its photo paths
+contain `%20`, and the theme's workaround for WordPress's `%` bug handed the editor a stand-in instead of the list);
+list defaults now write `%` as `\u0025` (`inc/layout.php`), so the editor shows every lawyer.
 
 ## Home page announcement: Appearance > Customize > Home page announcement
 

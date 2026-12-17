@@ -160,7 +160,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.37.6' ); // the old Construction, Engineering, Projects and Infrastructure page stays gone; same Key Contacts both sides for Consumer Products and Industrials & Manufacturing
 // define( 'SKRINE_VERSION', '2.37.7' ); // sector Disputes button: Aviation and Maritime open their own disputes page, the others Dispute Resolution
 // define( 'SKRINE_VERSION', '2.37.8' ); // sector disputes pages (Aviation, Maritime and Shipping): Our Work in the sector design
-define( 'SKRINE_VERSION', '2.37.9' ); // sectors whose Disputes Key Contacts are the same people as their own (Consumer Products, Industrials & Manufacturing): one Key Contacts box beside the overview, not repeated in Our Work
+// define( 'SKRINE_VERSION', '2.37.9' ); // sectors whose Disputes Key Contacts are the same people as their own (Consumer Products, Industrials & Manufacturing): one Key Contacts box beside the overview, not repeated in Our Work
+define( 'SKRINE_VERSION', '2.37.10' ); // home page Individually ranked: Chambers 2027 only (21), its list shows in the Customizer (was empty: % in list defaults), Awards → Individually ranked (home page) link; loading screen kept out of LiteSpeed lazy-load and defer; theme screenshot
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
