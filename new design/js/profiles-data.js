@@ -3842,11 +3842,9 @@ window.SKRINE_PROFILES = {
     "phone": "+603 2081 3999 ext 839",
     "email": "psp@skrine.com",
     "overview": [
-      "Preetha is a litigator with over 27 years of experience in general civil and commercial litigation and arbitration. She is a Fellow of the Chartered Institute of Arbitrators and acts as counsel in commercial arbitration both local and international. She also sits as an arbitrator and is empanelled as an arbitrator with the Asian International Arbitration Centre.",
-      "Preetha has built considerable experience particularly in the area of asset recovery in fraud matters requiring involvement at the forensic investigation stage, providing strategic advice on evidence gathering, obtaining interlocutory orders for preservation of assets and evidence, and ultimately handling the litigation to recover clients’ assets.",
-      "Preetha is ranked both in Chambers Asia Pacific as well as Legal 500 for Dispute Resolution. She has been described as “fast at picking up complicated issues and very good at giving precise advice”.",
-      "Preetha is also a regular speaker at international conferences and is particularly active at the International Bar Association, having retired as co-chair of the Asia Pacific Regional Forum and now sitting in an advisory capacity on the Advisory Board of the Forum."
-    ],
+   "Preetha co-heads the Dispute Resolution practice. Her practice spans both domestic and cross-border matters. She advises and represents clients in a broad range of contentious matters, with particular experience in complex commercial disputes, fraud-related claims and tax disputes. She has considerable experience obtaining and executing preservation of assets and evidence orders, forensic investigations, asset tracing and recovery strategies."
+  ],
+  "pubsHide": true,
     "keyAreas": [
       "Commercial Litigation and Arbitration",
       "Fraud and Asset Recovery",

@@ -544,7 +544,9 @@
   var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
     .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
     .filter(function (g) { return g.items.length; });
-  if (pubGroups.length) {
+  // if (pubGroups.length) {
+  // the profile can switch Publications off (WordPress: "Publications: hide")
+  if (pubGroups.length && !P.pubsHide) {
     var tk = section("publications", "Thought leadership", "Publications");
     pubGroups.forEach(function (g) {
       var wrap = el("div", "pf-talk-group");

@@ -209,6 +209,63 @@ add_action( 'admin_init', function () {
 			$dc['label'] = 'All Cases and Transactions News';
 			set_theme_mod( 'skrine_home_deals_cta', $dc );
 		}
+		// 2.40.6: the Legal 500 lead card gets its "lawyers individually ranked" dropdown, if it has none yet
+		$lraw = get_theme_mod( 'skrine_home_award_leads', null );
+		$ldef = skrine_home_defaults();
+		if ( null !== $lraw && ! empty( $ldef['award_leads'] ) ) {
+			$lv = json_decode( (string) $lraw, true );
+			$lc = false;
+			foreach ( $ldef['award_leads'] as $dc5 ) {
+				if ( false === stripos( (string) ( isset( $dc5['source'] ) ? $dc5['source'] : '' ), 'Legal 500' ) || empty( $dc5['names'] ) ) {
+					continue;
+				}
+				foreach ( (array) $lv as $li => $lcard ) {
+					if ( is_array( $lcard ) && false !== stripos( (string) ( isset( $lcard['source'] ) ? $lcard['source'] : '' ), 'Legal 500' ) && empty( $lcard['names'] ) && empty( $lcard['note_text'] ) ) {
+						$lv[ $li ]['note_number'] = $dc5['note_number'];
+						$lv[ $li ]['note_text']   = $dc5['note_text'];
+						$lv[ $li ]['names']       = $dc5['names'];
+						$lc                        = true;
+					}
+				}
+			}
+			if ( $lc ) {
+				set_theme_mod( 'skrine_home_award_leads', wp_json_encode( $lv ) );
+			}
+		}
+		// 2.40.6: no "Archive" link in the footer (the Legal Updates page has its own Archive button)
+		$floc = (array) get_theme_mod( 'nav_menu_locations', array() );
+		if ( ! empty( $floc['footer'] ) ) {
+			foreach ( (array) wp_get_nav_menu_items( $floc['footer'] ) as $fi ) {
+				if ( 'Archive' === trim( (string) $fi->title ) && false !== strpos( (string) $fi->url, 'archive' ) ) {
+					wp_delete_post( $fi->ID, true );
+				}
+			}
+		}
+		// 2.40.6: Preetha Pillai: the new write-up, and no Publications section. Once.
+		if ( empty( $done['preetha-2406'] ) ) {
+			$pp = get_page_by_path( 'preetha-pillai', OBJECT, 'skrine_person' );
+			if ( ! $pp ) {   // found by name if the address was changed
+				$pq = get_posts( array( 'post_type' => 'skrine_person', 'post_status' => 'any', 'title' => 'Preetha Pillai', 'numberposts' => 1 ) );
+				$pp = $pq ? $pq[0] : null;
+			}
+			if ( $pp ) {
+				wp_update_post( array( 'ID' => $pp->ID, 'post_content' => 'Preetha co-heads the Dispute Resolution practice. Her practice spans both domestic and cross-border matters. She advises and represents clients in a broad range of contentious matters, with particular experience in complex commercial disputes, fraud-related claims and tax disputes. She has considerable experience obtaining and executing preservation of assets and evidence orders, forensic investigations, asset tracing and recovery strategies.' ) );
+				update_post_meta( $pp->ID, '_sk_pubs_hide', '1' );
+				$done['preetha-2406'] = 1;
+			}
+		}
+		// 2.40.5: the small label above "In the Spotlight" reads "Insights", if it was saved with the old wording
+		$se = get_theme_mod( 'skrine_home_spotlight_eyebrow', null );
+		if ( null !== $se && in_array( trim( html_entity_decode( (string) $se ) ), array( 'Alerts & Publications', 'Alerts &amp; Publications' ), true ) ) {
+			set_theme_mod( 'skrine_home_spotlight_eyebrow', 'Insights' );
+		}
+		// 2.40.4: the Insights menu item for the Alerts page reads "Legal Updates", if it still says "Alerts"
+		$mi = get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'numberposts' => -1, 'title' => 'Alerts', 'fields' => 'ids' ) );
+		foreach ( $mi as $mid ) {
+			if ( 'Alerts' === get_the_title( $mid ) && false !== strpos( (string) get_post_meta( $mid, '_menu_item_url', true ), 'alerts' ) ) {
+				wp_update_post( array( 'ID' => $mid, 'post_title' => 'Legal Updates' ) );
+			}
+		}
 		// 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts the theme brought in as "Archive" are
 		// current alerts now (seed/alerts.json). Only the theme's own posts are changed (found by their seed key), once.
 		if ( empty( $done['alerts-2026-2361'] ) && function_exists( 'skrine_seed' ) && function_exists( 'skrine_seeded_post' ) ) {

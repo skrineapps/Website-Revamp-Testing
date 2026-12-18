@@ -178,7 +178,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.0' ); // China Desk: insights as photo cards (Publications look); page title in a heavier Kai
 // define( 'SKRINE_VERSION', '2.40.1' ); // China Desk: title really in the +10 Kai (a heading rule outranked it); font files versioned so browsers drop the old thin ones
 // define( 'SKRINE_VERSION', '2.40.2' ); // China Desk: more space between the language pill and the title
-define( 'SKRINE_VERSION', '2.40.3' ); // home page: "All Cases and Transactions News" button
+// define( 'SKRINE_VERSION', '2.40.3' ); // home page: "All Cases and Transactions News" button
+// define( 'SKRINE_VERSION', '2.40.4' ); // menu: Alerts → Legal Updates
+// define( 'SKRINE_VERSION', '2.40.5' ); // home: Spotlight label → Insights
+define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
