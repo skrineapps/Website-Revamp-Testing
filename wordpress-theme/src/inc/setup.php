@@ -90,6 +90,21 @@ add_action( 'admin_init', function () {
 				wp_update_post( array( 'ID' => $al->ID, 'post_content' => wp_slash( $new ) ) );
 			}
 		}
+		// 2.40.7: the Alerts page is called "Legal Updates" (heading and page title; its address stays the same)
+		if ( $al ) {
+			$al  = get_post( $al->ID );
+			$upd = array();
+			$h1  = str_replace( '<h1 class="page-title">Alerts</h1>', '<h1 class="page-title">Legal Updates</h1>', $al->post_content );
+			if ( $h1 !== $al->post_content ) {
+				$upd['post_content'] = wp_slash( $h1 );
+			}
+			if ( 'Alerts' === trim( $al->post_title ) ) {
+				$upd['post_title'] = 'Legal Updates';
+			}
+			if ( $upd ) {
+				wp_update_post( array( 'ID' => $al->ID ) + $upd );
+			}
+		}
 		$pa = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'capabilities-v2' ) : null;
 		if ( $pa && false === strpos( $pa->post_content, 'pa-next' ) ) {
 			$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";

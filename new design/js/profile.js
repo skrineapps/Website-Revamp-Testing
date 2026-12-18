@@ -541,13 +541,17 @@
      as a talk go one by one. */
   var TALK_GROUP = /talk|present|speak|webinar|podcast|media|press|deliver/i;
   var TALK_ITEM = /\b(present(ed|ation|ations|er)?|speaker|spoke|speaking|panel(list|ist)?s?|talks?|seminars?|webinars?|conferences?|forums?|moderat(ed|or)|keynote|delivered|podcasts?|interview(ed)?|workshops?|symposium|summit|roundtable)\b/i;
-  var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
-    .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
-    .filter(function (g) { return g.items.length; });
+  // var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
+  //   .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
+  //   .filter(function (g) { return g.items.length; });
+  // (Dec 2026) everything in WordPress's "Publications and talks" field is shown: talks were being dropped.
+  // Talks keep a microphone icon, written work a document icon.
+  var pubGroups = P.talks.filter(function (g) { return g.items && g.items.length; });
   // if (pubGroups.length) {
   // the profile can switch Publications off (WordPress: "Publications: hide")
   if (pubGroups.length && !P.pubsHide) {
-    var tk = section("publications", "Thought leadership", "Publications");
+    // var tk = section("publications", "Thought leadership", "Publications");
+    var tk = section("publications", "Thought leadership", "Publications & Talks");
     pubGroups.forEach(function (g) {
       var wrap = el("div", "pf-talk-group");
       // one group: the section title says it all (skrine.com's single label is often inaccurate)
@@ -556,7 +560,8 @@
       var ul = el("ul", "pf-talks");
       g.items.forEach(function (it) {
         var li = el("li");
-        li.appendChild(icon("fa-regular fa-file-lines"));
+        // li.appendChild(icon("fa-regular fa-file-lines"));
+        li.appendChild(icon(TALK_ITEM.test(it) || (g.heading && /^\s*(talks?|speaking|presentations?|webinars?|podcasts?)\b/i.test(g.heading)) ? "fa-solid fa-microphone-lines" : "fa-regular fa-file-lines"));
         li.appendChild(el("span", null, it));
         ul.appendChild(li);
       });

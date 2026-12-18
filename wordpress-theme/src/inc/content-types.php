@@ -173,7 +173,7 @@ function skrine_fields( $type ) {
 			'credentials'  => array( 'Credentials', 'sections', 'e.g. "## Qualifications" then one per line, "## Professional Affiliations" then one per line.', null, $profile ),
 			'talks'        => array( 'Publications and talks', 'sections', 'Optional headings with "## ", then one item per line.', null, $profile ),
 			// 2.40.6: switch the Publications section off for one profile
-			'pubs_hide'    => array( 'Publications: hide', 'checkbox', 'Leave the Publications section off this profile (the list above is kept, just not shown).', null, $profile ),
+			'pubs_hide'    => array( 'Publications & Talks: hide', 'checkbox', 'Leave the Publications & Talks section off this profile (the list above is kept, just not shown).', null, $profile ),
 			'rankings'     => array( 'Rankings and recognition', 'lines', 'One per line.', null, $profile ),
 			'quotes'       => array( 'Client quotes', 'quotes', 'The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific 2026"). Leave a blank line between quotes.', null, $profile ),
 			'pdf'          => array( 'Profile PDF ("Download profile")', 'file', 'Upload the profile as a PDF to the Media Library, then choose it here. Without one, the "Download profile" button is not shown.', null, $profile ),
