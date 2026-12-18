@@ -60,7 +60,9 @@
   }
   function alertTopic(a) { return a.topic || a.practice || a.label || "Alert"; }
   function alertPhoto(a) {
-    return window.SkrineTopicImage ? ROOT + window.SkrineTopicImage(a.topic, a.title, a.practice) : ROOT + "images/practice/corporate.jpg";
+    // return window.SkrineTopicImage ? ROOT + window.SkrineTopicImage(a.topic, a.title, a.practice) : ROOT + "images/practice/corporate.jpg";
+    var u = window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/practice/corporate.jpg";
+    return /^(https?:)?\/\//.test(u) ? u : ROOT + u;
   }
   // WordPress: an alert's own photo keeps the part chosen in "Photo position" in view (e.g. "30% 60%")
   function alertPos(a) {

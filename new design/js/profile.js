@@ -597,7 +597,8 @@
     if (!a.authors || !a.authors.split(/,\s*|\s+and\s+|\s*&\s*/).some(isMe)) return;
     var s = linkSlug(a.title);
     feed.push({ type: "Article", date: a.date, title: a.title, sub: a.label || a.topic || "",
-      img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "",
+      // img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "",
+      img: a.image || (window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : ""),
       href: ALERTS_FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html?q=" + encodeURIComponent(a.title) });
   });
   NEWS.forEach(function (n) {

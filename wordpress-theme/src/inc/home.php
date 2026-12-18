@@ -28,17 +28,20 @@ function skrine_alert_image( $post ) {
 	$title = $post->post_title;
 	foreach ( skrine_topic_keywords() as $rule ) {
 		if ( preg_match( $rule[0], $title ) ) {
-			return get_template_directory_uri() . '/' . $rule[1];
+			// return get_template_directory_uri() . '/' . $rule[1];
+			return skrine_topic_pick( $rule[1], $title ); // 2.38.0: Alerts > Card pictures
 		}
 	}
 	$topics = skrine_topic_images();
 	foreach ( array( skrine_term( $post->ID, 'skrine_topic' ), skrine_meta( $post->ID, 'practice' ) ) as $k ) {
 		$k = strtolower( $k );
 		if ( isset( $topics[ $k ] ) ) {
-			return get_template_directory_uri() . '/' . $topics[ $k ];
+			// return get_template_directory_uri() . '/' . $topics[ $k ];
+			return skrine_topic_pick( $topics[ $k ], $title );
 		}
 	}
-	return get_template_directory_uri() . '/images/practice/corporate.jpg';
+	// return get_template_directory_uri() . '/images/practice/corporate.jpg';
+	return skrine_topic_pick( 'images/practice/corporate.jpg', $title );
 }
 
 function skrine_alert_href( $post ) {
