@@ -176,7 +176,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.39.8' ); // China Desk: WenKai hosted with the theme (LiteSpeed made Google's copy 13 MB); Noto Serif dropped
 // define( 'SKRINE_VERSION', '2.39.9' ); // China Desk: classic 楷体 (AR PL UKai) made heavier and 12% larger, hosted with the theme
 // define( 'SKRINE_VERSION', '2.40.0' ); // China Desk: insights as photo cards (Publications look); page title in a heavier Kai
-define( 'SKRINE_VERSION', '2.40.1' ); // China Desk: title really in the +10 Kai (a heading rule outranked it); font files versioned so browsers drop the old thin ones
+// define( 'SKRINE_VERSION', '2.40.1' ); // China Desk: title really in the +10 Kai (a heading rule outranked it); font files versioned so browsers drop the old thin ones
+// define( 'SKRINE_VERSION', '2.40.2' ); // China Desk: more space between the language pill and the title
+define( 'SKRINE_VERSION', '2.40.3' ); // home page: "All Cases and Transactions News" button
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

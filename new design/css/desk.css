@@ -477,3 +477,6 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
    so the title stayed at the +5 weight: same rule, more specific */
 .dk-page[data-lang-mode="sc"] .dk-head h1.page-title, .dk-page[data-lang-mode="sc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title SC", var(--kai-sc); }
 .dk-page[data-lang-mode="tc"] .dk-head h1.page-title, .dk-page[data-lang-mode="tc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title TC", var(--kai-tc); }
+
+/* (2.40.2) more room between the language pill and the large title */
+.dk-lang--top { margin: 16px 0 clamp(18px, 2vw, 28px); }

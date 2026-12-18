@@ -203,6 +203,12 @@ add_action( 'admin_init', function () {
 		if ( null !== $rl && false !== strpos( (string) $rl, '2025' ) ) {
 			set_theme_mod( 'skrine_home_roll_label', trim( preg_replace( '/\s*[·\-–—|]\s*\d{4}\s*[–\-]\s*\d{4}\s*$/u', '', (string) $rl ) ) );
 		}
+		// 2.40.3: the button under Cases & Transactions reads "All Cases and Transactions News", if it was saved with the old wording
+		$dc = get_theme_mod( 'skrine_home_deals_cta', null );
+		if ( is_array( $dc ) && isset( $dc['label'] ) && 'All Transaction News' === trim( (string) $dc['label'] ) ) {
+			$dc['label'] = 'All Cases and Transactions News';
+			set_theme_mod( 'skrine_home_deals_cta', $dc );
+		}
 		// 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts the theme brought in as "Archive" are
 		// current alerts now (seed/alerts.json). Only the theme's own posts are changed (found by their seed key), once.
 		if ( empty( $done['alerts-2026-2361'] ) && function_exists( 'skrine_seed' ) && function_exists( 'skrine_seeded_post' ) ) {
