@@ -2081,8 +2081,13 @@
       // (2.34.0: Recognition and Selected Matters now only this page's own; Insights still cover both)
       var AX = A.disputes ? D.disputes[A.disputes] : null;
       body(detail, A, [], null, !!AX);
-      addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
-        { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+      // addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
+      //   { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+      // (2.37.11) as on sector pages (2.37.7): a practice area whose disputes page is listed under Dispute
+      // Resolution opens that page; otherwise Dispute Resolution
+      var ownDRp = AX && A.disputes && DR_LABEL.hasOwnProperty(A.disputes);
+      addWork(detail, A, "Advisory", AX, "Disputes", ownDRp ? disputesPageUrl(A.disputes) : areaUrl("dispute-resolution"),
+        { ownContacts: true, goText: ownDRp ? "Explore our " + AX.title + " practice" : "Explore our Dispute Resolution practice" });
       // addRecognition(detail, A, false, AX);
       // addMatters(detail, A, false, undefined, AX);
       // (2.34.0) this page: only its own (advisory) Recognition and Selected Matters; the disputes side's

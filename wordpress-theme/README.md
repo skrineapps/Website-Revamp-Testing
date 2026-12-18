@@ -565,6 +565,10 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## Practice area Disputes button: own disputes page or Dispute Resolution (2.37.11)
+
+The same as sectors (2.37.7), now on practice area pages: the button at the bottom of the **Disputes** box (Our Work) opens the practice area's own disputes page (e.g. "Explore our Banking & Finance Disputes practice") when that page is in the Dispute Resolution list, otherwise Dispute Resolution ("Explore our Dispute Resolution practice"). Today all nine practice areas with a Disputes side have their page in the list (Banking and Finance, Competition and Antitrust, Insurance and Reinsurance, Intellectual Property, Oil, Gas and Energy, Real Estate, Restructuring and Insolvency, Tax and Revenue, TMT). It follows the list by itself. Code: `new design/js/capabilities-v2.js` (practice area page, `ownDRp`).
+
 ## Sector disputes pages: Our Work in the sector design (2.37.8)
 
 The disputes page of a sector (Aviation Disputes, Maritime and Shipping Disputes, opened from Dispute Resolution's list) now shows **Our Work** the same way as a sector without a Disputes side: the sector's layout (each heading with its points under it), not the practice area rows that open and close. Practice areas' disputes pages (e.g. Banking & Finance Disputes) are unchanged. Nothing changes in wp-admin: the same Our Work box is used. Code: `new design/js/capabilities-v2.js` (disputes page, `isSector`).
