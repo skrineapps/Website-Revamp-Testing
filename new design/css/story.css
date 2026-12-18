@@ -354,7 +354,9 @@
 .st-quote blockquote { margin: 0; max-width: 980px; }
 .st-quote blockquote p { font: 400 clamp(16px, 1.35vw, 19px)/1.8 var(--font-display); color: rgba(255, 255, 255, 0.78); }
 .st-quote blockquote p + p { margin-top: 18px; }
-.st-quote .st-quote-key { font-size: clamp(20px, 2vw, 28px); line-height: 1.55; color: var(--white); }
+/* .st-quote .st-quote-key { font-size: clamp(20px, 2vw, 28px); line-height: 1.55; color: var(--white); } */
+/* both paragraphs of the letter one size; the closing thought stands out by colour only */
+.st-quote .st-quote-key { color: var(--white); }
 .st-quote-by { display: flex; align-items: center; gap: 18px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 /* the signature image has a lot of empty space around it: show just the stroke */
 .st-quote-sig { position: relative; display: block; width: 140px; height: 44px; overflow: hidden; flex: none; }

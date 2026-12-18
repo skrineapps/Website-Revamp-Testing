@@ -110,7 +110,8 @@ function skrine_home_lists() {
 			'number'      => array( 'Big number', 'text' ),
 			'label'       => array( 'Words beside the number', 'text' ),
 			'list'        => array( 'List under it', 'textarea' ),
-			'note_number' => array( 'Note: number (optional)', 'text' ),
+			// 'note_number' => array( 'Note: number (optional)', 'text' ),
+			'note_number' => array( 'Note: number (optional; with people below, it is counted from them automatically)', 'text' ),
 			'note_text'   => array( 'Note: words (optional)', 'text' ),
 			// 'names'       => array( 'Names that open under the note (optional)', 'textarea' ),
 			'names'       => array( 'People that open under the note (optional; each links to their profile)', 'people' ),
@@ -334,6 +335,11 @@ add_shortcode( 'skrine_home_awards', function () {
 			}
 			// names: one per line, "Name | profile link" (the link is optional)
 			$names = skrine_lines( $c['names'] );
+			// 2.40.12: with people listed, the number is how many there are, so it follows the list as people are
+			// added or removed in WordPress (the number typed in is used only when there is no list)
+			if ( $names ) {
+				$c['note_number'] = (string) count( $names );
+			}
 			if ( $c['note_text'] || $c['note_number'] ) {
 				$note = ( '' !== $c['note_number'] ? '<span class="foil">' . esc_html( $c['note_number'] ) . '</span> ' : '' ) . esc_html( $c['note_text'] );
 				if ( $names ) {

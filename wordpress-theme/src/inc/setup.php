@@ -395,6 +395,58 @@ add_action( 'admin_init', function () {
 			}
 			$done['memberships-ip-24010'] = 1;
 		}
+		// 2.40.15: Contact: the full office address on the "Office" line, and "Get directions" to the full address.
+		// Only where the saved value still has the theme's old wording (an edited one is left as it is). Once.
+		if ( empty( $done['contact-address-24015'] ) ) {
+			$qraw = get_theme_mod( 'skrine_contact_quick', null );
+			$qv   = null !== $qraw ? json_decode( (string) $qraw, true ) : null;
+			if ( is_array( $qv ) ) {
+				$qc = false;
+				foreach ( $qv as $qi => $qq ) {
+					if ( is_array( $qq ) && isset( $qq['text'] ) && 'Wisma UOA Damansara, Kuala Lumpur' === trim( (string) $qq['text'] ) ) {
+						$qv[ $qi ]['text'] = "Level 8, Wisma UOA Damansara,\n50 Jalan Dungun, Damansara Heights,\n50490 Kuala Lumpur, Malaysia";
+						$qc                = true;
+					}
+				}
+				if ( $qc ) {
+					set_theme_mod( 'skrine_contact_quick', wp_json_encode( $qv ) );
+				}
+			}
+			$dl = get_theme_mod( 'skrine_contact_directions_link', null );
+			if ( null !== $dl && 'https://www.google.com/maps/search/?api=1&query=Wisma%20UOA%20Damansara%2C%2050%20Jalan%20Dungun%2C%20Kuala%20Lumpur' === trim( (string) $dl ) ) {
+				set_theme_mod( 'skrine_contact_directions_link', 'https://www.google.com/maps/search/?api=1&query=Wisma%20UOA%20Damansara%2C%2050%20Jalan%20Dungun%2C%20Damansara%20Heights%2C%2050490%20Kuala%20Lumpur%2C%20Malaysia' );
+			}
+			$done['contact-address-24015'] = 1;
+		}
+		// 2.40.16: Memberships & Affiliations: EUROCHAM and AMCHAM in capitals, and EUROCHAM's write-up opens with
+		// "We are the Exclusive Legal Strategic Partner for Malaysia." Only where the saved list still has the theme's
+		// old wording (edited names or write-ups are left as they are). Once.
+		if ( empty( $done['memberships-caps-24016'] ) ) {
+			$mraw = get_theme_mod( 'skrine_home_memberships', null );
+			$mv   = null !== $mraw ? json_decode( (string) $mraw, true ) : null;
+			if ( is_array( $mv ) ) {
+				$mc = false;
+				foreach ( $mv as $mi => $mm ) {
+					if ( ! is_array( $mm ) || ! isset( $mm['abbr'] ) ) {
+						continue;
+					}
+					$ab = trim( (string) $mm['abbr'] );
+					if ( 'EuroCham' === $ab || 'AmCham' === $ab ) {
+						$mv[ $mi ]['abbr'] = strtoupper( $ab );
+						$mc                = true;
+					}
+					$why = isset( $mm['why'] ) ? trim( (string) $mm['why'] ) : '';
+					if ( 'EuroCham' === $ab && 0 === strpos( $why, 'Our membership strengthens our connections with the European business community in Malaysia' ) ) {
+						$mv[ $mi ]['why'] = 'We are the Exclusive Legal Strategic Partner for Malaysia. ' . $why;
+						$mc               = true;
+					}
+				}
+				if ( $mc ) {
+					set_theme_mod( 'skrine_home_memberships', wp_json_encode( $mv ) );
+				}
+			}
+			$done['memberships-caps-24016'] = 1;
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}

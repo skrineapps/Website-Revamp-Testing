@@ -312,17 +312,19 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 .dk-lang--top button[lang="zh-Hant"] { font-family: "Noto Serif TC", "Noto Serif SC", "Karla", sans-serif; }
 
 /* the old mapping (data-lang="zh"/"en") for the three modes */
+/* (2.40.16) the "not English" rules below apply only on a page with a language switch (China Desk);
+   the India Desk has none, and those rules hid its Arbitration headings */
 .dk-page[data-lang-mode="sc"] [data-lang="en"],
 .dk-page[data-lang-mode="tc"] [data-lang="en"],
 .dk-page[data-lang-mode="en"] [data-lang="zh"] { display: none !important; }
 
 /* text with both languages in one element: show the chosen side */
-.dk-page:not([data-lang-mode="en"]) .dk-en-part,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-en-part,
 .dk-page[data-lang-mode="en"] .dk-zh-part { display: none !important; }
 
 /* Chinese modes: the Chinese title is the main, large title */
-.dk-page:not([data-lang-mode="en"]) .dk-head .page-title .dk-cn,
-.dk-page:not([data-lang-mode="en"]) .pf-section-title .dk-cn {
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-head .page-title .dk-cn,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pf-section-title .dk-cn {
   display: inline;
   margin: 0;
   font-size: 1em;
@@ -330,31 +332,31 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   letter-spacing: 0.04em;
   color: inherit;
 }
-.dk-page:not([data-lang-mode="en"]) .dk-head .page-title { line-height: 1.15; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-head .page-title { line-height: 1.15; }
 
 /* hero lead */
-.dk-page:not([data-lang-mode="en"]) .dk-lead,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-lead,
 .dk-page[data-lang-mode="en"] .dk-lead-zh { display: none; }
-.dk-page:not([data-lang-mode="en"]) .dk-lead-zh {
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-lead-zh {
   margin-top: 26px;
   font: 400 clamp(17px, 1.5vw, 21px)/1.8 "Noto Serif SC", var(--font-display);
   color: var(--ink);
 }
 
 /* one-stop list: the Chinese line becomes the item's text */
-.dk-page:not([data-lang-mode="en"]) .dk-matters p > strong,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-matters p > strong,
 .dk-page[data-lang-mode="en"] .dk-matters p > span[lang^="zh"] { display: none; }
-.dk-page:not([data-lang-mode="en"]) .dk-matters p > span[lang^="zh"] { display: block; margin: 0; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-matters p > span[lang^="zh"] { display: block; margin: 0; font-size: 1.05em; font-weight: 700; color: var(--ink); }
 /* its Chinese sub-heading repeated the title */
 #one-stop .pf-section-body > .pf-sub[lang^="zh"] { display: none; }
 
 /* practice names */
-.dk-page:not([data-lang-mode="en"]) .dk-rel-en,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-rel-en,
 .dk-page[data-lang-mode="en"] .pa-rel-name > span[lang^="zh"] { display: none; }
 .dk-page[data-lang-mode="en"] .dk-rel-en { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
 
 /* setting-up checklist */
-.dk-page:not([data-lang-mode="en"]) .pf-cred li > small,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pf-cred li > small,
 .dk-page[data-lang-mode="en"] .pf-cred li > span[lang^="zh"] { display: none; }
 .dk-page[data-lang-mode="en"] .pf-cred li > small { display: inline; margin: 0; font-size: inherit; color: inherit; }
 
@@ -385,10 +387,10 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 .dk-page[data-lang-mode="sc"] :is(h1, h2, h3, .dk-cn, .dk-lead-zh, .pf-lede, .pf-sub, .dk-other-name, .pf-contact h2) { font-family: "Merriweather", var(--kai-sc); }
 .dk-page[data-lang-mode="tc"] :is(h1, h2, h3, .dk-cn, .dk-lead-zh, .pf-lede, .pf-sub, .dk-other-name, .pf-contact h2) { font-family: "Merriweather", var(--kai-tc); }
 /* Kai has one weight: a heavy synthetic bold smudges it, so headings use a lighter bold */
-.dk-page:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { font-weight: 700; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { font-weight: 700; }
 /* Chinese reads better a little larger and with more line space in Kai */
-.dk-page:not([data-lang-mode="en"]) .pf-section-body p,
-.dk-page:not([data-lang-mode="en"]) .pa-rel-body p { font-size: 1.06em; line-height: 1.85; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pf-section-body p,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pa-rel-body p { font-size: 1.06em; line-height: 1.85; }
 
 /* icons: the page is marked as Chinese, so the Chinese font rules above must not replace the icon font */
 .dk-page .fa-solid, .dk-page .fa-regular, .dk-page .fas, .dk-page .far { font-family: "Font Awesome 6 Free" !important; }
@@ -401,12 +403,12 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   --kai-sc: "Skrine Kai SC", "KaiTi", "楷体", "STKaiti", "Noto Serif SC", serif;
   --kai-tc: "Skrine Kai TC", "DFKai-SB", "標楷體", "BiauKai", "Noto Serif TC", serif;
 }
-.dk-page:not([data-lang-mode="en"]),
-.dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
-.dk-page:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { letter-spacing: 0.02em; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]),
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { letter-spacing: 0.02em; }
 
 /* (2.39.6) 简体 / 繁體: the section bar (概览 一站式服务 …) a size up, so it reads like the rest of the Kai text */
-.dk-page:not([data-lang-mode="en"]) .pf-nav-link { font-size: 17px; letter-spacing: 0.06em; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pf-nav-link { font-size: 17px; letter-spacing: 0.06em; }
 
 /* (2.39.7) back to the Kai the user preferred (2.39.1): LXGW WenKai (霞鹜文楷, Google Fonts, real regular and bold),
    on every computer and phone; our AR PL UKai copy only fills any character it lacks. Latin stays Karla / Merriweather. */
@@ -415,12 +417,12 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   --kai-tc: "LXGW WenKai TC", "Skrine Kai TC", "DFKai-SB", "BiauKai", "Noto Serif TC", serif;
 }
 /* WenKai has a real bold: let headings use it (2.39.2 had turned bold off for the single-weight UKai) */
-.dk-page:not([data-lang-mode="en"]),
-.dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: auto; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]),
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) * { font-synthesis-weight: auto; }
 /* WenKai draws small: Chinese text a size up (Latin in the same lines follows, a little) */
-.dk-page:not([data-lang-mode="en"]) .pf-section-body p,
-.dk-page:not([data-lang-mode="en"]) .pa-rel-body p,
-.dk-page:not([data-lang-mode="en"]) .dk-lead { font-size: 1.12em; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pf-section-body p,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .pa-rel-body p,
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) .dk-lead { font-size: 1.12em; }
 
 /* (2.39.8) WenKai hosted with the theme (css/wenkai.css), regular and bold, loaded a piece at a time; LiteSpeed
    was turning Google's WenKai into two 13 MB downloads, so pages showed the fallback font first */
@@ -437,8 +439,8 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   --kai-sc: "Skrine Kai SC", "KaiTi", "STKaiti", serif;
   --kai-tc: "Skrine Kai TC", "DFKai-SB", "BiauKai", serif;
 }
-.dk-page:not([data-lang-mode="en"]),
-.dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]),
+.dk-page[data-lang-mode]:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
 .dk-lang--top button[lang="zh-Hans"], .dk-page[data-lang-mode="en"] :lang(zh-Hans) { font-family: "Skrine Kai SC", "Karla", sans-serif; }
 .dk-lang--top button[lang="zh-Hant"], .dk-page[data-lang-mode="en"] :lang(zh-Hant) { font-family: "Skrine Kai TC", "Karla", sans-serif; }
 

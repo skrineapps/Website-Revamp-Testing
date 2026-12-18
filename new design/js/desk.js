@@ -79,8 +79,11 @@
     var norm = function (s) { return String(s).replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim(); };
 
     // 1. the switch: three buttons, moved to the top of the page under the breadcrumb
+    // langBox.innerHTML = '<button type="button" data-set-lang="sc" lang="zh-Hans">简体</button>' +
+    //   '<button type="button" data-set-lang="tc" lang="zh-Hant">繁體</button>' +
+    //   '<button type="button" data-set-lang="en" lang="en">English</button>';
+    // (2.40.16) no 繁體 (Traditional Chinese): 简体 and English only
     langBox.innerHTML = '<button type="button" data-set-lang="sc" lang="zh-Hans">简体</button>' +
-      '<button type="button" data-set-lang="tc" lang="zh-Hant">繁體</button>' +
       '<button type="button" data-set-lang="en" lang="en">English</button>';
     langBox.setAttribute("aria-label", "Language / 语言");
     langBox.classList.add("dk-lang--top");
@@ -185,7 +188,8 @@
 
     var titleOrig = document.title;
     var setLang = function (l) {
-      if (["sc", "tc", "en"].indexOf(l) < 0) l = "sc";
+      // if (["sc", "tc", "en"].indexOf(l) < 0) l = "sc";
+      if (["sc", "en"].indexOf(l) < 0) l = "sc";   // (2.40.16) a saved 繁體 choice opens in 简体
       undoTc();
       curLang = l;
       page.setAttribute("data-lang-mode", l);

@@ -40,8 +40,11 @@ module.exports = function contactEditable(inner, contactJs) {
   spot("title", /(<h1 class="page-title">)([^<]*)(<\/h1>)/);
   spot("intro", /(<p class="page-intro">)([\s\S]*?)(<\/p>)/);
   const quick = region(/(<ul class="ct-quick[^"]*"[^>]*>)([\s\S]*?)(\s*<\/ul>)/, "\n[skrine_contact_quick]", "quick contact");
-  D.quick = all(quick, /<li><span>([\s\S]*?)<\/span><a href="([^"]*)">([\s\S]*?)<\/a><\/li>/g)
-    .map((m) => ({ label: text(m[1]), text: text(m[3]), link: text(m[2]) }));
+  // D.quick = all(quick, /<li><span>([\s\S]*?)<\/span><a href="([^"]*)">([\s\S]*?)<\/a><\/li>/g)
+  //   .map((m) => ({ label: text(m[1]), text: text(m[3]), link: text(m[2]) }));
+  // (2.40.15) commented-out rows are skipped, and a <br> in the text is kept as a line break (the full address)
+  D.quick = all(quick.replace(/<!--[\s\S]*?-->/g, ""), /<li><span>([\s\S]*?)<\/span><a href="([^"]*)">([\s\S]*?)<\/a><\/li>/g)
+    .map((m) => ({ label: text(m[1]), text: text(m[3].replace(/<br\s*\/?>/g, "\u0001")).replace(/\s*\u0001\s*/g, "\n"), link: text(m[2]) }));
 
   /* ---------- enquiry form (its boxes stay as designed) ---------- */
   spot("form_eyebrow", /(<div class="ct-form-wrap[^"]*">\s*<p class="kit-eyebrow">)([^<]*)(<\/p>)/);

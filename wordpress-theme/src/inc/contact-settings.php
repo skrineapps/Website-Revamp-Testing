@@ -69,7 +69,8 @@ function skrine_contact_lists() {
 	return array(
 		array( 'quick', 'skrine_contact_top', 'Quick contacts', 'Each: a small label, the text shown and where it goes. Phone: tel:+60320813999. Email: mailto:name@skrine.com. "#visit" jumps to the address further down.', array(
 			'label' => array( 'Small label', 'text' ),
-			'text'  => array( 'Text shown', 'text' ),
+			// 'text'  => array( 'Text shown', 'text' ),
+			'text'  => array( 'Text shown (a new line here starts a new line on the page, e.g. in the address)', 'textarea' ),
 			'link'  => array( 'Link', 'url' ),
 		), 'label' ),
 		array( 'depts', 'skrine_contact_dir', 'Departments', 'Details: one per line, as: Label | value | small note (optional), e.g. Tel | +603 2081 3999. Email addresses and phone numbers become links (fax numbers do not). Words in (brackets) are shown lighter.', array(
@@ -135,7 +136,7 @@ add_shortcode( 'skrine_contact_quick', function () {
 		}
 		$href = skrine_home_href( $q['link'] );
 		$out .= '<li><span>' . esc_html( $q['label'] ) . '</span>'
-			. ( '' !== $href ? '<a href="' . esc_url( $href ) . '">' . esc_html( $q['text'] ) . '</a>' : esc_html( $q['text'] ) )
+			. ( '' !== $href ? '<a href="' . esc_url( $href ) . '">' . nl2br( esc_html( trim( $q['text'] ) ), false ) . '</a>' : nl2br( esc_html( trim( $q['text'] ) ), false ) )   // 2.40.15: line breaks kept
 			. '</li>' . "\n";
 	}
 	return $out;

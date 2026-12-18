@@ -15,12 +15,18 @@
   // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
   // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
   var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  // function ampName(s) {
+  //   if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+  //   var base = s.replace(/ Disputes$/, "");
+  //   var cap = window.SKRINE_CAPABILITIES_V2;
+  //   if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+  //   return s.replace(/ and /g, " & ");
+  // }
+  // (2.40.14) every name on the cards uses "&", sectors included ("Maritime & Shipping"); only a ", and" that
+  // joins two items already using "&" stays ("Oil & Gas, and Energy Disputes")
   function ampName(s) {
     if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
-    var base = s.replace(/ Disputes$/, "");
-    var cap = window.SKRINE_CAPABILITIES_V2;
-    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
-    return s.replace(/ and /g, " & ");
+    return s.replace(/(,?) and /g, function (m, comma) { return comma ? m : " & "; });
   }
 
   // review aid: keep ?q= etc. when switching designs

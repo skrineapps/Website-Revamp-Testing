@@ -184,7 +184,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
 // define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
 // define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
-define( 'SKRINE_VERSION', '2.40.11' ); // INTA, AIPPI, APAA & LES in one Memberships tab; theme updates no longer undo edits made in WordPress
+define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
+// define( 'SKRINE_VERSION', '2.40.15' ); // Contact: the full office address at the top, and the directions button to the full address
+// define( 'SKRINE_VERSION', '2.40.14' ); // People: every practice area on the partner cards uses "&" (sectors too)
+// define( 'SKRINE_VERSION', '2.40.13' ); // Our Story: John Skrine's letter, both paragraphs one size
+// define( 'SKRINE_VERSION', '2.40.12' ); // the award cards' "lawyers individually ranked" number is counted from their list of people
+// define( 'SKRINE_VERSION', '2.40.11' ); // INTA, AIPPI, APAA & LES in one Memberships tab; theme updates no longer undo edits made in WordPress
 // define( 'SKRINE_VERSION', '2.40.10' ); // the header lines on inner pages resize and redraw at once, so they are never left cut off part-way across
 // define( 'SKRINE_VERSION', '2.40.9' ); // new write-ups: Intellectual Property (Overview), Intellectual Property Disputes (Overview, IP Litigation and Enforcement list), TMT Disputes (Overview): mock-up data, and Skrine → Partners' write-ups (third batch) for WordPress
 
