@@ -164,7 +164,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.37.10' ); // home page Individually ranked: Chambers 2027 only (21), its list shows in the Customizer (was empty: % in list defaults), Awards → Individually ranked (home page) link; loading screen kept out of LiteSpeed lazy-load and defer; theme screenshot
 // define( 'SKRINE_VERSION', '2.37.11' ); // practice area Disputes button: opens its own disputes page when Dispute Resolution lists it, otherwise Dispute Resolution
 // define( 'SKRINE_VERSION', '2.38.0' ); // Alerts > Card pictures: each subject's picture for alert cards set once, several per subject; carousels use an alert's featured image first
-define( 'SKRINE_VERSION', '2.38.1' ); // long Key Contacts lists under the overview; Co-Head on Dispute Resolution; quotes band keeps one height
+// define( 'SKRINE_VERSION', '2.38.1' ); // long Key Contacts lists under the overview; Co-Head on Dispute Resolution; quotes band keeps one height
+define( 'SKRINE_VERSION', '2.39.0' ); // China Desk in one language at a time: 简体 (default) / 繁體 / English; Chinese titles as the main titles; hero numbers line hidden
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

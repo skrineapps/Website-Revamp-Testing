@@ -301,3 +301,71 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   }
   /* the themed version is in themes.css, which loads after this file */
 }
+
+/* =========================================================
+   (Dec 2026) China Desk in one language at a time: 简体 (default) / 繁體 / English (js/desk.js)
+   ========================================================= */
+/* the switch, at the top under the breadcrumb */
+.dk-lang--top { margin: 16px 0 4px; }
+.dk-lang--top button { min-width: 0; padding: 7px 18px; }
+.dk-lang--top button[lang^="zh"] { font-family: "Noto Serif SC", "Karla", sans-serif; font-size: 14px; }
+.dk-lang--top button[lang="zh-Hant"] { font-family: "Noto Serif TC", "Noto Serif SC", "Karla", sans-serif; }
+
+/* the old mapping (data-lang="zh"/"en") for the three modes */
+.dk-page[data-lang-mode="sc"] [data-lang="en"],
+.dk-page[data-lang-mode="tc"] [data-lang="en"],
+.dk-page[data-lang-mode="en"] [data-lang="zh"] { display: none !important; }
+
+/* text with both languages in one element: show the chosen side */
+.dk-page:not([data-lang-mode="en"]) .dk-en-part,
+.dk-page[data-lang-mode="en"] .dk-zh-part { display: none !important; }
+
+/* Chinese modes: the Chinese title is the main, large title */
+.dk-page:not([data-lang-mode="en"]) .dk-head .page-title .dk-cn,
+.dk-page:not([data-lang-mode="en"]) .pf-section-title .dk-cn {
+  display: inline;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: inherit;
+}
+.dk-page:not([data-lang-mode="en"]) .dk-head .page-title { line-height: 1.15; }
+
+/* hero lead */
+.dk-page:not([data-lang-mode="en"]) .dk-lead,
+.dk-page[data-lang-mode="en"] .dk-lead-zh { display: none; }
+.dk-page:not([data-lang-mode="en"]) .dk-lead-zh {
+  margin-top: 26px;
+  font: 400 clamp(17px, 1.5vw, 21px)/1.8 "Noto Serif SC", var(--font-display);
+  color: var(--ink);
+}
+
+/* one-stop list: the Chinese line becomes the item's text */
+.dk-page:not([data-lang-mode="en"]) .dk-matters p > strong,
+.dk-page[data-lang-mode="en"] .dk-matters p > span[lang^="zh"] { display: none; }
+.dk-page:not([data-lang-mode="en"]) .dk-matters p > span[lang^="zh"] { display: block; margin: 0; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+/* its Chinese sub-heading repeated the title */
+#one-stop .pf-section-body > .pf-sub[lang^="zh"] { display: none; }
+
+/* practice names */
+.dk-page:not([data-lang-mode="en"]) .dk-rel-en,
+.dk-page[data-lang-mode="en"] .pa-rel-name > span[lang^="zh"] { display: none; }
+.dk-page[data-lang-mode="en"] .dk-rel-en { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+
+/* setting-up checklist */
+.dk-page:not([data-lang-mode="en"]) .pf-cred li > small,
+.dk-page[data-lang-mode="en"] .pf-cred li > span[lang^="zh"] { display: none; }
+.dk-page[data-lang-mode="en"] .pf-cred li > small { display: inline; margin: 0; font-size: inherit; color: inherit; }
+
+/* hero numbers line: removed */
+.dk-page .dk-head .pa-hero-stats { display: none; }
+
+/* 繁體: a Traditional Chinese face */
+.dk-page[data-lang-mode="tc"] :lang(zh),
+.dk-page[data-lang-mode="tc"] { font-family: "Karla", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+.dk-page[data-lang-mode="tc"] .dk-cn,
+.dk-page[data-lang-mode="tc"] h1, .dk-page[data-lang-mode="tc"] h2, .dk-page[data-lang-mode="tc"] h3,
+.dk-page[data-lang-mode="tc"] .dk-lead-zh { font-family: "Noto Serif TC", "Noto Serif SC", "Songti TC", serif; }
+/* 简体: the page's own Chinese faces */
+.dk-page[data-lang-mode="sc"] h1, .dk-page[data-lang-mode="sc"] h2, .dk-page[data-lang-mode="sc"] h3 { font-family: "Noto Serif SC", var(--font-display), serif; }
