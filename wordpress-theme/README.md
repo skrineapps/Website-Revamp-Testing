@@ -565,6 +565,14 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## Key Contacts under the overview, Co-Head titles, quotes band height (2.38.1)
+
+- **A long Key Contacts list goes under the overview.** On a page with more than 12 Key Contacts (today Dispute Resolution, 28, and Commercial Disputes, 16), the list no longer sits in the side box, which ran far below the overview and left a large gap. The overview takes the full width and Key Contacts follows it, the full width, four people per row (three, two, then one on smaller screens). Pages with 12 or fewer keep the side box. Nothing changes in wp-admin.
+- **Co-Head on Dispute Resolution.** On the Dispute Resolution page only, Ivan Loo and Preetha Pillai show **Co-Head** instead of Partner; everywhere else (their profiles, other pages) they stay Partner. This is set in the code, not in wp-admin (the Key Contacts box is a people picker): `new design/js/capabilities-v2.js`, `PAGE_ROLES` (page address → name → title). To change it or add another page, edit that list.
+- **The quotes band keeps one height.** The band at the top of a practice area, disputes or sector page now takes the height of that page's longest quote (at the current screen width), so it no longer grows and shrinks as the quotes change. Shorter quotes sit in the middle of the band. It is measured again when the window is resized.
+
+Code: `new design/js/capabilities-v2.js` (`body()`, `teamList()`, `quoteBand()`), `new design/css/capabilities-v2.css` (`.cv2-team-wide`).
+
 ## Practice area Disputes button: own disputes page or Dispute Resolution (2.37.11)
 
 The same as sectors (2.37.7), now on practice area pages: the button at the bottom of the **Disputes** box (Our Work) opens the practice area's own disputes page (e.g. "Explore our Banking & Finance Disputes practice") when that page is in the Dispute Resolution list, otherwise Dispute Resolution ("Explore our Dispute Resolution practice"). Today all nine practice areas with a Disputes side have their page in the list (Banking and Finance, Competition and Antitrust, Insurance and Reinsurance, Intellectual Property, Oil, Gas and Energy, Real Estate, Restructuring and Insolvency, Tax and Revenue, TMT). It follows the list by itself. Code: `new design/js/capabilities-v2.js` (practice area page, `ownDRp`).

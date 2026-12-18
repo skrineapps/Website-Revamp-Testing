@@ -88,10 +88,18 @@
     return hit || { name: name, role: "", photo: name + ".png" };
   }
   function initials(n) { var t = tokens(n); return ((t[0] || "")[0] || "").toUpperCase() + ((t[1] || "")[0] || "").toUpperCase(); }
-  function teamList(names) {
+  // (2.37.12) a title shown on one page only, instead of the person's title from People (e.g. the heads of
+  // Dispute Resolution). Page address → name → title. Other pages show the title from People as before.
+  var PAGE_ROLES = {
+    "dispute-resolution": { "Ivan Loo": "Co-Head", "Preetha Pillai": "Co-Head" }
+  };
+  // function teamList(names) {
+  function teamList(names, pageSlug) {
+    var roles = (pageSlug && PAGE_ROLES[pageSlug]) || {};
     var ul = el("ul", "pa-team");
     names.forEach(function (n) {
       var p = person(n);
+      if (roles.hasOwnProperty(p.name)) p = { name: p.name, role: roles[p.name], photo: p.photo };   // (2.37.12) not changing People's copy
       var li = el("li", "pa-team-item");
       // linked to the person's profile (js/people-links.js) when they have one
       var to = window.SkrinePeople && window.SkrinePeople.href(p.name);
@@ -193,13 +201,48 @@
     if (many) { foot.appendChild(prev); foot.appendChild(next); } else { bar.hidden = true; }
     inner.appendChild(foot);
     hero.appendChild(inner);
+    // (2.37.12) one quote as shown (also used to measure them all, below)
+    function quoteEl(q) {
+      var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
+      bq.appendChild(el("p", null, q.quote));
+      bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      return bq;
+    }
+    // (2.37.12) the band keeps one height: that of the page's longest quote at the current width, so it no
+    // longer grows and shrinks as the quotes change. Measured off-screen once it is on the page, and again
+    // when the window is resized or the web fonts arrive.
+    function fitHeight() {
+      if (!stage.isConnected || !stage.clientWidth) return;
+      var probe = el("div");
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:" + stage.clientWidth + "px";
+      stage.style.position = "relative";
+      var tall = 0;
+      quotes.forEach(function (q) {
+        var bq = quoteEl(q);
+        bq.style.animation = "none";
+        probe.appendChild(bq);
+      });
+      stage.appendChild(probe);
+      Array.prototype.forEach.call(probe.children, function (bq) { tall = Math.max(tall, bq.offsetHeight); });
+      stage.removeChild(probe);
+      stage.style.minHeight = tall ? Math.ceil(tall) + "px" : "";
+    }
+    if (many) {
+      var fitLater = function () { clearTimeout(fitLater.t); fitLater.t = setTimeout(fitHeight, 120); };
+      window.addEventListener("resize", fitLater);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLater);
+      requestAnimationFrame(function () { requestAnimationFrame(fitHeight); });
+      window.addEventListener("load", fitLater);
+    }
     function go(i) {
       qi = (i + quotes.length) % quotes.length;
       var q = quotes[qi];
       stage.textContent = "";
-      var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
-      bq.appendChild(el("p", null, q.quote));
-      bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      // var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
+      // bq.appendChild(el("p", null, q.quote));
+      // bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      var bq = quoteEl(q);
       stage.appendChild(bq);
       count.textContent = many ? String(qi + 1).padStart(2, "0") + " / " + String(quotes.length).padStart(2, "0") : "";
       fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
@@ -773,6 +816,7 @@
     cols.appendChild(show(ov));
     // the side column: this page's own Key Contacts, named after the page
     var aside = el("aside", "cv2-side reveal");
+    var wide = null;   // (2.37.12) a long list goes under the overview instead
     if (noSide) {
       // nothing beside the overview
     } else if (page.contacts.length) {
@@ -780,7 +824,15 @@
       var box = el("div", "pa-team-box" + (page.contacts.length > 6 ? " cv2-team--two" : ""));
       box.appendChild(el("p", "cv2-team-for", page.title));
       box.appendChild(el("h2", "pa-section-title", "Key Contacts"));
-      box.appendChild(teamList(page.contacts));
+      // box.appendChild(teamList(page.contacts));
+      box.appendChild(teamList(page.contacts, page.slug));   // (2.37.12) with the page's own titles (PAGE_ROLES)
+      // (2.37.12) a very long list (more than 12, e.g. Dispute Resolution): not beside the overview (it ran far below
+      // it, leaving a large gap) but under it, the full width, four per row; the overview takes the full width too
+      if (page.contacts.length > 12) {
+        box.classList.add("cv2-team--wide");
+        wide = el("section", "cv2-team-wide reveal");
+        wide.appendChild(box);
+      } else
       aside.appendChild(box);
     } else if (page.contactsNote) {
       // no contacts named yet: the box with a small note (data: "contactsNote" in js/practice-data-v2.js)
@@ -793,6 +845,7 @@
     if (aside.children.length) cols.appendChild(show(aside));
     else cols.classList.add("cv2-cols--single");
     root.appendChild(cols);
+    if (wide) root.appendChild(show(wide));   // (2.37.12) the long Key Contacts list, under the overview
   }
 
   /* ---------- Layout 5: the Dispute Resolution container (css/capabilities-v2.css .cv2-drf)
