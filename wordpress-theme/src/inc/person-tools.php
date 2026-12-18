@@ -48,15 +48,16 @@ function skrine_person_field_ui() {
 		),
 		'credentials'   => array(
 			'kind'     => 'sections',
-			'help'     => 'Groups such as Qualifications and Memberships, each with its items (newest first reads best).',
+			'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best).',
 			'add'      => 'Add group',
 			'addItem'  => 'Add item',
 			'headPh'   => 'Group, e.g. Qualifications',
 			'itemPh'   => 'e.g. Advocate and Solicitor, High Court of Malaya (2005)',
-			'headings' => array( 'Qualifications', 'Memberships', 'Professional Affiliations', 'Directorships' ),
+			// 'headings' => array( 'Qualifications', 'Memberships', 'Professional Affiliations', 'Directorships' ),
+			'headings' => array( 'Qualifications', 'Directorships', 'Professional Affiliations' ),
 			'example'  => array(
 				array( 'Qualifications', array( 'Advocate and Solicitor, High Court of Malaya (2005)', 'LL.B. (Hons), University of Malaya (2004)' ) ),
-				array( 'Memberships', array( 'Chartered Institute of Arbitrators (UK)', 'Malaysian Bar' ) ),
+				array( 'Directorships', array( 'Chartered Institute of Arbitrators (UK)', 'Malaysian Bar' ) ),
 			),
 		),
 		'talks'         => array(

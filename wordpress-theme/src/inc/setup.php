@@ -256,6 +256,16 @@ add_action( 'admin_init', function () {
 				}
 			}
 		}
+		// 2.40.8: on every profile, the Credentials group "Memberships" is called "Directorships". Once.
+		if ( empty( $done['directorships-2408'] ) ) {
+			$ppl = get_posts( array( 'post_type' => 'skrine_person', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );
+			foreach ( $ppl as $pid ) {
+				$cv = (string) get_post_meta( $pid, '_sk_credentials', true );
+				$nv = preg_replace( '/^(\s*##\s*)Memberships\s*$/mi', '$1Directorships', $cv );
+				if ( $nv !== $cv ) { update_post_meta( $pid, '_sk_credentials', wp_slash( $nv ) ); }
+			}
+			$done['directorships-2408'] = 1;
+		}
 		// 2.40.6: Preetha Pillai: the new write-up, and no Publications section. Once.
 		if ( empty( $done['preetha-2406'] ) ) {
 			$pp = get_page_by_path( 'preetha-pillai', OBJECT, 'skrine_person' );

@@ -520,8 +520,19 @@
   }
 
   /* ---------- credentials ---------- */
+  // (Dec 2026) the "Memberships" group is shown as "Directorships"; groups with the same name become one card
+  var credBy = {};
+  P.credentials = P.credentials.reduce(function (acc, c) {
+    var hd = /^\s*memberships\s*$/i.test(c.heading || "") ? "Directorships" : c.heading;
+    if (hd && credBy[hd]) { credBy[hd].items = credBy[hd].items.concat(c.items); return acc; }
+    var g = { heading: hd, items: c.items.slice() };
+    if (hd) credBy[hd] = g;
+    acc.push(g);
+    return acc;
+  }, []);
   if (P.credentials.length) {
-    var cr = section("credentials", "Credentials", "Qualifications & memberships");
+    // var cr = section("credentials", "Credentials", "Qualifications & memberships");
+    var cr = section("credentials", "Credentials", "Qualifications & directorships");
     var grid = el("div", "pf-cred-grid");
     P.credentials.forEach(function (c) {
       var card = el("article", "pf-cred");

@@ -182,7 +182,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.4' ); // menu: Alerts → Legal Updates
 // define( 'SKRINE_VERSION', '2.40.5' ); // home: Spotlight label → Insights
 // define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
-define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
+// define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
+define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
