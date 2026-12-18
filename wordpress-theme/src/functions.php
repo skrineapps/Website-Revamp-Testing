@@ -171,7 +171,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.39.3' ); // China Desk: classic 楷体 webfont (AR PL UKai) for 简体/繁體; English stays in the theme fonts
 // define( 'SKRINE_VERSION', '2.39.4' ); // People search: a name search shows only people with that name
 // define( 'SKRINE_VERSION', '2.39.5' ); // China Desk: 繁體 converter found behind LiteSpeed; Chinese text 12% larger
-define( 'SKRINE_VERSION', '2.39.6' ); // China Desk: the computer's own KaiTi first (thicker), our Kai copy as fallback; larger section bar
+// define( 'SKRINE_VERSION', '2.39.6' ); // China Desk: the computer's own KaiTi first (thicker), our Kai copy as fallback; larger section bar
+define( 'SKRINE_VERSION', '2.39.7' ); // China Desk: back to LXGW WenKai (the bolder Kai of 2.39.1), text a size up
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
