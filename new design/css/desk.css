@@ -404,3 +404,6 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 .dk-page:not([data-lang-mode="en"]),
 .dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
 .dk-page:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { letter-spacing: 0.02em; }
+
+/* (2.39.6) 简体 / 繁體: the section bar (概览 一站式服务 …) a size up, so it reads like the rest of the Kai text */
+.dk-page:not([data-lang-mode="en"]) .pf-nav-link { font-size: 17px; letter-spacing: 0.06em; }

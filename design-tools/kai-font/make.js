@@ -88,7 +88,8 @@ async function build(font, name, family, pageChars, commonChars) {
     const data = await subsetFont(font, groups[g].join(""), { targetFormat: "woff2" });
     fs.writeFileSync(path.join(outDir, file), data);
     total += data.length;
-    css += `@font-face { font-family: "${family}"; src: url("fonts/kai/${file}") format("woff2"); font-display: swap; size-adjust: 112%; unicode-range: ${range(groups[g])}; }\n`;
+    const local = family.endsWith("SC") ? 'local("KaiTi"), local("楷体"), local("STKaiti"), local("Kaiti SC"), ' : 'local("DFKai-SB"), local("標楷體"), local("BiauKai"), local("Kaiti TC"), local("KaiTi"), ';
+    css += `@font-face { font-family: "${family}"; src: ${local}url("fonts/kai/${file}") format("woff2"); font-display: swap; size-adjust: 112%; unicode-range: ${range(groups[g])}; }\n`;
   }
   console.log(name, "page chars", pageChars.length, "first file", fs.statSync(path.join(outDir, `${name}-0.woff2`)).size, "bytes; files", groups.length, "total", total);
   return css;
