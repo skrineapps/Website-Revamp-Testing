@@ -164,7 +164,7 @@
             <div class="nwa-card">
             <div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical">
               <span class="nwa-marker" aria-hidden="true"></span>
-              <button type="button" role="tab" class="nwa-tab is-on" id="nwa-t-inta" aria-controls="nwa-p-inta" aria-selected="true"><span class="nwa-abbr">INTA</span><span class="nwa-cat">Intellectual Property</span></button>
+              <button type="button" role="tab" class="nwa-tab is-on" id="nwa-t-inta" aria-controls="nwa-p-inta" aria-selected="true"><span class="nwa-abbr">INTA, AIPPI, APAA &amp; LES</span><span class="nwa-cat">Intellectual Property</span></button>
               <button type="button" role="tab" class="nwa-tab" id="nwa-t-iba" aria-controls="nwa-p-iba" aria-selected="false" tabindex="-1"><span class="nwa-abbr">IBA</span><span class="nwa-cat">Legal Profession</span></button>
               <button type="button" role="tab" class="nwa-tab" id="nwa-t-lux" aria-controls="nwa-p-lux" aria-selected="false" tabindex="-1"><span class="nwa-abbr">Lux Laboris</span><span class="nwa-cat">Employment Law</span></button>
               <button type="button" role="tab" class="nwa-tab" id="nwa-t-euro" aria-controls="nwa-p-euro" aria-selected="false" tabindex="-1"><span class="nwa-abbr">EuroCham</span><span class="nwa-cat">Trade &amp; Investment</span></button>
@@ -175,10 +175,44 @@
             <div class="nwa-panels">
               <!-- corner art: a soft field of red dots that washes in from the corner with each membership -->
               <div class="nwa-dots is-in" aria-hidden="true"></div>
-              <div class="nwa-panel is-on" role="tabpanel" id="nwa-p-inta" data-abbr="INTA" aria-labelledby="nwa-t-inta">
+              <!-- was: INTA on its own
+                <div class="nwa-panel is-on" role="tabpanel" id="nwa-p-inta" data-abbr="INTA" aria-labelledby="nwa-t-inta">
                 <h3 class="nwa-name">International Trademark Association</h3>
                 <p class="nwa-what">A global association dedicated to supporting trademarks and intellectual property professionals worldwide.</p>
                 <p class="nwa-why">Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions.</p>
+                </div>
+              -->
+              <!-- one tab for the four IP associations: a row of their short names switches between them
+                   (js/home.js steps through all four before moving on to the next membership) -->
+              <div class="nwa-panel is-on" role="tabpanel" id="nwa-p-inta" data-abbr="INTA" aria-labelledby="nwa-t-inta">
+                <div class="nwa-subs" role="group" aria-label="INTA, AIPPI, APAA and LES">
+                  <button type="button" class="nwa-sub is-on" aria-pressed="true" aria-controls="nwa-s-inta">INTA</button>
+                  <button type="button" class="nwa-sub" aria-pressed="false" aria-controls="nwa-s-aippi">AIPPI</button>
+                  <button type="button" class="nwa-sub" aria-pressed="false" aria-controls="nwa-s-apaa">APAA</button>
+                  <button type="button" class="nwa-sub" aria-pressed="false" aria-controls="nwa-s-les">LES</button>
+                </div>
+                <div class="nwa-subpanels">
+                  <div class="nwa-subpanel is-on" id="nwa-s-inta">
+                    <h3 class="nwa-name">International Trademark Association</h3>
+                    <p class="nwa-what">A global association of brand owners and professionals that promotes trademarks and related IP.</p>
+                    <p class="nwa-why">Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions.</p>
+                  </div>
+                  <div class="nwa-subpanel" id="nwa-s-aippi" hidden>
+                    <h3 class="nwa-name">International Association for the Protection of Intellectual Property</h3>
+                    <p class="nwa-what">A leading non-profit organisation that works to develop and improve IP laws internationally.</p>
+                    <p class="nwa-why">Taking part gives us insight into global legal developments that shape the advice we give clients.</p>
+                  </div>
+                  <div class="nwa-subpanel" id="nwa-s-apaa" hidden>
+                    <h3 class="nwa-name">Asian Patent Attorneys Association</h3>
+                    <p class="nwa-what">A regional association of IP practitioners across the Asia-Pacific.</p>
+                    <p class="nwa-why">Our membership gives us a trusted network for coordinating filing, prosecution and enforcement throughout the region.</p>
+                  </div>
+                  <div class="nwa-subpanel" id="nwa-s-les" hidden>
+                    <h3 class="nwa-name">Licensing Executives Society</h3>
+                    <p class="nwa-what">An international society focused on the licensing, transfer and commercialisation of IP and technology.</p>
+                    <p class="nwa-why">Through LES Malaysia we help clients turn their IP into value through licensing, technology transfer and IP-driven transactions.</p>
+                  </div>
+                </div>
               </div>
               <div class="nwa-panel" role="tabpanel" id="nwa-p-iba" data-abbr="IBA" aria-labelledby="nwa-t-iba" hidden>
                 <h3 class="nwa-name">International Bar Association</h3>

@@ -601,6 +601,13 @@ On a sector page, the button at the bottom of the **Disputes** box (Our Work) no
 
 It follows the Dispute Resolution list (Practice Areas → Dispute Resolution → list of areas): if a sector's disputes page is added to or taken off that list, its button changes by itself. Code: `new design/js/capabilities-v2.js` (sector page, `ownDR`).
 
+## New write-ups: Intellectual Property, IP Disputes, TMT Disputes (2.40.9)
+
+Added to the **third batch** (Skrine → Partners' write-ups): Intellectual Property's Overview; Intellectual Property
+Disputes' Overview and its *IP Litigation and Enforcement* list (Brand Protection and Online Enforcement unchanged); TMT
+Disputes' Overview. The button offers **Apply the third batch (2)**; each change shows Now / After first, and **Put back**
+still undoes the whole batch. The mock-up has the same text (`new design/js/practice-data-v2.js`).
+
 ## The old Construction page stays gone; one contact list for two sectors (2.37.6)
 
 - **Old "Construction, Engineering, Projects and Infrastructure" page.** It was replaced (second batch) by *Construction and Engineering Disputes* and *Projects, Infrastructure and Energy*, but it came back after an import: the import did not look in the Bin, so it made the page again. Now:
@@ -1114,3 +1121,20 @@ exclude `contact.html`, `subscribe.html`, `unsubscribe.html` and `job.html` from
 The Disclaimer, PDPA Notice, Subscribe and Unsubscribe pages are ordinary pages built from `new design/`
 (`disclaimer.html`, `pdpa-notice.html`, `subscribe.html`, `unsubscribe.html`), so their wording is edited in WordPress
 like any other page.
+
+## Theme updates never undo WordPress edits (2.40.11)
+
+Uploading a new version of the theme runs a short list of one-off fixes (`inc/setup.php`, on the first admin
+page load after the update). Each fix now runs **once only** and is recorded in the option
+`skrine_seed_refresh`, so anything changed in WordPress afterwards stays as it is. An update also no longer
+publishes again a design page someone set to Draft or put in the Bin, and no longer changes which page is the
+home page (a first activation still sets these up). Text and lists saved in the Customizer always win over the
+theme's defaults; the Import only fills empty fields; Partners' write-ups are applied only from their button.
+
+## Memberships & Affiliations: several associations in one tab (2.40.11)
+
+Each association is its own item in **Customize → Home page → Memberships & Affiliations**. Give items next to
+each other the same **Tab** name (e.g. "INTA, AIPPI, APAA & LES") and they share one tab, with a row of their
+short names to switch between them; the home page steps through each before moving on. On a site whose saved
+list still had INTA with the original wording, the update swaps it for INTA, AIPPI, APAA and LES once; an
+edited INTA is left alone (add the other three by hand there).

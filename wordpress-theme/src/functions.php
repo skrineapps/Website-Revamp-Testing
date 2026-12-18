@@ -183,7 +183,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.5' ); // home: Spotlight label → Insights
 // define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
 // define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
-define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
+// define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
+define( 'SKRINE_VERSION', '2.40.11' ); // INTA, AIPPI, APAA & LES in one Memberships tab; theme updates no longer undo edits made in WordPress
+// define( 'SKRINE_VERSION', '2.40.10' ); // the header lines on inner pages resize and redraw at once, so they are never left cut off part-way across
+// define( 'SKRINE_VERSION', '2.40.9' ); // new write-ups: Intellectual Property (Overview), Intellectual Property Disputes (Overview, IP Litigation and Enforcement list), TMT Disputes (Overview): mock-up data, and Skrine → Partners' write-ups (third batch) for WordPress
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

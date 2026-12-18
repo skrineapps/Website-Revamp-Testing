@@ -8,13 +8,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /* ---------- pages on activation ---------- */
-function skrine_activate() {
+// $update (2.40.10): true when called for a theme update rather than a first activation. An update only adds
+// what is missing: it never publishes again a page someone set to Draft or put in the Bin, and never changes
+// which page is the home page, so nothing edited in WordPress is undone by uploading a new version.
+function skrine_activate( $old_theme = '', $update = false ) {
 	$home = get_page_by_path( 'home' );
 	$home_id = $home ? $home->ID : wp_insert_post(
 		array( 'post_title' => 'Home', 'post_name' => 'home', 'post_type' => 'page', 'post_status' => 'publish' )
 	);
-	update_option( 'show_on_front', 'page' );
-	update_option( 'page_on_front', $home_id );
+	if ( ! $update || 'page' !== get_option( 'show_on_front' ) || ! get_post( (int) get_option( 'page_on_front' ) ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $home_id );
+	}
 
 	// foreach ( skrine_pages() as $slug => $title ) {
 	// 	if ( ! get_page_by_path( $slug ) ) {
@@ -31,7 +36,7 @@ function skrine_activate() {
 		}
 		if ( ! $found ) {
 			wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_type' => 'page', 'post_status' => 'publish' ) );
-		} elseif ( 'publish' !== $found[0]->post_status ) {
+		} elseif ( ! $update && 'publish' !== $found[0]->post_status ) {
 			if ( 'trash' === $found[0]->post_status ) {
 				wp_untrash_post( $found[0]->ID );
 			}
@@ -44,71 +49,90 @@ function skrine_activate() {
 	skrine_rewrites();
 	flush_rewrite_rules();
 }
-add_action( 'after_switch_theme', 'skrine_activate' );
+add_action( 'after_switch_theme', function ( $old_theme = '' ) { skrine_activate( $old_theme, false ); } );
 
 // a theme update (new version) also needs fresh rewrite rules
 add_action( 'admin_init', function () {
 	if ( get_option( 'skrine_theme_version' ) !== SKRINE_VERSION ) {
-		skrine_activate();
+		skrine_activate( '', true );
+		// 2.40.10: every change below runs once only (listed in the option skrine_seed_refresh), so an edit made
+		// in WordPress afterwards is never undone by uploading a newer version of the theme
+		$done = (array) get_option( 'skrine_seed_refresh', array() );
 		// the site's content is put together again by the new version (the saved copies may be in the old shape)
 		if ( function_exists( 'skrine_bump_data' ) ) {
 			skrine_bump_data();
 		}
-		// 2.2: the old site's /search now opens the search page (saved redirect lists still had "/search → /")
-		$rules = get_option( 'skrine_redirects' );
-		$old = '#^/search\s*(→|->|=>)\s*/\s*$#mu';
-		if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
-			update_option( 'skrine_redirects', preg_replace( $old, '/search* → search.html', $rules ) );
-		}
-		// 2.27.0: the old site's awards page now opens the new Awards page (saved lists still had "→ /#awards")
-		$rules = get_option( 'skrine_redirects' );
-		$old = '#^/profile/award\*?\s*(→|->|=>)\s*/\#awards\s*$#mu';
-		if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
-			update_option( 'skrine_redirects', preg_replace( $old, '/profile/award* → awards.html', $rules ) );
-		}
-		// 2.28.1: Our Story's "See our awards" link under "A reputation that grew", added to the page's saved wording
-		// (the rest of the page, as edited in WordPress, is left as it is)
-		$story = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'our-story' ) : null;
-		if ( $story && false === strpos( $story->post_content, 'st-step-link' ) ) {
-			$new = preg_replace(
-				'#(<h3>\s*A reputation that grew\s*</h3>\s*<p>.*?</p>)#s',
-				"$1\n      <a class=\"st-step-link\" href=\"awards.html\">See our awards <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>",
-				$story->post_content,
-				1
-			);
-			if ( $new && $new !== $story->post_content ) {
-				wp_update_post( array( 'ID' => $story->ID, 'post_content' => wp_slash( $new ) ) );
+		if ( empty( $done['redirects-once'] ) ) {
+			// 2.2: the old site's /search now opens the search page (saved redirect lists still had "/search → /")
+			$rules = get_option( 'skrine_redirects' );
+			$old = '#^/search\s*(→|->|=>)\s*/\s*$#mu';
+			if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
+				update_option( 'skrine_redirects', preg_replace( $old, '/search* → search.html', $rules ) );
 			}
+			// 2.27.0: the old site's awards page now opens the new Awards page (saved lists still had "→ /#awards")
+			$rules = get_option( 'skrine_redirects' );
+			$old = '#^/profile/award\*?\s*(→|->|=>)\s*/\#awards\s*$#mu';
+			if ( is_string( $rules ) && preg_match( $old, $rules ) ) {
+				update_option( 'skrine_redirects', preg_replace( $old, '/profile/award* → awards.html', $rules ) );
+			}
+			$done['redirects-once'] = 1;
+		}
+		if ( empty( $done['story-awards-link-once'] ) ) {
+			// 2.28.1: Our Story's "See our awards" link under "A reputation that grew", added to the page's saved wording
+			// (the rest of the page, as edited in WordPress, is left as it is)
+			$story = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'our-story' ) : null;
+			if ( $story && false === strpos( $story->post_content, 'st-step-link' ) ) {
+				$new = preg_replace(
+					'#(<h3>\s*A reputation that grew\s*</h3>\s*<p>.*?</p>)#s',
+					"$1\n      <a class=\"st-step-link\" href=\"awards.html\">See our awards <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>",
+					$story->post_content,
+					1
+				);
+				if ( $new && $new !== $story->post_content ) {
+					wp_update_post( array( 'ID' => $story->ID, 'post_content' => wp_slash( $new ) ) );
+				}
+			}
+			$done['story-awards-link-once'] = 1;
+		}
+		if ( empty( $done['alerts-rail-once'] ) ) {
+			// 2.37.1: the Alerts page's saved wording without the "Archive" label above the months list (alerts.html)
+			$al = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'alerts' ) : null;
+			if ( $al && false !== strpos( $al->post_content, 'month-rail-title' ) ) {
+				$new = preg_replace( '#[ \t]*<p class="month-rail-title">[^<]*</p>[ \t]*\r?\n?#', '', $al->post_content );
+				if ( null !== $new && $new !== $al->post_content ) {
+					wp_update_post( array( 'ID' => $al->ID, 'post_content' => wp_slash( $new ) ) );
+				}
+			}
+			$done['alerts-rail-once'] = 1;
+		}
+		if ( empty( $done['legal-updates-title-once'] ) ) {
+			// 2.40.7: the Alerts page is called "Legal Updates" (heading and page title; its address stays the same)
+			$al = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'alerts' ) : null;
+			if ( $al ) {
+				$al  = get_post( $al->ID );
+				$upd = array();
+				$h1  = str_replace( '<h1 class="page-title">Alerts</h1>', '<h1 class="page-title">Legal Updates</h1>', $al->post_content );
+				if ( $h1 !== $al->post_content ) {
+					$upd['post_content'] = wp_slash( $h1 );
+				}
+				if ( 'Alerts' === trim( $al->post_title ) ) {
+					$upd['post_title'] = 'Legal Updates';
+				}
+				if ( $upd ) {
+					wp_update_post( array( 'ID' => $al->ID ) + $upd );
+				}
+			}
+			$done['legal-updates-title-once'] = 1;
 		}
 		// 2.34.3: the "Prefer to start with your industry?  [Explore our sectors →]" band at the foot of
 		// Practice Areas, added to the page's saved wording (saved before the band existed); the rest is left as it is
-		// 2.37.1: the Alerts page's saved wording without the "Archive" label above the months list (alerts.html)
-		$al = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'alerts' ) : null;
-		if ( $al && false !== strpos( $al->post_content, 'month-rail-title' ) ) {
-			$new = preg_replace( '#[ \t]*<p class="month-rail-title">[^<]*</p>[ \t]*\r?\n?#', '', $al->post_content );
-			if ( null !== $new && $new !== $al->post_content ) {
-				wp_update_post( array( 'ID' => $al->ID, 'post_content' => wp_slash( $new ) ) );
+		if ( empty( $done['pa-sectors-band-once'] ) ) {
+			$pa = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'capabilities-v2' ) : null;
+			if ( $pa && false === strpos( $pa->post_content, 'pa-next' ) ) {
+				$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";
+				wp_update_post( array( 'ID' => $pa->ID, 'post_content' => wp_slash( rtrim( $pa->post_content ) . $band ) ) );
 			}
-		}
-		// 2.40.7: the Alerts page is called "Legal Updates" (heading and page title; its address stays the same)
-		if ( $al ) {
-			$al  = get_post( $al->ID );
-			$upd = array();
-			$h1  = str_replace( '<h1 class="page-title">Alerts</h1>', '<h1 class="page-title">Legal Updates</h1>', $al->post_content );
-			if ( $h1 !== $al->post_content ) {
-				$upd['post_content'] = wp_slash( $h1 );
-			}
-			if ( 'Alerts' === trim( $al->post_title ) ) {
-				$upd['post_title'] = 'Legal Updates';
-			}
-			if ( $upd ) {
-				wp_update_post( array( 'ID' => $al->ID ) + $upd );
-			}
-		}
-		$pa = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'capabilities-v2' ) : null;
-		if ( $pa && false === strpos( $pa->post_content, 'pa-next' ) ) {
-			$band = "\n\n<!-- wp:html -->\n<section class=\"pa-next\" aria-label=\"Sectors\">\n  <h2>Prefer to start with your industry?</h2>\n  <div class=\"pa-next-actions\">\n    <a class=\"btn btn--solid\" href=\"sectors-v2.html\">Explore our sectors <i class=\"fa-solid fa-arrow-right\" aria-hidden=\"true\"></i></a>\n  </div>\n</section>\n<!-- /wp:html -->\n";
-			wp_update_post( array( 'ID' => $pa->ID, 'post_content' => wp_slash( rtrim( $pa->post_content ) . $band ) ) );
+			$done['pa-sectors-band-once'] = 1;
 		}
 		// 2.34.4: Mergers and Acquisitions taken off the practice areas: its saved page is set to Draft (kept in
 		// wp-admin → Practice Areas, so it can be published again). Once only, so a later re-publish stays.
@@ -166,7 +190,7 @@ add_action( 'admin_init', function () {
 		}
 		// 2.34.8: each side keeps its own quotes (advisory / disputes never mixed), and Tax and Revenue's new
 		// write-up. Once each (option skrine_seed_refresh lists what is done).
-		$done = (array) get_option( 'skrine_seed_refresh', array() );
+		// $done = (array) get_option( 'skrine_seed_refresh', array() );   (2.40.10: loaded once at the top)
 		$jobs = array(
 			'tax-and-revenue-2348'              => array( 'tax-and-revenue', null ),                                  // the whole write-up
 			'restructuring-and-insolvency-2348' => array( 'restructuring-and-insolvency', array( 'quotes', 'd_quotes' ) ), // quotes only
@@ -213,48 +237,60 @@ add_action( 'admin_init', function () {
 		if ( empty( $done['maritime-disputes-23410'] ) && skrine_refresh_practice( 'maritime-and-shipping', array( 'd_intro', 'd_matters', 'd_matters_mode', 'd_quotes' ), 'skrine_sector' ) ) {
 			$done['maritime-disputes-23410'] = 1;
 		}
-		// 2.34.10: the home page Firm awards label without the years, if it was saved with the old wording
-		$rl = get_theme_mod( 'skrine_home_roll_label', null );
-		if ( null !== $rl && false !== strpos( (string) $rl, '2025' ) ) {
-			set_theme_mod( 'skrine_home_roll_label', trim( preg_replace( '/\s*[·\-–—|]\s*\d{4}\s*[–\-]\s*\d{4}\s*$/u', '', (string) $rl ) ) );
+		if ( empty( $done['roll-label-once'] ) ) {
+			// 2.34.10: the home page Firm awards label without the years, if it was saved with the old wording
+			$rl = get_theme_mod( 'skrine_home_roll_label', null );
+			if ( null !== $rl && false !== strpos( (string) $rl, '2025' ) ) {
+				set_theme_mod( 'skrine_home_roll_label', trim( preg_replace( '/\s*[·\-–—|]\s*\d{4}\s*[–\-]\s*\d{4}\s*$/u', '', (string) $rl ) ) );
+			}
+			$done['roll-label-once'] = 1;
 		}
-		// 2.40.3: the button under Cases & Transactions reads "All Cases and Transactions News", if it was saved with the old wording
-		$dc = get_theme_mod( 'skrine_home_deals_cta', null );
-		if ( is_array( $dc ) && isset( $dc['label'] ) && 'All Transaction News' === trim( (string) $dc['label'] ) ) {
-			$dc['label'] = 'All Cases and Transactions News';
-			set_theme_mod( 'skrine_home_deals_cta', $dc );
+		if ( empty( $done['deals-cta-once'] ) ) {
+			// 2.40.3: the button under Cases & Transactions reads "All Cases and Transactions News", if it was saved with the old wording
+			$dc = get_theme_mod( 'skrine_home_deals_cta', null );
+			if ( is_array( $dc ) && isset( $dc['label'] ) && 'All Transaction News' === trim( (string) $dc['label'] ) ) {
+				$dc['label'] = 'All Cases and Transactions News';
+				set_theme_mod( 'skrine_home_deals_cta', $dc );
+			}
+			$done['deals-cta-once'] = 1;
 		}
-		// 2.40.6: the Legal 500 lead card gets its "lawyers individually ranked" dropdown, if it has none yet
-		$lraw = get_theme_mod( 'skrine_home_award_leads', null );
-		$ldef = skrine_home_defaults();
-		if ( null !== $lraw && ! empty( $ldef['award_leads'] ) ) {
-			$lv = json_decode( (string) $lraw, true );
-			$lc = false;
-			foreach ( $ldef['award_leads'] as $dc5 ) {
-				if ( false === stripos( (string) ( isset( $dc5['source'] ) ? $dc5['source'] : '' ), 'Legal 500' ) || empty( $dc5['names'] ) ) {
-					continue;
+		if ( empty( $done['l500-names-once'] ) ) {
+			// 2.40.6: the Legal 500 lead card gets its "lawyers individually ranked" dropdown, if it has none yet
+			$lraw = get_theme_mod( 'skrine_home_award_leads', null );
+			$ldef = skrine_home_defaults();
+			if ( null !== $lraw && ! empty( $ldef['award_leads'] ) ) {
+				$lv = json_decode( (string) $lraw, true );
+				$lc = false;
+				foreach ( $ldef['award_leads'] as $dc5 ) {
+					if ( false === stripos( (string) ( isset( $dc5['source'] ) ? $dc5['source'] : '' ), 'Legal 500' ) || empty( $dc5['names'] ) ) {
+						continue;
+					}
+					foreach ( (array) $lv as $li => $lcard ) {
+						if ( is_array( $lcard ) && false !== stripos( (string) ( isset( $lcard['source'] ) ? $lcard['source'] : '' ), 'Legal 500' ) && empty( $lcard['names'] ) && empty( $lcard['note_text'] ) ) {
+							$lv[ $li ]['note_number'] = $dc5['note_number'];
+							$lv[ $li ]['note_text']   = $dc5['note_text'];
+							$lv[ $li ]['names']       = $dc5['names'];
+							$lc                        = true;
+						}
+					}
 				}
-				foreach ( (array) $lv as $li => $lcard ) {
-					if ( is_array( $lcard ) && false !== stripos( (string) ( isset( $lcard['source'] ) ? $lcard['source'] : '' ), 'Legal 500' ) && empty( $lcard['names'] ) && empty( $lcard['note_text'] ) ) {
-						$lv[ $li ]['note_number'] = $dc5['note_number'];
-						$lv[ $li ]['note_text']   = $dc5['note_text'];
-						$lv[ $li ]['names']       = $dc5['names'];
-						$lc                        = true;
+				if ( $lc ) {
+					set_theme_mod( 'skrine_home_award_leads', wp_json_encode( $lv ) );
+				}
+			}
+			$done['l500-names-once'] = 1;
+		}
+		if ( empty( $done['footer-archive-once'] ) ) {
+			// 2.40.6: no "Archive" link in the footer (the Legal Updates page has its own Archive button)
+			$floc = (array) get_theme_mod( 'nav_menu_locations', array() );
+			if ( ! empty( $floc['footer'] ) ) {
+				foreach ( (array) wp_get_nav_menu_items( $floc['footer'] ) as $fi ) {
+					if ( 'Archive' === trim( (string) $fi->title ) && false !== strpos( (string) $fi->url, 'archive' ) ) {
+						wp_delete_post( $fi->ID, true );
 					}
 				}
 			}
-			if ( $lc ) {
-				set_theme_mod( 'skrine_home_award_leads', wp_json_encode( $lv ) );
-			}
-		}
-		// 2.40.6: no "Archive" link in the footer (the Legal Updates page has its own Archive button)
-		$floc = (array) get_theme_mod( 'nav_menu_locations', array() );
-		if ( ! empty( $floc['footer'] ) ) {
-			foreach ( (array) wp_get_nav_menu_items( $floc['footer'] ) as $fi ) {
-				if ( 'Archive' === trim( (string) $fi->title ) && false !== strpos( (string) $fi->url, 'archive' ) ) {
-					wp_delete_post( $fi->ID, true );
-				}
-			}
+			$done['footer-archive-once'] = 1;
 		}
 		// 2.40.8: on every profile, the Credentials group "Memberships" is called "Directorships". Once.
 		if ( empty( $done['directorships-2408'] ) ) {
@@ -279,17 +315,23 @@ add_action( 'admin_init', function () {
 				$done['preetha-2406'] = 1;
 			}
 		}
-		// 2.40.5: the small label above "In the Spotlight" reads "Insights", if it was saved with the old wording
-		$se = get_theme_mod( 'skrine_home_spotlight_eyebrow', null );
-		if ( null !== $se && in_array( trim( html_entity_decode( (string) $se ) ), array( 'Alerts & Publications', 'Alerts &amp; Publications' ), true ) ) {
-			set_theme_mod( 'skrine_home_spotlight_eyebrow', 'Insights' );
-		}
-		// 2.40.4: the Insights menu item for the Alerts page reads "Legal Updates", if it still says "Alerts"
-		$mi = get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'numberposts' => -1, 'title' => 'Alerts', 'fields' => 'ids' ) );
-		foreach ( $mi as $mid ) {
-			if ( 'Alerts' === get_the_title( $mid ) && false !== strpos( (string) get_post_meta( $mid, '_menu_item_url', true ), 'alerts' ) ) {
-				wp_update_post( array( 'ID' => $mid, 'post_title' => 'Legal Updates' ) );
+		if ( empty( $done['spotlight-eyebrow-once'] ) ) {
+			// 2.40.5: the small label above "In the Spotlight" reads "Insights", if it was saved with the old wording
+			$se = get_theme_mod( 'skrine_home_spotlight_eyebrow', null );
+			if ( null !== $se && in_array( trim( html_entity_decode( (string) $se ) ), array( 'Alerts & Publications', 'Alerts &amp; Publications' ), true ) ) {
+				set_theme_mod( 'skrine_home_spotlight_eyebrow', 'Insights' );
 			}
+			$done['spotlight-eyebrow-once'] = 1;
+		}
+		if ( empty( $done['legal-updates-menu-once'] ) ) {
+			// 2.40.4: the Insights menu item for the Alerts page reads "Legal Updates", if it still says "Alerts"
+			$mi = get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'numberposts' => -1, 'title' => 'Alerts', 'fields' => 'ids' ) );
+			foreach ( $mi as $mid ) {
+				if ( 'Alerts' === get_the_title( $mid ) && false !== strpos( (string) get_post_meta( $mid, '_menu_item_url', true ), 'alerts' ) ) {
+					wp_update_post( array( 'ID' => $mid, 'post_title' => 'Legal Updates' ) );
+				}
+			}
+			$done['legal-updates-menu-once'] = 1;
 		}
 		// 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts the theme brought in as "Archive" are
 		// current alerts now (seed/alerts.json). Only the theme's own posts are changed (found by their seed key), once.
@@ -331,6 +373,27 @@ add_action( 'admin_init', function () {
 				skrine_bump_data();
 			}
 			$done['privacy-hrd-2382'] = 1;
+		}
+		// 2.40.10: Memberships & Affiliations: INTA becomes one tab with AIPPI, APAA and LES. Only if the saved list
+		// still has INTA with the theme's original wording (an edited INTA, or a list without it, is left as it is). Once.
+		if ( empty( $done['memberships-ip-24010'] ) ) {
+			$mraw = get_theme_mod( 'skrine_home_memberships', null );
+			$mdef = skrine_home_defaults();
+			$mv   = null !== $mraw ? json_decode( (string) $mraw, true ) : null;
+			if ( is_array( $mv ) && ! empty( $mdef['memberships'] ) ) {
+				$ip = array_values( array_filter( $mdef['memberships'], function ( $d ) {
+					return isset( $d['group'] ) && 'INTA, AIPPI, APAA & LES' === $d['group'];
+				} ) );
+				foreach ( $mv as $mi => $mm ) {
+					if ( $ip && is_array( $mm ) && isset( $mm['abbr'], $mm['what'] ) && 'INTA' === trim( (string) $mm['abbr'] ) && empty( $mm['group'] )
+						&& 'A global association dedicated to supporting trademarks and intellectual property professionals worldwide.' === trim( (string) $mm['what'] ) ) {
+						array_splice( $mv, $mi, 1, $ip );
+						set_theme_mod( 'skrine_home_memberships', wp_json_encode( $mv ) );
+						break;
+					}
+				}
+			}
+			$done['memberships-ip-24010'] = 1;
 		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );

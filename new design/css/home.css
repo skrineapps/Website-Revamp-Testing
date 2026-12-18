@@ -634,6 +634,30 @@
   hyphens: auto;
 }
 
+/* one tab holding several associations (INTA, AIPPI, APAA & LES): a row of their
+   short names switches between them; each shows like any other membership */
+.nwa-subs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 16px; }
+.nwa-sub {
+  padding: 2px 0 5px;
+  font-family: var(--font-alt);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #959897;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.nwa-sub:hover { color: var(--ink); }
+.nwa-sub.is-on { color: var(--red); border-bottom-color: var(--red); }
+.nwa-sub:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+/* the four share one spot, so switching never changes the height */
+.nwa-subpanels { display: grid; }
+.nwa-subpanel { grid-area: 1 / 1; }
+.nwa-subpanel[hidden] { display: block; visibility: hidden; }
+.nwa-subpanel.is-in > * { animation: nwaIn 0.55s var(--ease) both; }
+.nwa-subpanel.is-in > :nth-child(2) { animation-delay: 0.06s; }
+.nwa-subpanel.is-in > :nth-child(n + 3) { animation-delay: 0.12s; }
+
 /* phone: names become a sideways strip on top, the marker runs along its bottom */
 @media (max-width: 560px) {
   .nwa-card { grid-template-columns: 1fr; }
@@ -655,7 +679,7 @@
   .nwa-why { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nwa-panel.is-in > * { animation: none; }
+  .nwa-panel.is-in > *, .nwa-subpanel.is-in > * { animation: none; }
   .nwa-dots.is-in { animation: none; }
   .nwa-marker { transition: none; }
 }

@@ -99,6 +99,8 @@ function skrine_home_lists() {
 			'name'     => array( 'Full name', 'text' ),
 			'what'     => array( 'What it is', 'textarea' ),
 			'why'      => array( 'What it means for clients', 'textarea' ),
+			// 2.40.10: several associations in one tab (e.g. INTA, AIPPI, APAA & LES)
+			'group'    => array( 'Tab (optional): give associations next to each other the same tab name to show them together, e.g. "INTA, AIPPI, APAA & LES"', 'text' ),
 		), 'abbr' ),
 		array( 'award_leads', 'skrine_home_awards', 'Lead cards', 'The large cards at the top of the section (e.g. Chambers, Legal 500).', array(
 			'image'       => array( 'Badge image', 'image' ),
@@ -218,6 +220,35 @@ add_shortcode( 'skrine_home_rosettes', function () {
 	return $out;
 } );
 
+// (2.40.10: the old version, one association per tab)
+// add_shortcode( 'skrine_home_memberships', function () {
+// 	$items = array_values( array_filter( skrine_home_list( 'memberships' ), function ( $m ) {
+// 		return ! empty( $m['abbr'] ) || ! empty( $m['name'] );
+// 	} ) );
+// 	if ( ! $items ) {
+// 		return '';
+// 	}
+// 	$tabs   = '';
+// 	$panels = '';
+// 	foreach ( $items as $i => $m ) {
+// 		$id      = sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i );
+// 		$on      = 0 === $i;
+// 		$tabs   .= '<button type="button" role="tab" class="nwa-tab' . ( $on ? ' is-on' : '' ) . '" id="nwa-t-' . esc_attr( $id ) . '" aria-controls="nwa-p-' . esc_attr( $id ) . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' ) . '>'
+// 			. '<span class="nwa-abbr">' . esc_html( $m['abbr'] ) . '</span><span class="nwa-cat">' . esc_html( isset( $m['category'] ) ? $m['category'] : '' ) . '</span></button>';
+// 		$word    = strtok( (string) $m['abbr'], ' ' );
+// 		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( $word ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>'
+// 			. '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
+// 			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
+// 			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' )
+// 			. '</div>';
+// 	}
+// 	return '<div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical"><span class="nwa-marker" aria-hidden="true"></span>' . $tabs . '</div>'
+// 		. '<div class="nwa-panels"><div class="nwa-dots is-in" aria-hidden="true"></div>' . $panels . '</div>'
+// 		. '<span class="nwa-bar" aria-hidden="true"></span>';
+// } );
+
+// one tab per association; associations next to each other with the same "group" share one tab, labelled with
+// the group, with a row of their short names to switch between them (js/home.js steps through each)
 add_shortcode( 'skrine_home_memberships', function () {
 	$items = array_values( array_filter( skrine_home_list( 'memberships' ), function ( $m ) {
 		return ! empty( $m['abbr'] ) || ! empty( $m['name'] );
@@ -225,19 +256,47 @@ add_shortcode( 'skrine_home_memberships', function () {
 	if ( ! $items ) {
 		return '';
 	}
+	// put neighbours with the same group together
+	$tabs_data = array();
+	foreach ( $items as $m ) {
+		$g    = isset( $m['group'] ) ? trim( (string) $m['group'] ) : '';
+		$last = count( $tabs_data ) - 1;
+		if ( '' !== $g && $last >= 0 && $tabs_data[ $last ]['group'] === $g ) {
+			$tabs_data[ $last ]['items'][] = $m;
+		} else {
+			$tabs_data[] = array( 'group' => $g, 'items' => array( $m ) );
+		}
+	}
+	$one = function ( $m ) {
+		return '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
+			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
+			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' );
+	};
 	$tabs   = '';
 	$panels = '';
-	foreach ( $items as $i => $m ) {
-		$id      = sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i );
+	foreach ( $tabs_data as $i => $t ) {
+		$first   = $t['items'][0];
+		$grouped = count( $t['items'] ) > 1;
+		$label   = $grouped ? $t['group'] : ( ! empty( $first['abbr'] ) ? $first['abbr'] : $first['name'] );
+		$id      = sanitize_title( $label . '-' . $i );
 		$on      = 0 === $i;
 		$tabs   .= '<button type="button" role="tab" class="nwa-tab' . ( $on ? ' is-on' : '' ) . '" id="nwa-t-' . esc_attr( $id ) . '" aria-controls="nwa-p-' . esc_attr( $id ) . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' ) . '>'
-			. '<span class="nwa-abbr">' . esc_html( $m['abbr'] ) . '</span><span class="nwa-cat">' . esc_html( isset( $m['category'] ) ? $m['category'] : '' ) . '</span></button>';
-		$word    = strtok( (string) $m['abbr'], ' ' );
-		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( $word ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>'
-			. '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
-			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
-			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' )
-			. '</div>';
+			. '<span class="nwa-abbr">' . esc_html( $label ) . '</span><span class="nwa-cat">' . esc_html( isset( $first['category'] ) ? $first['category'] : '' ) . '</span></button>';
+		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( strtok( (string) $label, ' ,' ) ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>';
+		if ( ! $grouped ) {
+			$panels .= $one( $first ) . '</div>';
+			continue;
+		}
+		$btns = '';
+		$subs = '';
+		foreach ( $t['items'] as $k => $m ) {
+			$sid   = 'nwa-s-' . sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i . '-' . $k );
+			$son   = 0 === $k;
+			$btns .= '<button type="button" class="nwa-sub' . ( $son ? ' is-on' : '' ) . '" aria-pressed="' . ( $son ? 'true' : 'false' ) . '" aria-controls="' . esc_attr( $sid ) . '">' . esc_html( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '</button>';
+			$subs .= '<div class="nwa-subpanel' . ( $son ? ' is-on' : '' ) . '" id="' . esc_attr( $sid ) . '"' . ( $son ? '' : ' hidden' ) . '>' . $one( $m ) . '</div>';
+		}
+		$panels .= '<div class="nwa-subs" role="group" aria-label="' . esc_attr( $label ) . '">' . $btns . '</div>'
+			. '<div class="nwa-subpanels">' . $subs . '</div></div>';
 	}
 	return '<div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical"><span class="nwa-marker" aria-hidden="true"></span>' . $tabs . '</div>'
 		. '<div class="nwa-panels"><div class="nwa-dots is-in" aria-hidden="true"></div>' . $panels . '</div>'

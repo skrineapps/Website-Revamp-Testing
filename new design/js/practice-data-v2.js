@@ -780,9 +780,15 @@ window.SKRINE_CAPABILITIES_V2 = {
   {
    "slug": "intellectual-property",
    "title": "Intellectual Property",
+   // (Dec 2026) replaced with the new write-up
+   // "intro": [
+   // "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trade marks, industrial designs, copyright, trade secrets and confidential information.",
+   // "Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, aviation, and industrial and consumer products. We work with associate firms across the region and worldwide to manage portfolios that span more than one jurisdiction."
+   // ]
    "intro": [
-    "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trade marks, industrial designs, copyright, trade secrets and confidential information.",
-    "Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, aviation, and industrial and consumer products. We work with associate firms across the region and worldwide to manage portfolios that span more than one jurisdiction."
+    "As one of the largest and longest-established IP practices in Malaysia, we bring breadth and depth of experience to help clients across the full IP life cycle, from creation and protection through to commercialisation and enforcement. Our work spans registration and portfolio management, litigation and enforcement, and franchising and licensing.",
+    "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trademarks, industrial designs, copyright, trade secrets and confidential information. Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, media and entertainment, aviation, and industrial and consumer products.",
+    "Our prosecution lawyers work closely with our litigators, so that registrations are prepared with an understanding of how rights may later be challenged, defended or enforced. Through our network of associate firms across the region and worldwide, we offer a single point of contact for portfolios that span more than one jurisdiction."
    ],
    "groups": [
     {
@@ -2244,17 +2250,26 @@ window.SKRINE_CAPABILITIES_V2 = {
   "intellectual-property-disputes": {
    "slug": "intellectual-property-disputes",
    "title": "Intellectual Property Disputes",
-   "intro": [],
+   // (Dec 2026) replaced with the new write-up
+   // "intro": []
+   "intro": [
+    "We have acted in some of Malaysia's most significant IP disputes, including patent infringement actions, trademark cancellation and enforcement proceedings, industrial design disputes and multi-jurisdictional brand protection matters. Our work ranges from standard essential patent (SEP) litigation between global telecommunications companies to high-volume copyright enforcement through summary procedures for content rights holders.",
+    "We seek urgent and protective relief where needed, and work with technical and industry experts so that the legal and technical realities of the rights shape case strategy from the outset. Outside the courtroom, we act against counterfeiting and piracy on digital platforms through market surveillance, investigations, complaints to enforcement authorities and online platform procedures."
+   ],
    "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
-     "title": "IP Litigation and Enforcement (patents, trade marks, copyright and designs)",
+     "title": "IP Litigation and Enforcement",
      "items": [
-      "Infringement and invalidation proceedings involving patents, trade marks, industrial designs and copyright.",
+      "Patent infringement and invalidation proceedings, including SEP litigation.",
+      "Trademark infringement proceedings, including those involving well-known marks.",
+      "Copyright infringement proceedings, including software disputes and content piracy.",
+      "Industrial design infringement and invalidation proceedings.",
       "Passing off claims.",
-      "Breach of confidence claims.",
-      "Urgent applications, including Anton Piller orders to preserve evidence.",
-      "Non-use cancellation and invalidation actions involving trade marks."
+      "Claims for breach of confidence and misuse of trade secrets, including against former employees.",
+      "Urgent and protective relief, including Anton Piller orders, preliminary and interlocutory injunctions, interim preservation orders and interim payments/licences.",
+      "Non-use cancellation and invalidation actions involving trademarks.",
+      "Disputes between IP licensor-licensee and franchisor-franchisee."
      ]
     }
    ],
@@ -2448,7 +2463,12 @@ window.SKRINE_CAPABILITIES_V2 = {
   "technology-media-and-telecommunications-tmt-disputes": {
    "slug": "technology-media-and-telecommunications-tmt-disputes",
    "title": "Technology, Media and Telecommunications Disputes",
-   "intro": [],
+   // (Dec 2026) replaced with the new write-up
+   // "intro": []
+   "intro": [
+    "We advise and represent technology businesses and their customers in technology, outsourcing and IT disputes. When a technology project breaks down, the dispute is rarely confined to the wording of the contract. Understanding how the technology was intended to work, what was delivered, and what industry practice and expectations are, can be critical to the outcome.",
+    "Combining IP specialisation with commercial disputes experience, our lawyers handle matters ranging from IP infringement claims to disputes over SaaS implementations, software development and source code handovers. We work with clients and technical experts to understand the client’s technology, assess the commercial consequences and pursue resolution in court or arbitration."
+   ],
    "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {

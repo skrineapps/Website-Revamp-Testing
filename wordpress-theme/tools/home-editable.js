@@ -74,12 +74,31 @@ module.exports = function homeEditable(inner, heroJs) {
   spot("assoc_eyebrow", /(<p class="nwa-eyebrow">)([^<]*)(<\/p>)/);
   // spot("assoc_intro", /(<p class="nwa-intro">)([\s\S]*?)(<\/p>)/, true);   (2.24.0: removed from the design)
   const card = region(/(<div class="nwa-card">)([\s\S]*?<span class="nwa-bar" aria-hidden="true"><\/span>)(\s*<\/div>)/, "\n[skrine_home_memberships]", "memberships").replace(/<!--[\s\S]*?-->/g, "");
-  const tabs = all(card, /<span class="nwa-abbr">([^<]*)<\/span><span class="nwa-cat">([^<]*)<\/span>/g);
-  const panels = all(card, /<h3 class="nwa-name">([^<]*)<\/h3>\s*(?:<p class="nwa-what">([\s\S]*?)<\/p>)?\s*(?:<p class="nwa-why">([\s\S]*?)<\/p>)?/g);
-  if (!tabs.length || tabs.length !== panels.length) throw new Error("home: memberships tabs and panels don't pair up");
-  const memberships = tabs.map((t, i) => ({
-    abbr: text(t[1]), category: text(t[2]), name: text(panels[i][1]), what: text(panels[i][2] || ""), why: text(panels[i][3] || ""),
-  }));
+  // const tabs = all(card, /<span class="nwa-abbr">([^<]*)<\/span><span class="nwa-cat">([^<]*)<\/span>/g);
+  // const panels = all(card, /<h3 class="nwa-name">([^<]*)<\/h3>\s*(?:<p class="nwa-what">([\s\S]*?)<\/p>)?\s*(?:<p class="nwa-why">([\s\S]*?)<\/p>)?/g);
+  // (2.40.10) a tab can hold several associations (INTA, AIPPI, APAA & LES): each is its own item in the
+  // Customizer list, and items with the same "group" share one tab (its label is the group)
+  const tabs = all(card, /<button[^>]*aria-controls="([^"]+)"[^>]*><span class="nwa-abbr">([^<]*)<\/span><span class="nwa-cat">([^<]*)<\/span>/g);
+  const oneAssoc = (html) => {
+    const m = html.match(/<h3 class="nwa-name">([^<]*)<\/h3>\s*(?:<p class="nwa-what">([\s\S]*?)<\/p>)?\s*(?:<p class="nwa-why">([\s\S]*?)<\/p>)?/);
+    if (!m) throw new Error("home: a membership without its name");
+    return { name: text(m[1]), what: text(m[2] || ""), why: text(m[3] || "") };
+  };
+  const block = (id, cls) => {
+    const at = card.search(new RegExp('<div class="' + cls + '[^"]*"[^>]*id="' + id + '"'));
+    if (at < 0) throw new Error("home: no panel " + id);
+    let depth = 0, re = /<\/?div\b/g; re.lastIndex = at;
+    for (let m; (m = re.exec(card)); ) { depth += m[0] === "<div" ? 1 : -1; if (!depth) return card.slice(at, m.index); }
+    throw new Error("home: panel " + id + " not closed");
+  };
+  if (!tabs.length) throw new Error("home: no memberships");
+  const memberships = [];
+  for (const t of tabs) {
+    const panel = block(t[1], "nwa-panel");
+    const subs = all(panel, /<button[^>]*class="nwa-sub[^"]*"[^>]*aria-controls="([^"]+)"[^>]*>([^<]*)<\/button>/g);
+    if (!subs.length) { memberships.push({ abbr: text(t[2]), category: text(t[3]), group: "", ...oneAssoc(panel) }); continue; }
+    for (const sb of subs) memberships.push({ abbr: text(sb[2]), category: text(t[3]), group: text(t[2]), ...oneAssoc(block(sb[1], "nwa-subpanel")) });
+  }
 
   /* ---------- cases & transactions (the deals list itself is [skrine_deals], set up by build.js) ---------- */
   spot("deals_eyebrow", /(id="deals"[\s\S]*?<p class="eyebrow">)([^<]*)(<\/p>)/);

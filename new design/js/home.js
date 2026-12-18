@@ -447,6 +447,22 @@
     var aArt = assoc.querySelector(".nwa-dots");
     assoc.style.setProperty("--nwa-dur", A_DUR / 1000 + "s");
 
+    // a tab can hold several associations (INTA, AIPPI, APAA & LES): a row of short
+    // names switches between them, and the show steps through each before moving on
+    var aSub = 0;
+    function subsIn(p) { return p ? Array.prototype.slice.call(p.querySelectorAll(".nwa-sub")) : []; }
+    function sShow(p, j, fade) {
+      subsIn(p).forEach(function (b, k) {
+        var on = k === j, sp = document.getElementById(b.getAttribute("aria-controls"));
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", String(on));
+        if (sp) { sp.hidden = !on; sp.classList.toggle("is-on", on); sp.classList.remove("is-in"); }
+      });
+      var cur = subsIn(p)[j], csp = cur && document.getElementById(cur.getAttribute("aria-controls"));
+      if (fade && csp) { void csp.offsetWidth; csp.classList.add("is-in"); }
+      aSub = j;
+    }
+
     function aShow(i) {
       if (i === aCur) return;
       aTabs.forEach(function (t, k) {
@@ -458,6 +474,7 @@
         aPanels[k].classList.toggle("is-on", on);
         aPanels[k].classList.remove("is-in");
       });
+      sShow(aPanels[i], 0, false);             // a grouped tab always opens on its first association
       void aPanels[i].offsetWidth;            // restart the fade-in
       aPanels[i].classList.add("is-in");
       if (aArt) { aArt.classList.remove("is-in"); void aArt.offsetWidth; aArt.classList.add("is-in"); }
@@ -491,8 +508,18 @@
       clearTimeout(aTimer);
       assoc.classList.toggle("is-cycling", aSeen);
       if (!aSeen) return;
-      aTimer = setTimeout(function () { aShow((aCur + 1) % aTabs.length); aSchedule(); }, A_DUR);
+      aTimer = setTimeout(function () {
+        var subs = subsIn(aPanels[aCur]);
+        if (aSub < subs.length - 1) sShow(aPanels[aCur], aSub + 1, true);   // next association in the same tab
+        else aShow((aCur + 1) % aTabs.length);
+        aSchedule();
+      }, A_DUR);
     }
+    aPanels.forEach(function (p) {
+      subsIn(p).forEach(function (b, j) {
+        b.addEventListener("click", function () { if (j !== aSub) sShow(p, j, true); aSchedule(); });
+      });
+    });
 
     aTabs.forEach(function (t, i) {
       t.addEventListener("click", function () { aShow(i); aSchedule(); });
