@@ -338,11 +338,43 @@
     else img.addEventListener("error", fallback);
   });
 
+  /* ---------- (2.40.0) insights as photo cards, like Publications: the same list items (so the year filter,
+     show more and the language switch still work), each given a topic photo (js/topic-images.js) ---------- */
+  document.querySelectorAll(".dk-talks").forEach(function (list) {
+    list.classList.add("dk-ins-grid");
+    Array.prototype.forEach.call(list.children, function (li) {
+      var a = li.querySelector("a");
+      var title = li.querySelector(".dk-talk-title");
+      var date = li.querySelector(".dk-talk-date");
+      if (!a || !title || a.querySelector(".dk-ins-media")) return;
+      var src = window.SkrineTopicImage ? window.SkrineTopicImage("", title.textContent) : "";
+      // in WordPress the page lives at /china-desk, so the theme's own photos need the theme folder in front
+      if (src && window.SKRINE_THEME && !/^(https?:)?\/\//.test(src) && src.charAt(0) !== "/") src = window.SKRINE_THEME + src;
+      var media = document.createElement("span");
+      media.className = "dk-ins-media";
+      if (src) {
+        var img = document.createElement("img");
+        img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+        img.addEventListener("error", function () { img.remove(); });
+        media.appendChild(img);
+      }
+      var body = document.createElement("span");
+      body.className = "dk-ins-body";
+      if (date) body.appendChild(date);
+      body.appendChild(title);
+      a.classList.add("dk-ins-card");
+      a.insertBefore(body, a.firstChild);
+      a.insertBefore(media, body);
+    });
+  });
+
   /* ---------- insights: year filter + show more ---------- */
   document.querySelectorAll("[data-insights]").forEach(function (box) {
     var list = box.querySelector(".dk-talks");
     var items = Array.prototype.slice.call(list.children);
-    var step = +box.getAttribute("data-insights") || 10;
+    // var step = +box.getAttribute("data-insights") || 10;
+    // (2.40.0) photo cards sit three to a row: show them in full rows of 9
+    var step = list.classList.contains("dk-ins-grid") ? 9 : (+box.getAttribute("data-insights") || 10);
     var yearBtns = Array.prototype.slice.call(box.querySelectorAll(".dk-years button"));
     var more = box.querySelector("[data-more]");
     var count = box.querySelector(".dk-count");

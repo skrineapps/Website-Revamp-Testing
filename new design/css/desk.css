@@ -421,3 +421,59 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 .dk-page:not([data-lang-mode="en"]) .pf-section-body p,
 .dk-page:not([data-lang-mode="en"]) .pa-rel-body p,
 .dk-page:not([data-lang-mode="en"]) .dk-lead { font-size: 1.12em; }
+
+/* (2.39.8) WenKai hosted with the theme (css/wenkai.css), regular and bold, loaded a piece at a time; LiteSpeed
+   was turning Google's WenKai into two 13 MB downloads, so pages showed the fallback font first */
+.dk-page {
+  --kai-sc: "Skrine WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --kai-tc: "Skrine WenKai", "DFKai-SB", "BiauKai", "Noto Serif TC", serif;
+}
+/* the language pill and any Chinese shown in English mode use our WenKai too (Noto Serif SC/TC are no longer loaded) */
+.dk-lang--top button[lang^="zh"], .dk-page[data-lang-mode="en"] :lang(zh) { font-family: "Skrine WenKai", "Karla", sans-serif; }
+
+/* (2.39.9) the classic 楷体 (AR PL UKai), made heavier: outlines thickened by 5/1024 em (design-tools/kai-font/ukai-bold.js)
+   and 12% larger (size-adjust in css/kai.css). One weight: no fake bold on top, which would clog the strokes. */
+.dk-page {
+  --kai-sc: "Skrine Kai SC", "KaiTi", "STKaiti", serif;
+  --kai-tc: "Skrine Kai TC", "DFKai-SB", "BiauKai", serif;
+}
+.dk-page:not([data-lang-mode="en"]),
+.dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-lang--top button[lang="zh-Hans"], .dk-page[data-lang-mode="en"] :lang(zh-Hans) { font-family: "Skrine Kai SC", "Karla", sans-serif; }
+.dk-lang--top button[lang="zh-Hant"], .dk-page[data-lang-mode="en"] :lang(zh-Hant) { font-family: "Skrine Kai TC", "Karla", sans-serif; }
+
+/* (2.40.0) Insights as photo cards (the Publications look): photo, red date, title; the year tabs and
+   "show more" work as before. Two columns in the page's right-hand column, three when there is room, one on phones. */
+.dk-talks.dk-ins-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; border: 0; }
+.dk-talks.dk-ins-grid > li { display: block; margin: 0; padding: 0; border: 0; }
+.dk-talks.dk-ins-grid > li[hidden] { display: none; }
+.dk-talks.dk-ins-grid > li::before { content: none; }
+.dk-talks a.dk-ins-card {
+  position: relative; display: flex; flex-direction: column; height: 100%; padding: 0; gap: 0;
+  border-radius: 18px; overflow: hidden; background: var(--white);
+  border: 1px solid rgba(206, 203, 204, 0.55); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  color: inherit; text-decoration: none;
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.35s;
+}
+.dk-talks a.dk-ins-card:hover, .dk-talks a.dk-ins-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(195, 32, 48, 0.35); }
+.dk-ins-media { display: block; aspect-ratio: 1.91 / 1; overflow: hidden; background: linear-gradient(135deg, #c32030, #7d1420); }
+.dk-ins-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+.dk-talks a.dk-ins-card:hover .dk-ins-media img { transform: scale(1.04); }
+.dk-ins-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 20px; }
+.dk-ins-body .dk-talk-date { font: 700 12.5px var(--font-alt); letter-spacing: 0.03em; color: var(--red); }
+.dk-ins-body .dk-talk-title {
+  font-size: 17px; line-height: 1.55; color: var(--ink); transition: color 0.3s;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dk-talks a.dk-ins-card:hover .dk-talk-title { color: var(--red); }
+/* the "opens skrine.com" icon becomes a small badge on the photo */
+.dk-talks a.dk-ins-card > i { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); color: var(--red); font-size: 12px; }
+@media (max-width: 600px) { .dk-talks.dk-ins-grid { grid-template-columns: 1fr; } }
+
+/* (2.40.0) the page title in the heavier Kai (+10); other headings keep the +5 weight */
+.dk-page[data-lang-mode="sc"] .page-title, .dk-page[data-lang-mode="sc"] .page-title * { font-family: "Merriweather", "Skrine Kai Title SC", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"] .page-title, .dk-page[data-lang-mode="tc"] .page-title * { font-family: "Merriweather", "Skrine Kai Title TC", var(--kai-tc); }
+/* (2.40.1) the rule above lost to the 2.39.1 heading rule (its :is() list contains ".pf-contact h2", which outranks it),
+   so the title stayed at the +5 weight: same rule, more specific */
+.dk-page[data-lang-mode="sc"] .dk-head h1.page-title, .dk-page[data-lang-mode="sc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title SC", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"] .dk-head h1.page-title, .dk-page[data-lang-mode="tc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title TC", var(--kai-tc); }

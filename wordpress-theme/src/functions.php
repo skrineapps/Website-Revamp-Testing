@@ -172,7 +172,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.39.4' ); // People search: a name search shows only people with that name
 // define( 'SKRINE_VERSION', '2.39.5' ); // China Desk: 繁體 converter found behind LiteSpeed; Chinese text 12% larger
 // define( 'SKRINE_VERSION', '2.39.6' ); // China Desk: the computer's own KaiTi first (thicker), our Kai copy as fallback; larger section bar
-define( 'SKRINE_VERSION', '2.39.7' ); // China Desk: back to LXGW WenKai (the bolder Kai of 2.39.1), text a size up
+// define( 'SKRINE_VERSION', '2.39.7' ); // China Desk: back to LXGW WenKai (the bolder Kai of 2.39.1), text a size up
+// define( 'SKRINE_VERSION', '2.39.8' ); // China Desk: WenKai hosted with the theme (LiteSpeed made Google's copy 13 MB); Noto Serif dropped
+// define( 'SKRINE_VERSION', '2.39.9' ); // China Desk: classic 楷体 (AR PL UKai) made heavier and 12% larger, hosted with the theme
+// define( 'SKRINE_VERSION', '2.40.0' ); // China Desk: insights as photo cards (Publications look); page title in a heavier Kai
+define( 'SKRINE_VERSION', '2.40.1' ); // China Desk: title really in the +10 Kai (a heading rule outranked it); font files versioned so browsers drop the old thin ones
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
