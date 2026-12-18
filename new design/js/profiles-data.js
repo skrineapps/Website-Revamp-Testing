@@ -4556,7 +4556,9 @@ window.SKRINE_PROFILES = {
           "Establishing or reviewing internal documents including employment contracts, handbooks, human resource (including legally mandated) policies, personal data notice and consents, incentive plans, to ensure compliance with local laws, international standards and recommended practice.",
           "Legal support to corporations in their reduction in force exercises.",
           "Assisting and guiding leading international audit, tax and advisory services firms on all employment matters that arise in the course of receiverships and liquidation of various companies.",
-          "Due diligence, advising, guiding and generally providing comprehensive support to ensure compliance with all applicable laws including local employment laws, anti-bribery and corruption laws, anti-money laundering laws and applicable business or international standards."
+          "### Compliance",
+          "Due diligence/audit, advising, guiding and generally providing comprehensive support to ensure compliance with all applicable laws including local employment laws, anti-bribery and corruption laws, anti-money laundering laws and applicable business or international standards.",
+          "Providing ongoing support to clients including by way of trainings and adjunct support to boards of directors and leadership teams."
         ]
       },
       {

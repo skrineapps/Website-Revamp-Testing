@@ -35,7 +35,9 @@ function skrine_person_field_ui() {
 		),
 		'experience'    => array(
 			'kind'     => 'sections',
-			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile.',
+			// 'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile.',
+			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it; move it with ↑ ↓, or remove it with ×.',
+			'subheads' => true,   // 2.40.17: "### Heading" sub-headings
 			'add'      => 'Add practice area',
 			'addItem'  => 'Add matter',
 			'headPh'   => 'Practice area, e.g. Mergers and Acquisitions',
@@ -235,7 +237,8 @@ function skrine_person_preview_data() {
 		'email'        => $get( 'email' ),
 		'overview'     => skrine_paragraphs( $content ),
 		'keyAreas'     => skrine_lines( $get( 'key_areas' ) ),
-		'experience'   => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( $get( 'experience' ) ) ),
+		// 'experience'   => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( $get( 'experience' ) ) ),
+		'experience'   => skrine_experience( $get( 'experience' ) ),   // 2.40.17: ### sub-headings
 		'credentials'  => skrine_sections( $get( 'credentials' ) ),
 		'talks'        => skrine_sections( $get( 'talks' ) ),
 		'rankings'     => skrine_lines( $get( 'rankings' ) ),

@@ -371,15 +371,34 @@
       panel.setAttribute("aria-labelledby", t.id);
       panel.hidden = i !== 0;
       var ol = el("ol", "pf-matters");
-      e.matters.forEach(function (mt, j) {
+      // e.matters.forEach(function (mt, j) {
+      //   var li = el("li", "pf-matter");
+      //   li.appendChild(el("span", "pf-matter-no", String(j + 1).padStart(2, "0")));
+      //   li.appendChild(el("p", null, mt));
+      //   ol.appendChild(li);
+      // });
+      // (2.40.17) a line starting "### " is a sub-heading for the matters under it (e.g. "### Compliance");
+      // the matters are numbered on their own, headings are not
+      var top = window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, n = 0, cut = 0;
+      e.matters.forEach(function (mt) {
+        var h = /^\s*#{3,}\s*(.+)$/.exec(mt);
+        if (h) {
+          var hl = el("li", "pf-matter-head");
+          hl.appendChild(el("h3", "pf-matter-heading", h[1].trim()));
+          ol.appendChild(hl);
+          return;
+        }
+        n++;
         var li = el("li", "pf-matter");
-        li.appendChild(el("span", "pf-matter-no", String(j + 1).padStart(2, "0")));
+        li.appendChild(el("span", "pf-matter-no", String(n).padStart(2, "0")));
         li.appendChild(el("p", null, mt));
         ol.appendChild(li);
+        if (n === top) cut = ol.children.length;   // "Show more" after the third matter, headings not counted
       });
       panel.appendChild(ol);
       // top 3 first; the rest sit behind "Show more"
-      var more = expandable(ol, window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, "matters");
+      // var more = expandable(ol, window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, "matters");
+      var more = expandable(ol, cut || ol.children.length, "matters");
       if (more) panel.appendChild(more);
       ex.appendChild(panel);
       panels.push({ tab: t, panel: panel });
@@ -406,7 +425,8 @@
         li.tabIndex = -1;
         // li.appendChild(el("span", null, e.area));
         li.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
-        li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
+        // li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
+        li.appendChild(el("span", "pf-pick-count", String(e.matters.filter(function (m) { return !/^\s*#{3,}/.test(m); }).length)));   // headings not counted
         li.addEventListener("click", function () { selectTab(i); openPick(false); pickBtn.focus(); });
         li.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); li.click(); }

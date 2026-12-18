@@ -184,7 +184,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
 // define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
 // define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
-define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
+define( 'SKRINE_VERSION', '2.40.17' ); // profiles: headings inside Selected experience ("### Compliance"), with "+ Add heading" in wp-admin
+// define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
 // define( 'SKRINE_VERSION', '2.40.15' ); // Contact: the full office address at the top, and the directions button to the full address
 // define( 'SKRINE_VERSION', '2.40.14' ); // People: every practice area on the partner cards uses "&" (sectors too)
 // define( 'SKRINE_VERSION', '2.40.13' ); // Our Story: John Skrine's letter, both paragraphs one size

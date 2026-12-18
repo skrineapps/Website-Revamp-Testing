@@ -148,6 +148,10 @@
 .skp-item::before { counter-increment: skp; content: counter(skp) "."; min-width: 1.6em; padding-top: 6px; color: #787c82; text-align: right; }
 .skp-item .skp-input { flex: 1; min-height: 32px; resize: vertical; }
 .skp-item .skrine-chip-remove { padding-top: 6px; }
+/* 2.40.17: a sub-heading row inside Experience (not numbered) */
+.skp-item.skp-subhead { margin-top: 10px; }
+.skp-item.skp-subhead::before { counter-increment: none; content: "Heading"; min-width: auto; padding: 7px 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #b32d2e; }
+.skp-add-sub { margin-left: 6px !important; }
 .skp-tools { display: inline-flex; gap: 2px; white-space: nowrap; }
 .skp-icon { padding: 4px 6px !important; text-decoration: none; font-size: 14px; }
 .skp-icon:disabled { opacity: 0.3; }

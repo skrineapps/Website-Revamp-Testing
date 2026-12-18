@@ -23,11 +23,18 @@
   function one(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function lines(v) { return String(v || "").split(/\r\n|\r|\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
 
-  function parseSections(v) {
+  // sub (2.40.17, Experience): a "### Heading" line is a sub-heading inside the group, kept as the item "### Heading",
+  // and blank lines don't start a new group (as skrine_experience() in inc/data.php reads it)
+  function parseSections(v, sub) {
     var out = [], cur = null, blank = false;
     String(v || "").split(/\r\n|\r|\n/).forEach(function (line) {
       line = line.trim();
-      if (!line) { blank = true; return; }
+      if (!line) { blank = !sub; return; }
+      if (sub && /^#{3,}/.test(line)) {
+        if (!cur) cur = { heading: "", items: [] };
+        cur.items.push("### " + line.replace(/^#+\s*/, ""));
+        return;
+      }
       if (blank && cur && line.indexOf("##") !== 0) { out.push(cur); cur = { heading: "", items: [] }; }
       blank = false;
       if (line.indexOf("##") === 0) {
@@ -41,10 +48,13 @@
     if (cur) out.push(cur);
     return out;
   }
-  function sectionsText(groups) {
+  function sectionsText(groups, sub) {
     return groups.map(function (g) {
       var h = one(g.heading);
-      var items = g.items.map(one).filter(Boolean).map(function (i) { return i.replace(/^#+\s*/, ""); });
+      // var items = g.items.map(one).filter(Boolean).map(function (i) { return i.replace(/^#+\s*/, ""); });
+      var items = g.items.map(one).filter(function (i) { return i && !(sub && /^#+\s*$/.test(i)); }).map(function (i) {
+        return sub && /^#{3,}/.test(i) ? "### " + i.replace(/^#+\s*/, "") : i.replace(/^#+\s*/, "");
+      });
       if (!h && !items.length) return "";
       return (h ? ["## " + h] : []).concat(items).join("\n");
     }).filter(Boolean).join("\n\n");
@@ -214,14 +224,14 @@
     var state, draw;
     function save() { $area.val(toText()).trigger("change"); }
     function toText() {
-      if (f.kind === "sections") return sectionsText(state);
+      if (f.kind === "sections") return sectionsText(state, f.subheads);
       if (f.kind === "quotes") return quotesText(state);
       if (f.kind === "matters") return mattersText(state);
       if (f.kind === "ranks") return ranksText(state);
       return state.map(one).filter(Boolean).join("\n");
     }
     function read() {
-      if (f.kind === "sections") state = parseSections(area.value);
+      if (f.kind === "sections") state = parseSections(area.value, f.subheads);
       else if (f.kind === "quotes") state = parseQuotes(area.value);
       else if (f.kind === "matters") state = parseMatters(area.value);
       else if (f.kind === "ranks") state = parseRanks(area.value);
@@ -340,7 +350,8 @@
           h.on("input", function () { g.heading = h.val(); save(); });
           // a group with many items starts folded (a profile can have 20+ matters per area)
           if (g.open == null) g.open = g.items.length <= 3;
-          var n = g.items.filter(function (x) { return one(x); }).length;
+          // var n = g.items.filter(function (x) { return one(x); }).length;
+          var n = g.items.filter(function (x) { return one(x) && !/^#{3,}/.test(one(x)); }).length;   // headings not counted
           btn((g.open ? "▾ " : "▸ ") + n + " " + (n === 1 ? "item" : "items"), "button-link skp-fold", g.open ? "Fold" : "Open")
             .attr("aria-expanded", String(g.open)).on("click", function () { g.open = !g.open; draw(); }).appendTo(head);
           head.append(moveTools(state, gi, function (at) { save(); draw(at); }, "group"));
@@ -351,6 +362,15 @@
           if (!g.open) return;
           var ol = $('<ol class="skp-items"></ol>').appendTo(card);
           g.items.forEach(function (v, i) {
+            // a sub-heading row (Experience): its own bold one-line box, saved as "### Heading"
+            if (f.subheads && /^#{3,}/.test(one(v))) {
+              var hli = $('<li class="skp-item skp-subhead"></li>').appendTo(ol);
+              var hb = box("Heading, e.g. Compliance", one(v).replace(/^#+\s*/, ""), false).addClass("skp-heading").appendTo(hli);
+              hb.on("input", function () { g.items[i] = "### " + hb.val(); save(); });
+              hli.append(moveTools(g.items, i, function (at) { save(); draw(gi, at); }, "heading"));
+              btn("×", "skrine-chip-remove", "Remove heading").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(hli);
+              return;
+            }
             var li = $('<li class="skp-item"></li>').appendTo(ol);
             var t = box(f.itemPh, v, true).appendTo(li);
             t.on("input", function () { g.items[i] = t.val(); save(); });
@@ -361,6 +381,8 @@
             btn("×", "skrine-chip-remove", "Remove").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(li);
           });
           btn("+ " + f.addItem, "button button-small").on("click", function () { g.items.push(""); draw(gi, g.items.length - 1); }).appendTo(card);
+          // (2.40.17) a heading to group the matters below it, e.g. "Compliance"
+          if (f.subheads) btn("+ Add heading", "button button-small skp-add-sub").on("click", function () { g.items.push("### "); draw(gi, g.items.length - 1); }).appendTo(card);
         });
         btn("+ " + f.add, "button").on("click", function () { state.push({ heading: "", items: [""], open: true }); draw(state.length - 1, -1); }).appendTo(ui);
         if (focusGroup != null) {

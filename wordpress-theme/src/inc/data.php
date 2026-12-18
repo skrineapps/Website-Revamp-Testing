@@ -42,6 +42,26 @@ function skrine_person_slug( $name ) {
 
 /* "## Heading" then one item per line → [ heading, items[] ]. A blank line starts a new group.
    $keep_dash: keep "- " at the start of a line (jobs use it for sub-points). */
+/* A person's Selected experience: "## Practice area" starts a tab, one matter per line under it, and (2.40.17)
+   "### Heading" is a sub-heading inside the tab that groups the matters below it (shown unnumbered, js/profile.js).
+   Blank lines are ignored here, so a gap before or after a sub-heading never starts an unnamed tab. */
+function skrine_experience( $v ) {
+	$lines = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $v ) as $line ) {
+		if ( '' === trim( $line ) ) {
+			continue;
+		}
+		// a sub-heading is kept as a matter line marked "\x01" (skrine_sections would read "###" as a new tab)
+		$lines[] = preg_match( '/^\s*#{3,}\s*(.+)$/u', $line, $m ) ? "\x01" . trim( $m[1] ) : $line;
+	}
+	return array_map( function ( $s ) {
+		return array(
+			'area'    => $s['heading'],
+			'matters' => array_map( function ( $it ) { return 0 === strpos( $it, "\x01" ) ? '### ' . substr( $it, 1 ) : $it; }, $s['items'] ),
+		);
+	}, skrine_sections( implode( "\n", $lines ) ) );
+}
+
 function skrine_sections( $v, $keep_dash = false ) {
 	$out   = array();
 	$cur   = null;
@@ -546,7 +566,8 @@ function skrine_build_set( $set ) {
 					'email'       => skrine_meta( $p->ID, 'email' ),
 					'overview'    => skrine_paragraphs( $p->post_content ),
 					'keyAreas'    => skrine_lines( skrine_meta( $p->ID, 'key_areas' ) ),
-					'experience'  => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( skrine_meta( $p->ID, 'experience' ) ) ),
+					// 'experience'  => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( skrine_meta( $p->ID, 'experience' ) ) ),
+					'experience'  => skrine_experience( skrine_meta( $p->ID, 'experience' ) ),   // 2.40.17: ### sub-headings
 					'credentials' => skrine_sections( skrine_meta( $p->ID, 'credentials' ) ),
 					'talks'       => skrine_sections( skrine_meta( $p->ID, 'talks' ) ),
 					'rankings'    => skrine_lines( skrine_meta( $p->ID, 'rankings' ) ),

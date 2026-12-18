@@ -1138,3 +1138,10 @@ each other the same **Tab** name (e.g. "INTA, AIPPI, APAA & LES") and they share
 short names to switch between them; the home page steps through each before moving on. On a site whose saved
 list still had INTA with the original wording, the update swaps it for INTA, AIPPI, APAA and LES once; an
 edited INTA is left alone (add the other three by hand there).
+
+## Headings inside a lawyer's Selected experience (2.40.17)
+
+In **People → (a person) → Experience**, each practice area box now has **+ Add heading** next to **+ Add matter**.
+A heading (e.g. "Compliance") sits over the matters below it on the profile, as a small red label with a line;
+the matters stay numbered on their own. Move a heading with ↑ ↓ or remove it with ×. In plain text it is a line
+starting `### ` inside the practice area (`## Employment Advisory and Compliance`, matters…, `### Compliance`, matters…).
