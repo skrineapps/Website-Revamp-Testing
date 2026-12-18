@@ -565,6 +565,15 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## Privacy and Data Protection: a "to be added later" line taken out (2.39.2)
+
+In the main document, Privacy and Data Protection's Our Work has a line marked **[To be added later]**: "HRD Corp claimable DPO and data protection training programmes offered through Skrine Services PLT." The Partners' write-ups (first batch) brought it in as written, so it showed on the site with the note. Now:
+
+- once, when 2.39.2 is uploaded, that exact line is taken out of the page's Our Work box (`inc/setup.php`); nothing else in the box changes;
+- the first batch's data no longer has it (`seed/partner-writeups.json`), so the batch does not offer to put it back.
+
+When the programmes are ready, type the line (without the note) back into Practice Areas → Privacy and Data Protection → Our Work, under "Data Protection Officer (DPO) Advisory and Training".
+
 ## Key Contacts under the overview, Co-Head titles, quotes band height (2.38.1)
 
 - **A long Key Contacts list goes under the overview.** On a page with more than 12 Key Contacts (today Dispute Resolution, 28, and Commercial Disputes, 16), the list no longer sits in the side box, which ran far below the overview and left a large gap. The overview takes the full width and Key Contacts follows it, the full width, four people per row (three, two, then one on smaller screens). Pages with 12 or fewer keep the side box. Nothing changes in wp-admin.

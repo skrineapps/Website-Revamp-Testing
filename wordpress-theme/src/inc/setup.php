@@ -228,6 +228,22 @@ add_action( 'admin_init', function () {
 			}
 			$done['old-construction-2376'] = 1;
 		}
+		// 2.38.2: Privacy and Data Protection, Our Work: the line the main document marks "[To be added later]" came in
+		// with the Partners' write-ups (first batch) and showed on the site, note and all. Taken out once, only that
+		// exact line; everything else in the box stays as the editors left it.
+		if ( empty( $done['privacy-hrd-2382'] ) ) {
+			foreach ( get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'privacy-and-data-protection', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'numberposts' => -1, 'suppress_filters' => true ) ) as $pp ) {
+				$g   = (string) get_post_meta( $pp->ID, '_sk_groups', true );
+				$new = preg_replace( '/^[ \t]*(?:[-•*][ \t]*)?\[To be added later\][^\r\n]*HRD Corp[^\r\n]*(\r?\n|$)/mu', '', $g );
+				if ( null !== $new && $new !== $g ) {
+					update_post_meta( $pp->ID, '_sk_groups', wp_slash( $new ) );
+				}
+			}
+			if ( function_exists( 'skrine_bump_data' ) ) {
+				skrine_bump_data();
+			}
+			$done['privacy-hrd-2382'] = 1;
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}
