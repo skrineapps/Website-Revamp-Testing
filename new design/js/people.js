@@ -388,10 +388,16 @@
     // a search looks across everyone; otherwise show the chosen group
     var role = words.length ? null : state.role;
     var shown = 0, perRole = {};
+    // (2.39.3) a search that matches someone's name shows only the people with that name; the wider search
+    // (practice areas, write-ups...) is used only when no name matches, so "charmayne" no longer brings up
+    // colleagues whose write-ups mention her
+    var inName = function (p) { return words.every(function (w) { return p._name.indexOf(w) !== -1; }); };
+    var byName = words.length && everyone.some(inName);
 
     everyone.forEach(function (p) {
       var ok = !role || p._role === role;
-      if (ok && words.length) ok = words.every(function (w) { return p._hay.indexOf(w) !== -1; });
+      // if (ok && words.length) ok = words.every(function (w) { return p._hay.indexOf(w) !== -1; });
+      if (ok && words.length) ok = byName ? inName(p) : words.every(function (w) { return p._hay.indexOf(w) !== -1; });
       if (ok && state.practice.length) ok = state.practice.some(function (i) { return matches(p, PRACTICE_FILTERS[i]); });
       if (ok && state.industry.length) ok = state.industry.some(function (i) { return matches(p, INDUSTRY_FILTERS[i]); });
       p._el.hidden = !ok;

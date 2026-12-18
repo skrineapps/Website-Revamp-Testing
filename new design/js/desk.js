@@ -163,7 +163,11 @@
       if (convLoading) return convLoading;
       convLoading = new Promise(function (ok, fail) {
         var s = document.createElement("script");
-        s.src = deskScriptSrc ? deskScriptSrc.replace(/[^\/]*(\?.*)?$/, "vendor/opencc-cn2t.js") : "js/vendor/opencc-cn2t.js";
+        // s.src = deskScriptSrc ? deskScriptSrc.replace(/[^\/]*(\?.*)?$/, "vendor/opencc-cn2t.js") : "js/vendor/opencc-cn2t.js";
+        // (2.39.4) on WordPress, LiteSpeed merges this file into its own folder, so the address is built from the
+        // theme folder instead (window.SKRINE_THEME); the mock-up keeps the relative path
+        s.src = window.SKRINE_THEME ? window.SKRINE_THEME + "js/vendor/opencc-cn2t.js"
+          : (deskScriptSrc && !/\/litespeed\//.test(deskScriptSrc)) ? deskScriptSrc.replace(/[^\/]*(\?.*)?$/, "vendor/opencc-cn2t.js") : "js/vendor/opencc-cn2t.js";
         s.onload = function () { conv = window.OpenCC.Converter({ from: "cn", to: "tw" }); ok(conv); };
         s.onerror = fail;
         document.head.appendChild(s);

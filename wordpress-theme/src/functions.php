@@ -167,7 +167,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.38.1' ); // long Key Contacts lists under the overview; Co-Head on Dispute Resolution; quotes band keeps one height
 // define( 'SKRINE_VERSION', '2.39.0' ); // China Desk in one language at a time: 简体 (default) / 繁體 / English; Chinese titles as the main titles; hero numbers line hidden
 // define( 'SKRINE_VERSION', '2.39.1' ); // China Desk: 简体 / 繁體 in KaiTi (楷体); icons show again
-define( 'SKRINE_VERSION', '2.39.2' ); // Privacy and Data Protection: the "[To be added later]" line taken out of Our Work
+// define( 'SKRINE_VERSION', '2.39.2' ); // Privacy and Data Protection: the "[To be added later]" line taken out of Our Work
+// define( 'SKRINE_VERSION', '2.39.3' ); // China Desk: classic 楷体 webfont (AR PL UKai) for 简体/繁體; English stays in the theme fonts
+// define( 'SKRINE_VERSION', '2.39.4' ); // People search: a name search shows only people with that name
+define( 'SKRINE_VERSION', '2.39.5' ); // China Desk: 繁體 converter found behind LiteSpeed; Chinese text 12% larger
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';

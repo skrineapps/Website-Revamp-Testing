@@ -393,3 +393,14 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
 /* icons: the page is marked as Chinese, so the Chinese font rules above must not replace the icon font */
 .dk-page .fa-solid, .dk-page .fa-regular, .dk-page .fas, .dk-page .far { font-family: "Font Awesome 6 Free" !important; }
 .dk-page .fa-brands, .dk-page .fab { font-family: "Font Awesome 6 Brands" !important; }
+
+/* (2.39.2) Classic 楷体 on every device: our own AR PL UKai webfont (css/kai.css) comes first, so the page looks
+   the same with or without KaiTi installed. It only covers Chinese characters, so English, numbers and names
+   stay in Karla / Merriweather. Kai has one weight: no fake bold, the Latin text keeps its real bold. */
+.dk-page {
+  --kai-sc: "Skrine Kai SC", "KaiTi", "楷体", "STKaiti", "Noto Serif SC", serif;
+  --kai-tc: "Skrine Kai TC", "DFKai-SB", "標楷體", "BiauKai", "Noto Serif TC", serif;
+}
+.dk-page:not([data-lang-mode="en"]),
+.dk-page:not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-page:not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { letter-spacing: 0.02em; }
