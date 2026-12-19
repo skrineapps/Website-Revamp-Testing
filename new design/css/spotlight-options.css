@@ -197,6 +197,22 @@
 @media (max-width: 600px) {
   .sp-lead { grid-template-columns: minmax(0, 1fr); }
   .sp-lead-photo { min-height: 180px; }
+  /* 2.41.9: phones: the two smaller publications as text rows (publisher · date, title, red arrow), like the
+     Legal Updates rows above; their covers were too small to read */
+  .sp-col--pubs .sp-pub-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    margin-top: 0;
+    padding: 16px 8px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--grey-300);
+  }
+  .sp-col--pubs .sp-pub-lead + .sp-pub-row { margin-top: 14px; border-top: 0; }
+  .sp-col--pubs .sp-pub-thumb { display: none; }
+  .sp-col--pubs .sp-pub-row-text { font-size: 15px; gap: 3px; }
+  .sp-col--pubs .sp-pub-row::after { content: "\2192"; color: var(--red); font-weight: 700; }
 }
 
 /* =========================================================

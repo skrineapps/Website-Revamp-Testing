@@ -190,7 +190,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
-define( 'SKRINE_VERSION', '2.41.8' ); // profile overviews: paragraphs split by an empty line in the visual editor show as separate paragraphs
+define( 'SKRINE_VERSION', '2.41.9' ); // home page on phones: no straight edges in the soft background; the two smaller publications as text rows
+// define( 'SKRINE_VERSION', '2.41.8' ); // profile overviews: paragraphs split by an empty line in the visual editor show as separate paragraphs
 // define( 'SKRINE_VERSION', '2.41.7' ); // the loading screen on every page, not just the home page
 // define( 'SKRINE_VERSION', '2.41.6' ); // People page: no "Practice areas" heading on the cards' hover side, the list only
 // define( 'SKRINE_VERSION', '2.41.4' ); // People: no previous / next ("2 / 19") in the senior associate pop-up

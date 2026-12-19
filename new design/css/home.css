@@ -1086,6 +1086,9 @@
    width, too large: it runs into the section above and crowds the heading, so it is left out */
 @media (max-width: 760px) {
   .section--art::after { display: none; }
+  /* 2.41.9: the colour wash is sized by the width (e.g. 140% auto), so in a tall, narrow phone section it was
+     only ~350px high and its top and bottom edges showed as straight lines; on phones it fills the section */
+  .section--art::before { background-size: cover; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section--art::before, .section--art::after { transform: none; }

@@ -1225,3 +1225,7 @@ scripts, fonts and the pictures in their first screen. It lifts anyway if nothin
 ## Profile overview paragraphs (2.41.8)
 
 A person's overview (the main text box) is split into paragraphs at each new paragraph, and now also at an empty line typed in the visual editor (saved as two line breaks with a space between them). A single line break inside a paragraph shows as a space.
+
+## Home page on phones: smooth background, publications as text rows (2.41.9)
+
+On phones (up to 760px wide) the soft colour wash behind each home page section fills the whole section (css/home.css). It used to be sized by the width, so in the tall Legal Updates / Publications section it was only about 350px high and its top and bottom edges showed as straight lines across the page. On phones (up to 600px) the two smaller publications under the large one are text rows: publisher · date, the title and a red arrow, like the Legal Updates rows above, without their covers, which were too small to read (css/spotlight-options.css). Computers and tablets are unchanged.
