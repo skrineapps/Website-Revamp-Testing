@@ -140,7 +140,8 @@
       var t = el("span", "pf-other-text");
       t.appendChild(el("span", "pf-other-name", o.name));
       var d = directory[k];
-      t.appendChild(el("span", "pf-other-role", o.role + (d && d.person.division ? " · " + d.person.division : "")));
+      // (2.41.10: Related profiles show the name only, no "Partner · Corporate" line)
+      // t.appendChild(el("span", "pf-other-role", o.role + (d && d.person.division ? " · " + d.person.division : "")));
       a.appendChild(t);
       a.appendChild(icon("fa-solid fa-arrow-right pf-other-arrow"));
       grid.appendChild(a);

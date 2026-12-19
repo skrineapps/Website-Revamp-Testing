@@ -1229,3 +1229,9 @@ A person's overview (the main text box) is split into paragraphs at each new par
 ## Home page on phones: smooth background, publications as text rows (2.41.9)
 
 On phones (up to 760px wide) the soft colour wash behind each home page section fills the whole section (css/home.css). It used to be sized by the width, so in the tall Legal Updates / Publications section it was only about 350px high and its top and bottom edges showed as straight lines across the page. On phones (up to 600px) the two smaller publications under the large one are text rows: publisher · date, the title and a red arrow, like the Legal Updates rows above, without their covers, which were too small to read (css/spotlight-options.css). Computers and tablets are unchanged.
+
+## Sectors page on phones: photo cards; Related profiles: name only (2.41.10)
+
+On phones (up to 560px wide) each sector on the Sectors page is a full-width photo card, 150px high: the sector photo, dimmed all over and darker at the bottom, with the name in white and a small white arrow (css/capabilities.css). It replaces the list with 80 × 40 thumbnails. The cards keep "Advisory & disputes" under the name where a sector has a disputes page; the "N key contacts" line is left out on phones (js/capabilities-v2.js marks it sr-meta--count). The Sectors intro is left-aligned on phones instead of justified, so words are no longer split. Computers and tablets are unchanged.
+
+Related profiles at the bottom of a person's profile now show the photo and name only: the grey "Partner · Corporate" / "Partner · Dispute Resolution" line under the name is gone (js/profile.js). The China Desk and India Desk team cards are not affected.

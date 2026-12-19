@@ -1154,7 +1154,9 @@
       a.appendChild(el("span", "sr-num", pad(i + 1)));
       var txt = el("span", "sr-text");
       txt.appendChild(el("span", "sr-name", x.title));
-      txt.appendChild(el("span", "sr-meta", x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
+      // txt.appendChild(el("span", "sr-meta", x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
+      // 2.41.10: the "N key contacts" line is marked so phones can leave it out (css/capabilities.css)
+      txt.appendChild(el("span", "sr-meta" + (x.disputes ? "" : " sr-meta--count"), x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
       a.appendChild(txt);
       a.appendChild(icon("fa-solid fa-arrow-right sr-arrow"));
       a.addEventListener("mouseenter", function () { showSector(i); });
