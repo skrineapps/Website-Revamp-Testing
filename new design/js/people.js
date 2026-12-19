@@ -442,7 +442,12 @@
       if (!b.clientHeight) return;                       // in a hidden group: fitted when it is shown
       var items = Array.prototype.slice.call(b.querySelectorAll(".pd-back-areas li"));
       items.forEach(function (li) { li.hidden = false; });
+      items.forEach(function (li) { li.style.fontSize = ""; });
       for (var i = items.length - 1; i > 0 && b.scrollHeight > b.clientHeight; i--) items[i].hidden = true;
+      // (2.40.22) names are shown whole (no "…"): if even the first doesn't fit, its text gets a little smaller
+      if (items.length) for (var fs = parseFloat(getComputedStyle(items[0]).fontSize) - 0.5; fs >= 10.5 && b.scrollHeight > b.clientHeight; fs -= 0.5) {
+        items.forEach(function (li) { li.style.fontSize = fs + "px"; });
+      }
     });
   }
   var fitTimer;
