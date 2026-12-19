@@ -576,6 +576,23 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## New pictures for the sectors and the Legal Updates people see first (2.41.0)
+
+**Legal Updates → New pictures** puts pictures from "Purchased Images" in the places visitors see straight away, without going deep into the site:
+
+- **Sectors (12):** the picture shown when you hover a sector on the Sectors page. It is the sector's **Header image**, so the photo at the top of the sector's own page changes too.
+- **Legal Updates (107):** the updates shown in the **Insights** at the bottom of the practice area and disputes pages, and the **4 latest** at the top of the Legal Updates page (as on the live site in December 2026). Each gets its own picture as its **Featured image**, so it shows the same picture wherever it appears (home page and profiles too).
+
+Each picture was chosen for the update's title and subject, and no picture is used twice. The publications in Insights keep their own book covers. An update that already has a Featured image chosen by an editor is left as it is ("Has its own picture: kept").
+
+How to use it: upload the theme, open **Legal Updates → New pictures**, check the list (each row shows the new picture), and press **Apply the new pictures**. It adds the pictures to the Media Library and sets them a few at a time; keep the page open until it says Done (a few minutes). Then purge the cache (LiteSpeed Cache → Toolbox → Purge All).
+
+**Undo:** the old pictures are saved before anything changes. **Put back the old pictures** restores them all (sectors' header images, updates' featured images and photo positions). The new pictures stay in the Media Library, so Apply again is quick.
+
+Updates published later get the usual subject picture (or a Featured image you choose); they are not part of this list.
+
+Files: `inc/new-pictures.php` (the screen), `seed/new-pictures.json` (which picture for which sector / update, with the original Adobe Stock file name), `new-pictures/` (the pictures, resized for the web: sectors 2000–2400 px wide, updates 1600 px, all under 480 KB).
+
 ## Privacy and Data Protection: a "to be added later" line taken out (2.39.2)
 
 In the main document, Privacy and Data Protection's Our Work has a line marked **[To be added later]**: "HRD Corp claimable DPO and data protection training programmes offered through Skrine Services PLT." The Partners' write-ups (first batch) brought it in as written, so it showed on the site with the note. Now:

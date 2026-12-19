@@ -1,0 +1,603 @@
+{
+ "version": "2.41.0",
+ "note": "Purchased Images for the obvious spots (Dec 2026): sector headers (Sectors page hover + sector page top) and the Legal Updates shown in practice area Insights and the 4 latest on the Legal Updates page.",
+ "sectors": [
+  {
+   "slug": "aviation",
+   "file": "sector-aviation.jpg",
+   "source": "AdobeStock_632163791.jpeg"
+  },
+  {
+   "slug": "maritime-and-shipping",
+   "file": "sector-maritime-and-shipping.jpg",
+   "source": "AdobeStock_777928454.jpeg"
+  },
+  {
+   "slug": "life-sciences-healthcare-biotechnology-and-pharmaceuticals",
+   "file": "sector-life-sciences-healthcare-biotechnology-a.jpg",
+   "source": "AdobeStock_183680102.jpg"
+  },
+  {
+   "slug": "industrials-and-manufacturing",
+   "file": "sector-industrials-and-manufacturing.jpg",
+   "source": "AdobeStock_700601823.jpeg"
+  },
+  {
+   "slug": "automotive",
+   "file": "sector-automotive.jpg",
+   "source": "AdobeStock_235343603.jpeg"
+  },
+  {
+   "slug": "fintech",
+   "file": "sector-fintech.jpg",
+   "source": "AdobeStock_757393669.jpeg"
+  },
+  {
+   "slug": "data-centres-and-digital-infrastructure",
+   "file": "sector-data-centres-and-digital-infrastructure.jpg",
+   "source": "AdobeStock_386078300.jpeg"
+  },
+  {
+   "slug": "media-and-entertainment",
+   "file": "sector-media-and-entertainment.jpg",
+   "source": "AdobeStock_216468131.jpeg"
+  },
+  {
+   "slug": "hospitality-and-tourism",
+   "file": "sector-hospitality-and-tourism.jpg",
+   "source": "AdobeStock_67540103.jpeg"
+  },
+  {
+   "slug": "halal-industry",
+   "file": "sector-halal-industry.jpg",
+   "source": "AdobeStock_595624721.jpeg"
+  },
+  {
+   "slug": "education",
+   "file": "sector-education.jpg",
+   "source": "AdobeStock_1276597365.jpeg"
+  },
+  {
+   "slug": "consumer-products",
+   "file": "sector-consumer-products.jpg",
+   "source": "AdobeStock_269096133.jpeg"
+  }
+ ],
+ "alerts": [
+  {
+   "title": "Federal Court further trims Bank’s right to use “Wise” trademark",
+   "file": "update-001-federal-court-further-trims-banks-right-to-use-wis.jpg",
+   "source": "AdobeStock_453563458.jpeg"
+  },
+  {
+   "title": "Managing Data Breaches in Malaysia: Practical Considerations",
+   "file": "update-002-managing-data-breaches-in-malaysia-practical-consi.jpg",
+   "source": "AdobeStock_822302939.jpeg"
+  },
+  {
+   "title": "Key Changes under the Malaysian Code of Corporate Governance 2026",
+   "file": "update-003-key-changes-under-the-malaysian-code-of-corporate.jpg",
+   "source": "AdobeStock_567702598.jpeg"
+  },
+  {
+   "title": "Federal Court: Unsecured Creditors Have a Voice in Judicial Management Proceedings, but Only in Exceptional Circumstances",
+   "file": "update-004-federal-court-unsecured-creditors-have-a-voice-in.jpg",
+   "source": "AdobeStock_336029625.jpeg"
+  },
+  {
+   "title": "Construction Adjudication and Insolvency: When exactly does an Adjudicated Debt become Indisputable?",
+   "file": "update-005-construction-adjudication-and-insolvency-when-exac.jpg",
+   "source": "AdobeStock_150131378.jpg"
+  },
+  {
+   "title": "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 to be enforced from 14 October 2026 (Update)",
+   "file": "update-006-amendments-to-the-communications-and-multimedia-ac.jpg",
+   "source": "AdobeStock_1046651170.jpeg"
+  },
+  {
+   "title": "Amendments to the Communications and Multimedia Act 1998 and Malaysian Communications and Multimedia Commission Act 1998 Gazetted (Update)",
+   "file": "update-007-amendments-to-the-communications-and-multimedia-ac.jpg",
+   "source": "AdobeStock_558765296 (1).jpeg"
+  },
+  {
+   "title": "Public Consultation Paper on Artificial Intelligence and Personal Data Protection Framework",
+   "file": "update-008-public-consultation-paper-on-artificial-intelligen.jpg",
+   "source": "AdobeStock_510716867.jpeg"
+  },
+  {
+   "title": "Public Consultation on the Proposed Enhancements to the Communications and Multimedia (Licensing) Regulations 2000",
+   "file": "update-009-public-consultation-on-the-proposed-enhancements-t.jpg",
+   "source": "AdobeStock_628700605.jpeg"
+  },
+  {
+   "title": "Public Consultation Paper on the Use and Provisioning of International Roaming-Based Connectivity Services in Malaysia, Including Through eSIM Solutions",
+   "file": "update-010-public-consultation-paper-on-the-use-and-provision.jpg",
+   "source": "AdobeStock_557682120.jpeg"
+  },
+  {
+   "title": "Updates on the Artificial Intelligence (AI) Governance Bill",
+   "file": "update-011-updates-on-the-artificial-intelligence-ai-governan.jpg",
+   "source": "AdobeStock_703345218.jpeg"
+  },
+  {
+   "title": "Public Consultation Paper on Gaming Sub-Code",
+   "file": "update-012-public-consultation-paper-on-gaming-sub-code.jpg",
+   "source": "AdobeStock_731363178.jpeg"
+  },
+  {
+   "title": "The Malaysian Communications and Multimedia Commission (Amendment) Bill 2026 and the Communications and Multimedia (Amendment) Bill 2026 – Update",
+   "file": "update-013-the-malaysian-communications-and-multimedia-commis.jpg",
+   "source": "AdobeStock_254442957.jpeg"
+  },
+  {
+   "title": "National AI Office Institutionalised as AI Malaysia Berhad and National AI Action Plan 2026-2030 Launched",
+   "file": "update-014-national-ai-office-institutionalised-as-ai-malaysi.jpg",
+   "source": "AdobeStock_323829966.jpeg"
+  },
+  {
+   "title": "The Cybercrimes Bill 2026 - Update",
+   "file": "update-015-the-cybercrimes-bill-2026-update.jpg",
+   "source": "AdobeStock_851850376.jpeg"
+  },
+  {
+   "title": "Rules for Tax Deduction of Expenses for Renovation of Office Premises to Residential House Gazetted",
+   "file": "update-016-rules-for-tax-deduction-of-expenses-for-renovation.jpg",
+   "source": "AdobeStock_297974055.jpg"
+  },
+  {
+   "title": "Income Tax Exemption for Foreign Sourced Dividends Brought into Malaysia Extended",
+   "file": "update-017-income-tax-exemption-for-foreign-sourced-dividends.jpg",
+   "source": "AdobeStock_280348799.jpeg"
+  },
+  {
+   "title": "Tax Measures under the 2027 Malaysian Budget",
+   "file": "update-018-tax-measures-under-the-2027-malaysian-budget.jpg",
+   "source": "AdobeStock_422631617.jpeg"
+  },
+  {
+   "title": "Director-General of Customs provides guidance on non-taxable secondment services",
+   "file": "update-019-director-general-of-customs-provides-guidance-on-n.jpg",
+   "source": "AdobeStock_407113795.jpeg"
+  },
+  {
+   "title": "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Qualifying Companies",
+   "file": "update-020-forty-per-cent-remission-of-stamp-duty-for-the-tra.jpg",
+   "source": "AdobeStock_502273841.jpeg"
+  },
+  {
+   "title": "Forty Per Cent Remission of Stamp Duty for the Transfer and Financing of Completed Commercial Units in Flagships A and B of JS-SEZ for Individuals",
+   "file": "update-021-forty-per-cent-remission-of-stamp-duty-for-the-tra.jpg",
+   "source": "AdobeStock_757169355.jpeg"
+  },
+  {
+   "title": "Tax Exemption for Foreign Sourced Income of Qualifying Unit Trusts Extended to 31 December 2030",
+   "file": "update-022-tax-exemption-for-foreign-sourced-income-of-qualif.jpg",
+   "source": "AdobeStock_136953360.jpeg"
+  },
+  {
+   "title": "Special Voluntary Disclosure Programme for Stamp Duty Extended to 31 December 2026",
+   "file": "update-023-special-voluntary-disclosure-programme-for-stamp-d.jpg",
+   "source": "AdobeStock_37678041.jpeg"
+  },
+  {
+   "title": "Tax Incentive for Hiring Women Returning to Work Gazetted",
+   "file": "update-024-tax-incentive-for-hiring-women-returning-to-work-g.jpg",
+   "source": "AdobeStock_423853662.jpeg"
+  },
+  {
+   "title": "Tax Exemption for Women Returning to Work Gazetted",
+   "file": "update-025-tax-exemption-for-women-returning-to-work-gazetted.jpg",
+   "source": "AdobeStock_303980638.jpeg"
+  },
+  {
+   "title": "Court of Appeal strikes down scheme of arrangement aimed at releasing personal guarantees",
+   "file": "update-026-court-of-appeal-strikes-down-scheme-of-arrangement.jpg",
+   "source": "AdobeStock_336029757.jpeg"
+  },
+  {
+   "title": "Malaysia’s Cross-Border Insolvency Act 2026 Comes into Operation",
+   "file": "update-027-malaysias-cross-border-insolvency-act-2026-comes-i.jpg",
+   "source": "AdobeStock_44133747.jpeg"
+  },
+  {
+   "title": "Delegate at Your Own Risk : Court of Appeal Denies a Liquidator Ratification of Fees for Wholesale Delegation of Duties",
+   "file": "update-028-delegate-at-your-own-risk-court-of-appeal-denies-a.jpg",
+   "source": "AdobeStock_496765987.jpeg"
+  },
+  {
+   "title": "Cross-class cram downs in schemes of arrangement – a fine line between fairness and abuse",
+   "file": "update-029-cross-class-cram-downs-in-schemes-of-arrangement-a.jpg",
+   "source": "AdobeStock_336946354.jpeg"
+  },
+  {
+   "title": "The Malaysian Anti-Corruption Commission Establishes Five Pillars to Combat Corruption",
+   "file": "update-030-the-malaysian-anti-corruption-commission-establish.jpg",
+   "source": "AdobeStock_592491342.jpeg"
+  },
+  {
+   "title": "Malaysian Government revamps Schedule of Serious Offences in Anti-Money Laundering etc. Act 2001",
+   "file": "update-031-malaysian-government-revamps-schedule-of-serious-o.jpg",
+   "source": "AdobeStock_429685204.jpeg"
+  },
+  {
+   "title": "Anti-Money Laundering Act Enhanced",
+   "file": "update-032-anti-money-laundering-act-enhanced.jpg",
+   "source": "AdobeStock_504270657.jpeg"
+  },
+  {
+   "title": "Court of Appeal Clarifies Distinction Between Late Delivery and Defective Delivery of Vacant Possession",
+   "file": "update-033-court-of-appeal-clarifies-distinction-between-late.jpg",
+   "source": "AdobeStock_602816550.jpeg"
+  },
+  {
+   "title": "Same category, different use: When a management corporation may impose different rates in a non-mixed development",
+   "file": "update-034-same-category-different-use-when-a-management-corp.jpg",
+   "source": "AdobeStock_346031951.jpeg"
+  },
+  {
+   "title": "The National Housing Policy 2026-2035 : A Decade of Change",
+   "file": "update-035-the-national-housing-policy-2026-2035-a-decade-of.jpg",
+   "source": "AdobeStock_132200909.jpeg"
+  },
+  {
+   "title": "Securities Commission Malaysia provides guidance on paragraph 8.09(a) of the Guidelines on Listed Real Estate Investment Trusts",
+   "file": "update-036-securities-commission-malaysia-provides-guidance-o.jpg",
+   "source": "AdobeStock_423774671.jpeg"
+  },
+  {
+   "title": "Federal Court makes noteworthy rulings on partitioning of land under the National Land Code",
+   "file": "update-037-federal-court-makes-noteworthy-rulings-on-partitio.jpg",
+   "source": "AdobeStock_602113162.jpeg"
+  },
+  {
+   "title": "Malaysia CCUS Roadmap 2050: What the Roadmap Means for Industry",
+   "file": "update-038-malaysia-ccus-roadmap-2050-what-the-roadmap-means.jpg",
+   "source": "AdobeStock_784487296.jpeg"
+  },
+  {
+   "title": "Skrine advises TotalEnergies on its acquisition of a 30% operated interest in the Lang Lebah and B14 gas fields offshore Sarawak",
+   "file": "update-039-skrine-advises-totalenergies-on-its-acquisition-of.jpg",
+   "source": "AdobeStock_303536911.jpeg"
+  },
+  {
+   "title": "Enhancement of Malaysia’s CRESS Framework and Introduction of CRESS Acceleration Package",
+   "file": "update-040-enhancement-of-malaysias-cress-framework-and-intro.jpg",
+   "source": "AdobeStock_276818517.jpeg"
+  },
+  {
+   "title": "Amendments to Malaysia’s Electricity Supply Legislation: Regulation of Cross-Border Electricity Trade and Green Attributes",
+   "file": "update-041-amendments-to-malaysias-electricity-supply-legisla.jpg",
+   "source": "AdobeStock_304496813.jpeg"
+  },
+  {
+   "title": "Anti-dumping Duties Investigation on Imports of Cold Rolled Stainless Steel Products in Coils, Sheets or any Other Form Originating or Exported from the Republic of Indonesia",
+   "file": "update-042-anti-dumping-duties-investigation-on-imports-of-co.jpg",
+   "source": "AdobeStock_686804866.jpeg"
+  },
+  {
+   "title": "Wear does Copyright End? The Gap in Copyright Protection for Fashion Products",
+   "file": "update-043-wear-does-copyright-end-the-gap-in-copyright-prote.jpg",
+   "source": "AdobeStock_309572331_Editorial_Use_Only (1).jpeg"
+  },
+  {
+   "title": "Buying Property for Short-Term Rentals? Lessons from a RM110 Million Property Dispute",
+   "file": "update-044-buying-property-for-short-term-rentals-lessons-fro.jpg",
+   "source": "AdobeStock_395932348.jpeg"
+  },
+  {
+   "title": "Trouble Brewing: Geographical Indications in Malaysia",
+   "file": "update-045-trouble-brewing-geographical-indications-in-malays.jpg",
+   "source": "AdobeStock_145603497.jpeg"
+  },
+  {
+   "title": "From Grant to Challenge: Navigating Malaysia's New Patent Opposition Regime",
+   "file": "update-046-from-grant-to-challenge-navigating-malaysias-new-p.jpg",
+   "source": "AdobeStock_1089995009.jpeg"
+  },
+  {
+   "title": "Recent Developments in Malaysian Franchise Law: Malaysian Courts Continue to Look Beyond the Label",
+   "file": "update-047-recent-developments-in-malaysian-franchise-law-mal.jpg",
+   "source": "AdobeStock_226770039.jpeg"
+  },
+  {
+   "title": "The Floral Fray: Louis Vuitton v. Molly Tea",
+   "file": "update-048-the-floral-fray-louis-vuitton-v-molly-tea.jpg",
+   "source": "AdobeStock_428731318.jpeg"
+  },
+  {
+   "title": "MyIPO seeks stakeholder feedback on Proposed Amendments to Copyright Law",
+   "file": "update-049-myipo-seeks-stakeholder-feedback-on-proposed-amend.jpg",
+   "source": "AdobeStock_508807216.jpeg"
+  },
+  {
+   "title": "Court of Appeal: Malaysian Courts Have No Jurisdiction to Review WIPO UDRP Decision Absent an Independent Cause of Action",
+   "file": "update-050-court-of-appeal-malaysian-courts-have-no-jurisdict.jpg",
+   "source": "AdobeStock_256807192.jpeg"
+  },
+  {
+   "title": "Function Over Form: High Court Rules on the Proper Approach to Tariff Classification",
+   "file": "update-051-function-over-form-high-court-rules-on-the-proper.jpg",
+   "source": "AdobeStock_222574217.jpeg"
+  },
+  {
+   "title": "Expiry Review of Anti-Dumping Duties on Imports of Cold Rolled Coils of Alloy and Non-Alloy Steel Originating or Exported from The People’s Republic of China",
+   "file": "update-052-expiry-review-of-anti-dumping-duties-on-imports-of.jpg",
+   "source": "AdobeStock_374579831.jpeg"
+  },
+  {
+   "title": "Anti-dumping Duties Investigation on Imports of Prestressing Concrete Wire, originating or exported from China and Thailand",
+   "file": "update-053-anti-dumping-duties-investigation-on-imports-of-pr.jpg",
+   "source": "AdobeStock_451892011.jpeg"
+  },
+  {
+   "title": "Federal Court: Anti-Dumping Duties Cannot Be Imposed Without Prior Investigation",
+   "file": "update-054-federal-court-anti-dumping-duties-cannot-be-impose.jpg",
+   "source": "AdobeStock_1219997556.jpeg"
+  },
+  {
+   "title": "Anti-dumping Duties Investigation on Imports of Flat Rolled Product of Other Alloy Steel and Non-Alloy Steel, Plated or Coated with Aluminium and Zinc, originating or exported from China, Chinese Taip",
+   "file": "update-055-anti-dumping-duties-investigation-on-imports-of-fl.jpg",
+   "source": "AdobeStock_196649218.jpeg"
+  },
+  {
+   "title": "Court of Appeal: Failure to Declare Dividends Does Not Excuse Liability Under a Contractual Profit Guarantee",
+   "file": "update-056-court-of-appeal-failure-to-declare-dividends-does.jpg",
+   "source": "AdobeStock_533814630.jpeg"
+  },
+  {
+   "title": "First Move or Final Outcome: Does a Winding-Up Order Preserve an Overturned Adjudication Decision?",
+   "file": "update-057-first-move-or-final-outcome-does-a-winding-up-orde.jpg",
+   "source": "AdobeStock_209466807.jpeg"
+  },
+  {
+   "title": "Drawing the Line on Incoming Partner Liability: Court of Appeal Clarifies the Scope of Section 19(1) of the Partnership Act 1961",
+   "file": "update-058-drawing-the-line-on-incoming-partner-liability-cou.jpg",
+   "source": "AdobeStock_288088298.jpeg"
+  },
+  {
+   "title": "Same Judgments, Different Outcomes: High Courts Diverge on Foreign Gaming Judgments",
+   "file": "update-059-same-judgments-different-outcomes-high-courts-dive.jpg",
+   "source": "AdobeStock_448496861.jpeg"
+  },
+  {
+   "title": "Rooted in Responsibility: Federal Court Dismisses Leave to Appeal (Update)",
+   "file": "update-060-rooted-in-responsibility-federal-court-dismisses-l.jpg",
+   "source": "AdobeStock_788538515.jpeg"
+  },
+  {
+   "title": "Cancellation of Banking Facilities is not the End: Court of Appeal upholds Banks' Rights of Set-Off",
+   "file": "update-061-cancellation-of-banking-facilities-is-not-the-end.jpg",
+   "source": "AdobeStock_631527608.jpeg"
+  },
+  {
+   "title": "Appeals under Order 14A of the Rules of Court 2012 caught by the Statutory Bar under Section 68 CJA",
+   "file": "update-062-appeals-under-order-14a-of-the-rules-of-court-2012.jpg",
+   "source": "AdobeStock_576787567.jpeg"
+  },
+  {
+   "title": "Duties Beyond Client: A Review of Solicitors’ Liability to Third Parties in Sale and Purchase Transactions",
+   "file": "update-063-duties-beyond-client-a-review-of-solicitors-liabil.jpg",
+   "source": "AdobeStock_794470324.jpeg"
+  },
+  {
+   "title": "Federal Court Draws the Line on Minority Oppression Claims",
+   "file": "update-064-federal-court-draws-the-line-on-minority-oppressio.jpg",
+   "source": "AdobeStock_1280383266.jpeg"
+  },
+  {
+   "title": "Court of Appeal Affirms the Burden to Dispel Suspicious Circumstances Surrounding a Will",
+   "file": "update-065-court-of-appeal-affirms-the-burden-to-dispel-suspi.jpg",
+   "source": "AdobeStock_48001723.jpeg"
+  },
+  {
+   "title": "Court of Appeal: Absence of Statutory Framework Precludes the Recognition of Nuptial Agreements in Malaysia",
+   "file": "update-066-court-of-appeal-absence-of-statutory-framework-pre.jpg",
+   "source": "AdobeStock_292424844.jpeg"
+  },
+  {
+   "title": "Spousal Maintenance After Remarriage, and the Limits of Finality of Divorce Proceedings",
+   "file": "update-067-spousal-maintenance-after-remarriage-and-the-limit.jpg",
+   "source": "AdobeStock_817183354.jpeg"
+  },
+  {
+   "title": "Beyond Maternity Leave: Post-Maternity Leave Allowance on the Horizon?",
+   "file": "update-068-beyond-maternity-leave-post-maternity-leave-allowa.jpg",
+   "source": "AdobeStock_347547065.jpeg"
+  },
+  {
+   "title": "Starting Basic Salary Guidelines to be Introduced from June 2027",
+   "file": "update-069-starting-basic-salary-guidelines-to-be-introduced.jpg",
+   "source": "AdobeStock_221321950.jpeg"
+  },
+  {
+   "title": "Federal Court outlines factors to be considered when dismissing a person who “double hats” as an executive director and an employee of a company",
+   "file": "update-070-federal-court-outlines-factors-to-be-considered-wh.jpg",
+   "source": "AdobeStock_340195956.jpeg"
+  },
+  {
+   "title": "Malaysian Government Launches the Human Rights Due Diligence Guide for Businesses in Malaysia",
+   "file": "update-071-malaysian-government-launches-the-human-rights-due.jpg",
+   "source": "AdobeStock_456981220.jpeg"
+  },
+  {
+   "title": "Amendments to Employment Insurance System Legislation come into operation on 1 October 2026",
+   "file": "update-072-amendments-to-employment-insurance-system-legislat.jpg",
+   "source": "AdobeStock_309492926.jpeg"
+  },
+  {
+   "title": "Employees’ Social Security Laws Amended to Introduce Protection for Non-Employment Related Injuries and 24/7 Coverage",
+   "file": "update-073-employees-social-security-laws-amended-to-introduc.jpg",
+   "source": "AdobeStock_1715009228.jpeg"
+  },
+  {
+   "title": "Court of Appeal Re-Affirms the Principle that the Charges of Misconduct must be Framed with Clarity and Precision",
+   "file": "update-074-court-of-appeal-re-affirms-the-principle-that-the.jpg",
+   "source": "AdobeStock_316307156.jpeg"
+  },
+  {
+   "title": "Gig Workers Act 2025 and related Subsidiary Legislation enforced from 31 March 2026",
+   "file": "update-075-gig-workers-act-2025-and-related-subsidiary-legisl.jpg",
+   "source": "AdobeStock_286016498.jpeg"
+  },
+  {
+   "title": "Licence required to employ Non-Residents in Sabah and Sarawak",
+   "file": "update-076-licence-required-to-employ-non-residents-in-sabah.jpg",
+   "source": "AdobeStock_241394063.jpeg"
+  },
+  {
+   "title": "Gig Workers Act 2025 to come into effect in March 2026",
+   "file": "update-077-gig-workers-act-2025-to-come-into-effect-in-march.jpg",
+   "source": "AdobeStock_290813334.jpeg"
+  },
+  {
+   "title": "Malaysian Government to table State-Owned Enterprises Bill to Cabinet",
+   "file": "update-078-malaysian-government-to-table-state-owned-enterpri.jpg",
+   "source": "AdobeStock_379967027.jpeg"
+  },
+  {
+   "title": "Inland Revenue Board clarifies stamping of Purchase Orders and Quotations for goods or services and conditions for refund",
+   "file": "update-079-inland-revenue-board-clarifies-stamping-of-purchas.jpg",
+   "source": "AdobeStock_189166621.jpeg"
+  },
+  {
+   "title": "High Court considers the right to hold hybrid meetings under section 327(1) of the Companies Act 2016",
+   "file": "update-080-high-court-considers-the-right-to-hold-hybrid-meet.jpg",
+   "source": "AdobeStock_293897647.jpg"
+  },
+  {
+   "title": "Sneak Peek: Securities Commission Malaysia unveils Sukuk PRISMA at COP 31",
+   "file": "update-081-sneak-peek-securities-commission-malaysia-unveils.jpg",
+   "source": "AdobeStock_516574276.jpeg"
+  },
+  {
+   "title": "United States Tightens Export Controls on Advanced Semiconductors: Implications for Malaysia’s Data Centre Industry",
+   "file": "update-082-united-states-tightens-export-controls-on-advanced.jpg",
+   "source": "AdobeStock_606956918.jpeg"
+  },
+  {
+   "title": "Principal Hub Tax Incentives Rules Amended to Remove Distinction between New Companies (Update)",
+   "file": "update-083-principal-hub-tax-incentives-rules-amended-to-remo.jpg",
+   "source": "AdobeStock_187665696.jpeg"
+  },
+  {
+   "title": "AME Elite enters into joint venture with UEM Sunrise for RM4 billion industrial development in Gerbang Nusajaya, Johor-Singapore Special Economic Zone",
+   "file": "update-084-ame-elite-enters-into-joint-venture-with-uem-sunri.jpg",
+   "source": "AdobeStock_638382215.jpeg"
+  },
+  {
+   "title": "New Directions and revised Guidelines on Company Names issued",
+   "file": "update-085-new-directions-and-revised-guidelines-on-company-n.jpg",
+   "source": "AdobeStock_1176914546.jpeg"
+  },
+  {
+   "title": "Court of Appeal: Absence of contemporaneous attestation of share transfer form invalidates share transfer",
+   "file": "update-086-court-of-appeal-absence-of-contemporaneous-attesta.jpg",
+   "source": "AdobeStock_335895985.jpeg"
+  },
+  {
+   "title": "Snapshots of the 2027 Malaysian Budget",
+   "file": "update-087-snapshots-of-the-2027-malaysian-budget.jpg",
+   "source": "AdobeStock_1075849084.jpeg"
+  },
+  {
+   "title": "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 enforced from 1 December 2026",
+   "file": "update-088-competition-commission-amendment-act-2026-and-comp.jpg",
+   "source": "AdobeStock_197004854.jpeg"
+  },
+  {
+   "title": "Court of Appeal Upholds Competition Appeal Tribunal’s Decision to Set Aside RM173.65 Million in Penalties Imposed by MyCC",
+   "file": "update-089-court-of-appeal-upholds-competition-appeal-tribuna.jpg",
+   "source": "AdobeStock_753200364.jpeg"
+  },
+  {
+   "title": "Competition Commission (Amendment) Act 2026 and Competition (Amendment) Act 2026 Gazetted - Update",
+   "file": "update-090-competition-commission-amendment-act-2026-and-comp.jpg",
+   "source": "AdobeStock_750419608.jpeg"
+  },
+  {
+   "title": "MyCC imposes RM1.18 million penalty on six enterprises for bid-rigging in Sabah food supply tender",
+   "file": "update-091-mycc-imposes-rm1-18-million-penalty-on-six-enterpr.jpg",
+   "source": "AdobeStock_643587003.jpeg"
+  },
+  {
+   "title": "The Competition (Amendment) Bill 2026 and the Competition Commission (Amendment) Bill 2026 - Update",
+   "file": "update-092-the-competition-amendment-bill-2026-and-the-compet.jpg",
+   "source": "AdobeStock_119621080.jpeg"
+  },
+  {
+   "title": "Malaysia introduces Significant Reforms to its Competition Law Framework",
+   "file": "update-093-malaysia-introduces-significant-reforms-to-its-com.jpg",
+   "source": "AdobeStock_353988390.jpeg"
+  },
+  {
+   "title": "MyCC issues Proposed Decision against Six Enterprises for Alleged Bid Rigging Cartel in Food Supply Tender",
+   "file": "update-094-mycc-issues-proposed-decision-against-six-enterpri.jpg",
+   "source": "AdobeStock_506904261.jpeg"
+  },
+  {
+   "title": "MyCC issues Proposed Decision against Two Enterprises for Alleged Bid Rigging in Central Spine Road Tender",
+   "file": "update-095-mycc-issues-proposed-decision-against-two-enterpri.jpg",
+   "source": "AdobeStock_190319488.jpeg"
+  },
+  {
+   "title": "MyCC issues Proposed Decision against 31 Enterprises for Alleged Price Fixing for Childcare Services in Kelantan",
+   "file": "update-096-mycc-issues-proposed-decision-against-31-enterpris.jpg",
+   "source": "AdobeStock_272968427.jpeg"
+  },
+  {
+   "title": "MyCC issues Proposed Decision against Six Enterprises for Alleged Bid Rigging in Kluang Prison Department Procurements",
+   "file": "update-097-mycc-issues-proposed-decision-against-six-enterpri.jpg",
+   "source": "AdobeStock_347293709.jpeg"
+  },
+  {
+   "title": "Bank Negara issues Policy Document on Open Finance",
+   "file": "update-098-bank-negara-issues-policy-document-on-open-finance.jpg",
+   "source": "AdobeStock_696490362.jpeg"
+  },
+  {
+   "title": "Valuation Differences Do Not Establish Negligence: Court of Appeal Dismisses Bank’s Claim Against Panel Valuers",
+   "file": "update-099-valuation-differences-do-not-establish-negligence.jpg",
+   "source": "AdobeStock_502825477.jpeg"
+  },
+  {
+   "title": "Court of Appeal: Whole Turnover Agreement does not contravene the Moneylenders Act 1951",
+   "file": "update-100-court-of-appeal-whole-turnover-agreement-does-not.jpg",
+   "source": "AdobeStock_706438390.jpeg"
+  },
+  {
+   "title": "Bank Negara Malaysia issues Revised Policy Document on Framework on Electronic Trading Platforms",
+   "file": "update-101-bank-negara-malaysia-issues-revised-policy-documen.jpg",
+   "source": "AdobeStock_688108735.jpeg"
+  },
+  {
+   "title": "Common Property is Not for Sale: The Court of Appeal in Leadmont Properties and the Limits of a Financier’s Protection",
+   "file": "update-102-common-property-is-not-for-sale-the-court-of-appea.jpg",
+   "source": "AdobeStock_210411466.jpeg"
+  },
+  {
+   "title": "Bank Negara Malaysia launches SSDS+ for the issue of tokenised bonds and sukuk",
+   "file": "update-103-bank-negara-malaysia-launches-ssds-for-the-issue-o.jpg",
+   "source": "AdobeStock_1145425400.jpeg"
+  },
+  {
+   "title": "Securities Commission Malaysia enhances regulatory framework for Digital Assets",
+   "file": "update-104-securities-commission-malaysia-enhances-regulatory.jpg",
+   "source": "AdobeStock_731178661.jpeg"
+  },
+  {
+   "title": "Bank Negara issues Policy Document on Technology Requirements for Payment Services Regulatees",
+   "file": "update-105-bank-negara-issues-policy-document-on-technology-r.jpg",
+   "source": "AdobeStock_291960859.jpg"
+  },
+  {
+   "title": "The Tort of Conspiracy in Malaysia: The Legal Framework and Judicial Approaches",
+   "file": "update-106-the-tort-of-conspiracy-in-malaysia-the-legal-frame.jpg",
+   "source": "AdobeStock_817934930.jpeg"
+  },
+  {
+   "title": "Quantifying the Value of a Lost Opportunity: How Courts Assess “Loss of Chance” Claims",
+   "file": "update-107-quantifying-the-value-of-a-lost-opportunity-how-co.jpg",
+   "source": "AdobeStock_404437419.jpeg"
+  }
+ ]
+}
