@@ -208,7 +208,7 @@
       panel.appendChild(el("p", "pd-back-role", ROLE_LABEL[role]));
       panel.appendChild(el("h3", "pd-back-name", p.name));
       if (p._areas.length) {
-        panel.appendChild(el("p", "pd-back-label", "Practice areas"));
+        // panel.appendChild(el("p", "pd-back-label", "Practice areas"));   // (2.41.6) no "Practice areas" heading, the list only
         var ul = list(p._areas, "pd-back-areas");
         Array.prototype.forEach.call(ul.children, function (li, k) { li.style.setProperty("--i", k); });
         panel.appendChild(ul);
@@ -228,7 +228,7 @@
     back.appendChild(el("p", "pd-back-role", ROLE_LABEL[role]));
     back.appendChild(el("h3", "pd-back-name", p.name));
     if (p._areas.length) {
-      back.appendChild(el("p", "pd-back-label", "Practice areas"));
+      // back.appendChild(el("p", "pd-back-label", "Practice areas"));   // (2.41.6) no "Practice areas" heading, the list only
       back.appendChild(list(p._areas, "pd-back-areas"));   // fitBacks() keeps as many as the card holds
     }
     if (linked) back.appendChild(goChevron());

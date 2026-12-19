@@ -1211,3 +1211,7 @@ profiles are not changed. (Items that mention a "panel" move to their own Panels
   that is also how to change a Legal Update's picture on this page only. Without either, a photo is picked from the title's topic.
 - **India Desk → Legal Updates** (was "Legal & regulatory alerts"): the same photo cards as the China Desk, each entry
   with an optional **Picture**. On update, the heading changes to "Legal Updates" once, only if it still had the old wording.
+## People cards: no "Practice areas" heading (2.41.6)
+
+On the People page (desktop), hovering a partner's card shows their name and practice areas. The small "PRACTICE AREAS" heading above the list is gone; the list follows the name with the same space. The phone view's pop-up is unchanged.
+

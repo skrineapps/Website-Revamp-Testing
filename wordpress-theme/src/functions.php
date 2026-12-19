@@ -189,7 +189,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.19' ); // announcement: Memo / Red panel / Side drawer designs, second button, corner options, delay, every page
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
-define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
+// define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
+define( 'SKRINE_VERSION', '2.41.6' ); // People page: no "Practice areas" heading on the cards' hover side, the list only
 // define( 'SKRINE_VERSION', '2.41.4' ); // People: no previous / next ("2 / 19") in the senior associate pop-up
 // define( 'SKRINE_VERSION', '2.41.3' ); // announcement: Memo without its red top edge; text formatting, picture place, width, button look, phones, chosen pages
 // define( 'SKRINE_VERSION', '2.41.2' ); // People cards: practice areas on the back shown whole, no "…"
