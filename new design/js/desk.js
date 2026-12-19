@@ -351,7 +351,9 @@
       var title = li.querySelector(".dk-talk-title");
       var date = li.querySelector(".dk-talk-date");
       if (!a || !title || a.querySelector(".dk-ins-media")) return;
-      var src = window.SkrineTopicImage ? window.SkrineTopicImage("", title.textContent) : "";
+      // var src = window.SkrineTopicImage ? window.SkrineTopicImage("", title.textContent) : "";
+      // (2.41.5) a picture chosen in WordPress (data-img) comes first; otherwise one picked from the title's topic
+      var src = li.getAttribute("data-img") || (window.SkrineTopicImage ? window.SkrineTopicImage("", title.textContent) : "");
       // in WordPress the page lives at /china-desk, so the theme's own photos need the theme folder in front
       if (src && window.SKRINE_THEME && !/^(https?:)?\/\//.test(src) && src.charAt(0) !== "/") src = window.SKRINE_THEME + src;
       var media = document.createElement("span");

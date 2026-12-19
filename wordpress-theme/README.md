@@ -1203,3 +1203,11 @@ The **Credentials** field (Qualifications, Directorships, Professional Affiliati
 on an item adds a small bullet under it on the profile (hollow red dot), **→** / **←** indent and outdent, and × on an
 item also removes its sub-points. In plain text a sub-point is a line starting `-- ` right under its item. Existing
 profiles are not changed. (Items that mention a "panel" move to their own Panels box, which has no sub-points; any sub-points under them are left out.)
+
+## Desk insights: pictures (2.41.5)
+
+- **China Desk → Insights:** a card shows the Legal Update's own **featured image** when it has one. An entry under
+  "Entries kept by hand" can have its own **Picture**; an entry with the same title as a Legal Update replaces it, so
+  that is also how to change a Legal Update's picture on this page only. Without either, a photo is picked from the title's topic.
+- **India Desk → Legal Updates** (was "Legal & regulatory alerts"): the same photo cards as the China Desk, each entry
+  with an optional **Picture**. On update, the heading changes to "Legal Updates" once, only if it still had the old wording.

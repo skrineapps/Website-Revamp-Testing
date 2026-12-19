@@ -292,6 +292,13 @@ add_action( 'admin_init', function () {
 			}
 			$done['footer-archive-once'] = 1;
 		}
+		// 2.41.5: the India Desk's "Legal & regulatory alerts" heading is "Legal Updates", once, only if still the old wording
+		if ( empty( $done['india-legal-updates-2415'] ) ) {
+			if ( 'Legal & regulatory alerts' === trim( (string) get_theme_mod( 'skrine_india_alerts_title', '' ) ) ) {
+				set_theme_mod( 'skrine_india_alerts_title', 'Legal Updates' );
+			}
+			$done['india-legal-updates-2415'] = 1;
+		}
 		// 2.40.8: on every profile, the Credentials group "Memberships" is called "Directorships". Once.
 		if ( empty( $done['directorships-2408'] ) ) {
 			$ppl = get_posts( array( 'post_type' => 'skrine_person', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );

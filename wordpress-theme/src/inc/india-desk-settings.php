@@ -11,7 +11,7 @@
  *   [skrine_india_advice]            What we advise on: the cards and their lists
  *   [skrine_india_points]            Arbitration in Malaysia: the numbered points
  *   [skrine_india_team]              Team members
- *   [skrine_india_alerts]            Legal & regulatory alerts (newest first)
+ *   [skrine_india_alerts]            Legal Updates (newest first), photo cards like the China Desk's Insights (2.41.5)
  *   [skrine_india_contact_email]     the email button in the "Speak with the India Desk" band
  *
  * Shares a few helpers with inc/china-desk-settings.php (loaded first).
@@ -40,7 +40,8 @@ function skrine_india_sections() {
 		'skrine_india_advice'      => array( 'What we advise on', '' ),
 		'skrine_india_arbitration' => array( 'Arbitration in Malaysia', '' ),
 		'skrine_india_team'        => array( 'Team members', '' ),
-		'skrine_india_alerts'      => array( 'Legal & regulatory alerts', 'Sorted newest first.' ),
+		// 'skrine_india_alerts'      => array( 'Legal & regulatory alerts', 'Sorted newest first.' ),
+		'skrine_india_alerts'      => array( 'Legal Updates', 'Shown as photo cards, newest first. Each can have its own picture; without one, a photo is picked from the title\'s topic.' ),
 		'skrine_india_contact'     => array( 'Contact band', 'The "Speak with the India Desk" band near the foot of the page. Its button uses the desk email (Introduction).' ),
 	);
 }
@@ -107,10 +108,12 @@ function skrine_india_lists() {
 			'role'  => array( 'Role', 'text' ),
 			'photo' => array( 'Photo (leave empty to use the one in People)', 'image' ),
 		), 'name' ),
-		array( 'alerts', 'skrine_india_alerts', 'Alerts', 'Date as YYYY-MM-DD. Order does not matter: the list is sorted newest first.', array(
+		// array( 'alerts', 'skrine_india_alerts', 'Alerts', 'Date as YYYY-MM-DD. Order does not matter: the list is sorted newest first.', array(
+		array( 'alerts', 'skrine_india_alerts', 'Legal Updates', 'Date as YYYY-MM-DD. Order does not matter: the list is sorted newest first.', array(
 			'title' => array( 'Title', 'text' ),
 			'date'  => array( 'Date (YYYY-MM-DD)', 'text' ),
 			'link'  => array( 'Link', 'url' ),
+			'image' => array( 'Picture (optional; empty: a photo picked from the topic)', 'image' ),   // 2.41.5
 		), 'title' ),
 	);
 }
@@ -231,7 +234,9 @@ add_shortcode( 'skrine_india_alerts', function () {
 		$host     = wp_parse_url( $url, PHP_URL_HOST );
 		$external = $host && $host !== $home;
 		$time     = strtotime( $r['date'] );
-		$out     .= '<li><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
+		// $out     .= '<li><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
+		$img      = isset( $r['image'] ) ? skrine_desk_img_url( $r['image'] ) : '';   // 2.41.5
+		$out     .= '<li' . ( '' !== $img ? ' data-img="' . esc_url( $img ) . '"' : '' ) . '><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
 			. '<span class="dk-talk-date">' . esc_html( $time ? gmdate( 'd M Y', $time ) : $r['date'] ) . '</span>'
 			. '<span class="dk-talk-title">' . esc_html( $r['title'] ) . '</span>'
 			. ( $external ? '<i class="fa-solid fa-arrow-up-right-from-square" aria-label="opens in a new tab"></i>' : '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>' )

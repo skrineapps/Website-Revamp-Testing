@@ -548,7 +548,8 @@
     section("Memberships", p.affiliations);
     if (!pmBody.children.length) pmBody.appendChild(el("p", "pm-empty", "Further details for " + p.name + " have not been published yet."));
     var sibs = siblingsOf(p), at = sibs.indexOf(p);
-    pmCount.textContent = (at + 1) + " / " + sibs.length;
+    // pmCount.textContent = (at + 1) + " / " + sibs.length;
+    if (pmCount) pmCount.textContent = (at + 1) + " / " + sibs.length;   // (2.41.4) the counter was taken out
     var card = modal.querySelector(".pm-card");
     card.classList.remove("is-swapping");
     void card.offsetWidth;
@@ -577,12 +578,13 @@
   modal.addEventListener("click", function (e) {
     if (e.target === modal || e.target.closest("[data-close]")) closeModal();
   });
-  modal.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") step(1);
-    if (e.key === "ArrowLeft") step(-1);
-  });
-  document.getElementById("pmPrev").addEventListener("click", function () { step(-1); });
-  document.getElementById("pmNext").addEventListener("click", function () { step(1); });
+  // (2.41.4) no previous / next in the pop-up: no buttons, and the arrow keys no longer step through people
+  // modal.addEventListener("keydown", function (e) {
+  //   if (e.key === "ArrowRight") step(1);
+  //   if (e.key === "ArrowLeft") step(-1);
+  // });
+  // document.getElementById("pmPrev").addEventListener("click", function () { step(-1); });
+  // document.getElementById("pmNext").addEventListener("click", function () { step(1); });
 
   apply();
 })();
