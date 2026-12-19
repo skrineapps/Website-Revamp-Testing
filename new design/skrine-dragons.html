@@ -6,6 +6,9 @@
   <title>Skrine Dragons | Skrine</title>
   <meta name="description" content="The Skrine Dragons: the only dragon boat team backed by a legal firm in Malaysia, racing since 2005.">
 
+  <!-- (2.41.7) loading screen on every page (css/loader.css, js/loader.js) -->
+  <link rel="stylesheet" href="css/loader.css" data-no-optimize="1">
+  <noscript><style>.sk-loader { display: none; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -21,6 +24,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 </head>
 <body class="page-inner" data-life="dragons">
+
+  <!-- (2.41.7) loading screen: a plain cover while the page loads; on a slow connection the red logo sweeps in
+       at the pace the page loads (css/loader.css, js/loader.js) -->
+  <div class="sk-loader" id="skLoader" aria-hidden="true">
+    <div class="sk-loader-mark"><img class="sk-loader-ghost skip-lazy" data-no-lazy="1" loading="eager" src="images/skrine-logo-2.png" alt="" width="1250" height="160"><img class="sk-loader-fill skip-lazy" data-no-lazy="1" loading="eager" src="images/skrine-logo-2.png" alt="" width="1250" height="160"></div>
+  </div>
+  <script src="js/loader.js" data-no-optimize="1" data-no-defer="1"></script>
   <!-- ============ HEADER ============ -->
   <header class="site-header is-scrolled" id="siteHeader">
     <div class="header-inner">

@@ -14,6 +14,10 @@
    If nothing new loads for 12s it lifts anyway, and it never stays longer than 25s
    (a slow connection keeps the sweep moving, so it isn't cut short). Coming back with the browser's
    Back button shows the page as it was left, with no loading screen.
+   (2.41.7) On every page now, not just the home page. A page without the home hero photo
+   (no data-hero on #skLoader) waits instead for the pictures in its first screen, and when it
+   has no data-assets the number of style sheets and scripts is counted from the page itself:
+     style sheets and scripts ... 70%    text fonts ... 10%    pictures in the first screen ... 20%
    ========================================================= */
 (function () {
   "use strict";
@@ -24,7 +28,10 @@
   var GLIDE = 450;          // the sweep's last glide to the end (css transition is 0.4s)
   var shown = 0;
   var parts = { files: 0, fonts: 0, photo: 0 };
-  var WEIGHT = { files: 60, fonts: 10, photo: 30 };
+  // var WEIGHT = { files: 60, fonts: 10, photo: 30 };
+  // (2.41.7) the home page (data-hero) waits for its hero photo; other pages for the pictures in their first screen
+  var HERO = !!(el() && el().hasAttribute("data-hero"));
+  var WEIGHT = HERO ? { files: 60, fonts: 10, photo: 30 } : { files: 70, fonts: 10, photo: 20 };
   var SLOW = 600;            // still loading after this long: show the logo and the sweep
   var slow = false;
   var done = false;
@@ -73,7 +80,18 @@
   }, 500);
 
   // style sheets and scripts: each one that finishes moves the sweep on
-  var expected = +((el() || {}).getAttribute ? el().getAttribute("data-assets") : 0) || 20;
+  // var expected = +((el() || {}).getAttribute ? el().getAttribute("data-assets") : 0) || 20;
+  // (2.41.7) without data-assets, the page's own style sheets and scripts are counted as the page is read
+  var given = +((el() || {}).getAttribute ? el().getAttribute("data-assets") : 0) || 0;
+  var expected = given || 20;
+  function recount() {
+    if (given) return;
+    var n = 0;
+    document.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach(function (t) {
+      if (!/loader\.(js|css)/.test(t.getAttribute("href") || t.getAttribute("src") || "")) n++;
+    });
+    expected = Math.max(n, 1);
+  }
   var counted = {};
   var finished = 0;
   function countEntries(list) {
@@ -84,6 +102,7 @@
       counted[e.name] = 1;
       finished++;
     });
+    recount();
     // the last file only counts once the page is fully read (DOMContentLoaded)
     set("files", Math.min(finished / expected, 0.95));
   }
@@ -131,9 +150,30 @@
     }).catch(function () { decoded(src); });
   }
 
+  // (2.41.7) other pages: the pictures in the first screen (their own photos, cards, banners)
+  function firstScreen() {
+    var imgs = Array.prototype.filter.call(document.images, function (i) {
+      if (i.closest("#skLoader")) return false;
+      var r = i.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    });
+    var left = imgs.filter(function (i) { return !i.complete; });
+    var total = imgs.length;
+    if (!left.length) { set("photo", 1); return; }
+    var got = total - left.length;
+    set("photo", got / total);
+    left.forEach(function (i) {
+      function one() { got++; set("photo", got / total); }
+      i.addEventListener("load", one, { once: true });
+      i.addEventListener("error", one, { once: true });
+    });
+  }
+
   function ready() {
     set("files", 1);
-    loadPhoto(heroPhoto());
+    // loadPhoto(heroPhoto());
+    if (HERO) loadPhoto(heroPhoto());
+    else requestAnimationFrame(firstScreen);   // after the page's scripts have drawn it
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { set("fonts", 1); }, function () { set("fonts", 1); });
     else set("fonts", 1);
   }

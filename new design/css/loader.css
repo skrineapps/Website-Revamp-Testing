@@ -1,5 +1,5 @@
 /* =========================================================
-   SKRINE — home page loading screen (js/loader.js)
+   SKRINE — loading screen, on every page since 2.41.7 (js/loader.js)
    Covers the home page until the hero photo is ready, so the bare
    layout underneath never flashes. A fast load shows only a plain cover in the
    page's own colour, gone in a blink. Only a slow load (still going after 0.6s,

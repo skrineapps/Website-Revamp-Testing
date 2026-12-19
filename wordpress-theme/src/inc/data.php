@@ -132,8 +132,12 @@ function skrine_quotes( $v ) {
 function skrine_paragraphs( $content ) {
 	$html = has_blocks( $content ) ? do_blocks( $content ) : wpautop( $content );
 	$out  = array();
-	foreach ( preg_split( '#</p>|<br\s*/?>\s*<br\s*/?>#i', $html ) as $part ) {
-		$t = trim( html_entity_decode( wp_strip_all_tags( $part ), ENT_QUOTES, 'UTF-8' ) );
+	/* before 2.41.8 the pattern was  #</p>|<br\s*\/?>\s*<br\s*\/?>#i  (only spaces allowed between the two breaks) */
+	// 2.41.8: two line breaks with a space or &nbsp; between them (as the visual editor saves an empty line) also start a new paragraph
+	foreach ( preg_split( '#</p>|<br\s*/?>(?:\s|&nbsp;|&\#0*160;|\xC2\xA0)*<br\s*/?>#i', $html ) as $part ) {
+		// $t = trim( html_entity_decode( wp_strip_all_tags( $part ), ENT_QUOTES, 'UTF-8' ) );
+		// 2.41.8: a single line break inside a paragraph becomes a space, so the words either side don't run together
+		$t = trim( preg_replace( '/[ \t]+/', ' ', html_entity_decode( wp_strip_all_tags( preg_replace( '#<br\s*/?\s*>#i', ' ', $part ) ), ENT_QUOTES, 'UTF-8' ) ) );
 		if ( $t !== '' ) {
 			$out[] = $t;
 		}

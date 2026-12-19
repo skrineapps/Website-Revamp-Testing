@@ -1215,3 +1215,13 @@ profiles are not changed. (Items that mention a "panel" move to their own Panels
 
 On the People page (desktop), hovering a partner's card shows their name and practice areas. The small "PRACTICE AREAS" heading above the list is gone; the list follows the name with the same space. The phone view's pop-up is unchanged.
 
+## Loading screen on every page (2.41.7)
+
+Every page now has the home page's loading screen (css/loader.css, js/loader.js): a plain cover in the page's own colour
+while it loads, gone the moment the page is ready; on a slow connection (still loading after 0.6s) the red Skrine logo
+sweeps in at the pace the page loads. The home page waits for its hero photo; other pages wait for their style sheets,
+scripts, fonts and the pictures in their first screen. It lifts anyway if nothing new loads for 12s, and never stays over 25s.
+
+## Profile overview paragraphs (2.41.8)
+
+A person's overview (the main text box) is split into paragraphs at each new paragraph, and now also at an empty line typed in the visual editor (saved as two line breaks with a space between them). A single line break inside a paragraph shows as a space.
