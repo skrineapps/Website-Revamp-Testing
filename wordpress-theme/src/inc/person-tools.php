@@ -36,7 +36,8 @@ function skrine_person_field_ui() {
 		'experience'    => array(
 			'kind'     => 'sections',
 			// 'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile.',
-			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it; move it with ↑ ↓, or remove it with ×.',
+			// 'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it; move it with ↑ ↓, or remove it with ×.',
+			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it. "+ Sub-point" adds a bullet under a matter (e.g. the cases in "… including the following:"); → turns a matter into a sub-point of the matter above, ← turns it back. Move anything with ↑ ↓, or remove it with ×.',
 			'subheads' => true,   // 2.40.17: "### Heading" sub-headings
 			'add'      => 'Add practice area',
 			'addItem'  => 'Add matter',

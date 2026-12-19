@@ -318,6 +318,10 @@
 .pf-matter[hidden] { display: none; }
 .pf-matter-no { font: 900 18px/1.5 var(--font-display); color: var(--red); }
 .pf-matter p { font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+/* (2.40.20) sub-points under a matter ("-- text" lines) */
+.pf-matter-subs { display: grid; gap: 6px; margin: 10px 0 0; padding-left: 22px; list-style: circle; }
+.pf-matter-subs li { font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
+.pf-matter-subs li::marker { color: var(--red); }
 /* (2.40.17) a sub-heading inside Selected experience ("### Compliance"): a small red label with a rule, set
    above the matters it groups; not a card and not numbered */
 .pf-matter-head { list-style: none; margin-top: 14px; padding: 0 4px; display: flex; align-items: center; gap: 14px; }

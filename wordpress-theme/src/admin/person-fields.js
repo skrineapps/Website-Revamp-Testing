@@ -35,6 +35,12 @@
         cur.items.push("### " + line.replace(/^#+\s*/, ""));
         return;
       }
+      // (2.40.20) "-- text": a sub-point of the matter above it
+      if (sub && /^--/.test(line)) {
+        if (!cur) cur = { heading: "", items: [] };
+        cur.items.push("-- " + line.replace(/^-+\s*/, ""));
+        return;
+      }
       if (blank && cur && line.indexOf("##") !== 0) { out.push(cur); cur = { heading: "", items: [] }; }
       blank = false;
       if (line.indexOf("##") === 0) {
@@ -52,7 +58,8 @@
     return groups.map(function (g) {
       var h = one(g.heading);
       // var items = g.items.map(one).filter(Boolean).map(function (i) { return i.replace(/^#+\s*/, ""); });
-      var items = g.items.map(one).filter(function (i) { return i && !(sub && /^#+\s*$/.test(i)); }).map(function (i) {
+      var items = g.items.map(one).filter(function (i) { return i && !(sub && /^(#+|--)\s*$/.test(i)); }).map(function (i) {
+        if (sub && /^--/.test(i)) return "-- " + i.replace(/^-+\s*/, "");
         return sub && /^#{3,}/.test(i) ? "### " + i.replace(/^#+\s*/, "") : i.replace(/^#+\s*/, "");
       });
       if (!h && !items.length) return "";
@@ -351,7 +358,7 @@
           // a group with many items starts folded (a profile can have 20+ matters per area)
           if (g.open == null) g.open = g.items.length <= 3;
           // var n = g.items.filter(function (x) { return one(x); }).length;
-          var n = g.items.filter(function (x) { return one(x) && !/^#{3,}/.test(one(x)); }).length;   // headings not counted
+          var n = g.items.filter(function (x) { return one(x) && !/^(#{3,}|--)/.test(one(x)); }).length;   // headings and sub-points not counted
           btn((g.open ? "▾ " : "▸ ") + n + " " + (n === 1 ? "item" : "items"), "button-link skp-fold", g.open ? "Fold" : "Open")
             .attr("aria-expanded", String(g.open)).on("click", function () { g.open = !g.open; draw(); }).appendTo(head);
           head.append(moveTools(state, gi, function (at) { save(); draw(at); }, "group"));
@@ -371,6 +378,20 @@
               btn("×", "skrine-chip-remove", "Remove heading").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(hli);
               return;
             }
+            // (2.40.20) a sub-point row: indented under its matter, saved as "-- text"; Enter adds another sub-point
+            if (f.subheads && /^--/.test(one(v))) {
+              var sli = $('<li class="skp-item skp-subpoint"></li>').appendTo(ol);
+              var sb = box("Sub-point, e.g. Action brought by a Member of Parliament.", one(v).replace(/^-+\s*/, ""), true).appendTo(sli);
+              sb.on("input", function () { g.items[i] = "-- " + sb.val(); save(); });
+              sb.on("keydown", function (e) {
+                if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); g.items.splice(i + 1, 0, "-- "); draw(gi, i + 1); }
+              });
+              sli.append(moveTools(g.items, i, function (at) { save(); draw(gi, at); }, "sub-point"));
+              // ← back to a matter of its own (the sub-points after it then sit under it)
+              btn("←", "button-link skp-icon", "Make this a matter of its own").on("click", function () { g.items[i] = one(g.items[i]).replace(/^-+\s*/, ""); save(); draw(gi, i); }).appendTo(sli);
+              btn("×", "skrine-chip-remove", "Remove sub-point").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(sli);
+              return;
+            }
             var li = $('<li class="skp-item"></li>').appendTo(ol);
             var t = box(f.itemPh, v, true).appendTo(li);
             t.on("input", function () { g.items[i] = t.val(); save(); });
@@ -378,7 +399,28 @@
               if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); g.items.splice(i + 1, 0, ""); draw(gi, i + 1); }
             });
             li.append(moveTools(g.items, i, function (at) { save(); draw(gi, at); }, "item"));
-            btn("×", "skrine-chip-remove", "Remove").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(li);
+            // (2.40.20) → makes this matter a sub-point of the matter above (for lists typed as separate matters)
+            if (f.subheads) {
+              var up = i - 1;
+              while (up >= 0 && /^--/.test(one(g.items[up]))) up--;
+              if (up >= 0 && !/^#{3,}/.test(one(g.items[up]))) {
+                btn("→", "button-link skp-icon", "Make this a sub-point of the matter above").on("click", function () { g.items[i] = "-- " + one(g.items[i]); save(); draw(gi, i); }).appendTo(li);
+              }
+            }
+            // (2.40.20) "+ Sub-point": a bullet under this matter, after any it already has
+            if (f.subheads) btn("+ Sub-point", "button-link skp-add-point", "Add a sub-point under this matter").on("click", function () {
+              var at = i + 1;
+              while (at < g.items.length && /^--/.test(one(g.items[at]))) at++;
+              g.items.splice(at, 0, "-- ");
+              draw(gi, at);
+            }).appendTo(li);
+            // btn("×", "skrine-chip-remove", "Remove").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(li);
+            // removing a matter also removes its sub-points (otherwise they would slip under the matter above)
+            btn("×", "skrine-chip-remove", "Remove").on("click", function () {
+              var k = 1;
+              if (f.subheads) while (i + k < g.items.length && /^--/.test(one(g.items[i + k]))) k++;
+              g.items.splice(i, k); save(); draw();
+            }).appendTo(li);
           });
           btn("+ " + f.addItem, "button button-small").on("click", function () { g.items.push(""); draw(gi, g.items.length - 1); }).appendTo(card);
           // (2.40.17) a heading to group the matters below it, e.g. "Compliance"

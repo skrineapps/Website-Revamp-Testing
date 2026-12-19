@@ -380,18 +380,33 @@
       // (2.40.17) a line starting "### " is a sub-heading for the matters under it (e.g. "### Compliance");
       // the matters are numbered on their own, headings are not
       var top = window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, n = 0, cut = 0;
+      var last = null;   // the matter a "-- " sub-point belongs to
       e.matters.forEach(function (mt) {
+        // (2.40.20) a line starting "-- " is a sub-point of the matter above it, shown as a bullet under it
+        var sp = /^\s*--\s*(.+)$/.exec(mt);
+        if (sp) {
+          if (last) {
+            var ul = last.querySelector(".pf-matter-subs") || last.appendChild(el("ul", "pf-matter-subs"));
+            ul.appendChild(el("li", null, sp[1].trim()));
+          }
+          return;
+        }
         var h = /^\s*#{3,}\s*(.+)$/.exec(mt);
         if (h) {
           var hl = el("li", "pf-matter-head");
           hl.appendChild(el("h3", "pf-matter-heading", h[1].trim()));
           ol.appendChild(hl);
+          last = null;
           return;
         }
         n++;
         var li = el("li", "pf-matter");
         li.appendChild(el("span", "pf-matter-no", String(n).padStart(2, "0")));
-        li.appendChild(el("p", null, mt));
+        // li.appendChild(el("p", null, mt));
+        var body = el("div", "pf-matter-body");
+        body.appendChild(el("p", null, mt));
+        li.appendChild(body);
+        last = body;
         ol.appendChild(li);
         if (n === top) cut = ol.children.length;   // "Show more" after the third matter, headings not counted
       });
@@ -426,7 +441,7 @@
         // li.appendChild(el("span", null, e.area));
         li.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
         // li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
-        li.appendChild(el("span", "pf-pick-count", String(e.matters.filter(function (m) { return !/^\s*#{3,}/.test(m); }).length)));   // headings not counted
+        li.appendChild(el("span", "pf-pick-count", String(e.matters.filter(function (m) { return !/^\s*(#{3,}|--)/.test(m); }).length)));   // headings and sub-points not counted
         li.addEventListener("click", function () { selectTab(i); openPick(false); pickBtn.focus(); });
         li.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); li.click(); }

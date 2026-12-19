@@ -447,6 +447,42 @@ add_action( 'admin_init', function () {
 			}
 			$done['memberships-caps-24016'] = 1;
 		}
+		// 2.40.20: Claudia Cheah's six defamation actions (listed under "… including the following:-") become sub-points
+		// of that matter ("-- " lines). Only lines still exactly as imported, and only where they still follow it. Once.
+		if ( empty( $done['experience-subpoints-24020'] ) ) {
+			$sp_intro = 'Acted for the largest media company in Malaysia in numerous defamation actions including the following:-';
+			$sp_lines = array(
+				'action brought by the Chief Minister of a State (Lim Guan Eng & Anor v The New Straits Times Press (M) Berhad & Anor [2015] 1 LNS 1140).',
+				'action involving the press conference concerning allegations made against the former Prime Minister and his wife (Americk Sidhu v The New Straits Times Press (M) Bhd [2016] 1 LNS 1249)',
+				'action brought by the Menteri Besar of Kelantan arising out a report involving the ‘Bersih 3.0’ rally',
+				'action brought by the former chief of the Federal Commercial Crime Investigation Department',
+				'several actions brought by Members of Parliament',
+				'action brought by Perbadanan Kemajuan Negeri Selangor',
+			);
+			$sp_posts = get_posts( array( 'post_type' => 'skrine_person', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => '_sk_experience', 'meta_value' => '', 'meta_compare' => '!=' ) );
+			foreach ( $sp_posts as $sp_id ) {
+				$sp_text = (string) get_post_meta( $sp_id, '_sk_experience', true );
+				if ( false === strpos( $sp_text, $sp_intro ) ) {
+					continue;
+				}
+				$sp_rows = preg_split( '/\r\n|\r|\n/', $sp_text );
+				$sp_at   = array_search( $sp_intro, array_map( 'trim', $sp_rows ), true );
+				$sp_ok   = false !== $sp_at;
+				foreach ( $sp_lines as $k => $line ) {
+					if ( ! $sp_ok || ! isset( $sp_rows[ $sp_at + 1 + $k ] ) || trim( $sp_rows[ $sp_at + 1 + $k ] ) !== $line ) {
+						$sp_ok = false;
+						break;
+					}
+				}
+				if ( $sp_ok ) {
+					foreach ( $sp_lines as $k => $line ) {
+						$sp_rows[ $sp_at + 1 + $k ] = '-- ' . $line;
+					}
+					update_post_meta( $sp_id, '_sk_experience', implode( "\n", $sp_rows ) );
+				}
+			}
+			$done['experience-subpoints-24020'] = 1;
+		}
 		update_option( 'skrine_seed_refresh', $done );
 		update_option( 'skrine_theme_version', SKRINE_VERSION );
 	}

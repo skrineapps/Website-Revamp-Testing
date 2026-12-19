@@ -50,15 +50,26 @@ and the Dashboard shows a reminder while one is up.
 | Setting | What it does |
 |---|---|
 | **Show the announcement** | On / off |
-| **Design** | **Pop-up** (middle of the screen), **Pop-up with a photo** (photo beside the text; above it on a phone) or **Bar along the bottom of the screen** (quieter; shows the heading, the first line of text and the button) |
-| **Small picture, small red label, heading, text, small line under the text** | The wording. The heading is required; each line of text is a paragraph |
-| **Button** | Label and link (optional). A link to another site opens in a new tab. The pop-up always has a Close button |
-| **Photo** and its position | For the photo design only |
+| **Design** | **Memo** (white sheet, red top edge, text links), **Red panel** (the brand red, like the Awards band), **Side drawer** (slides in from the right; afterwards a slim red tab on that edge) or **Bar along the bottom of the screen** (quieter; shows the heading, the first line of text and the button). The earlier "Pop-up" and "Pop-up with a picture" read as Memo |
+| **Small picture on the bar, small label, heading, text, small line under the text** | The wording. The heading is required; each line of text is a paragraph |
+| **Button**, **Second button** | Label and link (optional). A link to another site opens in a new tab. With one button a Close button sits beside it; with two there is no Close button (the ✕ stays) |
+| **Picture** and the part to keep | For the picture design only. Any shape, measured when it loads: a wide picture sits across the top, a tall one (a poster) or a square one down the side, shown whole. The part to keep only matters for a very wide picture and the corner card's thumbnail |
 | **Start date, End date** | Optional, in the site's time zone. Also checked in the visitor's browser, so a cached page starts and stops on time |
-| **How often** | **Once** (a visitor who closes it doesn't see it again until the announcement is changed) or **Every visit** |
+| **How often the full pop-up opens** | **First visit only** or **Every visit**. See below |
+| **Corner card** | On or off, bottom right or bottom left, and optional shorter wording (empty: the heading) |
+| **Seconds before it opens** | 0 to 10 |
+| **Where it shows** | The home page only, or every page of the site |
 
-Visitors close it with the ✕, the Close button, Esc, or a click outside the pop-up. On the design files,
-`index.html?notice=popup`, `?notice=photo` and `?notice=bar` show a sample; the theme leaves the sample out.
+Visitors close it with the ✕, the Close button, Esc, or a click outside the pop-up.
+
+**First visit, then the corner (2.40.18).** With **First visit only**, the full pop-up opens on a visitor's first visit
+(and once more whenever the announcement is changed). When it is closed, and on every later visit, the announcement
+waits as a small card in the bottom-right corner (label, heading, and the picture's thumbnail if there is one);
+clicking the card opens the full pop-up again. The card's ✕ hides it until the visitor's next visit. The bar works as
+before: once closed, it stays closed for that visitor until it is changed.
+
+On the design files, `index.html?notice=popup`, `?notice=wide`, `?notice=tall` and `?notice=bar` show a sample, `&style=memo|red|drawer` picks the design (add
+`&again` to see a returning visitor's corner card); the theme leaves the sample out.
 
 ## Our Story: Appearance > Customize > Our Story
 
@@ -1145,3 +1156,17 @@ In **People → (a person) → Experience**, each practice area box now has **+ 
 A heading (e.g. "Compliance") sits over the matters below it on the profile, as a small red label with a line;
 the matters stay numbered on their own. Move a heading with ↑ ↓ or remove it with ×. In plain text it is a line
 starting `### ` inside the practice area (`## Employment Advisory and Compliance`, matters…, `### Compliance`, matters…).
+
+## Sub-points under a matter in Selected experience (2.40.20)
+
+For a matter that lists several items ("Acted for … in defamation actions including the following:"), each item can
+be a **sub-point**: a small bullet under that matter on the profile, not a numbered matter of its own.
+
+- **+ Sub-point** (on each matter row) adds a bullet under that matter; Enter in a sub-point adds the next one.
+- **→** turns a matter into a sub-point of the matter above it (for lists that were typed as separate matters);
+  **←** turns a sub-point back into a matter.
+- Removing a matter with × also removes its sub-points. Sub-points are not counted in the matter numbers or tab counts.
+- In plain text a sub-point is a line starting `-- ` right under its matter.
+
+On update, Claudia Cheah's six defamation actions (imported as separate matters) become sub-points of "Acted for the
+largest media company in Malaysia…", once, and only if those lines are still exactly as imported.

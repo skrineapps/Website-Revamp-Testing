@@ -150,6 +150,10 @@
 .skp-item .skrine-chip-remove { padding-top: 6px; }
 /* 2.40.17: a sub-heading row inside Experience (not numbered) */
 .skp-item.skp-subhead { margin-top: 10px; }
+/* (2.40.20) a sub-point under a matter: indented, a hollow bullet instead of a number */
+.skp-item.skp-subpoint { margin-left: 2.4em; }
+.skp-item.skp-subpoint::before { counter-increment: none; content: "◦"; min-width: 1em; color: #b32d2e; font-size: 18px; padding-top: 2px; }
+.skp-add-point { align-self: flex-start; padding-top: 6px !important; white-space: nowrap; font-size: 12px !important; }
 .skp-item.skp-subhead::before { counter-increment: none; content: "Heading"; min-width: auto; padding: 7px 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #b32d2e; }
 .skp-add-sub { margin-left: 6px !important; }
 .skp-tools { display: inline-flex; gap: 2px; white-space: nowrap; }

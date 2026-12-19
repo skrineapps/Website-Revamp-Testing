@@ -170,7 +170,7 @@ function skrine_fields( $type ) {
 			'quals'        => array( 'Qualifications', 'lines', 'One per line.', null, array( 'seniorAssociates' ) ),
 			'affiliations' => array( 'Professional affiliations', 'lines', 'One per line.', null, array( 'seniorAssociates' ) ),
 			// 'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line.', null, $profile ),
-			'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line. To group matters under a heading inside a practice area, put "### " and the heading on its own line above them (e.g. "### Compliance"); add, rename or remove these headings at any time.', null, $profile ),
+			'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line. To group matters under a heading inside a practice area, put "### " and the heading on its own line above them (e.g. "### Compliance"); add, rename or remove these headings at any time. For a sub-point under a matter, start its line with "-- " right under that matter.', null, $profile ),
 			'credentials'  => array( 'Credentials', 'sections', 'e.g. "## Qualifications" then one per line, "## Professional Affiliations" then one per line.', null, $profile ),
 			'talks'        => array( 'Publications and talks', 'sections', 'Optional headings with "## ", then one item per line.', null, $profile ),
 			// 2.40.6: switch the Publications section off for one profile
