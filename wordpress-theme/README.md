@@ -1235,3 +1235,9 @@ On phones (up to 760px wide) the soft colour wash behind each home page section 
 On phones (up to 560px wide) each sector on the Sectors page is a full-width photo card, 150px high: the sector photo, dimmed all over and darker at the bottom, with the name in white and a small white arrow (css/capabilities.css). It replaces the list with 80 × 40 thumbnails. The cards keep "Advisory & disputes" under the name where a sector has a disputes page; the "N key contacts" line is left out on phones (js/capabilities-v2.js marks it sr-meta--count). The Sectors intro is left-aligned on phones instead of justified, so words are no longer split. Computers and tablets are unchanged.
 
 Related profiles at the bottom of a person's profile now show the photo and name only: the grey "Partner · Corporate" / "Partner · Dispute Resolution" line under the name is gone (js/profile.js). The China Desk and India Desk team cards are not affected.
+
+## News & Events on phones; Related profiles: role back (2.41.11)
+
+On phones (up to 640px wide) the News & Events page shows the category buttons and the search box first, then every story as the same full card: the three stories after the newest one, which had 112px pictures, now have their picture on top, their summary and their people like the rest (js/news-events.js gives them the summary and people marked ne-head-extra, hidden on computers; css/insights.css). The red "LATEST" badge and the "More news" label are left out on phones ("12 of 199 posts" still shows when filtering); the Latest / Upcoming bar is left out while there are no upcoming events and comes back by itself when one is added; category and date stay on one line; the category buttons fade out at the right edge so it is clear they scroll; the intro is left-aligned. Computers are unchanged.
+
+Related profiles show the role again ("Partner"), without the division: "Partner", not "Partner · Corporate" (js/profile.js).

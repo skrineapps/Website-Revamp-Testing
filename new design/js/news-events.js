@@ -101,6 +101,8 @@
   var panels = { latest: document.getElementById("panel-latest"), upcoming: document.getElementById("panel-upcoming") };
   document.getElementById("countLatest").textContent = NEWS.length;
   document.getElementById("countUpcoming").textContent = UPCOMING.length;
+  // 2.41.11: no upcoming events: phones leave the Latest / Upcoming bar out (css/insights.css)
+  document.querySelector(".ne-tabs").classList.toggle("ne-tabs--none-upcoming", !UPCOMING.length);
 
   function showTab(name, push) {
     Object.keys(tabs).forEach(function (k) {
@@ -138,8 +140,16 @@
     meta.appendChild(el("time", "ne-date", fmtDate(n.date)));
     body.appendChild(meta);
     body.appendChild(el("span", "ne-head-title", n.title));
-    if (lead && n.summary) body.appendChild(el("span", "ne-head-summary", n.summary));
-    if (lead && n.people.length) body.appendChild(stack(n.people, 5));
+    // if (lead && n.summary) body.appendChild(el("span", "ne-head-summary", n.summary));
+    // if (lead && n.people.length) body.appendChild(stack(n.people, 5));
+    // 2.41.11: the three smaller headlines also carry their summary and people, marked ne-head-extra:
+    // hidden on computers (css/insights.css), shown on phones, where every headline is a full card
+    if (n.summary) body.appendChild(el("span", "ne-head-summary" + (lead ? "" : " ne-head-extra"), n.summary));
+    if (n.people.length) {
+      var who = stack(n.people, lead ? 5 : 4);
+      if (!lead) who.classList.add("ne-head-extra");
+      body.appendChild(who);
+    }
     c.appendChild(body);
     headEl.appendChild(c);
     FX.observeReveal(c);
@@ -217,6 +227,8 @@
       b.setAttribute("aria-pressed", String((b.dataset.value || null) === state.cat));
     });
     resultsEl.textContent = filtered ? list.length + " of " + NEWS.length + " posts" : "More news";
+    // 2.41.11: phones hide the "More news" label (every story is one list there), not the "12 of 199 posts" count
+    resultsEl.classList.toggle("is-default", !filtered);
     emptyEl.hidden = list.length > 0;
 
     grid.textContent = "";
