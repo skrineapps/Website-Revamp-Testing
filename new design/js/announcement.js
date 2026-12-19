@@ -14,6 +14,13 @@
      corner    false: no corner card after the first visit (the pop-up then shows once, like the bar);
      cornerSide "left" for the bottom-left corner; cornerText: shorter wording for the corner card (default: the title)
      from, until  optional start / end (milliseconds since 1970); delay: ms before it appears (default 900)
+   (2.41.3, more choices in WordPress)
+     rich      true: the text may hold <strong>, <em>, <a href> and <br> (cleaned by WordPress before it gets here)
+     eyebrow   "" (empty): no small label at all
+     place     where the picture goes: "" (by its shape), "top" or "side"
+     size      the pop-up's width: "compact", "" (standard) or "wide"
+     buttons   "links" (default for Memo: red text links) or "solid" (the site's red and outline buttons)
+     phones    false: not shown on phones (screens under 760px wide)
 
    Pop-up (2.40.18): the full pop-up opens on a visitor's first visit only. Once it is closed — and on
    every later visit — the announcement waits as a small card in the bottom-right corner; clicking the
@@ -40,8 +47,13 @@
       button: { label: "Contact us", url: "new%20design/contact.html" },
       image: demo === "photo" || demo === "wide" ? "new%20design/images/careers/cover-awards.jpg"
         : demo === "tall" ? "new%20design/images/life/responsibility/2025-09-skrine-x-project-id-cv-writing-and-interview-skills.jpg" : "",
-      imageFocus: "88% 50%"
+      imageFocus: "88% 50%",
+      place: (location.search.match(/[?&]place=(top|side)/) || [])[1] || "",
+      size: (location.search.match(/[?&]size=(compact|wide)/) || [])[1] || "",
+      buttons: (location.search.match(/[?&]buttons=(solid|links)/) || [])[1] || "",
+      rich: true
     };
+    N.text = N.text.replace("by email", "by <strong>email</strong>");
     // a first visit each time the sample opens, unless &again asks for a returning one
     try {
       if (/[?&]again/.test(location.search)) localStorage.setItem("skrine-notice-" + N.id, "1");
@@ -54,6 +66,9 @@
   // start and end dates (WordPress sends them as times), checked here too so a cached page stops on time
   var now = Date.now();
   if ((N.from && now < N.from) || (N.until && now > N.until)) return;
+  // (2.41.3) WordPress can keep it off phones
+  if (N.phones === false && window.matchMedia && window.matchMedia("(max-width: 760px)").matches) return;
+  var LABEL = N.eyebrow == null ? "Announcement" : String(N.eyebrow);   // "" = no small label
 
   var KEY = "skrine-notice-" + (N.id || N.title);
   function seen() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
@@ -69,8 +84,20 @@
     return n;
   }
   function icon(cls) { var i = el("i", cls); i.setAttribute("aria-hidden", "true"); return i; }
+  // function paragraphs(into) {
+  //   String(N.text || "").split(/\n+/).filter(function (t) { return t.trim(); }).forEach(function (t) { into.appendChild(el("p", null, t)); });
+  // }
+  // (2.41.3) with N.rich the lines may carry bold, italics and links (WordPress allows only those tags)
+  function para(cls, t) {
+    var p = el("p", cls);
+    if (N.rich) p.innerHTML = t; else p.textContent = t;
+    p.querySelectorAll("a[href]").forEach(function (a) {
+      if (/^(https?:)?\/\//.test(a.getAttribute("href")) && a.href.indexOf(location.host) < 0) { a.target = "_blank"; a.rel = "noopener"; }
+    });
+    return p;
+  }
   function paragraphs(into) {
-    String(N.text || "").split(/\n+/).filter(function (t) { return t.trim(); }).forEach(function (t) { into.appendChild(el("p", null, t)); });
+    String(N.text || "").split(/\n+/).filter(function (t) { return t.trim(); }).forEach(function (t) { into.appendChild(para(null, t)); });
   }
   function button(cls, b) {
     if (arguments.length < 2) b = N.button;   // button2 is passed in; when it isn't set, nothing (not the first button again)
@@ -92,14 +119,15 @@
   if (N.layout === "bar") {
     if (!N.every && seen()) return;
     var bar = el("aside", "notice-bar");
-    bar.setAttribute("aria-label", N.eyebrow || "Announcement");
+    bar.setAttribute("aria-label", LABEL || "Announcement");
     var ic = el("span", "notice-bar-icon");
     ic.appendChild(icon(N.icon || "fa-solid fa-bullhorn"));
     bar.appendChild(ic);
     var copy = el("div", "notice-bar-copy");
     copy.appendChild(el("p", "notice-bar-title", N.title));
     var first = String(N.text || "").split(/\n+/)[0];
-    if (first) copy.appendChild(el("p", "notice-bar-text", first));
+    // if (first) copy.appendChild(el("p", "notice-bar-text", first));
+    if (first) copy.appendChild(para("notice-bar-text", first));
     bar.appendChild(copy);
     var bb = button("btn--solid");
     if (bb) bar.appendChild(bb);
@@ -169,7 +197,12 @@
   function buildPop() {
     var box = el("div", styled("notice-pop"));
     var photo = N.image && shape !== "none";
-    var card = el("div", styled("notice-card") + (photo ? " has-photo is-" + shape : ""));
+    // var card = el("div", styled("notice-card") + (photo ? " has-photo is-" + shape : ""));
+    // (2.41.3) the admin can put the picture on top or at the side, pick a width and the button look
+    var card = el("div", styled("notice-card") + (photo ? " has-photo is-" + shape : "")
+      + (photo && /^(top|side)$/.test(N.place || "") ? " pic-" + N.place : "")
+      + (/^(compact|wide)$/.test(N.size || "") ? " size-" + N.size : "")
+      + (N.buttons === "solid" ? " btns-solid" : ""));
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "true");
     card.setAttribute("aria-labelledby", "noticeTitle");
@@ -179,8 +212,10 @@
     // eb.appendChild(icon(N.icon || "fa-solid fa-bullhorn"));
     // eb.appendChild(document.createTextNode(N.eyebrow || "Announcement"));
     // (2.40.18: a thin red line before the label, like the hero's "Skrine · Since 1963", instead of the icon bubble)
-    var eb = el("p", "notice-eyebrow", N.eyebrow || "Announcement");
-    body.appendChild(eb);
+    // var eb = el("p", "notice-eyebrow", N.eyebrow || "Announcement");
+    // body.appendChild(eb);
+    if (LABEL) body.appendChild(el("p", "notice-eyebrow", LABEL));
+    else card.classList.add("no-label");
     var h = el("h2", "notice-title", N.title);
     h.id = "noticeTitle";
     body.appendChild(h);
@@ -252,7 +287,7 @@
 
   function buildMini() {
     var wrap = el("aside", styled("notice-mini") + (N.cornerSide === "left" ? " is-left" : ""));
-    wrap.setAttribute("aria-label", N.eyebrow || "Announcement");
+    wrap.setAttribute("aria-label", LABEL || "Announcement");
     var open = el("button", "notice-mini-open");
     open.type = "button";
     open.setAttribute("aria-haspopup", "dialog");
@@ -260,7 +295,8 @@
     // without a picture, the card is just its words (a red line down its left edge)
     else wrap.classList.add("no-photo");
     var copy = el("span", "notice-mini-copy");
-    copy.appendChild(el("span", "notice-mini-eyebrow", N.eyebrow || "Announcement"));
+    // copy.appendChild(el("span", "notice-mini-eyebrow", N.eyebrow || "Announcement"));
+    if (LABEL) copy.appendChild(el("span", "notice-mini-eyebrow", LABEL));
     copy.appendChild(el("span", "notice-mini-title", N.cornerText || N.title));
     var more = el("span", "notice-mini-more", "Read more ");
     more.appendChild(icon("fa-solid fa-arrow-right"));

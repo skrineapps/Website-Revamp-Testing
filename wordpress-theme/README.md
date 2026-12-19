@@ -50,15 +50,18 @@ and the Dashboard shows a reminder while one is up.
 | Setting | What it does |
 |---|---|
 | **Show the announcement** | On / off |
-| **Design** | **Memo** (white sheet, red top edge, text links), **Red panel** (the brand red, like the Awards band), **Side drawer** (slides in from the right; afterwards a slim red tab on that edge) or **Bar along the bottom of the screen** (quieter; shows the heading, the first line of text and the button). The earlier "Pop-up" and "Pop-up with a picture" read as Memo |
-| **Small picture on the bar, small label, heading, text, small line under the text** | The wording. The heading is required; each line of text is a paragraph |
+| **Design** | **Memo** (the chosen design: a clean white sheet; since 2.41.3 without its red top edge), **Red panel** (the brand red, like the Awards band), **Side drawer** (slides in from the right; afterwards a slim red tab on that edge) or **Bar along the bottom of the screen** (quieter; shows the heading, the first line of text and the button). The earlier "Pop-up" and "Pop-up with a picture" read as Memo |
+| **Small picture on the bar, small label, heading, text, small line under the text** | The wording. The heading is required; each line of text is a paragraph. An empty small label means no label (2.41.3). The text can use `<strong>bold</strong>`, `<em>italics</em>` and `<a href="contact.html">links</a>`; any other code is removed |
+| **Button look (Memo)** | Red text links in capitals (default) or red buttons like the rest of the site (2.41.3) |
+| **Where the picture goes** | By its shape (default), always across the top, or always down the left side. On phones it is always on top (2.41.3) |
+| **Width of the pop-up** | Compact, Standard or Wide (2.41.3) |
 | **Button**, **Second button** | Label and link (optional). A link to another site opens in a new tab. With one button a Close button sits beside it; with two there is no Close button (the ✕ stays) |
 | **Picture** and the part to keep | For the picture design only. Any shape, measured when it loads: a wide picture sits across the top, a tall one (a poster) or a square one down the side, shown whole. The part to keep only matters for a very wide picture and the corner card's thumbnail |
 | **Start date, End date** | Optional, in the site's time zone. Also checked in the visitor's browser, so a cached page starts and stops on time |
 | **How often the full pop-up opens** | **First visit only** or **Every visit**. See below |
 | **Corner card** | On or off, bottom right or bottom left, and optional shorter wording (empty: the heading) |
 | **Seconds before it opens** | 0 to 10 |
-| **Where it shows** | The home page only, or every page of the site |
+| **Where it shows** | The home page only, every page of the site, or only the pages listed (one address per line, e.g. `careers.html`; `home` is the home page). **Show it on phones too** can be unticked (2.41.3) |
 
 Visitors close it with the ✕, the Close button, Esc, or a click outside the pop-up.
 
@@ -69,7 +72,9 @@ clicking the card opens the full pop-up again. The card's ✕ hides it until the
 before: once closed, it stays closed for that visitor until it is changed.
 
 On the design files, `index.html?notice=popup`, `?notice=wide`, `?notice=tall` and `?notice=bar` show a sample, `&style=memo|red|drawer` picks the design (add
-`&again` to see a returning visitor's corner card); the theme leaves the sample out.
+`&again` to see a returning visitor's corner card); `&place=top|side`, `&size=compact|wide` and `&buttons=solid` try the 2.41.3 choices. The theme leaves the sample out.
+
+In the Customizer the settings are in short groups: Wording, Buttons, Picture, Size and look, When and how often, Where it shows.
 
 ## Our Story: Appearance > Customize > Our Story
 

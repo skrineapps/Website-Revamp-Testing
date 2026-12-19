@@ -221,19 +221,26 @@ body:has(.design-switch) .notice-mini { bottom: 80px; }
    ========================================================= */
 
 /* ---------- A. Memo: a square white sheet with a red top edge, Karla throughout, text links ---------- */
-.notice-card--memo { border-radius: 2px; border-top: 4px solid var(--red); box-shadow: 0 30px 80px rgba(20, 20, 22, 0.35); }
+/* .notice-card--memo { border-radius: 2px; border-top: 4px solid var(--red); box-shadow: 0 30px 80px rgba(20, 20, 22, 0.35); } */
+/* (2.41.3) Memo is the chosen design: a clean white sheet, no red edge along the top */
+.notice-card--memo { border-radius: 2px; box-shadow: 0 30px 80px rgba(20, 20, 22, 0.35); }
 .notice-card--memo .notice-eyebrow { color: var(--red); }
 .notice-card--memo .notice-title { font: 900 clamp(24px, 2.2vw, 28px)/1.25 var(--font-display); }
 .notice-card--memo .notice-actions { gap: 28px; align-items: center; }
-.notice-card--memo .notice-actions .btn { padding: 0; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 700 14px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
-.notice-card--memo .notice-actions .btn--solid { color: var(--red); padding-bottom: 4px; border-bottom: 2px solid var(--red); }
-.notice-card--memo .notice-actions .btn--outline { color: var(--grey-500); }
-.notice-card--memo .notice-actions .btn:hover { transform: none; color: var(--ink); border-color: var(--ink); }
+/* buttons as red text links (the default); "Red buttons" in WordPress (.btns-solid) keeps the site's own buttons */
+.notice-card--memo:not(.btns-solid) .notice-actions .btn { padding: 0; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 700 14px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn--solid { color: var(--red); padding-bottom: 4px; border-bottom: 2px solid var(--red); }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn--outline { color: var(--grey-500); }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn:hover { transform: none; color: var(--ink); border-color: var(--ink); }
+.notice-card--memo.btns-solid .notice-actions .btn { border-radius: 2px; }
 .notice-card--memo .notice-close { border-radius: 2px; background: transparent; color: var(--grey-500); }
 .notice-card--memo.has-photo .notice-close { background: #fff; color: var(--ink); }
 .notice-card--memo .notice-close:hover { background: var(--ink); color: #fff; }
-.notice-mini--memo .notice-mini-open { border-radius: 2px; border-top: 3px solid var(--red); }
-.notice-mini--memo.no-photo .notice-mini-open { border-left: 1px solid rgba(20, 20, 22, 0.08); padding-left: 16px; }
+/* .notice-mini--memo .notice-mini-open { border-radius: 2px; border-top: 3px solid var(--red); }
+.notice-mini--memo.no-photo .notice-mini-open { border-left: 1px solid rgba(20, 20, 22, 0.08); padding-left: 16px; } */
+/* (2.41.3) no red edges on the corner card either */
+.notice-mini--memo .notice-mini-open { border-radius: 2px; }
+.notice-mini--memo.no-photo .notice-mini-open { border-left: 1px solid rgba(20, 20, 22, 0.08); padding-left: 18px; }
 .notice-mini--memo .notice-mini-title { font-weight: 900; }
 .notice-mini--memo .notice-mini-photo { border-radius: 0; }
 .notice-mini--memo .notice-mini-more { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11.5px; }
@@ -295,4 +302,38 @@ body:has(.design-switch) .notice-mini--drawer { bottom: auto; }
 @media (max-width: 760px) {
   .notice-card--drawer, .notice-card--drawer.is-wide, .notice-card--drawer.is-tall, .notice-card--drawer.is-square { width: 100%; border-left: 0; }
   body:has(.design-switch) .notice-mini--drawer { bottom: auto; }
+}
+
+/* =========================================================
+   Choices in WordPress (2.41.3): picture place, width, no label
+   ========================================================= */
+/* no small label: the heading keeps clear of the ✕ */
+.notice-card.no-label .notice-title { margin-top: 0; padding-right: 36px; }
+/* picture across the top, whatever its shape (a tall one is shown whole, centred) */
+.notice-card.has-photo.pic-top { grid-template-columns: minmax(0, 1fr); width: min(640px, 100%); }
+.notice-card.has-photo.pic-top .notice-photo img { width: auto; max-width: 100%; max-height: 42vh; object-fit: contain; }
+.notice-card.is-wide.pic-top .notice-photo img { width: 100%; object-fit: cover; }
+/* picture down the side, whatever its shape */
+.notice-card.has-photo.pic-side { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(880px, 100%); }
+.notice-card.has-photo.pic-side .notice-photo img { width: 100%; max-width: none; max-height: calc(100vh - 40px); object-fit: contain; }
+.notice-card.is-tall.pic-side { grid-template-columns: auto minmax(0, 1fr); }
+.notice-card.is-tall.pic-side .notice-photo img { width: auto; max-width: 340px; }
+/* a wide picture down the side fills its column (no grey bands), trimmed around the part to keep */
+.notice-card.is-wide.pic-side .notice-photo { position: relative; min-height: 320px; }
+.notice-card.is-wide.pic-side .notice-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: var(--focus, center); }
+/* width: compact or wide (standard is the size above) */
+.notice-card.size-compact { width: min(460px, 100%); }
+.notice-card.size-compact.is-wide, .notice-card.size-compact.pic-top { width: min(520px, 100%); }
+.notice-card.size-compact.is-tall, .notice-card.size-compact.is-square, .notice-card.size-compact.pic-side { width: min(740px, 100%); }
+.notice-card.size-wide { width: min(700px, 100%); }
+.notice-card.size-wide.is-wide, .notice-card.size-wide.pic-top { width: min(800px, 100%); }
+.notice-card.size-wide.is-tall, .notice-card.size-wide.is-square, .notice-card.size-wide.pic-side { width: min(1040px, 100%); }
+/* a picture placed on top keeps the narrower width, whatever its shape */
+.notice-card.has-photo.pic-top.size-compact { width: min(520px, 100%); }
+.notice-card.has-photo.pic-top.size-wide { width: min(800px, 100%); }
+@media (max-width: 760px) {
+  .notice-card.has-photo.pic-side, .notice-card.is-tall.pic-side { grid-template-columns: minmax(0, 1fr); }
+  .notice-card.has-photo.pic-side .notice-photo img, .notice-card.has-photo.pic-top .notice-photo img { width: auto; max-width: 100%; max-height: 32vh; object-fit: contain; }
+  .notice-card.is-wide.pic-side .notice-photo { min-height: 0; }
+  .notice-card.is-wide.pic-side .notice-photo img { position: static; width: 100%; height: auto; max-height: 32vh; object-fit: cover; }
 }
