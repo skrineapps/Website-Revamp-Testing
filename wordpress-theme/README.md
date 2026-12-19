@@ -1170,3 +1170,10 @@ be a **sub-point**: a small bullet under that matter on the profile, not a numbe
 
 On update, Claudia Cheah's six defamation actions (imported as separate matters) become sub-points of "Acted for the
 largest media company in Malaysia…", once, and only if those lines are still exactly as imported.
+
+## Sub-points under a qualification (2.40.21)
+
+The **Credentials** field (Qualifications, Directorships, Professional Affiliations) works the same way: **+ Sub-point**
+on an item adds a small bullet under it on the profile (hollow red dot), **→** / **←** indent and outdent, and × on an
+item also removes its sub-points. In plain text a sub-point is a line starting `-- ` right under its item. Existing
+profiles are not changed. (Items that mention a "panel" move to their own Panels box, which has no sub-points; any sub-points under them are left out.)

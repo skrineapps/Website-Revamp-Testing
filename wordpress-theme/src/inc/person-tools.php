@@ -51,7 +51,10 @@ function skrine_person_field_ui() {
 		),
 		'credentials'   => array(
 			'kind'     => 'sections',
-			'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best).',
+			// 'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best).',
+			'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best). "+ Sub-point" adds a bullet under an item (e.g. the details under a degree); → turns an item into a sub-point of the item above, ← turns it back.',
+			'subpoints' => true,   // 2.40.21: "-- text" sub-points under an item
+			'subPh'    => 'Sub-point, e.g. First Class Honours',
 			'add'      => 'Add group',
 			'addItem'  => 'Add item',
 			'headPh'   => 'Group, e.g. Qualifications',

@@ -408,6 +408,10 @@
 .pf-cred-title i { display: none; }
 .pf-cred li { position: relative; padding: 8px 0 8px 18px; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
 .pf-cred li::before { content: ""; position: absolute; left: 0; top: 17px; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+/* (2.40.21) sub-points under a qualification: smaller, hollow red dots */
+.pf-cred-subs { margin: 6px 0 0; }
+.pf-cred .pf-cred-subs li { padding: 4px 0 4px 16px; font-size: 14.5px; }
+.pf-cred .pf-cred-subs li::before { top: 12px; width: 5px; height: 5px; background: none; border: 1.5px solid var(--red); box-sizing: border-box; }
 
 /* publications & talks */
 .pf-talk-group + .pf-talk-group { margin-top: 32px; }

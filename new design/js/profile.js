@@ -303,8 +303,16 @@
     // into their own container under the write-up (css/profile.css .pf-panels)
     var panelItems = [];
     P.credentials = P.credentials.map(function (c) {
+      // var keep = c.items.filter(function (it) {
+      //   if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
+      //   return true;
+      // });
+      // (2.40.21) a sub-point ("-- text") stays with its item: it goes where the item goes
+      var moved = false;
       var keep = c.items.filter(function (it) {
-        if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
+        if (/^\s*--/.test(it)) return !moved;
+        moved = /\bpanel\b/i.test(it);
+        if (moved) { panelItems.push(it); return false; }
         return true;
       });
       return { heading: c.heading, items: keep };
@@ -574,7 +582,19 @@
       var h = el("h3", "pf-cred-title", c.heading);
       card.appendChild(h);
       var ul = el("ul");
-      c.items.forEach(function (it) { ul.appendChild(el("li", null, it)); });
+      // c.items.forEach(function (it) { ul.appendChild(el("li", null, it)); });
+      // (2.40.21) "-- text" is a sub-point of the item above it (WordPress: "+ Sub-point")
+      var lastLi = null;
+      c.items.forEach(function (it) {
+        var sm = /^\s*--\s*(.+)$/.exec(it);
+        if (sm && lastLi) {
+          var subs = lastLi.querySelector(".pf-cred-subs") || lastLi.appendChild(el("ul", "pf-cred-subs"));
+          subs.appendChild(el("li", null, sm[1]));
+          return;
+        }
+        lastLi = el("li", null, sm ? sm[1] : it);
+        ul.appendChild(lastLi);
+      });
       card.appendChild(ul);
       grid.appendChild(card);
     });

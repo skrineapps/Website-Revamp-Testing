@@ -187,7 +187,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.17' ); // profiles: headings inside Selected experience ("### Compliance"), with "+ Add heading" in wp-admin
 // define( 'SKRINE_VERSION', '2.40.18' ); // home announcement: pop-up once, then a corner card; pictures of any shape
 // define( 'SKRINE_VERSION', '2.40.19' ); // announcement: Memo / Red panel / Side drawer designs, second button, corner options, delay, every page
-define( 'SKRINE_VERSION', '2.40.20' ); // profiles: sub-points under a matter in Selected experience ("-- "), + Sub-point / → / ← in wp-admin
+define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
+// define( 'SKRINE_VERSION', '2.40.20' ); // profiles: sub-points under a matter in Selected experience ("-- "), + Sub-point / → / ← in wp-admin
 // define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
 // define( 'SKRINE_VERSION', '2.40.15' ); // Contact: the full office address at the top, and the directions button to the full address
 // define( 'SKRINE_VERSION', '2.40.14' ); // People: every practice area on the partner cards uses "&" (sectors too)

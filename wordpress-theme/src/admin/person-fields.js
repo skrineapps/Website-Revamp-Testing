@@ -25,7 +25,9 @@
 
   // sub (2.40.17, Experience): a "### Heading" line is a sub-heading inside the group, kept as the item "### Heading",
   // and blank lines don't start a new group (as skrine_experience() in inc/data.php reads it)
-  function parseSections(v, sub) {
+  // pts (2.40.21, Credentials): "-- text" sub-points only (no sub-headings); Experience gets them through sub
+  function parseSections(v, sub, pts) {
+    pts = pts || sub;
     var out = [], cur = null, blank = false;
     String(v || "").split(/\r\n|\r|\n/).forEach(function (line) {
       line = line.trim();
@@ -36,7 +38,7 @@
         return;
       }
       // (2.40.20) "-- text": a sub-point of the matter above it
-      if (sub && /^--/.test(line)) {
+      if (pts && /^--/.test(line)) {
         if (!cur) cur = { heading: "", items: [] };
         cur.items.push("-- " + line.replace(/^-+\s*/, ""));
         return;
@@ -54,12 +56,13 @@
     if (cur) out.push(cur);
     return out;
   }
-  function sectionsText(groups, sub) {
+  function sectionsText(groups, sub, pts) {
+    pts = pts || sub;
     return groups.map(function (g) {
       var h = one(g.heading);
       // var items = g.items.map(one).filter(Boolean).map(function (i) { return i.replace(/^#+\s*/, ""); });
-      var items = g.items.map(one).filter(function (i) { return i && !(sub && /^(#+|--)\s*$/.test(i)); }).map(function (i) {
-        if (sub && /^--/.test(i)) return "-- " + i.replace(/^-+\s*/, "");
+      var items = g.items.map(one).filter(function (i) { return i && !((sub && /^#+\s*$/.test(i)) || (pts && /^--\s*$/.test(i))); }).map(function (i) {
+        if (pts && /^--/.test(i)) return "-- " + i.replace(/^-+\s*/, "");
         return sub && /^#{3,}/.test(i) ? "### " + i.replace(/^#+\s*/, "") : i.replace(/^#+\s*/, "");
       });
       if (!h && !items.length) return "";
@@ -231,14 +234,14 @@
     var state, draw;
     function save() { $area.val(toText()).trigger("change"); }
     function toText() {
-      if (f.kind === "sections") return sectionsText(state, f.subheads);
+      if (f.kind === "sections") return sectionsText(state, f.subheads, f.subpoints);
       if (f.kind === "quotes") return quotesText(state);
       if (f.kind === "matters") return mattersText(state);
       if (f.kind === "ranks") return ranksText(state);
       return state.map(one).filter(Boolean).join("\n");
     }
     function read() {
-      if (f.kind === "sections") state = parseSections(area.value, f.subheads);
+      if (f.kind === "sections") state = parseSections(area.value, f.subheads, f.subpoints);
       else if (f.kind === "quotes") state = parseQuotes(area.value);
       else if (f.kind === "matters") state = parseMatters(area.value);
       else if (f.kind === "ranks") state = parseRanks(area.value);
@@ -348,6 +351,7 @@
     if (f.kind === "sections") {
       var headList = f.headList === "areas" ? "skp-areas-list" : "";
       if (f.headings) { headList = "skp-head-" + key; datalist(headList, [f.headings]); }
+      var SUBP = !!(f.subheads || f.subpoints);   // (2.40.21) sub-points: Experience and Credentials
       draw = function (focusGroup, focusItem) {
         ui.empty();
         state.forEach(function (g, gi) {
@@ -379,16 +383,16 @@
               return;
             }
             // (2.40.20) a sub-point row: indented under its matter, saved as "-- text"; Enter adds another sub-point
-            if (f.subheads && /^--/.test(one(v))) {
+            if (SUBP && /^--/.test(one(v))) {
               var sli = $('<li class="skp-item skp-subpoint"></li>').appendTo(ol);
-              var sb = box("Sub-point, e.g. Action brought by a Member of Parliament.", one(v).replace(/^-+\s*/, ""), true).appendTo(sli);
+              var sb = box(f.subPh || "Sub-point, e.g. Action brought by a Member of Parliament.", one(v).replace(/^-+\s*/, ""), true).appendTo(sli);
               sb.on("input", function () { g.items[i] = "-- " + sb.val(); save(); });
               sb.on("keydown", function (e) {
                 if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); g.items.splice(i + 1, 0, "-- "); draw(gi, i + 1); }
               });
               sli.append(moveTools(g.items, i, function (at) { save(); draw(gi, at); }, "sub-point"));
               // ← back to a matter of its own (the sub-points after it then sit under it)
-              btn("←", "button-link skp-icon", "Make this a matter of its own").on("click", function () { g.items[i] = one(g.items[i]).replace(/^-+\s*/, ""); save(); draw(gi, i); }).appendTo(sli);
+              btn("←", "button-link skp-icon", f.subpoints ? "Make this an item of its own" : "Make this a matter of its own").on("click", function () { g.items[i] = one(g.items[i]).replace(/^-+\s*/, ""); save(); draw(gi, i); }).appendTo(sli);
               btn("×", "skrine-chip-remove", "Remove sub-point").on("click", function () { g.items.splice(i, 1); save(); draw(); }).appendTo(sli);
               return;
             }
@@ -400,15 +404,15 @@
             });
             li.append(moveTools(g.items, i, function (at) { save(); draw(gi, at); }, "item"));
             // (2.40.20) → makes this matter a sub-point of the matter above (for lists typed as separate matters)
-            if (f.subheads) {
+            if (SUBP) {
               var up = i - 1;
               while (up >= 0 && /^--/.test(one(g.items[up]))) up--;
               if (up >= 0 && !/^#{3,}/.test(one(g.items[up]))) {
-                btn("→", "button-link skp-icon", "Make this a sub-point of the matter above").on("click", function () { g.items[i] = "-- " + one(g.items[i]); save(); draw(gi, i); }).appendTo(li);
+                btn("→", "button-link skp-icon", f.subpoints ? "Make this a sub-point of the item above" : "Make this a sub-point of the matter above").on("click", function () { g.items[i] = "-- " + one(g.items[i]); save(); draw(gi, i); }).appendTo(li);
               }
             }
             // (2.40.20) "+ Sub-point": a bullet under this matter, after any it already has
-            if (f.subheads) btn("+ Sub-point", "button-link skp-add-point", "Add a sub-point under this matter").on("click", function () {
+            if (SUBP) btn("+ Sub-point", "button-link skp-add-point", f.subpoints ? "Add a sub-point under this item" : "Add a sub-point under this matter").on("click", function () {
               var at = i + 1;
               while (at < g.items.length && /^--/.test(one(g.items[at]))) at++;
               g.items.splice(at, 0, "-- ");
@@ -418,7 +422,7 @@
             // removing a matter also removes its sub-points (otherwise they would slip under the matter above)
             btn("×", "skrine-chip-remove", "Remove").on("click", function () {
               var k = 1;
-              if (f.subheads) while (i + k < g.items.length && /^--/.test(one(g.items[i + k]))) k++;
+              if (SUBP) while (i + k < g.items.length && /^--/.test(one(g.items[i + k]))) k++;
               g.items.splice(i, k); save(); draw();
             }).appendTo(li);
           });
