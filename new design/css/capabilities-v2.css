@@ -1152,6 +1152,10 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 @media (max-width: 760px) {
   .pa-qband-photo { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%); }
 }
+/* (2.41.1) the rules above are no longer used: a sector with testimonials shows its whole photo at the top, a little
+   shorter than the other sectors', and the quotes band follows underneath (js/capabilities-v2.js) */
+.pa-hero--short { height: clamp(200px, 22vw, 300px); }
+.pa-hero--short + .pa-qband { margin-top: clamp(20px, 2.4vw, 32px); }
 /* (2.27.0) no red dot before the result */
 .cv2-rk-result::before { content: none; }
 /* (2.34.0) Our Work rows slide open and closed (js/capabilities-v2.js slideRow): no fade-up jump

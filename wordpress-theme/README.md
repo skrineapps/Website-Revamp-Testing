@@ -576,6 +576,10 @@ Property onwards and of the sectors work the same way as items (1) to (13):
 Tax and Restructuring already matched. Only these boxes change (no pages are made or removed); **Put back the third
 batch** restores them. Code: `src/inc/partner-writeups-3.php`; data: `src/seed/partner-writeups-3.json`.
 
+## Sectors with quotes: the whole photo on top (2.41.1)
+
+A sector with quotes in its **Accolades** box (today Maritime and Shipping, and Consumer Products) used to show one banner: the quote in front of a faded copy of the sector's photo. Now it looks like the other sectors: the **Header image** whole at the top (a little shorter, so the Overview is not pushed far down), and the quotes in their own band underneath. Sectors without quotes are unchanged. Adding or removing quotes in Accolades switches a sector between the two by itself.
+
 ## New pictures for the sectors and the Legal Updates people see first (2.41.0)
 
 **Legal Updates → New pictures** puts pictures from "Purchased Images" in the places visitors see straight away, without going deep into the site:

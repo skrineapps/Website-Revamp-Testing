@@ -188,7 +188,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.18' ); // home announcement: pop-up once, then a corner card; pictures of any shape
 // define( 'SKRINE_VERSION', '2.40.19' ); // announcement: Memo / Red panel / Side drawer designs, second button, corner options, delay, every page
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
-define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
+// define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
+define( 'SKRINE_VERSION', '2.41.1' ); // sectors with quotes: the whole photo on top (a little shorter), the quotes band underneath (no faded photo behind the quote)
 // define( 'SKRINE_VERSION', '2.40.20' ); // profiles: sub-points under a matter in Selected experience ("-- "), + Sub-point / → / ← in wp-admin
 // define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
 // define( 'SKRINE_VERSION', '2.40.15' ); // Contact: the full office address at the top, and the directions button to the full address

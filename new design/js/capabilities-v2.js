@@ -2181,19 +2181,29 @@
         : (window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices[S.slug]) || [];
       // if (SQ.length) sdetail.appendChild(quoteBand(SQ));
       // with quotes: one panel, the photo a faded backdrop behind the quote (no separate photo block)
+      // if (SQ.length) {
+      //   var SB = quoteBand(SQ);
+      //   SB.classList.add("pa-qband--photo");
+      //   var sph = el("div", "pa-qband-photo");
+      //   sph.setAttribute("aria-hidden", "true");
+      //   var spi = el("img");
+      //   spi.src = imgSrc(S.img);
+      //   spi.alt = "";
+      //   sph.appendChild(spi);
+      //   SB.insertBefore(sph, SB.firstChild);
+      //   sdetail.appendChild(SB);
+      // } else {
+      //   sdetail.appendChild(bannerFor(S.img));
+      // }
+      // (2.41.1) every sector shows its whole photo at the top, as the sectors without quotes do; with quotes, the photo
+      // is a little shorter and the quotes follow in their own band (easier to read, the photo not faded)
+      var SBN = bannerFor(S.img);
       if (SQ.length) {
-        var SB = quoteBand(SQ);
-        SB.classList.add("pa-qband--photo");
-        var sph = el("div", "pa-qband-photo");
-        sph.setAttribute("aria-hidden", "true");
-        var spi = el("img");
-        spi.src = imgSrc(S.img);
-        spi.alt = "";
-        sph.appendChild(spi);
-        SB.insertBefore(sph, SB.firstChild);
-        sdetail.appendChild(SB);
+        SBN.classList.add("pa-hero--short");
+        sdetail.appendChild(SBN);
+        sdetail.appendChild(quoteBand(SQ));
       } else {
-        sdetail.appendChild(bannerFor(S.img));
+        sdetail.appendChild(SBN);
       }
       // a sector with a disputes side (its own disputes write-up, or only separate disputes
       // lawyers: "disputesContacts"): the practice area template, overview full width, Our Work
