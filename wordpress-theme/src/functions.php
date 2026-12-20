@@ -190,7 +190,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
-define( 'SKRINE_VERSION', '2.41.12' ); // Legal Updates at /insights/legal-updates (301 from /insights/alerts); every disputes page in the Practice area(s) list
+define( 'SKRINE_VERSION', '2.41.13' ); // Practice area(s) list: disputes pages read "… Disputes", not "Disputes: …"
+// define( 'SKRINE_VERSION', '2.41.12' ); // Legal Updates at /insights/legal-updates (301 from /insights/alerts); every disputes page in the Practice area(s) list
 // define( 'SKRINE_VERSION', '2.41.11' ); // News & Events on phones: categories and search first, every story a full card; Related profiles: the role ("Partner") back, no division
 // define( 'SKRINE_VERSION', '2.41.10' ); // Sectors page on phones: photo cards (dimmed, white names); Related profiles: name only, no "Partner · Corporate" line
 // define( 'SKRINE_VERSION', '2.41.9' ); // home page on phones: no straight edges in the soft background; the two smaller publications as text rows

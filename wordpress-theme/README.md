@@ -1246,3 +1246,5 @@ Related profiles show the role again ("Partner"), without the division: "Partner
 
 - The Legal Updates page is at /insights/legal-updates and each update at /insights/legal-updates/<update>. The earlier /insights/alerts addresses 301 to the new ones (with their ?query); the old site's /insights/alerts/<month>/<alert> addresses still find the update.
 - A Legal Update's (and a deal's) "Practice area(s)" list now offers every disputes page: also the Dispute Resolution sub-pages that are not an entry of their own (e.g. Civil Disputes, Commercial Disputes) and the sectors' disputes pages (e.g. Aviation Disputes), under "Disputes pages".
+
+(2.41.13: in that list a disputes page reads "Civil Disputes", not "Disputes: Civil Disputes"; a page whose name has no "Disputes" gets it added, e.g. "Constitutional and Administrative Law Disputes".)

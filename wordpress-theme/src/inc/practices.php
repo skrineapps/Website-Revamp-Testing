@@ -629,9 +629,16 @@ function skrine_area_refs() {
 /* the choices on an alert, grouped by what they are */
 function skrine_area_choices() {
 	$out = array();
-	$tag = array( 'area' => '', 'disputes' => 'Disputes: ', 'sector' => 'Sector: ' );
+	// $tag = array( 'area' => '', 'disputes' => 'Disputes: ', 'sector' => 'Sector: ' );
+	// 2.41.13: a disputes page reads "… Disputes" (e.g. "Civil Disputes"), not "Disputes: …"
+	$tag = array( 'area' => '', 'disputes' => '', 'sector' => 'Sector: ' );
 	foreach ( skrine_area_refs() as $k => $r ) {
-		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
+		// $out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
+		$name = $r[0];
+		if ( 0 === strpos( $k, 'disputes:' ) && ! preg_match( '/\bdisputes?\b/i', $name ) ) {
+			$name .= ' Disputes';
+		}
+		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $name;
 	}
 	return $out;
 }
