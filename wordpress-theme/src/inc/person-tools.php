@@ -244,6 +244,7 @@ function skrine_person_preview_data() {
 		// 'experience'   => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( $get( 'experience' ) ) ),
 		'experience'   => skrine_experience( $get( 'experience' ) ),   // 2.40.17: ### sub-headings
 		'credentials'  => skrine_sections( $get( 'credentials' ) ),
+		'panels'       => skrine_person_panels( $get( 'panels' ), $get( 'panels_on' ) ),   // 2.41.21
 		'talks'        => skrine_sections( $get( 'talks' ) ),
 		'rankings'     => skrine_lines( $get( 'rankings' ) ),
 		'quotes'       => skrine_quotes( $get( 'quotes' ) ),

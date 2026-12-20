@@ -174,6 +174,14 @@ function skrine_fields( $type ) {
 			// 'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line.', null, $profile ),
 			'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line. To group matters under a heading inside a practice area, put "### " and the heading on its own line above them (e.g. "### Compliance"); add, rename or remove these headings at any time. For a sub-point under a matter, start its line with "-- " right under that matter.', null, $profile ),
 			'credentials'  => array( 'Credentials', 'sections', 'e.g. "## Qualifications" then one per line, "## Professional Affiliations" then one per line. For a sub-point under an item, start its line with "-- " right under that item.', null, $profile ),
+			// 2.41.21: "Panel memberships" under the write-up, its own list (it used to be picked out of the Credentials lines that mention a "panel")
+			'panels_on'    => array( 'Panel memberships', 'checkbox', 'Show "Panel memberships" on this profile (under the write-up)', null, $profile ),
+			'panels'       => array( 'Panel memberships: list', 'rows', 'One row per panel. Rows with the same "Kind of panel" are grouped together, in this order. Press "Add" for a new one; open a row to change it.', array(
+				'org'  => array( 'Institution', 'text', null, 'The full name, e.g. Asian International Arbitration Centre.' ),
+				'role' => array( 'Kind of panel', 'text', null, 'e.g. Panel Arbitrator, Panel Adjudicator, Panel Mediator, Panel Member.' ),
+				'abbr' => array( 'Short form (optional)', 'text', null, 'Shown in red on the right, e.g. AIAC.' ),
+				'note' => array( 'Note (optional)', 'text', null, 'A small line under the name, e.g. 1990–1996 or Current.' ),
+			), $profile ),
 			'talks'        => array( 'Publications and talks', 'sections', 'Optional headings with "## ", then one item per line.', null, $profile ),
 			// 2.40.6: switch the Publications section off for one profile
 			'pubs_hide'    => array( 'Publications & Talks: hide', 'checkbox', 'Leave the Publications & Talks section off this profile (the list above is kept, just not shown).', null, $profile ),

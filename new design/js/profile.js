@@ -302,40 +302,55 @@
     // the whole bio: the first paragraph large (pf-lede), the rest in body text
     P.overview.forEach(function (t, i) { ov.appendChild(el("p", i === 0 ? "pf-lede" : null, t)); });
 
-    // panel memberships (arbitration centres, disciplinary boards…) move out of Credentials
-    // into their own container under the write-up (css/profile.css .pf-panels)
-    var panelItems = [];
-    P.credentials = P.credentials.map(function (c) {
-      // var keep = c.items.filter(function (it) {
-      //   if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
-      //   return true;
-      // });
-      // (2.40.21) a sub-point ("-- text") stays with its item: it goes where the item goes
-      var moved = false;
-      var keep = c.items.filter(function (it) {
-        if (/^\s*--/.test(it)) return !moved;
-        moved = /\bpanel\b/i.test(it);
-        if (moved) { panelItems.push(it); return false; }
-        return true;
-      });
-      return { heading: c.heading, items: keep };
-    }).filter(function (c) { return c.items.length; });
-    if (panelItems.length) {
-      // an editorial list: grouped by role, institution in the display serif, short form as a quiet tag
+    /* 2.41.21: panel memberships come from the person's own "Panel memberships" list in WordPress
+       (P.panels: [{ role, org, abbr, note }], empty when switched off); the mock-up has no such list,
+       so there the Credentials lines that mention a "panel" are moved out, as before (js/profile-helpers.js) */
+    // // panel memberships (arbitration centres, disciplinary boards…) move out of Credentials
+    // // into their own container under the write-up (css/profile.css .pf-panels)
+    // var panelItems = [];
+    // P.credentials = P.credentials.map(function (c) {
+    //   // var keep = c.items.filter(function (it) {
+    //   //   if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
+    //   //   return true;
+    //   // });
+    //   // (2.40.21) a sub-point ("-- text") stays with its item: it goes where the item goes
+    //   var moved = false;
+    //   var keep = c.items.filter(function (it) {
+    //     if (/^\s*--/.test(it)) return !moved;
+    //     moved = /\bpanel\b/i.test(it);
+    //     if (moved) { panelItems.push(it); return false; }
+    //     return true;
+    //   });
+    //   return { heading: c.heading, items: keep };
+    // }).filter(function (c) { return c.items.length; });
+    // if (panelItems.length) {
+    //   // an editorial list: grouped by role, institution in the display serif, short form as a quiet tag
+    //   var groups = [], byRole = {};
+    //   panelItems.forEach(function (it) {
+    //     var txt = it.replace(/\.\s*$/, "");
+    //     // "Panel Arbitrator, AIAC" / "Panel Member of SIAC" / "Panel Member AIAC" → role + institution
+    //     var m = txt.match(/^(Panel\s+[A-Z][a-z]+)(?:\s*,\s*|\s+of\s+|\s+)(.+)$/);
+    //     var role = m ? m[1].replace(/\b(\w)(\w*)$/, function (w, a, b) { return a.toUpperCase() + b; }) : "Panel Member";
+    //     var org = m ? m[2] : txt, abbr = "";
+    //     if (PANEL_ORGS[org]) { abbr = org; org = PANEL_ORGS[org]; }   // short form only: give the full name
+    //     else {
+    //       var ab = org.match(/^(.+?)\s*\(([A-Z]{2,})\)\s*$/);
+    //       if (ab) { org = ab[1]; abbr = ab[2]; }
+    //     }
+    //     if (!byRole[role]) { byRole[role] = []; groups.push(role); }
+    //     byRole[role].push({ org: org, abbr: abbr });
+    //   });
+    var panelRows;
+    if (Array.isArray(P.panels)) panelRows = P.panels.filter(function (x) { return x && (x.org || x.abbr); });
+    else if (SP && SP.splitPanels) { var sp = SP.splitPanels(P.credentials); P.credentials = sp.credentials; panelRows = sp.panels; }
+    else panelRows = [];
+    if (panelRows.length) {
       var groups = [], byRole = {};
-      panelItems.forEach(function (it) {
-        var txt = it.replace(/\.\s*$/, "");
-        // "Panel Arbitrator, AIAC" / "Panel Member of SIAC" / "Panel Member AIAC" → role + institution
-        var m = txt.match(/^(Panel\s+[A-Z][a-z]+)(?:\s*,\s*|\s+of\s+|\s+)(.+)$/);
-        var role = m ? m[1].replace(/\b(\w)(\w*)$/, function (w, a, b) { return a.toUpperCase() + b; }) : "Panel Member";
-        var org = m ? m[2] : txt, abbr = "";
-        if (PANEL_ORGS[org]) { abbr = org; org = PANEL_ORGS[org]; }   // short form only: give the full name
-        else {
-          var ab = org.match(/^(.+?)\s*\(([A-Z]{2,})\)\s*$/);
-          if (ab) { org = ab[1]; abbr = ab[2]; }
-        }
+      panelRows.forEach(function (x) {
+        var role = x.role || "Panel Member";
         if (!byRole[role]) { byRole[role] = []; groups.push(role); }
-        byRole[role].push({ org: org, abbr: abbr });
+        var org = x.org || (SP && SP.PANEL_ORGS[x.abbr]) || x.abbr;   // only a short form typed: its full name when known
+        byRole[role].push({ org: org, abbr: org !== x.abbr ? x.abbr || "" : "", note: x.note || "" });
       });
       var pb = el("div", "pf-panels");
       pb.appendChild(el("p", "pf-panels-eyebrow", "Panel memberships"));
@@ -347,7 +362,10 @@
         var ul = el("ul", "pf-pg-list");
         byRole[role].forEach(function (x) {
           var li = el("li");
-          li.appendChild(el("span", "pf-pg-name", x.org));
+          // li.appendChild(el("span", "pf-pg-name", x.org));
+          var nm = el("span", "pf-pg-name", x.org);
+          if (x.note) nm.appendChild(el("span", "pf-pg-note", x.note));   // 2.41.21, e.g. "1990–1996"
+          li.appendChild(nm);
           if (x.abbr) li.appendChild(el("abbr", "pf-pg-abbr", x.abbr));
           ul.appendChild(li);
         });

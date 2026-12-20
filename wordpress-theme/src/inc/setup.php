@@ -336,6 +336,27 @@ add_action( 'admin_init', function () {
 			}
 			$done['legal-updates-words-24118'] = 1;
 		}
+		// 2.41.21: panel memberships get their own list on each person ("Panel memberships"). Once, for a person
+		// whose list is still empty: the Credentials lines that mention a "panel" move into it (switch on), the
+		// same lines the profile used to pick out; the Credentials as they were are kept in _sk_credentials_pre_panels
+		if ( empty( $done['panels-24121'] ) ) {
+			$ppl = get_posts( array( 'post_type' => 'skrine_person', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );
+			foreach ( $ppl as $pid ) {
+				if ( '' !== trim( (string) get_post_meta( $pid, '_sk_panels', true ) ) && '[]' !== trim( (string) get_post_meta( $pid, '_sk_panels', true ) ) ) {
+					continue;
+				}
+				$cv = (string) get_post_meta( $pid, '_sk_credentials', true );
+				$sp = skrine_panels_split( $cv );
+				if ( ! $sp['panels'] ) {
+					continue;
+				}
+				update_post_meta( $pid, '_sk_credentials_pre_panels', wp_slash( $cv ) );
+				update_post_meta( $pid, '_sk_credentials', wp_slash( $sp['credentials'] ) );
+				update_post_meta( $pid, '_sk_panels', wp_slash( wp_json_encode( $sp['panels'] ) ) );
+				update_post_meta( $pid, '_sk_panels_on', '1' );
+			}
+			$done['panels-24121'] = 1;
+		}
 		// 2.41.5: the India Desk's "Legal & regulatory alerts" heading is "Legal Updates", once, only if still the old wording
 		if ( empty( $done['india-legal-updates-2415'] ) ) {
 			if ( 'Legal & regulatory alerts' === trim( (string) get_theme_mod( 'skrine_india_alerts_title', '' ) ) ) {

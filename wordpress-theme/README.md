@@ -1272,3 +1272,12 @@ A practice area or disputes page lists a Legal Update only when the update is ta
 ## Profiles: panel headings singular (2.41.20)
 
 In a profile's "Panel memberships" block (the Credentials lines that mention a panel), each heading now shows the role exactly as typed: "Panel Arbitrator", never "Panel Arbitrators", even when the person sits on two or more panels (js/profile.js). To change a heading, change the start of the Credentials lines in wp-admin, e.g. "Panel Member of …" to "Panel Arbitrator, …".
+
+## Profiles: Panel memberships (2.41.21)
+People → (a partner or consultant) → **Panel memberships**: tick it to show "Panel memberships" under the write-up, then
+add a row per panel: Institution, Kind of panel (e.g. Panel Arbitrator), an optional Short form (shown in red, e.g. AIAC)
+and an optional Note (a small line under the name, e.g. 1990–1996). Rows with the same kind of panel are grouped, in the
+list's order. Untick it to hide the section; the rows are kept. Credentials lines are no longer picked out because they
+mention a "panel". On update, once, each person whose list is still empty gets the panel lines from their Credentials
+moved into it (switch on); their Credentials as they were are kept in `_sk_credentials_pre_panels`. The mock-up keeps
+picking the lines out of Credentials (js/profile-helpers.js `splitPanels`, the same rules as `skrine_panels_split`).

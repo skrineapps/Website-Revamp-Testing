@@ -190,7 +190,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
-define( 'SKRINE_VERSION', '2.41.20' ); // profiles: panel headings stay singular as typed ("Panel Arbitrator", not "Panel Arbitrators")
+// define( 'SKRINE_VERSION', '2.41.20' ); // profiles: panel headings stay singular as typed ("Panel Arbitrator", not "Panel Arbitrators")
+define( 'SKRINE_VERSION', '2.41.21' ); // profiles: "Panel memberships" is its own switch and list on each person in wp-admin
 // define( 'SKRINE_VERSION', '2.41.19' ); // practice / disputes pages list Legal Updates only by their tags; Dispute Resolution sub-pages show theirs
 // define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
 // define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag

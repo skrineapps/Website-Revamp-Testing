@@ -242,6 +242,123 @@ function skrine_alert_docs( $id ) {
 }
 
 /* the same, from the field's saved JSON (also the unsaved field, for the live preview: inc/alert-tools.php) */
+/* 2.41.21: a person's "Panel memberships" list (JSON rows from wp-admin): [{ role, org, abbr, note }],
+   empty when its switch is off or no row has an institution */
+function skrine_person_panels( $json, $on ) {
+	if ( ! $on ) {
+		return array();
+	}
+	$rows = json_decode( (string) $json, true );
+	$out  = array();
+	foreach ( is_array( $rows ) ? $rows : array() as $r ) {
+		$x = array();
+		foreach ( array( 'role', 'org', 'abbr', 'note' ) as $k ) {
+			$x[ $k ] = isset( $r[ $k ] ) ? trim( (string) $r[ $k ] ) : '';
+		}
+		if ( '' !== $x['org'] || '' !== $x['abbr'] ) {
+			$out[] = $x;
+		}
+	}
+	return $out;
+}
+
+/* 2.41.21: the same rules as SkrineProfile.parsePanel / splitPanels (new design/js/profile-helpers.js):
+   a Credentials line that mentions a "panel" → { role, org, abbr, note } */
+function skrine_panel_parse( $item ) {
+	$orgs = array(
+		'AIAC'   => 'Asian International Arbitration Centre',
+		'SIAC'   => 'Singapore International Arbitration Centre',
+		'HKIAC'  => 'Hong Kong International Arbitration Centre',
+		'ICC'    => 'International Chamber of Commerce',
+		'ICSID'  => 'International Centre for Settlement of Investment Disputes',
+		'THAC'   => 'Thailand Arbitration Center',
+		'SIDREC' => 'Securities Industry Dispute Resolution Center',
+		'KCAB'   => 'Korean Commercial Arbitration Board',
+		'LCIA'   => 'London Court of International Arbitration',
+	);
+	$txt  = preg_replace( '/\.\s*$/', '', trim( (string) $item ) );
+	$note = '';
+	$abbr = '';
+	if ( preg_match( '/^(.+?)\s*\(([^()]*(?:\d|[a-z])[^()]*)\)\s*$/', $txt, $m ) ) {
+		$txt  = $m[1];
+		$note = $m[2];
+	}
+	if ( preg_match( '/^(Panel\s+[A-Z][a-z]+)(?:\s*,\s*|\s+of\s+|\s+)(.+)$/', $txt, $m ) ) {
+		$role = $m[1];
+		$org  = $m[2];
+	} elseif ( preg_match( '/^[^,]+,\s*([^,]*\bPanel\b[^,]*),\s*(.+)$/i', $txt, $m ) ) {
+		$role = $m[1];
+		$org  = $m[2];
+	} else {
+		$role = 'Panel Member';
+		$org  = $txt;
+	}
+	$role = ucfirst( $role );
+	if ( isset( $orgs[ $org ] ) ) {
+		$abbr = $org;
+		$org  = $orgs[ $org ];
+	} elseif ( preg_match( '/^(.+?)\s*\(([A-Z]{2,})\)\s*$/', $org, $m ) ) {
+		$org  = $m[1];
+		$abbr = $m[2];
+	}
+	return array( 'org' => $org, 'role' => $role, 'abbr' => $abbr, 'note' => $note );
+}
+
+/* the Credentials text without its panel lines (a "-- " sub-point goes with its item; a group left empty goes),
+   and the panels from those lines, without repeats */
+function skrine_panels_split( $text ) {
+	$lines  = preg_split( '/\r\n|\r|\n/', (string) $text );
+	$keep   = array();
+	$panels = array();
+	$seen   = array();
+	$moved  = false;
+	foreach ( $lines as $l ) {
+		$t = trim( $l );
+		if ( '' === $t || 0 === strpos( $t, '#' ) ) {
+			$moved  = false;
+			$keep[] = $l;
+			continue;
+		}
+		if ( 0 === strpos( $t, '--' ) ) {
+			if ( ! $moved ) {
+				$keep[] = $l;
+			}
+			continue;
+		}
+		$moved = (bool) preg_match( '/\bpanel\b/i', $t );
+		if ( $moved ) {
+			$p = skrine_panel_parse( $t );
+			$k = implode( '|', $p );
+			if ( empty( $seen[ $k ] ) ) {
+				$seen[ $k ] = 1;
+				$panels[]   = $p;
+			}
+			continue;
+		}
+		$keep[] = $l;
+	}
+	// drop a "## Group" with nothing left under it
+	$out = array();
+	$n   = count( $keep );
+	for ( $i = 0; $i < $n; $i++ ) {
+		if ( preg_match( '/^\s*##\s/', $keep[ $i ] ) ) {
+			$has = false;
+			for ( $j = $i + 1; $j < $n && ! preg_match( '/^\s*##\s/', $keep[ $j ] ); $j++ ) {
+				if ( '' !== trim( $keep[ $j ] ) ) {
+					$has = true;
+					break;
+				}
+			}
+			if ( ! $has ) {
+				continue;
+			}
+		}
+		$out[] = $keep[ $i ];
+	}
+	$credentials = trim( preg_replace( "/\n{3,}/", "\n\n", implode( "\n", $out ) ) );
+	return array( 'credentials' => $credentials, 'panels' => $panels );
+}
+
 function skrine_docs_list( $json ) {
 	$rows = json_decode( (string) $json, true );
 	$out  = array();
@@ -588,6 +705,7 @@ function skrine_build_set( $set ) {
 					// 'experience'  => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( skrine_meta( $p->ID, 'experience' ) ) ),
 					'experience'  => skrine_experience( skrine_meta( $p->ID, 'experience' ) ),   // 2.40.17: ### sub-headings
 					'credentials' => skrine_sections( skrine_meta( $p->ID, 'credentials' ) ),
+					'panels'      => skrine_person_panels( skrine_meta( $p->ID, 'panels' ), skrine_meta( $p->ID, 'panels_on' ) ),   // 2.41.21
 					'talks'       => skrine_sections( skrine_meta( $p->ID, 'talks' ) ),
 					'rankings'    => skrine_lines( skrine_meta( $p->ID, 'rankings' ) ),
 					'quotes'      => skrine_quotes( skrine_meta( $p->ID, 'quotes' ) ),

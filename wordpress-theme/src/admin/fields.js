@@ -187,8 +187,11 @@
     $(".skrine-fields tr[data-roles]").each(function () {
       $(this).toggle(!role || this.getAttribute("data-roles").split(" ").indexOf(role) > -1);
     });
+    // 2.41.21: the "Panel memberships" list shows only while its switch is ticked
+    var pon = document.getElementById("skrine_f_panels_on"), plist = document.getElementById("skrine_f_panels");
+    if (pon && plist && $(pon).closest("tr").is(":visible")) $(plist).closest("tr").toggle(pon.checked);
   }
-  $(document).on("change", "#skrine_f_group", syncRoles);
+  $(document).on("change", "#skrine_f_group, #skrine_f_panels_on", syncRoles);
   $(syncRoles);
 
   $(document).on("click", ".skrine-clear-gallery", function (e) {
