@@ -60,8 +60,7 @@
     "area:dispute-resolution"
    ],
    "tags": [
-    "disputes:commercial-disputes",
-    "area:dispute-resolution"
+    "disputes:commercial-disputes"
    ],
    "why": "CoA contract claim on SSA profit guarantee"
   },
@@ -433,8 +432,8 @@
     "area:dispute-resolution"
    ],
    "tags": [
-    "area:construction-and-engineering-disputes",
     "disputes:restructuring-and-insolvency-disputes",
+    "area:construction-and-engineering-disputes",
     "area:restructuring-and-insolvency"
    ],
    "why": "CIPAA adjudication decision and winding-up set-off"
@@ -1044,8 +1043,7 @@
    ],
    "tags": [
     "disputes:professional-liability-and-indemnity",
-    "disputes:banking-and-finance-disputes",
-    "area:dispute-resolution"
+    "disputes:banking-and-finance-disputes"
    ],
    "why": "Law firm partner liability for client funds"
   },
@@ -1102,8 +1100,7 @@
    "from": [],
    "tags": [
     "disputes:constitutional-and-administrative-law",
-    "area:international-trade",
-    "area:dispute-resolution"
+    "area:international-trade"
    ],
    "why": "Judicial review of anti-dumping duties (Chinese)"
   },
@@ -1116,8 +1113,7 @@
    ],
    "tags": [
     "disputes:constitutional-and-administrative-law",
-    "area:international-trade",
-    "area:dispute-resolution"
+    "area:international-trade"
    ],
    "why": "Judicial review of anti-dumping duties"
   },
@@ -1142,7 +1138,6 @@
    ],
    "tags": [
     "disputes:civil-disputes",
-    "area:dispute-resolution",
     "disputes:restructuring-and-insolvency-disputes"
    ],
    "why": "Foreign judgment enforcement and bankruptcy"
@@ -1191,8 +1186,7 @@
    ],
    "tags": [
     "disputes:civil-disputes",
-    "disputes:constitutional-and-administrative-law",
-    "area:dispute-resolution"
+    "disputes:constitutional-and-administrative-law"
    ],
    "why": "Local authority tort liability, leave refused"
   },
@@ -1565,8 +1559,7 @@
     "area:dispute-resolution"
    ],
    "tags": [
-    "disputes:civil-disputes",
-    "area:dispute-resolution"
+    "disputes:civil-disputes"
    ],
    "why": "Appeal bar under CJA for Order 14A applications"
   },
@@ -1648,8 +1641,7 @@
     "area:dispute-resolution"
    ],
    "tags": [
-    "disputes:professional-liability-and-indemnity",
-    "area:dispute-resolution"
+    "disputes:professional-liability-and-indemnity"
    ],
    "why": "Solicitors' negligence liability to third parties"
   },
@@ -1733,8 +1725,7 @@
    "tags": [
     "disputes:constitutional-and-administrative-law",
     "disputes:real-estate-disputes",
-    "area:real-estate",
-    "area:dispute-resolution"
+    "area:real-estate"
    ],
    "why": "Court limits Commissioner of Buildings' powers over strata body"
   },
@@ -1807,7 +1798,6 @@
    ],
    "tags": [
     "disputes:corporate-and-shareholder-disputes",
-    "area:dispute-resolution",
     "area:corporate-and-commercial"
    ],
    "why": "Federal Court on minority oppression claims"
@@ -1832,9 +1822,9 @@
     "area:corporate-and-commercial"
    ],
    "tags": [
+    "disputes:corporate-and-shareholder-disputes",
     "disputes:commercial-disputes",
-    "area:corporate-and-commercial",
-    "area:dispute-resolution"
+    "area:corporate-and-commercial"
    ],
    "why": "Court of Appeal on piercing corporate veil in rent claim"
   },
@@ -1997,8 +1987,7 @@
    "from": [],
    "tags": [
     "disputes:commercial-disputes",
-    "disputes:real-estate-disputes",
-    "area:dispute-resolution"
+    "disputes:real-estate-disputes"
    ],
    "why": "Unsigned land sale contract held binding"
   },
@@ -2047,8 +2036,7 @@
    ],
    "tags": [
     "disputes:corporate-and-shareholder-disputes",
-    "area:corporate-and-commercial",
-    "area:dispute-resolution"
+    "area:corporate-and-commercial"
    ],
    "why": "Federal Court leave on preference share redemption"
   },
@@ -2109,7 +2097,7 @@
    ],
    "tags": [
     "disputes:civil-disputes",
-    "area:dispute-resolution",
+    "disputes:commercial-disputes",
     "area:fraud-and-asset-recovery"
    ],
    "why": "Tort of conspiracy legal framework"
@@ -2162,7 +2150,6 @@
    ],
    "tags": [
     "disputes:commercial-disputes",
-    "area:dispute-resolution",
     "disputes:professional-liability-and-indemnity"
    ],
    "why": "Damages for loss of chance in commercial and negligence claims"
@@ -2187,7 +2174,6 @@
    ],
    "tags": [
     "disputes:constitutional-and-administrative-law",
-    "area:dispute-resolution",
     "area:international-trade"
    ],
    "why": "Constitutional ruling on tariffs"
@@ -2233,7 +2219,6 @@
    "from": [],
    "tags": [
     "disputes:constitutional-and-administrative-law",
-    "area:dispute-resolution",
     "area:technology-media-and-telecommunications-tmt"
    ],
    "why": "Federal Court constitutional ruling on CMA s233"
@@ -2307,8 +2292,7 @@
    "date": "2026-02-27",
    "from": [],
    "tags": [
-    "disputes:constitutional-and-administrative-law",
-    "area:dispute-resolution"
+    "disputes:constitutional-and-administrative-law"
    ],
    "why": "Public international law commentary; no close fit"
   },
@@ -2592,9 +2576,8 @@
     "area:dispute-resolution"
    ],
    "tags": [
-    "area:construction-and-engineering-disputes",
     "disputes:commercial-disputes",
-    "area:dispute-resolution",
+    "area:construction-and-engineering-disputes",
     "disputes:oil-gas-and-energy-disputes"
    ],
    "why": "Performance bond injunction on refinery EPCC contract"
@@ -2645,7 +2628,6 @@
    ],
    "tags": [
     "disputes:corporate-and-shareholder-disputes",
-    "area:dispute-resolution",
     "disputes:restructuring-and-insolvency-disputes",
     "area:fraud-and-asset-recovery"
    ],
@@ -2720,7 +2702,6 @@
    ],
    "tags": [
     "disputes:civil-disputes",
-    "area:dispute-resolution",
     "disputes:constitutional-and-administrative-law"
    ],
    "why": "Negligence claim against local authority"
