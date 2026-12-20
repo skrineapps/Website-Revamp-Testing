@@ -1264,3 +1264,7 @@ Skrine → Legal Update tags lists suggested Practice area(s) for all 226 Legal 
 ## "Alerts" → "Legal Updates" (2.41.18)
 
 The site says Legal Update(s) wherever it said Alert(s): breadcrumbs, buttons, search box, counts ("12 legal updates"), Read update links, the Archive filter, search results and the wp-admin menu (Legal Updates, Legal Update emails). The saved wording of the Legal Update, Legal Updates, Archive, Search, Subscribe and Unsubscribe pages is updated once, only where it still has the theme's original phrases. Publication titles in profiles (e.g. "Skrine Alerts (May 2024)") are left as published. Addresses such as alerts.html and alert.html are internal file names; visitors see /insights/legal-updates.
+
+## Insights on practice and disputes pages: by tags only (2.41.19)
+
+A practice area or disputes page lists a Legal Update only when the update is tagged with it (Practice area(s)) or added under "Insights: also show"; the update's practice label no longer pulls it in. A disputes page without Insights settings of its own no longer falls back to every Dispute Resolution / litigation item. The Dispute Resolution sub-pages (Civil, Commercial, Corporate and Shareholder Disputes…) list the updates tagged with them. Publications are still picked by the page's Insights topics.

@@ -1837,7 +1837,9 @@
     // var extra = otherSlug && INSIGHT_KEYS[otherSlug];
     var keys = keysOf(page, slug);
     if (keys && !keys[0].length && !keys[1].length) keys = null;
-    keys = keys || (isDisputes ? INSIGHT_KEYS._disputes : null);
+    // keys = keys || (isDisputes ? INSIGHT_KEYS._disputes : null);
+    // (2.41.19) no general "any dispute" list for a disputes page without its own: it showed every Dispute Resolution /
+    // litigation item on every disputes page (e.g. IP Disputes listing banking cases)
     var extra = otherSlug && keysOf(other, otherSlug);
     if (extra) {
       var mix = function (a, b) { return a.concat(b.filter(function (x) { return a.indexOf(x) < 0; })); };
@@ -1866,10 +1868,16 @@
     // (2.33.0) a Dispute Resolution topic (e.g. Civil Disputes, Commercial Disputes): no Insights picked by
     // practice label, topic or alert link (the partners asked for none on these pages), only the alerts and
     // publications chosen for it by hand ("Also show")
-    if (page.parent === "dispute-resolution" && page.parentType !== "sector" && !otherSlug) {
-      keys = null;
-      linked = function () { return false; };
-    }
+    // if (page.parent === "dispute-resolution" && page.parentType !== "sector" && !otherSlug) {
+    //   keys = null;
+    //   linked = function () { return false; };
+    // }
+    // (2.41.19) these pages now list the updates tagged with them (Skrine → Legal Update tags), but still nothing picked
+    // by practice label or topic
+    if (page.parent === "dispute-resolution" && page.parentType !== "sector" && !otherSlug) keys = null;
+    // (2.41.19) once the Legal Updates carry tags (WordPress), an update is listed only where it is tagged (or added by
+    // hand): never by its practice label, which named the broad practice (e.g. "Dispute Resolution")
+    var TAGGED = ALERTS.some(function (a) { return Array.isArray(a.areas); });
     if (!keys && !add.length && !ALERTS.some(linked)) return;
     var items = [];
     var alertItem = function (a) {
@@ -1893,7 +1901,8 @@
     ALERTS.forEach(function (a) {
       // var picked = add.indexOf(key(a.title)) > -1;
       var picked = add.indexOf(key(a.title)) > -1 || linked(a);
-      if (!picked && (!keys || keys[0].indexOf(a.practice) < 0)) return;
+      // if (!picked && (!keys || keys[0].indexOf(a.practice) < 0)) return;
+      if (!picked && (TAGGED || !keys || keys[0].indexOf(a.practice) < 0)) return;
       items.push(alertItem(a));
     });
     PUBS.forEach(function (p) {
