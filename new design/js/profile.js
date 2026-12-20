@@ -341,7 +341,9 @@
       pb.appendChild(el("p", "pf-panels-eyebrow", "Panel memberships"));
       groups.forEach(function (role) {
         var g = el("div", "pf-pg");
-        g.appendChild(el("p", "pf-pg-role", byRole[role].length > 1 ? role.replace(/(\w+)$/, "$1s") : role));
+        // g.appendChild(el("p", "pf-pg-role", byRole[role].length > 1 ? role.replace(/(\w+)$/, "$1s") : role));
+        // 2.41.20: the role as typed, never made plural ("Panel Arbitrator", not "Panel Arbitrators")
+        g.appendChild(el("p", "pf-pg-role", role));
         var ul = el("ul", "pf-pg-list");
         byRole[role].forEach(function (x) {
           var li = el("li");

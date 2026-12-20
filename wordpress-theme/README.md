@@ -1268,3 +1268,7 @@ The site says Legal Update(s) wherever it said Alert(s): breadcrumbs, buttons, s
 ## Insights on practice and disputes pages: by tags only (2.41.19)
 
 A practice area or disputes page lists a Legal Update only when the update is tagged with it (Practice area(s)) or added under "Insights: also show"; the update's practice label no longer pulls it in. A disputes page without Insights settings of its own no longer falls back to every Dispute Resolution / litigation item. The Dispute Resolution sub-pages (Civil, Commercial, Corporate and Shareholder Disputes…) list the updates tagged with them. Publications are still picked by the page's Insights topics.
+
+## Profiles: panel headings singular (2.41.20)
+
+In a profile's "Panel memberships" block (the Credentials lines that mention a panel), each heading now shows the role exactly as typed: "Panel Arbitrator", never "Panel Arbitrators", even when the person sits on two or more panels (js/profile.js). To change a heading, change the start of the Credentials lines in wp-admin, e.g. "Panel Member of …" to "Panel Arbitrator, …".
