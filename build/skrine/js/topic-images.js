@@ -48,7 +48,8 @@
     "construction and engineering": P + "construction-and-engineering.jpg"
   };
 
-  window.SkrineTopicImage = function (topic, title, practice) {
+  /* (2.38.0) pick the default photo for a subject, as before */
+  var pickDefault = function (topic, title, practice) {
     var t = String(title || "");
     for (var i = 0; i < KEYWORDS.length; i++) if (KEYWORDS[i][0].test(t)) return KEYWORDS[i][1];
     var k = String(topic || "").toLowerCase();
@@ -56,5 +57,15 @@
     k = String(practice || "").toLowerCase();
     if (TOPICS[k]) return TOPICS[k];
     return P + "corporate.jpg";
+  };
+
+  /* (2.38.0) WordPress can replace a subject's photo with the admins' own pictures (Alerts > Card pictures):
+     window.SKRINE_TOPIC_PICS = { "images/practice/<subject>.jpg": [url, url, ...] }. With several, an alert
+     always gets the same one (picked from its title), and neighbouring cards usually differ. */
+  var hash = function (t) { var h = 0; t = String(t || ""); for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; };
+  window.SkrineTopicImage = function (topic, title, practice) {
+    var base = pickDefault(topic, title, practice);
+    var own = window.SKRINE_TOPIC_PICS && window.SKRINE_TOPIC_PICS[base];
+    return own && own.length ? own[hash(title) % own.length] : base;
   };
 })();

@@ -1,7 +1,8 @@
 /* =========================================================
    SKRINE — Important announcement on the home page (js/announcement.js)
-   Two layouts: a pop-up in the middle of the screen (optionally with a photo beside the
-   text), or a bar along the foot of the screen that doesn't block the page.
+   Two layouts: a pop-up in the middle of the screen (optionally with a picture of any shape),
+   or a bar along the foot of the screen that doesn't block the page. After the pop-up has been
+   seen once, the announcement waits as a small card in the bottom-right corner (.notice-mini).
    ========================================================= */
 
 /* ---------- pop-up ---------- */
@@ -28,44 +29,67 @@
   width: min(560px, 100%);
   max-height: calc(100vh - 40px);
   overflow: auto;
-  border-radius: 22px;
-  background: var(--white);
-  box-shadow: var(--shadow-lg);
+  /* border-radius: 22px;
+  background: var(--white); */
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(20, 20, 22, 0.28);
+  outline: none;
   transform: translateY(12px);
   transition: transform 0.35s var(--ease);
 }
 .notice-pop.is-open .notice-card { transform: none; }
-.notice-card.has-photo { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(880px, 100%); }
-
+/* .notice-card.has-photo { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(880px, 100%); }
 .notice-photo { position: relative; min-height: 100%; background: var(--grey-100); }
 .notice-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center); }
+   (2.40.18: the photo is no longer cropped to one shape; js/announcement.js measures it and sets is-wide / is-tall / is-square) */
 
-.notice-body { padding: clamp(28px, 4vw, 44px); }
+/* the picture, by its shape: never cropped, except a very wide one trimmed to a sensible height */
+.notice-photo { display: grid; place-items: center; background: var(--grey-100); }
+.notice-photo img { display: block; max-width: 100%; height: auto; }
+/* wide: across the top of the card */
+.notice-card.is-wide { width: min(640px, 100%); }
+.notice-card.is-wide .notice-photo img { width: 100%; max-height: 42vh; object-fit: cover; object-position: var(--focus, center); }
+/* tall (a poster, a portrait): whole, down the left side; the column is as wide as the picture */
+.notice-card.is-tall { grid-template-columns: auto minmax(0, 1fr); width: min(900px, 100%); }
+.notice-card.is-tall .notice-photo img { width: auto; max-width: 340px; max-height: min(620px, calc(100vh - 40px)); }
+/* square-ish: down the left side */
+.notice-card.is-square { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); width: min(880px, 100%); }
+.notice-card.is-square .notice-photo img { width: 100%; max-height: calc(100vh - 40px); object-fit: contain; }
+
+/* .notice-body { padding: clamp(28px, 4vw, 44px); }
 .notice-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
 .notice-eyebrow i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red-soft); font-size: 13px; letter-spacing: 0; }
 .notice-title { margin: 16px 0 0; font: 700 clamp(22px, 2.2vw, 28px)/1.3 var(--font-display); color: var(--ink); }
-.notice-text { margin-top: 14px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+.notice-text { margin-top: 14px; font-size: 16px; line-height: 1.7; color: var(--ink-soft); } */
+.notice-body { align-self: center; padding: clamp(28px, 3.6vw, 44px); }
+.notice-eyebrow { display: flex; align-items: center; gap: 14px; padding-right: 36px; font: 700 11.5px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); }
+/* .notice-eyebrow::before { content: ""; flex: none; width: 32px; height: 2px; background: var(--red); } (no hairlines) */
+.notice-title { margin: 14px 0 0; font: 700 clamp(22px, 2vw, 26px)/1.3 var(--font-display); color: var(--ink); }
+.notice-text { margin-top: 14px; font-size: 15.5px; line-height: 1.7; color: var(--ink-soft); }
 .notice-text p + p { margin-top: 0.8em; }
 .notice-text a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.notice-date { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--grey-500); }
+.notice-date { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--grey-500); }
+/* .notice-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; } */
+/* .notice-actions { …; padding-top: 22px; border-top: 1px solid var(--grey-100); } (no hairlines) */
 .notice-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
 .notice-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 12px;
+  right: 12px;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  /* width: 38px; height: 38px; background: rgba(255, 255, 255, 0.92); font-size: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); */
+  width: 32px;
+  height: 32px;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   transition: background 0.2s, color 0.2s;
 }
 .notice-close:hover { background: var(--red); color: var(--white); }
@@ -101,19 +125,215 @@
 .notice-bar-close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--white); cursor: pointer; transition: background 0.2s; }
 .notice-bar-close:hover { background: rgba(255, 255, 255, 0.22); }
 
+/* ---------- the small card in the corner (after the pop-up has been seen once) ---------- */
+.notice-mini {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  width: min(340px, calc(100% - 24px));
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.notice-mini.is-open { opacity: 1; transform: none; }
+/* above the Design 1 / Design 2 switch when the site shows it */
+body:has(.design-switch) .notice-mini { bottom: 80px; }
+/* the bottom-left corner, when chosen in WordPress */
+.notice-mini.is-left { right: auto; left: 20px; }
+.notice-mini--drawer.is-left { left: auto; right: 0; }
+.notice-mini[hidden] { display: none; }
+.notice-mini-open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 42px 12px 12px;
+  border: 1px solid rgba(20, 20, 22, 0.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(20, 20, 22, 0.16);
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.notice-mini-open:hover { border-color: var(--red); }
+.notice-mini-open:focus-visible, .notice-mini-close:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.notice-mini-photo { flex: none; width: 64px; height: 64px; overflow: hidden; border-radius: 8px; background: var(--grey-100); }
+.notice-mini-photo.is-wide { width: 92px; height: 58px; }
+.notice-mini-photo.is-tall { width: 52px; height: 74px; }
+.notice-mini-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center); }
+.notice-mini.no-photo .notice-mini-open { padding-left: 18px; border-left: 3px solid var(--red); }
+.notice-mini-copy { display: grid; gap: 4px; min-width: 0; }
+.notice-mini-eyebrow { font: 700 10.5px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
+.notice-mini-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 700 14.5px/1.4 var(--font-display); }
+.notice-mini-more { font-size: 13px; font-weight: 700; color: var(--red); }
+.notice-mini-more i { font-size: 11px; transition: transform 0.2s; }
+.notice-mini-open:hover .notice-mini-more i { transform: translateX(3px); }
+.notice-mini-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--grey-500);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.notice-mini-close:hover { background: var(--grey-100); color: var(--ink); }
+
 /* ---------- smaller screens ---------- */
 @media (max-width: 760px) {
+  /* .notice-card.has-photo { grid-template-columns: minmax(0, 1fr); }
+  .notice-photo { min-height: 0; aspect-ratio: 16 / 9; } */
+  /* every shape stacks: the picture on top, whole, no taller than a third of the screen or so */
   .notice-card.has-photo { grid-template-columns: minmax(0, 1fr); }
-  .notice-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .notice-card.has-photo .notice-photo img { width: auto; max-width: 100%; max-height: 32vh; object-fit: contain; }
+  .notice-card.is-wide .notice-photo img { width: 100%; max-height: 32vh; object-fit: cover; }
+  .notice-mini { right: 12px; bottom: 12px; }
+  .notice-mini.is-left { right: auto; left: 12px; }
+  .notice-mini--drawer.is-left { left: auto; }
+  .notice-card--memo .notice-actions .btn { flex: none; }
+  body:has(.design-switch) .notice-mini { bottom: 62px; }
   .notice-actions .btn { flex: 1 1 100%; justify-content: center; }
   .notice-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 14px 12px; bottom: 12px; padding: 18px 14px 14px 18px; }
   .notice-bar-icon { display: none; }
   .notice-bar-title { font-size: 15px; }
   .notice-bar .btn { grid-column: 1 / -1; justify-content: center; }
   .notice-bar-close { grid-row: 1; grid-column: 2; }
-  .notice-text { text-align: justify; }
+  /* .notice-text { text-align: justify; } (left-aligned: justified lines stretched oddly in the narrow card) */
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .notice-pop, .notice-card, .notice-bar { transition: none; }
+  .notice-pop, .notice-card, .notice-bar, .notice-mini { transition: none; }
+}
+
+/* =========================================================
+   Design options (2.40.19 review): style "memo", "red" or "drawer"
+   ========================================================= */
+
+/* ---------- A. Memo: a square white sheet with a red top edge, Karla throughout, text links ---------- */
+/* .notice-card--memo { border-radius: 2px; border-top: 4px solid var(--red); box-shadow: 0 30px 80px rgba(20, 20, 22, 0.35); } */
+/* (2.41.3) Memo is the chosen design: a clean white sheet, no red edge along the top */
+.notice-card--memo { border-radius: 2px; box-shadow: 0 30px 80px rgba(20, 20, 22, 0.35); }
+.notice-card--memo .notice-eyebrow { color: var(--red); }
+.notice-card--memo .notice-title { font: 900 clamp(24px, 2.2vw, 28px)/1.25 var(--font-display); }
+.notice-card--memo .notice-actions { gap: 28px; align-items: center; }
+/* buttons as red text links (the default); "Red buttons" in WordPress (.btns-solid) keeps the site's own buttons */
+.notice-card--memo:not(.btns-solid) .notice-actions .btn { padding: 0; min-height: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 700 14px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn--solid { color: var(--red); padding-bottom: 4px; border-bottom: 2px solid var(--red); }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn--outline { color: var(--grey-500); }
+.notice-card--memo:not(.btns-solid) .notice-actions .btn:hover { transform: none; color: var(--ink); border-color: var(--ink); }
+.notice-card--memo.btns-solid .notice-actions .btn { border-radius: 2px; }
+.notice-card--memo .notice-close { border-radius: 2px; background: transparent; color: var(--grey-500); }
+.notice-card--memo.has-photo .notice-close { background: #fff; color: var(--ink); }
+.notice-card--memo .notice-close:hover { background: var(--ink); color: #fff; }
+/* .notice-mini--memo .notice-mini-open { border-radius: 2px; border-top: 3px solid var(--red); }
+.notice-mini--memo.no-photo .notice-mini-open { border-left: 1px solid rgba(20, 20, 22, 0.08); padding-left: 16px; } */
+/* (2.41.3) no red edges on the corner card either */
+.notice-mini--memo .notice-mini-open { border-radius: 2px; }
+.notice-mini--memo.no-photo .notice-mini-open { border-left: 1px solid rgba(20, 20, 22, 0.08); padding-left: 18px; }
+.notice-mini--memo .notice-mini-title { font-weight: 900; }
+.notice-mini--memo .notice-mini-photo { border-radius: 0; }
+.notice-mini--memo .notice-mini-more { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11.5px; }
+
+/* ---------- B. Red panel: the brand red, like the home page Awards band ---------- */
+.notice-card--red { border-radius: 6px; background: var(--red); color: #fff; }
+.notice-card--red .notice-photo { background: #9e1a27; }
+.notice-card--red .notice-eyebrow { color: rgba(255, 255, 255, 0.82); }
+.notice-card--red .notice-title { font: 900 clamp(26px, 2.5vw, 32px)/1.2 var(--font-display); color: #fff; }
+.notice-card--red .notice-text { color: rgba(255, 255, 255, 0.9); }
+.notice-card--red .notice-text a { color: #fff; }
+.notice-card--red .notice-date { color: rgba(255, 255, 255, 0.7); }
+.notice-card--red .notice-actions .btn--solid { background: #fff; color: var(--red); box-shadow: none; border-color: #fff; }
+.notice-card--red .notice-actions .btn--outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.notice-card--red .notice-close { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.notice-card--red.has-photo:not(.is-tall):not(.is-square) .notice-close { background: rgba(20, 20, 22, 0.45); }
+.notice-card--red .notice-close:hover { background: #fff; color: var(--red); }
+.notice-mini--red .notice-mini-open { border: 0; border-radius: 6px; background: var(--red); color: #fff; }
+.notice-mini--red.no-photo .notice-mini-open { border-left: 0; }
+.notice-mini--red .notice-mini-eyebrow { color: rgba(255, 255, 255, 0.78); }
+.notice-mini--red .notice-mini-title { font-weight: 900; }
+.notice-mini--red .notice-mini-more { color: #fff; }
+.notice-mini--red .notice-mini-close { color: rgba(255, 255, 255, 0.8); }
+.notice-mini--red .notice-mini-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* ---------- C. Side drawer: slides in from the right edge; afterwards a slim red tab on that edge ---------- */
+.notice-pop--drawer { place-items: stretch end; padding: 0; background: rgba(20, 20, 22, 0.4); }
+.notice-card--drawer,
+.notice-card--drawer.is-wide, .notice-card--drawer.is-tall, .notice-card--drawer.is-square {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: min(460px, 100%);
+  height: 100vh;
+  max-height: none;
+  border-radius: 0;
+  border-left: 4px solid var(--red);
+  box-shadow: -20px 0 60px rgba(20, 20, 22, 0.25);
+  transform: translateX(100%);
+}
+.notice-pop--drawer.is-open .notice-card--drawer { transform: none; }
+.notice-card--drawer .notice-body { align-self: start; padding: 56px 40px 40px; }
+.notice-card--drawer .notice-photo img,
+.notice-card--drawer.is-tall .notice-photo img,
+.notice-card--drawer.is-square .notice-photo img { width: auto; max-width: 100%; max-height: 42vh; object-fit: contain; }
+.notice-card--drawer.is-wide .notice-photo img { width: 100%; max-height: 34vh; object-fit: cover; }
+.notice-card--drawer .notice-title { font: 900 28px/1.25 var(--font-display); }
+.notice-card--drawer .notice-actions { flex-direction: column; align-items: stretch; }
+.notice-card--drawer .notice-actions .btn { justify-content: center; }
+.notice-card--drawer .notice-close { top: 14px; right: 14px; border-radius: 0; background: #fff; }
+/* the edge tab */
+.notice-mini--drawer { top: 50%; right: 0; bottom: auto; width: auto; transform: translate(14px, -50%); }
+.notice-mini--drawer.is-open { transform: translate(0, -50%); }
+body:has(.design-switch) .notice-mini--drawer { bottom: auto; }
+.notice-mini--drawer .notice-mini-open,
+.notice-mini--drawer.no-photo .notice-mini-open { padding: 18px 12px; border: 0; border-radius: 4px 0 0 4px; background: var(--red); color: #fff; box-shadow: -6px 0 20px rgba(20, 20, 22, 0.18); }
+.notice-mini--drawer .notice-mini-photo, .notice-mini--drawer .notice-mini-title, .notice-mini--drawer .notice-mini-more, .notice-mini--drawer .notice-mini-close { display: none; }
+.notice-mini--drawer .notice-mini-eyebrow { writing-mode: vertical-rl; transform: rotate(180deg); color: #fff; letter-spacing: 0.24em; }
+.notice-mini--drawer .notice-mini-open:hover { background: #a51b28; }
+@media (max-width: 760px) {
+  .notice-card--drawer, .notice-card--drawer.is-wide, .notice-card--drawer.is-tall, .notice-card--drawer.is-square { width: 100%; border-left: 0; }
+  body:has(.design-switch) .notice-mini--drawer { bottom: auto; }
+}
+
+/* =========================================================
+   Choices in WordPress (2.41.3): picture place, width, no label
+   ========================================================= */
+/* no small label: the heading keeps clear of the ✕ */
+.notice-card.no-label .notice-title { margin-top: 0; padding-right: 36px; }
+/* picture across the top, whatever its shape (a tall one is shown whole, centred) */
+.notice-card.has-photo.pic-top { grid-template-columns: minmax(0, 1fr); width: min(640px, 100%); }
+.notice-card.has-photo.pic-top .notice-photo img { width: auto; max-width: 100%; max-height: 42vh; object-fit: contain; }
+.notice-card.is-wide.pic-top .notice-photo img { width: 100%; object-fit: cover; }
+/* picture down the side, whatever its shape */
+.notice-card.has-photo.pic-side { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(880px, 100%); }
+.notice-card.has-photo.pic-side .notice-photo img { width: 100%; max-width: none; max-height: calc(100vh - 40px); object-fit: contain; }
+.notice-card.is-tall.pic-side { grid-template-columns: auto minmax(0, 1fr); }
+.notice-card.is-tall.pic-side .notice-photo img { width: auto; max-width: 340px; }
+/* a wide picture down the side fills its column (no grey bands), trimmed around the part to keep */
+.notice-card.is-wide.pic-side .notice-photo { position: relative; min-height: 320px; }
+.notice-card.is-wide.pic-side .notice-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: var(--focus, center); }
+/* width: compact or wide (standard is the size above) */
+.notice-card.size-compact { width: min(460px, 100%); }
+.notice-card.size-compact.is-wide, .notice-card.size-compact.pic-top { width: min(520px, 100%); }
+.notice-card.size-compact.is-tall, .notice-card.size-compact.is-square, .notice-card.size-compact.pic-side { width: min(740px, 100%); }
+.notice-card.size-wide { width: min(700px, 100%); }
+.notice-card.size-wide.is-wide, .notice-card.size-wide.pic-top { width: min(800px, 100%); }
+.notice-card.size-wide.is-tall, .notice-card.size-wide.is-square, .notice-card.size-wide.pic-side { width: min(1040px, 100%); }
+/* a picture placed on top keeps the narrower width, whatever its shape */
+.notice-card.has-photo.pic-top.size-compact { width: min(520px, 100%); }
+.notice-card.has-photo.pic-top.size-wide { width: min(800px, 100%); }
+@media (max-width: 760px) {
+  .notice-card.has-photo.pic-side, .notice-card.is-tall.pic-side { grid-template-columns: minmax(0, 1fr); }
+  .notice-card.has-photo.pic-side .notice-photo img, .notice-card.has-photo.pic-top .notice-photo img { width: auto; max-width: 100%; max-height: 32vh; object-fit: contain; }
+  .notice-card.is-wide.pic-side .notice-photo { min-height: 0; }
+  .notice-card.is-wide.pic-side .notice-photo img { position: static; width: 100%; height: auto; max-height: 32vh; object-fit: cover; }
 }

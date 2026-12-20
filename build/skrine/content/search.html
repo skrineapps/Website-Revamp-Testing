@@ -1,0 +1,58 @@
+<!-- wp:html -->
+<header class="page-head">
+  <p class="eyebrow">Search</p>
+  <h1 class="page-title" id="srTitle">Search the site</h1>
+  <p class="page-intro" id="srIntro">Find people, practice areas, sectors, insights and open roles at Skrine.</p>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<form class="sr-form" id="srForm" role="search" action="search.html">
+  <label class="sr-box">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="srInput" name="q" placeholder="Search people, practices, insights…" aria-label="Search the site" autocomplete="off">
+  </label>
+  <button type="submit" class="btn btn--solid">Search <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+</form>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="sr-filters" id="srFilters" role="group" aria-label="Show results of one type" hidden></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="sr-count" id="srCount" aria-live="polite"></p>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="sr-results" id="srResults"></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="sr-empty" id="srEmpty" hidden>
+  <i class="fa-regular fa-face-meh" aria-hidden="true"></i>
+  <p>Nothing matches <strong id="srEmptyQ"></strong>. Check the spelling, try fewer words, or browse below.</p>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="sr-start" id="srStart" aria-labelledby="srStartTitle">
+  <h2 id="srStartTitle">Popular searches</h2>
+  <ul class="sr-chips" id="srPopular"></ul>
+  <h2>Browse</h2>
+  <ul class="sr-browse">
+    <li><a href="people.html"><i class="fa-regular fa-user" aria-hidden="true"></i> People</a></li>
+    <li><a href="capabilities-v2.html"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Practice Areas</a></li>
+    <li><a href="sectors-v2.html"><i class="fa-solid fa-industry" aria-hidden="true"></i> Sectors</a></li>
+    <li><a href="alerts.html"><i class="fa-regular fa-bell" aria-hidden="true"></i> Alerts</a></li>
+    <li><a href="publications.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Publications</a></li>
+    <li><a href="news-events.html"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> News &amp; Events</a></li>
+    <li><a href="careers.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Careers</a></li>
+    <li><a href="contact.html"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Contact</a></li>
+  </ul>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<noscript><p class="page-intro">Please enable JavaScript to search the site.</p></noscript>
+<!-- /wp:html -->

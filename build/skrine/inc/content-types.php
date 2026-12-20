@@ -66,7 +66,8 @@ function skrine_content_types() {
 			'supports' => array( 'title', 'editor', 'thumbnail', 'revisions' ),
 			'notes'    => array(
 				'title'     => 'The talk\'s or story\'s title. The date is the "Published on" date in the Publish box (click Edit beside it to change it). Its page lists the newest first; the newest is featured at the top unless another story is ticked "Featured".',
-				'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading.',
+				// 'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading.',
+				'editor'    => 'The write-up, on the story\'s own page (life-story.html). "Heading 2" in the Paragraph menu gives a section heading. Talks (Professional Development) have no page of their own: only the title, date and image show, so a talk\'s write-up is for your records.',
 				'thumbnail' => 'The featured image: on the story\'s card and at the top of its page (shown whole there). Landscape, at least 1200 × 630 px (talk posters: 1200 × 627), JPG under 500 KB. Set "Photo position" below for the cards.',
 			),
 		),
@@ -168,9 +169,12 @@ function skrine_fields( $type ) {
 			'key_areas'    => array( 'Key practice areas', 'lines', 'One per line. Shown on the profile (and on the senior associate details card).', null, array( 'partners', 'consultants', 'seniorAssociates' ) ),
 			'quals'        => array( 'Qualifications', 'lines', 'One per line.', null, array( 'seniorAssociates' ) ),
 			'affiliations' => array( 'Professional affiliations', 'lines', 'One per line.', null, array( 'seniorAssociates' ) ),
-			'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line.', null, $profile ),
-			'credentials'  => array( 'Credentials', 'sections', 'e.g. "## Qualifications" then one per line, "## Professional Affiliations" then one per line.', null, $profile ),
+			// 'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line.', null, $profile ),
+			'experience'   => array( 'Experience', 'sections', 'Start each practice area with "## " (e.g. "## Mergers & Acquisitions"), then one matter per line. To group matters under a heading inside a practice area, put "### " and the heading on its own line above them (e.g. "### Compliance"); add, rename or remove these headings at any time. For a sub-point under a matter, start its line with "-- " right under that matter.', null, $profile ),
+			'credentials'  => array( 'Credentials', 'sections', 'e.g. "## Qualifications" then one per line, "## Professional Affiliations" then one per line. For a sub-point under an item, start its line with "-- " right under that item.', null, $profile ),
 			'talks'        => array( 'Publications and talks', 'sections', 'Optional headings with "## ", then one item per line.', null, $profile ),
+			// 2.40.6: switch the Publications section off for one profile
+			'pubs_hide'    => array( 'Publications & Talks: hide', 'checkbox', 'Leave the Publications & Talks section off this profile (the list above is kept, just not shown).', null, $profile ),
 			'rankings'     => array( 'Rankings and recognition', 'lines', 'One per line.', null, $profile ),
 			'quotes'       => array( 'Client quotes', 'quotes', 'The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific 2026"). Leave a blank line between quotes.', null, $profile ),
 			'pdf'          => array( 'Profile PDF ("Download profile")', 'file', 'Upload the profile as a PDF to the Media Library, then choose it here. Without one, the "Download profile" button is not shown.', null, $profile ),
@@ -348,6 +352,10 @@ add_filter( 'post_type_link', function ( $link, $post ) {
 			return home_url( 'event.html?e=' . rawurlencode( skrine_slugify( $post->post_title ) ) );
 		case 'skrine_life':
 			// its own page (life-story.html?n=…, js/life-story.js)
+			// 2.30.0: a talk has no page of its own; it is listed on Professional Development
+			if ( 'development' === skrine_meta( $post->ID, 'section' ) ) {
+				return home_url( 'professional-development.html#storiesHead' );
+			}
 			return home_url( 'life-story.html?n=' . rawurlencode( skrine_life_slug( $post ) ) );
 		case 'skrine_deal':
 			return home_url( '/#deals' );

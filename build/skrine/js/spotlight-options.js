@@ -60,8 +60,10 @@
   }
   function alertTopic(a) { return a.topic || a.practice || a.label || "Alert"; }
   function alertPhoto(a) {
-    if (a.image) return a.image;
+    // if (a.image) return a.image;
     return window.SkrineTopicImage ? ROOT + window.SkrineTopicImage(a.topic, a.title, a.practice) : ROOT + "images/practice/corporate.jpg";
+    var u = window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/practice/corporate.jpg";
+    return /^(https?:)?\/\//.test(u) ? u : ROOT + u;
   }
   // WordPress: an alert's own photo keeps the part chosen in "Photo position" in view (e.g. "30% 60%")
   function alertPos(a) {
@@ -95,7 +97,8 @@
         '<img class="spot-cover-photo" src="' + alertPhoto(a) + '"' + alertPos(a) + ' alt="" loading="lazy">' +
       "</div>" +
       '<div class="spot-body">' +
-        '<p class="spot-tagline"><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +
+        // '<p class="spot-tagline"><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +  (Dec 2026: the Alert tag removed)
+        '<p class="spot-tagline"><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +
         "<h3>" + esc(a.title) + "</h3>" +
         '<p class="spot-meta">' + esc([alertTopic(a), a.authors].filter(Boolean).join(" · ")) + "</p>" +
         '<span class="read-more">Read alert' + arrow() + "</span>" +
@@ -119,7 +122,8 @@
       html += '<a href="' + alertHref(lead) + '" class="sp-lead reveal" data-tilt>' +
         '<span class="sp-lead-photo"><img src="' + alertPhoto(lead) + '"' + alertPos(lead) + ' alt="" loading="lazy"></span>' +
         '<span class="sp-lead-body">' +
-          '<span class="sp-tagline"><span class="spot-pill spot-pill--alert">Alert</span><span class="sp-topic">' + esc(alertTopic(lead)) + '</span><time datetime="' + lead.date + '">' + shortDate(lead.date) + "</time></span>" +
+          // '<span class="sp-tagline"><span class="spot-pill spot-pill--alert">Alert</span><span class="sp-topic">' + esc(alertTopic(lead)) + '</span><time datetime="' + lead.date + '">' + shortDate(lead.date) + "</time></span>" +  (Dec 2026: the Alert tag removed)
+          '<span class="sp-tagline"><span class="sp-topic">' + esc(alertTopic(lead)) + '</span><time datetime="' + lead.date + '">' + shortDate(lead.date) + "</time></span>" +
           '<span class="sp-lead-title">' + esc(lead.title) + "</span>" +
           (lead.excerpt ? '<span class="sp-lead-excerpt">' + esc(lead.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (lead.authors ? '<span class="sp-by">By ' + esc(lead.authors) + "</span>" : "<span></span>") +
@@ -200,7 +204,8 @@
       html += '<a href="' + alertHref(featured) + '" class="sp-featured reveal" data-tilt>' +
         '<span class="sp-featured-photo"><img src="' + alertPhoto(featured) + '"' + alertPos(featured) + ' alt="" loading="lazy"></span>' +
         '<span class="sp-featured-body">' +
-          '<span class="sp-tagline"><span class="sp-badge">Featured</span><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + featured.date + '">' + shortDate(featured.date) + "</time></span>" +
+          // '<span class="sp-tagline"><span class="sp-badge">Featured</span><span class="spot-pill spot-pill--alert">Alert</span><time datetime="' + featured.date + '">' + shortDate(featured.date) + "</time></span>" +  (Dec 2026: the Alert tag removed)
+          '<span class="sp-tagline"><span class="sp-badge">Featured</span><time datetime="' + featured.date + '">' + shortDate(featured.date) + "</time></span>" +
           '<span class="sp-featured-title">' + esc(featured.title) + "</span>" +
           (featured.excerpt ? '<span class="sp-featured-excerpt">' + esc(featured.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (featured.authors ? '<span class="sp-by">' + esc(alertTopic(featured)) + " · By " + esc(featured.authors) + "</span>" : "<span></span>") +
@@ -281,7 +286,7 @@
 
   // the switch pill was removed: Layout A (two columns) is shown. ?spot=b / ?spot=c in the address
   // still opens the others for comparison, without being remembered.
-  var asked = (new URLSearchParams(location.search).get("spot") || "").toLowerCase();
+  var asked = (new URLSearchParams(window.SKRINE_QS || location.search).get("spot") || "").toLowerCase();
   if (OPTIONS.indexOf(asked) < 0) asked = null;
   var current = asked || "a";
 

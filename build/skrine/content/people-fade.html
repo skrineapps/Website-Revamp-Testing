@@ -1,0 +1,81 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Partners · Consultants · Associates</p>
+  <h1 class="page-title">People</h1>
+  <p class="page-intro">Gain access to decades of legal experience and a team dedicated to achieving the best outcomes for your business.</p>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="pd-toolbar reveal" id="filtersPanel" role="search" aria-label="Search and filter people">
+  <label class="people-search pd-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="peopleSearch" placeholder="Search by name, practice area, sector, qualification…" aria-label="Search people by name, practice area, sector, qualification or affiliation" autocomplete="off">
+  </label>
+
+  <div class="pd-drop" data-drop>
+    <button type="button" class="pd-drop-btn" aria-expanded="false" aria-controls="practiceMenu">
+      <span>Practice Area</span> <span class="pd-drop-count" hidden></span>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="pd-drop-menu" id="practiceMenu" hidden>
+      <div class="filter-options" id="practiceFilters"></div>
+    </div>
+  </div>
+
+  <div class="pd-drop" data-drop>
+    <button type="button" class="pd-drop-btn" aria-expanded="false" aria-controls="sectorMenu">
+      <span>Sector</span> <span class="pd-drop-count" hidden></span>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+    <div class="pd-drop-menu" id="sectorMenu" hidden>
+      <div class="filter-options" id="industryFilters"></div>
+    </div>
+  </div>
+
+  <button class="filters-clear pd-clear" id="filtersClear" type="button" hidden>
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i> Clear
+  </button>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="people-main">
+  <nav class="role-tabs" aria-label="Choose a group" id="roleTabs">
+    <button type="button" data-role="partners" aria-pressed="true">Partners</button>
+    <button type="button" data-role="consultants" aria-pressed="false">Consultants</button>
+    <button type="button" data-role="seniorAssociates" aria-pressed="false">Senior Associates</button>
+    <button type="button" data-role="associates" aria-pressed="false">Associates</button>
+  </nav>
+
+  <p class="results-line" id="resultsLine" aria-live="polite"></p>
+
+  <section class="people-group" id="group-partners" data-role="partners">
+    <h2 class="group-title">Partners</h2>
+    <div class="photo-grid" id="grid-partners"></div>
+  </section>
+
+  <section class="people-group" id="group-consultants" data-role="consultants">
+    <h2 class="group-title">Consultants</h2>
+    <div class="photo-grid photo-grid--consultants" id="grid-consultants"></div>
+  </section>
+
+  <section class="people-group" id="group-seniorAssociates" data-role="seniorAssociates">
+    <h2 class="group-title">Senior Associates</h2>
+    <div class="mini-grid" id="grid-seniorAssociates"></div>
+  </section>
+
+  <section class="people-group" id="group-associates" data-role="associates">
+    <h2 class="group-title">Associates</h2>
+    <div class="mini-grid" id="grid-associates"></div>
+  </section>
+
+  <div class="people-empty" id="peopleEmpty" hidden>
+    <i class="fa-regular fa-face-meh"></i>
+    <p>No one matches your search.</p>
+    <button type="button" class="btn btn--outline" id="emptyReset">Reset search &amp; filters</button>
+  </div>
+
+  <noscript><p class="people-empty">Please enable JavaScript to view the people directory.</p></noscript>
+</div>
+<!-- /wp:html -->

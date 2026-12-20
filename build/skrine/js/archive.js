@@ -44,6 +44,17 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
     ITEMS.push({ type: "alert", label: "Alert", date: a.date, title: a.title, meta: a.topic || a.label || "",
       href: "alert.html?a=" + encodeURIComponent(a.slug), ext: false });
   });
+  // Life at Skrine stories marked archived (js/life-data.js): each opens its own page, except the
+  // Professional Development talks, which have no page of their own
+  var LIFE_NAMES = { development: "Professional Development", dragons: "Skrine Dragons", socials: "Sports & Social",
+    responsibility: "Social Responsibility", awards: "Skrine Awards" };
+  Object.keys(window.SKRINE_LIFE || {}).forEach(function (k) {
+    (window.SKRINE_LIFE[k] || []).forEach(function (it) {
+      if (!it.archived || !it.date) return;
+      ITEMS.push({ type: "life", label: "Life at Skrine", date: it.date, title: it.title, meta: LIFE_NAMES[k] || "",
+        href: k === "development" ? "" : "life-story.html?n=" + encodeURIComponent(it.slug), ext: false });
+    });
+  });
   /* WordPress hands the whole list over (window.SKRINE_ARCHIVE_LIST): items ticked "Archive" in Alerts,
      Publications and News, those before the date in Archive → Settings, and the Archive's own items,
      each { type, label, date, title, meta, href, ext }. Also its types (filter buttons) and sections. */
@@ -119,7 +130,7 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
     });
   });
   // ?type=pub|news from the "browse the archive" links
-  var asked = new URLSearchParams(location.search).get("type");
+  var asked = new URLSearchParams(window.SKRINE_QS || location.search).get("type");
   var btn = asked && document.querySelector('.arc-types button[data-type="' + asked + '"]');
   if (btn) btn.click(); else render();
 })();

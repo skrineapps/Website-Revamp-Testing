@@ -15,17 +15,31 @@
   // otherwise it is matched here by a name in its headline.
   var TAGS = {
     "Denmark": [["practice", "fraud-and-asset-recovery", "Fraud and Asset Recovery"], ["disputes", "tax-and-revenue-disputes", "Tax and Revenue Disputes"]],
-    "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"]],
+    // "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "EnQuest": [["practice", "oil-gas-and-energy", "Oil, Gas and Energy"], ["practice", "corporate-and-commercial", "Corporate & Commercial"]],
     "AME Elite": [["practice", "real-estate", "Real Estate"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "industrials-and-manufacturing", "Industrials and Manufacturing"]],
     "AirTrunk": [["practice", "banking-and-finance", "Banking and Finance"], ["sector", "data-centres-and-digital-infrastructure", "Data Centres and Digital Infrastructure"]],
-    "Thermo Fisher": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],
-    "SiTime": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],
-    "Carlsberg": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]
+    // "Thermo Fisher": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "Thermo Fisher": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "life-sciences-healthcare-biotechnology-and-pharmaceuticals", "Life Sciences and Healthcare"]],
+    // "SiTime": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],   (Dec 2026: Mergers and Acquisitions page removed)
+    "SiTime": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["practice", "intellectual-property", "Intellectual Property"], ["practice", "technology-media-and-telecommunications-tmt", "Technology, Media and Telecommunications"]],
+    // "Carlsberg": [["practice", "mergers-and-acquisitions", "Mergers and Acquisitions"], ["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]   (Dec 2026: Mergers and Acquisitions page removed)
+    "Carlsberg": [["practice", "corporate-and-commercial", "Corporate & Commercial"], ["sector", "consumer-products", "Consumer Products"]]
   };
   // pages sit next to this script's folder (new design/), wherever the home page is
   var me = document.currentScript && document.currentScript.src;
   // var BASE = me ? me.replace(/js\/[^\/]*$/, "") : "new%20design/";
   var BASE = "";
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
   function tagsFor(d) {
     if (d.tags && d.tags.length) return d.tags.map(function (t) { return [t.type, t.slug, t.title]; });
     for (var k in TAGS) if ((d.headline || "").indexOf(k) > -1) return TAGS[k];
@@ -46,8 +60,11 @@
       a.href = tagHref(t);
       a.innerHTML = '<span class="dx-tag-kind"></span><span class="dx-tag-name"></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
       a.querySelector(".dx-tag-kind").textContent = t[0] === "sector" ? "Sector" : "Practice";
-      a.querySelector(".dx-tag-name").textContent = t[2];
-      a.setAttribute("aria-label", (t[0] === "sector" ? "Sector: " : "Practice area: ") + t[2]);
+      // a.querySelector(".dx-tag-name").textContent = t[2];
+      // a.setAttribute("aria-label", (t[0] === "sector" ? "Sector: " : "Practice area: ") + t[2]);
+      var nm = t[0] === "sector" ? t[2] : ampName(t[2]);   // (2.34.0) "&" in practice area names
+      a.querySelector(".dx-tag-name").textContent = nm;
+      a.setAttribute("aria-label", (t[0] === "sector" ? "Sector: " : "Practice area: ") + nm);
       el.appendChild(a);
     });
     el.hidden = !list.length;
@@ -123,7 +140,8 @@
       q(".dx-figure-label").textContent = d.label || "";
       q(".dx-headline").textContent = d.headline || "";
       q(".dx-summary").textContent = d.summary || "";
-      q(".dx-practice").textContent = d.practice || d.sector || "";
+      // q(".dx-practice").textContent = d.practice || d.sector || "";
+      q(".dx-practice").textContent = ampName(d.practice) || d.sector || "";   // (2.34.0) "&"
       q(".dx-team").textContent = d.team || "";
       root.querySelector(".dx-count-now").textContent = pad(i + 1);
       body.classList.remove("is-leaving");
@@ -297,7 +315,8 @@
     set(".dx-figure-label", d.label);
     set(".dx-headline", d.headline);
     set(".dx-summary", d.summary);
-    set(".dx-practice", d.practice || d.sector);
+    // set(".dx-practice", d.practice || d.sector);
+    set(".dx-practice", ampName(d.practice) || d.sector);   // (2.34.0) "&"
     set(".dx-team", d.team);
     fillTags(item.querySelector(".dx-tags"), d);
     if (d.img) item.querySelector(".dxa-photo").style.backgroundImage = 'url("' + d.img + '")';

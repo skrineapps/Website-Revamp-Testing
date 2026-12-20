@@ -190,7 +190,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
-define( 'SKRINE_VERSION', '2.41.14' ); // Deals: drag to reorder in the wp-admin list (Cases & Transactions order)
+define( 'SKRINE_VERSION', '2.41.15' ); // Skrine → Legal Update tags: suggested practice areas, disputes pages and sectors for every Legal Update (Apply / Put back)
+// define( 'SKRINE_VERSION', '2.41.14' ); // Deals: drag to reorder in the wp-admin list (Cases & Transactions order)
 // define( 'SKRINE_VERSION', '2.41.13' ); // Practice area(s) list: disputes pages read "… Disputes", not "Disputes: …"
 // define( 'SKRINE_VERSION', '2.41.12' ); // Legal Updates at /insights/legal-updates (301 from /insights/alerts); every disputes page in the Practice area(s) list
 // define( 'SKRINE_VERSION', '2.41.11' ); // News & Events on phones: categories and search first, every story a full card; Related profiles: the role ("Partner") back, no division
@@ -269,6 +270,7 @@ require get_template_directory() . '/inc/importer.php';
 require get_template_directory() . '/inc/partner-writeups.php'; // Skrine → Partners' write-ups: the Dec 2026 write-ups in one click, with Put back (2.33.0; after importer.php)
 require get_template_directory() . '/inc/partner-writeups-2.php'; // its second batch: corrections for items (1)–(13), new and removed pages, old addresses (2.34.7; after partner-writeups.php)
 require get_template_directory() . '/inc/partner-writeups-3.php'; // its third batch: disputes pages of (14) onwards and the sectors share Recognition, quotes per the documents (2.37.4; after partner-writeups-2.php)
+require get_template_directory() . '/inc/legal-update-tags.php';  // Skrine → Legal Update tags: suggested practice areas, disputes pages and sectors for every Legal Update, Apply / Put back (2.41.15)
 require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
 require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
 require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)

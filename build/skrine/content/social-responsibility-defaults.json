@@ -1,0 +1,105 @@
+{
+ "texts": {
+  "title": "Social Responsibility",
+  "intro": "Skrine for the Greater Good: giving back to the communities where we live and work.",
+  "pin_caption": "Pertiwi Soup Kitchen",
+  "programme_eyebrow": "Skrine for the Greater Good",
+  "programme_title": "A responsibility we take *seriously*",
+  "programme_quote": "",
+  "programme_text": "As **one of the oldest law firms in the country**, Skrine believes it has a responsibility to contribute to civil society and nation-building.\n\nThrough our social responsibility initiatives, our people volunteer their time and skills to **improve the lives of the communities** in which we live and operate.",
+  "pillars_eyebrow": "Our initiatives",
+  "pillars_title": "Where we give our *time*",
+  "talks_eyebrow": "Giving back",
+  "talks_title": "Social Responsibility *stories*",
+  "more_eyebrow": "Explore more",
+  "more_title": "More of life at *Skrine*",
+  "join_eyebrow": "Careers",
+  "join_title": "Join us and *live it*",
+  "join_text": "Lawyer, pupil, attachment student or office support: there is a place for you in the crew.",
+  "join_btn1": {
+   "label": "Find your role",
+   "url": "careers.html#join"
+  },
+  "join_btn2": {
+   "label": "Life at Skrine",
+   "url": "careers.html"
+  }
+ },
+ "images": {
+  "banner": {
+   "src": "images/life/responsibility/2022-11-skrine-x-tfm-kuala-lumpur-standard-chartered-marathon-2022.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "pin": {
+   "src": "images/life/responsibility/2022-11-pertiwi-soup-kitchen-the-return.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "photo": {
+   "src": "images/life/responsibility/2023-03-skrine-x-project-id.jpg",
+   "alt": "Skrine x Project ID",
+   "focus": ""
+  }
+ },
+ "stack": [
+  {
+   "image": "images/life/responsibility/2022-11-pertiwi-soup-kitchen-the-return.jpg",
+   "caption": "Pertiwi Soup Kitchen",
+   "focus": ""
+  },
+  {
+   "image": "images/life/responsibility/2026-07-skrine-x-project-id-role-model-sharing-session.jpg",
+   "caption": "Role model sharing, 2026",
+   "focus": ""
+  },
+  {
+   "image": "images/life/responsibility/2022-09-pertiwi-soup-kitchen-the-return-ii.jpg",
+   "caption": "Volunteers, 2022",
+   "focus": ""
+  }
+ ],
+ "band": "pillars",
+ "pillars": [
+  {
+   "title": "Skrine x Project ID",
+   "text": "Since 2021, workshops for young people on public speaking, presentation and negotiation skills, CV writing and interviews, mediation, knowing your rights, and career and role-model sharing."
+  },
+  {
+   "title": "Pertiwi Soup Kitchen",
+   "text": "Three volunteer drives in 2022, packing and serving meals with the Pertiwi Soup Kitchen."
+  },
+  {
+   "title": "Skrine x TFM",
+   "text": "Running together at the Kuala Lumpur Standard Chartered Marathon 2022, and sharing our knowledge at TFM's We Think Digital."
+  }
+ ],
+ "more": [
+  {
+   "name": "Skrine Awards",
+   "caption": "Loyalty, recognised",
+   "link": "skrine-awards.html",
+   "image": "images/careers/cover-awards.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Professional Development",
+   "caption": "Always learning",
+   "link": "professional-development.html",
+   "image": "images/careers/pd-ai.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Skrine Dragons",
+   "caption": "On the water since 2005",
+   "link": "skrine-dragons.html",
+   "image": "images/careers/cover-dragons.jpg",
+   "focus": ""
+  }
+ ],
+ "tilts": [
+  "-3deg",
+  "2deg",
+  "-2deg"
+ ]
+}

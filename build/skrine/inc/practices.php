@@ -9,6 +9,8 @@
  *   recognition   Recognition: one ranking per line
  *   matters       Selected matters added by hand ({ title, text }); mattersAuto: also the matching
  *                 ones from lawyer profiles; mattersHide; matterMatch: which profile headings match
+ *                 (2.32.0: only the matters typed here show; mattersAuto, mattersHide and matterMatch are
+ *                 no longer used or sent, and the page has no Selected Matters section when none are typed)
  *   insightKeys   Insights: [ alert practice labels, publication topics ]; insightsAdd; insightsHide
  * A practice area with a disputes side ("This practice area also has a disputes side") brings its
  * disputes page (practice-area-v2.html?disputes=…) with its own Our Work, contacts, recognition,
@@ -28,7 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* ---------- the fields (see skrine_fields() in inc/content-types.php) ---------- */
 function skrine_practice_fields() {
-	$matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
+	// $matters_mode = array( 'auto' => 'Mine first, then matching ones from lawyer profiles', 'own' => 'Only mine' );
+	// (2.32.0: no "Show" choice any more: only the matters typed in show)
 	// $quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Up to two are shown. Leave empty for no band.';
 	// (2.25.0: every quote shows; the band steps through them)
 	$quotes_help  = 'The quotes band at the top of the page. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. All of them show, one after another. Leave empty for no band.';
@@ -36,7 +39,8 @@ function skrine_practice_fields() {
 	$all   = array( 'practice', 'disputes-only', 'hub', 'dispute-area' );
 	$pages = array( 'practice', 'disputes-only', 'dispute-area' );   // not the Dispute Resolution hub
 	// the same set of fields for the practice area and for its disputes side ("d_")
-	$side = function ( $p, $what ) use ( $matters_mode, $all, $pages ) {
+	// $side = function ( $p, $what ) use ( $matters_mode, $all, $pages ) {
+	$side = function ( $p, $what ) use ( $all, $pages ) {
 		$k = $p ? null : $pages;
 		return array(
 			$p . 'h_overview'      => array( 'Overview', 'heading', '', null, null, $p ? null : $all ),
@@ -49,11 +53,14 @@ function skrine_practice_fields() {
 			$p . 'groups'          => array( 'Our Work', 'sections', 'Start each area of work with "## " (e.g. "## Islamic Finance and Sukuk"), then one point per line. Leave a blank line between areas. Points before any "## " show as plain rows.', null, null, $k ),
 			$p . 'h_recognition'   => array( 'Recognition', 'heading', '', null, null, $p ? null : $all ),
 			$p . 'recognition'     => array( 'Recognition', 'lines', 'One ranking per line: "Directory Year: Area; Band", e.g. "Chambers Asia-Pacific 2026: Banking & Finance (Malaysia); Band 1". Or just the directory\'s name, e.g. "Legal 500 Asia Pacific". Each line is one badge.', null, null, $p ? null : $all ),
-			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.', null, null, $k ),
-			$p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.', null, null, $k ),
-			$p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode, null, $k ),
-			$p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.', null, null, $k ),
-			$p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.', null, null, $k ),
+			// $p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Matters are taken automatically from the lawyers\' profiles (their Experience headings that match this ' . $what . '). Add your own, hide ones that don\'t fit, or show only yours.', null, null, $k ),
+			// $p . 'matters'         => array( 'Matters you add', 'sections', 'Optional. One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text). Yours show first, in this order.', null, null, $k ),
+			// $p . 'matters_mode'    => array( 'Show', 'select', '', $matters_mode, null, $k ),
+			// $p . 'matters_hide'    => array( 'Matters to hide', 'lines', 'One per line: the card\'s title as shown on the page, or the first words of the matter.', null, null, $k ),
+			// $p . 'matter_match'    => array( 'Profile headings that count (advanced)', 'text', 'Words that a lawyer\'s Experience heading must contain to count for this ' . $what . ', separated by "|", e.g. "banking|finance". Leave empty to take none.', null, null, $k ),
+			// (2.32.0) only the matters typed here show, in this order; nothing from lawyers' profiles. None: no section.
+			$p . 'h_matters'       => array( 'Selected Matters', 'heading', 'Only the matters typed here show on the page, in this order. Leave it empty and the page has no Selected Matters section.', null, null, $k ),
+			$p . 'matters'         => array( 'Matters', 'sections', 'One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text).', null, null, $k ),
 			$p . 'h_insights'      => array( 'Insights', 'heading', 'Alerts and publications are picked by their practice label and topic, newest first (up to 10). Add any that were missed, or hide wrongly classified ones.', null, null, $k ),
 			$p . 'insight_labels'  => array( 'Alerts with these practice labels', 'lines', 'One per line: an Alert\'s "Short practice label", e.g. "Banking and Finance".', null, null, $k ),
 			$p . 'insight_topics'  => array( 'Publications with these topics', 'lines', 'One per line: a Publication\'s topic.', null, null, $k ),
@@ -214,9 +221,10 @@ function skrine_practice_side( $id, $p ) {
 		'contacts'     => skrine_lines( $m( 'contacts' ) ),
 		'recognition'  => skrine_lines( $m( 'recognition' ) ),
 		'matters'      => skrine_practice_matters( $m( 'matters' ) ),
-		'mattersAuto'  => 'own' !== $m( 'matters_mode' ),
-		'mattersHide'  => skrine_lines( $m( 'matters_hide' ) ),
-		'matterMatch'  => trim( $m( 'matter_match' ) ),
+		// 'mattersAuto'  => 'own' !== $m( 'matters_mode' ),
+		// 'mattersHide'  => skrine_lines( $m( 'matters_hide' ) ),
+		// 'matterMatch'  => trim( $m( 'matter_match' ) ),
+		// (2.32.0: only the typed matters show; the old "Show", "Matters to hide" and profile-heading settings are not used)
 		'insightKeys'  => array( skrine_lines( $m( 'insight_labels' ) ), skrine_lines( $m( 'insight_topics' ) ) ),
 		'insightsAdd'  => skrine_lines( $m( 'insights_add' ) ),
 		'insightsHide' => skrine_lines( $m( 'insights_hide' ) ),
@@ -363,6 +371,9 @@ function skrine_practices_data() {
 		'sectors'   => $sectors,
 		'disputes'  => (object) $disputes,
 		'drList'    => $drlist,
+		// (2.34.7) pages that replaced others: old address → new one ("area:…" / "disputes:…"), so the page
+		// also lists the Insights tagged with the page it replaced (inc/partner-writeups-2.php)
+		'moved'     => (object) (array) get_option( 'skrine_practice_moved', array() ),
 	);
 }
 
@@ -502,6 +513,29 @@ function skrine_practice_admin_js() {
 	<?php
 }
 
+/* (2.34.0) a practice area's name with "&" instead of "and" in the browser tab, on Google and when shared
+   ("Banking & Finance | Skrine"), as on the page itself (js/capabilities-v2.js). Only the name part of the
+   title changes, never other words typed in Rank Math; wp-admin keeps the title as typed. */
+function skrine_amp_title( $title ) {
+	if ( is_admin() || ! is_singular( 'skrine_practice' ) || ! is_string( $title ) ) {
+		return $title;
+	}
+	$name = html_entity_decode( (string) get_queried_object()->post_title, ENT_QUOTES, 'UTF-8' );
+	if ( false === strpos( $name, ' and ' ) ) {
+		return $title;
+	}
+	return str_replace( $name, str_replace( ' and ', ' & ', $name ), $title );
+}
+add_filter( 'document_title_parts', function ( $parts ) {
+	if ( isset( $parts['title'] ) ) {
+		$parts['title'] = skrine_amp_title( $parts['title'] );
+	}
+	return $parts;
+} );
+add_filter( 'rank_math/frontend/title', 'skrine_amp_title' );
+add_filter( 'rank_math/opengraph/facebook/og_title', 'skrine_amp_title' );
+add_filter( 'rank_math/opengraph/twitter/title', 'skrine_amp_title' );
+
 // a slug is needed for the page address: make one from the title when it is first saved
 add_filter( 'wp_insert_post_data', function ( $data ) {
 	if ( 'skrine_practice' === $data['post_type'] && '' === $data['post_name'] && '' !== $data['post_title'] && 'auto-draft' !== $data['post_status'] ) {
@@ -576,15 +610,35 @@ function skrine_area_refs() {
 			$refs[ 'sector:' . $s['slug'] ] = array( $s['title'], 'sector-v2.html?sector=' . $s['slug'] );
 		}
 	}
+	// 2.41.9: every other disputes page too: the Dispute Resolution sub-pages that aren't an entry of their own
+	// (e.g. Civil Disputes, Commercial Disputes) and the sectors' disputes sides (e.g. Aviation Disputes)
+	if ( function_exists( 'skrine_practices_data' ) ) {
+		$more = array();
+		foreach ( (array) skrine_practices_data()['disputes'] as $slug => $d ) {
+			$d = (array) $d;
+			if ( ! isset( $refs[ 'disputes:' . $slug ] ) && ! empty( $d['title'] ) ) {
+				$more[ 'disputes:' . $slug ] = array( html_entity_decode( $d['title'], ENT_QUOTES, 'UTF-8' ), 'practice-area-v2.html?disputes=' . $slug );
+			}
+		}
+		uasort( $more, function ( $a, $b ) { return strcasecmp( $a[0], $b[0] ); } );
+		$refs += $more;
+	}
 	return $refs;
 }
 
 /* the choices on an alert, grouped by what they are */
 function skrine_area_choices() {
 	$out = array();
-	$tag = array( 'area' => '', 'disputes' => 'Disputes: ', 'sector' => 'Sector: ' );
+	// $tag = array( 'area' => '', 'disputes' => 'Disputes: ', 'sector' => 'Sector: ' );
+	// 2.41.13: a disputes page reads "… Disputes" (e.g. "Civil Disputes"), not "Disputes: …"
+	$tag = array( 'area' => '', 'disputes' => '', 'sector' => 'Sector: ' );
 	foreach ( skrine_area_refs() as $k => $r ) {
-		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
+		// $out[ $k ] = $tag[ strtok( $k, ':' ) ] . $r[0];
+		$name = $r[0];
+		if ( 0 === strpos( $k, 'disputes:' ) && ! preg_match( '/\bdisputes?\b/i', $name ) ) {
+			$name .= ' Disputes';
+		}
+		$out[ $k ] = $tag[ strtok( $k, ':' ) ] . $name;
 	}
 	return $out;
 }
@@ -632,3 +686,52 @@ function skrine_practice_kinds() {
 	}
 	return $kinds;
 }
+
+// (2.34.5: replaced by the list version below)
+// /* ---------- 2.34.4: Mergers and Acquisitions is no longer a practice area page ----------
+//    Its address (old links, bookmarks, search results) opens Corporate & Commercial instead of
+//    "Practice area not found". If the page is published again in wp-admin, this steps aside. */
+// add_action( 'template_redirect', function () {
+// 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+// 	$area = isset( $_GET['area'] ) ? sanitize_title( wp_unslash( $_GET['area'] ) ) : '';
+// 	$hit  = $path === 'practice-areas/mergers-and-acquisitions'
+// 		|| ( $area === 'mergers-and-acquisitions' && preg_match( '#(^|/)practice-area(-v2)?(\.html)?$#', $path ) );
+// 	if ( ! $hit ) {
+// 		return;
+// 	}
+// 	$live = get_posts( array( 'post_type' => 'skrine_practice', 'name' => 'mergers-and-acquisitions', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+// 	if ( $live ) {
+// 		return;
+// 	}
+// 	wp_safe_redirect( home_url( '/practice-areas/corporate-and-commercial' ), 301 );
+// 	exit;
+// } );
+
+
+/* ---------- removed practice areas (2.34.4 Mergers and Acquisitions, 2.34.5 Professional Liability and Indemnity) ----------
+   Their saved pages are set to Draft once (inc/setup.php), and their addresses (old links, bookmarks,
+   search results) open the page below instead of "Practice area not found". If a page is published
+   again in wp-admin, its redirect steps aside. */
+function skrine_removed_practices() {
+	return array(
+		'mergers-and-acquisitions'             => 'practice-areas/corporate-and-commercial',
+		'professional-liability-and-indemnity' => 'practice-areas/dispute-resolution',
+	);
+}
+add_action( 'template_redirect', function () {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	$area = isset( $_GET['area'] ) ? sanitize_title( wp_unslash( $_GET['area'] ) ) : '';
+	foreach ( skrine_removed_practices() as $slug => $to ) {
+		$hit = $path === 'practice-areas/' . $slug
+			|| ( $area === $slug && preg_match( '#(^|/)practice-area(-v2)?(\.html)?$#', $path ) );
+		if ( ! $hit ) {
+			continue;
+		}
+		$live = get_posts( array( 'post_type' => 'skrine_practice', 'name' => $slug, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $live ) {
+			return;
+		}
+		wp_safe_redirect( home_url( '/' . $to ), 301 );
+		exit;
+	}
+} );

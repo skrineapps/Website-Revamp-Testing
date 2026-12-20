@@ -179,7 +179,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Chartered Institute of Arbitrators (UK)",
           "Society of Construction Law",
@@ -483,7 +483,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Malaysian Intellectual Property Association",
           "​Member, Licensing Executives Society Malaysia",
@@ -610,7 +610,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Advocates and Solicitors Disciplinary Board (2010-2017)",
           "Legal Profession Committee, Malaysian Bar Council",
@@ -658,7 +658,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Chairman (Director), Maybank Trustees Berhad (1985)",
           "Former Director, Malayan Banking Berhad (1984)",
@@ -745,12 +745,12 @@ window.SKRINE_PROFILES = {
           "Appeared as counsel and co-counsel for a developer against the Johor Land Administrator on the forfeiture of lands alienated for the development of a major waterfront project in Johor Bahru. The High Court case received coverage in the local newspapers.",
           "Appeared as co-counsel to defend a trustee against a committal proceeding filed by some beneficiaries of an estate of a deceased who was the founder of a local bank. The case received wide coverage in the local newspapers.",
           "Acted for the largest media company in Malaysia in numerous defamation actions including the following:-",
-          "action brought by the Chief Minister of a State (Lim Guan Eng & Anor v The New Straits Times Press (M) Berhad & Anor [2015] 1 LNS 1140).",
-          "action involving the press conference concerning allegations made against the former Prime Minister and his wife (Americk Sidhu v The New Straits Times Press (M) Bhd [2016] 1 LNS 1249)",
-          "action brought by the Menteri Besar of Kelantan arising out a report involving the ‘Bersih 3.0’ rally",
-          "action brought by the former chief of the Federal Commercial Crime Investigation Department",
-          "several actions brought by Members of Parliament",
-          "action brought by Perbadanan Kemajuan Negeri Selangor",
+          "-- action brought by the Chief Minister of a State (Lim Guan Eng & Anor v The New Straits Times Press (M) Berhad & Anor [2015] 1 LNS 1140).",
+          "-- action involving the press conference concerning allegations made against the former Prime Minister and his wife (Americk Sidhu v The New Straits Times Press (M) Bhd [2016] 1 LNS 1249)",
+          "-- action brought by the Menteri Besar of Kelantan arising out a report involving the ‘Bersih 3.0’ rally",
+          "-- action brought by the former chief of the Federal Commercial Crime Investigation Department",
+          "-- several actions brought by Members of Parliament",
+          "-- action brought by Perbadanan Kemajuan Negeri Selangor",
           "Appeared as co-counsel for a trustee in a trial for breach of duties involving the estate of a deceased who was the founder of a local bank.",
           "Appeared as co-counsel for a trustee involved in the disputes between loan stock holders and a major bank on potential defaults under two trust deeds which would result in the immediate repayment of loan stocks exceeding RM170 million. Thereafter also appeared as counsel for the same trustee against a major public listed company for recovery of costs and expenses incurred in carrying out the trustee’s duties under the same trust deeds.",
           "Acted for the executors of two estates to defend claims by family members of the deceased persons to nullify the wills and deed of inter vivos gift executed by the deceased persons on the ground of fraud, undue influence and suspicious circumstances.",
@@ -866,7 +866,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Founding member and Past Co-Chair, International Women’s Insolvency & Restructuring Confederation (IWIRC) Malaysia Network.",
           "Asia Regional Membership Vice Director, IWIRC International"
@@ -1097,7 +1097,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Honourable Society of Lincolns Inn",
           "Member, Association of International Petroleum Negotiators (AIPN)"
@@ -1301,7 +1301,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Treasurer, Malaysian Society for Labour and Social Security Laws, (local chapter of International Society for Labour and Social Security Laws)",
           "​Member of Bar Council’s Industrial Law Committee",
@@ -1567,7 +1567,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Fellow of the Chartered Institute of Arbitrators",
           "Fellow of the Malaysian Society of Adjudicators",
@@ -1818,7 +1818,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Committee Member, Malaysian Bar Council's AI, Cyberlaw and Data Protection Committee 2026/2027"
         ]
@@ -1956,7 +1956,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "President, Licensing Executives Society (LES), Malaysia Chapter, 2024-2025",
           "Treasurer, Licensing Executives Society (LES), Malaysia Chapter, 2022-2023",
@@ -2053,7 +2053,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Bar Council Environment and Climate Change Committee (2022 – 2024).",
           "Volunteer, Refugee and Asylum Seekers Legal Aid Scheme organised by the Bar Council in collaboration with the UNHCR (2023 - 2024)."
@@ -2199,7 +2199,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Committee member, Malaysian Bar Intellectual Property Committee",
           "Committee member, ICC Intellectual Property Committee, Malaysian Chapter",
@@ -2333,7 +2333,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Chairman, ICC Malaysia (the Malaysian Chapter of the International Chamber of Commerce), December 2012 (Vice Chairman, since February 2004)",
           "Member, Executive Board of ICC Malaysia",
@@ -2449,7 +2449,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Former President, Licensing Executives Society of Malaysia",
           "Member, Malaysian Intellectual Property Association",
@@ -2545,7 +2545,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Co-Chair, Anti-Corruption and Rule of Law Committee, Inter-Pacific Bar Association (IPBA)",
           "Committee Member, ICC Malaysia Corporate Responsibility & Anti-Corruption Committee",
@@ -2847,7 +2847,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "President, Society of Construction Law Malaysia",
           "Committee Member, Bar Council Arbitration and Construction Law Committee",
@@ -2984,7 +2984,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member of Lincoln’s Inn",
           "Committee Member Lincoln’s Inn Malaysia",
@@ -3311,7 +3311,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Fellow - The Chartered Institute of Arbitrators (CIArb)",
           "Fellow - Malaysian Institute of Arbitrators (MIArb)",
@@ -3443,7 +3443,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "President, The Malaysian Institute of Arbitrators 2025/2027",
           "Honorary Treasurer, The Malaysian Institute of Arbitrators 2023/2025",
@@ -3698,7 +3698,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Chairman, Kuala Lumpur Bar Committee 2025/2026",
           "Honorary Secretary, Kuala Lumpur Bar Committee 2023/2024 & 2024/2025",
@@ -3812,7 +3812,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Committee member, Committee on Commercial Law & Practice, ICC Malaysia",
           "Former committee member, Bar Council Law Reform and Special Areas Committee"
@@ -3842,11 +3842,9 @@ window.SKRINE_PROFILES = {
     "phone": "+603 2081 3999 ext 839",
     "email": "psp@skrine.com",
     "overview": [
-      "Preetha is a litigator with over 27 years of experience in general civil and commercial litigation and arbitration. She is a Fellow of the Chartered Institute of Arbitrators and acts as counsel in commercial arbitration both local and international. She also sits as an arbitrator and is empanelled as an arbitrator with the Asian International Arbitration Centre.",
-      "Preetha has built considerable experience particularly in the area of asset recovery in fraud matters requiring involvement at the forensic investigation stage, providing strategic advice on evidence gathering, obtaining interlocutory orders for preservation of assets and evidence, and ultimately handling the litigation to recover clients’ assets.",
-      "Preetha is ranked both in Chambers Asia Pacific as well as Legal 500 for Dispute Resolution. She has been described as “fast at picking up complicated issues and very good at giving precise advice”.",
-      "Preetha is also a regular speaker at international conferences and is particularly active at the International Bar Association, having retired as co-chair of the Asia Pacific Regional Forum and now sitting in an advisory capacity on the Advisory Board of the Forum."
-    ],
+   "Preetha co-heads the Dispute Resolution practice. Her practice spans both domestic and cross-border matters. She advises and represents clients in a broad range of contentious matters, with particular experience in complex commercial disputes, fraud-related claims and tax disputes. She has considerable experience obtaining and executing preservation of assets and evidence orders, forensic investigations, asset tracing and recovery strategies."
+  ],
+  "pubsHide": true,
     "keyAreas": [
       "Commercial Litigation and Arbitration",
       "Fraud and Asset Recovery",
@@ -3922,7 +3920,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Fellow of the Chartered Institute of Arbitrators (since 2018)",
           "Advisory Board of the Asia Pacific Regional Forum, International Bar Association (IBA)"
@@ -4044,7 +4042,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, CIDB Technical Committee for Revision of CIDB Standard Form of Contracts."
         ]
@@ -4558,7 +4556,9 @@ window.SKRINE_PROFILES = {
           "Establishing or reviewing internal documents including employment contracts, handbooks, human resource (including legally mandated) policies, personal data notice and consents, incentive plans, to ensure compliance with local laws, international standards and recommended practice.",
           "Legal support to corporations in their reduction in force exercises.",
           "Assisting and guiding leading international audit, tax and advisory services firms on all employment matters that arise in the course of receiverships and liquidation of various companies.",
-          "Due diligence, advising, guiding and generally providing comprehensive support to ensure compliance with all applicable laws including local employment laws, anti-bribery and corruption laws, anti-money laundering laws and applicable business or international standards."
+          "### Compliance",
+          "Due diligence/audit, advising, guiding and generally providing comprehensive support to ensure compliance with all applicable laws including local employment laws, anti-bribery and corruption laws, anti-money laundering laws and applicable business or international standards.",
+          "Providing ongoing support to clients including by way of trainings and adjunct support to boards of directors and leadership teams."
         ]
       },
       {
@@ -4605,7 +4605,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Anti-Sexual Harassment Tribunal",
           "Governor of Malaysian Institute of Corporate Governance (MICG)",
@@ -4831,7 +4831,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Vice-Chair, IBA Asia Pacific Forum Working Group.",
           "Member, International Insolvency Institute.",
@@ -5141,7 +5141,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Vice Chairman, ICCM Competition Committee",
           "IBA Committee (Anti-trust section)"
@@ -5232,7 +5232,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Member, Panel of Conciliators and of Arbitrators, International Centre for Settlement of Investment Disputes (ICSID) (1990-1996)",
           "President, Royal Selangor Club (1994-1995)",
@@ -5522,7 +5522,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Deputy President, Society of Construction Law, Malaysia",
           "Member, Malaysian Bar Council Arbitration and Construction Law Committee"
@@ -5646,7 +5646,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "National Reporter, Malaysian Chapter of the International Association for the Protection of Industrial Property (AIPPI)",
           "Member, HuanYu China- ASEAN Legal Cooperation Center",
@@ -5820,7 +5820,7 @@ window.SKRINE_PROFILES = {
         ]
       },
       {
-        "heading": "Memberships",
+        "heading": "Directorships",
         "items": [
           "Regional Vice Chair (Asia Pacific), Lex Mundi Managing Partners Committee",
           "Board Member, Lex Mundi (2007 to 2011)",

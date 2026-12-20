@@ -1,0 +1,155 @@
+<!-- wp:html -->
+<nav class="ar-crumbs" aria-label="Breadcrumb">
+  <a href="careers.html">Career</a>
+  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  <a href="careers.html#join">Join us</a>
+  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  <span id="jbCrumb" aria-current="page"></span>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<header class="jb-head reveal">
+  <p class="ar-tags"><span class="alert-tag alert-tag--label" id="jbGroup"></span></p>
+  <h1 class="ar-title" id="jbTitle"></h1>
+  <ul class="jb-meta" id="jbMeta"></ul>
+  <div class="jb-intro" id="jbIntro"></div>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="jb-layout">
+  <article class="jb-body" id="jbBody" aria-labelledby="jbTitle"></article>
+
+  <aside class="jb-side" aria-label="Apply">
+    <div class="jb-card">
+      <p class="jb-card-eyebrow">Interested?</p>
+      <p class="jb-card-title" id="jbCardTitle"></p>
+      <dl class="jb-card-facts" id="jbCardFacts"></dl>
+      <a class="btn btn--solid jb-card-btn" href="#apply">Apply now <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      <p class="jb-card-note">Only shortlisted candidates will be notified.</p>
+    </div>
+    <div class="ar-share" id="arShare">
+      <p class="ar-rail-label">Share this role</p>
+      <div class="ar-share-row"></div>
+    </div>
+  </aside>
+</div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="jb-apply reveal" id="apply" aria-labelledby="jbApplyTitle">
+  <div class="jb-apply-head">
+    <p class="eyebrow">Apply</p>
+    <h2 id="jbApplyTitle">Apply for <span id="jbApplyRole"></span></h2>
+  </div>
+
+  <ol class="jb-steps" aria-label="Application steps">
+    <li class="jb-step-pill is-current" data-step="1"><span>1</span>Data protection</li>
+    <li class="jb-step-pill" data-step="2"><span>2</span>Your details</li>
+    <li class="jb-step-pill" data-step="3"><span>3</span>Review &amp; submit</li>
+  </ol>
+
+  <form class="jb-form" id="jbForm" novalidate>
+    
+    <fieldset class="jb-pane is-current" data-pane="1">
+      <legend class="jb-pane-title">Before you begin</legend>
+      <p class="jb-pane-lead">By continuing, you agree that you have read Skrine&rsquo;s Personal Data Protection Notice for applicants and consent to the processing of your personal data in accordance with the Notice.</p>
+      
+      <a class="jb-notice" href="docs/eng-bm-pdp-notice-pupil-and-attachment-students-29-may-2025.pdf" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Personal Data Protection Notice <span>PDF</span></a>
+      <label class="jb-check">
+        <input type="checkbox" id="jbConsent" required>
+        <span class="jb-check-box" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <span>I have read and agree to Skrine&rsquo;s Personal Data Protection Notice.</span>
+      </label>
+      <p class="jb-error" id="jbConsentErr" hidden>Please agree to the notice to continue.</p>
+      <div class="jb-actions">
+        <button type="button" class="btn btn--solid" data-next="2">Continue <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </fieldset>
+
+    
+    <fieldset class="jb-pane" data-pane="2">
+      <legend class="jb-pane-title">Your details</legend>
+      <div class="jb-grid">
+        <label class="jb-field"><span>Full name <b>*</b></span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="jb-field"><span>Email address <b>*</b></span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="jb-field"><span>Phone number <b>*</b></span><input type="tel" name="phone" autocomplete="tel" required></label>
+        <label class="jb-field"><span id="jbExpLabel">Years of experience</span>
+          <select name="experience">
+            <option value="">Select</option>
+            <option>No experience yet</option>
+            <option>Less than 1 year</option>
+            <option>1 – 3 years</option>
+            <option>4 – 6 years</option>
+            <option>7 years or more</option>
+          </select>
+        </label>
+        <label class="jb-field jb-field--full"><span>Current or most recent position</span><input type="text" name="current" autocomplete="organization-title"></label>
+      </div>
+
+      <div class="jb-drop" id="jbDrop">
+        <input type="file" id="jbCv" name="cv" accept=".pdf,.doc,.docx" required>
+        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+        <p class="jb-drop-main"><strong>Upload your CV</strong> <b>*</b> &mdash; drag it here or <u>browse</u></p>
+        <p class="jb-drop-sub">PDF or Word, up to 5 MB</p>
+        <p class="jb-drop-file" id="jbCvName" hidden></p>
+      </div>
+
+      <label class="jb-field jb-field--full"><span>Cover note</span><textarea name="note" rows="5" placeholder="Tell us briefly why you would like to join Skrine."></textarea></label>
+      <p class="jb-error" id="jbDetailsErr" hidden>Please fill in the required fields and upload your CV.</p>
+      <div class="jb-actions">
+        <button type="button" class="btn btn--outline" data-back="1"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+        <button type="button" class="btn btn--solid" data-next="3">Review application <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </fieldset>
+
+    
+    <fieldset class="jb-pane" data-pane="3">
+      <legend class="jb-pane-title">Review your application</legend>
+      <dl class="jb-review" id="jbReview"></dl>
+      <div class="jb-actions">
+        <button type="button" class="btn btn--outline" data-back="2"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Edit details</button>
+        <button type="submit" class="btn btn--solid">Submit application <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+      </div>
+    </fieldset>
+  </form>
+
+  
+  <div class="jb-done" id="jbDone" hidden tabindex="-1">
+    <span class="jb-done-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+    <h3>Thank you, <span id="jbDoneName"></span>.</h3>
+    <p>Your application for <strong id="jbDoneRole"></strong> has been received. Our HR team reviews every application; only shortlisted candidates will be contacted.</p>
+    <a class="btn btn--outline" href="careers.html#join">See other roles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+
+  
+  <div class="jb-email" id="jbEmail" hidden>
+    <span class="jb-email-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+    <div class="jb-email-copy">
+      <p class="jb-email-lead">Please submit your application, with your CV, to</p>
+      <a class="jb-email-addr" id="jbEmailAddr" href="mailto:hr@skrine.com">hr@skrine.com</a>
+      <p class="jb-email-note">Only shortlisted candidates will be notified.</p>
+    </div>
+    <a class="btn btn--solid jb-email-btn" id="jbEmailBtn" href="mailto:hr@skrine.com">Email your application <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ar-related jb-more" id="jbMore" aria-labelledby="jbMoreTitle" hidden>
+  <div class="ar-related-head">
+    <h2 id="jbMoreTitle">Other open roles</h2>
+    <a class="ar-all" href="careers.html#join">All roles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <ul class="jb-more-list" id="jbMoreList"></ul>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ar-missing" id="arMissing" hidden>
+  <h1 class="page-title">Role not found</h1>
+  <p class="page-intro">This role may have been filled. See our current openings on the Careers page.</p>
+  <a class="btn btn--outline" href="careers.html#join">Open roles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</section>
+<!-- /wp:html -->

@@ -41,7 +41,7 @@
     ["Careers", "careers.html", "Life at Skrine, and how to join us as a lawyer, pupil, attachment student or member of our office team.", "jobs vacancies join us pupillage chambering internship attachment recruitment hiring work"],
     ["Professional Development", "professional-development.html", "Skrine's Professional Development programme: legal talks every month, CPD accredited by the Bar Council Malaysia.", "training cpd learning talks"],
     ["Social Responsibility", "social-responsibility.html", "Skrine for the Greater Good: our social responsibility initiatives, from Skrine x Project ID to the Pertiwi Soup Kitchen.", "csr pro bono community charity volunteering"],
-    ["Sports & Social", "sports-social.html", "Company trips, family days, lawyers' socials, sport and the Annual Dinner: life outside the office at Skrine.", "life at skrine events trips dinner"],
+    ["Sports & Social", "sports-social.html", "Firm trips, family days, lawyers' socials, sport and Founders' Day: life outside the office at Skrine.", "life at skrine events trips dinner"],
     ["Skrine Awards", "skrine-awards.html", "Skrine Awards: long-service awards at every five-year milestone, academic and sporting awards for staff's children, and the Staff Provident Fund.", "long service gratuity recognition academic sporting award provident fund"],
     ["Skrine Dragons", "skrine-dragons.html", "The Skrine Dragons: the only dragon boat team backed by a legal firm in Malaysia, racing since 2005.", "dragon boat team sport"],
     ["Contact", "contact.html", "Contact Skrine: general enquiries, legal enquiries, and directions to our office at Wisma UOA Damansara, Kuala Lumpur.", "address office location phone email enquiry map directions"],
@@ -187,12 +187,13 @@
     var life = W.SKRINE_LIFE || {};
     Object.keys(life).forEach(function (k) {
       (life[k] || []).forEach(function (it) {
-        if (!it.slug) return;
+        if (!it.slug || it.archived) return;   // archived stories are off the site
         add(out, "life", {
           title: it.title,
           date: it.date,
           meta: LIFE_LABEL[k] || "",
-          href: "life-story.html?n=" + encodeURIComponent(it.slug),
+          // talks have no pages of their own: they open the talks on Professional Development
+          href: k === "development" ? "professional-development.html#storiesHead" : "life-story.html?n=" + encodeURIComponent(it.slug),
           image: it.image || null,
           keys: LIFE_LABEL[k] || "",
           text: "",

@@ -155,11 +155,11 @@
   color: var(--ink);
 }
 .life-latest-media img { aspect-ratio: 16 / 10; transition: transform 1s var(--ease); }
-.life-latest:hover .life-latest-media img { transform: scale(1.02); }
+a.life-latest:hover .life-latest-media img { transform: scale(1.02); }
 .life-latest-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .life-latest-body time { font-weight: 700; color: var(--red); }
 .life-latest-title { font: 900 clamp(26px, 2.8vw, 40px)/1.2 var(--font-display); }
-.life-latest:hover .kit-link { gap: 16px; border-color: var(--red); }
+a.life-latest:hover .kit-link { gap: 16px; border-color: var(--red); }
 
 /* editorial grid: photo, number + date, title (no boxes) */
 .life-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(34px, 4vw, 52px) clamp(22px, 3vw, 40px); }
@@ -178,18 +178,29 @@
   transform-origin: left;
   transition: transform 0.5s var(--ease);
 }
-.life-item:hover .life-item-media img { transform: scale(1.05); }
-.life-item:hover .life-item-media::after { transform: scaleX(1); }
+a.life-item:hover .life-item-media img { transform: scale(1.05); }
+a.life-item:hover .life-item-media::after { transform: scaleX(1); }
 .life-item-meta { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--grey-300); }
 .life-item-meta::before { content: ""; width: 24px; height: 2px; background: var(--red); transition: width 0.4s var(--ease); }
-.life-item:hover .life-item-meta::before { width: 40px; }
+a.life-item:hover .life-item-meta::before { width: 40px; }
 .life-item-meta time { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
 .life-item-title { margin-top: 12px; font: 700 18px/1.4 var(--font-display); transition: color 0.3s; }
-.life-item:hover .life-item-title { color: var(--red); }
+a.life-item:hover .life-item-title { color: var(--red); }
 
 /* talk posters are wide graphics: show them whole */
 [data-life="development"] .life-item-media,
 [data-life="development"] .life-latest-media img { aspect-ratio: 1200 / 627; }
+
+/* display only (body[data-life-static], js/life.js): Professional Development's talks have no pages of their own,
+   so they read as a programme listing, not as links: no red accents or arrows, the date as a quiet grey caption
+   under the title, a hairline frame round the poster, and nothing moves on hover */
+.is-static { cursor: default; }
+.life-item.is-static .life-item-media { border: 1px solid var(--grey-300); background: #fff; }
+.life-item.is-static .life-item-media::after, .life-item.is-static .life-item-meta::before { display: none; }
+.life-item.is-static .life-item-meta { order: 3; margin-top: 6px; padding-bottom: 0; border-bottom: 0; }
+.life-item.is-static .life-item-meta time, .life-latest.is-static .life-latest-body time { color: var(--grey-700); font-weight: 600; letter-spacing: 0.06em; }
+.life-item.is-static .life-item-title { order: 2; margin-top: 14px; font-size: 17px; }
+.life-latest.is-static .life-latest-media { border: 1px solid var(--grey-300); }
 
 /* ---------- More of life at Skrine ---------- */
 .life-more { padding-top: clamp(64px, 8vw, 110px); padding-bottom: clamp(64px, 8vw, 110px); border-top: 1px solid var(--grey-300); }

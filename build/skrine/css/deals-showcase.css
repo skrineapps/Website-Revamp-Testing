@@ -539,3 +539,13 @@ phone: photo on top, story below, ribbon of small cards
   .dx-photo, .dx-body > * { transition: none; }
   .dx-card.is-playing .dx-photo { transform: scale(1.06); }
 }
+
+/* (Dec 2026, re-applied 17 Dec after a merge dropped it) the previous/next arrows couldn't be
+   clicked: the photo layer was its own layer at the bottom (z-index 0), so the story body above it
+   covered the counter and arrows. The photo layer no longer makes its own layer, so the arrows sit
+   above the body while the photo stays behind it. */
+@media (min-width: 1025px) {
+  .dx-media { z-index: auto; }
+  .dx-media-foot { z-index: 2; pointer-events: none; }
+  .dx-media-foot .dx-nav, .dx-media-foot .dx-nav button { pointer-events: auto; }
+}

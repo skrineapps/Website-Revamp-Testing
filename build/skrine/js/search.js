@@ -14,7 +14,7 @@
   var PAGE = 20;
   var POPULAR = ["Arbitration", "Employment", "Tax", "Mergers & Acquisitions", "Data protection", "Intellectual property", "Banking", "Pupillage"];
 
-  var params = new URLSearchParams(location.search);
+  var params = new URLSearchParams(window.SKRINE_QS || location.search);
   var state = { q: params.get("q") || "", type: TYPES[params.get("type")] ? params.get("type") : null, shown: PAGE };
 
   var form = document.getElementById("srForm");

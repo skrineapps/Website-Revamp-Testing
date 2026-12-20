@@ -18,7 +18,7 @@
   var JOBS = window.SKRINE_JOBS || [];
   var el = A.el;
 
-  var slug = new URLSearchParams(location.search).get("j") || "";
+  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("j") || "";
   var J = JOBS.filter(function (j) { return j.slug === slug; })[0];
   if (!J) {
     document.querySelectorAll(".ar-crumbs, .jb-head, .jb-layout, .jb-apply").forEach(function (n) { n.hidden = true; });

@@ -59,7 +59,9 @@ function skrine_practice_field_ui() {
 		),
 		'matters'        => array(
 			'kind'    => 'matters',
-			'help'    => 'Your own matters, shown first under Selected Matters, in this order. The title is optional (one is made from the text).',
+			// 'help'    => 'Your own matters, shown first under Selected Matters, in this order. The title is optional (one is made from the text).',
+			// (2.32.0: only these show; none = no section)
+			'help'    => 'The matters shown under Selected Matters, in this order (only these show). Leave it empty and the page has no Selected Matters section. The title is optional (one is made from the text).',
 			'add'     => 'Add matter',
 			'titlePh' => 'Card title (optional), e.g. RM2 billion sukuk programme',
 			'itemPh'  => 'The matter, e.g. Acted for ABC Berhad on its RM2 billion Islamic medium-term notes programme.',
@@ -77,12 +79,13 @@ function skrine_practice_field_ui() {
 			'sourcePh' => 'Who said it, e.g. Chambers Asia-Pacific 2026',
 			'example'  => array( array( 'A top-tier team with deep expertise in complex financing.', 'Chambers Asia-Pacific 2026' ) ),
 		),
-		'matters_hide'   => array(
-			'kind'        => 'list',
-			'help'        => 'Matters not to show (e.g. one taken from a lawyer\'s profile that doesn\'t fit): the card\'s title as shown on the page, or the first words of the matter.',
-			'add'         => 'Add a matter to hide',
-			'placeholder' => 'The card\'s title, or the first words of the matter',
-		),
+		// (2.32.0: "Matters to hide" taken out: only the typed matters show, so there is nothing to hide)
+		// 'matters_hide'   => array(
+		// 	'kind'        => 'list',
+		// 	'help'        => 'Matters not to show (e.g. one taken from a lawyer\'s profile that doesn\'t fit): the card\'s title as shown on the page, or the first words of the matter.',
+		// 	'add'         => 'Add a matter to hide',
+		// 	'placeholder' => 'The card\'s title, or the first words of the matter',
+		// ),
 		'insights_add'   => array(
 			'kind'        => 'list',
 			'suggest'     => 'news',
@@ -110,6 +113,9 @@ function skrine_practice_field_ui() {
 	$out['d_groups']['headPh'] = 'Kind of dispute, e.g. Banking Litigation (leave empty for points with no heading)';
 	// $out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (up to two are shown).';
 	$out['d_quotes']['help']  = 'The quotes band at the top of the disputes page (all of them show, one after another).';
+	// (2.32.0) only typed matters show
+	// $out['d_matters']['help'] = 'The disputes team\'s matters: on the disputes page, and among the practice page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+	$out['d_matters']['help'] = 'The disputes team\'s matters: only on the disputes page (opened from Dispute Resolution), in this order (only these show). The practice area page shows only its own matters. The title is optional (one is made from the text).';
 	return $out;
 }
 

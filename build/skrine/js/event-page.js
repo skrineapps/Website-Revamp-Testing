@@ -39,7 +39,7 @@
   function isURL(v) { return /^(https?:)?\/\//.test(v || ""); }
 
   var ALL = (window.SKRINE_UPCOMING || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-  var want = new URLSearchParams(location.search).get("e") || "";
+  var want = new URLSearchParams(window.SKRINE_QS || location.search).get("e") || "";
   var E = ALL.filter(function (e) { return slug(e) === want; })[0];
   if (!E) {
     // (removed, not hidden: their grid layouts would override "hidden")

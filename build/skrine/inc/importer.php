@@ -200,7 +200,11 @@ function skrine_old_file_copy( $url ) {
 function skrine_seeded_post( $type, $key ) {
 	$found = get_posts( array(
 		'post_type'   => $type,
-		'post_status' => 'any',
+		// 'post_status' => 'any',
+		// (2.37.6) the Bin too: "any" leaves out binned items, so a page moved to the Bin was made again by the next
+		// import (the old Construction, Engineering, Projects and Infrastructure page came back that way). Now
+		// something in the Bin counts as there and stays deleted.
+		'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
 		'numberposts' => 1,
 		'meta_key'    => '_skrine_seed',
 		'meta_value'  => $key,

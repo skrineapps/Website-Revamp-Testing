@@ -23,6 +23,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- (2.41.7) loading screen on every page (css/loader.css, js/loader.js) -->
+  <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/loader.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>" data-no-optimize="1">
+  <noscript><style>.sk-loader { display: none; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -39,6 +42,13 @@
   <?php wp_head(); ?>
 </head>
 <body class="page-inner">
+
+  <!-- (2.41.7) loading screen: a plain cover while the page loads; on a slow connection the red logo sweeps in
+       at the pace the page loads (css/loader.css, js/loader.js) -->
+  <div class="sk-loader" id="skLoader" aria-hidden="true">
+    <div class="sk-loader-mark"><img class="sk-loader-ghost skip-lazy" data-no-lazy="1" loading="eager" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"><img class="sk-loader-fill skip-lazy" data-no-lazy="1" loading="eager" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"></div>
+  </div>
+  <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/loader.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>" data-no-optimize="1" data-no-defer="1"></script>
   <?php skrine_header( 'is-scrolled' ); ?>
 
   <main class="page-main col-page">

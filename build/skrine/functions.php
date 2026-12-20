@@ -124,7 +124,95 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.28.2' ); // 2.28.2: Awards board rows show only the directory name (accolade line removed)
 // define( 'SKRINE_VERSION', '2.29.0' ); // 2.29.0: Social Responsibility as Life at Skrine chapter 04 (Customizer), Awards chapter 05; the home page announcement (pop-up, photo pop-up or bar); Contact: Legal Enquiries email only, payment line removed; new Skrine Dragons intro; award pictures without the tilt; award pages use the site's own header
 // define( 'SKRINE_VERSION', '2.29.1' ); // 2.29.1: Global Network body paragraphs justified
-define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
+// define( 'SKRINE_VERSION', '2.30.0' ); // 2.30.0: Careers: three small photos (editable) in Professional Development and Skrine Awards, one button at the top, wording; Professional Development page; China Desk opens in Mandarin; hero photos in a grid
+// define( 'SKRINE_VERSION', '2.31.0' ); // 2.31.0: home page: Chambers 2027 card, 25 individually ranked (Chambers 2027, else Legal 500 2026), "View all awards" under the cards, rolling firm awards removed, loading screen when the page is slow; Life at Skrine: "Archive" on any story; Professional Development talks shown without pages of their own; Sports & Social list (Firm trips … Founders' Day)
+// define( 'SKRINE_VERSION', '2.32.0' ); // 2.32.0: Selected Matters shows only the matters typed in (no lawyer profiles, Transaction News or example text; none = no section); Show / Matters to hide / Profile headings boxes removed; sectors get Recognition and Selected Matters
+// define( 'SKRINE_VERSION', '2.32.1' ); // 2.32.1: home globe redesigned: a large globe behind the section that zooms in on KL, India and China as you scroll, an even network of routes, frosted veils behind the text; Cases & Transactions arrows clickable again (fix lost in a merge)
+// define( 'SKRINE_VERSION', '2.33.0' ); // 2.33.0: Skrine → Partners' write-ups: one click puts the partners' Dec 2026 write-ups into the Practice Areas and Sectors (with Put back); no Insights on Dispute Resolution topics (Commercial, Civil …)
+// define( 'SKRINE_VERSION', '2.33.1' ); // 2.33.1: home page: the Firm awards roll (Law Firms of the Year and others) is back, editable in Customize → Home page → Awards
+// define( 'SKRINE_VERSION', '2.33.2' ); // 2.33.2: ordinary WordPress pages (e.g. Complianz's Cookie Policy) get their own layout instead of showing the home page
+// define( 'SKRINE_VERSION', '2.33.3' ); // 2.33.3: cookie banner: the bottom "Cookie Policy" link hidden (Manage services opens the same page)
+// define( 'SKRINE_VERSION', '2.34.0' ); // 2.34.0: practice area and sector pages show only their own Recognition and Selected Matters (the disputes side's only on its disputes page); practice area names with "&" ("Banking & Finance"); Our Work rows open and close smoothly
+// define( 'SKRINE_VERSION', '2.34.1' ); // 2.34.1: Recognition on practice area and sector pages in the Firm awards layout (one dark panel, the ranking large on the left, an index on the right, rolling every 2 seconds)
+// define( 'SKRINE_VERSION', '2.34.2' ); // 2.34.2: Legal Updates cards without the Alert tag; senior associate cards without the + icon
+// define( 'SKRINE_VERSION', '2.34.3' ); // 2.34.3: sectors band on saved Practice Areas pages; Sports & Social stories plain, justified, no paragraph gaps; smooth Our Work opening
+// define( 'SKRINE_VERSION', '2.34.4' ); // 2.34.4: Mergers and Acquisitions taken off the practice areas (saved page set to Draft; its address opens Corporate & Commercial)
+// define( 'SKRINE_VERSION', '2.34.5' ); // 2.34.5: Professional Liability and Indemnity taken off the practice areas and the Areas of Dispute list (Draft; its address opens Dispute Resolution)
+// define( 'SKRINE_VERSION', '2.34.6' ); // 2.34.6: Restructuring and Insolvency with an advisory page and its Disputes side (new write-up; saved page updated once); Overview lines starting with "•" show as a list
+// define( 'SKRINE_VERSION', '2.34.7' ); // 2.34.7: Partners' write-ups, second batch for items (1)–(13): quotes and matters from the quotes document, disputes pages share quotes and rankings, Construction & Engineering Disputes and Projects, Infrastructure & Energy as new pages, Corporate / Mergers & Acquisitions as one page, Constitutional, Professional Liability and Corporate & Shareholder Disputes under Dispute Resolution only, old addresses redirected; no flicker when the mouse leaves the quotes
+// define( 'SKRINE_VERSION', '2.34.8' ); // 2.34.8: advisory and disputes pages each keep their own quotes; Tax and Revenue new write-up (both sides, own quotes, Legal 500 2026 Tier 2)
+// define( 'SKRINE_VERSION', '2.34.9' ); // 2.34.9: new practice area Wills, Probate and Estate Administration (made once on the site); the Probate row of Areas of Dispute opens it
+// define( 'SKRINE_VERSION', '2.34.10' ); // 2.34.10: quote band: moving the mouse off it carries on from where it paused (the timer and the bar are not started again); Professional Liability and Indemnity taken out of the Partners' write-ups second batch (it stays removed, as in 2.34.5)
+// define( 'SKRINE_VERSION', '2.34.11' ); // 2.34.11 (includes 2.34.10): Selected Matters "Read more" (long matters open in place; softer shadow), Maritime and Shipping Disputes from the (11) write-up (opening line, selected matter, own quotes), home Firm awards label without the years (index.html, js/capabilities-v2.js, css/capabilities-v2.css, tools/practice-seed.js, inc/setup.php)
+// define( 'SKRINE_VERSION', '2.34.12' ); // 2.34.12: alert numbered lists: numbers follow the list's own start / item numbers (points saved one list at a time now read 1, 2, 3 instead of 1, 1, 1), and the unnumbered wrapper the editor's indent adds no longer shows an extra "1." (css/article.css)
+// define( 'SKRINE_VERSION', '2.34.13' ); // 2.34.13: sector pages with a Disputes side: Our Work points without headings shown as numbered rows (01, 02 …) instead of bullet points
+// define( 'SKRINE_VERSION', '2.35.0' ); // 2.35.0: alerts: "List settings" button in the Visual editor: numbering style (1. a. A. i. I. (1) (a) 1) a) or none), start number, a number for one point, indent, gap between number and text, space between points, justified or left-aligned, optionally for every list in the alert (admin/alert-lists-mce.js, inc/alert-tools.php, css/article.css)
+// define( 'SKRINE_VERSION', '2.35.1' ); // 2.35.1: Disclaimer, PDPA Notice, Cookie Policy and other plain pages: title, language switch and text on one centred column, smaller title with a red mark and a divider, headings and text from Complianz the same size as the rest, left-aligned text on phones (css/legal.css)
+// define( 'SKRINE_VERSION', '2.36.0' ); // 2.36.0: the Archive gets the older alerts of Nov 2018 – Dec 2023 from skrine.com with their full text (993; COVID-19 updates already in the COVID-19 collection left out), next to those of 2024 – 2026 (new design/js/alerts-archive/2018.js – 2023.js; import: Older alerts (Archive), then Old site files (PDFs))
+// define( 'SKRINE_VERSION', '2.36.1' ); // 2.36.1: every 2026 alert on the Alerts page: the Jan–Jun 2026 alerts move from the Archive to the current alerts (js/alerts-data.js, js/alerts-full-data.js); the Archive keeps Nov 2018 – Dec 2025; on WordPress the theme's own Jan–Jun 2026 alert posts lose their Archive tick once (inc/setup.php)
+// define( 'SKRINE_VERSION', '2.36.2' ); // 2.36.2: Alerts page: no "Archive" label above the months list (alerts.html)
+// define( 'SKRINE_VERSION', '2.37.0' ); // 2.37.0: Alerts and Publications in wp-admin: "Archive" / "Restore from the Archive" under each title and as bulk actions (as Life at Skrine), and "Archived" beside archived titles (inc/archive.php)
+// define( 'SKRINE_VERSION', '2.37.1' ); // 2.37.1: the "Archive" label above the Alerts months list also gone where the page's wording was saved in WordPress before (css/insights.css; inc/setup.php takes it out of the saved wording once)
+// define( 'SKRINE_VERSION', '2.37.2' ); // Alerts page: Older alerts in the Archive button under the months list (above the list on phones)
+// define( 'SKRINE_VERSION', '2.37.3' ); // China / India Desk: hero photo kept inside the hero on wide screens; China Desk language pill 中文 first
+// define( 'SKRINE_VERSION', '2.37.4' ); // 2.37.4: Partners' write-ups, third batch: disputes pages of (14) Intellectual Property onwards and of the sectors share their Recognition; quotes per the documents (IP, Oil, Gas & Energy, TMT take the practice area's; Aviation disputes: general quotes removed)
+// define( 'SKRINE_VERSION', '2.37.5' ); // Alerts page: the Archive button now just reads "Archive"
+// define( 'SKRINE_VERSION', '2.37.6' ); // the old Construction, Engineering, Projects and Infrastructure page stays gone; same Key Contacts both sides for Consumer Products and Industrials & Manufacturing
+// define( 'SKRINE_VERSION', '2.37.7' ); // sector Disputes button: Aviation and Maritime open their own disputes page, the others Dispute Resolution
+// define( 'SKRINE_VERSION', '2.37.8' ); // sector disputes pages (Aviation, Maritime and Shipping): Our Work in the sector design
+// define( 'SKRINE_VERSION', '2.37.9' ); // sectors whose Disputes Key Contacts are the same people as their own (Consumer Products, Industrials & Manufacturing): one Key Contacts box beside the overview, not repeated in Our Work
+// define( 'SKRINE_VERSION', '2.37.10' ); // home page Individually ranked: Chambers 2027 only (21), its list shows in the Customizer (was empty: % in list defaults), Awards → Individually ranked (home page) link; loading screen kept out of LiteSpeed lazy-load and defer; theme screenshot
+// define( 'SKRINE_VERSION', '2.37.11' ); // practice area Disputes button: opens its own disputes page when Dispute Resolution lists it, otherwise Dispute Resolution
+// define( 'SKRINE_VERSION', '2.38.0' ); // Alerts > Card pictures: each subject's picture for alert cards set once, several per subject; carousels use an alert's featured image first
+// define( 'SKRINE_VERSION', '2.38.1' ); // long Key Contacts lists under the overview; Co-Head on Dispute Resolution; quotes band keeps one height
+// define( 'SKRINE_VERSION', '2.39.0' ); // China Desk in one language at a time: 简体 (default) / 繁體 / English; Chinese titles as the main titles; hero numbers line hidden
+// define( 'SKRINE_VERSION', '2.39.1' ); // China Desk: 简体 / 繁體 in KaiTi (楷体); icons show again
+// define( 'SKRINE_VERSION', '2.39.2' ); // Privacy and Data Protection: the "[To be added later]" line taken out of Our Work
+// define( 'SKRINE_VERSION', '2.39.3' ); // China Desk: classic 楷体 webfont (AR PL UKai) for 简体/繁體; English stays in the theme fonts
+// define( 'SKRINE_VERSION', '2.39.4' ); // People search: a name search shows only people with that name
+// define( 'SKRINE_VERSION', '2.39.5' ); // China Desk: 繁體 converter found behind LiteSpeed; Chinese text 12% larger
+// define( 'SKRINE_VERSION', '2.39.6' ); // China Desk: the computer's own KaiTi first (thicker), our Kai copy as fallback; larger section bar
+// define( 'SKRINE_VERSION', '2.39.7' ); // China Desk: back to LXGW WenKai (the bolder Kai of 2.39.1), text a size up
+// define( 'SKRINE_VERSION', '2.39.8' ); // China Desk: WenKai hosted with the theme (LiteSpeed made Google's copy 13 MB); Noto Serif dropped
+// define( 'SKRINE_VERSION', '2.39.9' ); // China Desk: classic 楷体 (AR PL UKai) made heavier and 12% larger, hosted with the theme
+// define( 'SKRINE_VERSION', '2.40.0' ); // China Desk: insights as photo cards (Publications look); page title in a heavier Kai
+// define( 'SKRINE_VERSION', '2.40.1' ); // China Desk: title really in the +10 Kai (a heading rule outranked it); font files versioned so browsers drop the old thin ones
+// define( 'SKRINE_VERSION', '2.40.2' ); // China Desk: more space between the language pill and the title
+// define( 'SKRINE_VERSION', '2.40.3' ); // home page: "All Cases and Transactions News" button
+// define( 'SKRINE_VERSION', '2.40.4' ); // menu: Alerts → Legal Updates
+// define( 'SKRINE_VERSION', '2.40.5' ); // home: Spotlight label → Insights
+// define( 'SKRINE_VERSION', '2.40.6' ); // Legal 500 ranked lawyers, footer, Preetha Pillai
+// define( 'SKRINE_VERSION', '2.40.7' ); // Legal Updates page name, profiles show all publications and talks
+// define( 'SKRINE_VERSION', '2.40.8' ); // profiles: the Memberships group is called Directorships
+// define( 'SKRINE_VERSION', '2.40.17' ); // profiles: headings inside Selected experience ("### Compliance"), with "+ Add heading" in wp-admin
+// define( 'SKRINE_VERSION', '2.40.18' ); // home announcement: pop-up once, then a corner card; pictures of any shape
+// define( 'SKRINE_VERSION', '2.40.19' ); // announcement: Memo / Red panel / Side drawer designs, second button, corner options, delay, every page
+// define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
+// define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
+// define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
+define( 'SKRINE_VERSION', '2.41.15' ); // Skrine → Legal Update tags: suggested practice areas, disputes pages and sectors for every Legal Update (Apply / Put back)
+// define( 'SKRINE_VERSION', '2.41.14' ); // Deals: drag to reorder in the wp-admin list (Cases & Transactions order)
+// define( 'SKRINE_VERSION', '2.41.13' ); // Practice area(s) list: disputes pages read "… Disputes", not "Disputes: …"
+// define( 'SKRINE_VERSION', '2.41.12' ); // Legal Updates at /insights/legal-updates (301 from /insights/alerts); every disputes page in the Practice area(s) list
+// define( 'SKRINE_VERSION', '2.41.11' ); // News & Events on phones: categories and search first, every story a full card; Related profiles: the role ("Partner") back, no division
+// define( 'SKRINE_VERSION', '2.41.10' ); // Sectors page on phones: photo cards (dimmed, white names); Related profiles: name only, no "Partner · Corporate" line
+// define( 'SKRINE_VERSION', '2.41.9' ); // home page on phones: no straight edges in the soft background; the two smaller publications as text rows
+// define( 'SKRINE_VERSION', '2.41.8' ); // profile overviews: paragraphs split by an empty line in the visual editor show as separate paragraphs
+// define( 'SKRINE_VERSION', '2.41.7' ); // the loading screen on every page, not just the home page
+// define( 'SKRINE_VERSION', '2.41.6' ); // People page: no "Practice areas" heading on the cards' hover side, the list only
+// define( 'SKRINE_VERSION', '2.41.4' ); // People: no previous / next ("2 / 19") in the senior associate pop-up
+// define( 'SKRINE_VERSION', '2.41.3' ); // announcement: Memo without its red top edge; text formatting, picture place, width, button look, phones, chosen pages
+// define( 'SKRINE_VERSION', '2.41.2' ); // People cards: practice areas on the back shown whole, no "…"
+// define( 'SKRINE_VERSION', '2.41.1' ); // sectors with quotes: the whole photo on top (a little shorter), the quotes band underneath (no faded photo behind the quote)
+// define( 'SKRINE_VERSION', '2.40.20' ); // profiles: sub-points under a matter in Selected experience ("-- "), + Sub-point / → / ← in wp-admin
+// define( 'SKRINE_VERSION', '2.40.16' ); // EUROCHAM / AMCHAM in capitals + EUROCHAM partner line; India Desk Arbitration headings show; China Desk without 繁體
+// define( 'SKRINE_VERSION', '2.40.15' ); // Contact: the full office address at the top, and the directions button to the full address
+// define( 'SKRINE_VERSION', '2.40.14' ); // People: every practice area on the partner cards uses "&" (sectors too)
+// define( 'SKRINE_VERSION', '2.40.13' ); // Our Story: John Skrine's letter, both paragraphs one size
+// define( 'SKRINE_VERSION', '2.40.12' ); // the award cards' "lawyers individually ranked" number is counted from their list of people
+// define( 'SKRINE_VERSION', '2.40.11' ); // INTA, AIPPI, APAA & LES in one Memberships tab; theme updates no longer undo edits made in WordPress
+// define( 'SKRINE_VERSION', '2.40.10' ); // the header lines on inner pages resize and redraw at once, so they are never left cut off part-way across
+// define( 'SKRINE_VERSION', '2.40.9' ); // new write-ups: Intellectual Property (Overview), Intellectual Property Disputes (Overview, IP Litigation and Enforcement list), TMT Disputes (Overview): mock-up data, and Skrine → Partners' write-ups (third batch) for WordPress
 
 require get_template_directory() . '/inc/cloudflare.php';      // first: visitors' own addresses behind Cloudflare, before anything reads REMOTE_ADDR
 require get_template_directory() . '/inc/pages.php';
@@ -132,6 +220,8 @@ require get_template_directory() . '/inc/page-meta.php';
 require get_template_directory() . '/inc/menu-default.php';
 require get_template_directory() . '/inc/redirect-data.php';
 require get_template_directory() . '/inc/topic-map.php';
+require get_template_directory() . '/inc/topic-pictures.php'; // 2.38.0: Alerts > Card pictures
+require get_template_directory() . '/inc/new-pictures.php'; // 2.41.0: Legal Updates > New pictures (Purchased Images for the obvious spots; Put back)
 require get_template_directory() . '/inc/people-list.php';
 require get_template_directory() . '/inc/setup.php';
 require get_template_directory() . '/inc/content-types.php';
@@ -177,6 +267,10 @@ require get_template_directory() . '/inc/mail-settings.php';    // after forms.p
 require get_template_directory() . '/inc/recaptcha.php';        // after mail-settings.php (spam protection for the forms)
 require get_template_directory() . '/inc/subscribers.php';      // after mail-settings.php
 require get_template_directory() . '/inc/importer.php';
+require get_template_directory() . '/inc/partner-writeups.php'; // Skrine → Partners' write-ups: the Dec 2026 write-ups in one click, with Put back (2.33.0; after importer.php)
+require get_template_directory() . '/inc/partner-writeups-2.php'; // its second batch: corrections for items (1)–(13), new and removed pages, old addresses (2.34.7; after partner-writeups.php)
+require get_template_directory() . '/inc/partner-writeups-3.php'; // its third batch: disputes pages of (14) onwards and the sectors share Recognition, quotes per the documents (2.37.4; after partner-writeups-2.php)
+require get_template_directory() . '/inc/legal-update-tags.php';  // Skrine → Legal Update tags: suggested practice areas, disputes pages and sectors for every Legal Update, Apply / Put back (2.41.15)
 require get_template_directory() . '/inc/aeo.php';             // AI assistants: firm structured data, /llms.txt, AI crawlers in robots.txt
 require get_template_directory() . '/inc/analytics.php';       // Google Analytics 4 (Skrine → Settings → Google Analytics)
 require get_template_directory() . '/inc/security.php';        // security headers, XML-RPC off, usernames and versions hidden (Skrine → Settings → Security)

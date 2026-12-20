@@ -16,6 +16,18 @@
   "use strict";
   var D = window.SKRINE_CAPABILITIES_V2;
   if (!D) return;
+  // (2.34.0) practice area names, and their disputes pages, show "&" instead of "and" ("Banking & Finance",
+  // "Banking & Finance Disputes", also in the Areas of Dispute list), however they are typed in wp-admin.
+  // Sector names (and sectors' disputes pages) keep "and". Pages are matched by address, never by name.
+  (function () {
+    var amp = function (s) { return typeof s === "string" ? s.replace(/ and /g, " & ") : s; };
+    var SECTOR_SIDE = {};
+    (D.sectors || []).forEach(function (s) { if (s.disputes) SECTOR_SIDE[s.disputes] = 1; });
+    var sectorSide = function (k, d) { return !!SECTOR_SIDE[k] || (d && d.parentType === "sector"); };
+    (D.practices || []).forEach(function (p) { p.title = amp(p.title); });
+    Object.keys(D.disputes || {}).forEach(function (k) { var d = D.disputes[k]; if (d && !sectorSide(k, d)) d.title = amp(d.title); });
+    (D.drList || []).forEach(function (r) { if (!(r.disputes && sectorSide(r.disputes, D.disputes && D.disputes[r.disputes]))) r.label = amp(r.label); });
+  })();
   var PEOPLE = window.SKRINE_PEOPLE || {};
   var FX = window.SkrineFX || { observeReveal: function (n) { n.classList.add("is-visible"); }, attachTilt: function () {} };
   var PHOTO_DIR = "../current design/images/people/";
@@ -76,10 +88,18 @@
     return hit || { name: name, role: "", photo: name + ".png" };
   }
   function initials(n) { var t = tokens(n); return ((t[0] || "")[0] || "").toUpperCase() + ((t[1] || "")[0] || "").toUpperCase(); }
-  function teamList(names) {
+  // (2.37.12) a title shown on one page only, instead of the person's title from People (e.g. the heads of
+  // Dispute Resolution). Page address → name → title. Other pages show the title from People as before.
+  var PAGE_ROLES = {
+    "dispute-resolution": { "Ivan Loo": "Co-Head", "Preetha Pillai": "Co-Head" }
+  };
+  // function teamList(names) {
+  function teamList(names, pageSlug) {
+    var roles = (pageSlug && PAGE_ROLES[pageSlug]) || {};
     var ul = el("ul", "pa-team");
     names.forEach(function (n) {
       var p = person(n);
+      if (roles.hasOwnProperty(p.name)) p = { name: p.name, role: roles[p.name], photo: p.photo };   // (2.37.12) not changing People's copy
       var li = el("li", "pa-team-item");
       // linked to the person's profile (js/people-links.js) when they have one
       var to = window.SkrinePeople && window.SkrinePeople.href(p.name);
@@ -181,23 +201,88 @@
     if (many) { foot.appendChild(prev); foot.appendChild(next); } else { bar.hidden = true; }
     inner.appendChild(foot);
     hero.appendChild(inner);
+    // (2.37.12) one quote as shown (also used to measure them all, below)
+    function quoteEl(q) {
+      var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
+      bq.appendChild(el("p", null, q.quote));
+      bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      return bq;
+    }
+    // (2.37.12) the band keeps one height: that of the page's longest quote at the current width, so it no
+    // longer grows and shrinks as the quotes change. Measured off-screen once it is on the page, and again
+    // when the window is resized or the web fonts arrive.
+    function fitHeight() {
+      if (!stage.isConnected || !stage.clientWidth) return;
+      var probe = el("div");
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:" + stage.clientWidth + "px";
+      stage.style.position = "relative";
+      var tall = 0;
+      quotes.forEach(function (q) {
+        var bq = quoteEl(q);
+        bq.style.animation = "none";
+        probe.appendChild(bq);
+      });
+      stage.appendChild(probe);
+      Array.prototype.forEach.call(probe.children, function (bq) { tall = Math.max(tall, bq.offsetHeight); });
+      stage.removeChild(probe);
+      stage.style.minHeight = tall ? Math.ceil(tall) + "px" : "";
+    }
+    if (many) {
+      var fitLater = function () { clearTimeout(fitLater.t); fitLater.t = setTimeout(fitHeight, 120); };
+      window.addEventListener("resize", fitLater);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLater);
+      requestAnimationFrame(function () { requestAnimationFrame(fitHeight); });
+      window.addEventListener("load", fitLater);
+    }
     function go(i) {
       qi = (i + quotes.length) % quotes.length;
       var q = quotes[qi];
       stage.textContent = "";
-      var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
-      bq.appendChild(el("p", null, q.quote));
-      bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      // var bq = el("blockquote", "pa-qband-quote" + (q.quote.length > 110 ? " is-long" : ""));
+      // bq.appendChild(el("p", null, q.quote));
+      // bq.appendChild(el("cite", null, String(q.source).replace(/\s+\d{4}(\s*[\/–-]\s*\d{2,4})?$/, "")));   // no year
+      var bq = quoteEl(q);
       stage.appendChild(bq);
       count.textContent = many ? String(qi + 1).padStart(2, "0") + " / " + String(quotes.length).padStart(2, "0") : "";
       fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
     }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function restart() { clearInterval(timer); if (many && !reduce) timer = setInterval(function () { go(qi + 1); }, 7000); }
+    // function restart() { clearInterval(timer); if (many && !reduce) timer = setInterval(function () { go(qi + 1); }, 7000); }
+    // (2.34.7) the timer can pause and carry on: "left" is what remains of the 7 seconds, "t0" when it last started
+    var left = 7000, t0 = 0, paused = false;
+    function tick(ms) {
+      clearTimeout(timer);
+      if (!many || reduce) return;
+      left = ms; t0 = Date.now();
+      timer = setTimeout(function () { go(qi + 1); tick(7000); }, ms);
+    }
+    function restart() { tick(7000); }
     prev.addEventListener("click", function () { go(qi - 1); restart(); });
     next.addEventListener("click", function () { go(qi + 1); restart(); });
-    hero.addEventListener("mouseenter", function () { clearInterval(timer); hero.classList.add("is-paused"); });
-    hero.addEventListener("mouseleave", function () { hero.classList.remove("is-paused"); go(qi); restart(); });
+    // hero.addEventListener("mouseenter", function () { clearInterval(timer); hero.classList.add("is-paused"); });
+    hero.addEventListener("mouseenter", function () {
+      if (paused) return;
+      paused = true;
+      clearTimeout(timer);
+      left = Math.max(0, left - (Date.now() - t0));   // what was still to run
+      hero.classList.add("is-paused");                // (CSS pauses the progress bar where it is)
+    });
+    // hero.addEventListener("mouseleave", function () { hero.classList.remove("is-paused"); go(qi); restart(); });
+    // (2.34.7) leaving the band no longer redraws the same quote (that replayed its fade-in: a flicker);
+    // only the progress bar starts again, with the timer
+    // hero.addEventListener("mouseleave", function () {
+    //   hero.classList.remove("is-paused");
+    //   fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+    //   restart();
+    // });
+    // (2.34.7) leaving the band carries on from where it paused: the bar and the timer are not started again
+    hero.addEventListener("mouseleave", function () {
+      if (!paused) return;
+      paused = false;
+      hero.classList.remove("is-paused");
+      if (many && !reduce) tick(left);
+    });
     go(0);
     restart();
     return show(hero);
@@ -210,8 +295,12 @@
     if (Array.isArray(page.quotes)) return page.quotes.length ? quoteBand(page.quotes) : null;
     // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only)
     var TP = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices;
-    var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
-    if (tq && tq.length) return quoteBand(tq);
+    // var tq = TP && TP[isDisputes ? "dispute-resolution" : page.slug];
+    // if (tq && tq.length) return quoteBand(tq);
+    // (Dec 2026) each side has its own quotes: a disputes page uses its own list when it has one (else the
+    // dispute resolution quotes), an advisory page only its own; a page listed with none shows no band
+    var tq = TP && (TP.hasOwnProperty(page.slug) ? TP[page.slug] : isDisputes ? TP["dispute-resolution"] : null);
+    if (tq) return tq.length ? quoteBand(tq) : null;
     var key = isDisputes ? "litigation-and-arbitration" : REC_KEY[page.slug];
     var rec = key && REC[key];
     return rec && rec.quotes && rec.quotes.length ? quoteBand(rec.quotes) : null;
@@ -270,10 +359,89 @@
 
     // each ranking as a dark "honour" card, in the look of the home page's Awards: the band / tier large in a
     // metallic finish (or the directory, when no band is given), the directory and year above, the area below
+    /* (17 Dec 2026) the layout of the home page's Firm awards: one dark panel (the cards' charcoal, red edge and
+       red glow), the ranking on show large on the left (directory, then the practice area, then the result and
+       year), and an index of every ranking on the right. It rolls on by itself every 5 seconds and pauses
+       while the pointer is over it; click a ranking in the index to show it. (?rk=cards: the cards before.) */
+    var rkPick = (/[?&]rk=(cards|light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+    if (items.length && !rkPick) {
+      var parts = items.map(function (r) {
+        var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
+        return { dir: ym ? ym[1] : r.dir, year: ym ? ym[2] : "", area: r.area || (page.title || page.name || ""), result: r.tier || "Ranked" };
+      });
+      var roll = el("div", "cv2-rr" + (parts.length > 1 ? "" : " is-single"));
+      var glow = el("span", "cv2-rk-glow"); glow.setAttribute("aria-hidden", "true"); roll.appendChild(glow);
+      var stage = el("div", "cv2-rr-stage");
+      var uid = "rr" + Math.random().toString(36).slice(2, 7);
+      parts.forEach(function (p, i) {
+        var fig = el("figure", "cv2-rr-item" + (i === 0 ? " is-current" : ""));
+        fig.id = uid + "-" + i;
+        if (parts.length > 1) { fig.setAttribute("role", "tabpanel"); fig.setAttribute("aria-labelledby", uid + "-t" + i); }
+        fig.appendChild(el("strong", "cv2-rr-dir", p.dir.replace(/-/g, "‑")));
+        if (p.area) fig.appendChild(el("span", "cv2-rr-area", p.area));
+        var foot = el("p", "cv2-rr-foot");
+        foot.appendChild(el("span", "cv2-rr-result", p.result));
+        if (p.year) foot.appendChild(el("span", "cv2-rr-year", p.year));
+        fig.appendChild(foot);
+        stage.appendChild(fig);
+      });
+      roll.appendChild(stage);
+      if (parts.length > 1) {
+        var side = el("div", "cv2-rr-side");
+        // side.appendChild(el("p", "cv2-rr-label", "Rankings · " + parts.length));
+        side.appendChild(el("p", "cv2-rr-label", "Rankings"));   // (the count removed)
+        var ol = el("ol", "cv2-rr-index");
+        ol.setAttribute("role", "tablist");
+        ol.setAttribute("aria-label", "Choose a ranking");
+        var tabs = [];
+        parts.forEach(function (p, i) {
+          var li2 = el("li");
+          var b = el("button", "");
+          b.type = "button"; b.id = uid + "-t" + i;
+          b.setAttribute("role", "tab"); b.setAttribute("aria-controls", uid + "-" + i);
+          b.setAttribute("aria-selected", String(i === 0)); b.tabIndex = i === 0 ? 0 : -1;
+          b.appendChild(el("span", "cv2-rr-yr", p.result));
+          b.appendChild(el("span", "cv2-rr-src", p.dir));
+          li2.appendChild(b); ol.appendChild(li2); tabs.push(b);
+        });
+        side.appendChild(ol);
+        roll.appendChild(side);
+        var figs = stage.children, at = 0, timer = null, held = false;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var showAt = function (i) {
+          i = (i + parts.length) % parts.length;
+          if (i === at) return;
+          var out = figs[at];
+          out.classList.remove("is-current"); out.classList.add("is-gone");
+          setTimeout(function () { out.classList.remove("is-gone"); }, 800);
+          at = i;
+          figs[i].classList.remove("is-gone"); figs[i].classList.add("is-current");
+          tabs.forEach(function (t, k) { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+        };
+        var run = function () { clearInterval(timer); if (reduce || held) return; timer = setInterval(function () { showAt(at + 1); }, 2000); };   // (was 5000, then 3500: now every 2 seconds)
+        tabs.forEach(function (t, k) {
+          t.addEventListener("click", function () { showAt(k); run(); });
+          t.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+            if (!d) return;
+            e.preventDefault(); showAt(at + d); tabs[at].focus();
+          });
+        });
+        roll.addEventListener("mouseenter", function () { held = true; run(); });
+        roll.addEventListener("mouseleave", function () { held = false; run(); });
+        roll.addEventListener("focusin", function () { held = true; run(); });
+        roll.addEventListener("focusout", function () { held = false; run(); });
+        run();
+      }
+      sec.appendChild(roll);
+      return show(sec);
+    }
+
     if (items.length) {
       var cards = el("ul", "cv2-rk-grid");
       // design options for review (mock-up): ?rk=light | stats | ribbon | red  (no ?rk: the dark cards)
-      var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      // var rkStyle = (/[?&]rk=(light|stats|ribbon|red)\b/.exec(location.search) || [])[1];
+      var rkStyle = rkPick === "cards" ? "" : rkPick;
       if (rkStyle) cards.classList.add("cv2-rk-grid--" + rkStyle);
       items.forEach(function (r) {
         var ym = r.dir.match(/^(.*?)\s+(\d{4})$/);
@@ -430,6 +598,31 @@
     return show(sec);
   }
 
+  /* (2.34.0) an Our Work row opens and closes smoothly: its text slides down / up and fades
+     (Web Animations API), instead of appearing in one jump. A second click mid-way turns it
+     round from where it is. People who ask for reduced motion get the plain open / close. */
+  var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function slideRow(item, open) {
+    var body = item.querySelector(".pa-rel-body");
+    if (!body || REDUCED_MOTION || !body.animate) { item.open = open; return; }
+    var from = item.open ? body.getBoundingClientRect().height : 0;
+    if (item._slide) { item._slide.onfinish = null; item._slide.cancel(); }
+    if (open) item.open = true;
+    item.classList.toggle("is-closing", !open);
+    var to = open ? body.scrollHeight : 0;
+    body.style.overflow = "hidden";
+    item.classList.add("is-animating");   // (Dec 2026) css: will-change while it slides
+    var a = item._slide = body.animate(
+      [{ height: from + "px", opacity: open ? 0.2 : 1 }, { height: to + "px", opacity: open ? 1 : 0 }],
+      { duration: open ? 420 : 320, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" });
+    a.onfinish = function () {
+      item._slide = null;
+      body.style.overflow = "";
+      item.classList.remove("is-closing", "is-animating");
+      if (!open) item.open = false;
+    };
+  }
+
   function groupsSection(groups, title) {
     var sec = el("section", "pa-related");
     var head = el("div", "pa-related-head");
@@ -452,6 +645,12 @@
       sum.appendChild(el("span", "pa-rel-name", g.title));
       sum.appendChild(icon("fa-solid fa-plus pa-rel-icon"));
       item.appendChild(sum);
+      // (2.34.0) smooth open / close (slideRow)
+      item.classList.add("is-sliding");
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        slideRow(item, !item.open || item.classList.contains("is-closing"));
+      });
       if (g.items.length) {
         var body = el("div", "pa-rel-body");
         var ul = el("ul", "pa-rel-points");
@@ -469,8 +668,11 @@
     if (list.children.length) sec.appendChild(list); else all.remove();
     all.addEventListener("click", function () {
       var items = list.querySelectorAll("details");
-      var open = Array.prototype.some.call(items, function (x) { return !x.open; });
-      items.forEach(function (x) { x.open = open; });
+      // var open = Array.prototype.some.call(items, function (x) { return !x.open; });
+      // items.forEach(function (x) { x.open = open; });
+      // (2.34.0) all rows slide open / closed together (slideRow)
+      var open = Array.prototype.some.call(items, function (x) { return !x.open || x.classList.contains("is-closing"); });
+      items.forEach(function (x) { if (open !== (x.open && !x.classList.contains("is-closing"))) slideRow(x, open); });
       all.textContent = open ? "Collapse all" : "Expand all";
     });
     return sec;
@@ -524,7 +726,9 @@
     // side.appendChild(el("p", "cv2-split-kind", otherLabel));
     if (theirs.length) side.appendChild(groupsSection(theirs, otherLabel));
     else side.appendChild(el("h3", "pa-section-title cv2-split-head", otherLabel));
-    if (people.length) side.appendChild(teamBlock(other));
+    // if (people.length) side.appendChild(teamBlock(other));
+    // opts.otherTeam false: the other side's Key Contacts are already shown (the same people, beside the overview)
+    if (people.length && opts.otherTeam !== false) side.appendChild(teamBlock(other));
     var go = el("a", "cv2-split-go", (opts.goText || "Visit " + other.title) + " ");
     go.href = otherHref;
     go.appendChild(icon("fa-solid fa-arrow-right"));
@@ -587,7 +791,20 @@
     var ov = el("section", "pa-overview reveal");
     if (page.intro.length) {
       ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));
-      page.intro.forEach(function (p) { ov.appendChild(el("p", "pa-overview-text", p)); });
+      // page.intro.forEach(function (p) { ov.appendChild(el("p", "pa-overview-text", p)); });
+      // (Dec 2026) a line starting with "•" (or "- ") is a bullet; bullets in a row make one list
+      // (wp-admin: Overview, one paragraph per line)
+      var ovList = null;
+      page.intro.forEach(function (p) {
+        var b = /^\s*(?:[•·▪●◦]|-)\s+/.exec(p);
+        if (b) {
+          if (!ovList) ovList = ov.appendChild(el("ul", "pa-rel-points pa-overview-list"));
+          ovList.appendChild(el("li", null, p.slice(b[0].length)));
+        } else {
+          ovList = null;
+          ov.appendChild(el("p", "pa-overview-text", p));
+        }
+      });
     } else if (page.introNote) {
       // no write-up yet: a small note in its place (data: "introNote" in js/practice-data-v2.js)
       ov.appendChild(el("h2", "pa-section-title", overviewTitle || "Overview"));
@@ -599,6 +816,7 @@
     cols.appendChild(show(ov));
     // the side column: this page's own Key Contacts, named after the page
     var aside = el("aside", "cv2-side reveal");
+    var wide = null;   // (2.37.12) a long list goes under the overview instead
     if (noSide) {
       // nothing beside the overview
     } else if (page.contacts.length) {
@@ -606,7 +824,15 @@
       var box = el("div", "pa-team-box" + (page.contacts.length > 6 ? " cv2-team--two" : ""));
       box.appendChild(el("p", "cv2-team-for", page.title));
       box.appendChild(el("h2", "pa-section-title", "Key Contacts"));
-      box.appendChild(teamList(page.contacts));
+      // box.appendChild(teamList(page.contacts));
+      box.appendChild(teamList(page.contacts, page.slug));   // (2.37.12) with the page's own titles (PAGE_ROLES)
+      // (2.37.12) a very long list (more than 12, e.g. Dispute Resolution): not beside the overview (it ran far below
+      // it, leaving a large gap) but under it, the full width, four per row; the overview takes the full width too
+      if (page.contacts.length > 12) {
+        box.classList.add("cv2-team--wide");
+        wide = el("section", "cv2-team-wide reveal");
+        wide.appendChild(box);
+      } else
       aside.appendChild(box);
     } else if (page.contactsNote) {
       // no contacts named yet: the box with a small note (data: "contactsNote" in js/practice-data-v2.js)
@@ -619,6 +845,7 @@
     if (aside.children.length) cols.appendChild(show(aside));
     else cols.classList.add("cv2-cols--single");
     root.appendChild(cols);
+    if (wide) root.appendChild(show(wide));   // (2.37.12) the long Key Contacts list, under the overview
   }
 
   /* ---------- Layout 5: the Dispute Resolution container (css/capabilities-v2.css .cv2-drf)
@@ -927,7 +1154,9 @@
       a.appendChild(el("span", "sr-num", pad(i + 1)));
       var txt = el("span", "sr-text");
       txt.appendChild(el("span", "sr-name", x.title));
-      txt.appendChild(el("span", "sr-meta", x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
+      // txt.appendChild(el("span", "sr-meta", x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
+      // 2.41.10: the "N key contacts" line is marked so phones can leave it out (css/capabilities.css)
+      txt.appendChild(el("span", "sr-meta" + (x.disputes ? "" : " sr-meta--count"), x.disputes ? "Advisory & disputes" : (x.contacts.length ? x.contacts.length + (x.contacts.length === 1 ? " key contact" : " key contacts") : "")));
       a.appendChild(txt);
       a.appendChild(icon("fa-solid fa-arrow-right sr-arrow"));
       a.addEventListener("mouseenter", function () { showSector(i); });
@@ -1099,7 +1328,9 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (every && !reduce) {
       var hold = { hover: false, focus: false, touch: false, away: true }, timer = 0, touchTimer = 0;
-      var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden; };
+      // var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden; };
+      // (Dec 2026) also held while a matter card is open (readMore)
+      var held = function () { return hold.hover || hold.focus || hold.touch || hold.away || document.hidden || sec.classList.contains("has-open-card"); };
       var tick = function () {
         if (held() || !looping) return;
         by(1, 800);
@@ -1373,55 +1604,73 @@
   /* other: the page's disputes side. Its matters (write-up, else lawyer profiles; no stand-in
      content) join the same carousel, alternating with the page's own, as red cards (.cv2-mt--disputes). */
   function addMatters(root, page, isDisputes, parentSlug, other) {
-    var list, note;
-    var theirs = [];
-    if (other) {
+    // (2.32.0: the old way, switched off)
+    // var list, note;
+    // var theirs = [];
+    // if (other) {
+      // // theirs = other.matters && other.matters.length
+      // //   ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
+      // //   : mattersFor(other, true, page.slug);
+      // // (WordPress: "mattersAuto" adds the matching ones from lawyer profiles after the typed ones)
       // theirs = other.matters && other.matters.length
-      //   ? other.matters.map(function (t) { return { text: t, area: other.title } ; })
-      //   : mattersFor(other, true, page.slug);
-      // (WordPress: "mattersAuto" adds the matching ones from lawyer profiles after the typed ones)
-      theirs = other.matters && other.matters.length
-        ? (other.mattersAuto ? ownMatters(other).concat(mattersFor(other, true, page.slug)) : ownMatters(other))
-        : mattersFor(other, true, page.slug);
-      theirs.forEach(function (m) { m.disputes = true; });
-    }
-    if (page.matters && page.matters.length) {
-      // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
-      // list = page.matters.map(function (t) { return { text: t, area: page.title }; });
-      list = page.mattersAuto ? ownMatters(page).concat(mattersFor(page, isDisputes, parentSlug)) : ownMatters(page);
-      note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
-    } else {
-      list = mattersFor(page, isDisputes, parentSlug);
-      note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
-    }
-    if (!list.length) {
-      // the Transaction News titles for this area (no values), else example text
-      var key = { "corporate-and-commercial": "corporate", "mergers-and-acquisitions": "corporate", "real-estate": "real-estate", "construction-engineering-projects-and-infrastructure": "construction-and-engineering", "employment": "employment", "banking-and-finance": "banking-and-finance" }[page.slug];
-      list = key ? DEALS.filter(function (d) { return d.areas.indexOf(key) > -1; }).slice(0, 8).map(function (d) { return { text: d.title, area: "Transaction News", href: d.url }; }) : [];
-      note = "Matters from Transaction News on skrine.com; card titles generated. Shown for design review.";
-    }
-    if (!list.length && !theirs.length) {
-      list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
-      note = "Example content for design review only.";
-    }
-    // list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
-    // list = spreadTitles(list);
-    // WordPress: a card title typed for a matter is kept, typed matters keep their order, and hidden ones are left out
-    list.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area); });
-    list = keepOwn(list).filter(notHidden(page));
+        // ? (other.mattersAuto ? ownMatters(other).concat(mattersFor(other, true, page.slug)) : ownMatters(other))
+        // : mattersFor(other, true, page.slug);
+      // theirs.forEach(function (m) { m.disputes = true; });
+    // }
+    // if (page.matters && page.matters.length) {
+      // // the write-up's own "Selected Experience" (data: "matters" in js/practice-data-v2.js) comes first
+      // // list = page.matters.map(function (t) { return { text: t, area: page.title }; });
+      // list = page.mattersAuto ? ownMatters(page).concat(mattersFor(page, isDisputes, parentSlug)) : ownMatters(page);
+      // note = "Matters from the practice area write-up; card titles generated. Shown for design review.";
+    // } else {
+      // list = mattersFor(page, isDisputes, parentSlug);
+      // note = "Matters from lawyer profiles on skrine.com; card titles generated. Shown for design review.";
+    // }
+    // if (!list.length) {
+      // // the Transaction News titles for this area (no values), else example text
+      // var key = { "corporate-and-commercial": "corporate", "mergers-and-acquisitions": "corporate", "real-estate": "real-estate", "construction-engineering-projects-and-infrastructure": "construction-and-engineering", "employment": "employment", "banking-and-finance": "banking-and-finance" }[page.slug];
+      // list = key ? DEALS.filter(function (d) { return d.areas.indexOf(key) > -1; }).slice(0, 8).map(function (d) { return { text: d.title, area: "Transaction News", href: d.url }; }) : [];
+      // note = "Matters from Transaction News on skrine.com; card titles generated. Shown for design review.";
+    // }
+    // if (!list.length && !theirs.length) {
+      // list = EXAMPLE_MATTERS.map(function (t) { return { text: t, area: page.title }; });
+      // note = "Example content for design review only.";
+    // }
+    // // list.forEach(function (m) { m.title = matterTitle(m.text, m.area); });
+    // // list = spreadTitles(list);
+    // // WordPress: a card title typed for a matter is kept, typed matters keep their order, and hidden ones are left out
+    // list.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area); });
+    // list = keepOwn(list).filter(notHidden(page));
+    // if (theirs.length) {
+      // // theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
+      // // theirs = spreadTitles(theirs);
+      // theirs.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
+      // theirs = keepOwn(theirs).filter(notHidden(other));
+      // // advisory and disputes in turn, up to 16 cards
+      // var both = [];
+      // for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
+        // if (list[k]) both.push(list[k]);
+        // if (theirs[k]) both.push(theirs[k]);
+      // }
+      // list = both.slice(0, 16);
+      // note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
+    // }
+    // (2.32.0) only the matters typed for the page (Selected Matters), in the order typed, with the typed
+    // matters of its disputes side in turn as red cards: never the lawyer profiles, Transaction News or
+    // example text. Nothing typed: no Selected Matters section. (The old way is kept above, switched off.)
+    var list = ownMatters(page), note = null;
+    var theirs = other ? ownMatters(other) : [];
+    if (!list.length && !theirs.length) return;
+    list.forEach(function (m) { m.title = m.title || matterTitle(m.text, m.area); });
+    theirs.forEach(function (m) { m.disputes = true; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
     if (theirs.length) {
-      // theirs.forEach(function (m) { m.title = matterTitle(m.text, m.area, "Dispute"); });
-      // theirs = spreadTitles(theirs);
-      theirs.forEach(function (m) { m.own = !!m.title; m.title = m.title || matterTitle(m.text, m.area, "Dispute"); });
-      theirs = keepOwn(theirs).filter(notHidden(other));
-      // advisory and disputes in turn, up to 16 cards
+      // advisory and disputes in turn, every one of them
       var both = [];
       for (var k = 0; k < Math.max(list.length, theirs.length); k++) {
         if (list[k]) both.push(list[k]);
         if (theirs[k]) both.push(theirs[k]);
       }
-      list = both.slice(0, 16);
-      note = (list.some(function (m) { return !m.disputes; }) ? (note || "") + " " : "") + "Disputes matters in red.";
+      list = both;
     }
     var cards = list.map(function (m, i) {
       var card = el("article", "cv2-mt" + (m.disputes ? " cv2-mt--disputes" : ""));
@@ -1441,7 +1690,110 @@
       }
       return card;
     });
-    root.appendChild(carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 }));
+    // root.appendChild(carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 }));
+    var mSec = carousel("cv2-matters", "Selected Matters", cards, note, { autoplay: 2500 });
+    root.appendChild(mSec);
+    readMore(mSec);
+  }
+
+  /* (Dec 2026) a long matter: "Read more" under its cut-off text opens the card downwards to the full
+     text (the other cards keep their size). Hovering another card, leaving the carousel, or a tap
+     anywhere else closes it again. Works on the carousel's copies too (one listener on the strip). */
+  function readMore(sec) {
+    var track = sec.querySelector(".cv2-car-track");
+    if (!track) return;
+    var open = null;
+    function mark() {
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) {
+        var p = c.querySelector(".cv2-mt-text");
+        if (!p || c.classList.contains("is-open")) return;
+        var long = p.scrollHeight > p.clientHeight + 2;
+        c.classList.toggle("has-more", long);
+        if (long && !c.querySelector(".cv2-mt-more")) {
+          var b = el("button", "cv2-mt-more", "Read more");
+          b.type = "button";
+          b.setAttribute("aria-expanded", "false");
+          b.appendChild(icon("fa-solid fa-chevron-down"));
+          p.insertAdjacentElement("afterend", b);
+        }
+      });
+    }
+    function lock() {
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) { c.style.height = c.offsetHeight + "px"; });
+      track.classList.add("has-open");
+    }
+    function unlock() {
+      track.classList.remove("has-open");
+      Array.prototype.forEach.call(track.querySelectorAll(".cv2-mt"), function (c) { c.style.height = ""; });
+    }
+    function setLabel(c, isOpen) {
+      var b = c.querySelector(".cv2-mt-more");
+      if (!b) return;
+      b.firstChild.nodeValue = isOpen ? "Show less" : "Read more";
+      b.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+    function close(now) {
+      var c = open;
+      if (!c) return;
+      open = null;
+      sec.classList.remove("has-open-card");
+      setLabel(c, false);
+      var shut = function () {
+        c.classList.remove("is-open");
+        if (!open) unlock();
+      };
+      if (now) { shut(); return; }
+      c.style.height = c.offsetHeight + "px";
+      void c.offsetHeight;
+      c.style.height = (c._h || 0) + "px";
+      setTimeout(shut, 380);
+    }
+    function openCard(c) {
+      if (open === c) return;
+      if (open) close(true);
+      if (!track.classList.contains("has-open")) lock();
+      c._h = parseFloat(c.style.height) || c.offsetHeight;
+      c.classList.add("is-open");
+      c.style.height = "auto";
+      var full = c.offsetHeight;
+      c.style.height = c._h + "px";
+      void c.offsetHeight;
+      c.style.height = full + "px";
+      open = c;
+      sec.classList.add("has-open-card");
+      setLabel(c, true);
+    }
+    track.addEventListener("click", function (e) {
+      var b = e.target.closest(".cv2-mt-more");
+      if (!b) return;
+      e.preventDefault();
+      var c = b.closest(".cv2-mt");
+      if (open === c) close(); else openCard(c);
+    });
+    // another card under the pointer, or the pointer leaves the carousel: back to size
+    track.addEventListener("mouseover", function (e) {
+      var c = e.target.closest(".cv2-mt");
+      if (open && c && c !== open) close();
+    });
+    sec.addEventListener("mouseleave", function () { if (open) close(); });
+    // a tap or click anywhere outside the open card
+    document.addEventListener("pointerdown", function (e) {
+      if (open && !open.contains(e.target)) close();
+    });
+    // the strip moved on (arrows, dots, swipe): close, so nothing stays open out of view
+    track.addEventListener("scroll", function () {
+      if (open && !open.contains(document.activeElement)) {
+        var r = open.getBoundingClientRect(), t = track.getBoundingClientRect();
+        if (r.right < t.left + 20 || r.left > t.right - 20) close(true);
+      }
+    }, { passive: true });
+    requestAnimationFrame(function () { requestAnimationFrame(mark); });
+    setTimeout(mark, 600);
+    var rw = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rw);
+      rw = setTimeout(function () { close(true); mark(); }, 150);
+    });
   }
 
   /* ---------- Insights ---------- */
@@ -1500,18 +1852,33 @@
     // "disputes:<slug>"), or its practice label points here (js/alert-practice-links.js)
     var MAP = window.SKRINE_ALERT_PRACTICE || {};
     var mine = [slug].concat(otherSlug ? [otherSlug] : []);
+    // (2.34.7) a page that replaced others (e.g. Corporate / M&A for Mergers & Acquisitions) also lists what
+    // was tagged with them (D.moved: "area:old" → "area:new")
+    Object.keys(D.moved || {}).forEach(function (k) {
+      var to = String(D.moved[k]).replace(/^(area|disputes):/, "");
+      if (mine.indexOf(to) > -1) mine.push(k.replace(/^(area|disputes):/, ""));
+    });
     var linked = function (a) {
       if (a.areas) return mine.some(function (s) { return a.areas.indexOf("area:" + s) > -1 || a.areas.indexOf("disputes:" + s) > -1; });
       var m = a.practice && MAP[a.practice];
       return !!m && !m.sector && mine.indexOf(m.slug) > -1;
     };
+    // (2.33.0) a Dispute Resolution topic (e.g. Civil Disputes, Commercial Disputes): no Insights picked by
+    // practice label, topic or alert link (the partners asked for none on these pages), only the alerts and
+    // publications chosen for it by hand ("Also show")
+    if (page.parent === "dispute-resolution" && page.parentType !== "sector" && !otherSlug) {
+      keys = null;
+      linked = function () { return false; };
+    }
     if (!keys && !add.length && !ALERTS.some(linked)) return;
     var items = [];
     var alertItem = function (a) {
       var s = alertSlug(a.title);
       return {
         type: a.label || "Alert", date: a.date, title: a.title, by: a.authors || "",
-        img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg",
+        // img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg",
+        // (2.38.0) the alert's own picture (featured image) first, as on the Alerts page
+        img: a.image || (window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg"),
         href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html?q=" + encodeURIComponent(a.title)
       };
     };
@@ -1572,7 +1939,7 @@
   if (detail) {
     // WordPress prints the page's text here for search engines; the designed page replaces it
     detail.textContent = "";
-    var q = new URLSearchParams(location.search);
+    var q = new URLSearchParams(window.SKRINE_QS || location.search);
     var dSlug = q.get("disputes"), aSlug = q.get("area");
     // old addresses: the Regulatory Compliance and White-Collar Defence Disputes page is now part of the one page
     var MOVED = { "white-collar-defence": "regulatory-compliance-and-white-collar-defence", "regulatory-compliance-and-white-collar-defence-disputes": "regulatory-compliance-and-white-collar-defence" };
@@ -1614,7 +1981,15 @@
       // Our Work split: Disputes wide, its Advisory side narrow (not for areas sitting only under Dispute Resolution)
       // addWork(detail, X, "Disputes", X.parent !== "dispute-resolution" ? parent : null, "Advisory", parentUrl(X));
       // disputes only: no Advisory box
-      addWork(detail, X, "Disputes", null);
+      // addWork(detail, X, "Disputes", null);
+      // (2.37.8) a sector's disputes page (Aviation, Maritime and Shipping): Our Work in the sector design
+      // (numbered rows, as on a sector without a Disputes side); practice areas' disputes pages as before
+      if (isSector) {
+        var xw = workGroups(X.groups || []).filter(function (g) { return !g.title || g.items.length; });
+        if (xw.length) detail.appendChild(sectorWork(xw));
+      } else {
+        addWork(detail, X, "Disputes", null);
+      }
       addRecognition(detail, X, true);
       addMatters(detail, X, true, X.parent);
       addInsights(detail, X.slug, true);
@@ -1760,12 +2135,22 @@
       // One page for advisory and disputes: overview full width; Our Work split, Advisory wide
       // (with this page's Key Contacts) and Disputes narrow (its contacts, a way to Dispute Resolution);
       // Recognition, Selected Matters and Insights cover both
+      // (2.34.0: Recognition and Selected Matters now only this page's own; Insights still cover both)
       var AX = A.disputes ? D.disputes[A.disputes] : null;
       body(detail, A, [], null, !!AX);
-      addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
-        { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
-      addRecognition(detail, A, false, AX);
-      addMatters(detail, A, false, undefined, AX);
+      // addWork(detail, A, "Advisory", AX, "Disputes", areaUrl("dispute-resolution"),
+      //   { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+      // (2.37.11) as on sector pages (2.37.7): a practice area whose disputes page is listed under Dispute
+      // Resolution opens that page; otherwise Dispute Resolution
+      var ownDRp = AX && A.disputes && DR_LABEL.hasOwnProperty(A.disputes);
+      addWork(detail, A, "Advisory", AX, "Disputes", ownDRp ? disputesPageUrl(A.disputes) : areaUrl("dispute-resolution"),
+        { ownContacts: true, goText: ownDRp ? "Explore our " + AX.title + " practice" : "Explore our Dispute Resolution practice" });
+      // addRecognition(detail, A, false, AX);
+      // addMatters(detail, A, false, undefined, AX);
+      // (2.34.0) this page: only its own (advisory) Recognition and Selected Matters; the disputes side's
+      // show only on its own disputes page (opened from Dispute Resolution)
+      addRecognition(detail, A, false);
+      addMatters(detail, A, false);
       addInsights(detail, A.slug, A.kind === "disputes-only", AX ? AX.slug : null);
       addFaq(detail, A);
       others(detail, "Other Practice Areas", PRACTICES, A.slug, areaUrl);
@@ -1782,7 +2167,7 @@
   if (sdetail) {
     // WordPress prints the sector's text here for search engines; the designed page replaces it
     sdetail.textContent = "";
-    var S = SECTOR[new URLSearchParams(location.search).get("sector")];
+    var S = SECTOR[new URLSearchParams(window.SKRINE_QS || location.search).get("sector")];
     if (!S) {
       sdetail.appendChild(el("h1", "page-title", "Sector not found"));
       var sb = el("a", "btn btn--outline", "See all sectors");
@@ -1798,19 +2183,29 @@
         : (window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.practices[S.slug]) || [];
       // if (SQ.length) sdetail.appendChild(quoteBand(SQ));
       // with quotes: one panel, the photo a faded backdrop behind the quote (no separate photo block)
+      // if (SQ.length) {
+      //   var SB = quoteBand(SQ);
+      //   SB.classList.add("pa-qband--photo");
+      //   var sph = el("div", "pa-qband-photo");
+      //   sph.setAttribute("aria-hidden", "true");
+      //   var spi = el("img");
+      //   spi.src = imgSrc(S.img);
+      //   spi.alt = "";
+      //   sph.appendChild(spi);
+      //   SB.insertBefore(sph, SB.firstChild);
+      //   sdetail.appendChild(SB);
+      // } else {
+      //   sdetail.appendChild(bannerFor(S.img));
+      // }
+      // (2.41.1) every sector shows its whole photo at the top, as the sectors without quotes do; with quotes, the photo
+      // is a little shorter and the quotes follow in their own band (easier to read, the photo not faded)
+      var SBN = bannerFor(S.img);
       if (SQ.length) {
-        var SB = quoteBand(SQ);
-        SB.classList.add("pa-qband--photo");
-        var sph = el("div", "pa-qband-photo");
-        sph.setAttribute("aria-hidden", "true");
-        var spi = el("img");
-        spi.src = imgSrc(S.img);
-        spi.alt = "";
-        sph.appendChild(spi);
-        SB.insertBefore(sph, SB.firstChild);
-        sdetail.appendChild(SB);
+        SBN.classList.add("pa-hero--short");
+        sdetail.appendChild(SBN);
+        sdetail.appendChild(quoteBand(SQ));
       } else {
-        sdetail.appendChild(bannerFor(S.img));
+        sdetail.appendChild(SBN);
       }
       // a sector with a disputes side (its own disputes write-up, or only separate disputes
       // lawyers: "disputesContacts"): the practice area template, overview full width, Our Work
@@ -1818,15 +2213,34 @@
       // to Dispute Resolution). Otherwise the sector layout as before.
       var SX = S.disputes ? D.disputes[S.disputes]
         : (S.disputesContacts && S.disputesContacts.length ? { slug: "", title: S.title + " Disputes", groups: [], contacts: S.disputesContacts } : null);
+      // (Dec 2026) the same people on both sides (Consumer Products, Industrials & Manufacturing: one contact list
+      // in the document): one Key Contacts box beside the overview, as on a sector without a disputes side,
+      // and neither box in Our Work repeats them
+      var sameTeam = !!(SX && S.contacts.length && (SX.contacts || []).length === S.contacts.length &&
+        SX.contacts.every(function (n) { var a = person(n).name; return S.contacts.some(function (m) { return person(m).name === a; }); }));
       if (SX) {
         // body(sdetail, S, [S.disputes ? disputesLink(D.disputes[S.disputes]) : null]);   (red Disputes card)
-        body(sdetail, S, [], null, true);
-        addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
-          { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+        // body(sdetail, S, [], null, true);
+        body(sdetail, S, [], null, !sameTeam);
+        // addWork(sdetail, S, "Advisory", SX, "Disputes", areaUrl("dispute-resolution"),
+        //   { ownContacts: true, goText: "Explore our Dispute Resolution practice" });
+        // (2.37.7) a sector whose disputes page is listed under Dispute Resolution (Aviation, Maritime and
+        // Shipping) opens that page; the others (no page of their own there) open Dispute Resolution
+        var ownDR = S.disputes && SX.slug && DR_LABEL.hasOwnProperty(S.disputes);
+        addWork(sdetail, S, "Advisory", SX, "Disputes", ownDR ? disputesPageUrl(S.disputes) : areaUrl("dispute-resolution"),
+          { ownContacts: !sameTeam, otherTeam: !sameTeam, goText: ownDR ? "Explore our " + SX.title + " practice" : "Explore our Dispute Resolution practice" });
       } else {
         body(sdetail, S, []);
         if (S.groups.length) sdetail.appendChild(sectorWork(S.groups));
       }
+      // (2.32.0) Recognition and Selected Matters, as on a practice area's page: the sector's own rankings and
+      // matters, joined by its disputes side's (its matters as red cards). Each section only when something is
+      // typed (no directories or matters filled in from elsewhere).
+      // addRecognition(sdetail, S, false, SX && Array.isArray(SX.recognition) ? SX : null);
+      // addMatters(sdetail, S, false, undefined, SX);
+      // (2.34.0) only the sector's own; its disputes side's show on the sector's disputes page
+      addRecognition(sdetail, S, false);
+      addMatters(sdetail, S, false);
       // related practice areas (as Layout 1): the ones sharing the most key contacts
       var mine = {};
       S.contacts.concat(SX ? SX.contacts : []).forEach(function (n) { mine[person(n).name] = 1; });

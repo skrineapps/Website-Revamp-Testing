@@ -35,7 +35,10 @@ function skrine_person_field_ui() {
 		),
 		'experience'    => array(
 			'kind'     => 'sections',
-			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile.',
+			// 'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile.',
+			// 'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it; move it with ↑ ↓, or remove it with ×.',
+			'help'     => 'One group per practice area, with the matters under it. Each group is a tab under "Experience" on the profile. "+ Add heading" puts a heading (e.g. Compliance) over the matters below it. "+ Sub-point" adds a bullet under a matter (e.g. the cases in "… including the following:"); → turns a matter into a sub-point of the matter above, ← turns it back. Move anything with ↑ ↓, or remove it with ×.',
+			'subheads' => true,   // 2.40.17: "### Heading" sub-headings
 			'add'      => 'Add practice area',
 			'addItem'  => 'Add matter',
 			'headPh'   => 'Practice area, e.g. Mergers and Acquisitions',
@@ -48,15 +51,19 @@ function skrine_person_field_ui() {
 		),
 		'credentials'   => array(
 			'kind'     => 'sections',
-			'help'     => 'Groups such as Qualifications and Memberships, each with its items (newest first reads best).',
+			// 'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best).',
+			'help'     => 'Groups such as Qualifications and Directorships, each with its items (newest first reads best). "+ Sub-point" adds a bullet under an item (e.g. the details under a degree); → turns an item into a sub-point of the item above, ← turns it back.',
+			'subpoints' => true,   // 2.40.21: "-- text" sub-points under an item
+			'subPh'    => 'Sub-point, e.g. First Class Honours',
 			'add'      => 'Add group',
 			'addItem'  => 'Add item',
 			'headPh'   => 'Group, e.g. Qualifications',
 			'itemPh'   => 'e.g. Advocate and Solicitor, High Court of Malaya (2005)',
-			'headings' => array( 'Qualifications', 'Memberships', 'Professional Affiliations', 'Directorships' ),
+			// 'headings' => array( 'Qualifications', 'Memberships', 'Professional Affiliations', 'Directorships' ),
+			'headings' => array( 'Qualifications', 'Directorships', 'Professional Affiliations' ),
 			'example'  => array(
 				array( 'Qualifications', array( 'Advocate and Solicitor, High Court of Malaya (2005)', 'LL.B. (Hons), University of Malaya (2004)' ) ),
-				array( 'Memberships', array( 'Chartered Institute of Arbitrators (UK)', 'Malaysian Bar' ) ),
+				array( 'Directorships', array( 'Chartered Institute of Arbitrators (UK)', 'Malaysian Bar' ) ),
 			),
 		),
 		'talks'         => array(
@@ -234,7 +241,8 @@ function skrine_person_preview_data() {
 		'email'        => $get( 'email' ),
 		'overview'     => skrine_paragraphs( $content ),
 		'keyAreas'     => skrine_lines( $get( 'key_areas' ) ),
-		'experience'   => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( $get( 'experience' ) ) ),
+		// 'experience'   => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( $get( 'experience' ) ) ),
+		'experience'   => skrine_experience( $get( 'experience' ) ),   // 2.40.17: ### sub-headings
 		'credentials'  => skrine_sections( $get( 'credentials' ) ),
 		'talks'        => skrine_sections( $get( 'talks' ) ),
 		'rankings'     => skrine_lines( $get( 'rankings' ) ),

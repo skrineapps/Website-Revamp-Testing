@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var A = window.SKRINE_AWARDS || [];
-  var Q = new URLSearchParams(location.search);
+  var Q = new URLSearchParams(window.SKRINE_QS || location.search);
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);

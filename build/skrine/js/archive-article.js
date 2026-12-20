@@ -13,7 +13,7 @@
   var el = A.el;
   var COLLECTIONS = window.SKRINE_ARCHIVE_COLLECTIONS;
   var INDEX = window.SKRINE_ARCHIVE_INDEX || {};
-  var qs = new URLSearchParams(location.search);
+  var qs = new URLSearchParams(window.SKRINE_QS || location.search);
   var key = qs.get("c") || "", slug = qs.get("a") || "";
   var C = COLLECTIONS[key];
   var list = INDEX[key] || [];

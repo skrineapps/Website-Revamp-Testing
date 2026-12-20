@@ -19,6 +19,22 @@
   var latestEl = document.getElementById("alertLatest");
   var latestSection = latestEl.closest(".alerts-latest");
   var railEl = document.getElementById("monthRail");
+  // (Dec 2026) a way to the older alerts right under the months, so nobody has to scroll to the footer for the
+  // Archive; added here (not only in alerts.html) so it also shows where the page's wording was saved before
+  if (railEl && !document.querySelector(".month-rail-archive")) {
+    var arcLink = document.createElement("a");
+    arcLink.className = "month-rail-archive";
+    arcLink.href = "archive.html?type=alert";
+    arcLink.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i><span>Archive</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    railEl.parentNode.insertBefore(arcLink, railEl.nextSibling);
+    /* phones and tablets: the months list is hidden there, so the same link sits above the alerts */
+    var listEl = document.getElementById("alertList");
+    if (listEl) {
+      var arcMob = arcLink.cloneNode(true);
+      arcMob.classList.add("month-rail-archive--mobile");
+      listEl.parentNode.insertBefore(arcMob, listEl);
+    }
+  }
   var chipsEl = document.getElementById("alertTopics");
   var searchEl = document.getElementById("alertSearch");
   var resultsEl = document.getElementById("alertResults");
@@ -307,10 +323,10 @@
   });
 
   // alerts.html?q=… (from the site search): start with that search and show the list
-  var startQ = new URLSearchParams(location.search).get("q");
+  var startQ = new URLSearchParams(window.SKRINE_QS || location.search).get("q");
   if (startQ) { searchEl.value = startQ; state.q = startQ; }
   // alerts.html?topic=Transaction%20News (e.g. the home page's "All Transaction News"): start filtered by that topic
-  var askedTopic = (new URLSearchParams(location.search).get("topic") || "").trim().toLowerCase();
+  var askedTopic = (new URLSearchParams(window.SKRINE_QS || location.search).get("topic") || "").trim().toLowerCase();
   var startTopic = askedTopic && ALERTS.map(function (a) { return a.topic; }).filter(function (t) { return t && t.toLowerCase() === askedTopic; })[0];
   if (startTopic) state.topic = startTopic;
   render();

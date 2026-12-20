@@ -44,7 +44,8 @@ function skrine_china_sections() {
 		'skrine_china_practices' => array( 'What we do', 'The practice areas, each opening to its write-up. The first one is open when the page loads.' ),
 		'skrine_china_setup'     => array( 'Setting up in Malaysia', '' ),
 		'skrine_china_team'      => array( 'Team members', '' ),
-		'skrine_china_insights'  => array( 'Insights', 'Every Alert with Chinese in its title is listed automatically (newest first), together with the entries below. An entry below with the same title as an Alert replaces it. The year buttons and counts update themselves.' ),
+		// 'skrine_china_insights'  => array( 'Insights', 'Every Alert with Chinese in its title is listed automatically (newest first), together with the entries below. An entry below with the same title as an Alert replaces it. The year buttons and counts update themselves.' ),
+		'skrine_china_insights'  => array( 'Insights', 'Every Legal Update with Chinese in its title is listed automatically (newest first), together with the entries below. An entry below with the same title as a Legal Update replaces it. The year buttons and counts update themselves. Pictures: a Legal Update shows its own featured image; an entry below can have its own picture (it also replaces the Legal Update\'s); without either, a photo is picked from the title\'s topic.' ),
 	);
 }
 
@@ -128,8 +129,18 @@ function skrine_china_lists() {
 			'title' => array( 'Title', 'text' ),
 			'date'  => array( 'Date (YYYY-MM-DD)', 'text' ),
 			'link'  => array( 'Link', 'url' ),
+			'image' => array( 'Picture (optional; empty: the Legal Update\'s featured image, or a photo picked from the topic)', 'image' ),   // 2.41.5
 		), 'title' ),
 	);
+}
+
+/* 2.41.5: a picture's full address (an upload is already full; a design path is inside the theme) */
+function skrine_desk_img_url( $u ) {
+	$u = trim( (string) $u );
+	if ( '' === $u || preg_match( '#^([a-z][a-z0-9+.-]*:|//|/)#i', $u ) ) {
+		return $u;
+	}
+	return trailingslashit( get_template_directory_uri() ) . ltrim( $u, './' );
 }
 
 /* ---------- reading the values ---------- */
@@ -224,7 +235,8 @@ function skrine_china_insight_items() {
 			if ( '' === $t ) {
 				continue;
 			}
-			$items[]            = array( 'title' => $t, 'date' => isset( $r['date'] ) ? trim( $r['date'] ) : '', 'link' => isset( $r['link'] ) ? trim( $r['link'] ) : '' );
+			// $items[]            = array( 'title' => $t, 'date' => isset( $r['date'] ) ? trim( $r['date'] ) : '', 'link' => isset( $r['link'] ) ? trim( $r['link'] ) : '' );
+			$items[]            = array( 'title' => $t, 'date' => isset( $r['date'] ) ? trim( $r['date'] ) : '', 'link' => isset( $r['link'] ) ? trim( $r['link'] ) : '', 'image' => isset( $r['image'] ) ? trim( $r['image'] ) : '' );
 			$seen[ $key( $t ) ] = true;
 		}
 	}
@@ -236,7 +248,9 @@ function skrine_china_insight_items() {
 			// an alert's own page address is made from the Latin letters of its title (alert.html?a=…), so an
 			// all-Chinese title has none yet: those go to the Alerts list instead of a broken link
 			$own     = '' !== skrine_slugify( $p->post_title ) && '' !== trim( $p->post_content );
-			$items[] = array( 'title' => $p->post_title, 'date' => get_the_date( 'Y-m-d', $p ), 'link' => $own ? get_permalink( $p ) : home_url( '/alerts.html' ) );
+			// $items[] = array( 'title' => $p->post_title, 'date' => get_the_date( 'Y-m-d', $p ), 'link' => $own ? get_permalink( $p ) : home_url( '/alerts.html' ) );
+			// 2.41.5: with the Legal Update's own featured image, when it has one
+			$items[] = array( 'title' => $p->post_title, 'date' => get_the_date( 'Y-m-d', $p ), 'link' => $own ? get_permalink( $p ) : home_url( '/alerts.html' ), 'image' => skrine_thumb( $p->ID ) );
 		}
 	}
 	usort( $items, function ( $a, $b ) {
@@ -434,7 +448,10 @@ add_shortcode( 'skrine_china_insights', function () {
 		$host     = wp_parse_url( $url, PHP_URL_HOST );
 		$external = $host && $host !== $home;
 		$time     = strtotime( $r['date'] );
-		$list    .= '<li data-year="' . esc_attr( substr( $r['date'], 0, 4 ) ) . '"><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
+		// $list    .= '<li data-year="' . esc_attr( substr( $r['date'], 0, 4 ) ) . '"><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
+		// 2.41.5: a chosen picture goes on the card (js/desk.js reads data-img; without one it picks a topic photo)
+		$img      = isset( $r['image'] ) ? skrine_desk_img_url( $r['image'] ) : '';
+		$list    .= '<li data-year="' . esc_attr( substr( $r['date'], 0, 4 ) ) . '"' . ( '' !== $img ? ' data-img="' . esc_url( $img ) . '"' : '' ) . '><a href="' . esc_url( $url ) . '"' . ( $external ? ' target="_blank" rel="noopener"' : '' ) . '>'
 			. '<span class="dk-talk-date">' . esc_html( $time ? gmdate( 'd M Y', $time ) : $r['date'] ) . '</span>'
 			. '<span class="dk-talk-title"' . ( skrine_china_has_zh( $r['title'] ) ? ' lang="zh"' : '' ) . '>' . esc_html( $r['title'] ) . '</span>'
 			. ( $external ? '<i class="fa-solid fa-arrow-up-right-from-square" aria-label="opens in a new tab"></i>' : '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i>' )

@@ -219,6 +219,14 @@ add_action( 'customize_register', function ( $wp ) {
 		if ( ! empty( $id['keys'] ) ) {
 			continue; // a part of a setting ("x[label]"): its default is not passed to get_theme_mod()
 		}
+		// (Dec 2026) a list (JSON): every "%" written as \u0025, which reads back as "%". The stand-in below reached the
+		// Customizer's list editor as it was (not JSON), so a list with a "%" in it (the home page's Individually ranked:
+		// photo paths with %20) opened empty, though the page itself showed it
+		$t = ltrim( $s->default );
+		if ( '' !== $t && ( '[' === $t[0] || '{' === $t[0] ) && null !== json_decode( $s->default ) ) {
+			$s->default = str_replace( '%', '\\u0025', $s->default );
+			continue;
+		}
 		$real       = $s->default;
 		$stand_in   = 'skrine-default-' . md5( $real );
 		$s->default = $stand_in;

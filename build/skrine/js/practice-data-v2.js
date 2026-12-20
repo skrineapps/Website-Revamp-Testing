@@ -269,6 +269,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/litigation-and-arbitration",
    "kind": "disputes-only"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction, Engineering, Projects and Infrastructure page removed from the practice areas: replaced on the site by Construction and Engineering Disputes and Projects, Infrastructure and Energy (the entry is kept here, switched off)
   {
    "slug": "construction-engineering-projects-and-infrastructure",
    "title": "Construction, Engineering, Projects and Infrastructure",
@@ -334,6 +335,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "kind": "practice",
    "disputes": "construction-engineering-projects-and-infrastructure-disputes"
   },
+  */
   {
    "slug": "corporate-and-commercial",
    "title": "Corporate & Commercial",
@@ -778,9 +780,15 @@ window.SKRINE_CAPABILITIES_V2 = {
   {
    "slug": "intellectual-property",
    "title": "Intellectual Property",
+   // (Dec 2026) replaced with the new write-up
+   // "intro": [
+   // "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trade marks, industrial designs, copyright, trade secrets and confidential information.",
+   // "Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, aviation, and industrial and consumer products. We work with associate firms across the region and worldwide to manage portfolios that span more than one jurisdiction."
+   // ]
    "intro": [
-    "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trade marks, industrial designs, copyright, trade secrets and confidential information.",
-    "Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, aviation, and industrial and consumer products. We work with associate firms across the region and worldwide to manage portfolios that span more than one jurisdiction."
+    "As one of the largest and longest-established IP practices in Malaysia, we bring breadth and depth of experience to help clients across the full IP life cycle, from creation and protection through to commercialisation and enforcement. Our work spans registration and portfolio management, litigation and enforcement, and franchising and licensing.",
+    "We advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trademarks, industrial designs, copyright, trade secrets and confidential information. Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, media and entertainment, aviation, and industrial and consumer products.",
+    "Our prosecution lawyers work closely with our litigators, so that registrations are prepared with an understanding of how rights may later be challenged, defended or enforced. Through our network of associate firms across the region and worldwide, we offer a single point of contact for portfolios that span more than one jurisdiction."
    ],
    "groups": [
     {
@@ -891,6 +899,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/regulatory-compliance",
    "kind": "practice"
   },
+  /* (Dec 2026) Mergers and Acquisitions removed from the practice areas (the entry is kept here, switched off)
   {
    "slug": "mergers-and-acquisitions",
    "title": "Mergers and Acquisitions",
@@ -960,6 +969,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/corporate",
    "kind": "practice"
   },
+  */
   {
    "slug": "oil-gas-and-energy",
    "title": "Oil, Gas and Energy",
@@ -1086,6 +1096,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "sectors/telecommunications-media-and-technology",
    "kind": "practice"
   },
+  /* (Dec 2026) Professional Liability and Indemnity removed from the practice areas (the entry is kept here, switched off)
   {
    "slug": "professional-liability-and-indemnity",
    "title": "Professional Liability and Indemnity",
@@ -1129,6 +1140,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/litigation-and-arbitration",
    "kind": "disputes-only"
   },
+  */
   {
    "slug": "real-estate",
    "title": "Real Estate",
@@ -1235,38 +1247,84 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "practice/regulatory-compliance",
    "kind": "disputes-only"
   },
+  // (Dec 2026) Restructuring and Insolvency: advisory and disputes, like Banking and Finance (the old entry, disputes only, below)
+  // {
+  //  "slug": "restructuring-and-insolvency",
+  //  "title": "Restructuring and Insolvency",
+  //  "intro": [
+  //   "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders.",
+  //   "Our work covers schemes of arrangement, judicial management, receivership, liquidation and personal bankruptcy. We work with our banking, corporate and dispute resolution colleagues, including on asset tracing where needed."
+  //  ],
+  //  "groups": [
+  //   {
+  //    "title": "Corporate Liquidation and Winding-Up",
+  //    "items": [
+  //     "Winding-up petitions for creditors and defence of petitions for companies.",
+  //     "Members' and creditors' voluntary liquidations, and advice to liquidators."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Insolvency Litigation",
+  //    "items": [
+  //     "Claims by liquidators, including for undue preference and fraudulent trading.",
+  //     "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Judicial Management",
+  //    "items": [
+  //     "Applications for judicial management orders and the conduct of judicial management."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Personal Bankruptcy",
+  //    "items": [
+  //     "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Receivership",
+  //    "items": [
+  //     "Appointment of receivers and receivers and managers, and enforcement of security."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Schemes of Arrangement and Corporate Rescue",
+  //    "items": [
+  //     "Schemes of arrangement and restraining orders under the Companies Act 2016.",
+  //     "Cross-border debt restructuring and corporate rescue mechanisms."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Sheba Gumis",
+  //   "Claudia Cheah Pek Yee",
+  //   "Sharon Chong Tze Ying",
+  //   "Nimalan Devaraja",
+  //   "Aufa binti Radzi"
+  //  ],
+  //  "img": "practice/restructuring-and-insolvency",
+  //  "kind": "disputes-only"
+  // },
   {
    "slug": "restructuring-and-insolvency",
    "title": "Restructuring and Insolvency",
    "intro": [
-    "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders.",
-    "Our work covers schemes of arrangement, judicial management, receivership, liquidation and personal bankruptcy. We work with our banking, corporate and dispute resolution colleagues, including on asset tracing where needed."
+    "We advise companies, creditors, financial institutions, insolvency practitioners and investors on restructuring and insolvency in Malaysia and across borders. Our work covers schemes of arrangement, judicial management, receivership and liquidation.",
+    "We advise receivers and liquidators on the disposal, leasing and development of assets held by companies in receivership and liquidation. Our experience spans a diverse range of assets, including palm oil refinery, hotel, solar power plant, abandoned property, agriculture land, bulk condominium units, and plant and machinery. Our services encompass:",
+    "• Transaction structuring",
+    "• Information memorandum and letter of acceptance",
+    "• Sale and purchase agreement",
+    "• Lease and tenancy agreement",
+    "• Development agreement",
+    "• Novation, supplemental and ancillary agreement in schemes of arrangement for property development",
+    "• Advice on the regulatory framework governing the transaction"
    ],
    "groups": [
-    {
-     "title": "Corporate Liquidation and Winding-Up",
-     "items": [
-      "Winding-up petitions for creditors and defence of petitions for companies.",
-      "Members' and creditors' voluntary liquidations, and advice to liquidators."
-     ]
-    },
-    {
-     "title": "Insolvency Litigation",
-     "items": [
-      "Claims by liquidators, including for undue preference and fraudulent trading.",
-      "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
-     ]
-    },
     {
      "title": "Judicial Management",
      "items": [
       "Applications for judicial management orders and the conduct of judicial management."
-     ]
-    },
-    {
-     "title": "Personal Bankruptcy",
-     "items": [
-      "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
      ]
     },
     {
@@ -1281,24 +1339,79 @@ window.SKRINE_CAPABILITIES_V2 = {
       "Schemes of arrangement and restraining orders under the Companies Act 2016.",
       "Cross-border debt restructuring and corporate rescue mechanisms."
      ]
+    },
+    {
+     "title": "Voluntary Liquidation",
+     "items": [
+      "Members’ and creditors’ voluntary liquidations, and advice to liquidators."
+     ]
     }
    ],
    "contacts": [
     "Sheba Gumis",
-    "Claudia Cheah Pek Yee",
-    "Sharon Chong Tze Ying",
-    "Nimalan Devaraja",
-    "Aufa binti Radzi"
+    "Jesy Ooi",
+    "Lee Ai Hsian",
+    "Engy Tan"
    ],
    "img": "practice/restructuring-and-insolvency",
-   "kind": "disputes-only"
+   "kind": "practice",
+   "disputes": "restructuring-and-insolvency-disputes",
+   "matters": [
+    "Acted for the receivers and managers of Andaman Resort Sdn. Bhd., a wholly-owned subsidiary of Landmarks Berhad, in the sale of The Andaman in Langkawi to Mutiara Hotels & Resorts Sdn. Bhd. for RM130million.",
+    "Acted for the receivers and managers of PKNP Reneuco Sdn. Bhd., a 95%-owned subsidiary of Reneuco Berhad, in the sale of a large-scale solar photovoltaic power generation plant to SAM 2 Sdn Bhd, an indirect wholly-owned subsidiary of Sunview Group Bhd.",
+    "Acted for liquidators of 11 entities within a group of companies in their disposal of 71 lands in various States of Peninsular Malaysia and other movable assets."
+   ]
   },
+  // {
+  //  "slug": "tax-and-revenue",
+  //  "title": "Tax and Revenue",
+  //  "intro": [
+  //   "We advise Malaysian and international businesses and individuals on direct and indirect tax matters. We help clients assess the tax implications of transactions and business operations, respond to audits and investigations, and challenge assessments and other decisions by revenue authorities.",
+  //   "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings. Customs duties are covered under International Trade, and local authority rates under Real Estate."
+  //  ],
+  //  "groups": [
+  //   {
+  //    "title": "Indirect Tax (Sales and Service Tax)",
+  //    "items": [
+  //     "Sales and service tax (SST) advice on the treatment of goods and services, including registration and exemption issues.",
+  //     "SST audits, disputes and appeals."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Stamp Duty and Real Property Gains Tax",
+  //    "items": [
+  //     "Stamp duty and real property gains tax in connection with transactions and restructurings, including reliefs and exemptions."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Tax Advisory and Incentives",
+  //    "items": [
+  //     "Corporate income tax advice on commercial transactions, business arrangements and restructurings.",
+  //     "Withholding tax and the tax implications of proposed arrangements before implementation.",
+  //     "Tax incentives and exemptions."
+  //    ]
+  //   },
+  //   {
+  //    "title": "Tax Audits, Investigations",
+  //    "items": [
+  //     "Representation in audits and investigations by the Inland Revenue Board of Malaysia, including responding to information requests and making submissions on proposed adjustments."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Sheba Gumis"
+  //  ],
+  //  "img": "practice/tax-and-revenue",
+  //  "kind": "practice",
+  //  "disputes": "tax-and-revenue-disputes"
+  // },
+  // (Dec 2026) Tax and Revenue: the new write-up (the old entry above)
   {
    "slug": "tax-and-revenue",
    "title": "Tax and Revenue",
    "intro": [
     "We advise Malaysian and international businesses and individuals on direct and indirect tax matters. We help clients assess the tax implications of transactions and business operations, respond to audits and investigations, and challenge assessments and other decisions by revenue authorities.",
-    "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings. Customs duties are covered under International Trade, and local authority rates under Real Estate."
+    "Our work ranges from advising on the tax treatment of a proposed transaction to representing clients in negotiations, statutory appeals and judicial review proceedings."
    ],
    "groups": [
     {
@@ -1323,9 +1436,15 @@ window.SKRINE_CAPABILITIES_V2 = {
      ]
     },
     {
-     "title": "Tax Audits, Investigations",
+     "title": "Tax Audits and Investigations",
      "items": [
       "Representation in audits and investigations by the Inland Revenue Board of Malaysia, including responding to information requests and making submissions on proposed adjustments."
+     ]
+    },
+    {
+     "title": "Recognition",
+     "items": [
+      "Legal 500 Asia Pacific 2026: Tax; Tier 2"
      ]
     }
    ],
@@ -1399,6 +1518,53 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "sectors/telecommunications-media-and-technology",
    "kind": "practice",
    "disputes": "technology-media-and-telecommunications-tmt-disputes"
+  },
+  // (Dec 2026) new practice area: Wills, Probate and Estate Administration
+  {
+   "slug": "wills-probate-and-estate-administration",
+   "title": "Wills, Probate and Estate Administration",
+   "intro": [
+    "We advise individuals, families, executors and beneficiaries on planning for succession and on administering estates after a death. We prepare wills that set out our clients’ wishes clearly, and guide families through the court process and the distribution of assets. We act in matters involving family homes, investments, business interests and assets in more than one country."
+   ],
+   "groups": [
+    {
+     "title": "Will Drafting and Review",
+     "items": [
+      "We draft and review wills that reflect each client’s assets, family circumstances and intentions. This includes advice on choosing executors and trustees, appointing guardians for minor children, making specific and charitable gifts, and meeting the formal requirements for a valid will. We also update existing wills after events such as marriage, divorce, the birth of a child or the acquisition of significant assets."
+     ]
+    },
+    {
+     "title": "Grants of Probate and Letters of Administration",
+     "items": [
+      "We act for executors in applying to the High Court for a grant of probate and, where there is no will, for family members seeking letters of administration. We identify the appropriate procedure for the estate, prepare the court papers and see the application through to the issue of the grant."
+     ]
+    },
+    {
+     "title": "Estate Administration and Distribution",
+     "items": [
+      "We assist with the transmission, sale and transfer of real property."
+     ]
+    },
+    {
+     "title": "Cross-Border Estates",
+     "items": [
+      "We advise on wills and estates with a foreign element, taking into account the client’s domicile and the location of the assets. We assist with the resealing in Malaysia of grants issued by qualifying foreign courts, and coordinate with overseas counsel where assets are held abroad."
+     ]
+    },
+    {
+     "title": "Contested Estates",
+     "items": [
+      "We represent executors, administrators and beneficiaries in disputes over the validity or interpretation of wills, entitlement to a grant, the conduct or removal of personal representatives, and claims for provision from an estate."
+     ]
+    }
+   ],
+   "contacts": [
+    "Jesy Ooi",
+    "Nimalan Devaraja",
+    "Engy Tan"
+   ],
+   "img": null,
+   "kind": "practice"
   },
   {
    "slug": "dispute-resolution",
@@ -1478,37 +1644,64 @@ window.SKRINE_CAPABILITIES_V2 = {
    "img": "sectors/aviation",
    "disputes": "aviation-disputes"
   },
+  // (Dec 2026) synced with the partners' write-ups (as in WordPress): overview, work points, the one contact
+  // list, and a Disputes side with the same people (the page shows one Key Contacts box beside the overview)
+  //   {
+  //    "slug": "consumer-products",
+  //    "title": "Consumer Products",
+  //    "intro": [
+  //     "We advise manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
+  //     "Our work covers regulatory compliance, claims and recalls, drawing on our regulatory compliance, intellectual property and dispute resolution practices."
+  //    ],
+  //    "groups": [
+  //     {
+  //      "title": "Advertising, Consumer Protection and Product Compliance",
+  //      "items": [
+  //       "Review of advertising and promotional materials.",
+  //       "Compliance with consumer protection and product safety requirements, including labelling and product liability."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Consumer Claims and Tribunal Proceedings",
+  //      "items": [
+  //       "Representation of suppliers and manufacturers in consumer claims, including before the Tribunal for Consumer Claims."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Product Defect Claims",
+  //      "items": [
+  //       "Claims arising from the sale or supply of allegedly defective goods."
+  //      ]
+  //     },
+  //     {
+  //      "title": "Product Recalls",
+  //      "items": [
+  //       "Planning and managing product recalls, and dealings with regulators."
+  //      ]
+  //     }
+  //    ],
+  //    "contacts": [
+  //     "Kuek Pei Yee",
+  //     "Melissa Long",
+  //     "Alyshea Low Khye Lyn"
+  //    ],
+  //    "img": "sectors/consumer-products"
+  //   }
   {
    "slug": "consumer-products",
    "title": "Consumer Products",
    "intro": [
-    "We advise manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
-    "Our work covers regulatory compliance, claims and recalls, drawing on our regulatory compliance, intellectual property and dispute resolution practices."
+    "We advise and represent manufacturers, suppliers, distributors and retailers of consumer products, including fast-moving consumer goods, automobiles and electrical goods.",
+    "Our work covers advertising and product compliance, consumer claims, product defects and recalls, drawing on our intellectual property and dispute resolution practices."
    ],
    "groups": [
     {
-     "title": "Advertising, Consumer Protection and Product Compliance",
+     "title": "",
      "items": [
-      "Review of advertising and promotional materials.",
-      "Compliance with consumer protection and product safety requirements, including labelling and product liability."
-     ]
-    },
-    {
-     "title": "Consumer Claims and Tribunal Proceedings",
-     "items": [
-      "Representation of suppliers and manufacturers in consumer claims, including before the Tribunal for Consumer Claims."
-     ]
-    },
-    {
-     "title": "Product Defect Claims",
-     "items": [
-      "Claims arising from the sale or supply of allegedly defective goods."
-     ]
-    },
-    {
-     "title": "Product Recalls",
-     "items": [
-      "Planning and managing product recalls, and dealings with regulators."
+      "Reviewing advertising, promotions and marketing claims, including online and influencer campaigns.",
+      "Consumer protection compliance, including e-commerce, pricing, warranties and terms of sale.",
+      "Product safety, labelling and standards requirements for market entry.",
+      "Product recalls, including planning, deciding when to notify, engaging with regulators and managing the recall itself."
      ]
     }
    ],
@@ -1517,7 +1710,8 @@ window.SKRINE_CAPABILITIES_V2 = {
     "Melissa Long",
     "Alyshea Low Khye Lyn"
    ],
-   "img": "sectors/consumer-products"
+   "img": "sectors/consumer-products",
+   "disputes": "consumer-products-disputes"
   },
   {
    "slug": "data-centres-and-digital-infrastructure",
@@ -1646,34 +1840,64 @@ window.SKRINE_CAPABILITIES_V2 = {
    ],
    "img": "sectors/hospitality-and-tourism"
   },
+  // (Dec 2026) synced with the partners' write-ups (as in WordPress): overview, work points, the one contact
+  // list, and a Disputes side with the same people (the page shows one Key Contacts box beside the overview)
+  //   {
+  //    "slug": "industrials-and-manufacturing",
+  //    "title": "Industrials and Manufacturing",
+  //    "intro": [
+  //     "We advise manufacturers and industrial businesses on investment, operations, regulation and disputes in Malaysia, including in the high technology semiconductor and electronics industry.",
+  //     "Our lawyers draw on our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices."
+  //    ],
+  //    "groups": [
+  //     {
+  //      "title": "",
+  //      "items": [
+  //       "Investments, acquisitions and joint ventures, including manufacturing licences and incentives.",
+  //       "Supply, distribution and technology licensing arrangements.",
+  //       "Customs, trade remedies and export controls.",
+  //       "Patent and trade secret protection.",
+  //       "Supply chain and rules of origin issues.",
+  //       "Environmental and occupational safety and health compliance.",
+  //       "Employment and industrial relations, and commercial disputes."
+  //      ]
+  //     }
+  //    ],
+  //    "contacts": [
+  //     "To' Puan Janet Looi",
+  //     "Lim Koon Huan",
+  //     "Sheba Gumis",
+  //     "Manshan Singh"
+  //    ],
+  //    "img": "sectors/industrial-and-manufacturing"
+  //   }
   {
    "slug": "industrials-and-manufacturing",
    "title": "Industrials and Manufacturing",
    "intro": [
-    "We advise manufacturers and industrial businesses on investment, operations, regulation and disputes in Malaysia, including in the high technology semiconductor and electronics industry.",
-    "Our lawyers draw on our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices."
+    "We advise and represent manufacturers and industrial businesses in Malaysia on investment, operations, regulation and disputes, including companies in the semiconductor and electronics sector.",
+    "Our team brings together lawyers from our corporate, competition, employment, intellectual property, international trade, environmental and dispute resolution practices. Clients get one joined-up team, from their first investment through to day-to-day operations and any disputes that arise."
    ],
    "groups": [
     {
      "title": "",
      "items": [
-      "Investments, acquisitions and joint ventures, including manufacturing licences and incentives.",
+      "Investments, acquisitions and joint ventures, including manufacturing licences and investment incentives.",
       "Supply, distribution and technology licensing arrangements.",
-      "Customs, trade remedies and export controls.",
-      "Patent and trade secret protection.",
-      "Supply chain and rules of origin issues.",
-      "Environmental and occupational safety and health compliance.",
-      "Employment and industrial relations, and commercial disputes."
+      "Customs, export controls, supply chain and rules of origin matters.",
+      "Protection of patents and trade secrets.",
+      "Compliance with environmental and occupational safety and health requirements.",
+      "Employment and industrial relations."
      ]
     }
    ],
    "contacts": [
     "To' Puan Janet Looi",
     "Lim Koon Huan",
-    "Sheba Gumis",
-    "Manshan Singh"
+    "Charmayne Ong Poh Yin"
    ],
-   "img": "sectors/industrial-and-manufacturing"
+   "img": "sectors/industrial-and-manufacturing",
+   "disputes": "industrials-and-manufacturing-disputes"
   },
   {
    "slug": "life-sciences-healthcare-biotechnology-and-pharmaceuticals",
@@ -1744,6 +1968,52 @@ window.SKRINE_CAPABILITIES_V2 = {
   }
  ],
  "disputes": {
+  // (Dec 2026) the Disputes side of Restructuring and Insolvency
+  "restructuring-and-insolvency-disputes": {
+   "slug": "restructuring-and-insolvency-disputes",
+   "title": "Restructuring and Insolvency Disputes",
+   "intro": [
+    "We advise and represent creditors, companies, liquidators and other insolvency practitioners in insolvency disputes. Our work covers winding-up petitions, claims by liquidators, disputes over proofs of debt and the conduct of insolvency practitioners, and bankruptcy proceedings."
+   ],
+   "groups": [
+    {
+     "title": "Insolvency Litigation",
+     "items": [
+      "Claims by liquidators, including for undue preference and fraudulent trading.",
+      "Disputes concerning proofs of debt and the conduct of insolvency practitioners."
+     ]
+    },
+    {
+     "title": "Personal Bankruptcy",
+     "items": [
+      "Bankruptcy proceedings for creditors and debtors, and annulment and discharge applications."
+     ]
+    },
+    {
+     "title": "Winding-Up Petitions",
+     "items": [
+      "Winding-up petitions for creditors and defence of petitions for companies."
+     ]
+    }
+   ],
+   "contacts": [
+    "Claudia Cheah Pek Yee",
+    "Sharon Chong Tze Ying",
+    "Nimalan Devaraja",
+    "Aufa binti Radzi",
+    "Vijay Raj",
+    "Ratha Govindasamy",
+    "Brenda Chan"
+   ],
+   "img": "practice/restructuring-and-insolvency",
+   "parent": "restructuring-and-insolvency",
+   "parentType": "practice",
+   "matters": [
+    "Acted for the liquidators of 13 companies in a technology group in recovering assets and debts of about USD300 million, including court examinations and applications to compel statements of affairs.",
+    "Acted for a main contractor and major creditor in opposing a contributory’s application to terminate the winding-up of a property developer. The application failed in the High Court and the Court of Appeal.",
+    "Acted for a bank in recovering post-winding-up interest from guarantors. The Federal Court dismissed the guarantors’ appeal in November 2025."
+   ]
+  },
   "banking-and-finance-disputes": {
    "slug": "banking-and-finance-disputes",
    "title": "Banking and Finance Disputes",
@@ -1785,6 +2055,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "banking-and-finance",
    "parentType": "practice"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction page removed (its disputes side, kept here, switched off)
   "construction-engineering-projects-and-infrastructure-disputes": {
    "slug": "construction-engineering-projects-and-infrastructure-disputes",
    "title": "Construction, Engineering, Projects and Infrastructure Disputes",
@@ -1836,6 +2107,7 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "construction-engineering-projects-and-infrastructure",
    "parentType": "practice"
   },
+  */
   "corporate-and-commercial-disputes": {
    "slug": "corporate-and-commercial-disputes",
    "title": "Corporate & Commercial Disputes",
@@ -1978,17 +2250,26 @@ window.SKRINE_CAPABILITIES_V2 = {
   "intellectual-property-disputes": {
    "slug": "intellectual-property-disputes",
    "title": "Intellectual Property Disputes",
-   "intro": [],
+   // (Dec 2026) replaced with the new write-up
+   // "intro": []
+   "intro": [
+    "We have acted in some of Malaysia's most significant IP disputes, including patent infringement actions, trademark cancellation and enforcement proceedings, industrial design disputes and multi-jurisdictional brand protection matters. Our work ranges from standard essential patent (SEP) litigation between global telecommunications companies to high-volume copyright enforcement through summary procedures for content rights holders.",
+    "We seek urgent and protective relief where needed, and work with technical and industry experts so that the legal and technical realities of the rights shape case strategy from the outset. Outside the courtroom, we act against counterfeiting and piracy on digital platforms through market surveillance, investigations, complaints to enforcement authorities and online platform procedures."
+   ],
    "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
-     "title": "IP Litigation and Enforcement (patents, trade marks, copyright and designs)",
+     "title": "IP Litigation and Enforcement",
      "items": [
-      "Infringement and invalidation proceedings involving patents, trade marks, industrial designs and copyright.",
+      "Patent infringement and invalidation proceedings, including SEP litigation.",
+      "Trademark infringement proceedings, including those involving well-known marks.",
+      "Copyright infringement proceedings, including software disputes and content piracy.",
+      "Industrial design infringement and invalidation proceedings.",
       "Passing off claims.",
-      "Breach of confidence claims.",
-      "Urgent applications, including Anton Piller orders to preserve evidence.",
-      "Non-use cancellation and invalidation actions involving trade marks."
+      "Claims for breach of confidence and misuse of trade secrets, including against former employees.",
+      "Urgent and protective relief, including Anton Piller orders, preliminary and interlocutory injunctions, interim preservation orders and interim payments/licences.",
+      "Non-use cancellation and invalidation actions involving trademarks.",
+      "Disputes between IP licensor-licensee and franchisor-franchisee."
      ]
     }
    ],
@@ -2104,34 +2385,90 @@ window.SKRINE_CAPABILITIES_V2 = {
    "parent": "real-estate",
    "parentType": "practice"
   },
+  // "tax-and-revenue-disputes": {
+  //  "slug": "tax-and-revenue-disputes",
+  //  "title": "Tax and Revenue Disputes",
+  //  "intro": [],
+  //  "introNote": "No introductory paragraph has been provided for this page yet.",
+  //  "groups": [
+  //   {
+  //    "title": "",
+  //    "items": [
+  //     "Disputed income tax assessments, transfer pricing adjustments and other contentious tax matters.  ( stamp duty?)",
+  //     "Appeals before the Special Commissioners of Income Tax and the courts, and judicial review proceedings where appropriate."
+  //    ]
+  //   }
+  //  ],
+  //  "contacts": [
+  //   "Lim Koon Huan",
+  //   "Preetha Pillai",
+  //   "Vijay Raj",
+  //   "Manshan Singh"
+  //  ],
+  //  "img": "practice/tax-and-revenue",
+  //  "parent": "tax-and-revenue",
+  //  "parentType": "practice"
+  // },
+  // (Dec 2026) Tax and Revenue Disputes: the new write-up (the old entry above)
   "tax-and-revenue-disputes": {
    "slug": "tax-and-revenue-disputes",
    "title": "Tax and Revenue Disputes",
-   "intro": [],
-   "introNote": "No introductory paragraph has been provided for this page yet.",
+   "intro": [
+    "We advise and represent taxpayers in disputes with the Inland Revenue Board of Malaysia, the Royal Malaysian Customs Department, local authorities and other revenue authorities. Our work covers income tax, real property gains tax, transfer pricing and stamp duty assessments, customs duties and sales and service tax, and local authority rates and assessments, from objections and appeals before the Special Commissioners of Income Tax and the Customs Appeal Tribunal to proceedings in the courts and judicial review.",
+    "Trade remedy matters, including anti-dumping investigations, are covered under International Trade."
+   ],
    "groups": [
     {
-     "title": "",
+     "title": "Customs and Indirect Tax Disputes",
      "items": [
-      "Disputed income tax assessments, transfer pricing adjustments and other contentious tax matters.  ( stamp duty?)",
+      "Disputes over customs duties, tariff classification, customs valuation, preferential tariff treatment and sales and service tax.",
+      "Appeals before the Customs Appeal Tribunal and the courts, and applications for the remission of duties."
+     ]
+    },
+    {
+     "title": "Income Tax, Real Property Gains Tax and Stamp Duty Disputes",
+     "items": [
+      "Disputed income tax assessments, transfer pricing adjustments, real property gains tax and stamp duty assessments, and other contentious tax matters.",
       "Appeals before the Special Commissioners of Income Tax and the courts, and judicial review proceedings where appropriate."
+     ]
+    },
+    {
+     "title": "Local Authority Rates and Assessments",
+     "items": [
+      "Objections to valuation lists and assessment tax (cukai taksiran) imposed by local authorities.",
+      "Rating appeals and judicial review proceedings against local authorities, including challenges to retrospective assessments."
+     ]
+    },
+    {
+     "title": "Recognition",
+     "items": [
+      "Legal 500 Asia Pacific 2026: Tax; Tier 2"
      ]
     }
    ],
    "contacts": [
-    "Lim Koon Huan",
     "Preetha Pillai",
     "Vijay Raj",
     "Manshan Singh"
    ],
    "img": "practice/tax-and-revenue",
    "parent": "tax-and-revenue",
-   "parentType": "practice"
+   "parentType": "practice",
+   "matters": [
+    "Acted for a Japanese construction company in a High Court tax appeal against the Inland Revenue Board on whether a partner’s share of partnership income may be assessed on an estimated basis.",
+    "Acted for a palm oil plantation company in a constitutional challenge to the Windfall Profit Levy Act 1998 and the retrospective validation of levies collected from 1999 to 2023.",
+    "Acted for a foreign government’s tax authority in a claim of about RM1 billion against 64 defendants before the Labuan High Court, arising from a dividend withholding tax refund fraud. The matter has involved interlocutory proceedings up to the Federal Court on freezing orders, offshore secrecy provisions and document seizures, and a trial of more than 250 days, alongside related proceedings in several other jurisdictions."
+   ]
   },
   "technology-media-and-telecommunications-tmt-disputes": {
    "slug": "technology-media-and-telecommunications-tmt-disputes",
    "title": "Technology, Media and Telecommunications Disputes",
-   "intro": [],
+   // (Dec 2026) replaced with the new write-up
+   // "intro": []
+   "intro": [
+    "We advise and represent technology businesses and their customers in technology, outsourcing and IT disputes. When a technology project breaks down, the dispute is rarely confined to the wording of the contract. Understanding how the technology was intended to work, what was delivered, and what industry practice and expectations are, can be critical to the outcome.",
+    "Combining IP specialisation with commercial disputes experience, our lawyers handle matters ranging from IP infringement claims to disputes over SaaS implementations, software development and source code handovers. We work with clients and technical experts to understand the client’s technology, assess the commercial consequences and pursue resolution in court or arbitration."
+   ],
    "introNote": "No introductory paragraph has been provided for this page yet.",
    "groups": [
     {
@@ -2288,7 +2625,10 @@ window.SKRINE_CAPABILITIES_V2 = {
   "maritime-and-shipping-disputes": {
    "slug": "maritime-and-shipping-disputes",
    "title": "Maritime and Shipping Disputes",
-   "intro": [],
+   // "intro": [],
+   "intro": [
+    "We advise and represent shipowners, charterers, cargo interests, P&I clubs, insurers, financiers, port operators and other participants in the maritime industry on corporate, finance, regulatory and contentious matters."
+   ],
    "groups": [
     {
      "title": "Charterparty, Cargo and Casualty Claims",
@@ -2310,6 +2650,60 @@ window.SKRINE_CAPABILITIES_V2 = {
    ],
    "img": "sectors/maritime-and-shipping",
    "parent": "maritime-and-shipping",
+   "parentType": "sector",
+   "matters": [
+    "Acted for a European financial institution and a bunker supplier in enforcing a London-seated maritime arbitration award, resulting in a Federal Court decision on the routes for enforcing foreign awards."
+   ]
+  },
+  // (Dec 2026) the sector's Disputes side (partners' write-ups); not listed under Dispute Resolution
+  "consumer-products-disputes": {
+   "slug": "consumer-products-disputes",
+   "title": "Consumer Products Disputes",
+   "intro": [],
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      "Defending manufacturers, suppliers and retailers against product liability and defect claims under the Consumer Protection Act 1999 and the Sale of Goods Act 1957.",
+      "Representing clients before the Tribunal for Consumer Claims and in related enforcement and appeal proceedings.",
+      "Claims between parties in the supply chain over defective goods, indemnities and contribution.",
+      "Disputes over advertising and product claims brought by competitors or regulators."
+     ]
+    }
+   ],
+   "contacts": [
+    "Kuek Pei Yee",
+    "Melissa Long",
+    "Alyshea Low Khye Lyn"
+   ],
+   "img": "sectors/consumer-products",
+   "parent": "consumer-products",
+   "parentType": "sector"
+  },
+  // (Dec 2026) the sector's Disputes side (partners' write-ups); not listed under Dispute Resolution
+  "industrials-and-manufacturing-disputes": {
+   "slug": "industrials-and-manufacturing-disputes",
+   "title": "Industrials and Manufacturing Disputes",
+   "intro": [],
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      "Commercial disputes and arbitration, including supply chain and joint venture disputes.",
+      "Patent and trade secret litigation and enforcement.",
+      "Trade remedy investigations, including anti-dumping and safeguard proceedings.",
+      "Customs and regulatory investigations and appeals.",
+      "Industrial Court proceedings and employment disputes."
+     ]
+    }
+   ],
+   "contacts": [
+    "To' Puan Janet Looi",
+    "Lim Koon Huan",
+    "Charmayne Ong Poh Yin"
+   ],
+   "img": "sectors/industrial-and-manufacturing",
+   "parent": "industrials-and-manufacturing",
    "parentType": "sector"
   }
  },
@@ -2338,10 +2732,12 @@ window.SKRINE_CAPABILITIES_V2 = {
    "label": "Constitutional and Administrative Law",
    "area": "constitutional-and-administrative-law"
   },
+  /* (Dec 2026, 2.37.6) the old combined Construction page removed (its disputes page is gone; Dispute Resolution lists Construction and Engineering Disputes on the site)
   {
    "label": "Construction Engineering, Projects and Infrastructure",
    "disputes": "construction-engineering-projects-and-infrastructure-disputes"
   },
+  */
   {
    "label": "Corporate & Shareholders’ Disputes",
    "disputes": "corporate-and-commercial-disputes"
@@ -2356,7 +2752,8 @@ window.SKRINE_CAPABILITIES_V2 = {
   },
   {
    "label": "Insolvency & Restructuring",
-   "area": "restructuring-and-insolvency"
+   // "area": "restructuring-and-insolvency"
+   "disputes": "restructuring-and-insolvency-disputes"
   },
   {
    "label": "Insurance and Reinsurance",
@@ -2380,12 +2777,15 @@ window.SKRINE_CAPABILITIES_V2 = {
   },
   {
    "label": "Probate",
-   "pending": true
+   // "pending": true
+   "area": "wills-probate-and-estate-administration"
   },
+  /* (Dec 2026) Professional Liability and Indemnity removed (its page is gone)
   {
    "label": "Professional Liability and Indemnity",
    "area": "professional-liability-and-indemnity"
   },
+  */
   {
    "label": "Tax",
    "disputes": "tax-and-revenue-disputes"

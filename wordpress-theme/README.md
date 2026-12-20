@@ -1252,3 +1252,7 @@ Related profiles show the role again ("Partner"), without the division: "Partner
 ## Deals: drag to reorder (2.41.14)
 
 wp-admin → Deals lists every deal on one page in its Order, with a ⠿ handle at the start of each row. Drag a deal up or down and the new order is saved at once (Order becomes 10, 20, 30…); the home page's Cases & Transactions shows them in that order. Dragging is off while the list is searched, sorted by a column or filtered to drafts etc. The Order box on each deal still works.
+
+## Legal Update tags (2.41.15)
+
+Skrine → Legal Update tags lists suggested Practice area(s) for all 226 Legal Updates (seed/legal-update-tags.json): main practice areas, their disputes pages, the Dispute Resolution sub-pages and sectors, most relevant first. Each row shows Now and Suggested; untick a row to skip it, then Apply. An update whose tags were changed in wp-admin after the suggestions were made is left alone. Put back restores the old tags.

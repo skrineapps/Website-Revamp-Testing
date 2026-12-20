@@ -9,7 +9,7 @@
  * - Archive → Sections: the section cards on the Archive page (title, line under it, introduction, label, position).
  * - Archive → Types: extra filter buttons for the Archive's list (Alerts, Publications and News & Events come by themselves).
  * - Alerts, Publications and News each have "Archive": ticked, the item leaves its own page's list and is kept
- *   in the Archive. Archive → Settings: the date before which publications and news are also listed in the
+ *   in the Archive. So do Life at Skrine stories (2.31.0), under "Life at Skrine". Archive → Settings: the date before which publications and news are also listed in the
  *   Archive (while staying on their pages, as the design did); empty for none.
  *
  * The pages are drawn by the design's scripts (js/archive.js, archive-collection.js, archive-article.js), which
@@ -217,11 +217,24 @@ function skrine_archive_data() {
 		}
 	}
 
+	// 2.31.0: Life at Skrine stories ticked "Archive" (inc/life.php); each opens its own page, except the
+	// Professional Development talks, which have no page of their own
+	$life_names = skrine_life_sections();
+	foreach ( skrine_query( 'skrine_life' ) as $p ) {
+		if ( skrine_meta( $p->ID, 'archived' ) ) {
+			$sec    = (string) skrine_meta( $p->ID, 'section' );
+			$list[] = array( 'type' => 'life', 'label' => 'Life at Skrine', 'date' => get_the_date( 'Y-m-d', $p ), 'title' => html_entity_decode( $p->post_title, ENT_QUOTES, 'UTF-8' ),
+				'meta' => isset( $life_names[ $sec ] ) ? preg_replace( '/\s*\(.*\)$/', '', $life_names[ $sec ] ) : '',
+				'href' => 'development' === $sec ? '' : 'life-story.html?n=' . rawurlencode( skrine_life_slug( $p ) ), 'ext' => false );
+		}
+	}
+
 	// the filter buttons, in this order; only those with items are shown (js/archive.js)
 	$type_list = array(
 		array( 'key' => 'alert', 'label' => 'Alerts' ),
 		array( 'key' => 'pub', 'label' => 'Publications' ),
 		array( 'key' => 'news', 'label' => 'News & Events' ),
+		array( 'key' => 'life', 'label' => 'Life at Skrine' ),
 	);
 	foreach ( $types as $k => $label ) {
 		$type_list[] = array( 'key' => $k, 'label' => $label );
@@ -323,3 +336,86 @@ add_action( 'pre_get_posts', function ( $q ) {
 		$q->set( 'orderby', array( 'date' => 'DESC', 'menu_order' => 'ASC' ) );
 	}
 } );
+
+/* ---------- 2.37.0: "Archive" / "Restore from the Archive" under an alert's or a publication's title ----------
+   As Life at Skrine (inc/life.php): one click ticks or unticks the item's "Archive" box, so it leaves the Alerts or
+   Publications page and is listed in the Archive (or comes back). Also as bulk actions, and archived items show
+   "Archived" beside their title in the list. */
+function skrine_archivable_types() {
+	return array(
+		'skrine_alert'       => array( 'alert', 'alerts', 'Alerts' ),
+		'skrine_publication' => array( 'publication', 'publications', 'Publications' ),
+	);
+}
+function skrine_item_set_archived( $id, $on ) {
+	if ( ! isset( skrine_archivable_types()[ get_post_type( $id ) ] ) || ! current_user_can( 'edit_post', $id ) ) {
+		return false;
+	}
+	if ( $on ) {
+		update_post_meta( $id, '_sk_archived', '1' );
+	} else {
+		delete_post_meta( $id, '_sk_archived' );
+	}
+	clean_post_cache( $id );
+	// the site's copy of the lists is refreshed, as when an item is saved (inc/data.php)
+	if ( function_exists( 'skrine_bump_data' ) ) {
+		skrine_bump_data();
+	}
+	return true;
+}
+add_filter( 'post_row_actions', function ( $actions, $post ) {
+	if ( ! isset( skrine_archivable_types()[ $post->post_type ] ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+		return $actions;
+	}
+	$on  = (bool) skrine_meta( $post->ID, 'archived' );
+	$url = wp_nonce_url( admin_url( 'admin-post.php?action=skrine_item_archive&post=' . $post->ID . '&to=' . ( $on ? '0' : '1' ) ), 'skrine_item_archive_' . $post->ID );
+	$tip = $on ? 'Put it back on its page' : 'Take it off its page and keep it in the Archive';
+	$actions['skrine_archive'] = '<a href="' . esc_url( $url ) . '" title="' . esc_attr( $tip ) . '">' . ( $on ? 'Restore from the Archive' : 'Archive' ) . '</a>';
+	return $actions;
+}, 10, 2 );
+add_action( 'admin_post_skrine_item_archive', function () {
+	$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+	check_admin_referer( 'skrine_item_archive_' . $id );
+	$on   = ! empty( $_GET['to'] );
+	$type = get_post_type( $id );
+	skrine_item_set_archived( $id, $on );
+	$back = wp_get_referer() ? wp_get_referer() : admin_url( 'edit.php?post_type=' . $type );
+	wp_safe_redirect( add_query_arg( 'skrine_archived_msg', $on ? 'archived' : 'restored', remove_query_arg( array( 'skrine_archived_msg', 'skrine_archived_n' ), $back ) ) );
+	exit;
+} );
+foreach ( array_keys( skrine_archivable_types() ) as $skrine_atype ) {
+	add_filter( 'bulk_actions-edit-' . $skrine_atype, function ( $a ) {
+		$a['skrine_archive'] = 'Archive';
+		$a['skrine_restore'] = 'Restore from the Archive';
+		return $a;
+	} );
+	add_filter( 'handle_bulk_actions-edit-' . $skrine_atype, function ( $back, $action, $ids ) {
+		if ( 'skrine_archive' !== $action && 'skrine_restore' !== $action ) {
+			return $back;
+		}
+		$n = 0;
+		foreach ( $ids as $id ) {
+			$n += skrine_item_set_archived( (int) $id, 'skrine_archive' === $action ) ? 1 : 0;
+		}
+		return add_query_arg( array( 'skrine_archived_msg' => 'skrine_archive' === $action ? 'archived' : 'restored', 'skrine_archived_n' => $n ), remove_query_arg( array( 'skrine_archived_msg', 'skrine_archived_n' ), $back ) );
+	}, 10, 3 );
+}
+unset( $skrine_atype );
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit' !== $screen->base || ! isset( skrine_archivable_types()[ $screen->post_type ] ) || empty( $_GET['skrine_archived_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$t   = skrine_archivable_types()[ $screen->post_type ];
+	$n   = isset( $_GET['skrine_archived_n'] ) ? absint( $_GET['skrine_archived_n'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
+	$msg = 'archived' === $_GET['skrine_archived_msg'] // phpcs:ignore WordPress.Security.NonceVerification
+		? sprintf( '%d %s moved to the Archive.', $n, 1 === $n ? $t[0] : $t[1] )
+		: sprintf( '%d %s back on the %s page.', $n, 1 === $n ? $t[0] : $t[1], $t[2] );
+	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
+} );
+add_filter( 'display_post_states', function ( $states, $post ) {
+	if ( isset( skrine_archivable_types()[ $post->post_type ] ) && skrine_meta( $post->ID, 'archived' ) ) {
+		$states['skrine_archived'] = 'Archived';
+	}
+	return $states;
+}, 10, 2 );

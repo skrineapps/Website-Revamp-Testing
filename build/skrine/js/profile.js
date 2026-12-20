@@ -12,6 +12,17 @@
 (function () {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    var base = s.replace(/ Disputes$/, "");
+    var cap = window.SKRINE_CAPABILITIES_V2;
+    if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+    return s.replace(/ and /g, " & ");
+  }
+
   var PROFILES = window.SKRINE_PROFILES || {};
   var PEOPLE = window.SKRINE_PEOPLE || {};
   var NEWS = (window.SKRINE_NEWS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -110,7 +121,7 @@
   }
 
   /* ---------- which profile ---------- */
-  var slug = new URLSearchParams(location.search).get("p") || "";
+  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("p") || "";
   var P = PROFILES[slug];
   // the Dec 2026 directory testimonials (js/testimonials-data.js, mock-up only; on WordPress: the Client quotes field)
   var TQ = window.SKRINE_TESTIMONIALS && window.SKRINE_TESTIMONIALS.people[slug];
@@ -129,7 +140,10 @@
       var t = el("span", "pf-other-text");
       t.appendChild(el("span", "pf-other-name", o.name));
       var d = directory[k];
-      t.appendChild(el("span", "pf-other-role", o.role + (d && d.person.division ? " · " + d.person.division : "")));
+      // (2.41.10: Related profiles show the name only, no "Partner · Corporate" line)
+      // t.appendChild(el("span", "pf-other-role", o.role + (d && d.person.division ? " · " + d.person.division : "")));
+      // 2.41.11: the role is back ("Partner"), without the division
+      if (o.role) t.appendChild(el("span", "pf-other-role", o.role));
       a.appendChild(t);
       a.appendChild(icon("fa-solid fa-arrow-right pf-other-arrow"));
       grid.appendChild(a);
@@ -202,7 +216,8 @@
   document.getElementById("pfName").textContent = P.name;
 
   var areasEl = document.getElementById("pfAreas");
-  if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, a)); });
+  // if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, a)); });
+  if (P.keyAreas.length) P.keyAreas.forEach(function (a) { areasEl.appendChild(el("li", null, ampName(a))); });   // (2.34.0) "&"
   else areasEl.remove();
 
   var actions = document.getElementById("pfActions");
@@ -291,8 +306,16 @@
     // into their own container under the write-up (css/profile.css .pf-panels)
     var panelItems = [];
     P.credentials = P.credentials.map(function (c) {
+      // var keep = c.items.filter(function (it) {
+      //   if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
+      //   return true;
+      // });
+      // (2.40.21) a sub-point ("-- text") stays with its item: it goes where the item goes
+      var moved = false;
       var keep = c.items.filter(function (it) {
-        if (/\bpanel\b/i.test(it)) { panelItems.push(it); return false; }
+        if (/^\s*--/.test(it)) return !moved;
+        moved = /\bpanel\b/i.test(it);
+        if (moved) { panelItems.push(it); return false; }
         return true;
       });
       return { heading: c.heading, items: keep };
@@ -349,7 +372,8 @@
       t.setAttribute("aria-controls", "pf-panel-" + i);
       t.setAttribute("aria-selected", String(i === 0));
       t.tabIndex = i === 0 ? 0 : -1;
-      t.appendChild(el("span", null, e.area));
+      // t.appendChild(el("span", null, e.area));
+      t.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
       tabs.appendChild(t);
 
       var panel = el("div", "pf-panel");
@@ -358,15 +382,49 @@
       panel.setAttribute("aria-labelledby", t.id);
       panel.hidden = i !== 0;
       var ol = el("ol", "pf-matters");
-      e.matters.forEach(function (mt, j) {
+      // e.matters.forEach(function (mt, j) {
+      //   var li = el("li", "pf-matter");
+      //   li.appendChild(el("span", "pf-matter-no", String(j + 1).padStart(2, "0")));
+      //   li.appendChild(el("p", null, mt));
+      //   ol.appendChild(li);
+      // });
+      // (2.40.17) a line starting "### " is a sub-heading for the matters under it (e.g. "### Compliance");
+      // the matters are numbered on their own, headings are not
+      var top = window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, n = 0, cut = 0;
+      var last = null;   // the matter a "-- " sub-point belongs to
+      e.matters.forEach(function (mt) {
+        // (2.40.20) a line starting "-- " is a sub-point of the matter above it, shown as a bullet under it
+        var sp = /^\s*--\s*(.+)$/.exec(mt);
+        if (sp) {
+          if (last) {
+            var ul = last.querySelector(".pf-matter-subs") || last.appendChild(el("ul", "pf-matter-subs"));
+            ul.appendChild(el("li", null, sp[1].trim()));
+          }
+          return;
+        }
+        var h = /^\s*#{3,}\s*(.+)$/.exec(mt);
+        if (h) {
+          var hl = el("li", "pf-matter-head");
+          hl.appendChild(el("h3", "pf-matter-heading", h[1].trim()));
+          ol.appendChild(hl);
+          last = null;
+          return;
+        }
+        n++;
         var li = el("li", "pf-matter");
-        li.appendChild(el("span", "pf-matter-no", String(j + 1).padStart(2, "0")));
-        li.appendChild(el("p", null, mt));
+        li.appendChild(el("span", "pf-matter-no", String(n).padStart(2, "0")));
+        // li.appendChild(el("p", null, mt));
+        var body = el("div", "pf-matter-body");
+        body.appendChild(el("p", null, mt));
+        li.appendChild(body);
+        last = body;
         ol.appendChild(li);
+        if (n === top) cut = ol.children.length;   // "Show more" after the third matter, headings not counted
       });
       panel.appendChild(ol);
       // top 3 first; the rest sit behind "Show more"
-      var more = expandable(ol, window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, "matters");
+      // var more = expandable(ol, window.SkrineProfile ? window.SkrineProfile.TOP_MATTERS : 3, "matters");
+      var more = expandable(ol, cut || ol.children.length, "matters");
       if (more) panel.appendChild(more);
       ex.appendChild(panel);
       panels.push({ tab: t, panel: panel });
@@ -391,8 +449,10 @@
         var li = el("li", "pf-pick-opt");
         li.setAttribute("role", "option");
         li.tabIndex = -1;
-        li.appendChild(el("span", null, e.area));
-        li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
+        // li.appendChild(el("span", null, e.area));
+        li.appendChild(el("span", null, ampName(e.area)));   // (2.34.0) "&"
+        // li.appendChild(el("span", "pf-pick-count", String(e.matters.length)));
+        li.appendChild(el("span", "pf-pick-count", String(e.matters.filter(function (m) { return !/^\s*(#{3,}|--)/.test(m); }).length)));   // headings and sub-points not counted
         li.addEventListener("click", function () { selectTab(i); openPick(false); pickBtn.focus(); });
         li.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); li.click(); }
@@ -416,7 +476,8 @@
       document.addEventListener("click", function (ev) { if (!pickWrap.contains(ev.target)) openPick(false); });
       pick = {
         set: function (i) {
-          pickText.textContent = P.experience[i].area;
+          // pickText.textContent = P.experience[i].area;
+          pickText.textContent = ampName(P.experience[i].area);   // (2.34.0) "&"
           pickOpts.forEach(function (o, k) { o.setAttribute("aria-selected", String(k === i)); });
         }
       };
@@ -505,15 +566,38 @@
   }
 
   /* ---------- credentials ---------- */
+  // (Dec 2026) the "Memberships" group is shown as "Directorships"; groups with the same name become one card
+  var credBy = {};
+  P.credentials = P.credentials.reduce(function (acc, c) {
+    var hd = /^\s*memberships\s*$/i.test(c.heading || "") ? "Directorships" : c.heading;
+    if (hd && credBy[hd]) { credBy[hd].items = credBy[hd].items.concat(c.items); return acc; }
+    var g = { heading: hd, items: c.items.slice() };
+    if (hd) credBy[hd] = g;
+    acc.push(g);
+    return acc;
+  }, []);
   if (P.credentials.length) {
-    var cr = section("credentials", "Credentials", "Qualifications & memberships");
+    // var cr = section("credentials", "Credentials", "Qualifications & memberships");
+    var cr = section("credentials", "Credentials", "Qualifications & directorships");
     var grid = el("div", "pf-cred-grid");
     P.credentials.forEach(function (c) {
       var card = el("article", "pf-cred");
       var h = el("h3", "pf-cred-title", c.heading);
       card.appendChild(h);
       var ul = el("ul");
-      c.items.forEach(function (it) { ul.appendChild(el("li", null, it)); });
+      // c.items.forEach(function (it) { ul.appendChild(el("li", null, it)); });
+      // (2.40.21) "-- text" is a sub-point of the item above it (WordPress: "+ Sub-point")
+      var lastLi = null;
+      c.items.forEach(function (it) {
+        var sm = /^\s*--\s*(.+)$/.exec(it);
+        if (sm && lastLi) {
+          var subs = lastLi.querySelector(".pf-cred-subs") || lastLi.appendChild(el("ul", "pf-cred-subs"));
+          subs.appendChild(el("li", null, sm[1]));
+          return;
+        }
+        lastLi = el("li", null, sm ? sm[1] : it);
+        ul.appendChild(lastLi);
+      });
       card.appendChild(ul);
       grid.appendChild(card);
     });
@@ -526,11 +610,17 @@
      as a talk go one by one. */
   var TALK_GROUP = /talk|present|speak|webinar|podcast|media|press|deliver/i;
   var TALK_ITEM = /\b(present(ed|ation|ations|er)?|speaker|spoke|speaking|panel(list|ist)?s?|talks?|seminars?|webinars?|conferences?|forums?|moderat(ed|or)|keynote|delivered|podcasts?|interview(ed)?|workshops?|symposium|summit|roundtable)\b/i;
-  var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
-    .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
-    .filter(function (g) { return g.items.length; });
-  if (pubGroups.length) {
-    var tk = section("publications", "Thought leadership", "Publications");
+  // var pubGroups = P.talks.filter(function (g) { return !(g.heading && TALK_GROUP.test(g.heading)); })
+  //   .map(function (g) { return { heading: g.heading, items: g.items.filter(function (it) { return !TALK_ITEM.test(it); }) }; })
+  //   .filter(function (g) { return g.items.length; });
+  // (Dec 2026) everything in WordPress's "Publications and talks" field is shown: talks were being dropped.
+  // Talks keep a microphone icon, written work a document icon.
+  var pubGroups = P.talks.filter(function (g) { return g.items && g.items.length; });
+  // if (pubGroups.length) {
+  // the profile can switch Publications off (WordPress: "Publications: hide")
+  if (pubGroups.length && !P.pubsHide) {
+    // var tk = section("publications", "Thought leadership", "Publications");
+    var tk = section("publications", "Thought leadership", "Publications & Talks");
     pubGroups.forEach(function (g) {
       var wrap = el("div", "pf-talk-group");
       // one group: the section title says it all (skrine.com's single label is often inaccurate)
@@ -539,7 +629,8 @@
       var ul = el("ul", "pf-talks");
       g.items.forEach(function (it) {
         var li = el("li");
-        li.appendChild(icon("fa-regular fa-file-lines"));
+        // li.appendChild(icon("fa-regular fa-file-lines"));
+        li.appendChild(icon(TALK_ITEM.test(it) || (g.heading && /^\s*(talks?|speaking|presentations?|webinars?|podcasts?)\b/i.test(g.heading)) ? "fa-solid fa-microphone-lines" : "fa-regular fa-file-lines"));
         li.appendChild(el("span", null, it));
         ul.appendChild(li);
       });
@@ -582,7 +673,8 @@
     if (!a.authors || !a.authors.split(/,\s*|\s+and\s+|\s*&\s*/).some(isMe)) return;
     var s = linkSlug(a.title);
     feed.push({ type: "Article", date: a.date, title: a.title, sub: a.label || a.topic || "",
-      img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "",
+      // img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "",
+      img: a.image || (window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : ""),
       href: ALERTS_FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html?q=" + encodeURIComponent(a.title) });
   });
   NEWS.forEach(function (n) {

@@ -47,6 +47,8 @@
     var layer = document.createElement("div");
     layer.className = "head-fx head-fx--" + STYLE;
     layer.setAttribute("aria-hidden", "true");
+    // full width from the start, not capped and centred like the rest of .page-main's children
+    layer.style.cssText = "position:absolute;left:0;right:0;top:0;max-width:none;margin:0";
     main.insertBefore(layer, main.firstChild);
     html.classList.add("head-fx-on");
 
@@ -72,16 +74,28 @@
     var cv = document.createElement("canvas");
     layer.appendChild(cv);
     var ctx = cv.getContext("2d");
-    var box = { w: 0, h: 0, dpr: 1 };
+    // sizing set here as well as in style.css, so the canvas always fills the layer
+    // even if the stylesheet is late or reordered by a cache plugin
+    cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;display:block";
+    var box = { w: 0, h: 0, dpr: 1, redraw: null };
+    // size() returns true when the canvas had to change (the caller then redraws at once)
     function size() {
-      box.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      box.w = layer.clientWidth; box.h = layer.clientHeight;
-      cv.width = Math.round(box.w * box.dpr); cv.height = Math.round(box.h * box.dpr);
-      ctx.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), w = layer.clientWidth, h = layer.clientHeight;
+      if (w === box.w && h === box.h && dpr === box.dpr) return false;
+      box.dpr = dpr; box.w = w; box.h = h;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
     }
+    function resized() { if (size() && box.redraw) box.redraw(); }
     size();
-    if (window.ResizeObserver) new ResizeObserver(size).observe(layer); else window.addEventListener("resize", size);
-    return { ctx: ctx, box: box };
+    if (window.ResizeObserver) new ResizeObserver(resized).observe(layer);
+    window.addEventListener("resize", resized);
+    window.addEventListener("pageshow", resized);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) resized(); });
+    return { ctx: ctx, box: box, size: size };
+    // (old version: sized only from the ResizeObserver, and redrew on the next free frame,
+    //  so a missed or late resize could leave the lines drawn for a narrower header)
   }
   // drawn at ~30 frames a second, and held still while the page is scrolling, so the
   // smooth scroll (js/smooth-scroll.js) always has the frames to itself
@@ -91,13 +105,17 @@
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(function () { scrolling = false; }, 160);
   }, { passive: true });
-  function loop(draw, active) {
-    var t0 = performance.now(), lastDraw = 0, held = 0;
+  function loop(draw, active, cv) {
+    var t0 = performance.now(), lastDraw = 0, held = 0, lastT = reduce ? 12 : 0;
+    // a resize always redraws straight away, even mid-scroll, so the header is never
+    // left half-drawn or blank
+    if (cv) cv.box.redraw = function () { draw(lastT); };
     if (reduce) { draw(12); return; }
     (function frame(now) {
+      if (cv) cv.size() && draw(lastT);   // catches a size change the observer missed
       var busy = scrolling || (window.SkrineLenis && window.SkrineLenis.isScrolling);
       if (busy) held += now - (lastDraw || now);   // the drape picks up where it stopped
-      else if (active() && now - lastDraw >= 33) draw((now - t0 - held) / 1000);
+      else if (active() && now - lastDraw >= 33) draw(lastT = (now - t0 - held) / 1000);
       if (!busy && now - lastDraw >= 33) lastDraw = now;
       if (busy) lastDraw = now;
       requestAnimationFrame(frame);
@@ -149,7 +167,7 @@
       var gg = ctx.createLinearGradient(0, 0, W, 0);
       gg.addColorStop(0, rgba(C.gold, 0)); gg.addColorStop(0.5, rgba(C.gold, 0.5)); gg.addColorStop(1, rgba(C.gold, 0.9));
       ctx.strokeStyle = gg; ctx.lineWidth = 1.3; ctx.stroke();
-    }, active);
+    }, active, cv);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

@@ -9,7 +9,7 @@
 
   var COLLECTIONS = window.SKRINE_ARCHIVE_COLLECTIONS;
   var INDEX = window.SKRINE_ARCHIVE_INDEX || {};
-  var key = new URLSearchParams(location.search).get("c") || "";
+  var key = new URLSearchParams(window.SKRINE_QS || location.search).get("c") || "";
   var C = COLLECTIONS[key];
   var items = INDEX[key];
 

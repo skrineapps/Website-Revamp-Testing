@@ -634,6 +634,30 @@
   hyphens: auto;
 }
 
+/* one tab holding several associations (INTA, AIPPI, APAA & LES): a row of their
+   short names switches between them; each shows like any other membership */
+.nwa-subs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 16px; }
+.nwa-sub {
+  padding: 2px 0 5px;
+  font-family: var(--font-alt);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #959897;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.nwa-sub:hover { color: var(--ink); }
+.nwa-sub.is-on { color: var(--red); border-bottom-color: var(--red); }
+.nwa-sub:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+/* the four share one spot, so switching never changes the height */
+.nwa-subpanels { display: grid; }
+.nwa-subpanel { grid-area: 1 / 1; }
+.nwa-subpanel[hidden] { display: block; visibility: hidden; }
+.nwa-subpanel.is-in > * { animation: nwaIn 0.55s var(--ease) both; }
+.nwa-subpanel.is-in > :nth-child(2) { animation-delay: 0.06s; }
+.nwa-subpanel.is-in > :nth-child(n + 3) { animation-delay: 0.12s; }
+
 /* phone: names become a sideways strip on top, the marker runs along its bottom */
 @media (max-width: 560px) {
   .nwa-card { grid-template-columns: 1fr; }
@@ -655,7 +679,7 @@
   .nwa-why { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nwa-panel.is-in > * { animation: none; }
+  .nwa-panel.is-in > *, .nwa-subpanel.is-in > * { animation: none; }
   .nwa-dots.is-in { animation: none; }
   .nwa-marker { transition: none; }
 }
@@ -761,9 +785,11 @@
 .awards-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(48px, 7vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  /* font-size: clamp(48px, 7vw, 104px); */
+  /* (Dec 2026) the same size as the other home section titles (.section-title) */
+  font-size: clamp(32px, 4.4vw, 56px);
+  /* line-height: 1.1; letter-spacing: -0.02em; */
+  line-height: 1.15;
 }
 .awards-deck {
   margin-top: 16px;
@@ -800,7 +826,9 @@
 .award-big > .foil {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(80px, 10vw, 150px);
+  /* font-size: clamp(80px, 10vw, 150px); */
+  /* (Dec 2026) smaller, in proportion to the heading above */
+  font-size: clamp(64px, 7vw, 108px);
   line-height: 0.85;
   letter-spacing: -0.03em;
 }
@@ -1058,6 +1086,9 @@
    width, too large: it runs into the section above and crowds the heading, so it is left out */
 @media (max-width: 760px) {
   .section--art::after { display: none; }
+  /* 2.41.9: the colour wash is sized by the width (e.g. 140% auto), so in a tall, narrow phone section it was
+     only ~350px high and its top and bottom edges showed as straight lines; on phones it fills the section */
+  .section--art::before { background-size: cover; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section--art::before, .section--art::after { transform: none; }
@@ -1469,9 +1500,13 @@
 }
 
 /* (Dec 2026) "View all awards →" under the Awards deck, to the Awards page */
-.awards-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(255, 255, 255, 0.5); color: #fff; font: 700 15px/1.2 var(--font-body); letter-spacing: 0.04em; text-decoration: none; transition: border-color 0.3s, gap 0.3s; }
-.awards-more:hover { border-color: #fff; gap: 14px; }
-.awards-more i { font-size: 12px; }
+/* "View all awards": a plain full-width row under the Chambers and Legal 500 cards */
+.awards-more-row { margin: 0; }
+.awards-more { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0; border-bottom: 1px solid rgba(236, 237, 236, 0.25); color: #fff; font: 700 clamp(20px, 1.9vw, 26px)/1.2 var(--font-display); text-decoration: none; }
+.awards-more i { font-size: 0.8em; transition: transform 0.3s var(--ease); }
+.awards-more:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.awards-more:hover i, .awards-more:focus-visible i { transform: translateX(6px); }
+.awards-more:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* (Dec 2026) globe redesign trials, set aside — the original globe is back.
 /* (Dec 2026) globe labels as quiet map captions, not pills: small caps text
@@ -1555,3 +1590,98 @@
 
 /* (Dec 2026) Global Network: the small body paragraphs justified */
 .network-copy .network-body { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* (17 Dec 2026) globe options A/B/C (?globe=a|b|c): calmer labels, same family as the site's pills.
+   Kuala Lumpur leads in Skrine red; the desks are quiet white tags that firm up when active. */
+.globe-v .globe-pin {
+  margin: -38px 0 0 12px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 11px/1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(195, 32, 48, 0.55);
+}
+.globe-v .globe-pin--desk {
+  margin: -36px 0 0 10px;
+  background: #fff;
+  color: #757575;
+  border: 0;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px -8px rgba(29, 31, 35, 0.35);
+}
+.globe-v .globe-pin--desk.is-on { color: #2a2a2a; }
+/* B: Kuala Lumpur in charcoal, desk tags with a small red dot */
+.globe-v-b .globe-pin:not(.globe-pin--desk) { background: #2a2a2a; box-shadow: 0 6px 16px -8px rgba(29, 31, 35, 0.6); }
+.globe-v-b .globe-pin--desk::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #cecbcc; vertical-align: 1px; }
+.globe-v-b .globe-pin--desk.is-on::before { background: var(--red); }
+/* C: square-cornered tags, like captions on a printed map */
+.globe-v-c .globe-pin, .globe-v-c .globe-pin--desk { border-radius: 3px; padding: 6px 10px; }
+/* (17 Dec 2026) zoomed globe trials 1-2 (cropped and faded), dropped: no fade wanted
+/* (17 Dec 2026) zoomed globe (?globe=z): the big sphere fades out towards the sides and bottom,
+   so KL, India and China lead and the rest of the world stays as background *\/
+.globe-z canvas {
+  -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 42%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 66% at 50% 42%, #000 58%, transparent 100%);
+}
+/* (v2) a round, softer fade (no boxy corners) and the full column width *\/
+.network-globe.globe-z { width: 100%; max-width: 600px; }
+.globe-z canvas {
+  -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000 55%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 48%, #000 55%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
+}
+*/
+
+/* (17 Dec 2026) zoomed globe (?globe=z), v3: the whole globe, large, sitting behind the right
+   column with the Regional Desks cards overlapping its lower part; its round edge stays sharp
+   (no fade). It zooms in on KL, India and China as you scroll (home.js, frameV). */
+@media (min-width: 1025px) {
+  .network-side { position: relative; }
+  .network-globe.globe-z {
+    width: 128%;
+    max-width: none;
+    margin: -14% -14% -34%;
+    z-index: 0;
+  }
+  .globe-z ~ .network-desks { position: relative; z-index: 1; }
+}
+
+/* (17 Dec 2026) zoomed globe: a light frosted veil behind the text where the globe runs under it,
+   so the words read clearly while the globe still shows through (no hard panel, no heavy fade) */
+@media (min-width: 1025px) {
+  .network-wrap:has(.globe-z) .network-copy::before {
+    content: "";
+    position: absolute;
+    top: -20px; bottom: -20px; right: -28px;
+    width: 34%;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(240, 241, 242, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+  .globe-z ~ .network-desks::before {
+    content: "";
+    position: absolute;
+    inset: -34px -26px -26px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 22px;
+    background: rgba(240, 241, 242, 0.5);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 46px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 46px);
+  }
+}
+/* (v2) no visible straight edge: the left veil fades in and out on both sides */
+@media (min-width: 1025px) {
+  .network-wrap:has(.globe-z) .network-copy::before {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 40%, #000 72%, transparent 100%);
+  }
+}

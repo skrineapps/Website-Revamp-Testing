@@ -42,6 +42,41 @@ function skrine_person_slug( $name ) {
 
 /* "## Heading" then one item per line → [ heading, items[] ]. A blank line starts a new group.
    $keep_dash: keep "- " at the start of a line (jobs use it for sub-points). */
+/* A person's Selected experience: "## Practice area" starts a tab, one matter per line under it, and (2.40.17)
+   "### Heading" is a sub-heading inside the tab that groups the matters below it (shown unnumbered, js/profile.js),
+   and (2.40.20) "-- text" is a sub-point of the matter above it (a bullet under that matter).
+   Blank lines are ignored here, so a gap before or after a sub-heading never starts an unnamed tab. */
+function skrine_experience( $v ) {
+	$lines = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $v ) as $line ) {
+		if ( '' === trim( $line ) ) {
+			continue;
+		}
+		// a sub-heading is kept as a matter line marked "\x01" (skrine_sections would read "###" as a new tab)
+		// $lines[] = preg_match( '/^\s*#{3,}\s*(.+)$/u', $line, $m ) ? "\x01" . trim( $m[1] ) : $line;
+		// (2.40.20) a sub-point ("-- text", under the matter above it) is kept marked "\x02"
+		if ( preg_match( '/^\s*#{3,}\s*(.+)$/u', $line, $m ) ) {
+			$lines[] = "\x01" . trim( $m[1] );
+		} elseif ( preg_match( '/^\s*--\s*(.+)$/u', $line, $m ) ) {
+			$lines[] = "\x02" . trim( $m[1] );
+		} else {
+			$lines[] = $line;
+		}
+	}
+	return array_map( function ( $s ) {
+		return array(
+			'area'    => $s['heading'],
+			// 'matters' => array_map( function ( $it ) { return 0 === strpos( $it, "\x01" ) ? '### ' . substr( $it, 1 ) : $it; }, $s['items'] ),
+			'matters' => array_map( function ( $it ) {
+				if ( 0 === strpos( $it, "\x01" ) ) {
+					return '### ' . substr( $it, 1 );
+				}
+				return 0 === strpos( $it, "\x02" ) ? '-- ' . substr( $it, 1 ) : $it;
+			}, $s['items'] ),
+		);
+	}, skrine_sections( implode( "\n", $lines ) ) );
+}
+
 function skrine_sections( $v, $keep_dash = false ) {
 	$out   = array();
 	$cur   = null;
@@ -97,8 +132,12 @@ function skrine_quotes( $v ) {
 function skrine_paragraphs( $content ) {
 	$html = has_blocks( $content ) ? do_blocks( $content ) : wpautop( $content );
 	$out  = array();
-	foreach ( preg_split( '#</p>|<br\s*/?>\s*<br\s*/?>#i', $html ) as $part ) {
-		$t = trim( html_entity_decode( wp_strip_all_tags( $part ), ENT_QUOTES, 'UTF-8' ) );
+	/* before 2.41.8 the pattern was  #</p>|<br\s*\/?>\s*<br\s*\/?>#i  (only spaces allowed between the two breaks) */
+	// 2.41.8: two line breaks with a space or &nbsp; between them (as the visual editor saves an empty line) also start a new paragraph
+	foreach ( preg_split( '#</p>|<br\s*/?>(?:\s|&nbsp;|&\#0*160;|\xC2\xA0)*<br\s*/?>#i', $html ) as $part ) {
+		// $t = trim( html_entity_decode( wp_strip_all_tags( $part ), ENT_QUOTES, 'UTF-8' ) );
+		// 2.41.8: a single line break inside a paragraph becomes a space, so the words either side don't run together
+		$t = trim( preg_replace( '/[ \t]+/', ' ', html_entity_decode( wp_strip_all_tags( preg_replace( '#<br\s*/?\s*>#i', ' ', $part ) ), ENT_QUOTES, 'UTF-8' ) ) );
 		if ( $t !== '' ) {
 			$out[] = $t;
 		}
@@ -546,7 +585,8 @@ function skrine_build_set( $set ) {
 					'email'       => skrine_meta( $p->ID, 'email' ),
 					'overview'    => skrine_paragraphs( $p->post_content ),
 					'keyAreas'    => skrine_lines( skrine_meta( $p->ID, 'key_areas' ) ),
-					'experience'  => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( skrine_meta( $p->ID, 'experience' ) ) ),
+					// 'experience'  => array_map( function ( $s ) { return array( 'area' => $s['heading'], 'matters' => $s['items'] ); }, skrine_sections( skrine_meta( $p->ID, 'experience' ) ) ),
+					'experience'  => skrine_experience( skrine_meta( $p->ID, 'experience' ) ),   // 2.40.17: ### sub-headings
 					'credentials' => skrine_sections( skrine_meta( $p->ID, 'credentials' ) ),
 					'talks'       => skrine_sections( skrine_meta( $p->ID, 'talks' ) ),
 					'rankings'    => skrine_lines( skrine_meta( $p->ID, 'rankings' ) ),
@@ -555,6 +595,7 @@ function skrine_build_set( $set ) {
 					// "Download profile" (empty: no button), and the editors' additions to the automatic lists
 					'cv'           => (string) skrine_meta( $p->ID, 'pdf' ),
 					'insightsAdd'  => skrine_lines( skrine_meta( $p->ID, 'insights_add' ) ),
+					'pubsHide'     => (bool) skrine_meta( $p->ID, 'pubs_hide' ),
 					'insightsHide' => skrine_lines( skrine_meta( $p->ID, 'insights_hide' ) ),
 					'related'      => array_map( 'skrine_person_slug', array_map( 'skrine_person_known', skrine_lines( skrine_meta( $p->ID, 'related_add' ) ) ) ),
 					'relatedHide'  => array_map( 'skrine_person_slug', array_map( 'skrine_person_known', skrine_lines( skrine_meta( $p->ID, 'related_hide' ) ) ) ),
@@ -763,6 +804,17 @@ function skrine_data( $set, $files = array() ) {
 	}
 	// e.g. the alert preview adds the unsaved alert here (inc/alert-tools.php)
 	do_action( 'skrine_data_printed', $set );
+}
+
+/* 2.30.0: how many script files skrine_data() prints for these sets (set => its design files), for the
+ * home page's loading screen (data-assets on #skLoader, js/loader.js): one per set once imported, else its files */
+function skrine_data_count( $sets ) {
+	$types = skrine_set_types();
+	$n     = 0;
+	foreach ( $sets as $set => $files ) {
+		$n += skrine_type_ready( $types[ $set ] ) ? 1 : (int) $files;
+	}
+	return $n;
 }
 
 /* serve /skrine-data/<set>.js */

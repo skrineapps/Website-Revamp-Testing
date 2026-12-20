@@ -1696,3 +1696,7 @@ html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
    "Cookie settings" link reopens the banner instead (inc/layout.php). Hidden here because
    the banner's own setting comes in a stylesheet that LiteSpeed combines and caches. */
 #cmplz-manage-consent, #cmplz-manage-consent .cmplz-manage-consent { display: none !important; }
+
+/* (WordPress, 2.33.3) Complianz banner: hide the "Cookie Policy" link at the bottom; "Manage services"
+   already opens the same page. Only the plain document link is hidden (the manage links keep showing). */
+.cmplz-cookiebanner .cmplz-link.cookie-statement:not(.cmplz-manage-third-parties):not(.cmplz-manage-options):not(.cmplz-manage-vendors) { display: none !important; }

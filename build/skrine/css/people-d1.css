@@ -143,15 +143,19 @@
   color: rgba(255, 255, 255, 0.75);
 }
 .pd-back-areas { margin-top: 8px; display: grid; gap: 7px; }
+/* (2.41.6) without the "Practice areas" heading the list follows the name: the heading's space kept above it */
+.pd-back-name + .pd-back-areas { margin-top: 18px; }
 .pd-back-areas li {
   position: relative;
   padding-left: 14px;
   font-size: 13px;
   line-height: 1.35;
-  display: -webkit-box;
+  /* display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: hidden; */
+  /* (2.40.22) names are never cut with "…": fitBacks() in js/people.js drops whole names that don't fit,
+     and makes the text a little smaller if even the first one doesn't */
 }
 .pd-back-areas li[hidden] { display: none; }
 .pd-back-areas li::before {

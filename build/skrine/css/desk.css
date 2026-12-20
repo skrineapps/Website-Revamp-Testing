@@ -287,3 +287,199 @@ a.dk-chip:hover { background: var(--red); color: var(--white); }
   html .dk-page .pf-nav { clip-path: none; box-shadow: none; background: transparent; }
   .dk-jump-menu { z-index: 30; }
 }
+
+/* (Dec 2026) wide screens: "height: auto" let the photo take its natural height, so at 1920px+
+   it ran past the hero and sat under the section tabs and the overview text. Size it to the hero
+   (from the top of the page to the hero's bottom) so the fade ends it inside the hero. */
+.dk-hero-img { height: calc(100% + var(--header-h) + clamp(40px, 5vw, 72px)); }
+/* wide screens: the text column reaches about half the width, so keep the wash strong up to there */
+@media (min-width: 1500px) {
+  .dk-hero::before {
+    background:
+      linear-gradient(90deg, rgba(251, 251, 251, 0.97) 0%, rgba(251, 251, 251, 0.92) 40%, rgba(251, 251, 251, 0.78) 50%, rgba(251, 251, 251, 0) 70%),
+      linear-gradient(to bottom, rgba(251, 251, 251, 0) 60%, #fbfbfb 100%);
+  }
+  /* the themed version is in themes.css, which loads after this file */
+}
+
+/* =========================================================
+   (Dec 2026) China Desk in one language at a time: 简体 (default) / 繁體 / English (js/desk.js)
+   ========================================================= */
+/* the switch, at the top under the breadcrumb */
+.dk-lang--top { margin: 16px 0 4px; }
+.dk-lang--top button { min-width: 0; padding: 7px 18px; }
+.dk-lang--top button[lang^="zh"] { font-family: "Noto Serif SC", "Karla", sans-serif; font-size: 14px; }
+.dk-lang--top button[lang="zh-Hant"] { font-family: "Noto Serif TC", "Noto Serif SC", "Karla", sans-serif; }
+
+/* the old mapping (data-lang="zh"/"en") for the three modes */
+/* (2.40.16) the "not English" rules below apply only on a page with a language switch (China Desk);
+   the India Desk has none, and those rules hid its Arbitration headings. :where() adds no weight, so each rule
+   wins or loses against the others exactly as before (2.40.17: the 2.40.16 version outweighed the 楷体 rules) */
+.dk-page[data-lang-mode="sc"] [data-lang="en"],
+.dk-page[data-lang-mode="tc"] [data-lang="en"],
+.dk-page[data-lang-mode="en"] [data-lang="zh"] { display: none !important; }
+
+/* text with both languages in one element: show the chosen side */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-en-part,
+.dk-page[data-lang-mode="en"] .dk-zh-part { display: none !important; }
+
+/* Chinese modes: the Chinese title is the main, large title */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-head .page-title .dk-cn,
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pf-section-title .dk-cn {
+  display: inline;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: inherit;
+}
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-head .page-title { line-height: 1.15; }
+
+/* hero lead */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-lead,
+.dk-page[data-lang-mode="en"] .dk-lead-zh { display: none; }
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-lead-zh {
+  margin-top: 26px;
+  font: 400 clamp(17px, 1.5vw, 21px)/1.8 "Noto Serif SC", var(--font-display);
+  color: var(--ink);
+}
+
+/* one-stop list: the Chinese line becomes the item's text */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-matters p > strong,
+.dk-page[data-lang-mode="en"] .dk-matters p > span[lang^="zh"] { display: none; }
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-matters p > span[lang^="zh"] { display: block; margin: 0; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+/* its Chinese sub-heading repeated the title */
+#one-stop .pf-section-body > .pf-sub[lang^="zh"] { display: none; }
+
+/* practice names */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-rel-en,
+.dk-page[data-lang-mode="en"] .pa-rel-name > span[lang^="zh"] { display: none; }
+.dk-page[data-lang-mode="en"] .dk-rel-en { margin: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+
+/* setting-up checklist */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pf-cred li > small,
+.dk-page[data-lang-mode="en"] .pf-cred li > span[lang^="zh"] { display: none; }
+.dk-page[data-lang-mode="en"] .pf-cred li > small { display: inline; margin: 0; font-size: inherit; color: inherit; }
+
+/* hero numbers line: removed */
+.dk-page .dk-head .pa-hero-stats { display: none; }
+
+/* (Dec 2026, replaced by the 楷体 rules at the end of this file)
+/* 繁體: a Traditional Chinese face *\/
+.dk-page[data-lang-mode="tc"] :lang(zh),
+.dk-page[data-lang-mode="tc"] { font-family: "Karla", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+.dk-page[data-lang-mode="tc"] .dk-cn,
+.dk-page[data-lang-mode="tc"] h1, .dk-page[data-lang-mode="tc"] h2, .dk-page[data-lang-mode="tc"] h3,
+.dk-page[data-lang-mode="tc"] .dk-lead-zh { font-family: "Noto Serif TC", "Noto Serif SC", "Songti TC", serif; }
+/* 简体: the page's own Chinese faces *\/
+.dk-page[data-lang-mode="sc"] h1, .dk-page[data-lang-mode="sc"] h2, .dk-page[data-lang-mode="sc"] h3 { font-family: "Noto Serif SC", var(--font-display), serif; }
+*/
+
+/* ---------- (Dec 2026) 简体 / 繁體 in 楷体 (KaiTi) ----------
+   Latin letters and numbers stay in the site's fonts (Karla / Merriweather list first, and have no
+   Chinese), so only the Chinese falls through to the Kai face. Computers with no Kai font (most phones)
+   get LXGW WenKai TC from Google Fonts, an open Kai-style face. */
+.dk-page {
+  --kai-sc: "KaiTi", "楷体", "STKaiti", "Kaiti SC", "LXGW WenKai TC", "Noto Serif SC", serif;
+  --kai-tc: "DFKai-SB", "標楷體", "BiauKai", "Kaiti TC", "KaiTi", "STKaiti", "LXGW WenKai TC", "Noto Serif TC", serif;
+}
+.dk-page[data-lang-mode="sc"], .dk-page[data-lang-mode="sc"] *:not(i) { font-family: "Karla", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"], .dk-page[data-lang-mode="tc"] *:not(i) { font-family: "Karla", var(--kai-tc); }
+.dk-page[data-lang-mode="sc"] :is(h1, h2, h3, .dk-cn, .dk-lead-zh, .pf-lede, .pf-sub, .dk-other-name, .pf-contact h2) { font-family: "Merriweather", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"] :is(h1, h2, h3, .dk-cn, .dk-lead-zh, .pf-lede, .pf-sub, .dk-other-name, .pf-contact h2) { font-family: "Merriweather", var(--kai-tc); }
+/* Kai has one weight: a heavy synthetic bold smudges it, so headings use a lighter bold */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { font-weight: 700; }
+/* Chinese reads better a little larger and with more line space in Kai */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pf-section-body p,
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pa-rel-body p { font-size: 1.06em; line-height: 1.85; }
+
+/* icons: the page is marked as Chinese, so the Chinese font rules above must not replace the icon font */
+.dk-page .fa-solid, .dk-page .fa-regular, .dk-page .fas, .dk-page .far { font-family: "Font Awesome 6 Free" !important; }
+.dk-page .fa-brands, .dk-page .fab { font-family: "Font Awesome 6 Brands" !important; }
+
+/* (2.39.2) Classic 楷体 on every device: our own AR PL UKai webfont (css/kai.css) comes first, so the page looks
+   the same with or without KaiTi installed. It only covers Chinese characters, so English, numbers and names
+   stay in Karla / Merriweather. Kai has one weight: no fake bold, the Latin text keeps its real bold. */
+.dk-page {
+  --kai-sc: "Skrine Kai SC", "KaiTi", "楷体", "STKaiti", "Noto Serif SC", serif;
+  --kai-tc: "Skrine Kai TC", "DFKai-SB", "標楷體", "BiauKai", "Noto Serif TC", serif;
+}
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]),
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) :is(.page-title, .pf-section-title, .dk-cn) { letter-spacing: 0.02em; }
+
+/* (2.39.6) 简体 / 繁體: the section bar (概览 一站式服务 …) a size up, so it reads like the rest of the Kai text */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pf-nav-link { font-size: 17px; letter-spacing: 0.06em; }
+
+/* (2.39.7) back to the Kai the user preferred (2.39.1): LXGW WenKai (霞鹜文楷, Google Fonts, real regular and bold),
+   on every computer and phone; our AR PL UKai copy only fills any character it lacks. Latin stays Karla / Merriweather. */
+.dk-page {
+  --kai-sc: "LXGW WenKai TC", "Skrine Kai SC", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --kai-tc: "LXGW WenKai TC", "Skrine Kai TC", "DFKai-SB", "BiauKai", "Noto Serif TC", serif;
+}
+/* WenKai has a real bold: let headings use it (2.39.2 had turned bold off for the single-weight UKai) */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]),
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) * { font-synthesis-weight: auto; }
+/* WenKai draws small: Chinese text a size up (Latin in the same lines follows, a little) */
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pf-section-body p,
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .pa-rel-body p,
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) .dk-lead { font-size: 1.12em; }
+
+/* (2.39.8) WenKai hosted with the theme (css/wenkai.css), regular and bold, loaded a piece at a time; LiteSpeed
+   was turning Google's WenKai into two 13 MB downloads, so pages showed the fallback font first */
+.dk-page {
+  --kai-sc: "Skrine WenKai", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+  --kai-tc: "Skrine WenKai", "DFKai-SB", "BiauKai", "Noto Serif TC", serif;
+}
+/* the language pill and any Chinese shown in English mode use our WenKai too (Noto Serif SC/TC are no longer loaded) */
+.dk-lang--top button[lang^="zh"], .dk-page[data-lang-mode="en"] :lang(zh) { font-family: "Skrine WenKai", "Karla", sans-serif; }
+
+/* (2.39.9) the classic 楷体 (AR PL UKai), made heavier: outlines thickened by 5/1024 em (design-tools/kai-font/ukai-bold.js)
+   and 12% larger (size-adjust in css/kai.css). One weight: no fake bold on top, which would clog the strokes. */
+.dk-page {
+  --kai-sc: "Skrine Kai SC", "KaiTi", "STKaiti", serif;
+  --kai-tc: "Skrine Kai TC", "DFKai-SB", "BiauKai", serif;
+}
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]),
+.dk-page:where([data-lang-mode]):not([data-lang-mode="en"]) * { font-synthesis-weight: none; }
+.dk-lang--top button[lang="zh-Hans"], .dk-page[data-lang-mode="en"] :lang(zh-Hans) { font-family: "Skrine Kai SC", "Karla", sans-serif; }
+.dk-lang--top button[lang="zh-Hant"], .dk-page[data-lang-mode="en"] :lang(zh-Hant) { font-family: "Skrine Kai TC", "Karla", sans-serif; }
+
+/* (2.40.0) Insights as photo cards (the Publications look): photo, red date, title; the year tabs and
+   "show more" work as before. Two columns in the page's right-hand column, three when there is room, one on phones. */
+.dk-talks.dk-ins-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; border: 0; }
+.dk-talks.dk-ins-grid > li { display: block; margin: 0; padding: 0; border: 0; }
+.dk-talks.dk-ins-grid > li[hidden] { display: none; }
+.dk-talks.dk-ins-grid > li::before { content: none; }
+.dk-talks a.dk-ins-card {
+  position: relative; display: flex; flex-direction: column; height: 100%; padding: 0; gap: 0;
+  border-radius: 18px; overflow: hidden; background: var(--white);
+  border: 1px solid rgba(206, 203, 204, 0.55); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  color: inherit; text-decoration: none;
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.35s;
+}
+.dk-talks a.dk-ins-card:hover, .dk-talks a.dk-ins-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(195, 32, 48, 0.35); }
+.dk-ins-media { display: block; aspect-ratio: 1.91 / 1; overflow: hidden; background: linear-gradient(135deg, #c32030, #7d1420); }
+.dk-ins-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+.dk-talks a.dk-ins-card:hover .dk-ins-media img { transform: scale(1.04); }
+.dk-ins-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 20px; }
+.dk-ins-body .dk-talk-date { font: 700 12.5px var(--font-alt); letter-spacing: 0.03em; color: var(--red); }
+.dk-ins-body .dk-talk-title {
+  font-size: 17px; line-height: 1.55; color: var(--ink); transition: color 0.3s;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dk-talks a.dk-ins-card:hover .dk-talk-title { color: var(--red); }
+/* the "opens skrine.com" icon becomes a small badge on the photo */
+.dk-talks a.dk-ins-card > i { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); color: var(--red); font-size: 12px; }
+@media (max-width: 600px) { .dk-talks.dk-ins-grid { grid-template-columns: 1fr; } }
+
+/* (2.40.0) the page title in the heavier Kai (+10); other headings keep the +5 weight */
+.dk-page[data-lang-mode="sc"] .page-title, .dk-page[data-lang-mode="sc"] .page-title * { font-family: "Merriweather", "Skrine Kai Title SC", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"] .page-title, .dk-page[data-lang-mode="tc"] .page-title * { font-family: "Merriweather", "Skrine Kai Title TC", var(--kai-tc); }
+/* (2.40.1) the rule above lost to the 2.39.1 heading rule (its :is() list contains ".pf-contact h2", which outranks it),
+   so the title stayed at the +5 weight: same rule, more specific */
+.dk-page[data-lang-mode="sc"] .dk-head h1.page-title, .dk-page[data-lang-mode="sc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title SC", var(--kai-sc); }
+.dk-page[data-lang-mode="tc"] .dk-head h1.page-title, .dk-page[data-lang-mode="tc"] .dk-head h1.page-title .dk-cn { font-family: "Merriweather", "Skrine Kai Title TC", var(--kai-tc); }
+
+/* (2.40.2) more room between the language pill and the large title */
+.dk-lang--top { margin: 16px 0 clamp(18px, 2vw, 28px); }

@@ -24,17 +24,17 @@
   "deals_eyebrow": "News",
   "deals_title": "Cases & Transactions",
   "deals_cta": {
-   "label": "All Transaction News",
+   "label": "All Cases and Transactions News",
    "url": "alerts.html?topic=Transaction%20News"
   },
-  "spotlight_eyebrow": "Alerts & Publications",
+  "spotlight_eyebrow": "Insights",
   "spotlight_title": "In the Spotlight",
   "awards_eyebrow": "Recognition",
   "awards_title": "Awards",
   "awards_deck": "Ranked by the directories our clients trust — year after year.",
-  "roll_label": "Firm awards · 2025–2026",
+  "roll_label": "Firm awards",
   "ranked_eyebrow": "Our lawyers",
-  "ranked_title": "Individually ranked, 2026"
+  "ranked_title": "Individually ranked"
  },
  "rosettes": [
   {
@@ -56,13 +56,39 @@
   {
    "abbr": "INTA",
    "category": "Intellectual Property",
+   "group": "INTA, AIPPI, APAA & LES",
    "name": "International Trademark Association",
-   "what": "A global association dedicated to supporting trademarks and intellectual property professionals worldwide.",
+   "what": "A global association of brand owners and professionals that promotes trademarks and related IP.",
    "why": "Our membership connects us with a global community of intellectual property professionals, strengthening our ability to support clients in navigating international trademark matters and addressing complex intellectual property challenges across jurisdictions."
+  },
+  {
+   "abbr": "AIPPI",
+   "category": "Intellectual Property",
+   "group": "INTA, AIPPI, APAA & LES",
+   "name": "International Association for the Protection of Intellectual Property",
+   "what": "A leading non-profit organisation that works to develop and improve IP laws internationally.",
+   "why": "Taking part gives us insight into global legal developments that shape the advice we give clients."
+  },
+  {
+   "abbr": "APAA",
+   "category": "Intellectual Property",
+   "group": "INTA, AIPPI, APAA & LES",
+   "name": "Asian Patent Attorneys Association",
+   "what": "A regional association of IP practitioners across the Asia-Pacific.",
+   "why": "Our membership gives us a trusted network for coordinating filing, prosecution and enforcement throughout the region."
+  },
+  {
+   "abbr": "LES",
+   "category": "Intellectual Property",
+   "group": "INTA, AIPPI, APAA & LES",
+   "name": "Licensing Executives Society",
+   "what": "An international society focused on the licensing, transfer and commercialisation of IP and technology.",
+   "why": "Through LES Malaysia we help clients turn their IP into value through licensing, technology transfer and IP-driven transactions."
   },
   {
    "abbr": "IBA",
    "category": "Legal Profession",
+   "group": "",
    "name": "International Bar Association",
    "what": "The world’s leading organisation of international legal practitioners, bar associations and law societies.",
    "why": "Our membership strengthens our engagement with the international legal community, providing opportunities to exchange knowledge, collaborate with legal professionals worldwide and draw on global insights to support clients in cross-border transactions and disputes."
@@ -70,20 +96,23 @@
   {
    "abbr": "Lux Laboris",
    "category": "Employment Law",
+   "group": "",
    "name": "Lux Laboris",
    "what": "An international network of independent law firms specialising in employment and labour law.",
    "why": "Our membership connects us with a global network of employment law specialists, enabling us to provide clients with access to international employment law expertise and coordinated legal support on complex cross-border employment matters."
   },
   {
-   "abbr": "EuroCham",
+   "abbr": "EUROCHAM",
    "category": "Trade & Investment",
+   "group": "",
    "name": "European Chamber of Commerce and Industry in Malaysia",
    "what": "A leading platform fostering European-Malaysian business relations and trade.",
-   "why": "Our membership strengthens our connections with the European business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-Europe commercial and investment matters."
+   "why": "We are the Exclusive Legal Strategic Partner for Malaysia. Our membership strengthens our connections with the European business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-Europe commercial and investment matters."
   },
   {
-   "abbr": "AmCham",
+   "abbr": "AMCHAM",
    "category": "Trade & Investment",
+   "group": "",
    "name": "American Malaysian Chamber of Commerce",
    "what": "An organisation promoting trade, investment and business relations between Malaysia and the United States.",
    "why": "Our membership provides opportunities to engage with the American business community in Malaysia, strengthening our understanding of international business developments and enabling us to support clients in navigating Malaysia-US commercial and investment matters."
@@ -91,6 +120,7 @@
   {
    "abbr": "AIEN",
    "category": "Energy",
+   "group": "",
    "name": "Association of International Energy Negotiators",
    "what": "A global organisation bringing together professionals in the international energy industry.",
    "why": "Our membership connects us with an international network of energy industry professionals and legal practitioners, providing access to specialised industry knowledge and global perspectives to support clients in navigating complex energy transactions and negotiations."
@@ -98,16 +128,16 @@
  ],
  "award_leads": [
   {
-   "image": "images/chambers-2026.png",
+   "image": "images/chambers-2027.png",
    "shape": "rosette",
-   "alt": "Chambers Asia-Pacific 2026 — Top Ranked",
-   "source": "Chambers Asia-Pacific · 2026 Guide",
+   "alt": "Chambers Asia-Pacific 2027 — Leading Firm",
+   "source": "Chambers Asia-Pacific · 2027 Guide",
    "number": "11",
    "label": "practice areas ranked",
    "list": "Construction · Employment & Industrial Relations · Intellectual Property · Projects, Infrastructure & Energy · TMT · Competition & Antitrust · Corporate/M&A · Dispute Resolution · Shipping · Real Estate · Banking & Finance",
-   "note_number": "18",
-   "note_text": "partners individually ranked",
-   "names": "Ashok Kumar Mahadev Ranai | profile.html?p=ashok-kumar-mahadev-ranai\nCharmayne Ong | profile.html?p=charmayne-ong-poh-yin\nFariz Abdul Aziz | profile.html?p=fariz-abdul-aziz\nFoo Siew Li | profile.html?p=foo-siew-li\nJesy Ooi | profile.html?p=jesy-ooi\nJillian Chia | profile.html?p=jillian-chia-yan-ping\nLoshini Ramarmuty | profile.html?p=loshini-ramarmuty\nMelissa Long | profile.html?p=melissa-long\nSelvamalar Alagaratnam | profile.html?p=selvamalar-alagaratnam\nSharon Chong | profile.html?p=sharon-chong-tze-ying\nTan Shi Wen | profile.html?p=tan-shi-wen\nTo' Puan Janet Looi | profile.html?p=to-puan-janet-looi"
+   "note_number": "21",
+   "note_text": "lawyers individually ranked",
+   "names": "Ashok Kumar Mahadev Ranai | profile.html?p=ashok-kumar-mahadev-ranai\nCharmayne Ong | profile.html?p=charmayne-ong-poh-yin\nFariz Abdul Aziz | profile.html?p=fariz-abdul-aziz\nFoo Siew Li | profile.html?p=foo-siew-li\nIvan Loo | profile.html?p=ivan-loo\nJesy Ooi | profile.html?p=jesy-ooi\nJillian Chia | profile.html?p=jillian-chia-yan-ping\nKuek Pei Yee | profile.html?p=kuek-pei-yee\nLee Ai Hsian | profile.html?p=lee-ai-hsian\nLoshini Ramarmuty | profile.html?p=loshini-ramarmuty\nMelissa Long | profile.html?p=melissa-long\nNatalie Lim | profile.html?p=natalie-lim-yen-kuan\nPreetha Pillai | profile.html?p=preetha-pillai\nRichard Khoo | profile.html?p=richard-khoo-boo-hin\nSara Lau | profile.html?p=sara-lau\nSelvamalar Alagaratnam | profile.html?p=selvamalar-alagaratnam\nSharon Chong | profile.html?p=sharon-chong-tze-ying\nSheba Gumis | profile.html?p=sheba-gumis\nTan Shi Wen | profile.html?p=tan-shi-wen\nTan Wei Xian | profile.html?p=tan-wei-xian\nTo' Puan Janet Looi | profile.html?p=to-puan-janet-looi"
   },
   {
    "image": "images/legal500-2026.png",
@@ -117,9 +147,9 @@
    "number": "11",
    "label": "practice areas in Tier 1 & Tier 2",
    "list": "Hall of Fame: To' Puan Janet Looi (Corporate and M&A) · Charmayne Ong (Intellectual Property and TMT)",
-   "note_number": "",
-   "note_text": "",
-   "names": ""
+   "note_number": "23",
+   "note_text": "lawyers individually ranked",
+   "names": "Charmayne Ong | profile.html?p=charmayne-ong-poh-yin\nDhanyaa Shreeya Sukumar\nFariz Abdul Aziz | profile.html?p=fariz-abdul-aziz\nFoo Siew Li | profile.html?p=foo-siew-li\nIvan Loo | profile.html?p=ivan-loo\nJesy Ooi | profile.html?p=jesy-ooi\nJillian Chia | profile.html?p=jillian-chia-yan-ping\nKhoo Guan Huat\nKuek Pei Yee | profile.html?p=kuek-pei-yee\nNatalie Lim | profile.html?p=natalie-lim-yen-kuan\nNimalan Devaraja | profile.html?p=nimalan-devaraja\nPreetha Pillai | profile.html?p=preetha-pillai\nRachel Chiah | profile.html?p=rachel-chiah\nRichard Khoo | profile.html?p=richard-khoo-boo-hin\nSelvamalar Alagaratnam | profile.html?p=selvamalar-alagaratnam\nSharon Chong | profile.html?p=sharon-chong-tze-ying\nSheba Gumis | profile.html?p=sheba-gumis\nSiva Kumar Kanagasabai\nTan Shi Wen | profile.html?p=tan-shi-wen\nTan Wei Xian | profile.html?p=tan-wei-xian\nTatvaruban Subramaniam | profile.html?p=tatvaruban-subramaniam\nTeh Hong Koon | profile.html?p=teh-hong-koon\nTo' Puan Janet Looi | profile.html?p=to-puan-janet-looi"
   }
  ],
  "awards_roll": [
@@ -156,76 +186,172 @@
  ],
  "ranked": [
   {
+   "name": "Charmayne Ong",
+   "tier": "Band 1",
+   "directory": "Chambers 2027",
+   "area": "TMT",
+   "photo": "current%20design/images/people/Charmayne%20Ong.png",
+   "link": "profile.html?p=charmayne-ong-poh-yin"
+  },
+  {
+   "name": "Ivan Loo",
+   "tier": "Band 1",
+   "directory": "Chambers 2027",
+   "area": "Construction",
+   "photo": "current%20design/images/people/Ivan%20Loo.png",
+   "link": "profile.html?p=ivan-loo"
+  },
+  {
+   "name": "Selvamalar Alagaratnam",
+   "tier": "Band 1",
+   "directory": "Chambers 2027",
+   "area": "Employment & Industrial Relations",
+   "photo": "current%20design/images/people/Selvamalar.png",
+   "link": "profile.html?p=selvamalar-alagaratnam"
+  },
+  {
    "name": "To' Puan Janet Looi",
-   "tier": "Hall of Fame",
-   "directory": "Legal 500 2026",
-   "area": "Corporate and M&A",
+   "tier": "Band 2",
+   "directory": "Chambers 2027",
+   "area": "Corporate/M&A",
    "photo": "current%20design/images/people/To%20Puan%20Janet%20Looi.png",
    "link": "profile.html?p=to-puan-janet-looi"
   },
   {
    "name": "Fariz Abdul Aziz",
    "tier": "Band 2",
-   "directory": "Chambers 2026",
+   "directory": "Chambers 2027",
    "area": "Projects, Infrastructure & Energy",
    "photo": "current%20design/images/people/Fariz.png",
    "link": "profile.html?p=fariz-abdul-aziz"
   },
   {
-   "name": "Charmayne Ong",
-   "tier": "Hall of Fame",
-   "directory": "Legal 500 2026",
-   "area": "Intellectual Property & TMT",
-   "photo": "current%20design/images/people/Charmayne%20Ong.png",
-   "link": "profile.html?p=charmayne-ong-poh-yin"
+   "name": "Jillian Chia",
+   "tier": "Band 2",
+   "directory": "Chambers 2027",
+   "area": "TMT",
+   "photo": "current%20design/images/people/Jillian.png",
+   "link": "profile.html?p=jillian-chia-yan-ping"
   },
   {
-   "name": "Sharon Chong",
-   "tier": "Band 5",
-   "directory": "Chambers 2026",
-   "area": "Dispute Resolution",
-   "photo": "current%20design/images/people/Sharon%20Chong.png",
-   "link": "profile.html?p=sharon-chong-tze-ying"
+   "name": "Kuek Pei Yee",
+   "tier": "Band 2",
+   "directory": "Chambers 2027",
+   "area": "Intellectual Property",
+   "photo": "current%20design/images/people/Kuek%20Pei%20Yee.png",
+   "link": "profile.html?p=kuek-pei-yee"
+  },
+  {
+   "name": "Tan Shi Wen",
+   "tier": "Band 2",
+   "directory": "Chambers 2027",
+   "area": "Competition/Antitrust",
+   "photo": "current%20design/images/people/Tan%20Shi%20Wen.png",
+   "link": "profile.html?p=tan-shi-wen"
+  },
+  {
+   "name": "Ashok Kumar Mahadev Ranai",
+   "tier": "Band 3",
+   "directory": "Chambers 2027",
+   "area": "Construction",
+   "photo": "current%20design/images/people/Ashok.png",
+   "link": "profile.html?p=ashok-kumar-mahadev-ranai"
+  },
+  {
+   "name": "Lee Ai Hsian",
+   "tier": "Band 3",
+   "directory": "Chambers 2027",
+   "area": "Banking & Finance",
+   "photo": "current%20design/images/people/Lee%20Ai%20Hsian.png",
+   "link": "profile.html?p=lee-ai-hsian"
+  },
+  {
+   "name": "Richard Khoo",
+   "tier": "Band 3",
+   "directory": "Chambers 2027",
+   "area": "Construction",
+   "photo": "current%20design/images/people/Richard.png",
+   "link": "profile.html?p=richard-khoo-boo-hin"
   },
   {
    "name": "Jesy Ooi",
-   "tier": "Ranked",
-   "directory": "Chambers 2026",
+   "tier": "Band 3",
+   "directory": "Chambers 2027",
    "area": "Real Estate",
    "photo": "current%20design/images/people/Jesy.png",
    "link": "profile.html?p=jesy-ooi"
   },
   {
+   "name": "Natalie Lim",
+   "tier": "Band 3",
+   "directory": "Chambers 2027",
+   "area": "TMT",
+   "photo": "current%20design/images/people/Natalie%20Lim.png",
+   "link": "profile.html?p=natalie-lim-yen-kuan"
+  },
+  {
+   "name": "Loshini Ramarmuty",
+   "tier": "Band 4",
+   "directory": "Chambers 2027",
+   "area": "Construction",
+   "photo": "current%20design/images/people/Loshini.png",
+   "link": "profile.html?p=loshini-ramarmuty"
+  },
+  {
+   "name": "Preetha Pillai",
+   "tier": "Band 4",
+   "directory": "Chambers 2027",
+   "area": "Dispute Resolution",
+   "photo": "current%20design/images/people/Preetha.png",
+   "link": "profile.html?p=preetha-pillai"
+  },
+  {
+   "name": "Foo Siew Li",
+   "tier": "Band 4",
+   "directory": "Chambers 2027",
+   "area": "Employment & Industrial Relations",
+   "photo": "current%20design/images/people/Foo%20Siew%20Li.png",
+   "link": "profile.html?p=foo-siew-li"
+  },
+  {
+   "name": "Sheba Gumis",
+   "tier": "Band 5",
+   "directory": "Chambers 2027",
+   "area": "Corporate/M&A",
+   "photo": "current%20design/images/people/Sheba%20Gumis.png",
+   "link": "profile.html?p=sheba-gumis"
+  },
+  {
+   "name": "Sharon Chong",
+   "tier": "Band 5",
+   "directory": "Chambers 2027",
+   "area": "Dispute Resolution",
+   "photo": "current%20design/images/people/Sharon%20Chong.png",
+   "link": "profile.html?p=sharon-chong-tze-ying"
+  },
+  {
    "name": "Tan Wei Xian",
-   "tier": "Next Generation Partner",
-   "directory": "Legal 500 2026",
-   "area": "Corporate and M&A",
+   "tier": "Up and Coming",
+   "directory": "Chambers 2027",
+   "area": "Corporate/M&A",
    "photo": "current%20design/images/people/Wei%20Xian.png",
    "link": "profile.html?p=tan-wei-xian"
   },
   {
-   "name": "Rachel Chiah",
-   "tier": "Next Generation Partner",
-   "directory": "Legal 500 2026",
-   "area": "Projects and Energy",
-   "photo": "current%20design/images/people/Rachel.png",
-   "link": "profile.html?p=rachel-chiah"
+   "name": "Sara Lau",
+   "tier": "Up and Coming",
+   "directory": "Chambers 2027",
+   "area": "Employment & Industrial Relations",
+   "photo": "current%20design/images/people/Sara.png",
+   "link": "profile.html?p=sara-lau"
   },
   {
-   "name": "Nimalan Devaraja",
-   "tier": "Next Generation Partner",
-   "directory": "Legal 500 2026",
-   "area": "Dispute Resolution",
-   "photo": "current%20design/images/people/Nimalan.png",
-   "link": "profile.html?p=nimalan-devaraja"
-  },
-  {
-   "name": "Tatvaruban Subramaniam",
-   "tier": "Next Generation Partner",
-   "directory": "Legal 500 2026",
-   "area": "Real Estate and Construction",
-   "photo": "current%20design/images/people/Tatvaruban.png",
-   "link": "profile.html?p=tatvaruban-subramaniam"
+   "name": "Melissa Long",
+   "tier": "Up and Coming",
+   "directory": "Chambers 2027",
+   "area": "Intellectual Property",
+   "photo": "current%20design/images/people/Melissa.png",
+   "link": "profile.html?p=melissa-long"
   }
  ]
 }

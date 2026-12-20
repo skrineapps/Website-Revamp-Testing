@@ -1,0 +1,49 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Insights</p>
+  <h1 class="page-title">Unsubscribe</h1>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div class="sub-layout">
+  <div class="sub-intro reveal">
+    <p>Stop receiving Skrine's legal updates by email. Once you unsubscribe, we will not send you any further alerts.</p>
+    <p>Changed your mind later? You can <a href="subscribe.html">subscribe again</a> at any time.</p>
+  </div>
+
+  <div class="reveal">
+    
+    <form class="ct-form sub-card unsub-card" id="unsubForm" novalidate>
+      <input type="hidden" name="key" value="">
+      <div class="unsub-who" id="unsubWho" hidden>
+        <p class="unsub-label">Email address</p>
+        <p class="unsub-email" id="unsubEmail"></p>
+      </div>
+      <div class="ct-field" id="unsubField">
+        <input type="email" id="u-email" name="email" placeholder=" " autocomplete="email" required>
+        <label for="u-email">Email address <b aria-hidden="true">*</b></label>
+      </div>
+      <p class="unsub-help" id="unsubHelp">We will email you a link to confirm, so nobody else can take you off the list.</p>
+
+      <p class="ct-error" id="unsubError" role="alert" hidden></p>
+      <div class="ct-submit-row">
+        <button type="submit" class="btn btn--solid" id="unsubBtn">Send me the link <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </form>
+
+    <div class="sub-done" id="unsubDone" tabindex="-1" role="status" hidden>
+      <i class="fa-solid fa-check" aria-hidden="true"></i>
+      <h2>You have been unsubscribed</h2>
+      <p>You will no longer receive Skrine's legal updates by email.</p>
+      <a class="btn btn--outline unsub-again" href="subscribe.html">Subscribe again <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="sub-done" id="unsubSent" tabindex="-1" role="status" hidden>
+      <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+      <h2>Check your inbox</h2>
+      <p>If that address is on our list, we have emailed it a link. Open it to confirm, and you will be unsubscribed.</p>
+    </div>
+  </div>
+</div>
+<!-- /wp:html -->

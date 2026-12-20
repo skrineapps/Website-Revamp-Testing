@@ -113,9 +113,25 @@
     "A holistic shipping practice.",
     "Skrine has the unique distinction of being one of the largest firms in Malaysia with a shipping practice. The firm has a user-friendly set up and is led by very outstanding individuals."
   ], "Shipping"));
+  // var TAX = q(L26, [
+  //   "The individuals I work with at this legal practice truly stand out due to their exceptional dedication, expertise, and client-focused approach.",
+  //   "Skrine offers a capable multi-disciplinary team with experience across a broad client base, including large corporates from various sectors. This exposure provides the firm with a solid grasp of industry-specific challenges and commercial considerations."
+  // ], "Tax");
+  // (Dec 2026) Tax and Revenue: the advisory side and the disputes side each have their own quotes
   var TAX = q(L26, [
     "The individuals I work with at this legal practice truly stand out due to their exceptional dedication, expertise, and client-focused approach.",
-    "Skrine offers a capable multi-disciplinary team with experience across a broad client base, including large corporates from various sectors. This exposure provides the firm with a solid grasp of industry-specific challenges and commercial considerations."
+    "Skrine offers a capable multidisciplinary team with experience across a broad client base, including large corporates from various sectors. This exposure provides the firm with a solid grasp of industry-specific challenges and commercial considerations."
+  ], "Tax");
+  // (Dec 2026) Maritime and Shipping Disputes: its own quotes, from the (11) write-up
+  var SHIPPING_DISPUTES = q(C27, [
+    "The Skrine team clearly has an in-depth understanding of shipping law and all the other legal nuances, including conflict of laws issues, that are relevant in that space. They were able to advise on complex issues in a short space of time and were particularly responsive to the urgency of the relevant issues."
+  ], "Shipping").concat(q(L26, [
+    "The team is fast, professional and reliable. They are true professionals in shipping. They are known for exceptional responsiveness and accuracy. The team consistently exceeds expectations.",
+    "A holistic shipping practice."
+  ], "Shipping"));
+  var TAX_DISPUTES = q(L26, [
+    "I have particularly valued the efficiency and professionalism of Preetha Pillai. Her ability to navigate complex legal issues with ease and provide clear, actionable advice has been invaluable. Preetha’s strategic thinking, attention-to-detail, and thorough understanding of the law make her an outstanding lawyer.",
+    "We work closely with Vijay Raj who has notable expertise in land assessment tax matters, particularly in navigating local authority cases. He is accessible and responsive, and consistently translates legal complexities into clear, actionable guidance. His professionalism and client-focused approach make him a standout partner."
   ], "Tax");
   var TMT = q(C27, [
     "Skrine stands out for its strong expertise in data protection and its practical understanding of Malaysia’s regulatory requirements. Skrine has a strong and capable team with good depth of expertise, particularly in data protection and contractual matters.",
@@ -143,10 +159,14 @@
     "oil-gas-and-energy": PROJECTS,
     "real-estate": REAL_ESTATE.concat(RE_CONSTRUCTION),
     "tax-and-revenue": TAX,
+    "tax-and-revenue-disputes": TAX_DISPUTES,
+    // (Dec 2026) Restructuring and Insolvency (advisory): its quotes are still to come, so none for now
+    "restructuring-and-insolvency": [],
     "technology-media-and-telecommunications-tmt": TMT,
     "privacy-and-data-protection": TMT,
     // sectors
-    "maritime-and-shipping": SHIPPING
+    "maritime-and-shipping": SHIPPING,
+    "maritime-and-shipping-disputes": SHIPPING_DISPUTES
   };
   // on a practice / sector page the band shows the directory only (its year is dropped there too)
   Object.keys(practices).forEach(function (k) {

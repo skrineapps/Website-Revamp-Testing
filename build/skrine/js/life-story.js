@@ -23,8 +23,14 @@
   };
   var el = A.el;
 
-  var slug = new URLSearchParams(location.search).get("n") || "";
+  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("n") || "";
   var D = FULL[slug];
+  // an archived story is shut, like a missing one
+  // (no longer: an archived story is listed in the Archive and its page still opens, as archived alerts and news do)
+  // var listed = [].concat.apply([], Object.keys(LIFE).map(function (k) { return LIFE[k]; }));
+  // if (D && listed.some(function (n) { return n.slug === slug && n.archived; })) D = null;
+  // Professional Development's talks have no pages of their own: an old link goes to the talks
+  if (D && D.section === "development") { location.replace("professional-development.html#storiesHead"); return; }
   if (!D) {
     document.querySelectorAll(".ar-crumbs, .nw-head, .nw-hero, .nw-layout").forEach(function (n) { n.hidden = true; });
     document.getElementById("arMissing").hidden = false;
@@ -44,6 +50,8 @@
 
   /* ---------- header ---------- */
   var SEC = SECTIONS[D.section] || { label: "Life at Skrine", page: "careers.html#life" };
+  // (Dec 2026) the section as a page class, so a section's stories can be styled on their own (css/article.css)
+  if (D.section) document.body.classList.add("ls-" + D.section);
   var crumb = document.getElementById("lsCrumbSection");
   crumb.textContent = SEC.label;
   crumb.href = SEC.page;
@@ -159,7 +167,7 @@
   }
 
   /* ---------- more stories ---------- */
-  var related = (LIFE[D.section] || []).filter(function (n) { return n.slug !== slug; }).slice(0, 3);
+  var related = (LIFE[D.section] || []).filter(function (n) { return n.slug !== slug && !n.archived; }).slice(0, 3);
   var rg = document.getElementById("arRelatedGrid");
   related.forEach(function (n) {
     var c = A.relatedCard({ href: "life-story.html?n=" + encodeURIComponent(n.slug), image: n.image || null, meta: SEC.label + " · " + A.shortDate(n.date), title: n.title, full: true });

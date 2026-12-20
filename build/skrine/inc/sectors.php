@@ -54,6 +54,12 @@ function skrine_sector_fields() {
 			'quotes'       => array( 'Accolades', 'quotes', 'The quotes band under the photo. The quote, then the source on its own line starting with "—" (e.g. "— Chambers Asia-Pacific"). Leave a blank line between quotes. Leave empty for no band.' ),
 			'contacts'     => array( 'Key Contacts', 'people', 'With a disputes side, these show in the Advisory box; the disputes contacts are set below.' ),
 			'groups'       => array( 'Our Work', 'sections', 'With a heading: "## Heading" then one point per line (a heading with nothing under it is a label over the rows after it). Without one: one row per line. Leave a blank line between groups. With a disputes side, this is the Advisory box.' ),
+			// 2.32.0: the sector's rankings and selected matters, after Our Work (as on a practice area's page);
+			// each section shows only when something is typed in
+			'h_recognition' => array( 'Recognition', 'heading', 'The sector\'s rankings, shown after Our Work. Leave it empty and the sector page has no Recognition section.' ),
+			'recognition'   => array( 'Recognition', 'lines', 'One ranking per line: "Directory Year: Area; Band", e.g. "Chambers Asia-Pacific 2026: Shipping; Band 2". Each line is one badge.' ),
+			'h_matters'     => array( 'Selected Matters', 'heading', 'Only the matters typed here show on the sector page, in this order. Leave it empty and the page has no Selected Matters section.' ),
+			'matters'       => array( 'Matters', 'sections', 'One matter per line. To give a card its title, put "## Card title" on the line above (otherwise a title is made from the text).' ),
 			'h_related'    => array( 'Related Practice Areas', 'heading', 'Up to four practice areas, picked automatically (the ones sharing the most Key Contacts). Choose any to always show (they come first) or never show.' ),
 			'related_add'  => array( 'Always show', 'choices', '', $areas ),
 			'related_hide' => array( 'Never show', 'choices', '', $areas ),
@@ -89,6 +95,9 @@ function skrine_sectors_data( $disputes ) {
 			'img'         => (string) skrine_meta( $p->ID, 'img' ),
 			'related'     => skrine_lines( skrine_meta( $p->ID, 'related_add' ) ),
 			'relatedHide' => skrine_lines( skrine_meta( $p->ID, 'related_hide' ) ),
+			// 2.32.0: Recognition and Selected Matters on the sector page (only what is typed in)
+			'recognition' => skrine_lines( skrine_meta( $p->ID, 'recognition' ) ),
+			'matters'     => skrine_practice_matters( skrine_meta( $p->ID, 'matters' ) ),
 		);
 		if ( skrine_meta( $p->ID, 'has_disputes' ) ) {
 			$side = skrine_practice_side( $p->ID, 'd_' );

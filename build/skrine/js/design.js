@@ -25,7 +25,7 @@
   // each design's classes on <html> (names kept from the earlier numbering)
   var CLASSES = { "1": ["skin-2", "skin-2-5"], "2": ["skin-9"] };
   var html = document.documentElement;
-  var params = new URLSearchParams(location.search);
+  var params = new URLSearchParams(window.SKRINE_QS || location.search);
   var asked = params.get("design");
   var OLD = { "2.5": "1", "9": "2" };   // links made with the earlier numbers still land on the right look
   if (OLD[asked]) asked = OLD[asked];

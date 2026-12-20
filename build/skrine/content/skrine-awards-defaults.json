@@ -1,0 +1,100 @@
+{
+ "texts": {
+  "title": "Skrine Awards",
+  "intro": "Loyalty is recognised here, and so are the families behind our people.",
+  "pin_caption": "Sporting Award, 2019",
+  "programme_eyebrow": "Recognition",
+  "programme_title": "Years of service, *remembered*",
+  "programme_quote": "",
+  "programme_text": "Many of our people have been with the firm for decades. We mark every five years of service with a **Long Service Award**, handed out on the firm's big occasions: our anniversaries, our brand launch, and our firm trips.\n\nWe celebrate the families behind our people too. Each year the **Skrine Awards** recognise staff whose children excel in their studies or in sport.",
+  "pillars_eyebrow": "How we say thank you",
+  "pillars_title": "Three ways we *recognise* our people",
+  "talks_eyebrow": "Award days",
+  "talks_title": "Skrine Awards *stories*",
+  "more_eyebrow": "Explore more",
+  "more_title": "More of life at *Skrine*",
+  "join_eyebrow": "Careers",
+  "join_title": "Join us and *live it*",
+  "join_text": "Lawyer, pupil, attachment student or office support: there is a place for you in the crew.",
+  "join_btn1": {
+   "label": "Find your role",
+   "url": "careers.html#join"
+  },
+  "join_btn2": {
+   "label": "Life at Skrine",
+   "url": "careers.html"
+  }
+ },
+ "images": {
+  "banner": {
+   "src": "images/careers/cover-awards.jpg",
+   "alt": "",
+   "focus": "78% 12%"
+  },
+  "pin": {
+   "src": "images/life/gallery/awards/skrine-academic-sporting-award-2019/02.jpg",
+   "alt": "",
+   "focus": ""
+  },
+  "photo": {
+   "src": "images/careers/social-anniversary-56.jpg",
+   "alt": "Skrine partners and staff at the firm's 56th anniversary",
+   "focus": ""
+  }
+ },
+ "stack": [
+  {
+   "image": "images/life/gallery/awards/skrine-academic-sporting-award-2019/01.jpg",
+   "caption": "Academic Award, 2019",
+   "focus": ""
+  },
+  {
+   "image": "images/life/gallery/awards/skrine-academic-sporting-award-2019/02.jpg",
+   "caption": "Sporting Award, 2019",
+   "focus": ""
+  }
+ ],
+ "band": "pillars",
+ "pillars": [
+  {
+   "title": "Long-service awards",
+   "text": "Every five years of service is marked: at 5, 10, 15, 20, 25 and 30 years and beyond."
+  },
+  {
+   "title": "Academic & sporting awards",
+   "text": "Yearly awards, with cash prizes, for staff's children who excel at school or in sport."
+  },
+  {
+   "title": "Staff Provident Fund",
+   "text": "The firm's own provident fund for our people."
+  }
+ ],
+ "more": [
+  {
+   "name": "Professional Development",
+   "caption": "Always learning",
+   "link": "professional-development.html",
+   "image": "images/careers/pd-ai.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Skrine Dragons",
+   "caption": "On the water since 2005",
+   "link": "skrine-dragons.html",
+   "image": "images/careers/cover-dragons.jpg",
+   "focus": ""
+  },
+  {
+   "name": "Sports & Social",
+   "caption": "Life outside the office",
+   "link": "sports-social.html",
+   "image": "images/careers/cover-socials.jpg",
+   "focus": ""
+  }
+ ],
+ "tilts": [
+  "-3deg",
+  "2deg",
+  "-2deg"
+ ]
+}

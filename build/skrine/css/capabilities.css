@@ -534,10 +534,53 @@
 @media (max-width: 860px) {
 }
 @media (max-width: 560px) {
-  .sector-row { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; }
-  .sr-thumb { width: 80px; }
+  /* .sector-row { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 12px; }
+  .sr-thumb { width: 80px; }   (2.41.10: phones show photo cards instead, below) */
   .sr-num { display: none; }
   .sector-related-grid { grid-template-columns: 1fr; }
+
+  /* 2.41.10: Sectors page on phones: each sector is a full-width photo card (the photo dimmed, darker at the
+     bottom) with its name in white, instead of a list with 80 × 40 thumbnails */
+  .sector-list { border-top: 0; }
+  .sector-list li { border-bottom: 0; margin-bottom: 14px; }
+  .sector-row {
+    display: block;
+    height: 150px;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .sector-row::before { display: none; }
+  .sector-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.45) 0%, rgba(10, 10, 12, 0.52) 45%, rgba(10, 10, 12, 0.9) 100%);
+  }
+  .sr-thumb { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .sr-text { position: absolute; left: 18px; right: 56px; bottom: 14px; z-index: 1; gap: 2px; }
+  .sector-row .sr-name,
+  .sector-row.is-active .sr-name { color: #fff; font-size: 20px; line-height: 1.2; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
+  .sector-row:active .sr-name { color: #fff; }
+  .sr-meta { color: rgba(255, 255, 255, 0.82); }
+  .sr-meta--count { display: none; }
+  .sector-row .sr-arrow,
+  .sector-row.is-active .sr-arrow {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 16px;
+    transform: none;
+  }
+  /* the Sectors intro left-aligned: justified, this narrow column split words ("sub-stantive") */
+  .cap-page:has(#sectorListV2) .page-intro { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
 }
 
 /* =========================================================

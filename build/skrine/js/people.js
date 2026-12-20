@@ -12,6 +12,23 @@
 (function () {
   "use strict";
 
+  // (2.34.0) practice area names show "&" instead of "and", as on the practice area pages ("Banking & Finance");
+  // sector names keep "and" (the site's sector list when this page has it, else the sectors named here)
+  var SECTOR_AND = /^(Maritime and Shipping|Life Sciences, Healthcare, Biotechnology and Pharmaceuticals|Life Sciences and Healthcare|Industrials and Manufacturing|Hospitality and Tourism|Data Centres and Digital Infrastructure|Media and Entertainment)( Disputes)?$/i;
+  // function ampName(s) {
+  //   if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+  //   var base = s.replace(/ Disputes$/, "");
+  //   var cap = window.SKRINE_CAPABILITIES_V2;
+  //   if (SECTOR_AND.test(s) || (cap && (cap.sectors || []).some(function (x) { return x.title === base; }))) return s;
+  //   return s.replace(/ and /g, " & ");
+  // }
+  // (2.40.14) every name on the cards uses "&", sectors included ("Maritime & Shipping"); only a ", and" that
+  // joins two items already using "&" stays ("Oil & Gas, and Energy Disputes")
+  function ampName(s) {
+    if (typeof s !== "string" || s.indexOf(" and ") < 0) return s;
+    return s.replace(/(,?) and /g, function (m, comma) { return comma ? m : " & "; });
+  }
+
   // review aid: keep ?q= etc. when switching designs
 
   var DATA = window.SKRINE_PEOPLE;
@@ -118,6 +135,7 @@
       p._profile = prof;
       // skrine.com profile first; the directory's own list when the profile has none
       p._areas = fromProfile.length ? fromProfile : (p.areas || p.keyAreas || []).map(cleanArea).filter(Boolean);
+      p._areas = p._areas.map(ampName);   // (2.34.0) shown with "&"; search still finds "and" (p.areas below)
       p._areasHay = " " + norm([].concat(p._areas, p.areas || [], p.keyAreas || []).join(" | ")) + " ";
       everyone.push(p);
     });
@@ -190,7 +208,7 @@
       panel.appendChild(el("p", "pd-back-role", ROLE_LABEL[role]));
       panel.appendChild(el("h3", "pd-back-name", p.name));
       if (p._areas.length) {
-        panel.appendChild(el("p", "pd-back-label", "Practice areas"));
+        // panel.appendChild(el("p", "pd-back-label", "Practice areas"));   // (2.41.6) no "Practice areas" heading, the list only
         var ul = list(p._areas, "pd-back-areas");
         Array.prototype.forEach.call(ul.children, function (li, k) { li.style.setProperty("--i", k); });
         panel.appendChild(ul);
@@ -210,7 +228,7 @@
     back.appendChild(el("p", "pd-back-role", ROLE_LABEL[role]));
     back.appendChild(el("h3", "pd-back-name", p.name));
     if (p._areas.length) {
-      back.appendChild(el("p", "pd-back-label", "Practice areas"));
+      // back.appendChild(el("p", "pd-back-label", "Practice areas"));   // (2.41.6) no "Practice areas" heading, the list only
       back.appendChild(list(p._areas, "pd-back-areas"));   // fitBacks() keeps as many as the card holds
     }
     if (linked) back.appendChild(goChevron());
@@ -243,10 +261,11 @@
     }
     card.appendChild(preview);
     // cues that the card opens: an expand icon in the corner and "View details"
-    var open = el("span", "mini-card-open");
-    open.setAttribute("aria-hidden", "true");
-    open.innerHTML = '<i class="fa-solid fa-plus"></i>';
-    card.appendChild(open);
+    // (Dec 2026: the "+" corner icon removed; "View details" is the cue)
+    // var open = el("span", "mini-card-open");
+    // open.setAttribute("aria-hidden", "true");
+    // open.innerHTML = '<i class="fa-solid fa-plus"></i>';
+    // card.appendChild(open);
     var cta = el("span", "mini-card-cta", "View details");
     cta.insertAdjacentHTML("beforeend", ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>');
     card.appendChild(cta);
@@ -375,10 +394,16 @@
     // a search looks across everyone; otherwise show the chosen group
     var role = words.length ? null : state.role;
     var shown = 0, perRole = {};
+    // (2.39.3) a search that matches someone's name shows only the people with that name; the wider search
+    // (practice areas, write-ups...) is used only when no name matches, so "charmayne" no longer brings up
+    // colleagues whose write-ups mention her
+    var inName = function (p) { return words.every(function (w) { return p._name.indexOf(w) !== -1; }); };
+    var byName = words.length && everyone.some(inName);
 
     everyone.forEach(function (p) {
       var ok = !role || p._role === role;
-      if (ok && words.length) ok = words.every(function (w) { return p._hay.indexOf(w) !== -1; });
+      // if (ok && words.length) ok = words.every(function (w) { return p._hay.indexOf(w) !== -1; });
+      if (ok && words.length) ok = byName ? inName(p) : words.every(function (w) { return p._hay.indexOf(w) !== -1; });
       if (ok && state.practice.length) ok = state.practice.some(function (i) { return matches(p, PRACTICE_FILTERS[i]); });
       if (ok && state.industry.length) ok = state.industry.some(function (i) { return matches(p, INDUSTRY_FILTERS[i]); });
       p._el.hidden = !ok;
@@ -417,7 +442,12 @@
       if (!b.clientHeight) return;                       // in a hidden group: fitted when it is shown
       var items = Array.prototype.slice.call(b.querySelectorAll(".pd-back-areas li"));
       items.forEach(function (li) { li.hidden = false; });
+      items.forEach(function (li) { li.style.fontSize = ""; });
       for (var i = items.length - 1; i > 0 && b.scrollHeight > b.clientHeight; i--) items[i].hidden = true;
+      // (2.40.22) names are shown whole (no "…"): if even the first doesn't fit, its text gets a little smaller
+      if (items.length) for (var fs = parseFloat(getComputedStyle(items[0]).fontSize) - 0.5; fs >= 10.5 && b.scrollHeight > b.clientHeight; fs -= 0.5) {
+        items.forEach(function (li) { li.style.fontSize = fs + "px"; });
+      }
     });
   }
   var fitTimer;
@@ -475,7 +505,7 @@
   /* ---------- people.html?q=Name ----------
      Name links from alerts, news and publications (js/people-links.js) arrive here
      for lawyers without a profile page: show that person straight away. */
-  var arriving = new URLSearchParams(location.search).get("q");
+  var arriving = new URLSearchParams(window.SKRINE_QS || location.search).get("q");
   if (arriving) {
     searchInput.value = arriving;
     state.q = arriving;
@@ -518,7 +548,8 @@
     section("Memberships", p.affiliations);
     if (!pmBody.children.length) pmBody.appendChild(el("p", "pm-empty", "Further details for " + p.name + " have not been published yet."));
     var sibs = siblingsOf(p), at = sibs.indexOf(p);
-    pmCount.textContent = (at + 1) + " / " + sibs.length;
+    // pmCount.textContent = (at + 1) + " / " + sibs.length;
+    if (pmCount) pmCount.textContent = (at + 1) + " / " + sibs.length;   // (2.41.4) the counter was taken out
     var card = modal.querySelector(".pm-card");
     card.classList.remove("is-swapping");
     void card.offsetWidth;
@@ -547,12 +578,13 @@
   modal.addEventListener("click", function (e) {
     if (e.target === modal || e.target.closest("[data-close]")) closeModal();
   });
-  modal.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") step(1);
-    if (e.key === "ArrowLeft") step(-1);
-  });
-  document.getElementById("pmPrev").addEventListener("click", function () { step(-1); });
-  document.getElementById("pmNext").addEventListener("click", function () { step(1); });
+  // (2.41.4) no previous / next in the pop-up: no buttons, and the arrow keys no longer step through people
+  // modal.addEventListener("keydown", function (e) {
+  //   if (e.key === "ArrowRight") step(1);
+  //   if (e.key === "ArrowLeft") step(-1);
+  // });
+  // document.getElementById("pmPrev").addEventListener("click", function () { step(-1); });
+  // document.getElementById("pmNext").addEventListener("click", function () { step(1); });
 
   apply();
 })();

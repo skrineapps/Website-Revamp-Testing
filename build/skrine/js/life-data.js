@@ -8,6 +8,8 @@
      awards         /more/life-at-skrine/skrine-awards
    slug opens our own story page (life-story.html?n=<slug>, content in
    js/life-full-data.js); url is the original skrine.com source; image is the card photo.
+   archived: true keeps a story out of its page (and its own page shut); in WordPress it is the
+   story's "Archived" box. The talks before 2026 are archived (Dec 2026 review: keep 2026 only).
    ========================================================= */
 window.SKRINE_LIFE = {
  "dragons": [
@@ -188,6 +190,7 @@ window.SKRINE_LIFE = {
    "date": "2025-07-04",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/july-2025/are-you-ready-to-be-replaced-by-ai",
    "image": "images/life/development/2025-07-are-you-ready-to-be-replaced-by-ai.jpg",
+   "archived": true,
    "slug": "are-you-ready-to-be-replaced-by-ai"
   },
   {
@@ -195,6 +198,7 @@ window.SKRINE_LIFE = {
    "date": "2025-06-23",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/june-2025/interpretation-of-financial-statements-and-damages",
    "image": "images/life/development/2025-06-interpretation-of-financial-statements-and-damages-quantific.jpg",
+   "archived": true,
    "slug": "interpretation-of-financial-statements-and-damages-quantification-in-a-dispute"
   },
   {
@@ -202,6 +206,7 @@ window.SKRINE_LIFE = {
    "date": "2025-05-14",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/may-2025/dialogue-session-on-‘business-development-for-lawy",
    "image": "images/life/development/2025-05-dialogue-session-on-business-development-for-lawyers.jpg",
+   "archived": true,
    "slug": "dialogue-session-on-business-development-for-lawyers"
   },
   {
@@ -209,6 +214,7 @@ window.SKRINE_LIFE = {
    "date": "2025-04-23",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/april-2025/risk-management-training",
    "image": "images/life/development/2025-04-risk-management-training.jpg",
+   "archived": true,
    "slug": "risk-management-training"
   },
   {
@@ -216,6 +222,7 @@ window.SKRINE_LIFE = {
    "date": "2025-03-19",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/march-2025/key-challenges-arising-from-the-basic-principles-a",
    "image": "images/life/development/2025-03-key-challenges-arising-from-the-basic-principles-and-practic.jpg",
+   "archived": true,
    "slug": "key-challenges-arising-from-the-basic-principles-and-practice-of-bankruptcy-law"
   },
   {
@@ -223,6 +230,7 @@ window.SKRINE_LIFE = {
    "date": "2025-01-23",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/january-2025/introduction-to-islamic-banking",
    "image": "images/life/development/2025-01-introduction-to-islamic-banking.jpg",
+   "archived": true,
    "slug": "introduction-to-islamic-banking"
   },
   {
@@ -230,6 +238,7 @@ window.SKRINE_LIFE = {
    "date": "2025-01-08",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/january-2025/understanding-islamic-finance-documentation",
    "image": "images/life/development/2025-01-understanding-islamic-finance-documentation.jpg",
+   "archived": true,
    "slug": "understanding-islamic-finance-documentation"
   },
   {
@@ -237,6 +246,7 @@ window.SKRINE_LIFE = {
    "date": "2024-12-18",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/december-2024/balancing-landlord-tenant-rights-what-do-you-need",
    "image": "images/life/development/2024-12-balancing-landlord-tenant-rights-what-do-you-need-to-know.jpg",
+   "archived": true,
    "slug": "balancing-landlord-tenant-rights-what-do-you-need-to-know"
   },
   {
@@ -244,6 +254,7 @@ window.SKRINE_LIFE = {
    "date": "2024-11-27",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/november-2024/introduction-to-aviation-laws",
    "image": "images/life/development/2024-11-introduction-to-aviation-laws.jpg",
+   "archived": true,
    "slug": "introduction-to-aviation-laws"
   },
   {
@@ -251,6 +262,7 @@ window.SKRINE_LIFE = {
    "date": "2024-11-15",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/november-2024/beyond-borders-evidence-management-in-financial-fr",
    "image": "images/life/development/2024-11-beyond-borders-evidence-management-in-financial-fraud.jpg",
+   "archived": true,
    "slug": "beyond-borders-evidence-management-in-financial-fraud"
   },
   {
@@ -258,6 +270,7 @@ window.SKRINE_LIFE = {
    "date": "2024-10-30",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/october-2024/contract-of-insurance-general-principles",
    "image": "images/life/development/2024-10-contract-of-insurance-general-principles.jpg",
+   "archived": true,
    "slug": "contract-of-insurance-general-principles"
   },
   {
@@ -265,6 +278,7 @@ window.SKRINE_LIFE = {
    "date": "2024-10-25",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/october-2024/basics-of-admiralty-laws",
    "image": "images/life/development/2024-10-basics-of-admiralty-laws.jpg",
+   "archived": true,
    "slug": "basics-of-admiralty-laws"
   },
   {
@@ -272,6 +286,7 @@ window.SKRINE_LIFE = {
    "date": "2024-10-17",
    "url": "https://www.skrine.com/more/life-at-skrine/professional-development/october-2024/trade-remedies",
    "image": "images/life/development/2024-10-trade-remedies.jpg",
+   "archived": true,
    "slug": "trade-remedies"
   }
  ],

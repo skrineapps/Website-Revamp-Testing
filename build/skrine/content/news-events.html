@@ -1,0 +1,57 @@
+<!-- wp:html -->
+<header class="page-head reveal">
+  <p class="eyebrow">Insights</p>
+  <h1 class="page-title">News &amp; Events</h1>
+  <p class="page-intro">What's happening at Skrine — recognitions, firm news, and the conferences and seminars our lawyers are speaking at.</p>
+</header>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<nav class="ne-tabs" role="tablist" aria-label="News and events">
+  <button type="button" class="ne-tab" role="tab" id="tab-latest" aria-controls="panel-latest" aria-selected="true">
+    <i class="fa-regular fa-newspaper" aria-hidden="true"></i> Latest <span class="ne-tab-count" id="countLatest"></span>
+  </button>
+  <button type="button" class="ne-tab" role="tab" id="tab-upcoming" aria-controls="panel-upcoming" aria-selected="false">
+    <i class="fa-regular fa-calendar" aria-hidden="true"></i> Upcoming <span class="ne-tab-count" id="countUpcoming"></span>
+  </button>
+</nav>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ne-panel" id="panel-latest" role="tabpanel" aria-labelledby="tab-latest">
+  <div class="ne-headlines" id="neHeadlines"></div>
+
+  <div class="ne-toolbar">
+    <div class="ne-cats" id="neCats" role="group" aria-label="Filter by category"></div>
+    <label class="alerts-search ne-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="neSearch" placeholder="Search news" aria-label="Search news" autocomplete="off">
+    </label>
+  </div>
+  <p class="alerts-results" id="neResults" aria-live="polite"></p>
+
+  <div class="ne-grid" id="neGrid">[skrine_news_index]</div>
+  <div class="alerts-more" id="neMoreWrap">
+    <button type="button" class="btn btn--outline" id="neMore">Load more <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+  </div>
+  <div class="alerts-empty" id="neEmpty" hidden>
+    <i class="fa-regular fa-face-meh" aria-hidden="true"></i>
+    <p>No news matches your search.</p>
+    <button type="button" class="btn btn--outline" id="neReset">Show all news</button>
+  </div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<section class="ne-panel" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" hidden>
+  <div id="neUpcoming"></div>
+</section>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<noscript><p class="page-intro">Please enable JavaScript to view news and events.</p></noscript>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<p class="archive-cta reveal">Looking for older news and events? <a href="archive.html?type=news">Browse the archive <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+<!-- /wp:html -->

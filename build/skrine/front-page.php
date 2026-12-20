@@ -23,6 +23,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/loader.css?v=<?php echo esc_attr( SKRINE_VERSION ); ?>" data-no-optimize="1">
+  <noscript><style>.sk-loader { display: none; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -40,6 +42,17 @@
   <?php wp_head(); ?>
 </head>
 <body>
+
+  <!-- loading screen: covers the page until the hero photo is ready (css/loader.css, js/loader.js) -->
+  <!-- data-assets: how many style sheets and scripts the page loads (the sweep counts them as they finish) -->
+  <div class="sk-loader" id="skLoader" aria-hidden="true" data-assets="<?php echo (int) ( 15 + skrine_data_count( array( 'alerts' => 2, 'publications' => 1, 'news' => 1, 'deals' => 0 ) ) ); ?>" data-hero="1">
+    <!-- (Dec 2026) LiteSpeed Cache lazy-loaded the logo (a blank placeholder on the white screen) and deferred
+         loader.js (so it started late): data-no-lazy / skip-lazy and data-no-optimize / data-no-defer keep both as they are -->
+    <!-- <div class="sk-loader-mark"><img class="sk-loader-ghost" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"><img class="sk-loader-fill" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"></div> -->
+    <div class="sk-loader-mark"><img class="sk-loader-ghost skip-lazy" data-no-lazy="1" loading="eager" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"><img class="sk-loader-fill skip-lazy" data-no-lazy="1" loading="eager" src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/skrine-logo-2.png" alt="" width="1250" height="160"></div>
+  </div>
+  <script src="<?php echo esc_url( get_template_directory_uri() ); ?>/js/loader.js?v=<?php echo esc_attr( SKRINE_VERSION ); ?>" data-no-optimize="1" data-no-defer="1"></script>
+
 
   <?php skrine_header( '' ); ?>
 

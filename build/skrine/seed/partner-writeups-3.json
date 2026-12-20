@@ -1,0 +1,78 @@
+{
+ "version": "2.40.9",
+ "note": "Disputes pages share the practice area / sector rankings; quotes from the quotes document, or the main document where it says so (own Disputes quotes if given, else the main page’s). 2.37.6: Consumer Products and Industrials & Manufacturing: the document gives one contact list, so the Disputes box shows the same people; Consumer Products disputes page gets the sector’s quote. 2.40.9: new write-ups for Intellectual Property (Overview), Intellectual Property Disputes (Overview; IP Litigation and Enforcement list) and TMT Disputes (Overview)",
+ "entries": [
+  {
+   "type": "skrine_practice",
+   "slug": "intellectual-property",
+   "label": "Intellectual Property",
+   "set": {
+    "d_quotes": "The team at Skrine has a varied and experienced skillset and knowledge, making it cross-functional to service a business in multiple areas.\n— Chambers Asia-Pacific 2027\n\nSkrine provides strong professional knowledge, technical expertise and can field a team of experienced and commercially-minded lawyers.\n— Chambers Asia-Pacific 2027\n\nThe team exhibits very strong communication and risk mitigation skills.\n— Chambers Asia-Pacific 2027",
+    "d_recognition": "Chambers Asia-Pacific 2026: Intellectual Property; Band 1\nBenchmark Litigation Asia-Pacific 2026: Intellectual Property; Tier 1\nLegal 500 Asia Pacific 2026: Intellectual Property; Tier 2",
+    "intro": "As one of the largest and longest-established IP practices in Malaysia, we bring breadth and depth of experience to help clients across the full IP life cycle, from creation and protection through to commercialisation and enforcement. Our work spans registration and portfolio management, litigation and enforcement, and franchising and licensing.\nWe advise and represent clients on the registration, protection, commercialisation and enforcement of patents, trademarks, industrial designs, copyright, trade secrets and confidential information. Our clients come from a wide range of industries, including pharmaceuticals, luxury goods, technology and telecommunications, media and entertainment, aviation, and industrial and consumer products.\nOur prosecution lawyers work closely with our litigators, so that registrations are prepared with an understanding of how rights may later be challenged, defended or enforced. Through our network of associate firms across the region and worldwide, we offer a single point of contact for portfolios that span more than one jurisdiction.",
+    "d_intro": "We have acted in some of Malaysia's most significant IP disputes, including patent infringement actions, trademark cancellation and enforcement proceedings, industrial design disputes and multi-jurisdictional brand protection matters. Our work ranges from standard essential patent (SEP) litigation between global telecommunications companies to high-volume copyright enforcement through summary procedures for content rights holders.\nWe seek urgent and protective relief where needed, and work with technical and industry experts so that the legal and technical realities of the rights shape case strategy from the outset. Outside the courtroom, we act against counterfeiting and piracy on digital platforms through market surveillance, investigations, complaints to enforcement authorities and online platform procedures.",
+    "d_groups": "## Brand Protection and Anti-Counterfeiting\nMarket surveillance and investigations, working with external investigation firms.\nComplaints to enforcement authorities and support during raids and verification exercises.\n\n## IP Litigation and Enforcement\nPatent infringement and invalidation proceedings, including SEP litigation.\nTrademark infringement proceedings, including those involving well-known marks.\nCopyright infringement proceedings, including software disputes and content piracy.\nIndustrial design infringement and invalidation proceedings.\nPassing off claims.\nClaims for breach of confidence and misuse of trade secrets, including against former employees.\nUrgent and protective relief, including Anton Piller orders, preliminary and interlocutory injunctions, interim preservation orders and interim payments/licences.\nNon-use cancellation and invalidation actions involving trademarks.\nDisputes between IP licensor-licensee and franchisor-franchisee.\n\n## Online Enforcement and Content Take-Down\nScheduled monitoring of online e-commerce platforms and digital marketplaces.\nPlatform complaints and take-down requests concerning counterfeit and pirated goods.\nImpersonation complaints on social media.\nAnti-piracy enforcement, including site-blocking applications concerning illegal streams and other infringing online content."
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "oil-gas-and-energy",
+   "label": "Oil, Gas & Energy",
+   "set": {
+    "d_quotes": "The team has strong local knowledge of the energy industry and the commercial norms of the energy market. They are timely, easy to deal with and very commercial.\n— The Legal 500 Asia Pacific\n\nSkrine has always been able to address our issues thoroughly. They always provide solutions which are practical to our business. Professional and knowledgeable in their areas of expertise.\n— Chambers Asia-Pacific 2027\n\nFariz Abdul Aziz is very effective in supporting the client’s needs. He provides on-point and direct advice.\n— Chambers Asia-Pacific 2026\n\nFariz Bin Abdul Aziz is super responsive and takes an active role in keeping me updated on changes to legislation that might affect our business. He gives clear advice and is excellent on conference calls.\n— The Legal 500 Asia Pacific 2026\n\nFariz Abdul Aziz is an exceptional partner, well versed in the complex oil and gas industry.\n— The Legal 500 Asia Pacific 2025\n\nRichard Khoo Boo Hin and Rachel Chiah lead the projects practice and clearly work together as a team.\n— The Legal 500 Asia Pacific 2026\n\nRachel Chiah is a real stand out. Rachel meets deadlines, works to tight timeframes and provides practical and commercial advice.\n— The Legal 500 Asia Pacific 2026\n\nRichard Khoo Boo Hin and Rachel Chiah are very professional, approachable and down to earth.\n— The Legal 500 Asia Pacific 2025",
+    "d_recognition": "Chambers Asia-Pacific 2026: Projects, Infrastructure & Energy; Band 1\nLegal 500 Asia Pacific 2026: Projects and Energy; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "technology-media-and-telecommunications-tmt",
+   "label": "Technology, Media & Telecommunications (TMT)",
+   "set": {
+    "d_quotes": "Skrine are highly respected and well known for a number of their practice areas, particularly TMT.\n— The Legal 500 Asia Pacific 2026\n\nSkrine’s TMT and DP teams are top-notch. They are responsive, commercial and very reliable, both in terms of turnaround time and advice sought.\n— The Legal 500 Asia Pacific 2026\n\nJillian Chia and Charmayne Ong are excellent, true experts, and provide timely, commercial and clear advice.\n— The Legal 500 Asia Pacific 2026",
+    "d_recognition": "Chambers Asia-Pacific 2026: TMT; Band 1\nLegal 500 Asia Pacific 2026: Telecommunications, Media and Technology; Tier 1",
+    "d_intro": "We advise and represent technology businesses and their customers in technology, outsourcing and IT disputes. When a technology project breaks down, the dispute is rarely confined to the wording of the contract. Understanding how the technology was intended to work, what was delivered, and what industry practice and expectations are, can be critical to the outcome.\nCombining IP specialisation with commercial disputes experience, our lawyers handle matters ranging from IP infringement claims to disputes over SaaS implementations, software development and source code handovers. We work with clients and technical experts to understand the client’s technology, assess the commercial consequences and pursue resolution in court or arbitration."
+   }
+  },
+  {
+   "type": "skrine_practice",
+   "slug": "real-estate",
+   "label": "Real Estate",
+   "set": {
+    "d_recognition": "Chambers Asia-Pacific 2026: Real Estate; Band 3\nLegal 500 Asia Pacific 2026: Real Estate and Construction; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "maritime-and-shipping",
+   "label": "Maritime & Shipping (sector)",
+   "set": {
+    "d_recognition": "Chambers Asia-Pacific 2026: Shipping; Band 2\nLegal 500 Asia Pacific 2026: Shipping; Tier 2"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "aviation",
+   "label": "Aviation (sector)",
+   "set": {
+    "d_quotes": ""
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "consumer-products",
+   "label": "Consumer Products (sector)",
+   "set": {
+    "d_contacts": "Kuek Pei Yee\nMelissa Long\nAlyshea Low Khye Lyn",
+    "d_quotes": "Skrine is able to draft pleadings internally, the principal lawyer involved also considers the wider picture and is good at considering issues of strategy. I have also had the opportunity to witness the principal lawyer advocating at a court hearing (remotely) and this was impressive and successful in achieving a strike out.\n— Benchmark Litigation Asia-Pacific 2026"
+   }
+  },
+  {
+   "type": "skrine_sector",
+   "slug": "industrials-and-manufacturing",
+   "label": "Industrials & Manufacturing (sector)",
+   "set": {
+    "d_contacts": "To' Puan Janet Looi\nLim Koon Huan\nCharmayne Ong Poh Yin"
+   }
+  }
+ ]
+}

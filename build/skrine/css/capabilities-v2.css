@@ -741,6 +741,16 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 .cv2-team--two .pa-avatar { width: 38px; height: 38px; }
 .cv2-team--two .pa-team-name { font-size: 13px; }
 @media (max-width: 560px) { .cv2-team--two .pa-team { grid-template-columns: minmax(0, 1fr); } }
+/* (2.37.12) more than 12 people (js: body() adds .cv2-team--wide in a .cv2-team-wide section): under the
+   overview, the full width, four per row (three, two, one on smaller screens); the overview takes the full width */
+.cv2-team-wide { margin-top: clamp(40px, 5vw, 56px); }
+.cv2-team-wide .pa-team-box { position: static; max-width: none; width: 100%; padding: 34px 36px 30px; }
+.cv2-team--wide.cv2-team--two .pa-team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 22px; }
+.cv2-team--wide.cv2-team--two .pa-avatar { width: 44px; height: 44px; }
+.cv2-team--wide.cv2-team--two .pa-team-name { font-size: 14px; }
+@media (max-width: 1100px) { .cv2-team--wide.cv2-team--two .pa-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .cv2-team--wide.cv2-team--two .pa-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cv2-team--wide.cv2-team--two .pa-team { grid-template-columns: minmax(0, 1fr); } .cv2-team-wide .pa-team-box { padding: 26px 22px; } }
 
 /* ---------- Recognition (practice area / disputes pages, below Our Work) ----------
    A section like the others on the page (same heading and width). Each ranking is an
@@ -1142,5 +1152,140 @@ a.cv2-dr-row:hover .cv2-dr-arrow { transform: translateX(4px); }
 @media (max-width: 760px) {
   .pa-qband-photo { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%); }
 }
+/* (2.41.1) the rules above are no longer used: a sector with testimonials shows its whole photo at the top, a little
+   shorter than the other sectors', and the quotes band follows underneath (js/capabilities-v2.js) */
+.pa-hero--short { height: clamp(200px, 22vw, 300px); }
+.pa-hero--short + .pa-qband { margin-top: clamp(20px, 2.4vw, 32px); }
 /* (2.27.0) no red dot before the result */
 .cv2-rk-result::before { content: none; }
+/* (2.34.0) Our Work rows slide open and closed (js/capabilities-v2.js slideRow): no fade-up jump
+   on top of the slide, and while a row closes it already looks closed (icon back to +, grey name) */
+.pa-rel.is-sliding[open] .pa-rel-body { animation: none; }
+.pa-rel.is-closing { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04); border-color: rgba(206, 203, 204, 0.55); }
+.pa-rel.is-closing .pa-rel-icon { transform: none; background: var(--red-soft); color: var(--red); }
+.pa-rel.is-closing .pa-rel-name { color: var(--ink); }
+.pa-rel.is-closing .pa-rel-num { color: var(--grey-300); }
+
+/* (17 Dec 2026) Recognition in the layout of the home page's Firm awards, in the dark cards' colours:
+   one charcoal panel with the red edge and red glow; the ranking on show large on the left (directory,
+   practice area, then the result and year), the index of rankings on the right (js: recognitionSection) */
+.cv2-rr {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px); align-items: center;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  padding: clamp(30px, 3.6vw, 52px) clamp(28px, 3.6vw, 52px) clamp(30px, 3.6vw, 52px) calc(clamp(28px, 3.6vw, 52px) + 6px);
+  border-radius: 18px;
+  background: linear-gradient(150deg, #2b2c31 0%, #1c1d21 60%, #16171a 100%);
+  color: #fff;
+  box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.6);
+}
+.cv2-rr::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+.cv2-rr .cv2-rk-glow { right: auto; left: 40%; top: -120px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(195, 32, 48, 0.4), transparent 70%); }
+.cv2-rr.is-single { grid-template-columns: 1fr; }
+
+.cv2-rr-stage { display: grid; perspective: 900px; }
+.cv2-rr-item {
+  grid-area: 1 / 1; margin: 0; align-self: center;
+  display: flex; flex-direction: column; gap: 14px;
+  transform-origin: 50% 50% -60px; opacity: 0; transform: rotateX(-70deg) translateY(30px);
+  transition: opacity 0.55s var(--ease), transform 0.8s var(--ease);
+  backface-visibility: hidden; pointer-events: none;
+}
+.cv2-rr-item.is-current { opacity: 1; transform: none; pointer-events: auto; }
+.cv2-rr-item.is-gone { opacity: 0; transform: rotateX(70deg) translateY(-30px); }
+/* the wording, in the same order as before: 1) the directory, large; 2) the practice area; 3) the result and year */
+.cv2-rr-dir {
+  font: 900 clamp(30px, 3.4vw, 50px)/1.1 var(--font-display); letter-spacing: -0.01em;
+  background: linear-gradient(100deg, #d6d3d4 0%, #ffffff 40%, #ecedec 60%, #c4c1c2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cv2-rr-area { font: 600 clamp(16px, 1.3vw, 18px)/1.45 var(--font-body); color: rgba(255, 255, 255, 0.82); }
+.cv2-rr-foot { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); max-width: 420px; }
+.cv2-rr-result { font: 700 11.5px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.cv2-rr-year { font: 700 11.5px/1 var(--font-body); letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.5); }
+
+.cv2-rr-label { margin: 0 0 10px; font: 700 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.cv2-rr-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.cv2-rr-index button {
+  display: flex; align-items: baseline; gap: 14px; width: 100%;
+  padding: 12px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: none; text-align: left; cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s, padding 0.3s var(--ease);
+}
+.cv2-rr-index button:hover { color: rgba(255, 255, 255, 0.85); }
+.cv2-rr-index button[aria-selected="true"] { color: #fff; padding-left: 10px; box-shadow: inset 2px 0 0 var(--red); }
+.cv2-rr-index button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.cv2-rr-yr { flex: 0 0 64px; font: 700 10.5px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.cv2-rr-src { font: 700 15px/1.3 var(--font-display); }
+@media (max-width: 900px) { .cv2-rr { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cv2-rr-item { transition: none; } }
+
+/* (Dec 2026) Our Work rows open without lag: the sliding text is laid out once and only its
+   clipped height changes each frame (js/capabilities-v2.js slideRow) */
+.pa-rel.is-sliding .pa-rel-body { contain: layout paint; }
+.pa-rel.is-animating .pa-rel-body { will-change: height, opacity; }
+
+/* (Dec 2026) a bullet list inside a page's Overview (Overview lines starting with "•"), sized like its paragraphs */
+.pa-overview .pa-overview-list { margin: 12px 0 16px; padding-left: 20px; font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); }
+.pa-overview .pa-overview-list li + li { margin-top: 2px; }
+
+/* (Dec 2026) Selected Matters: "Read more" on a long matter opens its card downwards to the full text
+   (js: readMore). While one is open the strip lines its cards up at the top, each held at its own height,
+   so only the open card grows. */
+.cv2-car-track.has-open { align-items: start; }
+.cv2-car-track.has-open .cv2-mt { transition: transform 0.35s var(--ease), box-shadow 0.35s, height 0.38s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.cv2-mt.is-open .cv2-mt-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.cv2-mt.is-open { z-index: 2; box-shadow: 0 1px 0 var(--grey-300), 0 26px 48px -22px rgba(0, 0, 0, 0.45); }
+.cv2-mt-more {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 700 13.5px/1.2 var(--font-body); color: var(--red);
+}
+.cv2-mt-more i { font-size: 10px; transition: transform 0.3s var(--ease); }
+.cv2-mt-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cv2-mt.is-open .cv2-mt-more i { transform: rotate(180deg); }
+.cv2-mt--disputes .cv2-mt-more { color: #fff; }
+/* the open card's shadow: softer and closer, and room for it under the strip (the strip clips what spills
+   out of it), so it fades out naturally instead of ending in a straight edge */
+.cv2-mt.is-open { box-shadow: 0 1px 0 var(--grey-300), 0 14px 28px -16px rgba(0, 0, 0, 0.28), 0 4px 10px -6px rgba(0, 0, 0, 0.12); }
+.cv2-car-track.has-open { padding-bottom: 44px; margin-bottom: -24px; }
+
+/* ---------- (2.34.13) sector pages: Our Work points without headings as numbered rows ----------
+   A sector whose Our Work has no "## " headings showed plain bullet points. Each point is now a row with a
+   large number (01, 02 ...) and a thin line between rows; the wording is unchanged. Headed groups keep
+   their expandable rows. Grey box: red numbers; red Disputes box: white numbers and lines. */
+#sectorDetailV2 .cv2-points { list-style: none; padding-left: 0; counter-reset: cv2pt; }
+#sectorDetailV2 .cv2-points li {
+  counter-increment: cv2pt;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 4px;
+  border-top: 1px solid #d3d1d2;
+  border-radius: 6px;
+  text-align: left;
+  transition: transform 0.25s ease;
+}
+#sectorDetailV2 .cv2-points li:first-child { border-top: 0; }
+#sectorDetailV2 .cv2-points li::marker { content: ""; }
+#sectorDetailV2 .cv2-points li::before {
+  content: counter(cv2pt, decimal-leading-zero);
+  position: static; width: auto; height: auto; margin: 0; border-radius: 0;
+  background: none !important;
+  font: 700 22px/1 var(--font-display);
+  color: var(--red);
+}
+#sectorDetailV2 .cv2-points li:hover { transform: translateX(6px); }
+#sectorDetailV2 .cv2-split-side .cv2-points li + li { margin-top: 0; }
+#sectorDetailV2 .cv2-split-side .cv2-points li { border-top-color: rgba(255, 255, 255, 0.25); }
+#sectorDetailV2 .cv2-split-side .cv2-points li:first-child { border-top: 0; }
+#sectorDetailV2 .cv2-split-side .cv2-points li::before { color: #fff; opacity: 0.85; }
+@media (max-width: 600px) {
+  #sectorDetailV2 .cv2-points li { grid-template-columns: 40px minmax(0, 1fr); padding: 14px 2px; }
+  #sectorDetailV2 .cv2-points li::before { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { #sectorDetailV2 .cv2-points li { transition: none; } #sectorDetailV2 .cv2-points li:hover { transform: none; } }

@@ -19,7 +19,7 @@
   function src(v) { return /^(https?:)?\/\//.test(v) ? v : IMG + v; }
   var el = A.el;
 
-  var slug = new URLSearchParams(location.search).get("n") || "";
+  var slug = new URLSearchParams(window.SKRINE_QS || location.search).get("n") || "";
   var D = FULL[slug];
   // no full write-up yet: build the page from the listing (title, date, category, photo,
   // people, summary). On WordPress every story has its full text.

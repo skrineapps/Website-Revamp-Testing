@@ -114,7 +114,15 @@
     document.addEventListener("toggle", sync, true);
 
     // content that grows or shrinks (filters, "Load more", accordions) keeps the scroll limits right
-    if (window.ResizeObserver) new ResizeObserver(function () { if (alive) lenis.resize(); }).observe(document.body);
+    // if (window.ResizeObserver) new ResizeObserver(function () { if (alive) lenis.resize(); }).observe(document.body);
+    // (Dec 2026) measured once the page has stopped changing size, not on every frame: an
+    // accordion sliding open (Our Work) grows the page each frame, and re-measuring the whole
+    // page that often made the opening lag
+    var resizeTimer = null;
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (alive) lenis.resize(); }, 120);
+    }).observe(document.body);
   }
 
   var src = window.SKRINE_THEME ? window.SKRINE_THEME + "js/smooth-scroll.js" : (document.currentScript && document.currentScript.src) || "";

@@ -61,6 +61,31 @@ function skrine_sector_field_ui() {
 	if ( isset( $out['d_quotes'] ) ) {
 		$out['d_quotes']['help'] = 'The quotes band at the top of the separate disputes page (up to two are shown). Leave it empty for no band.';
 	}
+	// 2.32.0: the sector's own Recognition and Selected Matters (after Our Work on the sector page)
+	if ( isset( $out['recognition'] ) ) {
+		$out['recognition']['help']    = 'One badge each in the Recognition section, after Our Work. Leave it empty and the sector page has no Recognition section. Only the directory is needed; add the year, what it is ranked for and the band or tier when known.';
+		$out['recognition']['example'] = array(
+			array( 'Chambers Asia-Pacific', '2026', 'Shipping', 'Band 2' ),
+			array( 'Legal 500 Asia Pacific', '2026', 'Shipping', 'Tier 2' ),
+		);
+	}
+	if ( isset( $out['matters'] ) ) {
+		$out['matters']['help']    = 'The matters shown under Selected Matters on the sector page, in this order (only these show). Leave it empty and the page has no Selected Matters section. The title is optional (one is made from the text).';
+		$out['matters']['titlePh'] = 'Card title (optional), e.g. Aircraft lease enforcement';
+		$out['matters']['itemPh']  = 'The matter, e.g. Acted for a foreign aircraft lessor in enforcing English judgments against an international airline.';
+		$out['matters']['example'] = array(
+			array( 'Aircraft lease enforcement', 'Acted for a foreign aircraft lessor in registering and enforcing English judgments against an international airline.' ),
+			array( '', 'Acted for an airport operator on a long-term maintenance services contract.' ),
+		);
+	}
+	if ( isset( $out['d_recognition'] ) ) {
+		// $out['d_recognition']['help'] = 'The disputes team\'s rankings: on the separate disputes page, and added to the Recognition section on the sector page.';
+		$out['d_recognition']['help'] = 'The disputes team\'s rankings: only on the separate disputes page (2.34.0: no longer added to the sector page).';
+	}
+	if ( isset( $out['d_matters'] ) ) {
+		// $out['d_matters']['help'] = 'The disputes team\'s matters: on the separate disputes page, and among the sector page\'s Selected Matters as red cards (only these show). The title is optional (one is made from the text).';
+		$out['d_matters']['help'] = 'The disputes team\'s matters: only on the separate disputes page, in this order (only these show). The sector page shows only its own matters (Overview tab). The title is optional (one is made from the text).';
+	}
 	return $out;
 }
 

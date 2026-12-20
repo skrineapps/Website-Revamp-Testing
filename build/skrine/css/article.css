@@ -147,25 +147,28 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ar-body ul, .ar-body ol { margin: 0 0 1.3em; padding: 0; }
 .ar-body ul > li, .ar-body ol > li { position: relative; padding-left: 30px; margin-bottom: 0.6em; }
 .ar-body ul > li::before { content: ""; position: absolute; left: 6px; top: 0.75em; width: 8px; height: 8px; border-radius: 2px; background: var(--red); transform: rotate(45deg); }
+/* (Dec 2026) the numbers now use the browser's own list counter (list-item), so start="…" on a list and value="…"
+   on an item (lists the editor saves one point at a time: 1, then a list starting at 2, …) are kept; before, every
+   list restarted at 1
 .ar-body ol { counter-reset: ar; }
-.ar-body ol > li { counter-increment: ar; }
-.ar-body ol > li::before { content: counter(ar) "."; position: absolute; left: 0; font-weight: 700; color: var(--red); }
+.ar-body ol > li { counter-increment: ar; } */
+.ar-body ol > li::before { content: counter(list-item) "."; position: absolute; left: 0; font-weight: 700; color: var(--red); }
 /* Word's numbering kept by Import from Word: a. A. i. I. (classes sk-la/ua/lr/ur), "(a)" (sk-paren) and "a)" (sk-close);
    lists that carry on use start="…" (js/article-common.js) */
-.ar-body ol.sk-la > li::before { content: counter(ar, lower-alpha) "."; }
-.ar-body ol.sk-ua > li::before { content: counter(ar, upper-alpha) "."; }
-.ar-body ol.sk-lr > li::before { content: counter(ar, lower-roman) "."; }
-.ar-body ol.sk-ur > li::before { content: counter(ar, upper-roman) "."; }
-.ar-body ol.sk-paren > li::before { content: "(" counter(ar) ")"; }
-.ar-body ol.sk-paren.sk-la > li::before { content: "(" counter(ar, lower-alpha) ")"; }
-.ar-body ol.sk-paren.sk-ua > li::before { content: "(" counter(ar, upper-alpha) ")"; }
-.ar-body ol.sk-paren.sk-lr > li::before { content: "(" counter(ar, lower-roman) ")"; }
-.ar-body ol.sk-paren.sk-ur > li::before { content: "(" counter(ar, upper-roman) ")"; }
-.ar-body ol.sk-close > li::before { content: counter(ar) ")"; }
-.ar-body ol.sk-close.sk-la > li::before { content: counter(ar, lower-alpha) ")"; }
-.ar-body ol.sk-close.sk-ua > li::before { content: counter(ar, upper-alpha) ")"; }
-.ar-body ol.sk-close.sk-lr > li::before { content: counter(ar, lower-roman) ")"; }
-.ar-body ol.sk-close.sk-ur > li::before { content: counter(ar, upper-roman) ")"; }
+.ar-body ol.sk-la > li::before { content: counter(list-item, lower-alpha) "."; }
+.ar-body ol.sk-ua > li::before { content: counter(list-item, upper-alpha) "."; }
+.ar-body ol.sk-lr > li::before { content: counter(list-item, lower-roman) "."; }
+.ar-body ol.sk-ur > li::before { content: counter(list-item, upper-roman) "."; }
+.ar-body ol.sk-paren > li::before { content: "(" counter(list-item) ")"; }
+.ar-body ol.sk-paren.sk-la > li::before { content: "(" counter(list-item, lower-alpha) ")"; }
+.ar-body ol.sk-paren.sk-ua > li::before { content: "(" counter(list-item, upper-alpha) ")"; }
+.ar-body ol.sk-paren.sk-lr > li::before { content: "(" counter(list-item, lower-roman) ")"; }
+.ar-body ol.sk-paren.sk-ur > li::before { content: "(" counter(list-item, upper-roman) ")"; }
+.ar-body ol.sk-close > li::before { content: counter(list-item) ")"; }
+.ar-body ol.sk-close.sk-la > li::before { content: counter(list-item, lower-alpha) ")"; }
+.ar-body ol.sk-close.sk-ua > li::before { content: counter(list-item, upper-alpha) ")"; }
+.ar-body ol.sk-close.sk-lr > li::before { content: counter(list-item, lower-roman) ")"; }
+.ar-body ol.sk-close.sk-ur > li::before { content: counter(list-item, upper-roman) ")"; }
 .ar-body ol.sk-lr > li, .ar-body ol.sk-ur > li, .ar-body ol.sk-paren > li { padding-left: 44px; }
 /* colours from Word (Import from Word): filled table cells keep their colour; text inside follows the cell's */
 .ar-body td[style*="color"] strong, .ar-body th[style*="color"] strong,
@@ -539,3 +542,35 @@ a.ar-person:hover .ar-person-name { color: var(--red); }
 .ls-back:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .ls-back i { transition: transform 0.3s var(--ease); }
 .ls-back:hover i { transform: translateX(-4px); }
+
+/* (Dec 2026) Sports & Social stories: plain body text all the way down (no large first paragraph),
+   justified, and no gap between paragraphs, so each Enter starts a new line straight under the last */
+.ls-socials .ar-body > p:first-child { font: inherit; color: inherit; }
+.ls-socials .ar-body p { margin: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+@media (max-width: 560px) { .ls-socials .ar-body p { text-align: justify; } }
+
+/* (Dec 2026) the editor's indent wraps a list in an unnumbered item (<li style="list-style-type: none">): no number
+   for that wrapper, and no extra indent */
+.ar-body ol > li[style*="list-style-type: none"], .ar-body ol > li[style*="list-style-type:none"] { padding-left: 0; }
+.ar-body ol > li[style*="list-style-type: none"]::before, .ar-body ol > li[style*="list-style-type:none"]::before { content: none; }
+.ar-body ol > li[style*="list-style-type: none"] > ol, .ar-body ol > li[style*="list-style-type:none"] > ol { margin-bottom: 0; }
+
+/* (2.35.0) List settings in the alert editor (wordpress-theme/src/admin/alert-lists-mce.js): no numbers, indent,
+   gap between number and text, space between points, left-aligned text. Numbering styles (sk-la … sk-close) and
+   start="…" / value="…" are handled above. */
+.ar-body ol.sk-none > li { padding-left: 0; }
+.ar-body ol.sk-none > li::before { content: none; }
+.ar-body ol.sk-ind-1 { margin-left: 30px; }
+.ar-body ol.sk-ind-2 { margin-left: 60px; }
+.ar-body ol.sk-ind-3 { margin-left: 90px; }
+.ar-body ol.sk-narrow > li { padding-left: 22px; }
+.ar-body ol.sk-narrow.sk-lr > li, .ar-body ol.sk-narrow.sk-ur > li, .ar-body ol.sk-narrow.sk-paren > li { padding-left: 34px; }
+.ar-body ol.sk-wide > li { padding-left: 46px; }
+.ar-body ol.sk-wide.sk-lr > li, .ar-body ol.sk-wide.sk-ur > li, .ar-body ol.sk-wide.sk-paren > li { padding-left: 60px; }
+.ar-body ol.sk-tight > li { margin-bottom: 0.15em; }
+.ar-body ol.sk-roomy > li { margin-bottom: 1.2em; }
+.ar-body ol.sk-left > li, .ar-body ol.sk-left > li p { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+@media (max-width: 560px) {
+  .ar-body ol.sk-ind-2 { margin-left: 36px; }
+  .ar-body ol.sk-ind-3 { margin-left: 48px; }
+}

@@ -77,9 +77,11 @@ function skrine_home_fields() {
 		array( 'awards_eyebrow', 'skrine_home_awards', 'Small label', 'text', '' ),
 		array( 'awards_title', 'skrine_home_awards', 'Heading', 'text', '' ),
 		array( 'awards_deck', 'skrine_home_awards', 'Line under the heading', 'text', '' ),
-		array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards · 2025–2026".' ),
+		// 2.30.0: the rolling firm awards were taken off the home page
+		// 2.32.2: back on the home page
+		array( 'roll_label', 'skrine_home_awards', 'Firm awards: label above the list', 'text', 'e.g. "Firm awards".' ),
 		array( 'ranked_eyebrow', 'skrine_home_awards', 'Individually ranked: small label', 'text', '' ),
-		array( 'ranked_title', 'skrine_home_awards', 'Individually ranked: heading', 'text', 'e.g. "Individually ranked, 2026".' ),
+		array( 'ranked_title', 'skrine_home_awards', 'Individually ranked: heading', 'text', 'e.g. "Individually ranked".' ),
 	);
 }
 
@@ -97,6 +99,8 @@ function skrine_home_lists() {
 			'name'     => array( 'Full name', 'text' ),
 			'what'     => array( 'What it is', 'textarea' ),
 			'why'      => array( 'What it means for clients', 'textarea' ),
+			// 2.40.10: several associations in one tab (e.g. INTA, AIPPI, APAA & LES)
+			'group'    => array( 'Tab (optional): give associations next to each other the same tab name to show them together, e.g. "INTA, AIPPI, APAA & LES"', 'text' ),
 		), 'abbr' ),
 		array( 'award_leads', 'skrine_home_awards', 'Lead cards', 'The large cards at the top of the section (e.g. Chambers, Legal 500).', array(
 			'image'       => array( 'Badge image', 'image' ),
@@ -106,11 +110,13 @@ function skrine_home_lists() {
 			'number'      => array( 'Big number', 'text' ),
 			'label'       => array( 'Words beside the number', 'text' ),
 			'list'        => array( 'List under it', 'textarea' ),
-			'note_number' => array( 'Note: number (optional)', 'text' ),
+			// 'note_number' => array( 'Note: number (optional)', 'text' ),
+			'note_number' => array( 'Note: number (optional; with people below, it is counted from them automatically)', 'text' ),
 			'note_text'   => array( 'Note: words (optional)', 'text' ),
 			// 'names'       => array( 'Names that open under the note (optional)', 'textarea' ),
 			'names'       => array( 'People that open under the note (optional; each links to their profile)', 'people' ),
 		), 'source' ),
+		// 2.32.2: back on the home page
 		array( 'awards_roll', 'skrine_home_awards', 'Firm awards', 'The awards that roll over on their own; the newest first.', array(
 			'title'   => array( 'Award (large text)', 'text' ),
 			'caption' => array( 'Full name of the award / ranking', 'text' ),
@@ -215,6 +221,35 @@ add_shortcode( 'skrine_home_rosettes', function () {
 	return $out;
 } );
 
+// (2.40.10: the old version, one association per tab)
+// add_shortcode( 'skrine_home_memberships', function () {
+// 	$items = array_values( array_filter( skrine_home_list( 'memberships' ), function ( $m ) {
+// 		return ! empty( $m['abbr'] ) || ! empty( $m['name'] );
+// 	} ) );
+// 	if ( ! $items ) {
+// 		return '';
+// 	}
+// 	$tabs   = '';
+// 	$panels = '';
+// 	foreach ( $items as $i => $m ) {
+// 		$id      = sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i );
+// 		$on      = 0 === $i;
+// 		$tabs   .= '<button type="button" role="tab" class="nwa-tab' . ( $on ? ' is-on' : '' ) . '" id="nwa-t-' . esc_attr( $id ) . '" aria-controls="nwa-p-' . esc_attr( $id ) . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' ) . '>'
+// 			. '<span class="nwa-abbr">' . esc_html( $m['abbr'] ) . '</span><span class="nwa-cat">' . esc_html( isset( $m['category'] ) ? $m['category'] : '' ) . '</span></button>';
+// 		$word    = strtok( (string) $m['abbr'], ' ' );
+// 		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( $word ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>'
+// 			. '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
+// 			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
+// 			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' )
+// 			. '</div>';
+// 	}
+// 	return '<div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical"><span class="nwa-marker" aria-hidden="true"></span>' . $tabs . '</div>'
+// 		. '<div class="nwa-panels"><div class="nwa-dots is-in" aria-hidden="true"></div>' . $panels . '</div>'
+// 		. '<span class="nwa-bar" aria-hidden="true"></span>';
+// } );
+
+// one tab per association; associations next to each other with the same "group" share one tab, labelled with
+// the group, with a row of their short names to switch between them (js/home.js steps through each)
 add_shortcode( 'skrine_home_memberships', function () {
 	$items = array_values( array_filter( skrine_home_list( 'memberships' ), function ( $m ) {
 		return ! empty( $m['abbr'] ) || ! empty( $m['name'] );
@@ -222,19 +257,47 @@ add_shortcode( 'skrine_home_memberships', function () {
 	if ( ! $items ) {
 		return '';
 	}
+	// put neighbours with the same group together
+	$tabs_data = array();
+	foreach ( $items as $m ) {
+		$g    = isset( $m['group'] ) ? trim( (string) $m['group'] ) : '';
+		$last = count( $tabs_data ) - 1;
+		if ( '' !== $g && $last >= 0 && $tabs_data[ $last ]['group'] === $g ) {
+			$tabs_data[ $last ]['items'][] = $m;
+		} else {
+			$tabs_data[] = array( 'group' => $g, 'items' => array( $m ) );
+		}
+	}
+	$one = function ( $m ) {
+		return '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
+			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
+			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' );
+	};
 	$tabs   = '';
 	$panels = '';
-	foreach ( $items as $i => $m ) {
-		$id      = sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i );
+	foreach ( $tabs_data as $i => $t ) {
+		$first   = $t['items'][0];
+		$grouped = count( $t['items'] ) > 1;
+		$label   = $grouped ? $t['group'] : ( ! empty( $first['abbr'] ) ? $first['abbr'] : $first['name'] );
+		$id      = sanitize_title( $label . '-' . $i );
 		$on      = 0 === $i;
 		$tabs   .= '<button type="button" role="tab" class="nwa-tab' . ( $on ? ' is-on' : '' ) . '" id="nwa-t-' . esc_attr( $id ) . '" aria-controls="nwa-p-' . esc_attr( $id ) . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '"' . ( $on ? '' : ' tabindex="-1"' ) . '>'
-			. '<span class="nwa-abbr">' . esc_html( $m['abbr'] ) . '</span><span class="nwa-cat">' . esc_html( isset( $m['category'] ) ? $m['category'] : '' ) . '</span></button>';
-		$word    = strtok( (string) $m['abbr'], ' ' );
-		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( $word ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>'
-			. '<h3 class="nwa-name">' . esc_html( isset( $m['name'] ) ? $m['name'] : '' ) . '</h3>'
-			. ( ! empty( $m['what'] ) ? '<p class="nwa-what">' . esc_html( $m['what'] ) . '</p>' : '' )
-			. ( ! empty( $m['why'] ) ? '<p class="nwa-why">' . esc_html( $m['why'] ) . '</p>' : '' )
-			. '</div>';
+			. '<span class="nwa-abbr">' . esc_html( $label ) . '</span><span class="nwa-cat">' . esc_html( isset( $first['category'] ) ? $first['category'] : '' ) . '</span></button>';
+		$panels .= '<div class="nwa-panel' . ( $on ? ' is-on' : '' ) . '" role="tabpanel" id="nwa-p-' . esc_attr( $id ) . '" data-abbr="' . esc_attr( strtok( (string) $label, ' ,' ) ) . '" aria-labelledby="nwa-t-' . esc_attr( $id ) . '"' . ( $on ? '' : ' hidden' ) . '>';
+		if ( ! $grouped ) {
+			$panels .= $one( $first ) . '</div>';
+			continue;
+		}
+		$btns = '';
+		$subs = '';
+		foreach ( $t['items'] as $k => $m ) {
+			$sid   = 'nwa-s-' . sanitize_title( ( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '-' . $i . '-' . $k );
+			$son   = 0 === $k;
+			$btns .= '<button type="button" class="nwa-sub' . ( $son ? ' is-on' : '' ) . '" aria-pressed="' . ( $son ? 'true' : 'false' ) . '" aria-controls="' . esc_attr( $sid ) . '">' . esc_html( ! empty( $m['abbr'] ) ? $m['abbr'] : $m['name'] ) . '</button>';
+			$subs .= '<div class="nwa-subpanel' . ( $son ? ' is-on' : '' ) . '" id="' . esc_attr( $sid ) . '"' . ( $son ? '' : ' hidden' ) . '>' . $one( $m ) . '</div>';
+		}
+		$panels .= '<div class="nwa-subs" role="group" aria-label="' . esc_attr( $label ) . '">' . $btns . '</div>'
+			. '<div class="nwa-subpanels">' . $subs . '</div></div>';
 	}
 	return '<div class="nwa-tabs" role="tablist" aria-label="Memberships and affiliations" aria-orientation="vertical"><span class="nwa-marker" aria-hidden="true"></span>' . $tabs . '</div>'
 		. '<div class="nwa-panels"><div class="nwa-dots is-in" aria-hidden="true"></div>' . $panels . '</div>'
@@ -247,8 +310,10 @@ add_shortcode( 'skrine_home_awards', function () {
 		. '<h2 class="awards-title foil">' . $t( 'awards_title' ) . '</h2>'
 		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
 		// 2.28.1: "View all awards" to the Awards page, as in the design
-		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
-		. '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
+		// . '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p>'
+		// . '<a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></header>';
+		// 2.30.0: "View all awards" moved below the Chambers and Legal 500 cards
+		. '<p class="awards-deck">' . $t( 'awards_deck' ) . '</p></header>';
 
 	// lead cards
 	$leads = skrine_home_list( 'award_leads' );
@@ -270,6 +335,11 @@ add_shortcode( 'skrine_home_awards', function () {
 			}
 			// names: one per line, "Name | profile link" (the link is optional)
 			$names = skrine_lines( $c['names'] );
+			// 2.40.12: with people listed, the number is how many there are, so it follows the list as people are
+			// added or removed in WordPress (the number typed in is used only when there is no list)
+			if ( $names ) {
+				$c['note_number'] = (string) count( $names );
+			}
 			if ( $c['note_text'] || $c['note_number'] ) {
 				$note = ( '' !== $c['note_number'] ? '<span class="foil">' . esc_html( $c['note_number'] ) . '</span> ' : '' ) . esc_html( $c['note_text'] );
 				if ( $names ) {
@@ -291,8 +361,10 @@ add_shortcode( 'skrine_home_awards', function () {
 		}
 		$out .= '</div>';
 	}
+	$out .= '<p class="awards-more-row"><a class="awards-more" href="' . esc_url( home_url( 'awards.html' ) ) . '">View all awards <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>';
 
-	// firm awards: the rolodex
+	// firm awards: the rolodex (2.30.0: no longer on the home page; 2.32.2: back on)
+	/* (2.32.2: switched on again) */
 	$roll = array_values( array_filter( skrine_home_list( 'awards_roll' ), function ( $a ) { return ! empty( $a['title'] ); } ) );
 	if ( $roll ) {
 		$stage = '';
@@ -308,6 +380,7 @@ add_shortcode( 'skrine_home_awards', function () {
 			. '<div class="aw-stage">' . $stage . '</div>'
 			. '<div class="aw-side"><p class="aw-side-label">' . $t( 'roll_label' ) . '</p><ol class="aw-index" role="tablist" aria-label="Choose an award">' . $index . '</ol></div></section>';
 	}
+
 
 	// individually ranked
 	$ranked = array_values( array_filter( skrine_home_list( 'ranked' ), function ( $r ) { return ! empty( $r['name'] ); } ) );
@@ -495,6 +568,28 @@ add_action( 'customize_controls_enqueue_scripts', function () {
 	// people: [ name, role ] for the person pickers (only people in People can be chosen)
 	wp_localize_script( 'skrine-home-customizer', 'SKRINE_HOME_CUSTOMIZER', array( 'home' => home_url( '/' ), 'people' => skrine_people_list() ) );
 	wp_enqueue_style( 'skrine-home-customizer', get_template_directory_uri() . '/admin/home-customizer.css', array(), SKRINE_VERSION );
+} );
+
+/* (Dec 2026) the home page's "Individually ranked" lawyers are edited in the Customizer (Home page → Awards); a way in
+ * from wp-admin → Awards too, where people look for them, plus a note on the Awards list */
+function skrine_home_ranked_url() {
+	return admin_url( 'customize.php?autofocus[control]=skrine_home_ranked&url=' . rawurlencode( home_url( '/' ) ) );
+}
+add_action( 'admin_menu', function () {
+	add_submenu_page( 'edit.php?post_type=skrine_award', 'Individually ranked (home page)', 'Individually ranked (home page)', 'edit_theme_options', 'skrine-home-ranked', '__return_null' );
+}, 20 );
+add_action( 'admin_init', function () {
+	if ( isset( $_GET['page'] ) && 'skrine-home-ranked' === $_GET['page'] && current_user_can( 'edit_theme_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		wp_safe_redirect( skrine_home_ranked_url() );
+		exit;
+	}
+} );
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'edit-skrine_award' !== $screen->id || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	echo '<div class="notice notice-info"><p>The lawyers in <strong>Individually ranked</strong> on the home page (name, ranking, directory, practice area, photo) are edited in the Customizer: <a href="' . esc_url( skrine_home_ranked_url() ) . '">Edit Individually ranked</a>.</p></div>';
 } );
 
 /* a direct way in: Skrine → Home page, and a note on the Home page's edit screen */

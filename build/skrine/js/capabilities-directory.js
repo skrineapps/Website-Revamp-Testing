@@ -107,7 +107,7 @@
   var STYLE_KEY = "skrine-pd-rows-v2";
   function remember(v) { try { sessionStorage.setItem(STYLE_KEY, v); } catch (e) { /* storage blocked */ } }
   function recall() { try { var v = sessionStorage.getItem(STYLE_KEY); return STYLES.indexOf(v) > -1 ? v : null; } catch (e) { return null; } }
-  var asked = new URLSearchParams(location.search).get("rows");
+  var asked = new URLSearchParams(window.SKRINE_QS || location.search).get("rows");
   if (STYLES.indexOf(asked) < 0) asked = null;
   if (asked) remember(asked);
 
