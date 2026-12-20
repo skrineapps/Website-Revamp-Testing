@@ -82,12 +82,15 @@
     return wrap;
   }
 
-  function section(id, eyebrow, title) {
+  // function section(id, eyebrow, title) {
+  // (2.41.22) noEyebrow: only the big title (e.g. "Credentials"); the eyebrow still names it in the page menu
+  function section(id, eyebrow, title, noEyebrow) {
     var s = el("section", "pf-section reveal");
     s.id = id;
     s.setAttribute("aria-labelledby", id + "-title");
     var head = el("header", "pf-section-head");
-    head.appendChild(el("p", "eyebrow", eyebrow));
+    // head.appendChild(el("p", "eyebrow", eyebrow));
+    if (!noEyebrow) head.appendChild(el("p", "eyebrow", eyebrow));
     var h = el("h2", "pf-section-title", title);
     h.id = id + "-title";
     head.appendChild(h);
@@ -598,7 +601,10 @@
   }, []);
   if (P.credentials.length) {
     // var cr = section("credentials", "Credentials", "Qualifications & memberships");
-    var cr = section("credentials", "Credentials", "Qualifications & directorships");
+    // var cr = section("credentials", "Credentials", "Qualifications & directorships");
+    // 2.41.22: just "Credentials" as the big title: the groups differ from person to person
+    // (not everyone has Directorships; some have Professional Affiliations), so the title names none of them
+    var cr = section("credentials", "Credentials", "Credentials", true);
     var grid = el("div", "pf-cred-grid");
     P.credentials.forEach(function (c) {
       var card = el("article", "pf-cred");

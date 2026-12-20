@@ -1281,3 +1281,7 @@ list's order. Untick it to hide the section; the rows are kept. Credentials line
 mention a "panel". On update, once, each person whose list is still empty gets the panel lines from their Credentials
 moved into it (switch on); their Credentials as they were are kept in `_sk_credentials_pre_panels`. The mock-up keeps
 picking the lines out of Credentials (js/profile-helpers.js `splitPanels`, the same rules as `skrine_panels_split`).
+
+## Profiles: "Credentials" title (2.41.22)
+The Credentials section is titled just "Credentials" (large), with no small label above it: the groups differ from
+person to person (not everyone has Directorships or Professional Affiliations), so the title names none of them.
