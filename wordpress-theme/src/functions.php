@@ -190,7 +190,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.40.21' ); // profiles: sub-points under an item in Credentials (Qualifications, Directorships…)
 // define( 'SKRINE_VERSION', '2.41.0' ); // Legal Updates → New pictures: Purchased Images for the sectors and the updates in Insights / the 4 latest (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.5' ); // China Desk insights: pictures chosen in wp-admin; India Desk: "Legal Updates" as the same photo cards
-define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)
+define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
+// define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag
+// define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)
 // define( 'SKRINE_VERSION', '2.41.15' ); // Skrine → Legal Update tags: suggested practice areas, disputes pages and sectors for every Legal Update (Apply / Put back)
 // define( 'SKRINE_VERSION', '2.41.14' ); // Deals: drag to reorder in the wp-admin list (Cases & Transactions order)
 // define( 'SKRINE_VERSION', '2.41.13' ); // Practice area(s) list: disputes pages read "… Disputes", not "Disputes: …"

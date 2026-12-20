@@ -1258,3 +1258,9 @@ wp-admin → Deals lists every deal on one page in its Order, with a ⠿ handle 
 Skrine → Legal Update tags lists suggested Practice area(s) for all 226 Legal Updates (seed/legal-update-tags.json): main practice areas, their disputes pages, the Dispute Resolution sub-pages and sectors, most relevant first. Each row shows Now and Suggested; untick a row to skip it, then Apply. An update whose tags were changed in wp-admin after the suggestions were made is left alone. Put back restores the old tags.
 
 (2.41.16: no suggestion uses "Dispute Resolution" itself; a court case gets the disputes sub-page it is about. "Dispute Resolution" is also no longer offered in a Legal Update's Practice area(s) list.)
+
+(2.41.17: a Legal Update's page shows its practice label at the top (the Short practice label, else its first practice area), instead of its Topic. Apply on Skrine → Legal Update tags also clears a Short practice label that only repeated the old first tag (e.g. "Dispute Resolution"); Put back restores it.)
+
+## "Alerts" → "Legal Updates" (2.41.18)
+
+The site says Legal Update(s) wherever it said Alert(s): breadcrumbs, buttons, search box, counts ("12 legal updates"), Read update links, the Archive filter, search results and the wp-admin menu (Legal Updates, Legal Update emails). The saved wording of the Legal Update, Legal Updates, Archive, Search, Subscribe and Unsubscribe pages is updated once, only where it still has the theme's original phrases. Publication titles in profiles (e.g. "Skrine Alerts (May 2024)") are left as published. Addresses such as alerts.html and alert.html are internal file names; visitors see /insights/legal-updates.

@@ -68,7 +68,10 @@
 
   var tags = document.getElementById("arTags");
   if (D.label) tags.appendChild(el("span", "alert-tag alert-tag--label", D.label));
-  if (D.topic && D.topic !== D.label) tags.appendChild(el("span", "alert-tag", D.topic));
+  // if (D.topic && D.topic !== D.label) tags.appendChild(el("span", "alert-tag", D.topic));
+  // 2.41.17: the update's own practice label (its first practice area, e.g. "Commercial Disputes"), else its topic
+  var tagName = D.practice || D.topic;
+  if (tagName && tagName !== D.label) tags.appendChild(el("span", "alert-tag", tagName));
   if (!tags.children.length) tags.remove();
 
   document.getElementById("arTitle").textContent = D.title;
@@ -204,7 +207,7 @@
   var disc = el("aside", "ar-disclaimer");
   disc.appendChild(A.icon("fa-solid fa-circle-info"));
   var dt = el("p");
-  dt.innerHTML = 'This alert contains general information only. It does not constitute legal advice nor an expression of legal opinion and should not be relied upon as such. For further information, kindly contact <a href="mailto:skrine@skrine.com">skrine@skrine.com</a>.';
+  dt.innerHTML = 'This legal update contains general information only. It does not constitute legal advice nor an expression of legal opinion and should not be relied upon as such. For further information, kindly contact <a href="mailto:skrine@skrine.com">skrine@skrine.com</a>.';
   disc.appendChild(dt);
   body.appendChild(disc);
 
@@ -219,8 +222,8 @@
   var keys = Object.keys(POOL).sort(function (a, b) { return POOL[a].date < POOL[b].date ? 1 : -1; });
   var i = keys.indexOf(slug);
   var pager = el("nav", "ar-pager");
-  pager.setAttribute("aria-label", "More alerts");
-  [[keys[i + 1], "Previous alert", "prev"], [keys[i - 1], "Next alert", "next"]].forEach(function (x) {
+  pager.setAttribute("aria-label", "More legal updates");
+  [[keys[i + 1], "Previous legal update", "prev"], [keys[i - 1], "Next legal update", "next"]].forEach(function (x) {
     if (!x[0]) { pager.appendChild(el("span")); return; }
     var a = el("a", "ar-pager-link ar-pager-link--" + x[2]);
     a.href = "alert.html?a=" + encodeURIComponent(x[0]);
@@ -252,7 +255,7 @@
     var grid = document.getElementById("arRelatedGrid");
     related.forEach(function (a) {
       var s = A.slugify(a.title);
-      var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Alert") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s] });
+      var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Legal Update") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s] });
       grid.appendChild(c);
       FX.observeReveal(c);
     });

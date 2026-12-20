@@ -367,12 +367,12 @@ function skrine_aeo_llms() {
 	$out[] = '> Skrine is a full-service Malaysian law firm in Kuala Lumpur, founded on 1 May 1963. Its advocates and solicitors advise on corporate and commercial matters, disputes and arbitration, intellectual property, tax, employment, competition, data protection and more. Skrine is a member of Lex Mundi.';
 	$out[] = '';
 	$out[] = 'Office: ' . $f['street'] . ', ' . $f['postcode'] . ' ' . $f['city'] . ', Malaysia. Tel +603 2081 3999.';
-	$out[] = 'Alerts on this site are general information on Malaysian law, not legal advice.';
+	$out[] = 'Legal Updates on this site are general information on Malaysian law, not legal advice.';
 	$out[] = '';
 	$out[] = '## Key pages';
 	$pages = array(
 		'our-story.html' => 'Our Story: history and values', 'capabilities-v2.html' => 'Practice Areas', 'sectors-v2.html' => 'Sectors',
-		'people.html' => 'People: partners, consultants and associates', 'alerts.html' => 'Alerts: legal updates on Malaysian law',
+		'people.html' => 'People: partners, consultants and associates', 'alerts.html' => 'Legal Updates: on Malaysian law',
 		'publications.html' => 'Publications', 'news-events.html' => 'News & Events', 'china-desk.html' => 'China Desk (中国服务组)',
 		'india-desk.html' => 'India Desk', 'careers.html' => 'Careers', 'contact.html' => 'Contact',
 	);

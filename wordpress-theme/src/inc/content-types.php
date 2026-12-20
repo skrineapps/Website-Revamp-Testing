@@ -11,8 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 function skrine_content_types() {
 	return array(
 		'skrine_alert'       => array(
-			'plural'   => 'Alerts',
-			'singular' => 'Alert',
+			// 'plural'   => 'Alerts',
+			// 'singular' => 'Alert',
+			'plural'   => 'Legal Updates',   // 2.41.18: Alerts are called Legal Updates everywhere
+			'singular' => 'Legal Update',
 			'icon'     => 'dashicons-megaphone',
 			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
 			'notes'    => array(

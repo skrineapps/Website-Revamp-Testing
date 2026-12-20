@@ -355,7 +355,7 @@ function skrine_alert_mail_box( $post ) {
 		return '<a class="' . $class . '" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=skrine_alert_mail&do=' . $do . '&id=' . $post->ID ), 'skrine_alert_mail_' . $post->ID ) ) . '"' . ( 'preview' === $do ? ' target="_blank"' : '' ) . '>' . esc_html( $label ) . '</a>';
 	};
 	if ( ! $opt['on'] ) {
-		echo '<p>Alert emails are switched off in <a href="' . esc_url( admin_url( 'admin.php?page=skrine-alert-emails' ) ) . '">Forms → Alert emails</a>.</p>';
+		echo '<p>Legal Update emails are switched off in <a href="' . esc_url( admin_url( 'admin.php?page=skrine-alert-emails' ) ) . '">Forms → Alert emails</a>.</p>';
 	} elseif ( 'sending' === $state ) {
 		echo '<p><strong>Sending…</strong> ' . (int) get_post_meta( $post->ID, '_skrine_mail_sent', true ) . ' of about ' . (int) $count . ' sent so far.</p>';
 	} elseif ( 'done' === $state ) {
@@ -422,7 +422,7 @@ add_action( 'admin_post_skrine_alert_mail', function () {
 
 /* ---------- Forms → Alert emails ---------- */
 add_action( 'admin_menu', function () {
-	add_submenu_page( 'skrine-forms', 'Alert emails', 'Alert emails', 'manage_options', 'skrine-alert-emails', 'skrine_alert_emails_page' );
+	add_submenu_page( 'skrine-forms', 'Legal Update emails', 'Legal Update emails', 'manage_options', 'skrine-alert-emails', 'skrine_alert_emails_page' );
 }, 30 );
 
 add_action( 'admin_init', function () {

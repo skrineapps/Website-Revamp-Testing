@@ -67,7 +67,7 @@ add_action( 'admin_post_skrine_lut_apply', function () {
 	$picked = isset( $_POST['pick'] ) ? array_map( 'sanitize_title', (array) wp_unslash( $_POST['pick'] ) ) : array();
 	$backup = get_option( SKRINE_LUT_BACKUP );
 	if ( ! is_array( $backup ) ) {
-		$backup = array( 'time' => current_time( 'mysql' ), 'user' => wp_get_current_user()->display_name, 'posts' => array() );
+		$backup = array( 'time' => current_time( 'mysql' ), 'user' => wp_get_current_user()->display_name, 'posts' => array(), 'labels' => array() );
 	}
 	$n = 0;
 	foreach ( skrine_lut_plan() as $row ) {
@@ -81,6 +81,17 @@ add_action( 'admin_post_skrine_lut_apply', function () {
 			update_option( SKRINE_LUT_BACKUP, $backup, false );   // kept before the update changes
 		}
 		update_post_meta( $p->ID, '_sk_areas', wp_slash( implode( "\n", $e['tags'] ) ) );
+		// 2.41.17: a short practice label that only repeated the old first tag (e.g. "Dispute Resolution") is cleared,
+		// so the label follows the new first tag; one typed differently is kept
+		$label = trim( (string) get_post_meta( $p->ID, '_sk_practice', true ) );
+		$old   = array_filter( array( 'Dispute Resolution', $now ? skrine_area_refs()[ $now[0] ][0] : '' ) );
+		if ( '' !== $label && in_array( $label, $old, true ) ) {
+			if ( ! isset( $backup['labels'][ $id ] ) ) {
+				$backup['labels'][ $id ] = $label;
+				update_option( SKRINE_LUT_BACKUP, $backup, false );
+			}
+			delete_post_meta( $p->ID, '_sk_practice' );
+		}
 		$n++;
 	}
 	skrine_bump_data();
@@ -104,6 +115,11 @@ add_action( 'admin_post_skrine_lut_undo', function () {
 				delete_post_meta( $id, '_sk_areas' );
 			} else {
 				update_post_meta( $id, '_sk_areas', wp_slash( $v ) );
+			}
+		}
+		foreach ( isset( $backup['labels'] ) ? (array) $backup['labels'] : array() as $id => $v ) {
+			if ( get_post( (int) $id ) ) {
+				update_post_meta( (int) $id, '_sk_practice', wp_slash( $v ) );
 			}
 		}
 		delete_option( SKRINE_LUT_BACKUP );

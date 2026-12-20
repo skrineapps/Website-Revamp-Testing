@@ -129,7 +129,7 @@
     // if (lead && a.authors) foot.appendChild(byLine("span", a.authors));
     if (lead && current(a.authors).length) foot.appendChild(byLine("span", a.authors));
     var cta = el("span", "alert-read");
-    cta.innerHTML = 'Read alert <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    cta.innerHTML = 'Read update <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
     foot.appendChild(cta);
     body.appendChild(foot);
     card.appendChild(body);
@@ -239,7 +239,7 @@
     chipsEl.querySelectorAll(".topic-chip").forEach(function (b) {
       b.setAttribute("aria-pressed", String((b.dataset.topic || null) === state.topic));
     });
-    resultsEl.textContent = filtered ? matches.length + " of " + ALERTS.length + " alerts" : ALERTS.length + " alerts";
+    resultsEl.textContent = filtered ? matches.length + " of " + ALERTS.length + " legal updates" : ALERTS.length + " legal updates";
     latestSection.hidden = filtered; // while filtering, the archive shows the results
 
     // group by month
@@ -283,7 +283,7 @@
       big.appendChild(el("span", "alert-month-name", MONTHS[p.m]));
       big.appendChild(el("span", "alert-month-year", p.y));
       head.appendChild(big);
-      head.appendChild(el("span", "alert-month-count", g.items.length + (g.items.length === 1 ? " alert" : " alerts")));
+      head.appendChild(el("span", "alert-month-count", g.items.length + (g.items.length === 1 ? " legal update" : " legal updates")));
       sec.appendChild(head);
       var list = el("div", "alert-month-list");
       g.items.forEach(function (a) {

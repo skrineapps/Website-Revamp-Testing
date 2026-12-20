@@ -58,7 +58,7 @@
     var s = slugify(a.title);
     return FULL[s] ? ROOT + "alert.html?a=" + encodeURIComponent(s) : ROOT + "alerts.html";
   }
-  function alertTopic(a) { return a.topic || a.practice || a.label || "Alert"; }
+  function alertTopic(a) { return a.topic || a.practice || a.label || "Legal Update"; }
   function alertPhoto(a) {
     // return window.SkrineTopicImage ? ROOT + window.SkrineTopicImage(a.topic, a.title, a.practice) : ROOT + "images/practice/corporate.jpg";
     var u = window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/practice/corporate.jpg";
@@ -100,7 +100,7 @@
         '<p class="spot-tagline"><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +
         "<h3>" + esc(a.title) + "</h3>" +
         '<p class="spot-meta">' + esc([alertTopic(a), a.authors].filter(Boolean).join(" · ")) + "</p>" +
-        '<span class="read-more">Read alert' + arrow() + "</span>" +
+        '<span class="read-more">Read update' + arrow() + "</span>" +
       "</div></a>";
   }
   function A(a) { return { kind: "alert", data: a }; }
@@ -126,7 +126,7 @@
           '<span class="sp-lead-title">' + esc(lead.title) + "</span>" +
           (lead.excerpt ? '<span class="sp-lead-excerpt">' + esc(lead.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (lead.authors ? '<span class="sp-by">By ' + esc(lead.authors) + "</span>" : "<span></span>") +
-            '<span class="read-more">Read alert' + arrow() + "</span></span>" +
+            '<span class="read-more">Read update' + arrow() + "</span></span>" +
         "</span></a>";
     }
     html += '<ol class="sp-rows">';
@@ -208,7 +208,7 @@
           '<span class="sp-featured-title">' + esc(featured.title) + "</span>" +
           (featured.excerpt ? '<span class="sp-featured-excerpt">' + esc(featured.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (featured.authors ? '<span class="sp-by">' + esc(alertTopic(featured)) + " · By " + esc(featured.authors) + "</span>" : "<span></span>") +
-            '<span class="read-more">Read alert' + arrow() + "</span></span>" +
+            '<span class="read-more">Read update' + arrow() + "</span></span>" +
         "</span></a>";
     }
 

@@ -292,6 +292,50 @@ add_action( 'admin_init', function () {
 			}
 			$done['footer-archive-once'] = 1;
 		}
+		// 2.41.18: "Alert(s)" → "Legal Update(s)" in the saved wording of the pages that still use it (breadcrumb, buttons,
+		// search box, empty-list text…). Once; only the theme's own original phrases are replaced, anything reworded stays.
+		if ( empty( $done['legal-updates-words-24118'] ) && function_exists( 'skrine_page_post' ) ) {
+			$pairs = array(
+				'>Alerts</a>'                     => '>Legal Updates</a>',
+				'> Alerts</a>'                    => '> Legal Updates</a>',
+				'>Alerts</button>'                => '>Legal Updates</button>',
+				'Go to Alerts'                    => 'Go to Legal Updates',
+				'on the Alerts page'              => 'on the Legal Updates page',
+				"find that alert."                => 'find that legal update.',
+				'>Alert not found<'               => '>Legal update not found<',
+				'>More alerts<'                   => '>More legal updates<',
+				'>All alerts '                    => '>All legal updates ',
+				'placeholder="Search alerts"'     => 'placeholder="Search legal updates"',
+				'aria-label="Search alerts by'    => 'aria-label="Search legal updates by',
+				'No alerts match your search.'    => 'No legal updates match your search.',
+				'>Show all alerts<'               => '>Show all legal updates<',
+				'to view the alerts.'             => 'to view the legal updates.',
+				'Get our alerts in your inbox'    => 'Get our legal updates in your inbox',
+				'Our earlier alerts,'             => 'Our earlier legal updates,',
+				'sectors, alerts, publications'   => 'sectors, legal updates, publications',
+				'Legal alerts on new laws'        => 'Legal updates on new laws',
+				'any further alerts.'             => 'any further legal updates.',
+			);
+			foreach ( array( 'alert', 'alerts', 'archive', 'search', 'subscribe', 'unsubscribe' ) as $slug ) {
+				$pg = skrine_page_post( $slug );
+				if ( ! $pg ) {
+					continue;
+				}
+				$pg  = get_post( $pg->ID );
+				$new = strtr( $pg->post_content, $pairs );
+				$upd = array();
+				if ( $new !== $pg->post_content ) {
+					$upd['post_content'] = wp_slash( $new );
+				}
+				if ( 'alert' === $slug && 'Alert' === trim( $pg->post_title ) ) {
+					$upd['post_title'] = 'Legal Update';
+				}
+				if ( $upd ) {
+					wp_update_post( array( 'ID' => $pg->ID ) + $upd );
+				}
+			}
+			$done['legal-updates-words-24118'] = 1;
+		}
 		// 2.41.5: the India Desk's "Legal & regulatory alerts" heading is "Legal Updates", once, only if still the old wording
 		if ( empty( $done['india-legal-updates-2415'] ) ) {
 			if ( 'Legal & regulatory alerts' === trim( (string) get_theme_mod( 'skrine_india_alerts_title', '' ) ) ) {

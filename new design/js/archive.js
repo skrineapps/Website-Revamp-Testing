@@ -41,7 +41,7 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
   });
   // the older alerts from skrine.com, kept in the Archive (js/alerts-archive/index.js); each opens its own page
   (window.SKRINE_ALERTS_ARCHIVE || []).forEach(function (a) {
-    ITEMS.push({ type: "alert", label: "Alert", date: a.date, title: a.title, meta: a.topic || a.label || "",
+    ITEMS.push({ type: "alert", label: "Legal Update", date: a.date, title: a.title, meta: a.topic || a.label || "",
       href: "alert.html?a=" + encodeURIComponent(a.slug), ext: false });
   });
   // Life at Skrine stories marked archived (js/life-data.js): each opens its own page, except the

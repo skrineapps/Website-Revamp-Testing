@@ -1875,7 +1875,7 @@
     var alertItem = function (a) {
       var s = alertSlug(a.title);
       return {
-        type: a.label || "Alert", date: a.date, title: a.title, by: a.authors || "",
+        type: a.label || "Legal Update", date: a.date, title: a.title, by: a.authors || "",
         // img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg",
         // (2.38.0) the alert's own picture (featured image) first, as on the Alerts page
         img: a.image || (window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "images/hero-palette.jpg"),
@@ -1932,7 +1932,7 @@
       card.appendChild(bodyEl);
       return card;
     });
-    root.appendChild(carousel("cv2-ins", "Insights", cards, "Content from Alerts and Publications on skrine.com, shown for design review."));
+    root.appendChild(carousel("cv2-ins", "Insights", cards, "Content from Legal Updates and Publications on skrine.com, shown for design review."));
   }
 
   var detail = document.getElementById("paDetailV2");
