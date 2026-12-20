@@ -1248,3 +1248,7 @@ Related profiles show the role again ("Partner"), without the division: "Partner
 - A Legal Update's (and a deal's) "Practice area(s)" list now offers every disputes page: also the Dispute Resolution sub-pages that are not an entry of their own (e.g. Civil Disputes, Commercial Disputes) and the sectors' disputes pages (e.g. Aviation Disputes), under "Disputes pages".
 
 (2.41.13: in that list a disputes page reads "Civil Disputes", not "Disputes: Civil Disputes"; a page whose name has no "Disputes" gets it added, e.g. "Constitutional and Administrative Law Disputes".)
+
+## Deals: drag to reorder (2.41.14)
+
+wp-admin → Deals lists every deal on one page in its Order, with a ⠿ handle at the start of each row. Drag a deal up or down and the new order is saved at once (Order becomes 10, 20, 30…); the home page's Cases & Transactions shows them in that order. Dragging is off while the list is searched, sorted by a column or filtered to drafts etc. The Order box on each deal still works.

@@ -163,3 +163,83 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'nonce'      => $post ? wp_create_nonce( skrine_preview_nonce_action( $post->ID ) ) : '',
 	) );
 } );
+
+/* ---------- 2.41.14: drag to reorder in the Deals list ----------
+   wp-admin → Deals: every deal on one page, in its Order, with a ⠿ handle; drag a row up or down and the new
+   order is saved straight away (each deal's Order becomes 10, 20, 30…). The home page's Cases & Transactions
+   follows it (inc/home.php, skrine_query()). */
+
+function skrine_deal_list_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	return $screen && 'edit-skrine_deal' === $screen->id;
+}
+
+// the list: in Order, all on one page (only when no other sort or search is chosen)
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() || ! $q->is_main_query() || 'skrine_deal' !== $q->get( 'post_type' ) ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! empty( $_GET['orderby'] ) || ! empty( $_GET['s'] ) ) {
+		return;
+	}
+	$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
+	$q->set( 'posts_per_page', 500 );
+} );
+
+add_filter( 'manage_skrine_deal_posts_columns', function ( $cols ) {
+	return array_merge( array( 'cb' => $cols['cb'], 'sk_drag' => '<span class="screen-reader-text">Drag to reorder</span>' ), $cols );
+}, 5 );
+add_action( 'manage_skrine_deal_posts_custom_column', function ( $col, $id ) {
+	if ( 'sk_drag' === $col ) {
+		echo '<span class="sk-drag" title="Drag up or down to change the order" aria-hidden="true">⠿</span>';
+	}
+}, 10, 2 );
+
+add_action( 'admin_notices', function () {
+	if ( ! skrine_deal_list_screen() ) {
+		return;
+	}
+	echo '<div class="notice notice-info"><p><strong>Order:</strong> drag a deal by its ⠿ handle to move it up or down. The new order is saved straight away and the home page\'s Cases &amp; Transactions shows the deals in this order (the first one opens first).</p></div>';
+} );
+
+add_action( 'admin_enqueue_scripts', function () {
+	if ( ! skrine_deal_list_screen() ) {
+		return;
+	}
+	wp_enqueue_script( 'jquery-ui-sortable' );
+	wp_add_inline_style( 'common', '.column-sk_drag{width:28px}.sk-drag{cursor:grab;font-size:18px;color:#787c82;line-height:1}.sk-drag:hover{color:#c32030}#the-list tr.ui-sortable-helper{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}#the-list tr.sk-placeholder{height:52px;background:#fbeaec}.sk-saved{color:#008a20;margin-left:8px}' );
+	wp_add_inline_script( 'jquery-ui-sortable', '(function($){$(function(){'
+		. 'var $l=$("#the-list");if(!$l.length||$("body").hasClass("search-results")||/[?&](post_status=(?!all)|orderby=|s=.)/.test(location.search)){$(".sk-drag").hide();return;}'
+		. '$l.sortable({handle:".sk-drag",items:"> tr",axis:"y",placeholder:"sk-placeholder",helper:function(e,tr){tr.children().each(function(){$(this).width($(this).width())});return tr;},'
+		. 'update:function(){var ids=$l.children("tr").map(function(){return (this.id||"").replace("post-","")}).get();'
+		. 'var $n=$(".wrap h1").first();$(".sk-saved").remove();var $s=$("<span class=\\"sk-saved\\">Saving the order…</span>").insertAfter($n);'
+		. '$.post(ajaxurl,{action:"skrine_deal_order",ids:ids,_ajax_nonce:' . wp_json_encode( wp_create_nonce( 'skrine_deal_order' ) ) . '})'
+		. '.done(function(r){$s.text(r&&r.success?"Order saved ✓":"Could not save the order. Reload the page and try again.").css("color",r&&r.success?"#008a20":"#d63638")})'
+		. '.fail(function(){$s.text("Could not save the order. Reload the page and try again.").css("color","#d63638")});}});'
+		. '});})(jQuery);' );
+} );
+
+add_action( 'wp_ajax_skrine_deal_order', function () {
+	check_ajax_referer( 'skrine_deal_order' );
+	$ids = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
+	global $wpdb;
+	$n = 0;
+	foreach ( array_filter( $ids ) as $id ) {
+		$p = get_post( $id );
+		if ( ! $p || 'skrine_deal' !== $p->post_type || ! current_user_can( 'edit_post', $id ) ) {
+			continue;
+		}
+		$n += 10;
+		if ( (int) $p->menu_order !== $n ) {
+			$wpdb->update( $wpdb->posts, array( 'menu_order' => $n ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $id );
+		}
+	}
+	// the site's data and cached pages are refreshed once, not once per deal
+	if ( function_exists( 'skrine_bump_data' ) ) {
+		skrine_bump_data();
+	}
+	do_action( 'litespeed_purge_all' );
+	wp_send_json_success( array( 'count' => $n / 10 ) );
+} );
