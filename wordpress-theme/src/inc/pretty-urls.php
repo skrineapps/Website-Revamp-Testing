@@ -26,7 +26,8 @@ function skrine_pretty_pages() {
 		'people'                   => 'people',
 		'china-desk'               => 'china-desk',
 		'india-desk'               => 'india-desk',
-		'alerts'                   => 'insights/alerts',
+		// 'alerts'                   => 'insights/alerts',
+		'alerts'                   => 'insights/legal-updates', // 2.41.9: Alerts are called Legal Updates
 		'publications'             => 'insights/publications',
 		'archive'                  => 'insights/archive',
 		'news-events'              => 'news-events',
@@ -63,7 +64,8 @@ function skrine_pretty_aliases() {
 /* item pages: [ design page, its ?parameters, clean address before them ] (more specific first) */
 function skrine_pretty_items() {
 	return array(
-		array( 'alert', array( 'a' ), 'insights/alerts' ),
+		// array( 'alert', array( 'a' ), 'insights/alerts' ),
+		array( 'alert', array( 'a' ), 'insights/legal-updates' ),
 		array( 'archive-article', array( 'c', 'a' ), 'insights/archive' ),
 		array( 'archive-collection', array( 'c' ), 'insights/archive' ),
 		array( 'news', array( 'n' ), 'news-events/news' ),
@@ -211,6 +213,23 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 }, -1 );
+
+/* ---------- 2.41.9: the earlier clean addresses of Legal Updates (/insights/alerts, /insights/alerts/<update>): 301 to the new ones ----------
+   (the old site's longer addresses, /insights/alerts/<month>/<alert>, are still matched by inc/redirects.php) */
+add_action( 'template_redirect', function () {
+	if ( is_admin() || is_customize_preview() || 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : 'GET' ) ) {
+		return;
+	}
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+	$home = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '#^' . preg_quote( $home, '#' ) . '/insights/alerts(/[^/]+)?/?$#i', $path, $m ) ) {
+		return;
+	}
+	$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+	wp_redirect( home_url( 'insights/legal-updates' . ( isset( $m[1] ) ? $m[1] : '' ) ) . ( '' !== $query ? '?' . $query : '' ), 301, 'Skrine' );
+	exit;
+}, -2 );
 
 /* ---------- WordPress's own links (menus, canonical, sitemaps, Rank Math) ---------- */
 foreach ( array( 'page_link', 'post_type_link', 'get_canonical_url', 'wpseo_canonical', 'wpseo_opengraph_url', 'rank_math/frontend/canonical', 'rank_math/opengraph/url' ) as $hook ) {

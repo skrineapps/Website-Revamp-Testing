@@ -1241,3 +1241,8 @@ Related profiles at the bottom of a person's profile now show the photo and name
 On phones (up to 640px wide) the News & Events page shows the category buttons and the search box first, then every story as the same full card: the three stories after the newest one, which had 112px pictures, now have their picture on top, their summary and their people like the rest (js/news-events.js gives them the summary and people marked ne-head-extra, hidden on computers; css/insights.css). The red "LATEST" badge and the "More news" label are left out on phones ("12 of 199 posts" still shows when filtering); the Latest / Upcoming bar is left out while there are no upcoming events and comes back by itself when one is added; category and date stay on one line; the category buttons fade out at the right edge so it is clear they scroll; the intro is left-aligned. Computers are unchanged.
 
 Related profiles show the role again ("Partner"), without the division: "Partner", not "Partner · Corporate" (js/profile.js).
+
+## Legal Updates address and disputes tags (2.41.12)
+
+- The Legal Updates page is at /insights/legal-updates and each update at /insights/legal-updates/<update>. The earlier /insights/alerts addresses 301 to the new ones (with their ?query); the old site's /insights/alerts/<month>/<alert> addresses still find the update.
+- A Legal Update's (and a deal's) "Practice area(s)" list now offers every disputes page: also the Dispute Resolution sub-pages that are not an entry of their own (e.g. Civil Disputes, Commercial Disputes) and the sectors' disputes pages (e.g. Aviation Disputes), under "Disputes pages".

@@ -610,6 +610,19 @@ function skrine_area_refs() {
 			$refs[ 'sector:' . $s['slug'] ] = array( $s['title'], 'sector-v2.html?sector=' . $s['slug'] );
 		}
 	}
+	// 2.41.9: every other disputes page too: the Dispute Resolution sub-pages that aren't an entry of their own
+	// (e.g. Civil Disputes, Commercial Disputes) and the sectors' disputes sides (e.g. Aviation Disputes)
+	if ( function_exists( 'skrine_practices_data' ) ) {
+		$more = array();
+		foreach ( (array) skrine_practices_data()['disputes'] as $slug => $d ) {
+			$d = (array) $d;
+			if ( ! isset( $refs[ 'disputes:' . $slug ] ) && ! empty( $d['title'] ) ) {
+				$more[ 'disputes:' . $slug ] = array( html_entity_decode( $d['title'], ENT_QUOTES, 'UTF-8' ), 'practice-area-v2.html?disputes=' . $slug );
+			}
+		}
+		uasort( $more, function ( $a, $b ) { return strcasecmp( $a[0], $b[0] ); } );
+		$refs += $more;
+	}
 	return $refs;
 }
 
