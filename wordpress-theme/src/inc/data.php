@@ -435,12 +435,25 @@ function skrine_alert_parts( $p, $refs, $with_body = true ) {
 	return array( $item, $entry, $archived );
 }
 
+/* 2.42.2: every published alert, the most recently edited first (so, of two with the same title, the copy
+   someone last worked on is the one shown) */
+function skrine_alerts_latest_first() {
+	return get_posts( array(
+		'post_type'        => 'skrine_alert',
+		'post_status'      => 'publish',
+		'numberposts'      => -1,
+		'suppress_filters' => true,
+		'orderby'          => array( 'modified' => 'DESC', 'ID' => 'DESC' ),
+	) );
+}
+
 /* ---------- the data sets ---------- */
 function skrine_build_set( $set ) {
 	switch ( $set ) {
 		case 'alerts':
 			$list = array();
 			$full = array();
+			$seen = array();
 			$refs = skrine_area_refs();
 			// (the loop below, before each alert's parts moved to skrine_alert_parts(), shared with the archived alerts)
 			// foreach ( skrine_query( 'skrine_alert' ) as $p ) {
@@ -502,18 +515,28 @@ function skrine_build_set( $set ) {
 			// );
 			// }
 			// }
-			foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+			// foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+			// 2.42.2: two published alerts with the same title share one address; the most recently edited one wins
+			// (before, the older copy overwrote the newer one, so edits didn't show, and the title was listed twice)
+			foreach ( skrine_alerts_latest_first() as $p ) {
 				list( $item, $entry, $archived ) = skrine_alert_parts( $p, $refs );
 				// ticked "Archive": kept in the Archive (inc/archive.php), not on the Alerts page or elsewhere; its page still
 				// opens, with its text served by year (/skrine-data/alert-archive-text.js), not with every page's alerts
 				if ( $archived ) {
 					continue;
 				}
+				$key = skrine_slugify( $p->post_title );
+				if ( isset( $seen[ $key ] ) ) {
+					continue;
+				}
+				$seen[ $key ] = 1;
 				$list[] = $item;
 				if ( $entry ) {
 					$full[ $entry['slug'] ] = $entry;
 				}
 			}
+			// back in date order for the list
+			usort( $list, function ( $a, $b ) { return strcmp( $b['date'], $a['date'] ); } );
 			// return array( 'SKRINE_ALERTS' => $list, 'SKRINE_ALERTS_FULL' => (object) $full );
 			// the Alerts filter's settings per topic (Alerts → Topics)
 			$topics = array();
@@ -534,14 +557,23 @@ function skrine_build_set( $set ) {
 			// their list details, for their pages, the Archive and the site search; the text is served by year
 			$list = array();
 			$refs = skrine_area_refs();
-			foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+			$seen = array();
+			// foreach ( skrine_query( 'skrine_alert' ) as $p ) {
+			foreach ( skrine_alerts_latest_first() as $p ) {
 				if ( ! skrine_meta( $p->ID, 'archived' ) || trim( $p->post_content ) === '' ) {
 					continue;
 				}
+				// 2.42.2: same title twice → only the most recently edited copy
+				$key = skrine_slugify( $p->post_title );
+				if ( isset( $seen[ $key ] ) ) {
+					continue;
+				}
+				$seen[ $key ] = 1;
 				list( $item ) = skrine_alert_parts( $p, $refs, false );
 				unset( $item['image'], $item['focus'], $item['areas'] );
 				$list[] = array( 'slug' => skrine_slugify( $p->post_title ) ) + $item;
 			}
+			usort( $list, function ( $a, $b ) { return strcmp( $b['date'], $a['date'] ); } );
 			return array( 'SKRINE_ALERTS_ARCHIVE' => $list );
 
 		case 'publications':

@@ -301,6 +301,7 @@ add_action( 'init', function () {
 		$text = array();
 		$refs = skrine_area_refs();
 		$args = array( 'post_type' => 'skrine_alert', 'post_status' => 'publish', 'numberposts' => -1, 'suppress_filters' => true,
+			'orderby' => 'modified', 'order' => 'ASC', // 2.42.2: same title twice → the last-edited copy is written last, so it wins
 			'meta_key' => '_sk_archived', 'meta_value' => '1', 'date_query' => array( array( 'year' => $year ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		foreach ( get_posts( $args ) as $p ) {
 			list( , $entry ) = skrine_alert_parts( $p, $refs );
