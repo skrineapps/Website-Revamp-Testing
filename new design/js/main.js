@@ -455,17 +455,133 @@
     });
 
     // swipe / drag
-    var startX = null;
-    stage.addEventListener("pointerdown", function (e) { startX = e.clientX; });
-    window.addEventListener("pointerup", function (e) {
-      if (startX === null) return;
-      var dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 50) { go(index + (dx < 0 ? 1 : -1)); restart(); }
-    });
+    // (Dec 2026) handled for every carousel by the shared swipe code at the end of this file
+    // (on iPhones the pointer events below were cut off by the page's own scrolling)
+    // var startX = null;
+    // stage.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+    // window.addEventListener("pointerup", function (e) {
+    //   if (startX === null) return;
+    //   var dx = e.clientX - startX;
+    //   startX = null;
+    //   if (Math.abs(dx) > 50) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+    // });
 
     window.addEventListener("resize", render);
     render();
     restart();
+  }
+})();
+
+/* ---------- (Dec 2026) swipe with a finger, or drag with the mouse, on every carousel ----------
+   One listener for the whole page, so carousels drawn later by page scripts are included.
+   - Slide carousels (In the Spotlight, Cases & Transactions, quote bands, the Rankings roll):
+     a sideways swipe or drag presses that carousel's own previous / next control.
+   - Card rows that scroll (Selected matters, Insights on practice, sector and profile pages):
+     fingers already scroll them; the mouse can now drag them too, and they settle on a card.
+   Uses touch events for fingers (reliable on iPhones) and pointer events for the mouse only. */
+(function () {
+  var RULES = [
+    { box: ".carousel", prev: ".carousel-arrow.prev", next: ".carousel-arrow.next" },
+    { box: ".dx", prev: ".dx-prev", next: ".dx-next", ownTouch: ".dx-media" },   // the photo already swipes (deals-showcase.js)
+    { box: ".pa-qband", prev: ".pa-qband-btn[aria-label^='Previous']", next: ".pa-qband-btn[aria-label^='Next']" },
+    { box: ".cv2-rr", tabs: ".cv2-rr-index [role='tab']" }
+  ];
+  var TRACKS = ".cv2-car-track, .pf-car-track";
+
+  function ruleFor(t) {
+    for (var i = 0; i < RULES.length; i++) {
+      var b = t.closest && t.closest(RULES[i].box);
+      if (b) return { r: RULES[i], box: b };
+    }
+    return null;
+  }
+  function step(hit, d) {
+    var r = hit.r, box = hit.box;
+    if (r.tabs) {
+      var tabs = box.querySelectorAll(r.tabs);
+      if (tabs.length < 2) return;
+      var at = 0;
+      tabs.forEach(function (t, i) { if (t.getAttribute("aria-selected") === "true") at = i; });
+      tabs[(at + d + tabs.length) % tabs.length].click();
+      return;
+    }
+    var b = box.querySelector(d > 0 ? r.next : r.prev);
+    if (b && !b.disabled) b.click();
+  }
+  function isSwipe(dx, dy) { return Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2; }
+
+  // a drag shouldn't also count as a click on the card or link under it
+  var eatClick = false;
+  document.addEventListener("click", function (e) {
+    if (eatClick) { eatClick = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // stop the browser dragging the photo itself
+  document.addEventListener("dragstart", function (e) {
+    if (e.target.closest && (ruleFor(e.target) || e.target.closest(TRACKS))) e.preventDefault();
+  });
+
+  /* fingers: slide carousels (scrolling rows already follow the finger) */
+  var tHit = null, tx = 0, ty = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { tHit = null; return; }
+    tHit = ruleFor(e.target);
+    if (tHit && tHit.r.ownTouch && e.target.closest(tHit.r.ownTouch)) tHit = null;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!tHit) return;
+    var hit = tHit; tHit = null;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (isSwipe(dx, dy)) step(hit, dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener("touchcancel", function () { tHit = null; }, { passive: true });
+
+  /* mouse: drag */
+  var m = null;
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    var track = e.target.closest && e.target.closest(TRACKS);
+    if (track && track.scrollWidth > track.clientWidth + 2) {
+      m = { track: track, x: e.clientX, y: e.clientY, left: track.scrollLeft, moved: false };
+      return;
+    }
+    var hit = ruleFor(e.target);
+    if (hit) m = { hit: hit, x: e.clientX, y: e.clientY, moved: false };
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!m || e.pointerType !== "mouse") return;
+    var dx = e.clientX - m.x;
+    if (!m.moved && Math.abs(dx) > 6) {
+      m.moved = true;
+      document.documentElement.classList.add("is-swiping");
+      if (m.track) { m.track.style.scrollSnapType = "none"; m.track.style.scrollBehavior = "auto"; }
+    }
+    if (m.moved && m.track) m.track.scrollLeft = m.left - dx;
+  });
+  document.addEventListener("pointerup", function (e) {
+    if (!m || e.pointerType !== "mouse") return;
+    var g = m; m = null;
+    document.documentElement.classList.remove("is-swiping");
+    var dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.moved) return;
+    eatClick = true;
+    setTimeout(function () { eatClick = false; }, 0);
+    if (g.track) { settle(g.track, dx); return; }
+    if (isSwipe(dx, dy)) step(g.hit, dx < 0 ? 1 : -1);
+  });
+
+  // after a mouse drag, glide to the nearest card in the direction dragged
+  function settle(track, dx) {
+    var cs = getComputedStyle(track);
+    var base = track.getBoundingClientRect().left + parseFloat(cs.paddingLeft || 0);
+    var offs = Array.prototype.map.call(track.children, function (k) { return k.getBoundingClientRect().left - base; });
+    var pick = 0, best = Infinity;
+    offs.forEach(function (o) {
+      var ok = Math.abs(dx) < 40 ? true : dx < 0 ? o > -8 : o < 8;   // dragged left → a card on the right, and back
+      if (ok && Math.abs(o) < best) { best = Math.abs(o); pick = o; }
+    });
+    track.style.scrollBehavior = "";
+    track.scrollTo({ left: track.scrollLeft + pick, behavior: "smooth" });
+    setTimeout(function () { track.style.scrollSnapType = ""; }, 450);
   }
 })();

@@ -194,7 +194,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.41.21' ); // profiles: "Panel memberships" is its own switch and list on each person in wp-admin
 // define( 'SKRINE_VERSION', '2.41.19' ); // practice / disputes pages list Legal Updates only by their tags; Dispute Resolution sub-pages show theirs
 // define( 'SKRINE_VERSION', '2.41.22' ); // profiles: the Credentials section titled just "Credentials"
-define( 'SKRINE_VERSION', '2.41.23' ); // China Desk: the Chinese language button reads 中文
+// define( 'SKRINE_VERSION', '2.41.23' ); // China Desk: the Chinese language button reads 中文
+define( 'SKRINE_VERSION', '2.41.24' ); // swipe/drag on carousels, bigger polaroids on phones, People tagline
 // define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
 // define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag
 // define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)

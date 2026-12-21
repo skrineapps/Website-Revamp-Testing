@@ -105,6 +105,18 @@ add_action( 'admin_init', function () {
 			}
 			$done['alerts-rail-once'] = 1;
 		}
+		if ( empty( $done['people-tagline-once'] ) ) {
+			// 2.41.24: the People page's small line above the title lists Senior Associates too (people.html)
+			$pp = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'people' ) : null;
+			if ( $pp ) {
+				// any order it was saved in ("… Associates · Senior Associates" was typed in on staging)
+				$new = preg_replace( '#<p class="eyebrow">\s*Partners\b[^<]*Associates[^<]*</p>#u', '<p class="eyebrow">Partners · Consultants · Senior Associates · Associates</p>', $pp->post_content, 1 );
+				if ( null !== $new && $new !== $pp->post_content ) {
+					wp_update_post( array( 'ID' => $pp->ID, 'post_content' => wp_slash( $new ) ) );
+				}
+			}
+			$done['people-tagline-once'] = 1;
+		}
 		if ( empty( $done['legal-updates-title-once'] ) ) {
 			// 2.40.7: the Alerts page is called "Legal Updates" (heading and page title; its address stays the same)
 			$al = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'alerts' ) : null;

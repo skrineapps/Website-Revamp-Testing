@@ -321,3 +321,14 @@
 .kit-moments li > a::after { content: "\f061"; font: 900 12px "Font Awesome 6 Free"; color: var(--grey-500); transition: transform 0.3s var(--ease), color 0.2s; }
 .kit-moments li > a:hover { color: var(--red); }
 .kit-moments li > a:hover::after { color: var(--red); transform: translateX(4px); }
+
+/* (Dec 2026) phones: the three prints were too small (a third of the screen each, captions cut off).
+   Now two side by side and the third centred under them, at about half the screen each,
+   with captions that can wrap to a second line. */
+@media (max-width: 640px) {
+  .kit-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; margin-top: 34px; padding: 0 4px; }
+  .kit-stack .kit-polaroid { padding: 8px 8px 12px; }
+  .kit-stack .kit-polaroid:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); margin-top: 0; }
+  .kit-stack .kit-polaroid:nth-child(n + 4) { display: none; }
+  .kit-stack .kit-polaroid figcaption { position: static; margin-top: 9px; padding: 0 2px; font-size: 13.5px; line-height: 1.3; white-space: normal; overflow: visible; text-overflow: clip; text-align: center; }
+}

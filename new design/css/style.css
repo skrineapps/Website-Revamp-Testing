@@ -1700,3 +1700,10 @@ html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
 /* (WordPress, 2.33.3) Complianz banner: hide the "Cookie Policy" link at the bottom; "Manage services"
    already opens the same page. Only the plain document link is hidden (the manage links keep showing). */
 .cmplz-cookiebanner .cmplz-link.cookie-statement:not(.cmplz-manage-third-parties):not(.cmplz-manage-options):not(.cmplz-manage-vendors) { display: none !important; }
+
+/* (Dec 2026) carousels can be dragged with the mouse (js/main.js, end): a grab hand on hover */
+@media (hover: hover) and (pointer: fine) {
+  .carousel-stage, .dx-card, .dx-media, .pa-qband-stage, .cv2-rr-stage, .cv2-car-track, .pf-car-track { cursor: grab; }
+  html.is-swiping, html.is-swiping * { cursor: grabbing !important; user-select: none !important; }
+}
+.carousel-stage img, .dx img, .cv2-car-track img, .pf-car-track img { -webkit-user-drag: none; }
