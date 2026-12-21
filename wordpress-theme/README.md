@@ -1297,3 +1297,8 @@ boxes fall back to the site admin's address. The form handlers refuse too while 
 inc/subscribers.php), so a page still cached from before is covered. The pages get `SKRINE_FORMS.paused` (inc/mail-settings.php);
 js/forms.js (`pausedTo`, `pausedNote`, `typed`) and js/job.js show the message. Untick it once the test email arrives, then
 purge the cache (the pages carry the setting). The mock-up is unchanged (no `SKRINE_FORMS`: forms show their done state).
+
+## Subscribe and Unsubscribe: title lined up (2.42.1)
+The narrow centred reading column for the Disclaimer and PDPA Notice (2.35.1) also caught the Subscribe and Unsubscribe
+pages, whose intro and form use the full page width, so their title sat indented. On those two pages the title is now the
+same width as the columns, lined up with the intro text (css/legal.css, `.legal-page:has(.sub-layout) .page-head`).

@@ -80,3 +80,8 @@
   .legal-page .legal-body p, .legal-page .legal-body li { text-align: left; }
 }
 .legal-page .legal-body #cmplz-document { max-width: none; }
+/* 2.42.1: Subscribe and Unsubscribe (two columns: intro and form) keep the title at the columns' own width, lined up with
+   the intro on the left; the narrow centred reading column above is for the text pages (Disclaimer, PDPA Notice) */
+/* .legal-page:has(.sub-layout) .page-head { max-width: none; margin-left: 0; margin-right: 0; } */
+/* (the same width and centring as the two columns: .page-main > * in css/style.css) */
+.legal-page:has(.sub-layout) .page-head { max-width: var(--page-max); }
