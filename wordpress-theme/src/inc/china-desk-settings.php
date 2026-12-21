@@ -556,3 +556,44 @@ add_action( 'admin_notices', function () {
 		. '<a class="button button-primary" href="' . esc_url( skrine_china_customize_link() ) . '">Edit the China Desk</a>. '
 		. 'Its Insights also list every Alert with a Chinese title automatically.</p></div>';
 } );
+
+/* ---------- 2.41.25: the photo behind the title, China Desk and India Desk ----------
+   Appearance → Customize → China Desk / India Desk → Introduction → "Background photo".
+   Empty: the design's own photo (Shanghai / Mumbai). */
+function skrine_desk_hero_slugs() {
+	return array(
+		'china-desk' => array( 'skrine_china_hero_image', 'skrine_china_intro', 'Shanghai skyline' ),
+		'india-desk' => array( 'skrine_india_hero_image', 'skrine_india_intro', 'Mumbai sea link' ),
+	);
+}
+
+add_action( 'customize_register', function ( $wp ) {
+	foreach ( skrine_desk_hero_slugs() as $slug => $h ) {
+		list( $id, $section, $now ) = $h;
+		if ( ! $wp->get_section( $section ) ) {
+			continue;
+		}
+		$wp->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp->add_control( new WP_Customize_Image_Control( $wp, $id, array(
+			'label'       => 'Background photo',
+			'description' => 'The wide photo behind the title at the top of the page. A landscape photo works best (at least 2000 px wide); the title sits on its left. Remove it to go back to the design\'s photo (' . $now . ').',
+			'section'     => $section,
+			'priority'    => 1,
+		) ) );
+	}
+}, 30 );
+
+add_filter( 'skrine_page_html', function ( $html, $post, $slug ) {
+	$all = skrine_desk_hero_slugs();
+	if ( ! isset( $all[ $slug ] ) ) {
+		return $html;
+	}
+	$url = trim( (string) skrine_get_mod( $all[ $slug ][0], '' ) );
+	if ( '' === $url ) {
+		return $html;
+	}
+	// the first <img class="dk-hero-img" …> gets the chosen photo (commented-out copies in the page are left alone)
+	return preg_replace_callback( '#(<img\b[^>]*\bclass="dk-hero-img"[^>]*\bsrc=")[^"]*(")#i', function ( $m ) use ( $url ) {
+		return $m[1] . esc_url( $url ) . $m[2];
+	}, $html, 1 );
+}, 20, 3 );
