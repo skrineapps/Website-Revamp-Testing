@@ -105,6 +105,17 @@ add_action( 'admin_init', function () {
 			}
 			$done['alerts-rail-once'] = 1;
 		}
+		if ( empty( $done['www-address-once'] ) && function_exists( 'skrine_fix_saved_addresses' ) ) {
+			// 2.41.26: addresses saved during the move from the staging address to the real domain point to
+			// https://www.skrine.com (some were saved as "skrine.com%20/…", with a stray space, and their photos broke)
+			skrine_fix_saved_addresses();
+			$done['www-address-once'] = 1;
+		}
+		if ( empty( $done['www-address-2'] ) && function_exists( 'skrine_fix_saved_addresses' ) ) {
+			// 2.41.27: again, now also catching a real space after the domain (the first pass only knew "%20")
+			skrine_fix_saved_addresses();
+			$done['www-address-2'] = 1;
+		}
 		if ( empty( $done['people-tagline-once'] ) ) {
 			// 2.41.24: the People page's small line above the title lists Senior Associates too (people.html)
 			$pp = function_exists( 'skrine_page_post' ) ? skrine_page_post( 'people' ) : null;
@@ -682,3 +693,100 @@ add_filter( 'template_include', function ( $template ) {
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 } );
+
+/**
+ * 2.41.26: one-time repair of addresses saved while the site moved from the staging address to skrine.com.
+ * The search-replace in wp-admin left some as "https://skrine.com%20/wp-content/…" (a space after the domain),
+ * so those photos would not load; the rest are moved from https://skrine.com to https://www.skrine.com (the
+ * office network cannot open the bare domain). Saved settings stay readable: lists and settings stored as
+ * PHP data are opened, changed and stored again, never edited as raw text.
+ */
+function skrine_fix_saved_addresses() {
+	global $wpdb;
+	// in this order: the broken "%20" ones first, so none ends up as "www.www."
+	$from = array( 'www.skrine.com%20', 'skrine.com%20', 'https://skrine.com', 'https:\/\/skrine.com', 'http://skrine.com', 'http:\/\/skrine.com' );
+	$to   = array( 'www.skrine.com', 'www.skrine.com', 'https://www.skrine.com', 'https:\/\/www.skrine.com', 'https://www.skrine.com', 'https:\/\/www.skrine.com' );
+
+	$swap = function ( $value ) use ( &$swap, $from, $to ) {
+		if ( is_string( $value ) ) {
+			// 2.41.27: also a real space (or a non-breaking one) after the domain, as saved in the Customizer's
+			// lists (Careers polaroids, China Desk insights): "skrine.com /wp-content" or "skrine.com \/wp-content"
+			$value = skrine_unspace_domain( $value );
+			return str_replace( $from, $to, $value );
+		}
+		if ( is_array( $value ) ) {
+			foreach ( $value as $k => $v ) {
+				$value[ $k ] = $swap( $v );
+			}
+			return $value;
+		}
+		if ( is_object( $value ) && ! ( $value instanceof __PHP_Incomplete_Class ) ) {
+			foreach ( get_object_vars( $value ) as $k => $v ) {
+				$value->$k = $swap( $v );
+			}
+		}
+		return $value;
+	};
+	// a stored value: PHP data is opened and stored again, plain text is changed as it is
+	$fix = function ( $raw ) use ( $swap ) {
+		if ( is_serialized( $raw ) ) {
+			$data = @unserialize( $raw ); // phpcs:ignore
+			if ( false === $data && 'b:0;' !== $raw ) {
+				return $raw; // unreadable: left alone
+			}
+			return serialize( $swap( $data ) ); // phpcs:ignore
+		}
+		return $swap( $raw );
+	};
+	$like = '%' . $wpdb->esc_like( 'skrine.com' ) . '%';
+
+	// pages, posts and every content type: wording and summary
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content, post_excerpt FROM {$wpdb->posts} WHERE post_content LIKE %s OR post_excerpt LIKE %s", $like, $like ) );
+	foreach ( $rows as $r ) {
+		$c = $swap( $r->post_content );
+		$e = $swap( $r->post_excerpt );
+		if ( $c !== $r->post_content || $e !== $r->post_excerpt ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $c, 'post_excerpt' => $e ), array( 'ID' => $r->ID ) );
+			clean_post_cache( (int) $r->ID );
+		}
+	}
+	// extra fields of posts (menu links, photos, lists), terms and users
+	foreach ( array( array( $wpdb->postmeta, 'meta_id' ), array( $wpdb->termmeta, 'meta_id' ), array( $wpdb->usermeta, 'umeta_id' ) ) as $t ) {
+		list( $table, $key ) = $t;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT {$key} AS id, meta_value FROM {$table} WHERE meta_value LIKE %s", $like ) );
+		foreach ( $rows as $r ) {
+			$v = $fix( $r->meta_value );
+			if ( $v !== $r->meta_value ) {
+				$wpdb->update( $table, array( 'meta_value' => $v ), array( $key => $r->id ) );
+			}
+		}
+	}
+	// settings (Customizer photos, plugin settings); the site's own address is left to wp-config.php
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_value LIKE %s AND option_name NOT IN ('home','siteurl') AND option_name NOT LIKE %s", $like, $wpdb->esc_like( '_transient' ) . '%' ) );
+	foreach ( $rows as $r ) {
+		$v = $fix( $r->option_value );
+		if ( $v !== $r->option_value ) {
+			$wpdb->update( $wpdb->options, array( 'option_value' => $v ), array( 'option_name' => $r->option_name ) );
+		}
+	}
+	wp_cache_flush();
+	// the saved copies of pages in LiteSpeed Cache, if it is there
+	do_action( 'litespeed_purge_all' );
+}
+
+/**
+ * 2.41.27: "skrine.com" followed by a space before the path ("https://skrine.com /wp-content/…", a non-breaking
+ * space, "%20" or the escaped forms saved inside lists) loses the space. Used by the one-time repair above and,
+ * as a safety net, on every address the theme prints (see the clean_url filter below).
+ */
+function skrine_unspace_domain( $s ) {
+	if ( ! is_string( $s ) || false === stripos( $s, 'skrine.com' ) ) {
+		return $s;
+	}
+	$out = preg_replace( '#(skrine\.com)(?:[ \t]|\xC2\xA0|&nbsp;|&\#160;|%20|%C2%A0|\\\\u00a0|\\\\u0020)+(?=\\\\?/)#i', '$1', $s );
+	return null === $out ? $s : $out;
+}
+// every address passed through esc_url() (photos, links and lists the theme prints)
+add_filter( 'clean_url', function ( $url ) {
+	return skrine_unspace_domain( $url );
+}, 1 );
