@@ -83,7 +83,9 @@
     //   '<button type="button" data-set-lang="tc" lang="zh-Hant">繁體</button>' +
     //   '<button type="button" data-set-lang="en" lang="en">English</button>';
     // (2.40.16) no 繁體 (Traditional Chinese): 简体 and English only
-    langBox.innerHTML = '<button type="button" data-set-lang="sc" lang="zh-Hans">简体</button>' +
+    // langBox.innerHTML = '<button type="button" data-set-lang="sc" lang="zh-Hans">简体</button>' +
+    // (Dec 2026) the Chinese button reads 中文
+    langBox.innerHTML = '<button type="button" data-set-lang="sc" lang="zh-Hans">中文</button>' +
       '<button type="button" data-set-lang="en" lang="en">English</button>';
     langBox.setAttribute("aria-label", "Language / 语言");
     langBox.classList.add("dk-lang--top");
