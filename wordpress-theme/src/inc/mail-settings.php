@@ -157,6 +157,45 @@ function skrine_mail_status() {
 	return array( 'warn', 'Not connected: the web server\'s own mail is used, which many mail systems treat as spam. Connect the firm\'s mail server below.' );
 }
 
+/* ---------- 2.42.0: "Email isn't set up yet": the forms ask visitors to email instead ----------
+   The tick box below. While on, the form handlers (inc/forms.php, inc/jobs.php, inc/subscribers.php) save and
+   send nothing, and the pages get SKRINE_FORMS.paused (the address per form) so js/forms.js and js/job.js
+   can say where to email on Submit. */
+function skrine_forms_paused() {
+	return '1' === get_option( 'skrine_forms_paused', '' );
+}
+// the address a visitor is asked to email for a form: the first of that form's recipients
+function skrine_paused_email( $form, $job_id = 0 ) {
+	if ( 'skrine_apply' === $form ) {
+		$to = function_exists( 'skrine_apply_recipients' ) ? skrine_apply_recipients( $job_id ) : array();
+	} else {
+		$key = 'skrine_unsubscribe' === $form ? 'skrine_subscribe' : $form;
+		$to  = function_exists( 'skrine_form_recipients' ) ? skrine_form_recipients( $key ) : array();
+	}
+	return $to ? (string) $to[0] : (string) get_option( 'admin_email' );
+}
+// the message the form handlers answer with while paused (for a page still showing an older copy)
+function skrine_paused_message( $form, $job_id = 0 ) {
+	$to = skrine_paused_email( $form, $job_id );
+	$lead = array(
+		'skrine_apply'       => 'Online applications are temporarily unavailable. Please email your application, with your CV attached, to ',
+		'skrine_subscribe'   => 'Online sign-up is temporarily unavailable. To subscribe to our legal updates, please email ',
+		'skrine_unsubscribe' => 'Unsubscribing by typing your address is temporarily unavailable. To unsubscribe, please email ',
+	);
+	return ( isset( $lead[ $form ] ) ? $lead[ $form ] : 'Our online form is temporarily unavailable. Please email us at ' ) . $to . '.';
+}
+// the pages: SKRINE_FORMS.paused, merged with the other form settings (after inc/forms.php's, priority 5)
+add_action( 'wp_head', function () {
+	if ( is_admin() || ! skrine_forms_paused() ) {
+		return;
+	}
+	$paused = array();
+	foreach ( array( 'skrine_enquiry', 'skrine_subscribe', 'skrine_unsubscribe', 'skrine_apply' ) as $f ) {
+		$paused[ $f ] = skrine_paused_email( $f );
+	}
+	echo '<script>window.SKRINE_FORMS = Object.assign(window.SKRINE_FORMS || {}, ' . wp_json_encode( array( 'paused' => $paused ) ) . ");</script>\n";
+}, 6 );
+
 /* ---------- Skrine → Email & forms ---------- */
 add_action( 'admin_menu', function () {
 	add_submenu_page( 'skrine', 'Email & forms', 'Email & forms', 'manage_options', 'skrine-email', 'skrine_email_page' );
@@ -180,6 +219,14 @@ add_action( 'admin_init', function () {
 	) );
 	register_setting( 'skrine_email', 'skrine_enquiry_to', array( 'type' => 'string', 'default' => '', 'sanitize_callback' => $list ) );
 	register_setting( 'skrine_email', 'skrine_subscribe_to', array( 'type' => 'string', 'default' => '', 'sanitize_callback' => $list ) );
+	// 2.42.0: "Email isn't set up yet": the forms ask visitors to email instead (skrine_forms_paused())
+	register_setting( 'skrine_email', 'skrine_forms_paused', array(
+		'type'              => 'string',
+		'default'           => '',
+		'sanitize_callback' => function ( $v ) {
+			return empty( $v ) ? '' : '1';
+		},
+	) );
 	register_setting( 'skrine_email', 'skrine_smtp', array(
 		'type'              => 'array',
 		'default'           => skrine_smtp_defaults(),
@@ -242,6 +289,22 @@ function skrine_email_page() {
 			<h2>Where form emails go</h2>
 			<p>Each submission is also kept in wp-admin, so nothing is lost if an email doesn't arrive. Several addresses: separate them with commas.</p>
 			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row">Email isn't set up yet</th>
+					<td>
+						<label><input type="checkbox" name="skrine_forms_paused" value="1" <?php checked( '1', get_option( 'skrine_forms_paused', '' ) ); ?>>
+							Ask visitors to email us instead of sending the forms</label>
+						<p class="description">While ticked, the Contact form, job applications, the Subscribe form and the Unsubscribe page send nothing and save nothing.
+							When a visitor presses Submit, the form says the online form is temporarily unavailable and shows the address to email,
+							already filled in with what they typed: Contact enquiries and New subscribers use the addresses below
+							(the first one, if several), job applications use the role's own address (or Job applications below).
+							The unsubscribe link inside an email still works. Untick this once the test email below arrives, then purge the cache.</p>
+						<?php if ( '1' === get_option( 'skrine_forms_paused', '' ) ) : ?>
+							<p style="color:#b32d2e"><strong>On:</strong> the website's forms are asking visitors to email
+								<?php echo esc_html( implode( ', ', array_unique( array_filter( array( skrine_paused_email( 'skrine_enquiry' ), skrine_paused_email( 'skrine_subscribe' ), skrine_paused_email( 'skrine_apply' ) ) ) ) ) ); ?>.</p>
+						<?php endif; ?>
+					</td>
+				</tr>
 				<tr>
 					<th scope="row"><label for="skrine_apply_to">Job applications</label></th>
 					<td>

@@ -170,6 +170,10 @@ function skrine_apply_handler() {
 			skrine_apply_fail( 'Please apply for this role by email to ' . $item['applyEmail'] . '.' );
 		}
 	}
+	// 2.42.0: email not set up yet (Skrine → Email & forms): nothing is saved or sent, the candidate is told where to email
+	if ( function_exists( 'skrine_forms_paused' ) && skrine_forms_paused() ) {
+		skrine_apply_fail( skrine_paused_message( 'skrine_apply', $job_id ), 503 );
+	}
 
 	// the CV
 	if ( empty( $_FILES['cv'] ) || ! isset( $_FILES['cv']['error'] ) || $_FILES['cv']['error'] !== UPLOAD_ERR_OK ) { // phpcs:ignore WordPress.Security.NonceVerification

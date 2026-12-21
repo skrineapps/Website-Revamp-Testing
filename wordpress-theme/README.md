@@ -1285,3 +1285,15 @@ picking the lines out of Credentials (js/profile-helpers.js `splitPanels`, the s
 ## Profiles: "Credentials" title (2.41.22)
 The Credentials section is titled just "Credentials" (large), with no small label above it: the groups differ from
 person to person (not everyone has Directorships or Professional Affiliations), so the title names none of them.
+
+## Forms: "Email isn't set up yet" (2.42.0)
+Skrine → Email & forms → **Email isn't set up yet** (tick box at the top of "Where form emails go"). While ticked, the
+Contact form, job applications, the Subscribe form and the Unsubscribe page (typing an address) send nothing and save
+nothing: when a visitor presses Submit, the form says the online form is temporarily unavailable and gives the address to
+email, as a link that opens their email app with what they typed already filled in. Contact → the first "Contact Us
+enquiries" address; Subscribe and Unsubscribe → the first "New subscribers" address; a job → the role's own address, else
+"Job applications" (with a reminder to attach the CV). The unsubscribe link inside an email still works at once. Empty
+boxes fall back to the site admin's address. The form handlers refuse too while it is on (inc/forms.php, inc/jobs.php,
+inc/subscribers.php), so a page still cached from before is covered. The pages get `SKRINE_FORMS.paused` (inc/mail-settings.php);
+js/forms.js (`pausedTo`, `pausedNote`, `typed`) and js/job.js show the message. Untick it once the test email arrives, then
+purge the cache (the pages carry the setting). The mock-up is unchanged (no `SKRINE_FORMS`: forms show their done state).

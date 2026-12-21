@@ -20,6 +20,14 @@
   window.SkrineForms.wire(form, {
     action: "skrine_enquiry",
     errorEl: err,
+    // 2.42.0: while the website's email isn't set up (js/forms.js), Submit asks for an email instead
+    paused: {
+      lead: "Our online form is temporarily unavailable. Please email your enquiry to",
+      subject: function (f) {
+        var s = f.elements.subject ? String(f.elements.subject.value || "").trim() : "";
+        return s ? "Website enquiry: " + s : "Website enquiry";
+      }
+    },
     onDone: function () {
       // done.textContent = (form.getAttribute("data-done") || "").trim() || DONE;
       // (a WordPress shortcode left unfilled, e.g. "[skrine_contact_done]", is never shown: DONE instead)

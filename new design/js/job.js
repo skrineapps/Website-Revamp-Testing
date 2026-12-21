@@ -253,6 +253,17 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!CFG || !CFG.apply) { showDone(); return; }
+    // 2.42.0: while the website's email isn't set up (Skrine → Email & forms), nothing is sent: the candidate
+    // is asked to email this role's address (J.applyEmail, as for roles applied for by email) with the CV
+    var SF = window.SkrineForms;
+    if (SF && SF.pausedTo && SF.pausedTo("skrine_apply")) {
+      var who = form.elements.name ? String(form.elements.name.value || "").trim() : "";
+      SF.pausedNote(sendErr, J.applyEmail || SF.pausedTo("skrine_apply"),
+        "Online applications are temporarily unavailable. Please email your application, with your CV attached, to",
+        "Job application: " + J.title + (who ? " — " + who : ""),
+        "Role: " + J.title + "\n" + SF.typed(form).join("\n") + "\n\n(Please attach your CV to this email.)");
+      return;
+    }
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.innerHTML;
     var data = new FormData(form);

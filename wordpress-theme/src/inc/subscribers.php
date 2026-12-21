@@ -602,6 +602,11 @@ function skrine_unsubscribe_handler() {
 		skrine_unsubscribe( $id, 'unsubscribe page' );
 		wp_send_json_success( array( 'done' => 'unsubscribed' ) );
 	}
+	// 2.42.0: email not set up yet (Skrine → Email & forms): no confirmation link can be emailed, so the visitor is
+	// told where to email instead (the link from an email, above, still unsubscribes at once)
+	if ( function_exists( 'skrine_forms_paused' ) && skrine_forms_paused() ) {
+		wp_send_json_error( array( 'message' => skrine_paused_message( 'skrine_unsubscribe' ) ), 503 );
+	}
 	$email = isset( $_POST['email'] ) ? strtolower( sanitize_email( wp_unslash( $_POST['email'] ) ) ) : '';
 	if ( ! is_email( $email ) ) {
 		wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 );

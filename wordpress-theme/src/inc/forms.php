@@ -135,6 +135,10 @@ function skrine_form_handler() {
 		skrine_form_fail( 'Unknown form.' );
 	}
 	$spec = $specs[ $form ];
+	// 2.42.0: email not set up yet (Skrine → Email & forms): nothing is saved or sent, the visitor is told where to email
+	if ( function_exists( 'skrine_forms_paused' ) && skrine_forms_paused() ) {
+		skrine_form_fail( skrine_paused_message( $form ), 503 );
+	}
 
 	// 1. spam checks
 	if ( ! check_ajax_referer( 'skrine_form', 'nonce', false ) ) {

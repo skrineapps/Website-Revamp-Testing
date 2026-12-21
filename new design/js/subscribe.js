@@ -13,6 +13,12 @@
   window.SkrineForms.wire(form, {
     action: "skrine_subscribe",
     errorEl: err,
+    // 2.42.0: while the website's email isn't set up (js/forms.js), Submit asks for an email instead
+    paused: {
+      lead: "Online sign-up is temporarily unavailable. To subscribe to our legal updates, please email",
+      subject: "Subscribe to Skrine's legal updates",
+      intro: "Please add me to Skrine's legal updates."
+    },
     onDone: function () {
       form.hidden = true;
       done.hidden = false;

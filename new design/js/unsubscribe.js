@@ -37,6 +37,14 @@
   window.SkrineForms.wire(form, {
     action: "skrine_unsubscribe",
     errorEl: document.getElementById("unsubError"),
+    // 2.42.0: while the website's email isn't set up (js/forms.js), typing an address can't email a
+    // confirmation link, so the visitor is asked to email instead; the link from an email still works at once
+    notPaused: function () { return !!(U && U.key); },
+    paused: {
+      lead: "Unsubscribing by typing your address is temporarily unavailable. To unsubscribe, please email",
+      subject: "Unsubscribe from Skrine's legal updates",
+      intro: "Please remove me from Skrine's legal updates."
+    },
     onDone: function (res) {
       show(res && res.done === "unsubscribed" ? done : sent);
     }

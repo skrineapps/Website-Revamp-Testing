@@ -87,6 +87,42 @@
     form.appendChild(t);
   }
 
+  /* ---------- 2.42.0: "email us instead" while the website's email isn't set up ----------
+     Skrine → Email & forms → "Email isn't set up yet" (inc/mail-settings.php) prints
+     SKRINE_FORMS.paused = { skrine_enquiry: "address", skrine_subscribe: …, skrine_unsubscribe: …, skrine_apply: … }.
+     Then Submit sends nothing: the form says to email that address, and the link opens the visitor's
+     email app with what they typed already in it (so nothing has to be typed twice). */
+  function pausedTo(action) {
+    var CFG = window.SKRINE_FORMS || {};
+    return CFG.ajax && CFG.paused && CFG.paused[action] ? String(CFG.paused[action]) : "";
+  }
+  // what the visitor typed, as lines for the email ("Name: …"); hidden, file and tick-box fields left out
+  function typed(form) {
+    var lines = [];
+    Array.prototype.forEach.call(form.elements, function (f) {
+      if (!f.name || f.name === "website" || f.name === "key" || /^(hidden|file|checkbox|radio|submit|button)$/.test(f.type)) return;
+      var v = String(f.value || "").trim();
+      if (!v) return;
+      var label = f.labels && f.labels[0] ? f.labels[0].textContent.replace(/\s*\*\s*$/, "").trim() : "";
+      lines.push((label || f.name.replace(/_/g, " ").replace(/^./, function (c) { return c.toUpperCase(); })) + ": " + v);
+    });
+    return lines;
+  }
+  // the message, with the address as a link that opens an email already filled in
+  function pausedNote(el, to, lead, subject, body) {
+    if (!el) return;
+    var href = "mailto:" + to + "?subject=" + encodeURIComponent(subject || "") +
+      "&body=" + encodeURIComponent(String(body || "").slice(0, 1500));
+    el.textContent = "";
+    el.appendChild(document.createTextNode(lead + " "));
+    var a = document.createElement("a");
+    a.href = href;
+    a.textContent = to;
+    el.appendChild(a);
+    el.appendChild(document.createTextNode("."));
+    el.hidden = false;
+  }
+
   function wire(form, opts) {
     if (!form) return;
     var CFG = window.SKRINE_FORMS || null;
@@ -104,6 +140,16 @@
       // the browser's own checks (required fields, email format) first
       if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
       if (!live) { opts.onDone && opts.onDone({ preview: true }); return; }
+      // 2.42.0: email not set up yet: nothing is sent, the visitor is asked to email instead
+      var to = pausedTo(opts.action);
+      if (to && !(opts.notPaused && opts.notPaused())) {
+        var p = opts.paused || {};
+        pausedNote(err, to,
+          p.lead || "Our online form is temporarily unavailable. Please email us at",
+          (typeof p.subject === "function" ? p.subject(form) : p.subject) || "Website enquiry",
+          (p.intro ? p.intro + "\n\n" : "") + typed(form).join("\n"));
+        return;
+      }
 
       var btn = form.querySelector('button[type="submit"]');
       var label = btn ? btn.innerHTML : "";
@@ -144,5 +190,7 @@
 
   // window.SkrineForms = { wire: wire };
   // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
-  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice };
+  // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice };
+  window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice,
+    pausedTo: pausedTo, pausedNote: pausedNote, typed: typed };
 })();
