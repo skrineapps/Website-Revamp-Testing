@@ -1302,3 +1302,11 @@ purge the cache (the pages carry the setting). The mock-up is unchanged (no `SKR
 The narrow centred reading column for the Disclaimer and PDPA Notice (2.35.1) also caught the Subscribe and Unsubscribe
 pages, whose intro and form use the full page width, so their title sat indented. On those two pages the title is now the
 same width as the columns, lined up with the intro text (css/legal.css, `.legal-page:has(.sub-layout) .page-head`).
+
+## Forms: "Email isn't set up yet" shows straight away (2.43.0)
+With the tick box on (Skrine → Email & forms), visitors used to find out only after filling in a form and
+pressing Submit. Now the Contact, Subscribe, Unsubscribe and job application forms show the notice at the top as
+soon as the page opens, with the address and an "Email us" button (opens an email already addressed), and the
+fields below are greyed out and can't be typed in (job pages: the steps too). The Unsubscribe link from an email
+still works as normal. Code: js/forms.js `pausedForm()`, js/job.js, css/style.css `.sk-paused`. The 2.42.0
+message on Submit stays as a fallback.

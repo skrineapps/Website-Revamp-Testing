@@ -249,6 +249,16 @@
       if (window.SkrineForms.notice) window.SkrineForms.notice(form);
     }
   }
+  // 2.43.0: while the website's email isn't set up, say so as soon as the page opens (not only at Submit):
+  // a notice at the top of the form with the role's address, the steps and form greyed out (js/forms.js)
+  if (CFG && CFG.apply && !J.closed && !byEmail && window.SkrineForms && window.SkrineForms.pausedForm &&
+      window.SkrineForms.pausedTo("skrine_apply")) {
+    window.SkrineForms.pausedForm(form, J.applyEmail || window.SkrineForms.pausedTo("skrine_apply"),
+      "Online applications are temporarily unavailable. Please email your application, with your CV attached, to",
+      "Job application: " + J.title,
+      "Role: " + J.title + "\n\n(Please attach your CV to this email.)",
+      [document.querySelector(".jb-steps")]);
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

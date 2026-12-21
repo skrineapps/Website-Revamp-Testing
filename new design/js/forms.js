@@ -123,6 +123,35 @@
     el.hidden = false;
   }
 
+  /* 2.43.0: say so as soon as the page opens, not only after Submit: a notice at the top of the form
+     (the address, and an "Email us" button that opens an email already addressed), and the form below
+     greyed out and not typeable, so nobody fills it in for nothing (css/style.css .sk-paused) */
+  function pausedForm(form, to, lead, subject, body, before) {
+    if (!form || !to || form.querySelector(".sk-paused")) return;
+    var href = "mailto:" + to + "?subject=" + encodeURIComponent(subject || "") +
+      (body ? "&body=" + encodeURIComponent(body) : "");
+    var box = document.createElement("div");
+    box.className = "sk-paused";
+    box.setAttribute("role", "status");
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(lead + " "));
+    var a = document.createElement("a");
+    a.href = href;
+    a.textContent = to;
+    p.appendChild(a);
+    p.appendChild(document.createTextNode("."));
+    var btn = document.createElement("a");
+    btn.className = "btn btn--solid sk-paused-btn";
+    btn.href = href;
+    btn.innerHTML = '<i class="fa-regular fa-envelope" aria-hidden="true"></i> Email us';
+    box.appendChild(p);
+    box.appendChild(btn);
+    form.insertBefore(box, form.firstChild);
+    form.classList.add("sk-paused-form");
+    Array.prototype.forEach.call(form.elements, function (f) { f.disabled = true; });
+    (before || []).forEach(function (el) { if (el) el.classList.add("sk-paused-dim"); });
+  }
+
   function wire(form, opts) {
     if (!form) return;
     var CFG = window.SKRINE_FORMS || null;
@@ -134,6 +163,15 @@
     if (live) recaptchaLoad(function () {});
     // (and Google's notice under the send button, instead of the badge)
     if (live) notice(form);
+    // 2.43.0: email not set up yet: the notice shows straight away and the form is greyed out
+    var pto = live ? pausedTo(opts.action) : "";
+    if (pto && !(opts.notPaused && opts.notPaused())) {
+      var pp = opts.paused || {};
+      pausedForm(form, pto,
+        pp.lead || "Our online form is temporarily unavailable. Please email us at",
+        (typeof pp.subject === "function" ? "" : pp.subject) || "Website enquiry",
+        pp.intro || "");
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -191,6 +229,8 @@
   // window.SkrineForms = { wire: wire };
   // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad };
   // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice };
+  // window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice,
+  //   pausedTo: pausedTo, pausedNote: pausedNote, typed: typed };
   window.SkrineForms = { wire: wire, token: token, recaptchaLoad: recaptchaLoad, notice: notice,
-    pausedTo: pausedTo, pausedNote: pausedNote, typed: typed };
+    pausedTo: pausedTo, pausedNote: pausedNote, typed: typed, pausedForm: pausedForm };
 })();

@@ -1707,3 +1707,12 @@ html.sk-rc-quiet .grecaptcha-badge { visibility: hidden; }
   html.is-swiping, html.is-swiping * { cursor: grabbing !important; user-select: none !important; }
 }
 .carousel-stage img, .dx img, .cv2-car-track img, .pf-car-track img { -webkit-user-drag: none; }
+
+/* 2.43.0: "Email isn't set up yet" (Skrine → Email & forms): the notice at the top of each form, shown as soon
+   as the page opens, and the form below it greyed out and not typeable (js/forms.js pausedForm) */
+.sk-paused { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 0 0 22px; padding: 16px 20px;
+  background: var(--red-soft); border-left: 3px solid var(--red); border-radius: 4px; }
+.sk-paused p { flex: 1 1 260px; margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.sk-paused p a { color: var(--red); font-weight: 700; word-break: break-word; }
+.sk-paused .sk-paused-btn { flex: 0 0 auto; }
+.sk-paused-form > :not(.sk-paused), .sk-paused-dim { opacity: .4; pointer-events: none; user-select: none; }

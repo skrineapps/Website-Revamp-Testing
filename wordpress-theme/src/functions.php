@@ -201,7 +201,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.41.27' ); // addresses with a space after skrine.com repaired (Careers polaroids, China Desk insights)
 // define( 'SKRINE_VERSION', '2.42.0' ); // Skrine → Email & forms: "Email isn't set up yet" tick box: the forms ask visitors to email instead
 // define( 'SKRINE_VERSION', '2.42.1' ); // Subscribe and Unsubscribe: the title lines up with the intro text again
-define( 'SKRINE_VERSION', '2.42.2' ); // Legal Updates: of two with the same title, the last-edited copy is shown, and listed once
+// define( 'SKRINE_VERSION', '2.42.2' ); // Legal Updates: of two with the same title, the last-edited copy is shown, and listed once
+define( 'SKRINE_VERSION', '2.43.0' ); // "Email isn't set up yet": the forms say so as soon as the page opens (notice + greyed-out form)
 // define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
 // define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag
 // define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)
