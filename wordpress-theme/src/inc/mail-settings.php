@@ -271,6 +271,8 @@ function skrine_email_page() {
 		<?php settings_errors(); ?>
 		<?php if ( 'sent' === $test ) : ?>
 			<div class="notice notice-success is-dismissible"><p>Test email sent. Check the inbox (and the junk folder) of the address you entered.</p></div>
+		<?php elseif ( 'pupil_sent' === $test ) : ?>
+			<div class="notice notice-success"><p>The test Pupil application email was sent. Check the inbox (and Junk) of the address you typed.</p></div>
 		<?php elseif ( 'failed' === $test ) : ?>
 			<div class="notice notice-error"><p>The test email could not be sent. <?php echo esc_html( $err ? 'The mail server said: ' . preg_replace( '/^[^—]*— /', '', $err ) : '' ); ?></p></div>
 		<?php endif; ?>
@@ -413,6 +415,18 @@ function skrine_email_page() {
 				<input type="email" class="regular-text" id="skrine_test_to" name="to" value="<?php echo esc_attr( $me->user_email ); ?>" required>
 				<?php submit_button( 'Send test email', 'secondary', 'submit', false ); ?></p>
 			<p class="description">Save the settings above first. The test is sent the way every website email is sent.</p>
+		</form>
+
+		<?php /* 2.44.0: the Pupil application email, with made-up details (inc/jobs.php) */ ?>
+		<h2>Send a test Pupil application email</h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="skrine_pupil_test">
+			<?php wp_nonce_field( 'skrine_pupil_test' ); ?>
+			<p><label for="skrine_pupil_test_to">Send to</label>
+				<input type="email" class="regular-text" id="skrine_pupil_test_to" name="to" value="<?php echo esc_attr( $me->user_email ); ?>" required>
+				<?php submit_button( 'Send test Pupil email', 'secondary', 'submit', false ); ?></p>
+			<p class="description">Shows how HR receives a Pupil application, using made-up details and a sample file. It goes only to the address above:
+				real applications still go to the address under Jobs → Pupil → "Applications go to", so nothing is missed while you test.</p>
 		</form>
 	</div>
 	<script>

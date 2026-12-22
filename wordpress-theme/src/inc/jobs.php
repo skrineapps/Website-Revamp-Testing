@@ -115,6 +115,41 @@ function skrine_apply_fail( $message, $code = 400 ) {
 	wp_send_json_error( array( 'message' => $message ), $code );
 }
 
+/* 2.44.0: the email for a Pupil application: a letter to Fadilah with the details in a table
+   (the format HR used during the move to the new website). Other roles keep the plain email.
+   $d: the application (role, name, email, phone, experience, current, note); $cv: the CV's file name. */
+function skrine_is_pupil_job( $job_id ) {
+	return $job_id && 'Pupil' === ( skrine_meta( $job_id, 'group' ) ?: '' );
+}
+function skrine_pupil_mail( $d, $cv, $received ) {
+	$cell  = 'border:1px solid #000;padding:4px 8px;vertical-align:middle;';
+	$rows  = array(
+		'Role'                            => esc_html( $d['role'] ),
+		'Full Name'                       => esc_html( $d['name'] ),
+		'Email'                           => '<a href="mailto:' . esc_attr( $d['email'] ) . '">' . esc_html( $d['email'] ) . '</a>',
+		'Phone Number'                    => esc_html( $d['phone'] ),
+		'Experience / current stage'      => esc_html( $d['experience'] ),
+		'Current or most recent position' => esc_html( $d['current'] ),
+		'Cover note'                      => nl2br( esc_html( $d['note'] ) ),
+		'CV'                              => esc_html( $cv ),
+		'Received'                        => esc_html( $received ),
+	);
+	$table = '';
+	foreach ( $rows as $label => $value ) {
+		$table .= '<tr><td style="' . $cell . 'width:130px;">' . esc_html( $label ) . '</td><td style="' . $cell . 'width:420px;">' . ( '' !== $value ? $value : '—' ) . '</td></tr>';
+	}
+	$html = '<div style="font-family:Calibri,Aptos,Arial,sans-serif;font-size:15px;line-height:1.45;color:#000;">'
+		. '<p>Dear Fadilah,</p>'
+		. '<p>A new ' . esc_html( $d['role'] ) . ' application has been received through the Skrine website.<br>Please find the application details below. The candidate\'s CV is attached.</p>'
+		. '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:inherit;font-size:15px;">' . $table . '</table>'
+		. '<p style="color:#666;font-size:13px;">(This email was sent automatically by the Skrine website.)</p>'
+		. '</div>';
+	return array(
+		'subject' => $d['role'] . ' Application – ' . $d['name'],
+		'html'    => $html,
+	);
+}
+
 function skrine_apply_handler() {
 	// spam checks: a hidden field people never see, a minimum time on the form, and a limit per connection
 	if ( ! empty( $_POST['website'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -240,7 +275,15 @@ function skrine_apply_handler() {
 	$attach = $tmpdir . '/' . ( $original ?: 'cv.' . $check['ext'] );
 	copy( $path, $attach );
 	$headers = array( 'Reply-To: ' . str_replace( array( "\r", "\n", '"' ), '', $d['name'] ) . ' <' . $d['email'] . '>' );
-	$ok      = wp_mail( $to, 'Job application: ' . $d['role'] . ' — ' . $d['name'], implode( "\n", $lines ), $headers, array( $attach ) );
+	// $ok      = wp_mail( $to, 'Job application: ' . $d['role'] . ' — ' . $d['name'], implode( "\n", $lines ), $headers, array( $attach ) );
+	// 2.44.0: a Pupil application: the letter-and-table email (skrine_pupil_mail); other roles as before
+	if ( skrine_is_pupil_job( $job_id ) ) {
+		$pm        = skrine_pupil_mail( $d, $original, current_time( 'j M Y, g:i a' ) );
+		$headers[] = 'Content-Type: text/html; charset=UTF-8';
+		$ok        = wp_mail( $to, $pm['subject'], $pm['html'], $headers, array( $attach ) );
+	} else {
+		$ok = wp_mail( $to, 'Job application: ' . $d['role'] . ' — ' . $d['name'], implode( "\n", $lines ), $headers, array( $attach ) );
+	}
 	@unlink( $attach ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	@rmdir( $tmpdir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	update_post_meta( $id, '_sk_mail', ( $ok ? 'Sent to ' : 'Email could not be sent to ' ) . implode( ', ', $to ) . ' on ' . current_time( 'j M Y, g:i a' ) );
@@ -330,4 +373,37 @@ add_action( 'before_delete_post', function ( $id ) {
 	if ( $f ) {
 		@unlink( skrine_cv_dir() . '/' . basename( $f ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
+} );
+
+/* 2.44.0: a test of the Pupil application email (Skrine → Email & forms → "Send a test Pupil application email"):
+   made-up details, sent only to the address typed in; the real "Applications go to" address is not touched,
+   so a real candidate applying meanwhile still reaches HR. A small sample file stands in for the CV. */
+add_action( 'admin_post_skrine_pupil_test', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	check_admin_referer( 'skrine_pupil_test' );
+	$to = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( $_POST['to'] ) ) : '';
+	$ok = false;
+	if ( is_email( $to ) ) {
+		$d  = array(
+			'role'       => 'Pupil',
+			'name'       => 'TEST – Sample Candidate',
+			'email'      => 'sample.candidate@example.com',
+			'phone'      => '+60 12-345 6789',
+			'experience' => 'No experience yet',
+			'current'    => 'Legal Intern',
+			'note'       => "This is a test of the Pupil application email. No real candidate sent it.\n\nThe cover note appears here, with its line breaks kept.",
+		);
+		$pm     = skrine_pupil_mail( $d, 'Sample_CV.txt', current_time( 'j M Y, g:i a' ) );
+		$tmpdir = trailingslashit( get_temp_dir() ) . 'skrine-cv-' . wp_generate_password( 8, false );
+		wp_mkdir_p( $tmpdir );
+		$attach = $tmpdir . '/Sample_CV.txt';
+		file_put_contents( $attach, "Sample CV for testing the Pupil application email.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$ok = wp_mail( $to, '[TEST] ' . $pm['subject'], $pm['html'], array( 'Content-Type: text/html; charset=UTF-8' ), array( $attach ) );
+		@unlink( $attach ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		@rmdir( $tmpdir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	wp_safe_redirect( admin_url( 'admin.php?page=skrine-email&skrine_test=' . ( $ok ? 'pupil_sent' : 'failed' ) ) );
+	exit;
 } );

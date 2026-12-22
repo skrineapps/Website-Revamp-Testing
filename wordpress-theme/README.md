@@ -1310,3 +1310,13 @@ soon as the page opens, with the address and an "Email us" button (opens an emai
 fields below are greyed out and can't be typed in (job pages: the steps too). The Unsubscribe link from an email
 still works as normal. Code: js/forms.js `pausedForm()`, js/job.js, css/style.css `.sk-paused`. The 2.42.0
 message on Submit stays as a fallback.
+
+## Pupil application email (2.44.0)
+A Pupil application (a job whose group is Pupil) is now emailed as a short letter, "Dear Fadilah,", with the
+details in a table: Role, Full Name, Email, Phone Number, Experience / current stage, Current or most recent position,
+Cover note, CV and Received, and the CV attached. Subject: "Pupil Application – <name>". Replying still goes to the
+candidate. Other roles keep the plain email. Code: inc/jobs.php `skrine_pupil_mail()`.
+
+To try it safely: Skrine → Email & forms → "Send a test Pupil application email" sends the same email with made-up
+details and a sample file, only to the address typed in. The real "Applications go to" address (Jobs → Pupil) is
+not changed, so a real application sent meanwhile still reaches HR.
