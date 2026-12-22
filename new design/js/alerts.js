@@ -130,7 +130,8 @@
     if (lead && current(a.authors).length) foot.appendChild(byLine("span", a.authors));
     var cta = el("span", "alert-read");
     // cta.innerHTML = 'Read update <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-    cta.innerHTML = 'Read Articles/Alerts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    // cta.innerHTML = 'Read Articles/Alerts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    cta.innerHTML = 'Read Article/Alert <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
     foot.appendChild(cta);
     body.appendChild(foot);
     card.appendChild(body);

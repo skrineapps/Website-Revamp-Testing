@@ -256,7 +256,8 @@
     related.forEach(function (a) {
       var s = A.slugify(a.title);
       // var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Legal Update") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s] });
-      var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Legal Update") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s], cta: "Read Articles/Alerts" });
+      // var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Legal Update") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s], cta: "Read Articles/Alerts" });
+      var c = A.relatedCard({ href: FULL[s] ? "alert.html?a=" + encodeURIComponent(s) : "alerts.html", meta: (a.label || a.topic || "Legal Update") + " · " + A.shortDate(a.date), title: a.title, full: !!FULL[s], cta: "Read Article/Alert" });
       grid.appendChild(c);
       FX.observeReveal(c);
     });

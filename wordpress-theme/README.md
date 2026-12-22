@@ -1348,3 +1348,7 @@ The button on Legal Update cards now reads "Read Articles/Alerts" (was "Read upd
 the Legal Updates list (js/alerts.js), the related cards under a Legal Update (js/alert-page.js passes the
 wording to relatedCard in js/article-common.js), and the home page Spotlight (js/spotlight-options.js). News and
 Life at Skrine related cards keep "Read full story". The wording is in the code, not in wp-admin.
+
+## Legal Update buttons: "Read Article/Alert" (2.47.2)
+The 2.47.1 wording is now singular, "Read Article/Alert" (each card opens one item), in the same places:
+js/alerts.js, js/alert-page.js and js/spotlight-options.js. The 2.47.1 lines are kept as comments.

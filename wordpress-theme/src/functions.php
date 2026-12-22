@@ -208,7 +208,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.45.0' ); // Contact Us enquiry email: details in a table, extras left out; test button in Skrine → Email & forms
 // define( 'SKRINE_VERSION', '2.46.0' ); // New subscriber email to BDC: details in a table with the total; returning subscribers too; test button
 // define( 'SKRINE_VERSION', '2.47.0' ); // one-time setup tools (Import, Partners' write-ups, Legal Update tags, New pictures) hidden from the menu; Skrine → Settings can show them
-define( 'SKRINE_VERSION', '2.47.1' ); // Legal Update buttons read "Read Articles/Alerts" (list, related cards, home page)
+// define( 'SKRINE_VERSION', '2.47.1' ); // Legal Update buttons read "Read Articles/Alerts" (list, related cards, home page)
+define( 'SKRINE_VERSION', '2.47.2' ); // Legal Update buttons read "Read Article/Alert" (singular)
 // define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
 // define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag
 // define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)
