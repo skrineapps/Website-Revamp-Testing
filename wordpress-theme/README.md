@@ -1327,3 +1327,18 @@ Name, Email, Phone Number, Subject, Message and Received. Subject: "Website Enqu
 page, spam check and the wp-admin link are no longer in the email (still kept under Forms → Enquiries). Replying still
 goes to the visitor. The "New subscriber" email is unchanged. Code: inc/forms.php `skrine_enquiry_mail()`.
 Skrine → Email & forms → "Send a test enquiry email" sends it with made-up details, only to the address typed in.
+
+## New subscriber email as a table (2.46.0)
+The email to the "New subscribers" addresses (Skrine → Email & forms) now reads "A new subscriber has signed up for
+Skrine's legal updates through the website." with First Name, Last Name, Company, Email and Signed up in a table, then
+"Total subscribers: N". Subject: "New Subscriber – <name>". Someone who had unsubscribed and signs up again now also
+sends one ("Returning Subscriber – <name>"); before, nothing was sent. PDPA consent, page, spam check and the wp-admin
+link are left out (still kept under Forms → Subscribers). Code: inc/forms.php `skrine_subscriber_mail()`.
+Skrine → Email & forms → "Send a test subscriber email" sends it with made-up details, only to the address typed in.
+
+## One-time setup tools hidden from the menu (2.47.0)
+Skrine → Import, Skrine → Partners' write-ups, Skrine → Legal Update tags and Legal Updates → New pictures brought the
+content into the new website once. They are now off the menu so nobody runs them, or their "Put back", by accident
+(that could undo edits made since). Their code is unchanged. To bring them back: Skrine → Settings → One-time setup
+tools → tick "Show the one-time setup tools in the menu" → Save (untick afterwards). With Import hidden, clicking
+"Skrine" in the menu opens its next page (Home page). Code: inc/redirects.php.

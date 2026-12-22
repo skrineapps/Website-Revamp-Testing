@@ -192,3 +192,40 @@ function skrine_settings_page() {
 	</div>
 	<?php
 }
+
+/* ---------- 2.47.0: the one-time setup tools, hidden from the menu ----------
+   Skrine → Import, Skrine → Partners' write-ups, Skrine → Legal Update tags and Legal Updates → New pictures
+   brought the content into the new website once. They are taken off the menu so nobody clicks them (or their
+   "Put back") by accident; their code stays. Skrine → Settings → "Show the one-time setup tools" brings them back.
+   (Removing Skrine → Import also makes the "Skrine" menu open its next page instead.) */
+function skrine_setup_tools_shown() {
+	return '1' === (string) get_option( 'skrine_show_setup_tools', '' );
+}
+add_action( 'admin_menu', function () {
+	if ( skrine_setup_tools_shown() ) {
+		return;
+	}
+	remove_submenu_page( 'skrine', 'skrine' );                // Import
+	remove_submenu_page( 'skrine', 'skrine-writeups' );       // Partners' write-ups
+	remove_submenu_page( 'skrine', 'skrine-update-tags' );    // Legal Update tags
+	remove_submenu_page( 'edit.php?post_type=skrine_alert', 'skrine-new-pictures' ); // New pictures
+}, 999 );
+add_action( 'admin_init', function () {
+	register_setting( 'skrine_settings', 'skrine_show_setup_tools', array(
+		'type'              => 'string',
+		'default'           => '',
+		'sanitize_callback' => function ( $v ) {
+			return $v ? '1' : '';
+		},
+	) );
+} );
+add_action( 'skrine_settings_fields', function () {
+	?>
+	<h2>One-time setup tools</h2>
+	<p>Import, Partners' write-ups, Legal Update tags and New pictures were used once to bring the content into the new website.
+		They are hidden from the menu so they are not run (or "Put back") by accident, which could undo edits made since.</p>
+	<p><label><input type="checkbox" name="skrine_show_setup_tools" value="1" <?php checked( skrine_setup_tools_shown() ); ?>>
+		Show the one-time setup tools in the menu</label></p>
+	<p class="description">Only tick this if you have been asked to use one of them. Untick it again afterwards.</p>
+	<?php
+} );

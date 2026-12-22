@@ -159,6 +159,48 @@ function skrine_enquiry_mail( $data, $received ) {
 	);
 }
 
+/* 2.46.0: the email to BDC about a sign-up on the Subscribe page: one line and the details in a table, with the
+   number of subscribers (the same look as the enquiry email). $returning: someone who had unsubscribed and
+   signed up again. PDPA consent, page, spam check and the wp-admin link are left out (kept under Forms → Subscribers). */
+function skrine_subscriber_mail( $data, $received, $returning = false ) {
+	$cell = 'border:1px solid #000;padding:4px 8px;vertical-align:middle;';
+	$get  = function ( $k ) use ( $data ) {
+		return isset( $data[ $k ] ) ? (string) $data[ $k ] : '';
+	};
+	$rows = array(
+		'First Name' => esc_html( $get( 'first_name' ) ),
+		'Last Name'  => esc_html( $get( 'last_name' ) ),
+		'Company'    => esc_html( $get( 'company' ) ),
+		'Email'      => '<a href="mailto:' . esc_attr( $get( 'email' ) ) . '">' . esc_html( $get( 'email' ) ) . '</a>',
+		'Signed up'  => esc_html( $received ),
+	);
+	$table = '';
+	foreach ( $rows as $label => $value ) {
+		$table .= '<tr><td style="' . $cell . 'width:110px;">' . esc_html( $label ) . '</td><td style="' . $cell . 'width:440px;">' . ( '' !== $value ? $value : '—' ) . '</td></tr>';
+	}
+	$lead  = $returning
+		? 'A previous subscriber has signed up again for Skrine' . "'" . 's legal updates through the website.'
+		: 'A new subscriber has signed up for Skrine' . "'" . 's legal updates through the website.';
+	$total = function_exists( 'skrine_sub_count' ) ? skrine_sub_count() : 0;
+	$html  = '<div style="font-family:Calibri,Aptos,Arial,sans-serif;font-size:15px;line-height:1.45;color:#000;">'
+		. '<p>' . esc_html( $lead ) . '</p>'
+		. '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:inherit;font-size:15px;">' . $table . '</table>'
+		. ( $total ? '<p>Total subscribers: <strong>' . (int) $total . '</strong></p>' : '' )
+		. '<p style="color:#666;font-size:13px;">(This email was sent automatically by the Skrine website.)</p>'
+		. '</div>';
+	$name = trim( $get( 'first_name' ) . ' ' . $get( 'last_name' ) );
+	return array(
+		'subject' => ( $returning ? 'Returning Subscriber – ' : 'New Subscriber – ' ) . $name,
+		'html'    => $html,
+	);
+}
+function skrine_subscriber_notify( $data, $returning = false ) {
+	$sm      = skrine_subscriber_mail( $data, current_time( 'j M Y, g:i a' ), $returning );
+	$name    = trim( ( isset( $data['first_name'] ) ? $data['first_name'] : '' ) . ' ' . ( isset( $data['last_name'] ) ? $data['last_name'] : '' ) );
+	$headers = array( 'Reply-To: ' . str_replace( array( "\r", "\n", '"' ), '', $name ) . ' <' . $data['email'] . '>', 'Content-Type: text/html; charset=UTF-8' );
+	return wp_mail( skrine_form_recipients( 'skrine_subscribe' ), $sm['subject'], $sm['html'], $headers );
+}
+
 function skrine_form_handler() {
 	$form  = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$specs = skrine_form_specs();
@@ -233,6 +275,8 @@ function skrine_form_handler() {
 			if ( 'unsubscribed' === get_post_meta( $existing[0], '_skrine_status', true ) ) {
 				update_post_meta( $existing[0], '_skrine_form', $data );
 				do_action( 'skrine_subscriber_returned', $existing[0], $data );
+				// 2.46.0: BDC is told as well ("Returning Subscriber")
+				skrine_subscriber_notify( $data, true );
 				wp_send_json_success();
 			}
 			wp_send_json_success( array( 'already' => true ) );
@@ -263,13 +307,15 @@ function skrine_form_handler() {
 	$headers = array( 'Reply-To: ' . $name . ' <' . $data['email'] . '>' );
 	$subject = 'skrine_subscribe' === $form ? 'New subscriber: ' . $name : 'Website enquiry: ' . $data['subject'];
 	// $sent    = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
-	// 2.45.0: the enquiry email as a table (skrine_enquiry_mail); the subscriber email as before
+	// 2.45.0: the enquiry email as a table (skrine_enquiry_mail); the subscriber email as before (2.46.0: also a table)
 	if ( 'skrine_enquiry' === $form ) {
 		$em        = skrine_enquiry_mail( $data, current_time( 'j M Y, g:i a' ) );
 		$headers[] = 'Content-Type: text/html; charset=UTF-8';
 		$sent      = wp_mail( skrine_form_recipients( $form ), $em['subject'], $em['html'], $headers );
 	} else {
-		$sent = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
+		// $sent = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
+		// 2.46.0: the subscriber email as a table, with the number of subscribers (skrine_subscriber_mail)
+		$sent = skrine_subscriber_notify( $data );
 	}
 	update_post_meta( $post_id, '_skrine_mailed', $sent ? 'yes' : 'no' );
 
@@ -307,5 +353,27 @@ add_action( 'admin_post_skrine_enquiry_test', function () {
 		$ok = wp_mail( $to, '[TEST] ' . $em['subject'], $em['html'], array( 'Content-Type: text/html; charset=UTF-8' ) );
 	}
 	wp_safe_redirect( admin_url( 'admin.php?page=skrine-email&skrine_test=' . ( $ok ? 'enquiry_sent' : 'failed' ) ) );
+	exit;
+} );
+
+/* 2.46.0: a test of the subscriber email (Skrine → Email & forms → "Send a test subscriber email"): made-up details,
+   sent only to the address typed in; nothing is saved and BDC is not emailed */
+add_action( 'admin_post_skrine_subscriber_test', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	check_admin_referer( 'skrine_subscriber_test' );
+	$to = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( $_POST['to'] ) ) : '';
+	$ok = false;
+	if ( is_email( $to ) ) {
+		$sm = skrine_subscriber_mail( array(
+			'first_name' => 'TEST',
+			'last_name'  => 'Sample Subscriber',
+			'company'    => 'Sample Company Sdn Bhd',
+			'email'      => 'sample.subscriber@example.com',
+		), current_time( 'j M Y, g:i a' ) );
+		$ok = wp_mail( $to, '[TEST] ' . $sm['subject'], $sm['html'], array( 'Content-Type: text/html; charset=UTF-8' ) );
+	}
+	wp_safe_redirect( admin_url( 'admin.php?page=skrine-email&skrine_test=' . ( $ok ? 'subscriber_sent' : 'failed' ) ) );
 	exit;
 } );
