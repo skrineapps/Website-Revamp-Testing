@@ -109,6 +109,12 @@ add_action( 'skrine_security_fields', function () {
 	$via_cf  = skrine_is_cloudflare_ip( $proxy );
 	$ray     = isset( $_SERVER['HTTP_CF_RAY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_RAY'] ) ) : '';
 	$country = isset( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) : '';
+	// 2.43.1: Hostinger's server (LiteSpeed) already swaps Cloudflare's address for the visitor's before WordPress runs,
+	// so the address seen is the visitor's own, the same one Cloudflare passes on: that is Cloudflare working, not another proxy
+	$cf_ip = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) ) : '';
+	if ( ! $via_cf && $ray && '' !== $cf_ip && $cf_ip === $proxy ) {
+		$via_cf = true;
+	}
 	?>
 	<table class="form-table" role="presentation">
 		<tr>
