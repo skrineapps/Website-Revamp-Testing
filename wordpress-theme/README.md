@@ -1342,3 +1342,9 @@ content into the new website once. They are now off the menu so nobody runs them
 (that could undo edits made since). Their code is unchanged. To bring them back: Skrine → Settings → One-time setup
 tools → tick "Show the one-time setup tools in the menu" → Save (untick afterwards). With Import hidden, clicking
 "Skrine" in the menu opens its next page (Home page). Code: inc/redirects.php.
+
+## Legal Update buttons: "Read Articles/Alerts" (2.47.1)
+The button on Legal Update cards now reads "Read Articles/Alerts" (was "Read update" / "Read full story"):
+the Legal Updates list (js/alerts.js), the related cards under a Legal Update (js/alert-page.js passes the
+wording to relatedCard in js/article-common.js), and the home page Spotlight (js/spotlight-options.js). News and
+Life at Skrine related cards keep "Read full story". The wording is in the code, not in wp-admin.

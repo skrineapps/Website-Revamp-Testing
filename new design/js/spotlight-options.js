@@ -100,7 +100,8 @@
         '<p class="spot-tagline"><time datetime="' + a.date + '">' + shortDate(a.date) + "</time></p>" +
         "<h3>" + esc(a.title) + "</h3>" +
         '<p class="spot-meta">' + esc([alertTopic(a), a.authors].filter(Boolean).join(" · ")) + "</p>" +
-        '<span class="read-more">Read update' + arrow() + "</span>" +
+        // '<span class="read-more">Read update' + arrow() + "</span>" +
+        '<span class="read-more">Read Articles/Alerts' + arrow() + "</span>" +
       "</div></a>";
   }
   function A(a) { return { kind: "alert", data: a }; }
@@ -126,7 +127,8 @@
           '<span class="sp-lead-title">' + esc(lead.title) + "</span>" +
           (lead.excerpt ? '<span class="sp-lead-excerpt">' + esc(lead.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (lead.authors ? '<span class="sp-by">By ' + esc(lead.authors) + "</span>" : "<span></span>") +
-            '<span class="read-more">Read update' + arrow() + "</span></span>" +
+            // '<span class="read-more">Read update' + arrow() + "</span></span>" +
+            '<span class="read-more">Read Articles/Alerts' + arrow() + "</span></span>" +
         "</span></a>";
     }
     html += '<ol class="sp-rows">';
@@ -208,7 +210,8 @@
           '<span class="sp-featured-title">' + esc(featured.title) + "</span>" +
           (featured.excerpt ? '<span class="sp-featured-excerpt">' + esc(featured.excerpt) + "</span>" : "") +
           '<span class="sp-lead-foot">' + (featured.authors ? '<span class="sp-by">' + esc(alertTopic(featured)) + " · By " + esc(featured.authors) + "</span>" : "<span></span>") +
-            '<span class="read-more">Read update' + arrow() + "</span></span>" +
+            // '<span class="read-more">Read update' + arrow() + "</span></span>" +
+            '<span class="read-more">Read Articles/Alerts' + arrow() + "</span></span>" +
         "</span></a>";
     }
 
@@ -220,7 +223,8 @@
     carouselAlerts.forEach(function (a, i) {
       html += '<li class="slide-card">' +
         '<div class="slide-art art-' + ((i % 6) + 1) + '"><span class="slide-tag">' + esc(alertTopic(a)) + '</span><img src="' + alertPhoto(a) + '"' + alertPos(a) + ' alt="" loading="lazy"></div>' +
-        '<div class="slide-body"><h3>' + esc(a.title) + '</h3><a href="' + alertHref(a) + '" class="slide-link">Read update' + arrow() + "</a>" +
+        // '<div class="slide-body"><h3>' + esc(a.title) + '</h3><a href="' + alertHref(a) + '" class="slide-link">Read update' + arrow() + "</a>" +
+        '<div class="slide-body"><h3>' + esc(a.title) + '</h3><a href="' + alertHref(a) + '" class="slide-link">Read Articles/Alerts' + arrow() + "</a>" +
         '<time datetime="' + a.date + '">' + shortDate(a.date) + "</time></div></li>";
     });
     html += "</ul></div>" +

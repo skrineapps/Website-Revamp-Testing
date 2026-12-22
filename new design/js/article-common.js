@@ -171,7 +171,9 @@
     b.appendChild(el("span", "ar-card-title", opts.title));
     if (opts.full) {
       var f = el("span", "ar-card-full");
-      f.appendChild(document.createTextNode("Read full story "));
+      // f.appendChild(document.createTextNode("Read full story "));
+      // opts.cta: the button wording (Legal Updates pass "Read Articles/Alerts"; News and Life stories keep "Read full story")
+      f.appendChild(document.createTextNode((opts.cta || "Read full story") + " "));
       f.appendChild(icon("fa-solid fa-arrow-right"));
       b.appendChild(f);
     }
