@@ -1320,3 +1320,10 @@ candidate. Other roles keep the plain email. Code: inc/jobs.php `skrine_pupil_ma
 To try it safely: Skrine → Email & forms → "Send a test Pupil application email" sends the same email with made-up
 details and a sample file, only to the address typed in. The real "Applications go to" address (Jobs → Pupil) is
 not changed, so a real application sent meanwhile still reaches HR.
+
+## Contact Us enquiry email as a table (2.45.0)
+The enquiry email now reads "A new enquiry has been received through the Skrine website." with the details in a table:
+Name, Email, Phone Number, Subject, Message and Received. Subject: "Website Enquiry – <subject typed>". PDPA consent,
+page, spam check and the wp-admin link are no longer in the email (still kept under Forms → Enquiries). Replying still
+goes to the visitor. The "New subscriber" email is unchanged. Code: inc/forms.php `skrine_enquiry_mail()`.
+Skrine → Email & forms → "Send a test enquiry email" sends it with made-up details, only to the address typed in.

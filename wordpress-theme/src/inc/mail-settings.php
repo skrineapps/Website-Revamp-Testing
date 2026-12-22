@@ -271,6 +271,8 @@ function skrine_email_page() {
 		<?php settings_errors(); ?>
 		<?php if ( 'sent' === $test ) : ?>
 			<div class="notice notice-success is-dismissible"><p>Test email sent. Check the inbox (and the junk folder) of the address you entered.</p></div>
+		<?php elseif ( 'enquiry_sent' === $test ) : ?>
+			<div class="notice notice-success"><p>The test enquiry email was sent. Check the inbox (and Junk) of the address you typed.</p></div>
 		<?php elseif ( 'pupil_sent' === $test ) : ?>
 			<div class="notice notice-success"><p>The test Pupil application email was sent. Check the inbox (and Junk) of the address you typed.</p></div>
 		<?php elseif ( 'failed' === $test ) : ?>
@@ -415,6 +417,18 @@ function skrine_email_page() {
 				<input type="email" class="regular-text" id="skrine_test_to" name="to" value="<?php echo esc_attr( $me->user_email ); ?>" required>
 				<?php submit_button( 'Send test email', 'secondary', 'submit', false ); ?></p>
 			<p class="description">Save the settings above first. The test is sent the way every website email is sent.</p>
+		</form>
+
+		<?php /* 2.45.0: the Contact Us enquiry email, with made-up details (inc/forms.php) */ ?>
+		<h2>Send a test enquiry email</h2>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="skrine_enquiry_test">
+			<?php wp_nonce_field( 'skrine_enquiry_test' ); ?>
+			<p><label for="skrine_enquiry_test_to">Send to</label>
+				<input type="email" class="regular-text" id="skrine_enquiry_test_to" name="to" value="<?php echo esc_attr( $me->user_email ); ?>" required>
+				<?php submit_button( 'Send test enquiry email', 'secondary', 'submit', false ); ?></p>
+			<p class="description">Shows how a Contact Us enquiry arrives, using made-up details. It goes only to the address above:
+				real enquiries still go to the addresses under "Where form emails go", and nothing is saved.</p>
 		</form>
 
 		<?php /* 2.44.0: the Pupil application email, with made-up details (inc/jobs.php) */ ?>

@@ -128,6 +128,37 @@ function skrine_form_fail( $message, $code = 400 ) {
 	wp_send_json_error( array( 'message' => $message ), $code );
 }
 
+/* 2.45.0: the Contact Us enquiry email: a short line and the details in a table (the same look as the
+   Pupil application email, inc/jobs.php). PDPA consent, page, spam check and the wp-admin link are left out
+   of the email; they are still kept with the enquiry under Forms → Enquiries. */
+function skrine_enquiry_mail( $data, $received ) {
+	$cell = 'border:1px solid #000;padding:4px 8px;vertical-align:middle;';
+	$get  = function ( $k ) use ( $data ) {
+		return isset( $data[ $k ] ) ? (string) $data[ $k ] : '';
+	};
+	$rows = array(
+		'Name'         => esc_html( $get( 'name' ) ),
+		'Email'        => '<a href="mailto:' . esc_attr( $get( 'email' ) ) . '">' . esc_html( $get( 'email' ) ) . '</a>',
+		'Phone Number' => esc_html( $get( 'phone' ) ),
+		'Subject'      => esc_html( $get( 'subject' ) ),
+		'Message'      => nl2br( esc_html( $get( 'message' ) ) ),
+		'Received'     => esc_html( $received ),
+	);
+	$table = '';
+	foreach ( $rows as $label => $value ) {
+		$table .= '<tr><td style="' . $cell . 'width:110px;">' . esc_html( $label ) . '</td><td style="' . $cell . 'width:440px;">' . ( '' !== $value ? $value : '—' ) . '</td></tr>';
+	}
+	$html = '<div style="font-family:Calibri,Aptos,Arial,sans-serif;font-size:15px;line-height:1.45;color:#000;">'
+		. '<p>A new enquiry has been received through the Skrine website.</p>'
+		. '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:inherit;font-size:15px;">' . $table . '</table>'
+		. '<p style="color:#666;font-size:13px;">(This email was sent automatically by the Skrine website.)</p>'
+		. '</div>';
+	return array(
+		'subject' => 'Website Enquiry – ' . $get( 'subject' ),
+		'html'    => $html,
+	);
+}
+
 function skrine_form_handler() {
 	$form  = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$specs = skrine_form_specs();
@@ -231,7 +262,15 @@ function skrine_form_handler() {
 	$name    = 'skrine_subscribe' === $form ? trim( $data['first_name'] . ' ' . $data['last_name'] ) : $data['name'];
 	$headers = array( 'Reply-To: ' . $name . ' <' . $data['email'] . '>' );
 	$subject = 'skrine_subscribe' === $form ? 'New subscriber: ' . $name : 'Website enquiry: ' . $data['subject'];
-	$sent    = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
+	// $sent    = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
+	// 2.45.0: the enquiry email as a table (skrine_enquiry_mail); the subscriber email as before
+	if ( 'skrine_enquiry' === $form ) {
+		$em        = skrine_enquiry_mail( $data, current_time( 'j M Y, g:i a' ) );
+		$headers[] = 'Content-Type: text/html; charset=UTF-8';
+		$sent      = wp_mail( skrine_form_recipients( $form ), $em['subject'], $em['html'], $headers );
+	} else {
+		$sent = wp_mail( skrine_form_recipients( $form ), $subject, implode( "\n", $lines ), $headers );
+	}
 	update_post_meta( $post_id, '_skrine_mailed', $sent ? 'yes' : 'no' );
 
 	set_transient( $rate, (int) get_transient( $rate ) + 1, HOUR_IN_SECONDS );
@@ -247,3 +286,26 @@ foreach ( array_keys( skrine_form_specs() ) as $skrine_form_action ) {
 }
 
 /* email delivery (SMTP) and where form emails go: Skrine → Email & forms (inc/mail-settings.php) */
+
+/* 2.45.0: a test of the enquiry email (Skrine → Email & forms → "Send a test enquiry email"): made-up details,
+   sent only to the address typed in; nothing is saved and the real recipients are not touched */
+add_action( 'admin_post_skrine_enquiry_test', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	check_admin_referer( 'skrine_enquiry_test' );
+	$to = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( $_POST['to'] ) ) : '';
+	$ok = false;
+	if ( is_email( $to ) ) {
+		$em = skrine_enquiry_mail( array(
+			'name'    => 'TEST – Sample Visitor',
+			'email'   => 'sample.visitor@example.com',
+			'phone'   => '+60 12-345 6789',
+			'subject' => 'Test enquiry',
+			'message' => "This is a test of the enquiry email. No real visitor sent it.\n\nThe message appears here, with its line breaks kept.",
+		), current_time( 'j M Y, g:i a' ) );
+		$ok = wp_mail( $to, '[TEST] ' . $em['subject'], $em['html'], array( 'Content-Type: text/html; charset=UTF-8' ) );
+	}
+	wp_safe_redirect( admin_url( 'admin.php?page=skrine-email&skrine_test=' . ( $ok ? 'enquiry_sent' : 'failed' ) ) );
+	exit;
+} );
