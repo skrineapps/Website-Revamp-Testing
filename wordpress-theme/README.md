@@ -1352,3 +1352,9 @@ Life at Skrine related cards keep "Read full story". The wording is in the code,
 ## Legal Update buttons: "Read Article/Alert" (2.47.2)
 The 2.47.1 wording is now singular, "Read Article/Alert" (each card opens one item), in the same places:
 js/alerts.js, js/alert-page.js and js/spotlight-options.js. The 2.47.1 lines are kept as comments.
+
+## Profile bio: first paragraph the same width (2.47.3)
+On big screens the first (larger, serif) paragraph of a profile's Overview ran wider than the paragraphs
+below it. The width limit "78ch" counts characters in each paragraph's own font, so the bigger font made a
+wider line. The Overview column is now 78ch of the 17px body text and the first paragraph fills it, so the
+whole bio (and the Panel memberships list) shares one right edge. Code: css/profile.css (.pf-overview).
