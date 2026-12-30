@@ -27,7 +27,13 @@
 
   var A = window.SkrineArticle;
   var FULL = window.SKRINE_ALERTS_FULL || {};
-  var ALL = (window.SKRINE_ALERTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  // var ALL = (window.SKRINE_ALERTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  // 2.48.0: "More legal updates" leaves out Chinese-language Legal Updates (the China Desk's) while "Chinese Legal
+  // Updates in the main lists" is not Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php; the mock-up shows "No")
+  var ZH = /[\u3400-\u9fff]/;
+  var ALL = (window.SKRINE_ALERTS || []).filter(function (a) {
+    return window.SKRINE_ZH_IN_LISTS === true || !ZH.test(a.title || "");
+  }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   var FX = window.SkrineFX || { observeReveal: function (n) { n.classList.add("is-visible"); } };
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var el = A.el;
@@ -219,7 +225,12 @@
     POOL = {};
     ARCHIVE.forEach(function (x) { POOL[x.slug] = x; });
   }
-  var keys = Object.keys(POOL).sort(function (a, b) { return POOL[a].date < POOL[b].date ? 1 : -1; });
+  // var keys = Object.keys(POOL).sort(function (a, b) { return POOL[a].date < POOL[b].date ? 1 : -1; });
+  // 2.48.0: while Chinese-language Legal Updates (the China Desk's) are kept out of the main lists
+  // (window.SKRINE_ZH_IN_LISTS not true, inc/china-alerts.php), previous / next stays in this update's language
+  var keys = Object.keys(POOL).filter(function (k) {
+    return window.SKRINE_ZH_IN_LISTS === true || ZH.test(POOL[k].title || "") === ZH.test(D.title || "");
+  }).sort(function (a, b) { return POOL[a].date < POOL[b].date ? 1 : -1; });
   var i = keys.indexOf(slug);
   var pager = el("nav", "ar-pager");
   pager.setAttribute("aria-label", "More legal updates");

@@ -62,6 +62,12 @@ function skrine_china_fields() {
 			'manual' => 'Only the entries below',
 		) ),
 		array( 'insights_heading', 'skrine_china_insights', 'Line above the list', 'text', 'e.g. "Legal updates in Chinese".' ),
+		// 2.48.0: where else the Chinese-language Legal Updates show (inc/china-alerts.php). Empty (never saved) = Yes,
+		// as before; "Legal Updates → Chinese alerts (old site)" → Import sets it to No, Put back returns it.
+		array( 'insights_main', 'skrine_china_insights', 'Chinese Legal Updates in the main lists', 'select', 'Yes: they also show on the Legal Updates page, the home page, the Archive, practice area, sector and profile pages, and under other Legal Updates. No: only here on the China Desk (each still has its own page, and the site search finds it). Save, then LiteSpeed Cache → Purge All.', array(
+			'yes' => 'Yes: also in the main lists',
+			'no'  => 'No: only on the China Desk',
+		) ),
 	);
 }
 

@@ -1178,7 +1178,12 @@
      Styles:   css/capabilities-v2.css (.cv2-car, .cv2-mt, .cv2-ins). ---------- */
   var PROFILES = window.SKRINE_PROFILES || {};
   var DEALS = window.SKRINE_PRACTICE_DEALS || [];
-  var ALERTS = window.SKRINE_ALERTS || [];
+  // var ALERTS = window.SKRINE_ALERTS || [];
+  // 2.48.0: Chinese-language Legal Updates (the China Desk's) only while "Chinese Legal Updates in the main lists" is
+  // Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php; the mock-up shows the "No" view)
+  var ALERTS = (window.SKRINE_ALERTS || []).filter(function (a) {
+    return window.SKRINE_ZH_IN_LISTS === true || !/[\u3400-\u9fff]/.test((a && a.title) || "");
+  });
   var PUBS = window.SKRINE_PUBLICATIONS || [];
   var FULL = window.SKRINE_ALERTS_FULL || {};
   var MONTHS_S = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

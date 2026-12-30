@@ -1364,3 +1364,33 @@ The Overview (bio) on a profile now uses the full width of its column, so it sha
 Selected matters, Recognition and the other sections below (before, it stopped at about 78 characters a line).
 The Panel memberships list under it is full width too. Phones and small screens look the same as before.
 The 2.47.3 widths are kept as comments in css/profile.css (.pf-overview, .pf-panels).
+
+## Chinese alerts from the old China Desk (2.48.0)
+The old China Desk listed 43 Chinese-language alerts. 16 were already here and 4 are in the Archive's COVID-19
+collection; the other **23 had never been brought over** (the first fetch of the older alerts skipped any title without
+Latin letters). They are now in the theme (js/alerts-archive, one picture in images/china-desk).
+
+**Uploading the zip changes nothing you can see.** The China Desk keeps its current list (saved once from
+seed/china-desk-insights-before.json) and the Chinese Legal Updates still show everywhere, until you press Import.
+
+**Legal Updates → Chinese alerts (old site)**
+- **Import**: adds the 23 as Legal Updates, dated as on the old site and ticked Archive like the other older alerts.
+  Their pictures go into the Media Library. **Nobody is emailed** (an import never ticks "email to subscribers").
+  The China Desk then lists every Chinese Legal Update (each opens its own page) plus the 4 COVID-19 articles, and the
+  SkrineShot tips and the publication are no longer listed. The switch below is set to No. The settings as they were are kept.
+- **Put back**: deletes exactly the Legal Updates and pictures Import added (and any edits made to them since),
+  and puts the China Desk settings back as they were.
+- Take a Hostinger backup first; after either button, LiteSpeed Cache → Purge All.
+
+**The switch**: Appearance → Customize → China Desk → Insights → "Chinese Legal Updates in the main lists".
+- Yes: they also show on the Legal Updates page, the home page Insights, the Archive, practice area, sector and profile
+  pages, and under "More legal updates".
+- No: only on the China Desk. Each still has its own page, and the site search finds it.
+Pages read `window.SKRINE_ZH_IN_LISTS` (printed by inc/china-alerts.php); the mock-up has no value, so it shows the No view.
+
+**Notes**
+- Adding a Chinese Legal Update by hand: untick "Email to subscribers" if it should not be sent.
+- The imported alerts have no authors or tags, like the other Chinese ones; add them later if wanted.
+- Old addresses (www.skrine.com/insights/alerts/…/从授权到挑战应对…) now find the new page: redirects.php compares
+  addresses without punctuation and dashes.
+- Old lines kept as comments in china-desk.html (the 39 entries no longer listed) and in the changed js files.

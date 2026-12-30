@@ -41,6 +41,9 @@ if (window.SKRINE_ARCHIVE_BEFORE === undefined) window.SKRINE_ARCHIVE_BEFORE = "
   });
   // the older alerts from skrine.com, kept in the Archive (js/alerts-archive/index.js); each opens its own page
   (window.SKRINE_ALERTS_ARCHIVE || []).forEach(function (a) {
+    // 2.48.0: a Chinese-language Legal Update (the China Desk's) only while "Chinese Legal Updates in the main lists"
+    // is Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php; the mock-up shows the "No" view); its page still opens
+    if (window.SKRINE_ZH_IN_LISTS !== true && /[\u3400-\u9fff]/.test(a.title || "")) return;
     ITEMS.push({ type: "alert", label: "Legal Update", date: a.date, title: a.title, meta: a.topic || a.label || "",
       href: "alert.html?a=" + encodeURIComponent(a.slug), ext: false });
   });

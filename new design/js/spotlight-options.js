@@ -30,8 +30,12 @@
   // Option C's featured item (an editor's pick): matched by title, falls back to the newest alert
   var FEATURED_TITLE = "Malaysia’s Cross-Border Insolvency Act 2026 Comes into Operation";
 
+  // 2.48.0: Chinese-language Legal Updates (the China Desk's) only while "Chinese Legal Updates in the main lists" is
+  // Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php; the mock-up shows the "No" view)
+  function zhDeskOnly(a) { return window.SKRINE_ZH_IN_LISTS !== true && /[\u3400-\u9fff]/.test((a && a.title) || ""); }
   var ALERTS = (window.SKRINE_ALERTS || [])
-    .filter(function (a) { return a.label !== "Transaction News" && a.topic !== "Transaction News"; })
+    // .filter(function (a) { return a.label !== "Transaction News" && a.topic !== "Transaction News"; })
+    .filter(function (a) { return a.label !== "Transaction News" && a.topic !== "Transaction News" && !zhDeskOnly(a); })
     .sort(function (x, y) { return x.date < y.date ? 1 : -1; });
   var PUBS = (window.SKRINE_PUBLICATIONS || []).slice()
     .sort(function (x, y) { return x.date < y.date ? 1 : -1; });

@@ -1,7 +1,9 @@
 /* =========================================================
    SKRINE — Older alerts (Archive): the list
-   Source: skrine.com/insights/alerts — 1548 alerts, 2018-11 to 2025-12 (the 2026 ones are current alerts, in alerts-data.js)
-   (fetched 2026-12-17; design-tools/alert-crawl/archive.js). Newer alerts are in alerts-data.js.
+   Source: skrine.com/insights/alerts — 1571 alerts, 2018-11 to 2025-12 (the 2026 ones are current alerts, in alerts-data.js)
+   (fetched 2026-12-17; design-tools/alert-crawl/archive.js)
+   (30 Dec 2026: + 23 Chinese-language alerts from the old China Desk, which the first fetch
+   had skipped: its title check kept only Latin letters). Newer alerts are in alerts-data.js.
    Same fields as alerts-data.js, plus slug. They are listed in the Archive (archive.js) and found by
    search; the full text of each is in alerts-archive/<year>.js, loaded by alert-page.js when one is opened.
    ========================================================= */
@@ -777,6 +779,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "Bank Negara Malaysia (“BNM”) issued a revised Policy Document on Registration Procedures and Requirements on Professionalism of Adjusters (“Revised Policy Document”) on 29 August 2025. The Revised Policy Document took effect…"
  },
  {
+  "slug": "马来西亚具有里程碑意义的地理标志执法行动-警钟敲响",
+  "title": "马来西亚具有里程碑意义的地理标志执法行动：警钟敲响",
+  "label": null,
+  "date": "2025-09-17",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "马来西亚在加强其地理标志（GI）制度方面迈出了果断的一步。2025年9月9日，柔佛新山地方法庭首次依据《2022年地理标志法》 对一家公司及其董事提起诉讼。该公司涉嫌在未获得已注册地理标志 “Tenom Coffee” 持有人的授权下，在1,368包咖啡产品上使用了带有 “KK Tanom Coffee” 字样的标识，该标识被认为间接指向了该注册地理标志。 该公司及其董事已对相关指控表示不认罪，案件将进入审讯程序。"
+ },
+ {
   "slug": "malaysias-landmark-geographical-indications-enforcement-action-a-wake-up-call",
   "title": "Malaysia’s Landmark Geographical Indications Enforcement Action: A Wake-Up Call",
   "label": null,
@@ -1327,6 +1339,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "Main Market listed property developer, Avaland Berhad (“Avaland”) announced on 1 July 2025 and 10 July 2025 that its wholly-owned subsidiaries, Leisure Event Sdn Bhd and Solid Interest Sdn Bhd respectively, have each entered into…"
  },
  {
+  "slug": "新的附属立法授权环境违法行为的执法权在宪报发布",
+  "title": "新的附属立法授权环境违法行为的执法权在宪报发布",
+  "label": null,
+  "date": "2025-07-11",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "《2025年环境质量（将权力授权予政府部门、地方当局及公司）命令》[P.U.(A) 207/2025]（简称“2025年授权命令”）已于2025年7月8日生效。"
+ },
+ {
   "slug": "new-subsidiary-legislation-to-delegate-enforcement-powers-for-environmental-offences-gazetted",
   "title": "New Subsidiary Legislation to Delegate Enforcement Powers for Environmental Offences Gazetted",
   "label": null,
@@ -1395,6 +1417,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Insurance and Reinsurance",
   "authors": "Loo Peh Fern, Tan Yng Yiin",
   "excerpt": "On 7 April 2025, the High Court in Allianz General Insurance Company (Malaysia) Berhad v Mohd Shahrizam bin Lazim & 3 Ors [2025] 2 AMR 699 (“Allianz General Insurance”) held that while Section 91(1)(b) of the Road Transport Act…"
+ },
+ {
+  "slug": "电子商务平台法规更新",
+  "title": "电子商务平台法规更新",
+  "label": null,
+  "date": "2025-07-03",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "《2024年消费者保护（电子贸易交易）条例》（“2024年条例”）已于2024年12月25日正式生效，取代了《2012年消费者保护（电子贸易交易）条例》（“2012年条例”）。"
  },
  {
   "slug": "public-consultation-on-proposed-framework-for-sustainability-assurance",
@@ -1797,6 +1829,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "On 30 April 2025, the Minister of Domestic Trade and Cost of Living issued the Price Control and Anti-Profiteering (Price Marking for Drugs) Order 2025 [P.U.(A) 141/2025] (“Order”) which took effect throughout Malaysia on 1 May…"
  },
  {
+  "slug": "药品价格标签新法令",
+  "title": "药品价格标签新法令",
+  "label": null,
+  "date": "2025-05-02",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "2025年4月30日，马来西亚国内贸易及生活成本部长发布了《2025年药品标价价格管制与反暴利法令》[P.U.(A) 141/2025]（“本法令”），并自2025年5月1日起在马来西亚全国生效."
+ },
+ {
   "slug": "covid-19-order-revoked-from-1-may-2025-malaysia-free-from-covid-19",
   "title": "Covid-19 Order revoked from 1 May 2025: Malaysia free from Covid-19",
   "label": null,
@@ -1975,6 +2017,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Intellectual Property",
   "authors": "Teh Hong Koon, Partner",
   "excerpt": "The requirement for suppliers of engine oil to obtain and display a certificate and conformity label in respect of engine oil under the Trade Descriptions (Certification and Marking of Engine Oil for Motor Vehicle) Order 2024…"
+ },
+ {
+  "slug": "机油的证书和合格标签要求推迟六个月执行",
+  "title": "机油的证书和合格标签要求推迟六个月执行",
+  "label": null,
+  "date": "2025-04-14",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "原定于2025年4月7日实施的《2024年贸易描述（机动车用机油认证与标记）命令》（“该命令”）要求发动机油供应商取得认证和合格标签的规定，已被推迟六个月，将于2025年10月7日正式生效。"
  },
  {
   "slug": "a-snapshot-of-trumps-latest-tariff-announcement",
@@ -2175,6 +2227,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Transaction News",
   "authors": "",
   "excerpt": "Skrine has advised Ekuiti Nasional Berhad on its successful divestment of its majority interest in pharmaceutical distributor Medispec Sdn Bhd to a leading Malaysian pharmaceutical group. Acquired in the midst of the Covid…"
+ },
+ {
+  "slug": "机油的证书和合格标签要求",
+  "title": "机油的证书和合格标签要求",
+  "label": null,
+  "date": "2025-03-12",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "自2025年4月7日起，任何人供应或提供用于机动车的机油，均需根据《2024年贸易描述（机动车用机油认证与标记）命令》（“命令”）申请证书和合格标签。"
  },
  {
   "slug": "malaysian-government-fixes-epf-contribution-rate-at-2-for-employers-and-foreign-employees",
@@ -2577,6 +2639,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "It may be recalled that in its coverage of the launch of the Johor-Singapore Special Economic Zone (“JS-SEZ”) on 7 January 2025, the Edge had reported that “A special corporate tax rate will be given to companies that undertake…"
  },
  {
+  "slug": "预览-柔佛-新加坡特区的优惠税率",
+  "title": "预览：柔佛-新加坡特区的优惠税率",
+  "label": null,
+  "date": "2025-01-17",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "回顾2025年1月7日《The Edge》报道柔佛-新加坡特区（“JS-SEZ”）启动时提到，“将在JS-SEZ内进行新投资和增值活动的公司将享有特别的企业税率，个人所得税率将由马来西亚财政部稍后公布。”"
+ },
+ {
   "slug": "ways-to-secure-and-preserve-evidence-the-doorstep-delivery-order-vs-anton-piller",
   "title": "Ways to Secure and Preserve Evidence: The Doorstep Delivery Order vs Anton Piller",
   "label": null,
@@ -2667,6 +2739,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "On 23 December 2024, Bursa Malaysia Berhad (“Bursa Malaysia”) introduced amendments to the Main Market Listing Requirements (“Main LR”) and ACE Market Listing Requirements (“ACE LR”) of Bursa Malaysia Securities Berhad…"
  },
  {
+  "slug": "柔佛-新加坡特别经济区启动亮点",
+  "title": "柔佛-新加坡特别经济区启动亮点",
+  "label": null,
+  "date": "2025-01-09",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": "Sheba Gumis, Francine Ariel Paul",
+  "excerpt": "马来西亚和新加坡政府于2025年1月7日交换了关于设立柔佛-新加坡特别经济区（“JS-SEZ”）的协议，此举距最初达成协议约一年。协议交换活动是在第11届马来西亚-新加坡领导人隱居處期间进行的，此外还涉及交换了其他几个双边协议。"
+ },
+ {
   "slug": "bursa-malaysia-seeks-feedback-on-proposed-amendments-to-rules-of-bursa-malaysia-depository",
   "title": "Bursa Malaysia seeks feedback on Proposed Amendments to Rules of Bursa Malaysia Depository",
   "label": null,
@@ -2715,6 +2797,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Corporate",
   "authors": "Tan Wei Xian",
   "excerpt": "As Malaysia positions itself as a leading digital hub in Southeast Asia, the data centre industry plays a pivotal role in driving economic growth and boosting Malaysia’s global competitiveness. Recognising the importance of…"
+ },
+ {
+  "slug": "马来西亚数据中心可持续发展指南",
+  "title": "马来西亚数据中心可持续发展指南",
+  "label": null,
+  "date": "2025-01-03",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "随着马来西亚定位为东南亚领先的数字经济中心，数据中心行业在推动经济增长和提升马来西亚全球竞争力方面发挥着关键作用。认识到可持续发展的重要性，马来西亚致力于通过减少能源消耗和碳足迹，推动数据中心基础设施发展，以实现马来西亚2050年净零排放的目标。"
  },
  {
   "slug": "covid-19-order-extended-to-30-june-2025",
@@ -3637,6 +3729,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "The Securities Commission Malaysia (“SC”) issued a media release on 30 August 2024 requiring all companies listed on the Main Market or the ACE Market of Bursa Malaysia (“PLCs”) to hold their general meetings by way of hybrid or…"
  },
  {
+  "slug": "海湾合作委员会于对来自中国和马来西亚的用于启动活塞发动机的蓄电池启动反倾销调查",
+  "title": "海湾合作委员会于对来自中国和马来西亚的用于启动活塞发动机的蓄电池启动反倾销调查",
+  "label": null,
+  "date": "2024-09-03",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "在2024年8月14日，阿拉伯国家海湾合作委员会技术秘书处反不正当贸易行为办公室（简称“GCC-TSAIP”）对来自中华人民共和国和马来西亚（“目标国家”）或目标国家出口的用于启动活塞发动机的蓄电池（归类于协调系统编码8507.1000，以下简称“涉案商品”）进口进行了反倾销调查。海湾合作委员会（“GCC”）由沙特阿拉伯、阿联酋、卡塔尔、科威特、巴林和阿曼六个中东国家组成。"
+ },
+ {
   "slug": "glomac-to-raise-up-to-rm3-billion-via-sukuk-programme",
   "title": "Glomac to Raise up to RM3 billion via Sukuk Programme",
   "label": "Transaction News",
@@ -4557,6 +4659,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "Bursa Malaysia Berhad (“Bursa Malaysia”) issued a media release on 13 May 2024 announcing that its wholly-owned subsidiary, Bursa Carbon Exchange (“BCX”) will be hosting its first auction of Malaysian carbon credits from the…"
  },
  {
+  "slug": "马来西亚数据中心投资",
+  "title": "马来西亚数据中心投资",
+  "label": null,
+  "date": "2024-05-15",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "在全球数码化时代，数据中心的需求与其解决方案迅速增加，马来西亚无疑展示了其吸引该行业投资的能力，吸引了Bridge Data Centre, GDS Holdings和NTT Ltd等公司在马来西亚建立数据中心。马来西亚是一个潜在的枢纽，以其丰富的资源(人力资源和土地)、发达的电信基础设施、极其可靠的电力供应和政府的鼎力支持，而领先于泰国和印度尼西亚等其他东南亚国家。"
+ },
+ {
   "slug": "malaysian-government-launches-the-national-anti-corruption-strategy-2024-2028",
   "title": "Malaysian Government launches the National Anti-Corruption Strategy 2024-2028",
   "label": null,
@@ -4677,6 +4789,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "On 24 April 2024, the United States (“US”) Department of Commerce and the US International Trade Commission initiated anti-dumping and countervailing investigations on crystalline silicon photovoltaic cells, whether or not…"
  },
  {
+  "slug": "马来西亚委任首个国家存储机构",
+  "title": "马来西亚委任首个国家存储机构",
+  "label": null,
+  "date": "2024-04-26",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "马来西亚知识产权公司（MyIPO）在2024年全国知识产权日和庆祝世界知识产权日颁奖典礼上宣布了马来西亚首个国家存储机构。"
+ },
+ {
   "slug": "bank-negara-raises-the-bar-for-financial-services-providers-in-treatment-of-financial-consumers",
   "title": "Bank Negara raises the bar for Financial Services Providers in Treatment of Financial Consumers",
   "label": null,
@@ -4685,6 +4807,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Islamic Finance",
   "authors": "Sharifah Shafika Alsagoff, Hafidah Aman Hashim, Lee Ai Hsian",
   "excerpt": "On 27 March 2024, Bank Negara Malaysia (“BNM”) issued the revised Policy Document on Fair Treatment of Financial Consumers (“the Revised Policy Document”). The Revised Policy Document supersedes a policy document by the same name…"
+ },
+ {
+  "slug": "马来西亚反假冒-当前法律措施概览",
+  "title": "马来西亚反假冒: 当前法律措施概览",
+  "label": null,
+  "date": "2024-04-24",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "一键购买、快速便捷、隔夜送达、足不出户即可购买您的所有需求——这些听起来是不是很熟悉？疫情过后，我们都已经习惯了，在某些情况下，甚至沉迷于在线零售的无缝便捷性。随着全球化和数字互联达到顶峰，假冒商品的威胁给经济和社会带来了重大挑战。"
  },
  {
   "slug": "guidelines-on-adjudication-of-debts-for-compromises-and-arrangements",
@@ -8437,6 +8569,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "The passing of the Control of Tobacco Product and Smoking Bill 2022 (‘the Bill’) suffered a delay as the Dewan Rakyat (House of Representatives) of the Malaysian Parliament agreed on 2 August 2022 to a proposal to refer the Bill…"
  },
  {
+  "slug": "商标法速览-马来西亚联邦法院针对平行进口辩护采取限制性立场",
+  "title": "商标法速览：马来西亚联邦法院针对平行进口辩护采取限制性立场",
+  "label": null,
+  "date": "2022-08-08",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "在 2022 年 6 月 3 日的裁决中，马来西亚联邦法院在Guangzhou Light Industry & Trade Group Ltd & 2 Ors vs Lintas Superstore Sdn Bhd 案中明确限制了商标侵权和仿冒诉讼中使用平行进口的辩护。其中，法院认为当(i)商品具有地域限界 （在本案中，指定的商品被标注为 “仅限于中国销售”); 及 (ii)…"
+ },
+ {
   "slug": "malaysian-government-to-levy-sales-tax-on-low-value-goods-sold-online-and-brought-into-malaysia",
   "title": "Malaysian Government to levy sales tax on low value goods sold online and brought into Malaysia",
   "label": null,
@@ -9047,6 +9189,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "On 29 April 2022, Bank Negara Malaysia (‘BNM’) issued three policy documents on financial reporting, namely:"
  },
  {
+  "slug": "经修订的职业安全及卫生法令-主要修订",
+  "title": "经修订的职业安全及卫生法令 - 主要修订",
+  "label": null,
+  "date": "2022-05-10",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "2020年职业安全及卫生（修订）法案（“2020年 OSH（修订）法案”）和2020年工厂及机械（废除）法案 （统称 “法案” ）由国会下议院和上议院分别于2021年10月27日和2021年12月13日通过。该法案将在被御准后成为法律，并由人力资源部部长（“部长”）透过政府宪报告知生效日期。"
+ },
+ {
   "slug": "50-tax-exemption-on-investments-in-shares-offered-on-equity-crowdfunding-platforms",
   "title": "50% tax exemption on investments in shares offered on Equity Crowdfunding Platforms",
   "label": null,
@@ -9225,6 +9377,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Tax",
   "authors": "Desmond Liew, Angela Hii",
   "excerpt": "The Malaysian Government recently issued eight subsidiary legislation to extend the deadline for applying for incentives in two of Malaysia’s development corridors, namely the Sabah Development Corridor (‘SDC’) and the East Coast…"
+ },
+ {
+  "slug": "未注册的特许经营权请当心",
+  "title": "未注册的特许经营权请当心!",
+  "label": null,
+  "date": "2022-04-06",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "在Dr H K Fong Brainbuilder Pte Ltd v SG-Maths Sdn Bhd & Ors [2021] 1 CLJ 155，马来西亚上诉法院确认未注册的特许经营合同因违法而无效。这件案子强调特许经营注册的要求适用于外国和本地特许人。"
  },
  {
   "slug": "companies-commission-of-malaysia-issues-new-guidelines-on-company-names",
@@ -9477,6 +9639,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "Recently, the local media have dedicated a substantial number of newsprint columns to comments by various stakeholders on the proposed Residential Tenancies Act (‘the Proposed Act’)."
  },
  {
+  "slug": "中华人民共和国数据安全法-企业需知道些什么",
+  "title": "中华人民共和国数据安全法 - 企业需知道些什么？",
+  "label": null,
+  "date": "2022-03-10",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "中华人民共和国数据安全法》（“DSL”）于2021年6月10日正式通过，自2021年9月1日起施行。鉴于将施加的新义务，企业将有不到三个月的过渡期来自我审查和自我评估其数据处理活动，如下所述。"
+ },
+ {
   "slug": "regulating-the-unregulated-regulating-the-malaysian-unregulated-services-sector",
   "title": "Regulating the Unregulated? Regulating the Malaysian Unregulated Services Sector",
   "label": null,
@@ -9647,6 +9819,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "Setia HC Ventures Sdn Bhd (“Setia HC Ventures”), a wholly owned subsidiary of S P Setia Berhad, entered into a joint venture with Qualitas Medical Group Sdn Bhd (“Qualitas”) on 9 February 2022 to establish and operate an…"
  },
  {
+  "slug": "聘请外籍专业人士-政府发布进一步的澄清",
+  "title": "聘请外籍专业人士：政府发布进一步的澄清",
+  "label": null,
+  "date": "2022-02-10",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "马来西亚政府于2020 年12月29日发布了有关在国家就业网站（MYFutureJobs）刊登职位空缺广告以聘请外籍专业人士的常见问题 No.2/2020（“常见问题No.2”）。该常见问题No.2提供了有关于聘请外籍专业人士前必须为空缺的职位刊登征聘广告的额外新条件，而该条件已在2021年1月1日 生效。"
+ },
+ {
   "slug": "the-amended-occupational-safety-and-health-act-key-changes",
   "title": "The Amended Occupational Safety and Health Act – Key Changes",
   "label": null,
@@ -9815,6 +9997,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Intellectual Property",
   "authors": "Natalie Lim, Cheam Tat Sean",
   "excerpt": "With everyone from CNN to luddites talking about NFTs, we’ve embarked on a two-part article to kick off the new year of 2022 and demystify NFT, an acronym so popular that Collins Dictionary declared it as 2021’s word of the year…"
+ },
+ {
+  "slug": "马来西亚-我的第二家园-计划-政府只针对原有参与者豁免新条例",
+  "title": "“马来西亚，我的第二家园”计划：政府只针对原有参与者豁免新条例",
+  "label": null,
+  "date": "2022-01-12",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "内政部长，拿督斯里韩沙再努丁在马来西亚国会下议院为第12大马计划进行总结呈词时宣布，“马来西亚，我的第二家园”计划 （‘MM2H’）的原有参与者只需要遵守于8月11日重新启动的MM2H计划九个条件中的其中两个条件。这两个条件分别是："
  },
  {
   "slug": "rules-for-double-deduction-of-tax-for-expenditure-for-vendor-development-programme-gazetted",
@@ -10075,6 +10267,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Tax",
   "authors": "Desmond Liew, Faith Chan",
   "excerpt": "The rules relating to exchange of tax information have been updated and expanded with the publication of the Income Tax (Exchange of Information) Rules 2021 [P.U.(A) 436/2021] (‘the 2021 Rules’) on 1 December 2021. The 2021 Rules…"
+ },
+ {
+  "slug": "无人机游戏",
+  "title": "无人机游戏",
+  "label": null,
+  "date": "2021-12-02",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "过去几年，随着科技的进步和价格变得更加实惠，无人机的受欢迎程度急速飙升。 在休闲娱乐方面，大众可使用无人机进行高空拍摄，摄取令人震撼的高清视频和照片。 在商业上，无人机的使用在众多行业中（例如农业、建筑、摄影、石油和天然气、勘测工程和电信）很显著地提供了可观的成本节约和安全优势。"
  },
  {
   "slug": "bank-negara-issues-exposure-draft-of-agent-oversight-framework-for-money-services-business",
@@ -12337,6 +12539,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "excerpt": "On 11 December 2020, the Ministry of International Trade and Industry (“MITI”) made an affirmative final determination and imposed definitive anti-dumping duties on imports of flat rolled products of non-alloy steel plated or…"
  },
  {
+  "slug": "避免与贪污罪行相关的企业刑事责任",
+  "title": "避免与贪污罪行相关的企业刑事责任",
+  "label": null,
+  "date": "2020-12-16",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "马来西亚2009年反贪污委员会法令（“反贪法令”）新制定的第17A条文阐明了多项与商业机构管理相关的企业刑事责任与参与人士的个人法律责任。"
+ },
+ {
   "slug": "digital-assets-the-coming-of-age",
   "title": "Digital Assets : The Coming of Age?",
   "label": null,
@@ -12455,6 +12667,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": null,
   "authors": "Lim Koon Huan, Manshan Singh",
   "excerpt": "On 15 November 2020, the eagerly anticipated Regional Comprehensive Economic Partnership (“RCEP”) free trade agreement (“FTA”) was signed via a video link by ASEAN member states – Malaysia, Brunei, Cambodia, Indonesia, Laos…"
+ },
+ {
+  "slug": "聘请外籍专业人士的新要求",
+  "title": "聘请外籍专业人士的新要求",
+  "label": null,
+  "date": "2020-11-16",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "从2021年1月21日起，若雇主有意招聘外籍专业人士或外劳必须在国家就业网站“MYFutureJobs”刊登征聘广告。"
  },
  {
   "slug": "securities-commission-and-bursa-malaysia-introduce-framework-for-enhanced-rights-issue-mandate",
@@ -12595,6 +12817,16 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "practice": "Family Law",
   "authors": "Trevor Padasian, Ryan Jaafar",
   "excerpt": "Under the Practice Direction of the Chief Judge of Malaya No 2 of 2020 dated 22 September 2020 which came into force on 1 October 2020 (“Practice Direction No. 2/2020”), certain designated Sessions Court Judges in Peninsular…"
+ },
+ {
+  "slug": "马来西亚加入马德里体系的实施情况",
+  "title": "马来西亚加入马德里体系的实施情况",
+  "label": null,
+  "date": "2020-10-08",
+  "topic": null,
+  "practice": null,
+  "authors": "",
+  "excerpt": "马来西亚政府大约于11年前首次提议废除1976年马来西亚商标法令。此后陆陆续续有修正法案的风声，直到在马来西亚向世界知识产权组织递交加入马德里体系之商标保护的文件之前的几个月，相关新法案的一些特征才被零星地披露。2019年12月27日，2019年商标法令伴随着2019年商标条例以及2019年商标指南正式生效。本文旨在从一特定方面探讨这一新发展如何影响马来西亚商标申请的格局，即马来西亚在引入马德里体系后所带来的影响。"
  },
  {
   "slug": "2019年员工房屋-住宿和设施基本标准-修正-法令",

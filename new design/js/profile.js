@@ -697,6 +697,9 @@
   });
   (window.SKRINE_ALERTS || []).forEach(function (a) {
     if (!a.authors || !a.authors.split(/,\s*|\s+and\s+|\s*&\s*/).some(isMe)) return;
+    // 2.48.0: a Chinese-language Legal Update (the China Desk's) only while "Chinese Legal Updates in the main lists"
+    // is Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php; the mock-up shows the "No" view)
+    if (window.SKRINE_ZH_IN_LISTS !== true && /[\u3400-\u9fff]/.test(a.title || "")) return;
     var s = linkSlug(a.title);
     feed.push({ type: "Article", date: a.date, title: a.title, sub: a.label || a.topic || "",
       // img: window.SkrineTopicImage ? window.SkrineTopicImage(a.topic, a.title, a.practice) : "",

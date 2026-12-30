@@ -9,7 +9,12 @@
 (function () {
   "use strict";
 
-  var ALERTS = (window.SKRINE_ALERTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  // var ALERTS = (window.SKRINE_ALERTS || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  // 2.48.0: a Chinese-language Legal Update (the China Desk's) is listed here only while "Chinese Legal Updates in the
+  // main lists" is Yes (window.SKRINE_ZH_IN_LISTS, inc/china-alerts.php); its own page and the site search keep it.
+  // The mock-up shows the "No" view.
+  function zhDeskOnly(a) { return window.SKRINE_ZH_IN_LISTS !== true && /[\u3400-\u9fff]/.test((a && a.title) || ""); }
+  var ALERTS = (window.SKRINE_ALERTS || []).filter(function (a) { return !zhDeskOnly(a); }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
   var FX = window.SkrineFX || { observeReveal: function (el) { el.classList.add("is-visible"); }, attachTilt: function () {} };
   var LATEST = 4;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

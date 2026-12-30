@@ -85,6 +85,21 @@ function skrine_match_slug( $old, $map ) {
 			return $id;
 		}
 	}
+	// 2.48.0: then with the punctuation and dashes left out. The old site dropped some punctuation from an address and
+	// kept other marks ("从授权到挑战应对…", "…申请人，其…减免。"), where this site puts a dash ("从授权到挑战-应对…"), so the
+	// Chinese-language alerts' old addresses never matched (an English one with "malaysia-s" / "malaysias" neither)
+	$loose = function ( $s ) {
+		return preg_replace( '/[^a-z0-9\x{3400}-\x{9fff}]+/u', '', strtolower( (string) $s ) );
+	};
+	$o = $loose( $old );
+	if ( strlen( $o ) >= 12 ) {
+		foreach ( $map as $slug => $id ) {
+			$k = $loose( $slug );
+			if ( $k === $o || ( strlen( $k ) >= 12 && ( strpos( $k, $o ) === 0 || strpos( $o, $k ) === 0 ) ) ) {
+				return $id;
+			}
+		}
+	}
 	return 0;
 }
 

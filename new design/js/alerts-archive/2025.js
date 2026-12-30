@@ -1,4 +1,4 @@
-/* SKRINE — Older alerts (Archive): the full text of the 271 alerts of 2025, keyed by slug
+/* SKRINE — Older alerts (Archive): the full text of the 280 alerts of 2025, keyed by slug
    (same shape as alerts-full-data.js). Loaded by alert-page.js only when one of them is opened. */
 window.SKRINE_ALERTS_ARCHIVE_TEXT = window.SKRINE_ALERTS_ARCHIVE_TEXT || {};
 window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
@@ -14191,6 +14191,361 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
    {
     "n": 1,
     "html": "The writer acknowledges the assistance of Belinda Lim Ke Xin (Pupil) in the writing of this article."
+   }
+  ]
+ },
+ "马来西亚具有里程碑意义的地理标志执法行动-警钟敲响": {
+  "slug": "马来西亚具有里程碑意义的地理标志执法行动-警钟敲响",
+  "title": "马来西亚具有里程碑意义的地理标志执法行动：警钟敲响",
+  "label": null,
+  "date": "2025-09-17",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>马来西亚在加强其地理标志（GI）制度方面迈出了果断的一步。2025年9月9日，柔佛新山地方法庭首次依据《2022年地理标志法》<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> 对一家公司及其董事提起诉讼。该公司涉嫌在未获得已注册地理标志 &ldquo;Tenom Coffee&rdquo; 持有人的授权下，在1,368包咖啡产品上使用了带有 &ldquo;KK Tanom Coffee&rdquo; 字样的标识，该标识被认为间接指向了该注册地理标志<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。 该公司及其董事已对相关指控表示不认罪，案件将进入审讯程序。<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>此次执法行动不仅树立了法律先例，也对生产商、贸易商和消费者发出了强烈警示：地理标志是一种可执行的权利，滥用将带来严重后果。同时，这也凸显了地理标志权利人积极注册并维护其权利的重要性，以保护产品的真实性、文化遗产及其经济价值。</p>",
+   "<h2>&ldquo;Tenom Coffee&rdquo; (&ldquo;丹浓咖啡&rdquo;) 地理标志：值得保护的文化遗产</h2>",
+   "<p>东马在地理标志保护方面一直走在前列，其中&ldquo;丹浓咖啡&rdquo;是马来西亚最早注册的地理标志之一，是继&ldquo;砂拉越胡椒&rdquo;、&ldquo;沙巴茶&rdquo;及&ldquo;婆罗洲初榨椰子油&rdquo;之后，第4个登记在地理标志注册册上的产品<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>。该地理标志由益和咖啡厂有限公司（Yit Foh Coffee Factory Sdn Bhd）于2006年11月1日注册，涵盖原产于沙巴丹浓的咖啡粉、即溶咖啡、小包装咖啡、烘焙咖啡豆及相关产品。</p>",
+   "<p>&ldquo;丹浓咖啡&rdquo; 因其浓郁香气、独特风味及卓越口感而闻名，这些特色源于一种特殊的柴火加热与旋转滚筒式烘焙工艺。其所使用的咖啡豆为产自沙巴丹浓的罗布斯塔豆，该地区因其气候与地理条件极适宜种植罗布斯塔咖啡而备受推崇。</p>",
+   "<p>该注册地理标志确保只有依照特定工艺及特征，在沙巴丹浓生产的咖啡，才可使用&ldquo;丹浓咖啡&rdquo;名称进行销售。该地理标志不仅保护了一项产品，更守护了区域身份，支持了当地生计，并使该产品在国内外市场上都具备高端定位。</p>",
+   "<h2>为什么地理标志注册至关重要</h2>",
+   "<p>根据《2022年地理标志法》，一旦地理标志（GI）注册成功，注册人即获得专有权利，可根据注册中所载明的品质、声誉或特征，专门在相关商品上使用该地理标志。注册人也可在受控并一致的标准下授权他人使用该地理标志。在此法律框架下，&ldquo;使用&rdquo;包括：制造、进口、出口、要约销售、销售，或在与注册商品相关的活动中使用该地理标志。</p>",
+   "<p>《2022年地理标志法》提供了强有力的法律支持，使执法机构有权调查侵权投诉并提起刑事诉讼，注册人也可对侵权者提起民事诉讼。在当前市场竞争激烈、产品真实性日益受到关注的环境中，这是一项关键的保护措施。</p>",
+   "<h2>地理标志侵权行为及处罚概览</h2>",
+   "<p>未经授权使用注册地理标志在法律上是被禁止的。《2022年地理标志法》规定了相关的民事救济措施，并对未授权使用注册地理标志的行为设定了若干项刑事罪行及严厉处罚。</p>",
+   "<p><strong>刑事罪行</strong><sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
+   "<h2><em>对商品错误使用注册地理标志（</em><em>GI</em><em>）</em></h2>",
+   "<p>任何人在未经地理标志注册人同意的情况下，将注册的地理标志用于商品上，而该商品并非注册人、获授权使用人或有权使用该地理标志的人的真实商品，或该商品不符合注册地理标志中所载明的品质、声誉或特征的，即构成违法行为。该项罪行的适用范围广泛，可能涉及进口商、销售商，或出于贸易或制造目的而持有、保管或控制该类商品的任何人。</p>",
+   "<p>在此类案件的刑事诉讼中，被告人有责任证明其已获得地理标志注册人的同意。</p>",
+   "<p>一旦定罪，若违法者并非公司法人，将面临以下处罚：每一件贴有错误使用注册地理标志的商品，罚款不超过马币10,000，或 监禁不超过三年，或 两者兼施；若为第二次或后续再次犯案，则每件商品罚款不超过马币20,000，或监禁不超过五年，或两者兼施。</p>",
+   "<p>若违法者为公司法人，一经定罪，将面临：每一件贴有错误使用注册地理标志的商品，罚款不超过马币15,000；若为第二次或后续再次犯案，则每件商品罚款不超过马币30,000。</p>",
+   "<p>鉴于上述规定，若目前被提控的公司最终被裁定有罪，则其可能需就所持有的1,368包标有&ldquo;KK丹浓咖啡&rdquo;地理标志的咖啡，每包支付不超过马币15,000的罚款。</p>",
+   "<h2><em>进口或销售虚假地使用地理标志（</em><em>GI</em><em>）的商品</em></h2>",
+   "<p>根据2022年《地理标志法》（GIA 2022），任何人若为了贸易或制造的目的，将虚假地标注注册地理标志（GI）的商品进口至马来西亚，或销售、提供销售、陈列出售，或为贸易或制造的目的而持有、保管或控制该类商品，即构成犯罪。除非该人能够证明他已采取一切合理的预防措施以避免犯罪，并且在涉嫌犯罪发生时并无理由怀疑该地理标志的真实性，且在接获要求时，已向贸易说明助理监管官（&ldquo;助理监管官&rdquo;）提供其所知关于商品来源的所有信息。</p>",
+   "<p>上述行为的处罚，与本文前面提及的将注册地理标志虚假地应用于商品的违法行为所适用的处罚相同。</p>",
+   "<p><em>虚假宣称地理标志（GI）已注册</em></p>",
+   "<p>此外，任何人若明知或有理由相信其所作出的有关地理标志已注册，或该地理标志所适用于商品的虚假陈述为不实，仍然进行该虚假陈述，即构成犯罪。一经定罪，该人可被处以不超过<strong>马币10,000元</strong>的罚款。</p>",
+   "<h2><em>不遵守传召或拒绝作证</em></h2>",
+   "<p>地理标志注册官有权传召证人、在宣誓下接收证据，并要求提交任何文件或物品。任何人在没有合法理由的情况下不服从注册官的传召或要求，即构成犯罪。一经定罪，可被处以不超过<strong>马币2,000元</strong>的罚款，或不超过<strong>三个月</strong>的监禁，或两者兼施。</p>",
+   "<p><strong>投诉机制</strong><sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup></p>",
+   "<p>利害关系人<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup> 可向助理监管官提出投诉，说明违法者的身份、涉嫌违法行为发生的场所及违法行为的具体细节，以便其展开调查。</p>",
+   "<p>在进行调查时，助理监管官可指示任何人提供与所指控的违法行为相关的信息或文件，或出面接受问讯。如所要求的文件并不在该人保管之中，他必须根据自己所知及所信，说明最后一位已知持有该文件者的身份及其下落。</p>",
+   "<p>未遵从或拒绝遵从该指示即构成违法行为。一经定罪，该人可被处以不超过马币50,000元的罚款。</p>",
+   "<p>《2022年地理标志法》不仅强制要求披露信息和文件，若任何人明知所披露的信息为虚假或具误导性，或故意遗漏重要信息、证据或文件，也构成违法行为。一经定罪，该人可被处以不超过马币100,000元的罚款。</p>",
+   "<p>此外，根据《2022年地理标志法》，任何人若为欺骗助理监管官，或为妨碍、延误或阻碍调查的进行，而故意销毁、隐藏、毁坏或篡改，或发送、企图发送、或共谋将任何商品、文件、材料、物品或其他物件从其场所移走或运出马来西亚，也属违法行为。一经定罪，违法者可被处以不超过马币100,000元的罚款。</p>",
+   "<h2><em>助理监管官的权力</em></h2>",
+   "<p>助理监管官有权在无须逮捕令的情况下，逮捕任何他有合理理由相信已实施或正企图实施以下违法行为的人：即将注册地理标志虚假地应用于商品，或为进口、销售、贸易或制造目的而持有虚假地标注注册地理标志的商品。被逮捕的人必须被带往最近的警察局，并根据刑事程序法处理。</p>",
+   "<p>助理监管官亦可在合理时间内进入任何场所（不包括住宅场所），以扣押或扣留任何商品、文件、材料、物品或其他东西，或要求授权人员开启任何容器或售货机。</p>",
+   "<p>作为替代，助理监管官也可以选择在场所或容器内封存相关的商品、文件、材料、物品或其他东西。</p>",
+   "<p>任何人非法破坏、干扰或损坏该封条，或移走被封物品，或企图如此行为，即构成违法。</p>",
+   "<p><strong>民事救济</strong><sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup></p>",
+   "<p>除了刑事执法之外，地理标志权利人或相关利益方还可以针对误导性或不公平使用地理标志提起民事诉讼。可采取的救济措施包括禁令、赔偿金或利润清算以及其他衡平法救济。</p>",
+   "<p>这种结合刑事和民事渠道的双轨执法机制，为维护地理标志</p>",
+   "<h2>地理标志保护日益升温</h2>",
+   "<p>截至2024年12月，马来西亚已收到146份地理标志申请，注册地理标志127项，其中包括109项本地地理标志和18项外国地理标志<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>。这反映了尤其是在东马地区日益增长的兴趣和意识，东马一直走在前列，得益于强有力的地方倡议和支持。</p>",
+   "<p>此次执法行动很可能会加速这一趋势，传递一个明确信号：地理标志权利不仅仅是象征性的&mdash;&mdash;它们是真实的、可执行的，并且受马来西亚法律保护。</p>",
+   "<h2>关键要点</h2>",
+   "<p>此次执法行动为利益相关者强调了几个关键要点。对于生产者而言，强调了注册地理标志并积极监控其使用的重要性。注册为保护产品的完整性及其独特特征免受滥用提供了法律基础。</p>",
+   "<p>对于消费者来说，此案例强化了地理标志标签商品真实性的价值，有助于建立信任并确保质量稳定。对于更广泛的地理标志领域，这类执法行动既能对潜在侵权者起到威慑作用，也能推动企业、生产者和贸易商，尤其是在地理标志采用较为缓慢的马来西亚半岛地区，提高合规意识和认知度。</p>",
+   "<h2>马来西亚地理标志保护的关键时刻</h2>",
+   "<p>尽管&ldquo;KK Tanom Coffee&rdquo;案的结果尚未确定，但该案件标志着马来西亚地理标志领域的一个关键时刻，强调了注册地理标志在保护本地文化遗产及确保与地理来源紧密相关产品真实性方面的重要作用。</p>",
+   "<p>这一信息对生产者、消费者和贸易商来说都十分明确：地理标志不仅仅是营销标签，而是可执行的法律权利，保护声誉，保证质量，并强化地方经济。积极注册和严密执法不是可选项，而是保障这些权利和维护地理标志产品独特身份的必要措施。</p>",
+   "<p>本文作者：<a href=\"profile.html?p=teh-hong-koon\">郑芳君</a>（Skrine知识产权法律事务所合伙人）</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "The GIA 2022 replaced the Geographical Indications Act 2000 when the former came into force on 18 March 2022."
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.thestar.com.my%2Fnews%2Fnation%2F2025%2F09%2F09%2Fgrounds-for-a-trial-coffee-firm-director-first-to-be-charged-under-geographical-protection-law&amp;data=05%7C02%7CKCK%40Skrine.com%7C4b97f9f57bf1424c3c9908ddef68f1a0%7Cc8ad7181aeee4642822e51c231e5f9b5%7C0%7C0%7C638929956222547108%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=o0K9XNlMcaUEN8EWXADsduG%2BeZ3XSegYArkGVFMOKHA%3D&amp;reserved=0\" target=\"_blank\" rel=\"noopener\">Grounds for a trial: Coffee firm, director first to be charged under geographical protection law</a>; The Star Online; 9 September 2025."
+   },
+   {
+    "n": 3,
+    "html": "The Sessions Court has set the case for mention on 8 October 2025."
+   },
+   {
+    "n": 4,
+    "html": "<a href=\"https://www.myipo.gov.my/statistic-application-registration\" target=\"_blank\" rel=\"noopener\">https://www.myipo.gov.my/statistic-application-registration</a>."
+   },
+   {
+    "n": 5,
+    "html": "Sections 34-38 GIA 2022."
+   },
+   {
+    "n": 6,
+    "html": "Sections 39-62 GIA 2022."
+   },
+   {
+    "n": 7,
+    "html": "An &ldquo;interested person&rdquo; in relation to goods identified by a GI, means a producer or trader of the goods, or an association of such producers or traders or of both."
+   },
+   {
+    "n": 8,
+    "html": "Section 77 GIA 2022."
+   },
+   {
+    "n": 9,
+    "html": "<a href=\"https://www.myipo.gov.my/statistic-application-registration\" target=\"_blank\" rel=\"noopener\">https://www.myipo.gov.my/statistic-application-registration</a>."
+   }
+  ]
+ },
+ "新的附属立法授权环境违法行为的执法权在宪报发布": {
+  "slug": "新的附属立法授权环境违法行为的执法权在宪报发布",
+  "title": "新的附属立法授权环境违法行为的执法权在宪报发布",
+  "label": null,
+  "date": "2025-07-11",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>《2025年环境质量（将权力授权予政府部门、地方当局及公司）命令》[P.U.(A) 207/2025]（简称&ldquo;2025年授权命令&rdquo;）已于2025年7月8日生效。</p>",
+   "<p>根据2025年授权命令，环境总监（简称&ldquo;总监&rdquo;）将《1974年环境质量法令》（EQA）及其附属法令下若干环境违法行为的执法权，授权予列于该命令附表中的政府部门、地方当局或公司。该命令的主要内容如下：</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td><strong>序号</strong></td><td>政府部门、地方当局或公司</td><td><strong>执法人员</strong></td><td><strong>涉及罪行</strong></td></tr><tr><td>1.</td><td>皇家马来西亚警察</td><td>《1967年警察法令》第2条所界定的警员</td><td>第27(2)条 &ndash; 向马来西亚水域排放油；<br> 第29(2)条 &ndash; 向马来西亚水域排放废物；第29A(5)条 &ndash; 露天焚烧；<br> 第34B(4)条 &ndash;未经环境总监事先书面批准，堆放、倾倒等方式处理列明废物</td></tr><tr><td>2.</td><td>马来西亚武装部队</td><td>《1972年武装部队法令》第2条所界定的皇家马来西亚海军现役人员</td><td>第27(2)条 &ndash; 向马来西亚水域排放油；<br> 第29(2)条 &ndash; 向马来西亚水域排放废物；</td></tr><tr><td>3.</td><td>马来西亚卫生部</td><td>州卫生局局长、公卫副局长、县卫生官、环境卫生官及助理环境卫生官</td><td>第29A(5)条 - 露天焚烧</td></tr><tr><td>4.</td><td>马来西亚海事局</td><td>根据《1952年商船条例》《1960年沙巴商船条例》《1960年砂拉越商船条例》任命的港口官</td><td>第27(2)条 &ndash; 向马来西亚水域排放油；<br> 第29(2)条 &ndash; 向马来西亚水域排放废物；</td></tr><tr><td>5.</td><td>马来西亚渔业局</td><td>根据《1985年渔业法令》第2条界定的渔业官员</td><td>第27(2)条 &ndash; 向马来西亚水域排放油；<br> 第29(2)条 &ndash; 向马来西亚水域排放废物；</td></tr><tr><td>6.</td><td>马来西亚消防与拯救局</td><td>一级和二级高级消防总监、消防总监、副总监、助理总监、一级、二级和三级消防官</td><td>第29A(5)条 - 露天焚烧；<br> 《1999年环境质量（哈龙管理）条例》第4,5, 6, 7, 8, 9, 12, 13, 14, 15和 16条，<br> 使用新的便携式哈龙灭火器、安装新的固定式哈龙灭火系统、排放哈龙、将回收的哈龙移出马来西亚</td></tr><tr><td>7.</td><td>排水与灌溉局</td><td>技术员、助理工程师及工程师</td><td>第34A(8)条 &ndash; 因规定活动所引致的环境影响报告</td></tr><tr><td>8.</td><td>沙巴森林局</td><td>根据《1968年森林条例》界定的森林官</td><td>第29A(5)条 - 露天焚烧；</td></tr><tr><td>9.</td><td>半岛马来西亚野生动物及国家公园局</td><td>根据《2010年野生动物保护法令》界定的官员</td><td>第34A(8)条 - 因规定活动所引致的环境影响报告</td></tr><tr><td>10．</td><td>国家固体废物管理局</td><td>固体废物与公共清洁管理总监、副总监、局长、副局长、助理局长及根据《2007年固体废物与公共清洁管理法令》第5条任命的其他官员</td><td>第22(3)条 &ndash; 大气污染；<br> 第25(3)条 &ndash; 内陆水体污染</td></tr><tr><td>11.</td><td>纳闽公司</td><td>根据《2001年纳闽公司法令》任命的首席执行官及执法主管、总检查员、检查员、高级助理环境卫生官和助理环境卫生官</td><td>第29A(5)条 - 露天焚烧；</td></tr><tr><td>12.</td><td>固体废物与公共清洁管理公司</td><td>根据《2007年固体废物与公共清洁管理公司法令》任命的首席执行官及任何官员</td><td>第34B(4)条 - 未经环境总监事先书面批准，堆放、倾倒等方式处理列明废物</td></tr><tr><td>13.</td><td>吉隆坡市政厅、市议会、县议会</td><td>各市议会、县议会的卫生官、环境官、执法官、助理公共卫生官、助理执法官、公共卫生助理、清洁主管、市政官、助理官员等；吉隆坡市政厅的各级主管及技术员；纳闽市议会的副秘书、市议会官员和助理执法人员</td><td>第29A(5)条 - 露天焚烧；</td></tr></tbody></table></div>",
+   "<p>同时，2025年授权命令废除了以下授权命令：</p>",
+   "<ul><li>《1993年环境质量（授权海洋污染控制权力）命令》[P.U.(A) 276/1993]；</li><li>《1994年环境质量（授权海洋污染控制权力）命令》[P.U.(A) 537/1994]；</li><li>《2000年环境质量（授权权力）（露天焚烧调查）命令》[P.U.(A) 311/2000]；</li><li>《2000年环境质量（授权权力）（哈龙管理）命令》[P.U.(A) 490/2000]；</li><li>《2002年环境质量（授权权力）（布城公司）命令》[P.U.(A) 233/2002]；</li><li>《2012年环境质量（授权权力）（侵蚀与沉积物控制调查）命令》[P.U.(A) 436/2012]。</li></ul>",
+   "<h2>评论：</h2>",
+   "<p>需要注意的是，2025年授权命令不仅仅是对已废止命令内容的整合。部分新机构，如马来西亚半岛野生动物与国家公园局及国家固体废物管理局，现已获得针对《环境质量法令》部分条文的执法权。而另一些机构，如关税局，以前曾在1993年授权命令下拥有调查第27及第29条违法行为的权限，现在则未包含在2025年命令附表中。相应的调查权限已被授权予皇家马来西亚警察、马来西亚武装部队、马来西亚海事局和渔业局。</p>",
+   "<p>2025年授权命令对执法机构和执法人员的整合与列明，为公众和相关单位提供了一个清晰的参考，明确了哪些政府部门与地方当局已被授权行使执法权力。</p>",
+   "<p>作者为思纪龄ESG事务小组<a href=\"profile.html?p=to-puan-janet-looi\"><em>To&rsquo; Puan Janet Looi</em></a><em> (</em>合伙人<em>) and </em><a href=\"people.html\"><em>Tham Zhi Jun</em></a><em> (</em>律师<em>).</em></p>",
+   "<p>由<a href=\"profile.html?p=teh-hong-koon\"><em>郑芳君</em></a>合伙人<em>律师 </em>翻译。</p>",
+   "<p><em>本通告仅包含一般性信息，不构成法律意见或法律建议，也不应作为依赖依据。如需更多信息，敬请联系skrine@skrine.com。</em></p>"
+  ],
+  "notes": []
+ },
+ "电子商务平台法规更新": {
+  "slug": "电子商务平台法规更新",
+  "title": "电子商务平台法规更新",
+  "label": null,
+  "date": "2025-07-03",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>2025年6月25日</p>",
+   "<p>《2024年消费者保护（电子贸易交易）条例》（&ldquo;2024年条例&rdquo;）已于2024年12月25日正式生效，取代了《2012年消费者保护（电子贸易交易）条例》（&ldquo;2012年条例&rdquo;）。</p>",
+   "<p>2012年条例及2024年条例的宗旨皆为保障通过电子方式购买商品或服务的消费者权益，主要通过强制披露特定信息及对电商平台和卖家设定义务与责任来达到该目的。</p>",
+   "<p>以下是部分关键修订与要求的摘要：</p>",
+   "<ul><li><strong>适用范围</strong></li></ul>",
+   "<div class=\"ar-table\"><table><thead><tr><th></th><th><strong>2012年条例</strong></th><th><strong>2024年条例</strong></th></tr></thead><tbody><tr><td><strong>线上市场（Online marketplace）</strong></td><td><em>指第三方以贸易为目的，在网站上推广商品或服务的平台</em></td><td><em>指任何通过电子方式进行的由供应商操作的电子贸易平台</em></td></tr><tr><td><strong>线上市场经营者（Online marketplace operator）</strong></td><td><em>指提供线上市场服务的人</em></td><td><em>指为贸易或广告目的而提供或操作线上市场的任何人</em></td></tr><tr><td><strong>线上市场供应商（Online marketplace supplier）</strong></td><td><em>不适用</em></td><td><em>指通过线上市场进行贸易或广告的任何人</em></td></tr></tbody></table></div>",
+   "<ul><li><strong>强制披露信息 &ndash; </strong>线上市场供应商/卖家必须披露以下信息： <ul><li>姓名及联系方式（地址、电邮、电话号码等）</li><li>商品的适当描述</li><li>价格</li><li>付款方式</li><li>销售条款和条件</li><li>预计交货时间</li><li>符合主管当局规定的相关安全与健康标准的认证（若有）</li></ul></li><li><strong>语言要求 &ndash; </strong>上述强制披露信息必须以国家语言（马来语）呈现。其他语文版本的翻译可作补充用途，但不可取代马来语版本。</li><li><strong>新增义务 &ndash; </strong>2024年条例也明确规定线上市场供应商须：(a) 承担物品与描述严重不符或存在瑕疵时的重新配送费用；(b) 提供合理合格的服务（若涉及服务交易）；(c) 允许消费者纠正错误；(d) 不得无故延迟确认订单。</li><li><strong>平台经营者的责任 &ndash; </strong>平台经营者亦须履行以下职责： <ul><li>在允许线上市场供应商/卖家进行电子贸易交易前，确保其已提供强制披露的信息；</li><li>提供投诉渠道让消费者就电子贸易交易进行投诉；</li><li>确保由线上市场供应商提供的广告不违反2024年条例。</li></ul></li></ul>",
+   "<p>尽管从法律字面上来看，2024年条例已实施近六个月，但根据新闻报导，国内贸易及生活成本部目前暂缓执行某些规定，特别是关于国家语言的披露要求 <sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> <sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。</p>",
+   "<ul><li><strong>评论</strong></li></ul>",
+   "<p>媒体普遍关注国家语言披露的新规定。据悉，至少有一家主要电商平台已宣布准备推出自动翻译工具，以协助其符合新语言要求。</p>",
+   "<p>我们欢迎2024年条例新增的一项重要规定：凡商品或服务须经主管机关的安全或健康认证，线上卖家必须披露相关认证信息。这一举措回应了我们长期以来的关切。多年来，我们曾协助多个涉及监管商品（如农药、毒药等）的行业协会与企业，持续应对非法或非正规产品在市场上泛滥所带来的挑战。企业不得不反复向电商平台举报相关商品，要求将其下架，陷入无休止的&ldquo;举报&mdash;下架&mdash;再上架&rdquo;循环，既耗费资源，也扰乱了正常市场秩序。</p>",
+   "<p>至于2024年条例是否将在<strong>马来西亚电子商务法全面审查完成后才全面强制执行</strong>，仍有待观察。<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>作者为思纪龄产品法律事务组 <a href=\"profile.html?p=melissa-long\">Melissa Long</a> (合伙人) 与 <a href=\"people.html?q=Cheam%20Tat%20Sean\">Cheam Tat Sean</a> (律师)。</p>",
+   "<p>由郑芳君律师和 谢家轩律师翻译。</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "原定于2025年6月24日起全面执行，但据报导及一大型电商平台的最新更新，全面执行日期再次处于未定状态。"
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://www.malaymail.com/news/malaysia/2025/06/23/e-commerce-malay-language-rule-paused-ministry-to-gather-feedback-from-sellers/181337\" target=\"_blank\" rel=\"noopener\">https://www.malaymail.com/news/malaysia/2025/06/23/e-commerce-malay-language-rule-paused-ministry-to-gather-feedback-from-sellers/181337</a>"
+   },
+   {
+    "n": 3,
+    "html": "参阅我们早前关于此审查的简报：<a href=\"alert.html?a=review-of-malaysias-electronic-commerce-law-nears-completion-expected-by-august-2025\">https://www.skrine.com/insights/alerts/june-2025/review-of-malaysia-s-electronic-commerce-law-nears</a>"
+   }
+  ]
+ },
+ "药品价格标签新法令": {
+  "slug": "药品价格标签新法令",
+  "title": "药品价格标签新法令",
+  "label": null,
+  "date": "2025-05-02",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>2025年4月30日，马来西亚国内贸易及生活成本部长发布了《2025年药品标价价格管制与反暴利<strong>法</strong>令》[P.U.(A) 141/2025]（&ldquo;本<strong>法</strong>令&rdquo;），并自2025年5月1日起在马来西亚全国生效.</p>",
+   "<p>根据本<strong>法</strong>令，每个私人医疗机构¹ 和 社区药房² 现在必须：</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>a)</td><td>对摆放出售并可供消费者查看或看到的药品贴上价格标签或标示价格.<br></td></tr><tr><td>b)</td><td>对于未展示或不公开展示、消费者无法看到或查看的药品，应保有并展示一份药品价格清单. 该清单：<br> 必须包括药品的通用名称或活性成分、药效强度、商品名及每单位的售价. <br> 可为实体、电子形式，或任何适合该私人医疗机构或社区药房使用情况的工具或设备. <br> 必须可供消费者查看和/或清晰可见.</td></tr></tbody></table></div>",
+   "<p>价格标签、标示或价格清单可使用马来语或英语，价格必须以令吉与仙表示。标签的字体大小、颜色及位置也必须足够明显.</p>",
+   "<p>不遵守本<strong>法</strong>令属于刑事犯罪，个人最高可被罚款RM50,000.00，公司最高可被罚款RM100,000.00.</p>",
+   "<p>本<strong>法</strong>令不适用于兽用药品。</p>",
+   "<p>作者为思纪龄律师事务所产品法律事务组合伙人<a href=\"profile.html?p=melissa-long\"><em>Melissa Long</em></a><em>.</em></p>",
+   "<p>由<a href=\"profile.html?p=teh-hong-koon\"><em>郑芳君</em></a><em>合伙人律师 </em>翻译。</p>",
+   "<p><em>本通告仅包含一般性信息，不构成法律意见或法律建议，也不应作为依赖依据。如需更多信息，敬请联系skrine@skrine.com。</em></p>",
+   "<p>¹ &ldquo;私人医疗机构&rdquo;根据1998年《私人医疗机构法》中的定义。</p>",
+   "<p>² &ldquo;社区药房&rdquo;指：（a） 任何拥有至少一名持有A类执照的注册药剂师，在《1952年毒药法令》下以零售或批发兼零售方式销售或供应毒药的场所；（b） 前述场所中受监管的活动仅限于与药品零售相关的活动，不包括批发活动。</p>",
+   "<p>³ 根据本命令，&ldquo;药品&rdquo;指：（a） 根据《1984年药品与化妆品管制条例》第2条所定义的任何产品；（b） 任何供人类使用并由人类使用的药物。</p>"
+  ],
+  "notes": []
+ },
+ "机油的证书和合格标签要求推迟六个月执行": {
+  "slug": "机油的证书和合格标签要求推迟六个月执行",
+  "title": "机油的证书和合格标签要求推迟六个月执行",
+  "label": null,
+  "date": "2025-04-14",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>原定于2025年4月7日实施的《2024年贸易描述（机动车用机油认证与标记）命令》（&ldquo;该命令&rdquo;<sub><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></sub>）要求发动机油供应商取得认证和合格标签的规定，已被推迟六个月，将于2025年10月7日正式生效<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。</p>",
+   "<p>根据国内贸易及生活成本部的消息，推迟执行该命令的决定，是在考虑了业界人士及相关协会针对该命令执行中所遇到的技术难题所提出的申诉与反馈后作出的，尤其是关于已分销或已投放市场的现有发动机油库存的销售问题。</p>",
+   "<p>该部补充，一旦延期期满，将对未按照命令规定取得认证及张贴标签而销售发动机油产品的进口商、分销商或商贩，采取严厉执法行动。</p>",
+   "<p><em>由Skrine知识产权业务部门合伙人</em><a href=\"profile.html?p=teh-hong-koon\"><em>郑芳君</em></a><em>律师提供的讯息。</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Our previous Alert on this can be accessed <a href=\"alert.html?a=%E6%9C%BA%E6%B2%B9%E7%9A%84%E8%AF%81%E4%B9%A6%E5%92%8C%E5%90%88%E6%A0%BC%E6%A0%87%E7%AD%BE%E8%A6%81%E6%B1%82\">here</a>"
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://www.thestar.com.my/news/nation/2025/04/12/certs-for-engine-oil-deferred\" target=\"_blank\" rel=\"noopener\"><em>Certs for engine oil deferred</em></a>; Star Online; 12 April 2025"
+   }
+  ]
+ },
+ "机油的证书和合格标签要求": {
+  "slug": "机油的证书和合格标签要求",
+  "title": "机油的证书和合格标签要求",
+  "label": null,
+  "date": "2025-03-12",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>自2025年4月7日起，任何人供应或提供用于机动车<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>的机油<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>，均需根据《2024年贸易描述（机动车用机油认证与标记）命令》<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>（&ldquo;命令&rdquo;）申请证书和合格标签。</p>",
+   "<p>申请必须提交给SIRIM QAS国际有限公司（SIRIM），由其认证机油符合所需标准<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>，并根据命令规定发放合格标签<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>。获得认证和合格标签后，标签必须贴在机油容器盖上方的显眼位置<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup>。</p>",
+   "<p>未能遵守命令的规定构成违法行为，定罪后将面临以下处罚：</p>",
+   "<p>• 对于法人：罚款不超过20万令吉；如果是第二次或随后的违法行为，罚款不超过50万令吉；和</p>",
+   "<p>• 对于非法人：罚款不超过10万令吉，或监禁不超过三年，或两者兼施；如果是第二次或随后的违法行为，罚款不超过25万令吉，或监禁不超过五年，或两者兼施。</p>",
+   "<p><em>由Skrine知识产权业务部门合伙人<a href=\"profile.html?p=teh-hong-koon\">郑芳君</a>律师提供的讯息。</em></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "Motor vehicle, as defined in section 2 of the Road Transport Act 1987, means a vehicle of any description, propelled by means of mechanism contained within itself and constructed or adapted so as to be capable of being used on roads, and includes a trailer."
+   },
+   {
+    "n": 2,
+    "html": "Engine oil, as defined in paragraph 2 of the Order, means the oil used for lubrication of internal combustion engines, except for engine oil for motor that is used for test sampling, under paragraph 7 of the Order."
+   },
+   {
+    "n": 3,
+    "html": "P.U. (A) 291/2024, issued pursuant to section 29 of the Trade Descriptions Act 2011."
+   },
+   {
+    "n": 4,
+    "html": "Column [2] of the Schedule of the Order."
+   },
+   {
+    "n": 5,
+    "html": "Column [1] of the Schedule of the Order."
+   },
+   {
+    "n": 6,
+    "html": "Paragraph 5 of the Order."
+   }
+  ]
+ },
+ "预览-柔佛-新加坡特区的优惠税率": {
+  "slug": "预览-柔佛-新加坡特区的优惠税率",
+  "title": "预览：柔佛-新加坡特区的优惠税率",
+  "label": null,
+  "date": "2025-01-17",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<p>回顾2025年1月7日《The Edge》报道柔佛-新加坡特区（&ldquo;JS-SEZ&rdquo;）启动时提到，&ldquo;<em>将在JS-SEZ内进行新投资和增值活动的公司将享有特别的企业税率，个人所得税率将由马来西亚财政部稍后公布</em>。&rdquo;<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
+   "<p>柔佛投资、贸易、消费者事务及人力资源委员会主席李定汉于2025年1月14日的一次活动中向记者透露，&ldquo;<em>在JS-SEZ投资超过10亿马来西亚令吉的投资者，将享受为期15年的5%企业税率，而投资额在5亿至10亿马来西亚令吉之间的投资者，则可享受为期10年的5%税率</em>。&rdquo; <sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> 这些税率远低于当前24%的企业税率。</p>",
+   "<p>李定汉主席还表示，在JS-SEZ框架下，其他项目如综合主题公园和MICE（会议、奖励旅游、大型会议及展览）活动也将获得特别优惠，具体内容将分阶段公布。<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
+   "<p>尽管这些公告是由柔佛州的行政议会成员发布，但该州正是JS-SEZ所在的地方，马来西亚财政部尚未正式发布有关税收优惠及资格标准的公告。</p>",
+   "<p>我们关于JS-SEZ启动的预报可在此查阅<a href=\"alert.html?a=%E6%9F%94%E4%BD%9B-%E6%96%B0%E5%8A%A0%E5%9D%A1%E7%89%B9%E5%88%AB%E7%BB%8F%E6%B5%8E%E5%8C%BA%E5%90%AF%E5%8A%A8%E4%BA%AE%E7%82%B9\">here</a>.。</p>",
+   "<p><em>本预报由Skrine事务部门合伙人Sheba Gumis和税务事务部门律师Victoria Low提供。Sheba是Skrine&ldquo;一站式中心&rdquo;的负责人，中心提供全面的法律服务，以支持在马来西亚的投资</em>。</p>",
+   "<p>由文由郑芳君律师thk@skrine.com翻译</p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "<a href=\"https://www.theedgesingapore.com/news/singapore-malaysia-ties/johor-singapore-special-economic-zone-agreement-signed-spore-and-msian\" target=\"_blank\" rel=\"noopener\"><em>Johor-Singapore Special Economic Zone agreement signed by S'pore and M'sian leaders in KL; nine flagship zones set up</em></a>; <em>The Edge Singapore</em>; 7 January 2025."
+   },
+   {
+    "n": 2,
+    "html": "<a href=\"https://www.thestar.com.my/news/nation/2025/01/15/low-tax-rates-to-reel-in-investors\" target=\"_blank\" rel=\"noopener\"><em>Low tax rates to reel in investors</em></a>; <em>Star Online</em>; 15 January 2025."
+   },
+   {
+    "n": 3,
+    "html": "<em>Ibid</em>"
+   }
+  ]
+ },
+ "柔佛-新加坡特别经济区启动亮点": {
+  "slug": "柔佛-新加坡特别经济区启动亮点",
+  "title": "柔佛-新加坡特别经济区启动亮点",
+  "label": null,
+  "date": "2025-01-09",
+  "topic": "Corporate & M&A",
+  "practice": "Corporate",
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Francine Ariel Paul",
+    "role": "seniorAssociates"
+   }
+  ],
+  "body": [
+   "<p>马来西亚和新加坡政府于2025年1月7日交换了关于设立柔佛-新加坡特别经济区（&ldquo;JS-SEZ&rdquo;）的协议，此举距最初达成协议约一年。协议交换活动是在第11届马来西亚-新加坡领导人隱居處期间进行的，此外还涉及交换了其他几个双边协议。</p>",
+   "<p>在此次活动中公布的JS-SEZ的简要细节如下：</p>",
+   "<ol><li>JS-SEZ 是一个特别经济区，旨在促进和支持投资，并促进马来西亚和新加坡之间货物与人员的自由流动。</li><li>JS-SEZ的总面积为3505平方公里，位于马来西亚半岛的最南端州&mdash;&mdash;柔佛州，柔佛州通过柔佛海峡与新加坡相隔，但通过陆桥和桥梁与新加坡相连。</li><li>JS-SEZ不仅仅旨在吸引来自新加坡的投资。两国政府表示，将共同努力吸引全球新的投资项目，初步目标是在JS-SEZ成立五年内吸引50个高价值投资项目，并创造2万个技术工作岗位。据报道，JS-SEZ还将包括一个免护照的移民系统以及改进的柔佛和新加坡之间的客运铁路线路。</li><li>JS-SEZ的目标行业包括制造业、物流、数字产业、医疗保健和教育。此外，航空航天、医疗设备、电气电子、化工和制药被确定为新的优先行业。</li><li>JS-SEZ将设有九个旗舰区，分别为柔佛新山市中心、依斯干达公主、丹绒佩拉普-丹绒宾、巴西古当、森美兰-士姑来、塞德纳克、森林城市、彭亨综合石油化工区（PIPC）和迪沙鲁。</li><li>每个旗舰区的活动计划如下:</li></ol>",
+   "<p><img src=\"images/china-desk/js-sez-launch-highlights.jpg\" alt=\"柔佛-新加坡特别经济区\"></p>",
+   "<ol start=\"7\"><li>马来西亚将设立并管理一个基础设施基金，支持希望在JS-SEZ建立业务的公司；而新加坡则将创建一个基金，促进投资并支持新加坡公司扩展其在JS-SEZ的业务，以及新加坡和JS-SEZ之间跨国公司合作的潜力。马来西亚还将设立一个一站式中心，称为&ldquo;投资马来西亚柔佛促进中心（IMFC-J）&rdquo;，以促进投资。</li><li>在同一活动中，还宣布了六份谅解备忘录和一封意向书，其中包括碳捕捉与储存、巴黎协议第6(2)条款下的排放合作、城市发展领域合作、社会福利合作、残障人士赋权、家庭、儿童与社区发展、以及高等教育领域合作和打击跨国犯罪等方面的合作。</li></ol>",
+   "<p>评论</p>",
+   "<p>据报道，在JS-SEZ进行新投资和增值活动的公司将享有特别的企业税率，而在JS-SEZ就业的合格个人将享有优惠的个人所得税率。马来西亚政府将稍后公布更多关于这些及其他优惠措施的详细信息。</p>",
+   "<p>来源：</p>",
+   "<p><a href=\"https://www.thestar.com.my/news/nation/2025/01/08/js-sez-a-rare-feat-says-anwar\" target=\"_blank\" rel=\"noopener\"><em>JS-SES A rare feat, says Anwar</em></a>; <em>Star Online</em>; 8 January 2025.</p>",
+   "<p><a href=\"https://www.reuters.com/world/asia-pacific/malaysia-singapore-announce-deal-johor-economic-zone-2025-01-07/\" target=\"_blank\" rel=\"noopener\"><em>Malaysia, Singapore announce deal on Johor economic zone</em></a>; <em>reuters.com</em>; 7 January 2025.</p>",
+   "<p><a href=\"https://www.theedgesingapore.com/news/singapore-malaysia-ties/johor-singapore-special-economic-zone-agreement-signed-spore-and-msian\" target=\"_blank\" rel=\"noopener\"><em>Johor-Singapore Special Economic Zone agreement signed by S'pore and M'sian leaders in KL; nine flagship zones set up</em></a>; <em>The Edge Singapore</em>; 7 January 2025.</p>",
+   "<p><em>Alert by <a href=\"profile.html?p=sheba-gumis\">Sheba Gumis</a> (Partner) and <a href=\"people.html?q=Francine%20Ariel%20Paul\">Francine Ariel Paul</a> (Senior Associate) of the Corporate Practice of Skrine. Sheba and Francine are part of Skrine&rsquo;s </em><a href=\"https://www.skrine.com/experience/one-stop-centre\" target=\"_blank\" rel=\"noopener\"><em>One Stop Centre</em></a><em> which offers comprehensive legal services to support investments in Malaysia. </em></p>",
+   "<p>由郑芳君律师thk@skrine.com翻译</p>"
+  ],
+  "notes": []
+ },
+ "马来西亚数据中心可持续发展指南": {
+  "slug": "马来西亚数据中心可持续发展指南",
+  "title": "马来西亚数据中心可持续发展指南",
+  "label": null,
+  "date": "2025-01-03",
+  "topic": null,
+  "practice": null,
+  "authors": [],
+  "body": [
+   "<h2>简介</h2>",
+   "<p>随着马来西亚定位为东南亚领先的数字经济中心，数据中心行业在推动经济增长和提升马来西亚全球竞争力方面发挥着关键作用。认识到可持续发展的重要性，马来西亚致力于通过减少能源消耗和碳足迹，推动数据中心基础设施发展，以实现马来西亚2050年净零排放的目标。</p>",
+   "<p>为了支持这一愿景并吸引数字基础设施项目，马来西亚投资、贸易和工业部（MITI）推出了&ldquo;数字生态系统加速计划&rdquo;（Digital Ecosystem Acceleration，简称 &ldquo;<strong>DESAC</strong>&rdquo;）激励计划，并发布了《数据中心可持续发展指南》（以下简称 &ldquo;<strong>指南</strong>&rdquo;）。该指南为马来西亚可持续数据中心的发展与运营建立了全面的框架，概述了最佳实践和监管标准，以确保数据中心的高效运行和可持续发展。</p>",
+   "<h2>指南目标</h2>",
+   "<p>该指南的目标包括：</p>",
+   "<ol><li>将马来西亚建设为东南亚数据中心枢纽，吸引可持续数据中心机构的投资；</li><li>提升机构在设计和运营节能数据中心方面的能力；</li><li>通过提供低碳能源来源，促进可再生能源或清洁能源的使用，用于数据中心运营；</li><li>通过数据中心的设计和运营，推动水资源使用效率的创新提升。</li></ol>",
+   "<h2>数据中心分类</h2>",
+   "<p>该指南根据附录1（&ldquo;<strong>附录1</strong>&rdquo;）将数据中心分为以下六类：</p>",
+   "<ol><li>超大规模（商业单租户及服务提供商专用）；</li><li>合作型（多租户）专用建筑（2020年后建设）；</li><li>合作型（多租户）专用建筑（2020年前建设）中压供电；</li><li>合作型（多租户）专用建筑（2020年前建设）低压供电；</li><li>合作型（多租户）改建建筑；</li><li>企业私有（专用）专用建筑及改建建筑。</li></ol>",
+   "<p>附录1还规定了每类数据中心的参数，包括供电方式、供电容量、当前信息技术负载下的基线能源使用效率（&rdquo;<strong>PUE</strong>&rdquo;）、高能源效率的设计目标PUE、PUE的测量方法、水使用效率（&rdquo;<strong>WUE</strong>&rdquo;）的设计目标、WUE的测量方法及测量频率。</p>",
+   "<h2>可持续数据中心标准</h2>",
+   "<p>指南概述了实现马来西亚可持续数据中心地位的关键指标：</p>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>1.</td><td><strong>能源使用效率（PUE）</strong><br> PUE是数据中心总能耗与其信息技术设备能耗的比值，需在同一时间段内计算、测量或评估。 <br> 机构应通过采用最佳技术提高能源效率，并根据附录1中规定的数据中心类别确定设计PUE限制及参数。 <br> 机构必须按照国际标准ISO/IEC 30134-2声明计算的设计PUE值。</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>2.</td><td><strong>碳使用效率（CUE）</strong><br> CUE表示数据中心的年度二氧化碳排放量与信息技术设备能耗的比值。 <br> 机构必须按照国际标准ISO/IEC 30134-8声明计算的设计CUE值。总二氧化碳排放量需根据能源来源及消耗量计算，并考虑不同能源（煤炭、天然气、石油、可再生能源等）的碳排放系数。 <br> 机构可购买可再生能源资源、在现场生产或共同生产电力，或通过其他方式生成二氧化。</td></tr></tbody></table></div>",
+   "<div class=\"ar-table\"><table><tbody><tr><td>3.</td><td><strong>水使用效率（WUE）</strong><br> WUE表示数据中心的水消耗量与信息技术设备能耗的比值。 <br> 对于新建数据中心，机构应避免选择马来西亚半岛内水资源紧张地区（水资源压力指数小于0.8）（链接：<a href=\"https://geoportal.sirim.my/sgportal#home%EF%BC%89%E3%80%82\" target=\"_blank\" rel=\"noopener\">https://geoportal.sirim.my/sgportal#home）。</a> <br> 机构应部署水资源效率管理实践与创新，加快数据中心水资源的高效使用，并可利用回收或再利用的水进行运营。 <br> 推荐设计WUE为2.2立方米/兆瓦时或更低，机构需在年度可持续性报告中持续监测并披露实际WUE，并以在未来10年内从基线设计WUE值改进至2.0立方米/兆瓦时或更低为目标。 <br> 机构必须按照国际标准ISO/IEC 30134-9声明计算的设计WUE值。</td></tr></tbody></table></div>",
+   "<h2>申请</h2>",
+   "<p>申请马来西亚投资发展局DESAC计划税收优惠的机构需在2027年12月31日之前根据指南中的条件进行评估。</p>",
+   "<h2>启发思考</h2>",
+   "<p>马来西亚数据中心的可持续发展为数字经济作为增长新引擎与环境、社会及治理（ESG）目标的对齐提供了引人注目的机会。随着马来西亚定位为区域数据中心枢纽，将可持续发展融入这一增长中不仅能推动长期经济效益，还能吸引负责任且可持续的投资，并支持国家脱碳目标。可持续数据中心的发展不仅是环境的必然要求，更是提升马来西亚全球竞争力的战略举措。通过将ESG原则融入基础设施发展和激励政策中，马来西亚能够在未来保障其数字经济的稳步发展，同时增强抵御气候变化的韧性。</p>",
+   "<p><strong>作者：陈炜贤（合伙人），Skrine公司事务团队</strong>。<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>"
+  ],
+  "notes": [
+   {
+    "n": 1,
+    "html": "作者感谢林可欣（实习生）在撰写本文过程中所提供的协助。"
    }
   ]
  }
