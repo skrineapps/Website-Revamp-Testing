@@ -1358,3 +1358,9 @@ On big screens the first (larger, serif) paragraph of a profile's Overview ran w
 below it. The width limit "78ch" counts characters in each paragraph's own font, so the bigger font made a
 wider line. The Overview column is now 78ch of the 17px body text and the first paragraph fills it, so the
 whole bio (and the Panel memberships list) shares one right edge. Code: css/profile.css (.pf-overview).
+
+## Profile bio: full width (2.47.4)
+The Overview (bio) on a profile now uses the full width of its column, so it shares one right edge with
+Selected matters, Recognition and the other sections below (before, it stopped at about 78 characters a line).
+The Panel memberships list under it is full width too. Phones and small screens look the same as before.
+The 2.47.3 widths are kept as comments in css/profile.css (.pf-overview, .pf-panels).

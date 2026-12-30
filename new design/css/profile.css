@@ -184,13 +184,16 @@
 .pf-sub { font: 700 13px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey-700); margin-bottom: 16px; }
 
 /* overview */
-.pf-overview p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 78ch; }
+/* .pf-overview p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: 78ch; } */
+/* 2.47.4: the bio uses the full width of its column, the same right edge as Selected matters and the rest */
+.pf-overview p { font-size: 17px; line-height: 1.8; color: var(--ink-soft); max-width: none; }
 .pf-overview p + p { margin-top: 16px; }
 /* .pf-overview .pf-lede { font: 400 clamp(19px, 1.6vw, 23px)/1.65 var(--font-display); color: var(--ink); } */
 /* 2.47.3: one right edge for the whole bio. "78ch" counts characters in each paragraph's OWN font, so the
    larger serif lede ran ~190px wider than the body text on big screens. The column itself is now 78ch
    of the 17px body text, and the lede simply fills it (panels below line up too). */
-.pf-overview { font-size: 17px; max-width: 78ch; }
+/* .pf-overview { font-size: 17px; max-width: 78ch; } */
+.pf-overview { font-size: 17px; max-width: none; }
 .pf-overview .pf-lede { font: 400 clamp(19px, 1.6vw, 23px)/1.65 var(--font-display); color: var(--ink); max-width: none; }
 /* the bio's paragraphs justified, as the alerts' text (hyphens keep the gaps between words even) */
 .pf-overview > p:not([class]), .pf-overview > p.pf-lede { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
@@ -198,7 +201,8 @@
 /* panel memberships under the About write-up (js/profile.js): an editorial list, no card —
    a red eyebrow like the section labels, roles on the left, institutions in the display serif,
    short forms as a quiet letter-spaced tag, hairlines only */
-.pf-panels { max-width: 78ch; margin-top: 40px; }
+/* .pf-panels { max-width: 78ch; margin-top: 40px; } */
+.pf-panels { max-width: none; margin-top: 40px; } /* 2.47.4: full width, as the bio above */
 .pf-panels-eyebrow {
   display: flex;
   align-items: center;
