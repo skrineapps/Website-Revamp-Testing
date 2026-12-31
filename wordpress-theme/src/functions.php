@@ -214,7 +214,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // define( 'SKRINE_VERSION', '2.47.4' ); // profile bio: the full width of its column, as the cards below
 // define( 'SKRINE_VERSION', '2.48.0' ); // the old China Desk's Chinese alerts: Import / Put back; China Desk-only switch; old Chinese addresses redirect
 // define( 'SKRINE_VERSION', '2.48.1' ); // Chinese Legal Updates: authors from the Chinese credit lines (writers and translators), filled in by Import
-define( 'SKRINE_VERSION', '2.48.2' ); // numbered lists as on the old site (a. b. c., starting numbers, indents) for the Chinese alerts and COVID-19 articles; List settings for Archive items
+// define( 'SKRINE_VERSION', '2.48.2' ); // numbered lists as on the old site (a. b. c., starting numbers, indents) for the Chinese alerts and COVID-19 articles; List settings for Archive items
+define( 'SKRINE_VERSION', '2.48.3' ); // China Desk cards: each Chinese insight its own picture from Purchased Images (Set / Put back)
 // define( 'SKRINE_VERSION', '2.41.18' ); // "Alert(s)" → "Legal Update(s)" across the site and wp-admin (saved pages once, original wording only)
 // define( 'SKRINE_VERSION', '2.41.17' ); // Legal Update page: the label at the top is its practice label (first tag); Apply also clears a label that only repeated the old tag
 // define( 'SKRINE_VERSION', '2.41.16' ); // Legal Update tags: disputes sub-pages instead of "Dispute Resolution" (suggestions and the tag list)

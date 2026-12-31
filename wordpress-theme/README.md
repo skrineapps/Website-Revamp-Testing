@@ -1424,3 +1424,18 @@ carried on (2., 3. after a heading) and indented sub-lists all showed as 1. 2. 3
   (a) …), "Starts at", the indent. The Legal Update editor is unchanged.
 - The older **English** alerts in the Archive are not changed: their lists still show 1. 2. 3. where the old site had
   a. b. c. (fixing them needs every old page fetched again before the old server is shut down).
+
+## China Desk cards: a picture each (2.48.3)
+A China Desk insight with no picture of its own took one by the words in its title. Most Chinese titles match no
+word, so nearly all got the same few pictures.
+
+- **The pictures**: 43, one per Chinese insight (the 39 Chinese Legal Updates and the 4 Chinese COVID-19 articles),
+  from the firm's Purchased Images. None is used twice, and none is one of the 119 used by New pictures (2.41.0).
+  They are in `images/china-desk/cards/` (1200 px wide), listed in `seed/china-desk-pictures.json`.
+- **WordPress**: Legal Updates → Chinese alerts (old site) → **Card pictures on the China Desk** → **Set the pictures**.
+  A Legal Update gets its picture as its Featured image (added to the Media Library once; shown on cards, not on its
+  own page). A COVID-19 article gets it in the China Desk list (Customizer → China Desk → Insights). Anything that
+  already has a picture keeps it. It takes about a minute; the page carries on by itself. Then purge the cache.
+- **Put back pictures** removes only the pictures set here (if not changed since) and the Media Library copies it added.
+- Only these 43 China Desk items change. No other Legal Update, and no styling, is touched.
+- The mock-up's china-desk.html still shows the pictures picked by subject.

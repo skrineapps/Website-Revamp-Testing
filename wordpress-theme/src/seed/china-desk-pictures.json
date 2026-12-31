@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "note": "2.48.3: card pictures from Purchased Images for the China Desk insights (inc/china-alerts.php, Legal Updates → Chinese alerts (old site) → Card pictures). One picture each, none used twice, none of seed/new-pictures.json.",
+ "items": [
+  {
+   "n": 1,
+   "kind": "alert",
+   "date": "2026-09-09",
+   "title": "《2026年马来西亚政府采购法》概览",
+   "file": "images/china-desk/cards/cd-01-pic172.jpg",
+   "source": "AdobeStock_1957095627.jpeg"
+  },
+  {
+   "n": 2,
+   "kind": "alert",
+   "date": "2026-08-18",
+   "title": "从授权到挑战：应对马来西亚新的专利异议制度",
+   "file": "images/china-desk/cards/cd-02-pic117.jpg",
+   "source": "AdobeStock_1568206891.jpeg"
+  },
+  {
+   "n": 3,
+   "kind": "alert",
+   "date": "2026-08-14",
+   "title": "联邦法院：未经事先调查，不得征收反倾销税",
+   "file": "images/china-desk/cards/cd-03-pic80.jpg",
+   "source": "AdobeStock_1296541963.jpeg"
+  },
+  {
+   "n": 4,
+   "kind": "alert",
+   "date": "2026-07-28",
+   "title": "马来西亚特许经营法的最新发展：马来西亚法院继续审视协议实质，而非仅看表面标签",
+   "file": "images/china-desk/cards/cd-04-pic159.jpg",
+   "source": "AdobeStock_187871888.jpeg"
+  },
+  {
+   "n": 5,
+   "kind": "alert",
+   "date": "2026-07-27",
+   "title": "花卉图案之争：路易威登诉茉莉奶茶",
+   "file": "images/china-desk/cards/cd-05-pic150.jpg",
+   "source": "AdobeStock_182874640.jpeg"
+  },
+  {
+   "n": 6,
+   "kind": "alert",
+   "date": "2025-10-28",
+   "title": "专利异议程序具体规定将于2025年12月31日生效",
+   "file": "images/china-desk/cards/cd-06-pic148.jpg",
+   "source": "AdobeStock_181904240 (1).jpeg"
+  },
+  {
+   "n": 7,
+   "kind": "alert",
+   "date": "2025-09-17",
+   "title": "马来西亚具有里程碑意义的地理标志执法行动：警钟敲响",
+   "file": "images/china-desk/cards/cd-07-pic574.jpg",
+   "source": "AdobeStock_660382652.jpeg"
+  },
+  {
+   "n": 8,
+   "kind": "alert",
+   "date": "2025-09-03",
+   "title": "年营业额低于500,000令吉的申请人，其商标注册费用将获得减免。",
+   "file": "images/china-desk/cards/cd-08-pic452.jpg",
+   "source": "AdobeStock_463747399.jpeg"
+  },
+  {
+   "n": 9,
+   "kind": "alert",
+   "date": "2025-07-11",
+   "title": "新的附属立法授权环境违法行为的执法权在宪报发布",
+   "file": "images/china-desk/cards/cd-09-pic155.jpg",
+   "source": "AdobeStock_186418656.jpeg"
+  },
+  {
+   "n": 10,
+   "kind": "alert",
+   "date": "2025-07-03",
+   "title": "电子商务平台法规更新",
+   "file": "images/china-desk/cards/cd-10-pic196.jpg",
+   "source": "AdobeStock_214539382.jpeg"
+  },
+  {
+   "n": 11,
+   "kind": "alert",
+   "date": "2025-05-02",
+   "title": "药品价格标签新法令",
+   "file": "images/china-desk/cards/cd-11-pic81.jpg",
+   "source": "AdobeStock_1298284492.jpeg"
+  },
+  {
+   "n": 12,
+   "kind": "alert",
+   "date": "2025-04-14",
+   "title": "机油的证书和合格标签要求推迟六个月执行",
+   "file": "images/china-desk/cards/cd-12-pic135.jpg",
+   "source": "AdobeStock_170390718.jpeg"
+  },
+  {
+   "n": 13,
+   "kind": "alert",
+   "date": "2025-03-12",
+   "title": "机油的证书和合格标签要求",
+   "file": "images/china-desk/cards/cd-13-pic370.jpg",
+   "source": "AdobeStock_35580903.jpeg"
+  },
+  {
+   "n": 14,
+   "kind": "alert",
+   "date": "2025-01-17",
+   "title": "预览：柔佛-新加坡特区的优惠税率",
+   "file": "images/china-desk/cards/cd-14-pic88.jpg",
+   "source": "AdobeStock_132721579.jpeg"
+  },
+  {
+   "n": 15,
+   "kind": "alert",
+   "date": "2025-01-09",
+   "title": "柔佛-新加坡特别经济区启动亮点",
+   "file": "images/china-desk/cards/cd-15-pic121.jpg",
+   "source": "AdobeStock_160105757 (1).jpeg"
+  },
+  {
+   "n": 16,
+   "kind": "alert",
+   "date": "2025-01-03",
+   "title": "马来西亚数据中心可持续发展指南",
+   "file": "images/china-desk/cards/cd-16-pic372.jpg",
+   "source": "AdobeStock_357208029.jpeg"
+  },
+  {
+   "n": 17,
+   "kind": "alert",
+   "date": "2024-12-16",
+   "title": "2024年数据共享法案已由下议院通过",
+   "file": "images/china-desk/cards/cd-17-pic490.jpg",
+   "source": "AdobeStock_509977132.jpeg"
+  },
+  {
+   "n": 18,
+   "kind": "alert",
+   "date": "2024-09-03",
+   "title": "海湾合作委员会于对来自中国和马来西亚的用于启动活塞发动机的蓄电池启动反倾销调查",
+   "file": "images/china-desk/cards/cd-18-pic250.jpg",
+   "source": "AdobeStock_259820943.jpeg"
+  },
+  {
+   "n": 19,
+   "kind": "alert",
+   "date": "2024-08-13",
+   "title": "沙巴我的第二家园（Sabah-MM2H）计划介绍",
+   "file": "images/china-desk/cards/cd-19-pic206.jpg",
+   "source": "AdobeStock_224804745.jpeg"
+  },
+  {
+   "n": 20,
+   "kind": "alert",
+   "date": "2024-07-04",
+   "title": "MM2H 3.0 – 政策持續保留！",
+   "file": "images/china-desk/cards/cd-20-pic207.jpg",
+   "source": "AdobeStock_226141048.jpeg"
+  },
+  {
+   "n": 21,
+   "kind": "alert",
+   "date": "2024-05-15",
+   "title": "马来西亚数据中心投资",
+   "file": "images/china-desk/cards/cd-21-pic64.jpg",
+   "source": "AdobeStock_1249391576.jpeg"
+  },
+  {
+   "n": 22,
+   "kind": "alert",
+   "date": "2024-04-26",
+   "title": "马来西亚委任首个国家存储机构",
+   "file": "images/china-desk/cards/cd-22-pic33.jpg",
+   "source": "AdobeStock_111508586.jpeg"
+  },
+  {
+   "n": 23,
+   "kind": "alert",
+   "date": "2024-04-24",
+   "title": "马来西亚反假冒: 当前法律措施概览",
+   "file": "images/china-desk/cards/cd-23-pic451.jpg",
+   "source": "AdobeStock_463700328.jpeg"
+  },
+  {
+   "n": 24,
+   "kind": "alert",
+   "date": "2024-01-26",
+   "title": "马来西亚建筑业发展局（CIDB Malaysia）推出新建筑工程合同标准格式（2022版）",
+   "file": "images/china-desk/cards/cd-24-pic443.jpg",
+   "source": "AdobeStock_453551827.jpeg"
+  },
+  {
+   "n": 25,
+   "kind": "alert",
+   "date": "2022-10-31",
+   "title": "对《2021年反性骚扰法案》的评论",
+   "file": "images/china-desk/cards/cd-25-pic357.jpg",
+   "source": "AdobeStock_336622488.jpeg"
+  },
+  {
+   "n": 26,
+   "kind": "alert",
+   "date": "2022-09-30",
+   "title": "大马交易所将在 2022 年底前启动自愿碳市场交易所",
+   "file": "images/china-desk/cards/cd-26-pic475.jpg",
+   "source": "AdobeStock_499125928.jpeg"
+  },
+  {
+   "n": 27,
+   "kind": "alert",
+   "date": "2022-08-08",
+   "title": "商标法速览：马来西亚联邦法院针对平行进口辩护采取限制性立场",
+   "file": "images/china-desk/cards/cd-27-pic404.jpg",
+   "source": "AdobeStock_410598778 (1).jpeg"
+  },
+  {
+   "n": 28,
+   "kind": "alert",
+   "date": "2022-07-18",
+   "title": "MCMC发布关于云服务监管的咨询通知和资料性文件（更新）",
+   "file": "images/china-desk/cards/cd-28-pic406.jpg",
+   "source": "AdobeStock_414961835.jpeg"
+  },
+  {
+   "n": 29,
+   "kind": "alert",
+   "date": "2022-06-24",
+   "title": "迎接马来西亚数码经济机构的数码投资未来5年策略",
+   "file": "images/china-desk/cards/cd-29-pic240.jpg",
+   "source": "AdobeStock_250583954.jpeg"
+  },
+  {
+   "n": 30,
+   "kind": "alert",
+   "date": "2022-05-10",
+   "title": "经修订的职业安全及卫生法令 - 主要修订",
+   "file": "images/china-desk/cards/cd-30-pic260.jpg",
+   "source": "AdobeStock_268566159.jpeg"
+  },
+  {
+   "n": 31,
+   "kind": "alert",
+   "date": "2022-04-06",
+   "title": "未注册的特许经营权请当心!",
+   "file": "images/china-desk/cards/cd-31-pic210.jpg",
+   "source": "AdobeStock_226770649 (1).jpeg"
+  },
+  {
+   "n": 32,
+   "kind": "alert",
+   "date": "2022-03-10",
+   "title": "中华人民共和国数据安全法 - 企业需知道些什么？",
+   "file": "images/china-desk/cards/cd-32-pic559.jpg",
+   "source": "AdobeStock_629240943.jpeg"
+  },
+  {
+   "n": 33,
+   "kind": "alert",
+   "date": "2022-02-10",
+   "title": "聘请外籍专业人士：政府发布进一步的澄清",
+   "file": "images/china-desk/cards/cd-33-pic87.jpg",
+   "source": "AdobeStock_1324377361.jpeg"
+  },
+  {
+   "n": 34,
+   "kind": "alert",
+   "date": "2022-01-12",
+   "title": "“马来西亚，我的第二家园”计划：政府只针对原有参与者豁免新条例",
+   "file": "images/china-desk/cards/cd-34-pic564.jpg",
+   "source": "AdobeStock_635308682.jpeg"
+  },
+  {
+   "n": 35,
+   "kind": "alert",
+   "date": "2021-12-02",
+   "title": "无人机游戏",
+   "file": "images/china-desk/cards/cd-35-pic241.jpg",
+   "source": "AdobeStock_250691243.jpeg"
+  },
+  {
+   "n": 36,
+   "kind": "alert",
+   "date": "2020-12-16",
+   "title": "避免与贪污罪行相关的企业刑事责任",
+   "file": "images/china-desk/cards/cd-36-pic518.jpg",
+   "source": "AdobeStock_56636114.jpeg"
+  },
+  {
+   "n": 37,
+   "kind": "alert",
+   "date": "2020-11-16",
+   "title": "聘请外籍专业人士的新要求",
+   "file": "images/china-desk/cards/cd-37-pic570.jpg",
+   "source": "AdobeStock_652608387.jpeg"
+  },
+  {
+   "n": 38,
+   "kind": "alert",
+   "date": "2020-10-08",
+   "title": "马来西亚加入马德里体系的实施情况",
+   "file": "images/china-desk/cards/cd-38-pic57.jpg",
+   "source": "AdobeStock_123486937.jpeg"
+  },
+  {
+   "n": 39,
+   "kind": "alert",
+   "date": "2020-10-07",
+   "title": "2019年员工房屋、住宿和设施基本标准（修正）法令",
+   "file": "images/china-desk/cards/cd-39-pic440.jpg",
+   "source": "AdobeStock_448719957.jpeg"
+  },
+  {
+   "n": 40,
+   "kind": "covid",
+   "date": "2020-04-16",
+   "title": "全球大流行病 – 新型冠状肺炎 ：马来西亚政府采取应对企业破产危机的措施",
+   "link": "archive-article.html?c=covid&a=article",
+   "file": "images/china-desk/cards/cd-40-pic455.jpg",
+   "source": "AdobeStock_471500455.jpeg"
+  },
+  {
+   "n": 41,
+   "kind": "covid",
+   "date": "2020-03-25",
+   "title": "新型冠状肺炎 - 移民/入境事务指南（已更新）",
+   "link": "archive-article.html?c=covid&a=article-20200325",
+   "file": "images/china-desk/cards/cd-41-pic431.jpg",
+   "source": "AdobeStock_438226807.jpeg"
+  },
+  {
+   "n": 42,
+   "kind": "covid",
+   "date": "2020-03-22",
+   "title": "全球大流行病（“Pandemic”）- 新型冠状肺炎(“COVID-19”) 有关雇佣领域的常见问题",
+   "link": "archive-article.html?c=covid&a=pandemic-covid-19",
+   "file": "images/china-desk/cards/cd-42-pic510.jpg",
+   "source": "AdobeStock_545416682.jpeg"
+  },
+  {
+   "n": 43,
+   "kind": "covid",
+   "date": "2020-03-20",
+   "title": "新型冠状肺炎- 入境指南",
+   "link": "archive-article.html?c=covid&a=article-20200320",
+   "file": "images/china-desk/cards/cd-43-pic165.jpg",
+   "source": "AdobeStock_191760104.jpeg"
+  }
+ ]
+}

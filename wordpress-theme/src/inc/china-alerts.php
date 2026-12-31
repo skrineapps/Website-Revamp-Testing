@@ -339,6 +339,198 @@ function skrine_zh_page() {
 			<?php endif; ?>
 		</div>
 		<p class="description" style="max-width:780px;margin-top:12px">Take a backup first (Hostinger → Backups). Put back removes exactly what Import added, including any edits made to those Legal Updates since.</p>
+		<?php skrine_zh_pics_box(); ?>
 	</div>
+	<?php
+}
+
+/* ---------- 2.48.3: card pictures for the China Desk insights ----------
+   Without a picture of its own, a China Desk card took one by the words in its title, and most Chinese titles
+   matched none (all "Corporate"), so the same few pictures came again and again. seed/china-desk-pictures.json gives
+   each of the 43 (39 Chinese Legal Updates + 4 Chinese COVID-19 articles) its own picture from Purchased Images (in
+   the theme: images/china-desk/cards/). "Set the pictures": a Legal Update gets it as its Featured image (added to
+   the Media Library once), unless it already has one; a COVID-19 article gets it in the China Desk list (Customizer
+   → China Desk → Insights), unless its entry already has one. Only these 43; no other Legal Update is touched.
+   "Put back" removes exactly the pictures set here (if not changed since) and the Media Library copies it added. */
+
+define( 'SKRINE_ZH_PICS_STEP', 8 ); // Legal Updates given their picture per request (a Media Library copy takes a moment)
+
+function skrine_zh_pics_items() {
+	$d = skrine_seed( 'china-desk-pictures' );
+	return isset( $d['items'] ) && is_array( $d['items'] ) ? $d['items'] : array();
+}
+
+// the Legal Update with this title (published, draft …; not binned), 0 if none
+function skrine_zh_pics_post( $title ) {
+	global $wpdb;
+	return (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'skrine_alert' AND post_title = %s AND post_status IN ('publish','draft','pending','private','future') ORDER BY ID LIMIT 1", $title ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+}
+
+// what Set would do: [ 'alerts' => [ post id => file ], 'covid' => [ link => file ], 'have' => n, 'missing' => [ titles ] ]
+function skrine_zh_pics_todo() {
+	$todo = array( 'alerts' => array(), 'covid' => array(), 'have' => 0, 'missing' => array() );
+	$list = skrine_china_list( 'insights' );
+	foreach ( skrine_zh_pics_items() as $it ) {
+		if ( 'covid' === $it['kind'] ) {
+			foreach ( $list as $r ) {
+				if ( isset( $r['link'] ) && html_entity_decode( (string) $r['link'] ) === $it['link'] ) {
+					if ( '' === trim( isset( $r['image'] ) ? (string) $r['image'] : '' ) ) {
+						$todo['covid'][ $it['link'] ] = $it['file'];
+					} else {
+						$todo['have']++;
+					}
+				}
+			}
+			continue;
+		}
+		$id = skrine_zh_pics_post( $it['title'] );
+		if ( ! $id ) {
+			$todo['missing'][] = $it['title'];
+		} elseif ( get_post_thumbnail_id( $id ) ) {
+			$todo['have']++;
+		} else {
+			$todo['alerts'][ $id ] = $it['file'];
+		}
+	}
+	return $todo;
+}
+
+function skrine_zh_pics_state() {
+	return (array) get_option( 'skrine_zh_pics', array() ) + array( 'thumbs' => array(), 'media' => array(), 'failed' => array(), 'list_before' => null, 'list_after' => null );
+}
+
+add_action( 'admin_post_skrine_zh_pics', function () {
+	if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'skrine_zh_pics' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	$state = skrine_zh_pics_state();
+	$todo  = skrine_zh_pics_todo();
+	// the COVID-19 articles: their entries in the China Desk list (once; the list as it was is kept for Put back)
+	if ( $todo['covid'] ) {
+		$raw  = get_theme_mod( 'skrine_china_insights', null );
+		$list = skrine_china_list( 'insights' );
+		foreach ( $list as $i => $r ) {
+			$link = isset( $r['link'] ) ? html_entity_decode( (string) $r['link'] ) : '';
+			if ( isset( $todo['covid'][ $link ] ) ) {
+				$list[ $i ]['image'] = $todo['covid'][ $link ];
+			}
+		}
+		if ( null === $state['list_before'] ) {
+			$state['list_before'] = null === $raw ? '__none__' : $raw;
+		}
+		set_theme_mod( 'skrine_china_insights', wp_json_encode( $list ) );
+		$state['list_after'] = get_theme_mod( 'skrine_china_insights' );
+	}
+	// the Legal Updates, a few at a time (one whose picture could not be added is not tried again in this round)
+	if ( empty( $_GET['_wpnonce'] ) ) {
+		$state['failed'] = array(); // a new press of the button tries them all again
+	}
+	$todo['alerts'] = array_diff_key( $todo['alerts'], $state['failed'] );
+	$n = 0;
+	foreach ( $todo['alerts'] as $id => $file ) {
+		if ( $n >= SKRINE_ZH_PICS_STEP ) {
+			break;
+		}
+		$map = skrine_media_map();
+		$had = isset( $map[ $file ] ) && get_post( $map[ $file ] );
+		$aid = skrine_media_id( $file );
+		if ( $aid ) {
+			if ( ! $had ) {
+				$state['media'][ $file ] = $aid;
+			}
+			set_post_thumbnail( $id, $aid );
+			$state['thumbs'][ $id ] = $aid;
+		} else {
+			$state['failed'][ $id ] = 1;
+		}
+		$n++;
+	}
+	update_option( 'skrine_zh_pics', $state, false );
+	$left = count( $todo['alerts'] ) - $n;
+	if ( $left > 0 && $n > 0 ) {
+		// carry on by itself
+		// wp_safe_redirect( wp_nonce_url( admin_url( 'admin-post.php?action=skrine_zh_pics' ), 'skrine_zh_pics' ) ); // wp_nonce_url writes &amp;, which breaks a redirect
+		wp_safe_redirect( add_query_arg( array( 'action' => 'skrine_zh_pics', '_wpnonce' => wp_create_nonce( 'skrine_zh_pics' ) ), admin_url( 'admin-post.php' ) ) );
+		exit;
+	}
+	skrine_bump_data();
+	wp_safe_redirect( admin_url( 'edit.php?post_type=skrine_alert&page=skrine-zh-alerts&pics=' . count( $state['thumbs'] ) ) );
+	exit;
+} );
+
+add_action( 'admin_post_skrine_zh_pics_undo', function () {
+	if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'skrine_zh_pics' ) ) {
+		wp_die( 'Not allowed.', 403 );
+	}
+	$state = skrine_zh_pics_state();
+	foreach ( $state['thumbs'] as $id => $aid ) {
+		if ( (int) get_post_thumbnail_id( $id ) === (int) $aid ) {
+			delete_post_thumbnail( $id );
+		}
+	}
+	$map = skrine_media_map();
+	foreach ( $state['media'] as $file => $aid ) {
+		wp_delete_attachment( (int) $aid, true );
+		unset( $map[ $file ] );
+	}
+	update_option( 'skrine_media_map', $map, false );
+	// the China Desk list back as it was, if nobody has changed it since
+	if ( null !== $state['list_before'] && get_theme_mod( 'skrine_china_insights' ) === $state['list_after'] ) {
+		if ( '__none__' === $state['list_before'] ) {
+			remove_theme_mod( 'skrine_china_insights' );
+		} else {
+			set_theme_mod( 'skrine_china_insights', $state['list_before'] );
+		}
+	}
+	delete_option( 'skrine_zh_pics' );
+	skrine_bump_data();
+	wp_safe_redirect( admin_url( 'edit.php?post_type=skrine_alert&page=skrine-zh-alerts&pics_undone=1' ) );
+	exit;
+} );
+
+function skrine_zh_pics_box() {
+	$items = skrine_zh_pics_items();
+	if ( ! $items ) {
+		return;
+	}
+	$todo  = skrine_zh_pics_todo();
+	$state = skrine_zh_pics_state();
+	$set   = count( $state['thumbs'] ) + ( null !== $state['list_before'] ? 1 : 0 );
+	$to    = count( $todo['alerts'] ) + count( $todo['covid'] );
+	?>
+	<h2 style="margin-top:36px">Card pictures on the China Desk</h2>
+	<?php if ( isset( $_GET['pics'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+		<div class="notice notice-success inline"><p>Pictures set (<?php echo (int) $_GET['pics']; // phpcs:ignore WordPress.Security.NonceVerification ?> Legal Updates, plus the COVID-19 articles). Purge the cache (LiteSpeed Cache → Purge All) to see them on the China Desk.</p></div>
+	<?php elseif ( isset( $_GET['pics_undone'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
+		<div class="notice notice-success inline"><p>Put back: the pictures set here are removed. Purge the cache (LiteSpeed Cache → Purge All) to see it on the China Desk.</p></div>
+	<?php endif; ?>
+	<p style="max-width:780px">Each of the <?php echo (int) count( $items ); ?> China Desk insights gets its own picture from Purchased Images (none used twice), instead of the same few pictures picked by subject. A Legal Update gets it as its Featured image (shown on cards only, not on its own page); an item that already has a picture keeps it. <strong>Only these China Desk items are changed; no other Legal Update is touched.</strong></p>
+	<table class="widefat striped" style="max-width:780px;margin:12px 0">
+		<tbody>
+			<tr><td>China Desk items without a picture (Set gives them one)</td><td><strong><?php echo (int) $to; ?></strong></td></tr>
+			<tr><td>… that already have a picture (left as they are)</td><td><strong><?php echo (int) $todo['have']; ?></strong></td></tr>
+			<?php if ( $todo['missing'] ) : ?>
+				<tr><td>Not found in Legal Updates (skipped)</td><td><strong><?php echo (int) count( $todo['missing'] ); ?></strong> <span class="description" lang="zh"><?php echo esc_html( implode( ' · ', $todo['missing'] ) ); ?></span></td></tr>
+			<?php endif; ?>
+		</tbody>
+	</table>
+	<div style="display:flex;gap:10px;flex-wrap:wrap">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php wp_nonce_field( 'skrine_zh_pics' ); ?>
+			<input type="hidden" name="action" value="skrine_zh_pics">
+			<button class="button button-primary" <?php disabled( 0 === $to ); ?>>Set the pictures</button>
+		</form>
+		<?php if ( $set ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('Remove the pictures set here from the China Desk items?');">
+				<?php wp_nonce_field( 'skrine_zh_pics' ); ?>
+				<input type="hidden" name="action" value="skrine_zh_pics_undo">
+				<button class="button">Put back pictures</button>
+			</form>
+		<?php endif; ?>
+	</div>
+	<p class="description" style="max-width:780px;margin-top:8px">Setting the pictures takes about a minute (the page carries on by itself). Put back removes only the pictures set here.</p>
 	<?php
 }
