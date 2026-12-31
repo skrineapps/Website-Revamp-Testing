@@ -2195,7 +2195,16 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-10-31",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Selvamalar Alagaratnam",
+    "role": "partners"
+   },
+   {
+    "name": "Teng Wei Hun",
+    "role": "seniorAssociates"
+   }
+  ],
   "body": [
    "<p>2021年反性骚扰法案（\"<strong>法案</strong>\"）于2021年12月15日首次提呈，在经过激烈的辩论后，于2022年7月20日由国会下议院（Dewan Rakyat）通过。讽刺的是，性别歧视的言论在庄严的议院中被高声投掷。</p>",
    "<p>随着上议院（Dewan Negara）于2022年8月11日三读通过该法案<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>，该法案已于2022 年10月18日在宪报上（Gazette）被刊登。对此，我们将研究这一开创性法案的主要特点。</p>",
@@ -2205,36 +2214,36 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
    "<ol><li>对于性骚扰的定义</li></ol>",
    "<p>该法案阐明，性骚扰是指 \"<em>任何不受欢迎（unwanted）的性骚扰行为，可以是任何形式，不论是言语、非言语、视觉、手势或肢体，并且针对个人构成相当冒犯、侮辱，或威胁个人健康的行为</em>\"。<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup></p>",
    "<p>这一定义与《1955年劳工法令》<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>（Employment Act 1955） （&ldquo;<strong>劳工法令</strong>&rdquo;）中的定义相似，但是多了 &ldquo;<em>合理（&lsquo;reasonably&rsquo;）</em>&rdquo;一词，因此比前者定义略微宽泛。</p>",
-   "<ol><li>反性骚扰仲裁庭及其构成</li></ol>",
+   "<ol start=\"2\"><li>反性骚扰仲裁庭及其构成</li></ol>",
    "<p>该法案规定将设立仲裁庭<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>，其成员应由妇女、家庭及社区发展部长（\"<strong>部长</strong>\"）委任，并且成员应不少于12名，其中至少有7名应是司法与法律服务部门成员，或曾担任过司法与法律服务部门的职务，或者是具有不少于7年资历的马来西亚执业律师（但庭主和副庭主应从司法与法律服务部门成员中委任），同时也包括不少于5名具有与性骚扰相关知识或事件经验的成员。该法案并没有规定应如何判断一个人是否具有与性骚扰相关知识或事件经验，只是阐明将交由部长来证实并且委任。<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup></p>",
    "<p>值得注意的是，该法案规定，仲裁庭的每次开庭都应成立一个三人小组，其中应有至少一名女性成员。<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup></p>",
-   "<ol><li>仲裁庭的管辖权</li></ol>",
+   "<ol start=\"3\"><li>仲裁庭的管辖权</li></ol>",
    "<p>该法案赋予了仲裁庭聆讯和裁决<em>任何</em>人所提出的性骚扰投诉的管辖权。<sup><a href=\"#note-7\" id=\"ref-7\">7</a></sup>由于该法案没有阐明一个人是否有权代表他人提出性骚扰投诉，因此不清楚该法案是否允许受害者被代表出庭。</p>",
    "<p>该法案在这方面具有前瞻性，因为仲裁庭聆讯投诉的管辖权仅限于《反性骚扰法案》生效后提出的性骚扰投诉；提起此类投诉的时间限制受《1963年时效限制法令》 （Limitation Act 1963）管辖，即为6年。</p>",
    "<p>需要注意的是，当仲裁庭接获任何反性骚扰投诉后，该法案将排除法庭审理该性骚扰投诉的管辖权。<sup><a href=\"#note-8\" id=\"ref-8\">8</a></sup>但有几种例外情况，主要是当该投诉在任何成文法令规定下构成犯罪行为时，法庭将依然具有管辖权。</p>",
    "<p>这项规定的效果是，如果性骚扰幸存者向仲裁庭提出申诉，该幸存者将被禁止在法庭上于同一事宜展开诉讼（即使相关性骚扰行为在法庭诉讼期间才发生，而并非最初展开诉讼的诉讼原因）。因此，幸存者将无法同时求助于仲裁庭和法庭。</p>",
    "<p>根据不限制刑事司法行政 （&lsquo;not limiting the administration of criminal justice&rsquo;）的原则，尽管向仲裁庭作出了性骚扰投诉，投诉者不会被禁止就任何与性骚扰相关罪行向警方报案。</p>",
-   "<ol><li>仲裁庭的聆讯</li></ol>",
+   "<ol start=\"4\"><li>仲裁庭的聆讯</li></ol>",
    "<p>在一般情况下，该法案不允许律师代表任何一方出席仲裁庭聆讯，除非仲裁庭认为该投诉涉及复杂的法律问题；但如果一方获准拥有执业律师代表，另一方也应享有这项权利。<sup><a href=\"#note-9\" id=\"ref-9\">9</a></sup>未成年者或残疾人士则可以由其亲友或诉讼监护人代表出庭。<sup><a href=\"#note-10\" id=\"ref-10\">10</a></sup></p>",
    "<p>该法案规定，所有仲裁庭聆讯将不对公众开放。<sup><a href=\"#note-11\" id=\"ref-11\">11</a></sup></p>",
    "<p>此外，该法案赋予仲裁庭多项权力，其中包括：</p>",
-   "<ol><li>定夺其认为合适的程序；</li><li>作出中间庭令（&lsquo;interlocutory order&rsquo;）；以及</li><li>传唤涉及审讯的各方或其他相关人士到庭作证。<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup></li></ol>",
+   "<ol class=\"sk-la\"><li>定夺其认为合适的程序；</li><li>作出中间庭令（&lsquo;interlocutory order&rsquo;）；以及</li><li>传唤涉及审讯的各方或其他相关人士到庭作证。<sup><a href=\"#note-12\" id=\"ref-12\">12</a></sup></li></ol>",
    "<p>该法案也规定，仲裁庭的举证标准将是&ldquo;概率平衡&rdquo; （&lsquo;balance of probabilities&rsquo;）。</p>",
-   "<ol><li>内置谈判机制</li></ol>",
+   "<ol start=\"5\"><li>内置谈判机制</li></ol>",
    "<p>该法案也提供了内置谈判机制。仲裁庭可据此评估和决定是否应协助涉及审讯的各方进行谈判以达成相互和解，并在达成和解的情况下，将该和解记录在案，其效力将与法庭的裁决一样生效。<sup><a href=\"#note-13\" id=\"ref-13\">13</a></sup></p>",
-   "<ol><li>仲裁庭的裁决</li></ol>",
+   "<ol start=\"6\"><li>仲裁庭的裁决</li></ol>",
    "<p>该法案规定，仲裁庭在切实可行（&lsquo;practicable&rsquo;）的情况下，应在聆讯第一天起的60天内作出裁决。仲裁庭可以以&ldquo;无意义或无理取闹&rdquo;（&lsquo;frivolous or vexatious&rsquo;）为由驳回性骚扰投诉， 或作出裁决，其中可能包括：</p>",
-   "<ol><li>命令性骚扰投诉的被告向投诉者发布道歉声明；</li><li>命令被告向性骚扰投诉者支付不超过25万令吉的赔偿金或损害赔偿金，以弥补投诉者遭受的任何损失或损害；以及</li><li>命令任何一方参加仲裁庭认为合适的任何课程。<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup></li></ol>",
+   "<ol class=\"sk-la\"><li>命令性骚扰投诉的被告向投诉者发布道歉声明；</li><li>命令被告向性骚扰投诉者支付不超过25万令吉的赔偿金或损害赔偿金，以弥补投诉者遭受的任何损失或损害；以及</li><li>命令任何一方参加仲裁庭认为合适的任何课程。<sup><a href=\"#note-14\" id=\"ref-14\">14</a></sup></li></ol>",
    "<p>法庭作出的裁决是最终的，对涉及诉讼各方都有约束力，并且能够像法庭判决一样执行。<sup><a href=\"#note-15\" id=\"ref-15\">15</a></sup></p>",
-   "<ol><li>不遵守裁决的后果</li></ol>",
+   "<ol start=\"7\"><li>不遵守裁决的后果</li></ol>",
    "<p>该法案规定，若在仲裁庭作出裁决第一天算起的30天后依然不遵守裁决，即属犯罪行为。一旦罪名成立，可处以罚款（若仲裁庭命令支付任何损害赔偿，则罚款金额相当于仲裁庭裁决损害赔偿金额的两倍；若先前的裁决没有涉及损害赔偿，则罚款金额不超过1万令吉）或处以不超过两年的监禁，或两者兼施。<sup><a href=\"#note-16\" id=\"ref-16\">16</a></sup>此外，若依旧持续不遵守裁决将被处以每日1千令吉的罚款。</p>",
-   "<ol><li>对仲裁庭裁决提出质疑</li></ol>",
+   "<ol start=\"8\"><li>对仲裁庭裁决提出质疑</li></ol>",
    "<p>可以对仲裁庭的裁决提出质疑的唯一理由是存在 \"<em>严重影响裁决的违规行为</em>\" （&lsquo;serious irregularity affecting the award&rsquo;）。<sup><a href=\"#note-17\" id=\"ref-17\">17</a></sup>该法案将严重的违规行为定义为：</p>",
-   "<ol><li>仲裁庭未能处理向其提出的所有相关议题；或</li><li>不明确或具争议性的仲裁裁决。</li></ol>",
+   "<ol class=\"sk-la\"><li>仲裁庭未能处理向其提出的所有相关议题；或</li><li>不明确或具争议性的仲裁裁决。</li></ol>",
    "<p>并且对质疑裁决的一方（\"<strong>申请人</strong>\"）造成严重的不公正。</p>",
    "<p>任何对于裁决的质疑应向高等法院提出。<sup><a href=\"#note-18\" id=\"ref-18\">18</a></sup>然而，该法案没有规定申请人发出质疑通知的时限。这一遗漏应予纠正。</p>",
    "<p>如果申请人成功质疑裁决，高等法院即可将裁决移交回仲裁庭重新审议，或直接将裁决搁置。<sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup></p>",
-   "<ol><li>反性骚扰行政管理部门</li></ol>",
+   "<ol start=\"9\"><li>反性骚扰行政管理部门</li></ol>",
    "<p>除了设立仲裁庭，该法案还将授权设立反性骚扰行政管理部门，其职能和权力包括制定政策、发布准则、推行相关活动并管理其他与预防或认识性骚扰有关的事项。<sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup></p>",
    "<h2>评论</h2>",
    "<p>该法案将引入一个新的准司法机构，专门处理任何人都可提出的性骚扰投诉。这可能导致处理性骚扰投诉的方式在未来彻底改变。仲裁庭的聆讯将以闭门方式进行，这对于那些受到创伤，并希望避免遭受性骚扰相关耻辱，或出于任何原因希望保持其身份隐秘的性骚扰幸存者来说是一个额外的优势。这也对被指控实施性骚扰的人士存在好处，因为这可以保护他们的名誉，否则无论仲裁庭的裁决如何，他们的名誉都将受损。</p>",
@@ -5003,7 +5012,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-07-18",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Beatrice Yew",
+    "role": "seniorAssociates"
+   }
+  ],
   "body": [
    "<p>马来西亚通讯与多媒体委员会（&ldquo;<strong>MCMC</strong>&rdquo;）于2021 年 10 月 16 日发布了关于云服务监管的咨询通知（&ldquo;<strong>咨询通知</strong>&rdquo;），其中包含一组关于 MCMC 拟议的云服务监管的常见问题。 随后在2021 年 12 月 17 日，MCMC 发布了修订后的常见问题解答和关于监管云服务的资料性文件（&ldquo;<strong>资料性文件</strong>&rdquo;），以进一步阐明云服务的监管框架。</p>",
    "<p>咨询通知中规定的云服务许可要求于 2022 年 1 月 1 日生效，宽限期为 2022 年 1 月 1 日至 2022 年 3 月 31 日。该规定已从 2022 年 4 月 1 日起全面执行。</p>",
@@ -10827,7 +10841,16 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-05-10",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Shannon Rajan",
+    "role": null
+   },
+   {
+    "name": "Jeremiah Ch'ng",
+    "role": null
+   }
+  ],
   "body": [
    "<p>2020年职业安全及卫生（修订）法案（&ldquo;<strong>2020年 OSH（修订）法案</strong>&rdquo;）和2020年工厂及机械（废除）法案 （统称 &ldquo;<strong>法案</strong>&rdquo; ）由国会下议院和上议院分别于2021年10月27日和2021年12月13日通过。该法案将在被御准后成为法律，并由人力资源部部长（&ldquo;<strong>部长</strong>&rdquo;）透过政府宪报告知生效日期。</p>",
    "<p>该法案将对现有的1994年职业安全及卫生法令（&ldquo;<strong>OSHA</strong>&rdquo;）带来重大的修订，而被2020年 OSH（修订）法案修订后的OSHA将在这篇文章被称为 &ldquo;<strong>经修订的OSHA</strong>&rdquo;。此次的修订引入了27个新法条，删除了2个法条和修订了35个现有法条。此外，随着1967年工厂及机械法（&ldquo;<strong>FMA</strong>&rdquo; ）的废除，该法案寻求将OSHA和FMA的法条整合到一个全面的卫生与安全法规。</p>",
@@ -10851,7 +10874,7 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
    "<h2>第四：员工在工作场所里把自己从&ldquo;迫切危险&rdquo;（&ldquo;imminent danger&rdquo;）中&ldquo;移除&rdquo;的权利</h2>",
    "<p>如果雇主没有采取任何行动消除工作场所或工作上的危险，员工现在被授予在其工作场所或工作上把自己从&ldquo;迫切危险&rdquo;<sup><a href=\"#note-19\" id=\"ref-19\">19</a></sup>中&ldquo;移除&rdquo;的法定权利。<sup><a href=\"#note-20\" id=\"ref-20\">20</a></sup></p>",
    "<p>员工只有在符合以下先决条件后才能行使此权利：</p>",
-   "<ol><li>员工必须先通知其雇主或雇主代表，表示他有合理理由相信其工作场所存在一个迫切危险；和</li><li>雇主没有采取任何行动消除该危险。</li></ol>",
+   "<ol class=\"sk-la\"><li>员工必须先通知其雇主或雇主代表，表示他有合理理由相信其工作场所存在一个迫切危险；和</li><li>雇主没有采取任何行动消除该危险。</li></ol>",
    "<p>为此规定而言，&ldquo;迫切危险&rdquo;是指由任何工厂设备、物质、环境/状况、活动、过程、惯例、程序或工作场所造成的危险而导致对任何人产生死亡或严重身体伤害的严重风险。</p>",
    "<p>把自己从&ldquo;迫切危险&rdquo;中移除的员工受到经修订的OSHA的明确保护，该员工将免受&ldquo;不当后果&rdquo; （&ldquo;undue consequences&rdquo;）和歧视。<sup><a href=\"#note-21\" id=\"ref-21\">21</a></sup></p>",
    "<h2>第五：对顽固的雇主，自雇人士，主事人和制造商施加更严重的惩罚</h2>",
@@ -11057,7 +11080,16 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-04-06",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Leela Devi Baskaran",
+    "role": "partners"
+   },
+   {
+    "name": "Melissa Long",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>在<em><strong>Dr H K Fong Brainbuilder Pte Ltd v SG-Maths Sdn Bhd &amp; Ors </strong>[2021] 1 CLJ 155，</em>马来西亚上诉法院确认未注册的特许经营合同因违法而无效。这件案子强调特许经营注册的要求适用于外国和本地特许人。</p>",
    "<p>被取消的特许经营权涉及一项&ldquo;<em>Brainbuilder</em>&rdquo;数学教学业务，新加坡原告/上诉人根据&ldquo;总许可合同&rdquo;授予第一被告/答辩人在马来西亚经营和管理的权利。尽管其名称无害，但高等法院和上诉法院均认定&ldquo;总许可协议&rdquo;属于 1998 年《特许经营法令》（&ldquo;<strong>该法令</strong>&rdquo;）第 4 条对特许经营的定义，即协议特许人授予被特许人使用特许人的商标和其他知识产权，按照特许经营制度在固定期限内经营业务的权利，特许人有权按照规定对被特许人的经营活动进行持续控制。特许经营制度，作为交换，被特许人可能需要支付费用或其他形式的对价。</p>",
@@ -11115,12 +11147,17 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-02-10",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Sara Lau",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>马来西亚政府于2020 年12月29日发布了有关在国家就业网站（MYFutureJobs）刊登职位空缺广告以聘请外籍专业人士的常见问题 No.2/2020（&ldquo;<strong>常见问题No.2</strong>&rdquo;）。该常见问题No.2提供了有关于聘请外籍专业人士前必须为空缺的职位刊登征聘广告的额外新条件，而该条件已在2021年1月1日 生效。</p>",
    "<p>该常见问题No.2的重要资讯如下：</p>",
    "<ol><li>&ldquo;刊登职位空缺广告的条件仅适用于想透过工作签证 (Employment Pass)聘请新外籍专业人士的公司。相反的，如果是透过专业人士到访准证 (Professional Visit Pass) 或居住准证(Resident Pass-Talent) 聘请新外籍专业人士，公司则不需要刊登职位空缺广告。</li><li>&ldquo;若透过工作签证招聘外籍专业人士，以下雇主将可豁免刊登职位空缺广告：</li></ol>",
-   "<ol><li>该公司想要征聘的工作签证持有人担任重要职位( C-suite 和 关键职位) 或月入不少于15,000令吉；</li><li>公司的代表处和区域办事处；</li><li>直接参与公司运营的投资者或股东，&ldquo;投资者&rdquo;是指把资金投入于马来西亚以获取资金回报的人士而股东必须持有至少30%的股权， 并且被委任为公司的董事或其他重要职位；</li><li>该公司从母公司接受外籍专业人士员工以进行培训、知识或经验分享，及满足公司的劳动力需求；</li><li>受1992年国际组织（特权和豁免）法案 &ldquo;International Organisations (Privileges and Immunities) Act&rdquo; 约束且委任外国聘请员工(Foreign Recruited Staff) 的国际组织；</li><li>体育部招募运动员或专业人士加入任何体育组织/俱乐部。</li></ol>",
+   "<ol class=\"sk-la sk-ind-1\"><li>该公司想要征聘的工作签证持有人担任重要职位( C-suite 和 关键职位) 或月入不少于15,000令吉；</li><li>公司的代表处和区域办事处；</li><li>直接参与公司运营的投资者或股东，&ldquo;投资者&rdquo;是指把资金投入于马来西亚以获取资金回报的人士而股东必须持有至少30%的股权， 并且被委任为公司的董事或其他重要职位；</li><li>该公司从母公司接受外籍专业人士员工以进行培训、知识或经验分享，及满足公司的劳动力需求；</li><li>受1992年国际组织（特权和豁免）法案 &ldquo;International Organisations (Privileges and Immunities) Act&rdquo; 约束且委任外国聘请员工(Foreign Recruited Staff) 的国际组织；</li><li>体育部招募运动员或专业人士加入任何体育组织/俱乐部。</li></ol>",
    "<ol start=\"3\"><li>&ldquo;这些广告条件将不适用于更新现有的工作签证。</li><li>&ldquo;在国家就业网站刊登职位空缺的广告之后，公司有责任自行或与社会保险机构（PERKESO）安排与合适的当地候选人进行面试。在刊登每个职位空缺广告的30天内，公司务必完成和提交各一份 征聘结果报告至社会保险机构。</li><li>&ldquo;若在宣传过程中还未找到合适的本地人选， 公司必须向征聘外籍专业人士协会（Expatriate Hiring Committee）获取推荐书，方可申请工作签证。（这不适用于享受自动豁免的公司）。 欲知更多详情可以浏览<strong><a href=\"https://www.perkeso.gov.my/images/hiring_rehiring/2912202_-_FAQ_ADVERTISEMENT_MYFUTUREJOBS_BIL_2_2020.pdf\" target=\"_blank\" rel=\"noopener\">这里</a></strong>。 您也可以在<strong><a href=\"alert.html?a=malaysian-government-issues-new-requirements-for-hiring-of-expatriates\">此处</a></strong>和<strong><a href=\"alert.html?a=new-requirements-for-hiring-of-expatriates-to-come-into-force-on-1-january-2021\">此处</a></strong>找到我们之前所发布有关聘请外籍专业人士的文章。 评论： 我们乐意为常见问题No.2中聘请外籍专业人士的征聘广告条件提供解答或更近一步的澄清。 <em>这篇文章是由本所雇佣和劳资法团队的<a href=\"profile.html?p=sara-lau\">刘得霙</a>（合伙人）所撰写。</em></li></ol>"
   ],
   "notes": []
@@ -11132,7 +11169,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2022"] = {
   "date": "2022-01-12",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Foo Siew Li",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>内政部长，拿督斯里韩沙再努丁在马来西亚国会下议院为第12大马计划进行总结呈词时宣布，&ldquo;马来西亚，我的第二家园&rdquo;计划 （&lsquo;<strong>MM2H</strong>&rsquo;）的原有参与者只需要遵守于8月11日重新启动的MM2H计划九个条件中的<strong>其中两个条件</strong>。<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>这两个条件分别是：</p>",
    "<ol><li>申请者需要付每年500令吉的MM2H通行证费用 （原先费用为90令吉）；以及</li><li>申请者一年内在马来西亚居留的天数至少要有90天。</li></ol>",

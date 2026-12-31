@@ -569,7 +569,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-12-16",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>《2024年数据共享法案》（&ldquo;法案&rdquo;）已于2024年12月12日由下议院（<em>众议院</em>）通过。该法案将提交上议院（参议院）审议，若获得通过，随后提交给最高元首批准。法案在获得批准并公告后，将成为法律，并在数字部长指定的日期生效。</p>",
    "<p>该法案旨在为公共部门机构之间的数据共享建立一个全面的框架。</p>",
@@ -5563,18 +5568,27 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-08-13",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Foo Siew Li",
+    "role": "partners"
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>沙巴最近于2024年6月30日推出了备受期待的&ldquo;沙巴我的第二家园计划&rdquo;（&ldquo;<strong>Sabah-MM2H计划</strong>&rdquo;），并于2024年7月1日开始接受申请。Sabah-MM2H计划仅适用于沙巴，持证者不得在马来西亚工作。Sabah-MM2H计划的签证有效期为10年，初次签发5年期签证，期满时将进行安全性和最低居住时间的审查，以便签发剩余5年的签证。</p>",
    "<p>根据Sabah-MM2H计划的申请指南<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>，其申请要求如下：</p>",
    "<ol><li><strong>年龄/国籍</strong>：申请人必须年满30岁，并且来自与马来西亚有外交关系的国家；</li></ol>",
-   "<ol><li><strong>定期存款</strong>：申请人必须满足以下定期存款要求：</li></ol>",
+   "<ol start=\"2\"><li><strong>定期存款</strong>：申请人必须满足以下定期存款要求：</li></ol>",
    "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\"><strong>定期存款</strong></td></tr><tr><td><strong>个人</strong></td><td><strong>家庭</strong></td></tr><tr><td>RM150,000</td><td>RM150,000</td></tr><tr><td colspan=\"2\">在加入计划两年后允许提取高达40%的存款，以购买房产、汽车、支付子女教育费用或医疗费用。</td></tr></tbody></table></div>",
-   "<ol><li><strong>收入</strong>：申请者必须提供以下收入证明：</li></ol>",
+   "<ol start=\"3\"><li><strong>收入</strong>：申请者必须提供以下收入证明：</li></ol>",
    "<div class=\"ar-table\"><table><tbody><tr><td colspan=\"2\"><strong>收入证明 （三个月）</strong></td></tr><tr><td><strong>个人</strong></td><td><strong>家庭</strong></td></tr><tr><td>每个月 RM10,000</td><td>每个月 RM15,000</td></tr><tr></tr></tbody></table></div>",
-   "<ol><li><strong>置产</strong>：参与者仅限购买最低价格为RM600,000的高楼产业。房产自购买之日起五年后才得出售，条件是要以同等或是更高价格购买另一个房产。</li></ol>",
-   "<ol><li><strong>附属申请人</strong>：配偶、岳父母及21岁以下的子女（包括领养子女/继子女）。</li></ol>",
-   "<ol><li><strong>最低居住时长</strong>：每年在沙巴累计居住30天。</li></ol>",
+   "<ol start=\"4\"><li><strong>置产</strong>：参与者仅限购买最低价格为RM600,000的高楼产业。房产自购买之日起五年后才得出售，条件是要以同等或是更高价格购买另一个房产。</li></ol>",
+   "<ol start=\"5\"><li><strong>附属申请人</strong>：配偶、岳父母及21岁以下的子女（包括领养子女/继子女）。</li></ol>",
+   "<ol start=\"6\"><li><strong>最低居住时长</strong>：每年在沙巴累计居住30天。</li></ol>",
    "<h2>评论</h2>",
    "<p>尽管沙巴仅在2024年7月19日才获得中央旅游、艺术与文化部的正式批准<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>，沙巴旅游、文化和环境部长刘静芝表示，自2024年7月1日沙巴开始接受申请以来，Sabah-MM2H计划的反响一直&ldquo;<em>非常热烈</em>&rdquo;<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>。就让我们拭目以待刘静芝部长所声称的&ldquo;<em>较不严格</em>&rdquo;的要求是否会吸引更多参与者加入Sabah-MM2H计划<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>。</p>",
    "<p>随着Sabah-MM2H计划的启动，目前有三个分别运行的MM2H计划（沙巴、砂拉越和马来西亚半岛）。我们所关于MM2H和砂拉越MM2H计划的文章可以在《<a href=\"alert.html?a=mm2h-30-%E6%94%BF%E7%AD%96%E6%8C%81%E7%BA%8C%E4%BF%9D%E7%95%99\">MM2H 3.0 &ndash; 政策持续保留！</a>》和《<a href=\"https://www.skrine.com/insights/alerts/august-2021/malaysia-my-second-home-programme-relaunched\" target=\"_blank\" rel=\"noopener\">砂拉越的马来西亚我的第二家园计划</a>》阅读。</p>",
@@ -7367,7 +7381,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-07-04",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Foo Siew Li",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>马来西亚我的第二家园（&ldquo;MM2H&rdquo;）计划因在2021年引入更严格的要求而受到了大量批评<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>，为此旅游、艺术和文化部（&ldquo;MOTAC&rdquo;）在2023年12月公布了其对MM2H进一步改进的计划。在2024年6月15日的一则Facebook帖子中，MOTAC部长拿督斯里张庆信宣布了参与MM2H计划的新条件<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。这改进的版本引入了3个等级系统：即铂金、黄金和白银，MM2H计划参与者将根据他们的资格被分划到不同的等级。</p>",
    "<p>此第三版本的MM2H计划的主要变化包括以下几点：</p>",
@@ -13982,7 +14001,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-01-26",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Rachel Chiah",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>配合第22届国际建筑周，马来西亚建筑业发展局（&ldquo;CIDB Malaysia&rdquo;）于2023年11月16日推出他们新的建筑工程合同标准格式（2022版）（&ldquo;CIDB SFC 2022&rdquo;）<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>。CIDB SFC 2022是对CIDB Malaysia 于2000年发布的第一份建筑工程合同标准格式期待已久的修订和更新。</p>",
    "<p>CIDB SFC 2022代表CIDB Malaysia的举措，为解决建筑过程中出现的纠纷提供提供诉讼和仲裁以外的选择. 这是基于行业参与者对于由于成本增加和合同问题频发而在实施项目中面临的挑战的反馈。</p>",
@@ -14973,7 +14997,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-09-03",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>在2024年8月14日，阿拉伯国家海湾合作委员会技术秘书处反不正当贸易行为办公室（简称&ldquo;GCC-TSAIP&rdquo;）对来自中华人民共和国和马来西亚（&ldquo;目标国家&rdquo;）或目标国家出口的用于启动活塞发动机的蓄电池（归类于协调系统编码8507.1000，以下简称&ldquo;涉案商品&rdquo;）进口进行了反倾销调查。海湾合作委员会（&ldquo;GCC&rdquo;）由沙特阿拉伯、阿联酋、卡塔尔、科威特、巴林和阿曼六个中东国家组成。</p>",
    "<p>此次调查源于Reem Batteries and Power Appliances Company、Al Shabib Battery Factory（Q Power）以及Middle East Battery Company（&ldquo;投诉方&rdquo;）提出的投诉。此投诉得到了Qatar Battery Factory、Emirates Battery Company和National Battery Manufacturing Company的支持，这些公司与投诉方一起，代表了GCC涉案商品的100%总生产量。</p>",
@@ -14990,7 +15019,20 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-05-15",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Fariz Abdul Aziz",
+    "role": "partners"
+   },
+   {
+    "name": "Natalie Lim Yen Kuan",
+    "role": "partners"
+   },
+   {
+    "name": "Tan Wei Xian",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>在全球数码化时代，数据中心的需求与其解决方案迅速增加，马来西亚无疑展示了其吸引该行业投资的能力，吸引了Bridge Data Centre, GDS Holdings和NTT Ltd等公司在马来西亚建立数据中心。马来西亚是一个潜在的枢纽，以其丰富的资源(人力资源和土地)、发达的电信基础设施、极其可靠的电力供应和政府的鼎力支持，而领先于泰国和印度尼西亚等其他东南亚国家。</p>",
    "<p>为了推动数字经济，政府已推出多项旨在鼓励投资数据中心的措施，例如马来西亚数字地位 (Malaysia Digital status)及数字生态系统加速计划 (Digital Ecosystem Acceleration scheme)。</p>",
@@ -15049,7 +15091,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-04-26",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Charmayne Ong Poh Yin",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>马来西亚知识产权公司（MyIPO）在2024年全国知识产权日和庆祝世界知识产权日颁奖典礼上宣布了马来西亚首个国家存储机构。</p>",
    "<p>马来西亚博特拉大学（UPM）微生物培养集合单位（UPM-MCC）根据2022年专利（国家存储机构）条例，自2024年3月27日起，被任命为马来西亚首个国家存储机构。</p>",
@@ -15066,7 +15113,16 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2024"] = {
   "date": "2024-04-24",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Alyshea Low Khye Lyn",
+    "role": "partners"
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>一键购买、快速便捷、隔夜送达、足不出户即可购买您的所有需求&mdash;&mdash;这些听起来是不是很熟悉？疫情过后，我们都已经习惯了，在某些情况下，甚至沉迷于在线零售的无缝便捷性。随着全球化和数字互联达到顶峰，假冒商品的威胁给经济和社会带来了重大挑战。</p>",
    "<p>随着造假者利用技术文明制造出了高度复杂的仿制品，从奢侈品到基本药品，打击非法贸易的斗争当然不能单打独斗。为了保护消费者并支持合法企业，马来西亚实施了一系列全面的反假冒措施。</p>",

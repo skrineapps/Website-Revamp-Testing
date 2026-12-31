@@ -2364,7 +2364,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-10-28",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>《2022年专利（修订）法案》（&ldquo;<strong>修订法案</strong>&rdquo;）已于2022年生效，但其中若干条文被延后实施。2025年10月6日，国内贸易及生活成本部长通过政府宪报公告，指定2025年12月31日为修订法案其余条文生效的日期。</p>",
    "<p>将于2025年12月31日根据修订法案生效的主要修订内容如下：</p>",
@@ -14201,7 +14206,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-09-17",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>马来西亚在加强其地理标志（GI）制度方面迈出了果断的一步。2025年9月9日，柔佛新山地方法庭首次依据《2022年地理标志法》<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup> 对一家公司及其董事提起诉讼。该公司涉嫌在未获得已注册地理标志 &ldquo;Tenom Coffee&rdquo; 持有人的授权下，在1,368包咖啡产品上使用了带有 &ldquo;KK Tanom Coffee&rdquo; 字样的标识，该标识被认为间接指向了该注册地理标志<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。 该公司及其董事已对相关指控表示不认罪，案件将进入审讯程序。<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup></p>",
    "<p>此次执法行动不仅树立了法律先例，也对生产商、贸易商和消费者发出了强烈警示：地理标志是一种可执行的权利，滥用将带来严重后果。同时，这也凸显了地理标志权利人积极注册并维护其权利的重要性，以保护产品的真实性、文化遗产及其经济价值。</p>",
@@ -14299,7 +14309,20 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-07-11",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "To' Puan Janet Looi",
+    "role": "partners"
+   },
+   {
+    "name": "Tham Zhi Jun",
+    "role": null
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>《2025年环境质量（将权力授权予政府部门、地方当局及公司）命令》[P.U.(A) 207/2025]（简称&ldquo;2025年授权命令&rdquo;）已于2025年7月8日生效。</p>",
    "<p>根据2025年授权命令，环境总监（简称&ldquo;总监&rdquo;）将《1974年环境质量法令》（EQA）及其附属法令下若干环境违法行为的执法权，授权予列于该命令附表中的政府部门、地方当局或公司。该命令的主要内容如下：</p>",
@@ -14322,7 +14345,20 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-07-03",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Melissa Long",
+    "role": "partners"
+   },
+   {
+    "name": "Cheam Tat Sean",
+    "role": "seniorAssociates"
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>2025年6月25日</p>",
    "<p>《2024年消费者保护（电子贸易交易）条例》（&ldquo;2024年条例&rdquo;）已于2024年12月25日正式生效，取代了《2012年消费者保护（电子贸易交易）条例》（&ldquo;2012年条例&rdquo;）。</p>",
@@ -14361,7 +14397,16 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-05-02",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Melissa Long",
+    "role": "partners"
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>2025年4月30日，马来西亚国内贸易及生活成本部长发布了《2025年药品标价价格管制与反暴利<strong>法</strong>令》[P.U.(A) 141/2025]（&ldquo;本<strong>法</strong>令&rdquo;），并自2025年5月1日起在马来西亚全国生效.</p>",
    "<p>根据本<strong>法</strong>令，每个私人医疗机构¹ 和 社区药房² 现在必须：</p>",
@@ -14385,7 +14430,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-04-14",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>原定于2025年4月7日实施的《2024年贸易描述（机动车用机油认证与标记）命令》（&ldquo;该命令&rdquo;<sub><sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></sub>）要求发动机油供应商取得认证和合格标签的规定，已被推迟六个月，将于2025年10月7日正式生效<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>。</p>",
    "<p>根据国内贸易及生活成本部的消息，推迟执行该命令的决定，是在考虑了业界人士及相关协会针对该命令执行中所遇到的技术难题所提出的申诉与反馈后作出的，尤其是关于已分销或已投放市场的现有发动机油库存的销售问题。</p>",
@@ -14410,7 +14460,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-03-12",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>自2025年4月7日起，任何人供应或提供用于机动车<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup>的机油<sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup>，均需根据《2024年贸易描述（机动车用机油认证与标记）命令》<sup><a href=\"#note-3\" id=\"ref-3\">3</a></sup>（&ldquo;命令&rdquo;）申请证书和合格标签。</p>",
    "<p>申请必须提交给SIRIM QAS国际有限公司（SIRIM），由其认证机油符合所需标准<sup><a href=\"#note-4\" id=\"ref-4\">4</a></sup>，并根据命令规定发放合格标签<sup><a href=\"#note-5\" id=\"ref-5\">5</a></sup>。获得认证和合格标签后，标签必须贴在机油容器盖上方的显眼位置<sup><a href=\"#note-6\" id=\"ref-6\">6</a></sup>。</p>",
@@ -14453,7 +14508,20 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-01-17",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Sheba Gumis",
+    "role": "partners"
+   },
+   {
+    "name": "Victoria Low",
+    "role": null
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<p>回顾2025年1月7日《The Edge》报道柔佛-新加坡特区（&ldquo;JS-SEZ&rdquo;）启动时提到，&ldquo;<em>将在JS-SEZ内进行新投资和增值活动的公司将享有特别的企业税率，个人所得税率将由马来西亚财政部稍后公布</em>。&rdquo;<sup><a href=\"#note-1\" id=\"ref-1\">1</a></sup></p>",
    "<p>柔佛投资、贸易、消费者事务及人力资源委员会主席李定汉于2025年1月14日的一次活动中向记者透露，&ldquo;<em>在JS-SEZ投资超过10亿马来西亚令吉的投资者，将享受为期15年的5%企业税率，而投资额在5亿至10亿马来西亚令吉之间的投资者，则可享受为期10年的5%税率</em>。&rdquo; <sup><a href=\"#note-2\" id=\"ref-2\">2</a></sup> 这些税率远低于当前24%的企业税率。</p>",
@@ -14493,6 +14561,10 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
    {
     "name": "Francine Ariel Paul",
     "role": "seniorAssociates"
+   },
+   {
+    "name": "Teh Hong Koon",
+    "role": "partners"
    }
   ],
   "body": [
@@ -14519,7 +14591,12 @@ window.SKRINE_ALERTS_ARCHIVE_TEXT["2025"] = {
   "date": "2025-01-03",
   "topic": null,
   "practice": null,
-  "authors": [],
+  "authors": [
+   {
+    "name": "Tan Wei Xian",
+    "role": "partners"
+   }
+  ],
   "body": [
    "<h2>简介</h2>",
    "<p>随着马来西亚定位为东南亚领先的数字经济中心，数据中心行业在推动经济增长和提升马来西亚全球竞争力方面发挥着关键作用。认识到可持续发展的重要性，马来西亚致力于通过减少能源消耗和碳足迹，推动数据中心基础设施发展，以实现马来西亚2050年净零排放的目标。</p>",

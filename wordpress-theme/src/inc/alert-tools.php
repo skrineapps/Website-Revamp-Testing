@@ -304,6 +304,38 @@ add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
 	return $init;
 }, 10, 2 );
 
+/* ---------- 2.48.2: "List settings" for Archive items too (COVID-19, Legal Insights …) ----------
+   The same button as in Legal Updates (admin/alert-lists-mce.js): numbering 1. a. A. i. I. (a) …, the number a list
+   starts at, a number for one point, indent. The Archive article page already draws them (css/article.css). */
+function skrine_is_archive_item_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	return $screen && 'skrine_archive' === $screen->post_type && 'post' === $screen->base;
+}
+
+add_filter( 'mce_external_plugins', function ( $plugins ) {
+	if ( skrine_is_archive_item_screen() ) {
+		$plugins['skrine_lists'] = get_template_directory_uri() . '/admin/alert-lists-mce.js?v=' . SKRINE_VERSION;
+	}
+	return $plugins;
+} );
+
+add_filter( 'mce_buttons', function ( $buttons, $editor_id ) {
+	if ( 'content' === $editor_id && skrine_is_archive_item_screen() ) {
+		$buttons[] = 'skrine_lists';
+	}
+	return $buttons;
+}, 10, 2 );
+
+add_filter( 'tiny_mce_before_init', function ( $init, $editor_id ) {
+	if ( 'content' !== $editor_id || ! skrine_is_archive_item_screen() ) {
+		return $init;
+	}
+	// the numbered lists as List settings leaves them (the same rules as for Legal Updates, above)
+	$init['content_style'] = ( isset( $init['content_style'] ) ? $init['content_style'] . ' ' : '' )
+		. "@counter-style skp-dec{system:extends decimal;prefix:'(';suffix:') '}@counter-style skc-dec{system:extends decimal;suffix:') '}@counter-style skp-la{system:extends lower-alpha;prefix:'(';suffix:') '}@counter-style skc-la{system:extends lower-alpha;suffix:') '}@counter-style skp-ua{system:extends upper-alpha;prefix:'(';suffix:') '}@counter-style skc-ua{system:extends upper-alpha;suffix:') '}@counter-style skp-lr{system:extends lower-roman;prefix:'(';suffix:') '}@counter-style skc-lr{system:extends lower-roman;suffix:') '}@counter-style skp-ur{system:extends upper-roman;prefix:'(';suffix:') '}@counter-style skc-ur{system:extends upper-roman;suffix:') '}ol.sk-la{list-style-type:lower-alpha}ol.sk-ua{list-style-type:upper-alpha}ol.sk-lr{list-style-type:lower-roman}ol.sk-ur{list-style-type:upper-roman}ol.sk-paren{list-style-type:skp-dec}ol.sk-close{list-style-type:skc-dec}ol.sk-paren.sk-la{list-style-type:skp-la}ol.sk-close.sk-la{list-style-type:skc-la}ol.sk-paren.sk-ua{list-style-type:skp-ua}ol.sk-close.sk-ua{list-style-type:skc-ua}ol.sk-paren.sk-lr{list-style-type:skp-lr}ol.sk-close.sk-lr{list-style-type:skc-lr}ol.sk-paren.sk-ur{list-style-type:skp-ur}ol.sk-close.sk-ur{list-style-type:skc-ur}ol.sk-none{list-style-type:none}ol.sk-ind-1{margin-left:30px}ol.sk-ind-2{margin-left:60px}ol.sk-ind-3{margin-left:90px}ol.sk-narrow>li{padding-left:0}ol.sk-wide>li{padding-left:22px}ol.sk-tight>li{margin-bottom:.15em}ol.sk-roomy>li{margin-bottom:1.2em}ol>li{text-align:justify}ol.sk-left>li{text-align:left}";
+	return $init;
+}, 10, 2 );
+
 add_action( 'add_meta_boxes_skrine_alert', function () {
 	add_meta_box( 'skrine_alert_outline', 'On this page', function () {
 		echo '<div class="ska-outline" aria-live="polite"></div>';

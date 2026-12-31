@@ -1394,3 +1394,33 @@ Pages read `window.SKRINE_ZH_IN_LISTS` (printed by inc/china-alerts.php); the mo
 - Old addresses (www.skrine.com/insights/alerts/…/从授权到挑战应对…) now find the new page: redirects.php compares
   addresses without punctuation and dashes.
 - Old lines kept as comments in china-desk.html (the 39 entries no longer listed) and in the changed js files.
+
+## Chinese Legal Updates: authors (2.48.1)
+The old site wrote the authors only in a sentence at the end of each article, and the first conversion read only the
+English one ("Alert by …"). The authors of the 34 Chinese-language alerts in the Archive now come from the Chinese
+credit lines ("本文由…撰写", "作者：…", "翻译：…"): the writers, then the translator (郑芳君 = Teh Hong Koon). An article
+that only says "please contact …" (请联系) credits nobody, as for the English alerts; 7 have no authors that way.
+Names are as in People; someone who has left is kept but not shown (as everywhere on the site).
+Not matched to a People name, so left out: 伍优宪 / 吴友贤, 林文捷 and 谢家轩 (associates; add them in wp-admin if wanted).
+
+**Legal Updates → Chinese alerts (old site)** shows "… already here, with the Authors box empty". **Import / Import
+again** fills those in (the 11 that were already here, and the 23 if they were imported with 2.48.0). A box someone has
+filled is left alone, and pressing it again no longer resets the China Desk switch or list. Put back empties only the
+boxes it filled (if unchanged since). The 5 Chinese Legal Updates of 2026 were added in wp-admin: pick their authors there.
+
+## Numbered lists as on the old site; List settings for Archive items (2.48.2)
+The first copy of the old alerts kept every list's text but not how it was numbered, so "a. b. c." lists, lists that
+carried on (2., 3. after a heading) and indented sub-lists all showed as 1. 2. 3.
+
+- **Chinese alerts and the 4 Chinese COVID-19 articles**: their lists are as on the old site again (9 articles:
+  js/alerts-archive 2020, 2022, 2024 and js/archive-data/covid-2020.js). Only list tags changed (start="…", value="…",
+  classes sk-la / sk-ind-1, as List settings writes them); the text is the same.
+- **WordPress**: Legal Updates → Chinese alerts (old site) shows "… with numbered lists to show as on the old site".
+  **Import again** fixes them in the articles already in WordPress. Only a list tag that is still plain changes, and
+  only when the article has exactly the same lists as the theme's text, so an article whose lists were edited is left
+  alone. Put back returns the earlier text (if the article is unchanged since).
+- **Archive → (an article) → List settings**: the button Legal Updates already have (since 2.35.0) is now in the
+  Archive item editor too: put the cursor in a numbered list, press List settings, choose Numbering (a. b. c., i. ii. iii.,
+  (a) …), "Starts at", the indent. The Legal Update editor is unchanged.
+- The older **English** alerts in the Archive are not changed: their lists still show 1. 2. 3. where the old site had
+  a. b. c. (fixing them needs every old page fetched again before the old server is shut down).

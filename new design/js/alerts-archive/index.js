@@ -485,7 +485,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-10-28",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "《2022年专利（修订）法案》（“修订法案”）已于2022年生效，但其中若干条文被延后实施。2025年10月6日，国内贸易及生活成本部长通过政府宪报公告，指定2025年12月31日为修订法案其余条文生效的日期。"
  },
  {
@@ -785,7 +785,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-09-17",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "马来西亚在加强其地理标志（GI）制度方面迈出了果断的一步。2025年9月9日，柔佛新山地方法庭首次依据《2022年地理标志法》 对一家公司及其董事提起诉讼。该公司涉嫌在未获得已注册地理标志 “Tenom Coffee” 持有人的授权下，在1,368包咖啡产品上使用了带有 “KK Tanom Coffee” 字样的标识，该标识被认为间接指向了该注册地理标志。 该公司及其董事已对相关指控表示不认罪，案件将进入审讯程序。"
  },
  {
@@ -1345,7 +1345,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-07-11",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "To' Puan Janet Looi, Tham Zhi Jun, Teh Hong Koon",
   "excerpt": "《2025年环境质量（将权力授权予政府部门、地方当局及公司）命令》[P.U.(A) 207/2025]（简称“2025年授权命令”）已于2025年7月8日生效。"
  },
  {
@@ -1425,7 +1425,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-07-03",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Melissa Long, Cheam Tat Sean, Teh Hong Koon",
   "excerpt": "《2024年消费者保护（电子贸易交易）条例》（“2024年条例”）已于2024年12月25日正式生效，取代了《2012年消费者保护（电子贸易交易）条例》（“2012年条例”）。"
  },
  {
@@ -1835,7 +1835,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-05-02",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Melissa Long, Teh Hong Koon",
   "excerpt": "2025年4月30日，马来西亚国内贸易及生活成本部长发布了《2025年药品标价价格管制与反暴利法令》[P.U.(A) 141/2025]（“本法令”），并自2025年5月1日起在马来西亚全国生效."
  },
  {
@@ -2025,7 +2025,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-04-14",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "原定于2025年4月7日实施的《2024年贸易描述（机动车用机油认证与标记）命令》（“该命令”）要求发动机油供应商取得认证和合格标签的规定，已被推迟六个月，将于2025年10月7日正式生效。"
  },
  {
@@ -2235,7 +2235,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-03-12",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "自2025年4月7日起，任何人供应或提供用于机动车的机油，均需根据《2024年贸易描述（机动车用机油认证与标记）命令》（“命令”）申请证书和合格标签。"
  },
  {
@@ -2645,7 +2645,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-01-17",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Sheba Gumis, Victoria Low, Teh Hong Koon",
   "excerpt": "回顾2025年1月7日《The Edge》报道柔佛-新加坡特区（“JS-SEZ”）启动时提到，“将在JS-SEZ内进行新投资和增值活动的公司将享有特别的企业税率，个人所得税率将由马来西亚财政部稍后公布。”"
  },
  {
@@ -2745,7 +2745,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-01-09",
   "topic": "Corporate & M&A",
   "practice": "Corporate",
-  "authors": "Sheba Gumis, Francine Ariel Paul",
+  "authors": "Sheba Gumis, Francine Ariel Paul, Teh Hong Koon",
   "excerpt": "马来西亚和新加坡政府于2025年1月7日交换了关于设立柔佛-新加坡特别经济区（“JS-SEZ”）的协议，此举距最初达成协议约一年。协议交换活动是在第11届马来西亚-新加坡领导人隱居處期间进行的，此外还涉及交换了其他几个双边协议。"
  },
  {
@@ -2805,7 +2805,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2025-01-03",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Tan Wei Xian",
   "excerpt": "随着马来西亚定位为东南亚领先的数字经济中心，数据中心行业在推动经济增长和提升马来西亚全球竞争力方面发挥着关键作用。认识到可持续发展的重要性，马来西亚致力于通过减少能源消耗和碳足迹，推动数据中心基础设施发展，以实现马来西亚2050年净零排放的目标。"
  },
  {
@@ -2965,7 +2965,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-12-16",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "《2024年数据共享法案》（“法案”）已于2024年12月12日由下议院（众议院）通过。该法案将提交上议院（参议院）审议，若获得通过，随后提交给最高元首批准。法案在获得批准并公告后，将成为法律，并在数字部长指定的日期生效。"
  },
  {
@@ -3735,7 +3735,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-09-03",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "在2024年8月14日，阿拉伯国家海湾合作委员会技术秘书处反不正当贸易行为办公室（简称“GCC-TSAIP”）对来自中华人民共和国和马来西亚（“目标国家”）或目标国家出口的用于启动活塞发动机的蓄电池（归类于协调系统编码8507.1000，以下简称“涉案商品”）进口进行了反倾销调查。海湾合作委员会（“GCC”）由沙特阿拉伯、阿联酋、卡塔尔、科威特、巴林和阿曼六个中东国家组成。"
  },
  {
@@ -3925,7 +3925,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-08-13",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Foo Siew Li, Teh Hong Koon",
   "excerpt": "沙巴最近于2024年6月30日推出了备受期待的“沙巴我的第二家园计划”（“Sabah-MM2H计划”），并于2024年7月1日开始接受申请。Sabah-MM2H计划仅适用于沙巴，持证者不得在马来西亚工作。Sabah-MM2H计划的签证有效期为10年，初次签发5年期签证，期满时将进行安全性和最低居住时间的审查，以便签发剩余5年的签证。"
  },
  {
@@ -4265,7 +4265,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-07-04",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Foo Siew Li",
   "excerpt": "马来西亚我的第二家园（“MM2H”）计划因在2021年引入更严格的要求而受到了大量批评，为此旅游、艺术和文化部（“MOTAC”）在2023年12月公布了其对MM2H进一步改进的计划。在2024年6月15日的一则Facebook帖子中，MOTAC部长拿督斯里张庆信宣布了参与MM2H计划的新条件。这改进的版本引入了3个等级系统：即铂金、黄金和白银，MM2H计划参与者将根据他们的资格被分划到不同的等级。"
  },
  {
@@ -4665,7 +4665,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-05-15",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Fariz Abdul Aziz, Natalie Lim Yen Kuan, Tan Wei Xian",
   "excerpt": "在全球数码化时代，数据中心的需求与其解决方案迅速增加，马来西亚无疑展示了其吸引该行业投资的能力，吸引了Bridge Data Centre, GDS Holdings和NTT Ltd等公司在马来西亚建立数据中心。马来西亚是一个潜在的枢纽，以其丰富的资源(人力资源和土地)、发达的电信基础设施、极其可靠的电力供应和政府的鼎力支持，而领先于泰国和印度尼西亚等其他东南亚国家。"
  },
  {
@@ -4795,7 +4795,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-04-26",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Charmayne Ong Poh Yin",
   "excerpt": "马来西亚知识产权公司（MyIPO）在2024年全国知识产权日和庆祝世界知识产权日颁奖典礼上宣布了马来西亚首个国家存储机构。"
  },
  {
@@ -4815,7 +4815,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-04-24",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Alyshea Low Khye Lyn, Teh Hong Koon",
   "excerpt": "一键购买、快速便捷、隔夜送达、足不出户即可购买您的所有需求——这些听起来是不是很熟悉？疫情过后，我们都已经习惯了，在某些情况下，甚至沉迷于在线零售的无缝便捷性。随着全球化和数字互联达到顶峰，假冒商品的威胁给经济和社会带来了重大挑战。"
  },
  {
@@ -5495,7 +5495,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2024-01-26",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Rachel Chiah",
   "excerpt": "配合第22届国际建筑周，马来西亚建筑业发展局（“CIDB Malaysia”）于2023年11月16日推出他们新的建筑工程合同标准格式（2022版）（“CIDB SFC 2022”）。CIDB SFC 2022是对CIDB Malaysia 于2000年发布的第一份建筑工程合同标准格式期待已久的修订和更新。"
  },
  {
@@ -8175,7 +8175,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-10-31",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Selvamalar Alagaratnam, Teng Wei Hun",
   "excerpt": "2021年反性骚扰法案（\"法案\"）于2021年12月15日首次提呈，在经过激烈的辩论后，于2022年7月20日由国会下议院（Dewan Rakyat）通过。讽刺的是，性别歧视的言论在庄严的议院中被高声投掷。"
  },
  {
@@ -8735,7 +8735,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-07-18",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Beatrice Yew",
   "excerpt": "马来西亚通讯与多媒体委员会（“MCMC”）于2021 年 10 月 16 日发布了关于云服务监管的咨询通知（“咨询通知”），其中包含一组关于 MCMC 拟议的云服务监管的常见问题。 随后在2021 年 12 月 17 日，MCMC 发布了修订后的常见问题解答和关于监管云服务的资料性文件（“资料性文件”），以进一步阐明云服务的监管框架。"
  },
  {
@@ -9195,7 +9195,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-05-10",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Shannon Rajan, Jeremiah Ch'ng",
   "excerpt": "2020年职业安全及卫生（修订）法案（“2020年 OSH（修订）法案”）和2020年工厂及机械（废除）法案 （统称 “法案” ）由国会下议院和上议院分别于2021年10月27日和2021年12月13日通过。该法案将在被御准后成为法律，并由人力资源部部长（“部长”）透过政府宪报告知生效日期。"
  },
  {
@@ -9385,7 +9385,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-04-06",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Leela Devi Baskaran, Melissa Long",
   "excerpt": "在Dr H K Fong Brainbuilder Pte Ltd v SG-Maths Sdn Bhd & Ors [2021] 1 CLJ 155，马来西亚上诉法院确认未注册的特许经营合同因违法而无效。这件案子强调特许经营注册的要求适用于外国和本地特许人。"
  },
  {
@@ -9825,7 +9825,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-02-10",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Sara Lau",
   "excerpt": "马来西亚政府于2020 年12月29日发布了有关在国家就业网站（MYFutureJobs）刊登职位空缺广告以聘请外籍专业人士的常见问题 No.2/2020（“常见问题No.2”）。该常见问题No.2提供了有关于聘请外籍专业人士前必须为空缺的职位刊登征聘广告的额外新条件，而该条件已在2021年1月1日 生效。"
  },
  {
@@ -10005,7 +10005,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2022-01-12",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Foo Siew Li",
   "excerpt": "内政部长，拿督斯里韩沙再努丁在马来西亚国会下议院为第12大马计划进行总结呈词时宣布，“马来西亚，我的第二家园”计划 （‘MM2H’）的原有参与者只需要遵守于8月11日重新启动的MM2H计划九个条件中的其中两个条件。这两个条件分别是："
  },
  {
@@ -10275,7 +10275,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2021-12-02",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Eric Gabriel Gomez",
   "excerpt": "过去几年，随着科技的进步和价格变得更加实惠，无人机的受欢迎程度急速飙升。 在休闲娱乐方面，大众可使用无人机进行高空拍摄，摄取令人震撼的高清视频和照片。 在商业上，无人机的使用在众多行业中（例如农业、建筑、摄影、石油和天然气、勘测工程和电信）很显著地提供了可观的成本节约和安全优势。"
  },
  {
@@ -12825,7 +12825,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2020-10-08",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Teh Hong Koon",
   "excerpt": "马来西亚政府大约于11年前首次提议废除1976年马来西亚商标法令。此后陆陆续续有修正法案的风声，直到在马来西亚向世界知识产权组织递交加入马德里体系之商标保护的文件之前的几个月，相关新法案的一些特征才被零星地披露。2019年12月27日，2019年商标法令伴随着2019年商标条例以及2019年商标指南正式生效。本文旨在从一特定方面探讨这一新发展如何影响马来西亚商标申请的格局，即马来西亚在引入马德里体系后所带来的影响。"
  },
  {
@@ -12835,7 +12835,7 @@ window.SKRINE_ALERTS_ARCHIVE = [
   "date": "2020-10-07",
   "topic": null,
   "practice": null,
-  "authors": "",
+  "authors": "Selvamalar Alagaratnam, Chen Mei Quin",
   "excerpt": "2019年员工房屋、住宿和设施基本标准（修正）法令（“修正法令”）已在2020年6月1日在马来西亚半岛和纳闽联邦直辖区生效。该修正法令的正式执法日已延至2020年9月1日，以给予雇主3个月的宽限期做出相应的调整以确保员工住宿符合该修正法令。"
  },
  {

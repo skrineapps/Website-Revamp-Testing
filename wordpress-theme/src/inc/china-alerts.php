@@ -71,6 +71,78 @@ function skrine_zh_existing( $r ) {
 	return (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'skrine_alert' AND post_title = %s AND post_status IN ('publish','draft','pending','private','future','trash') LIMIT 1", $r['title'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 }
 
+// 2.48.1: Chinese Legal Updates already in WordPress whose Authors box is empty, while the theme has their authors
+// (from the Chinese credit lines: writers, then translators): [ post id => authors ]
+function skrine_zh_authors_todo() {
+	$todo = array();
+	foreach ( skrine_zh_seed_rows() as $r ) {
+		$names = isset( $r['meta']['authors'] ) ? trim( (string) $r['meta']['authors'] ) : '';
+		if ( '' === $names ) {
+			continue;
+		}
+		$id = skrine_zh_existing( $r );
+		if ( $id && 'trash' !== get_post_status( $id ) && '' === trim( (string) get_post_meta( $id, '_sk_authors', true ) ) ) {
+			$todo[ $id ] = $names;
+		}
+	}
+	return $todo;
+}
+
+/* 2.48.2: numbered lists as on the old site. The first copy of the old alerts kept every list's text but not how it
+   was numbered (a. b. c., the number it started at, indented sub-lists), so all showed 1. 2. 3. The theme's text of the
+   Chinese alerts and the Chinese COVID-19 articles has them again (start="…", value="…", sk-la / sk-ind-1 classes, as
+   List settings writes them). Only list tags change: a tag still plain (<ol> or <li>) in WordPress takes the theme's
+   one, and only when the article has exactly the same lists as the theme's text (an article whose lists were edited
+   is left alone). */
+function skrine_zh_list_fix( $content, $theme ) {
+	$re = '/<(ol|li)\b[^>]*>/i';
+	if ( ! preg_match_all( $re, (string) $content, $have, PREG_OFFSET_CAPTURE ) || ! preg_match_all( $re, (string) $theme, $want ) ) {
+		return null;
+	}
+	if ( count( $have[0] ) !== count( $want[0] ) ) {
+		return null;
+	}
+	$out = (string) $content;
+	$n   = 0;
+	for ( $i = count( $have[0] ) - 1; $i >= 0; $i-- ) {
+		$tag = $have[0][ $i ][0];
+		$new = $want[0][ $i ];
+		if ( strtolower( $have[1][ $i ][0] ) !== strtolower( $want[1][ $i ] ) ) {
+			return null; // the lists differ: left alone
+		}
+		if ( preg_match( '/^<(ol|li)>$/i', $tag ) && $tag !== $new ) {
+			$out = substr_replace( $out, $new, $have[0][ $i ][1], strlen( $tag ) );
+			$n++;
+		}
+	}
+	return $n ? $out : null;
+}
+
+// [ post id => fixed text ] for the Chinese Legal Updates and Chinese Archive articles whose lists can be fixed
+function skrine_zh_lists_todo() {
+	$rows = array();
+	foreach ( skrine_zh_seed_rows() as $r ) {
+		$rows[] = array( skrine_zh_existing( $r ), $r );
+	}
+	foreach ( skrine_seed( 'archive' ) as $r ) {
+		if ( isset( $r['title'], $r['key'] ) && preg_match( '/[\x{3400}-\x{9fff}]/u', (string) $r['title'] ) ) {
+			$rows[] = array( skrine_seeded_post( 'skrine_archive', 'skrine_archive:' . $r['key'] ), $r );
+		}
+	}
+	$todo = array();
+	foreach ( $rows as $row ) {
+		list( $id, $r ) = $row;
+		if ( ! $id || empty( $r['body'] ) || 'trash' === get_post_status( $id ) || ! preg_match( '/<(ol|li)\s[^>]*(start|value|class)=/i', $r['body'] ) ) {
+			continue;
+		}
+		$fixed = skrine_zh_list_fix( get_post_field( 'post_content', $id, 'raw' ), $r['body'] );
+		if ( null !== $fixed ) {
+			$todo[ $id ] = $fixed;
+		}
+	}
+	return $todo;
+}
+
 function skrine_zh_state() {
 	return (array) get_option( 'skrine_zh_import', array() );
 }
@@ -126,14 +198,39 @@ add_action( 'admin_post_skrine_zh_import', function () {
 			$added++;
 		}
 	}
+	// 2.48.1: authors for the Chinese Legal Updates already here (or imported before 2.48.1) with an empty Authors box;
+	// a box someone has filled is left alone. Put back empties only the boxes filled here, if still unchanged.
+	$state += array( 'authors' => array() );
+	foreach ( skrine_zh_authors_todo() as $id => $names ) {
+		update_post_meta( $id, '_sk_authors', wp_slash( $names ) );
+		$state['authors'][ $id ] = $names;
+	}
+	// 2.48.2: numbered lists as on the old site (only list tags; text before and after kept for Put back)
+	$state += array( 'lists' => array() );
+	foreach ( skrine_zh_lists_todo() as $id => $fixed ) {
+		$before = get_post_field( 'post_content', $id, 'raw' );
+		wp_update_post( array( 'ID' => $id, 'post_content' => wp_slash( $fixed ) ) );
+		$after = get_post_field( 'post_content', $id, 'raw' );
+		if ( ! isset( $state['lists'][ $id ] ) ) {
+			$state['lists'][ $id ] = array( 'before' => $before, 'after' => $after );
+		} else {
+			$state['lists'][ $id ]['after'] = $after; // fixed again: Put back still returns the first text
+		}
+	}
 	// the China Desk: every Chinese Legal Update by itself + the Archive's Chinese COVID-19 articles; China Desk only
-	set_theme_mod( 'skrine_china_insights_mode', 'both' );
-	set_theme_mod( 'skrine_china_insights', wp_json_encode( skrine_zh_desk_extras() ) );
-	set_theme_mod( 'skrine_china_insights_main', 'no' );
+	// set_theme_mod( 'skrine_china_insights_mode', 'both' );
+	// set_theme_mod( 'skrine_china_insights', wp_json_encode( skrine_zh_desk_extras() ) );
+	// set_theme_mod( 'skrine_china_insights_main', 'no' );
+	// 2.48.1: only the first time, so "Import again" (e.g. for the authors) keeps the switch and list as they are now
+	if ( empty( $state['done'] ) ) {
+		set_theme_mod( 'skrine_china_insights_mode', 'both' );
+		set_theme_mod( 'skrine_china_insights', wp_json_encode( skrine_zh_desk_extras() ) );
+		set_theme_mod( 'skrine_china_insights_main', 'no' );
+	}
 	$state['done'] = time();
 	update_option( 'skrine_zh_import', $state, false );
 	skrine_bump_data();
-	wp_safe_redirect( admin_url( 'edit.php?post_type=skrine_alert&page=skrine-zh-alerts&imported=' . $added ) );
+	wp_safe_redirect( admin_url( 'edit.php?post_type=skrine_alert&page=skrine-zh-alerts&imported=' . $added . '&authors=' . count( $state['authors'] ) . '&lists=' . count( $state['lists'] ) ) );
 	exit;
 } );
 
@@ -147,6 +244,18 @@ add_action( 'admin_post_skrine_zh_undo', function () {
 		if ( get_post( $id ) && 'skrine_alert' === get_post_type( $id ) && get_post_meta( $id, '_skrine_zh_import', true ) ) {
 			wp_delete_post( (int) $id, true );
 			$gone++;
+		}
+	}
+	// 2.48.1: the Authors boxes Import filled on Legal Updates that were already here, back to empty (if unchanged since)
+	foreach ( isset( $state['authors'] ) ? (array) $state['authors'] : array() as $id => $names ) {
+		if ( get_post( $id ) && (string) get_post_meta( $id, '_sk_authors', true ) === (string) $names ) {
+			delete_post_meta( (int) $id, '_sk_authors' );
+		}
+	}
+	// 2.48.2: the numbered lists back as they were before Import (only if the article is unchanged since)
+	foreach ( isset( $state['lists'] ) ? (array) $state['lists'] : array() as $id => $t ) {
+		if ( get_post( $id ) && get_post_field( 'post_content', $id, 'raw' ) === $t['after'] ) {
+			wp_update_post( array( 'ID' => (int) $id, 'post_content' => wp_slash( $t['before'] ) ) );
 		}
 	}
 	$map = skrine_media_map();
@@ -184,11 +293,13 @@ function skrine_zh_page() {
 		}
 	}
 	$done = ! empty( $state['done'] );
+	$todo = skrine_zh_authors_todo();
+	$lists = skrine_zh_lists_todo();
 	?>
 	<div class="wrap">
 		<h1>Chinese alerts from the old website</h1>
 		<?php if ( isset( $_GET['imported'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
-			<div class="notice notice-success"><p>Imported: <?php echo (int) $_GET['imported']; // phpcs:ignore WordPress.Security.NonceVerification ?> Legal Update(s). The China Desk now lists every Chinese Legal Update, and they show only there. Purge the cache (LiteSpeed Cache → Purge All) to see it on the site.</p></div>
+			<div class="notice notice-success"><p>Imported: <?php echo (int) $_GET['imported']; // phpcs:ignore WordPress.Security.NonceVerification ?> Legal Update(s)<?php echo isset( $_GET['authors'] ) ? '; authors filled in on ' . (int) $_GET['authors'] . ' in all' : ''; ?><?php echo isset( $_GET['lists'] ) ? '; numbered lists as on the old site in ' . (int) $_GET['lists'] . ' article(s)' : ''; // phpcs:ignore WordPress.Security.NonceVerification ?>. The China Desk lists every Chinese Legal Update. Purge the cache (LiteSpeed Cache → Purge All) to see it on the site.</p></div>
 		<?php elseif ( isset( $_GET['undone'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success"><p>Put back: <?php echo (int) $_GET['undone']; // phpcs:ignore WordPress.Security.NonceVerification ?> Legal Update(s) removed and the China Desk settings are as they were. Purge the cache (LiteSpeed Cache → Purge All) to see it on the site.</p></div>
 		<?php endif; ?>
@@ -198,6 +309,8 @@ function skrine_zh_page() {
 			<tbody>
 				<tr><td>Chinese Legal Updates the theme carries</td><td><strong><?php echo (int) count( $rows ); ?></strong></td></tr>
 				<tr><td>… not in WordPress yet</td><td><strong><?php echo (int) count( $missing ); ?></strong></td></tr>
+				<tr><td>… already here, with the Authors box empty (Import fills it in)</td><td><strong><?php echo (int) count( $todo ); ?></strong></td></tr>
+				<tr><td>… with numbered lists to show as on the old site (a. b. c., starting numbers, indents; Import fixes them)</td><td><strong><?php echo (int) count( $lists ); ?></strong></td></tr>
 				<tr><td>Added by Import (removed by Put back)</td><td><strong><?php echo (int) count( isset( $state['posts'] ) ? (array) $state['posts'] : array() ); ?></strong></td></tr>
 				<tr><td>Chinese Legal Updates in the main lists</td><td><strong><?php echo skrine_zh_in_lists() ? 'Yes' : 'No (China Desk only)'; ?></strong></td></tr>
 			</tbody>
@@ -215,7 +328,7 @@ function skrine_zh_page() {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'skrine_zh' ); ?>
 				<input type="hidden" name="action" value="skrine_zh_import">
-				<button class="button button-primary" <?php disabled( ! $missing && $done ); ?>><?php echo $done ? 'Import again' : 'Import'; ?></button>
+				<button class="button button-primary" <?php disabled( ! $missing && ! $todo && ! $lists && $done ); ?>><?php echo $done ? 'Import again' : 'Import'; ?></button>
 			</form>
 			<?php if ( $done ) : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('Remove the Legal Updates added by Import (and any changes made to them since), and put the China Desk settings back as they were?');">
